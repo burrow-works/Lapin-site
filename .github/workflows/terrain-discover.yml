@@ -6,6 +6,10 @@ on:
         description: "Comma-separated states/provinces (empty = all US/Canada)"
         required: false
         default: ""
+      step:
+        description: "1 = find pages, 2 = look inside them"
+        required: false
+        default: "1"
 permissions:
   contents: read
 jobs:
@@ -18,3 +22,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 .github/terrain/discover.py "${{ inputs.states }}"
+        if: ${{ inputs.step != '2' }}
+      - run: python3 .github/terrain/discover2.py
+        if: ${{ inputs.step == '2' }}
