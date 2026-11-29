@@ -30,6 +30,15 @@ class Counts(unittest.TestCase):
         self.assertEqual("2026-11-29", collect.local_day(late, -72.7))
 
 
+class Boyne(unittest.TestCase):
+    def test_report(self):
+        text = ("| Loon Mountain | Mountain Report | Updated At: 11/27/2026 3:09:54 PM | LoonMtn.com/Mountain-Report | 0 | / 73 "
+                "| Trails | 0 | / 14 | Lifts | 0 | / 403 | Acres | 0 | Parks |")
+        lifts, trails, at = collect.boyne_read(text)
+        self.assertEqual(([0, 14], [0, 73]), (lifts, trails))
+        self.assertEqual(dt.datetime(2026, 11, 27, 20, 9), at)
+
+
 class Keep(unittest.TestCase):
     def test_only_real_recent_readings_are_kept(self):
         now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)

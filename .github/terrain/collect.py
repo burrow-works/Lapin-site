@@ -129,7 +129,41 @@ def counts(src):
     return out
 
 
-KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts}
+def boyne_text(page):
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " | ", body)))
+    return re.sub(r"(\s*\|\s*)+", " | ", text)
+
+
+def boyne_read(text):
+    """Boyne's printable report: "Updated At: 11/27/2026 3:09:54 PM | ... 0 | / 73 | Trails | 0 | / 14 | Lifts"."""
+    def count(noun):
+        m = re.search(rf"(\d+) \| / (\d+) \| {noun}\b", text)
+        return [int(m.group(1)), int(m.group(2))] if m and 0 < int(m.group(2)) <= 400 and int(m.group(1)) <= int(m.group(2)) else None
+    m = re.search(r"Updated At: (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d{2}):\d{2} ([AP]M)", text)
+    at = None
+    if m:
+        mo, d, y, h, mi, ap = int(m[1]), int(m[2]), int(m[3]), int(m[4]) % 12, int(m[5]), m[6]
+        local = dt.datetime(y, mo, d, h + (12 if ap == "PM" else 0), mi)
+        at = local + dt.timedelta(hours=5)          # US Eastern standard time; the season is winter
+    return count("Lifts"), count("Trails"), at
+
+
+def boyne(src):
+    lifts, trails, at = boyne_read(boyne_text(get(src["url"])))
+    if not lifts and not trails:
+        raise ValueError("no counts in the report")
+    out = dict(url=src.get("page") or src["url"])
+    if lifts:
+        out["lifts"] = lifts
+    if trails:
+        out["trails"] = trails
+    if at:
+        out["reported"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return out
+
+
+KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne}
 
 
 def local_day(now, lon):
@@ -146,7 +180,9 @@ def run(item):
         entry = KINDS[src["kind"]](src)
         entry = {k: v for k, v in entry.items() if v is not None}
         entry["kind"] = src["kind"]
-        entry["at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        # The report's own time when it has one (Boyne's): a report last updated two days ago is two days old,
+        # however recently it was read.
+        entry["at"] = entry.pop("reported", None) or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         return rid, entry, None
     except Exception as e:
         return rid, None, f"{type(e).__name__}: {str(e)[:120]}"
@@ -164,7 +200,7 @@ def main(out_dir):
     sources = json.load(open(os.path.join(HERE, "sources.json")))
     roster = {r["id"]: r for r in json.load(open(os.path.join(HERE, "..", "..", "resorts.json")))["resorts"]}
     for rid, src in sources.items():
-        if src["kind"] == "mtnpowder":
+        if src["kind"] in ("mtnpowder", "boyne"):
             src["page"] = roster.get(rid, {}).get("website")
     try:
         old = json.loads(get(OLD)).get("resorts", {})
