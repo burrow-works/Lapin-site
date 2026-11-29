@@ -1,0 +1,164 @@
+"""Lapin open-terrain collector (0.120; runs in GitHub Actions every 30 minutes in season, no AI, no keys).
+
+For each resort in sources.json, read how many lifts and trails are open today from the resort's own published
+status and write status.json, which the app downloads. Three kinds of source, found by discover*.py:
+
+  vail       the resort's lift-and-terrain page embeds FR.TerrainStatusFeed (lifts with Status, trails with IsOpen)
+  mtnpowder  the MtnPowder feed the resort's own report page loads (www.mtnpowder.com/feed?resortId=N)
+  counts     the report page prints "Lifts Open 4 of 9" / "Open Trails 12/60": the two numbers only
+
+Nothing is guessed: a page that can't be read or parsed keeps its last good entry, with that entry's own time, so the
+app can say how old it is. Polite: robots.txt is honoured, one request per resort per run, an identifying
+User-Agent, 20 s timeouts.
+"""
+import concurrent.futures as cf
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UA = "LapinTerrainStatus/1.0 (+https://github.com/burrow-works/lapin-site)"
+OLD = "https://raw.githubusercontent.com/burrow-works/lapin-site/terrain/status.json"
+FORMAT = 1
+_robots = {}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read(8_000_000).decode("utf-8", "replace")
+
+
+def allowed(url):
+    p = urllib.parse.urlsplit(url)
+    host = f"{p.scheme}://{p.netloc}"
+    if host not in _robots:
+        rp = urllib.robotparser.RobotFileParser(host + "/robots.txt")
+        try:
+            rp.read()
+        except Exception:
+            rp = None                    # robots.txt unreachable (not refused): treat as no rules
+        _robots[host] = rp
+    rp = _robots[host]
+    return rp is None or rp.can_fetch(UA, url)
+
+
+def vail(src):
+    page = get(src["url"])
+    i = page.find("TerrainStatusFeed")
+    if i < 0:
+        raise ValueError("no TerrainStatusFeed")
+    i = page.index("=", i) + 1
+    feed, _ = json.JSONDecoder().raw_decode(page[i:].lstrip())
+    # Lift Status: 0 closed, 1 open, 2 on hold (running today, stopped for now), 3 scheduled.
+    lifts = feed.get("Lifts") or []
+    open_lifts = [l["Name"] for l in lifts if l.get("Status") in (1, 2)]
+    trails = [t for a in feed.get("GroomingAreas") or [] for t in a.get("Trails") or []]
+    open_trails = [t["Name"] for t in trails if t.get("IsOpen")]
+    return dict(lifts=[len(open_lifts), len(lifts)], trails=[len(open_trails), len(trails)],
+                openLifts=open_lifts, openTrails=open_trails, url=src["url"])
+
+
+def mtnpowder(src):
+    lifts, trails = [], []
+    for rid in src["ids"]:
+        d = json.loads(get(f"https://www.mtnpowder.com/feed?resortId={rid}"))
+        for a in d.get("MountainAreas") or []:
+            lifts += a.get("Lifts") or []
+            trails += a.get("Trails") or []
+    if not lifts:
+        raise ValueError("feed has no lifts")
+    is_open = lambda x, ok: (x.get("StatusEnglish") or x.get("Status") or "").strip().lower() in ok  # noqa: E731
+    open_lifts = [l["Name"] for l in lifts if is_open(l, ("open", "hold", "on hold"))]
+    open_trails = [t["Name"] for t in trails if is_open(t, ("open",))]
+    return dict(lifts=[len(open_lifts), len(lifts)], trails=[len(open_trails), len(trails)],
+                openLifts=open_lifts, openTrails=open_trails, url=src.get("page"))
+
+
+SEP = r"\s*(?:of|/|out of)\s*"
+
+
+def pair(text, noun):
+    for rx in (rf"\b{noun}\s+open\s*:?\s*(\d+){SEP}(\d+)", rf"\bopen\s+{noun}\s*:?\s*(\d+){SEP}(\d+)",
+               rf"\b(\d+){SEP}(\d+)\s+{noun}\s+open\b"):
+        m = re.search(rx, text, re.I)
+        if m:
+            o, t = int(m.group(1)), int(m.group(2))
+            if 0 < t <= 400 and o <= t:
+                return [o, t]
+    return None
+
+
+def counts(src):
+    page = get(src["url"])
+    page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    lifts = pair(text, r"(?:lifts?|chairs?)")
+    trails = pair(text, r"(?:trails?|runs?|slopes?)")
+    if not lifts and not trails:
+        raise ValueError("no counts on the page")
+    out = dict(url=src["url"])
+    if lifts:
+        out["lifts"] = lifts
+    if trails:
+        out["trails"] = trails
+    return out
+
+
+KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts}
+
+
+def run(item):
+    rid, src = item
+    url = src.get("url") or f"https://www.mtnpowder.com/feed?resortId={src['ids'][0]}"
+    try:
+        if not allowed(url):
+            return rid, None, "robots.txt disallows"
+        entry = KINDS[src["kind"]](src)
+        entry = {k: v for k, v in entry.items() if v is not None}
+        entry["kind"] = src["kind"]
+        entry["at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return rid, entry, None
+    except Exception as e:
+        return rid, None, f"{type(e).__name__}: {str(e)[:120]}"
+
+
+def main(out_dir):
+    sources = json.load(open(os.path.join(HERE, "sources.json")))
+    roster = {r["id"]: r for r in json.load(open(os.path.join(HERE, "..", "..", "resorts.json")))["resorts"]}
+    for rid, src in sources.items():
+        if src["kind"] == "mtnpowder":
+            src["page"] = roster.get(rid, {}).get("website")
+    try:
+        old = json.loads(get(OLD)).get("resorts", {})
+    except Exception:
+        old = {}
+    resorts, ok, failed = {}, 0, []
+    with cf.ThreadPoolExecutor(6) as ex:
+        for rid, entry, err in ex.map(run, sorted(sources.items())):
+            if entry:
+                resorts[rid] = entry; ok += 1
+            else:
+                failed.append(f"{rid} ({err})")
+                if rid in old:
+                    resorts[rid] = old[rid]          # last good reading, with its own time
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "status.json"), "w") as f:
+        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{ok}/{len(sources)} read; kept {len(resorts) - ok} older entries")
+    for line in failed:
+        print("  failed:", line)
+    for rid in sorted(resorts):
+        e = resorts[rid]
+        print(f"  {rid}: lifts {e.get('lifts')} trails {e.get('trails')} at {e['at']}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "out")
