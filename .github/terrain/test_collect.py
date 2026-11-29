@@ -38,6 +38,13 @@ class Boyne(unittest.TestCase):
         self.assertEqual(([0, 14], [0, 73]), (lifts, trails))
         self.assertEqual(dt.datetime(2026, 11, 27, 20, 9), at)
 
+    def test_sunday_river(self):
+        text = ("| Sunday River Printable Report | Snow Report for Sunday, November 1 2020 as of 02:59:32 | Variable "
+                "Conditions | Open Trails | 3 | TRAILS OF 139 | OPEN LIFTS | 1 | LIFTS OF 19 | BASE DEPTH |")
+        lifts, trails, at = collect.boyne_read(text)
+        self.assertEqual(([1, 19], [3, 139]), (lifts, trails))
+        self.assertEqual(dt.datetime(2020, 11, 1, 21), at)       # an old report keeps its own day
+
 
 class Keep(unittest.TestCase):
     def test_only_real_recent_readings_are_kept(self):

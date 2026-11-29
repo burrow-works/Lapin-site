@@ -138,7 +138,9 @@ def boyne_text(page):
 def boyne_read(text):
     """Boyne's printable report: "Updated At: 11/27/2026 3:09:54 PM | ... 0 | / 73 | Trails | 0 | / 14 | Lifts"."""
     def count(noun):
-        m = re.search(rf"(\d+) \| / (\d+) \| {noun}\b", text)
+        # Loon: "0 | / 14 | Lifts". Sunday River: "OPEN LIFTS | 1 | LIFTS OF 19".
+        m = re.search(rf"(\d+) \| / (\d+) \| {noun}\b", text) or \
+            re.search(rf"open {noun} \| (\d+) \| {noun} of (\d+)", text, re.I)
         return [int(m.group(1)), int(m.group(2))] if m and 0 < int(m.group(2)) <= 400 and int(m.group(1)) <= int(m.group(2)) else None
     m = re.search(r"Updated At: (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d{2}):\d{2} ([AP]M)", text)
     at = None
@@ -146,6 +148,17 @@ def boyne_read(text):
         mo, d, y, h, mi, ap = int(m[1]), int(m[2]), int(m[3]), int(m[4]) % 12, int(m[5]), m[6]
         local = dt.datetime(y, mo, d, h + (12 if ap == "PM" else 0), mi)
         at = local + dt.timedelta(hours=5)          # US Eastern standard time; the season is winter
+    else:
+        # Sunday River gives the report's day ("Snow Report for Sunday, November 29 2026 as of 02:59:32") with a time
+        # that could be either half of the day: a report from an earlier day is that old, one from today is now.
+        m = re.search(r"Snow Report for \w+, (\w+) (\d{1,2}) (\d{4})", text)
+        if m:
+            try:
+                day = dt.datetime.strptime(f"{m[1]} {m[2]} {m[3]}", "%B %d %Y").date()
+                today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
+                at = None if day == today else dt.datetime.combine(day, dt.time(21))   # 4 pm Eastern that day
+            except ValueError:
+                pass
     return count("Lifts"), count("Trails"), at
 
 
