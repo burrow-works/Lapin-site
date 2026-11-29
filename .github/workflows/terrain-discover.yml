@@ -27,3 +27,5 @@ jobs:
         if: ${{ inputs.step == '2' }}
       - run: python3 .github/terrain/discover3.py
         if: ${{ inputs.step == '3' }}
+      - run: python3 .github/terrain/discover4.py
+        if: ${{ inputs.step == '4' }}
