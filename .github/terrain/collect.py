@@ -152,6 +152,14 @@ def run(item):
         return rid, None, f"{type(e).__name__}: {str(e)[:120]}"
 
 
+def keep(entry, now):
+    """A failed read keeps the last good one for a day and a half: real numbers only, not an empty feed."""
+    if not entry or not any((entry.get(k) or [0, 0])[1] for k in ("lifts", "trails")):
+        return False
+    at = dt.datetime.strptime(entry["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    return now - at < dt.timedelta(hours=36)
+
+
 def main(out_dir):
     sources = json.load(open(os.path.join(HERE, "sources.json")))
     roster = {r["id"]: r for r in json.load(open(os.path.join(HERE, "..", "..", "resorts.json")))["resorts"]}
@@ -179,7 +187,7 @@ def main(out_dir):
                 resorts[rid] = entry; ok += 1
             else:
                 failed.append(f"{rid} ({err})")
-                if rid in old:
+                if keep(old.get(rid), now_dt):
                     resorts[rid] = old[rid]          # last good reading, with its own time
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(out_dir, exist_ok=True)

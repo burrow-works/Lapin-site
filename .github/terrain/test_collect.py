@@ -30,5 +30,14 @@ class Counts(unittest.TestCase):
         self.assertEqual("2026-11-29", collect.local_day(late, -72.7))
 
 
+class Keep(unittest.TestCase):
+    def test_only_real_recent_readings_are_kept(self):
+        now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
+        self.assertTrue(collect.keep({"lifts": [2, 9], "at": "2026-11-30T02:00:00Z"}, now))
+        self.assertFalse(collect.keep({"lifts": [0, 0], "trails": [0, 0], "at": "2026-11-30T02:00:00Z"}, now))
+        self.assertFalse(collect.keep({"lifts": [2, 9], "at": "2026-11-28T02:00:00Z"}, now))
+        self.assertFalse(collect.keep(None, now))
+
+
 if __name__ == "__main__":
     unittest.main()
