@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 .github/terrain/discover.py "${{ inputs.states }}"
-        if: ${{ inputs.step != '2' }}
+        if: ${{ inputs.step == '1' }}
       - run: python3 .github/terrain/discover2.py
         if: ${{ inputs.step == '2' }}
+      - run: python3 .github/terrain/discover3.py
+        if: ${{ inputs.step == '3' }}
