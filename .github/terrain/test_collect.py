@@ -1,0 +1,34 @@
+"""Run before every collection: the count reader on real wording from resort pages (Nov 2026)."""
+import datetime as dt
+import unittest
+
+import collect
+
+
+class Counts(unittest.TestCase):
+    CASES = [
+        ("5 of 12 lifts Open 17 of 139 trails Open Legend", [5, 12], [17, 139]),            # Banff Sunshine
+        ("Grooming 0 /145 Trails Open 0 /10 Lifts Open 0 Groomed", [0, 10], [0, 145]),       # Panorama
+        ("Lifts Open 0 of 8 Lifts Trails Open 0 of 44 Trails", [0, 8], [0, 44]),            # Gunstock
+        ("Open Lifts 0/7 Open Trails 0/62 Night Trails 0", [0, 7], [0, 62]),                # Cranmore
+        ("Trails Open 11 / 109 2 Easiest 0 Most Difficult Lifts Open 2 / 12 No", [2, 12], [11, 109]),  # Sun Valley
+        ("0 /14 Bike Trails Open Details 1 /5 Lifts Open Details", [1, 5], None),           # Bryce (bike trails aren't ski runs)
+        ("Lifts Open 2 /7 Trails Primary 3 /62", [2, 7], None),                             # Granite Peak
+        ("2 TRAILS OPEN | 2/5 LIFTS OPEN | 2 GROOMED", [2, 5], None),                       # Black Mountain NH
+        ("Lifts Open 3 / 3 Trails Open 16 / 20 Hot News", [3, 3], [16, 20]),                # Martock
+    ]
+
+    def test_pages(self):
+        for text, lifts, trails in self.CASES:
+            self.assertEqual((lifts, trails), collect.read_counts(text), text)
+
+    def test_nonsense_is_refused(self):
+        self.assertEqual((None, None), collect.read_counts("Lifts Open 9 of 4 and 2026 of 2027 runs open"))
+
+    def test_ski_day_starts_at_4am_local(self):
+        late = dt.datetime(2026, 11, 30, 4, 30, tzinfo=dt.timezone.utc)      # 23:30 in Vermont on the 29th
+        self.assertEqual("2026-11-29", collect.local_day(late, -72.7))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -58,6 +58,8 @@ def vail(src):
     feed, _ = json.JSONDecoder().raw_decode(page[i:].lstrip())
     # Lift Status: 0 closed, 1 open, 2 on hold (running today, stopped for now), 3 scheduled.
     lifts = feed.get("Lifts") or []
+    if not lifts:
+        raise ValueError("feed lists no lifts yet")                     # a page not set up for the season
     open_lifts = [l["Name"] for l in lifts if l.get("Status") in (1, 2)]
     trails = [t for a in feed.get("GroomingAreas") or [] for t in a.get("Trails") or []]
     open_trails = [t["Name"] for t in trails if t.get("IsOpen")]
@@ -82,25 +84,41 @@ def mtnpowder(src):
 
 
 SEP = r"\s*(?:of|/|out of)\s*"
+LIFT, TRAIL = r"(?:lifts?|chairs?)", r"(?:trails?|runs?|slopes?)"
+# Three ways pages print it. A page sticks to one, but read loosely they overlap: "5 of 12 lifts Open 17 of 139
+# trails Open" (Banff Sunshine) also contains "lifts Open 17 of 139", and "Lifts Open 3 / 3 Trails Open 16 / 20"
+# (Martock) also contains "3 / 3 Trails Open". So each style is tried for both lifts and trails, and the style that
+# reads more of the two wins (ties in this order).
+STYLES = (
+    r"\b(\d+){SEP}(\d+)\s+{noun}\s+open\b",            # 5 of 12 lifts open
+    r"\bopen\s+{noun}\s*:?\s*(\d+){SEP}(\d+)",          # Open Lifts 0/7
+    r"\b{noun}\s+open\s*:?\s*(\d+){SEP}(\d+)",          # Lifts Open 0 of 8
+)
 
 
-def pair(text, noun):
-    for rx in (rf"\b{noun}\s+open\s*:?\s*(\d+){SEP}(\d+)", rf"\bopen\s+{noun}\s*:?\s*(\d+){SEP}(\d+)",
-               rf"\b(\d+){SEP}(\d+)\s+{noun}\s+open\b"):
-        m = re.search(rx, text, re.I)
-        if m:
-            o, t = int(m.group(1)), int(m.group(2))
-            if 0 < t <= 400 and o <= t:
-                return [o, t]
+def pair(text, noun, style):
+    m = re.search(style.format(SEP=SEP, noun=noun), text, re.I)
+    if m:
+        o, t = int(m.group(1)), int(m.group(2))
+        if 0 < t <= 400 and o <= t:
+            return [o, t]
     return None
+
+
+def read_counts(text):
+    best = (None, None)
+    for style in STYLES:
+        got = (pair(text, LIFT, style), pair(text, TRAIL, style))
+        if sum(x is not None for x in got) > sum(x is not None for x in best):
+            best = got
+    return best
 
 
 def counts(src):
     page = get(src["url"])
     page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    lifts = pair(text, r"(?:lifts?|chairs?)")
-    trails = pair(text, r"(?:trails?|runs?|slopes?)")
+    lifts, trails = read_counts(text)
     if not lifts and not trails:
         raise ValueError("no counts on the page")
     out = dict(url=src["url"])
@@ -112,6 +130,11 @@ def counts(src):
 
 
 KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts}
+
+
+def local_day(now, lon):
+    """The resort's ski day: local time from its longitude (an hour per 15 degrees), the day starting at 4 am."""
+    return (now + dt.timedelta(hours=round(lon / 15) - 4)).date().isoformat()
 
 
 def run(item):
@@ -140,9 +163,19 @@ def main(out_dir):
     except Exception:
         old = {}
     resorts, ok, failed = {}, 0, []
+    now_dt = dt.datetime.now(dt.timezone.utc)
     with cf.ThreadPoolExecutor(6) as ex:
         for rid, entry, err in ex.map(run, sorted(sources.items())):
             if entry:
+                # Lifts stop at closing time, so after hours "0 of 12 open" would hide that they ran: keep the most
+                # lifts seen open in the resort's ski day as liftsPeak (the app says "8 of 27 ran today").
+                if "lifts" in entry:
+                    day = local_day(now_dt, roster.get(rid, {}).get("lon", -75))
+                    prev = old.get(rid, {})
+                    peak = entry["lifts"][0]
+                    if prev.get("day") == day:
+                        peak = max(peak, prev.get("liftsPeak", 0))
+                    entry["day"], entry["liftsPeak"] = day, peak
                 resorts[rid] = entry; ok += 1
             else:
                 failed.append(f"{rid} ({err})")
@@ -157,7 +190,7 @@ def main(out_dir):
         print("  failed:", line)
     for rid in sorted(resorts):
         e = resorts[rid]
-        print(f"  {rid}: lifts {e.get('lifts')} trails {e.get('trails')} at {e['at']}")
+        print(f"  {rid}: lifts {e.get('lifts')} (peak {e.get('liftsPeak')}) trails {e.get('trails')} at {e['at']}")
 
 
 if __name__ == "__main__":
