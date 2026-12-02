@@ -46,6 +46,29 @@ class Boyne(unittest.TestCase):
         self.assertEqual(dt.datetime(2020, 11, 1, 21), at)       # an old report keeps its own day
 
 
+    def test_lift_list(self):
+        # Sugarloaf's report, cut down: four lifts under Lift Schedule, one open.
+        page = ('<h3>Lift Schedule</h3> <div class="runList"> <ul> '
+                '<li> <img src="/images/faxreport/sugarloaf/icon-closed.png" alt="Closed" class="icon" /> Moose-calator</li> '
+                '<li> <img src="/images/FaxReport/sugarloaf/Icon-open.png" alt="Open" class="icon" /> Sawduster</li> '
+                '<li> <img src="/images/faxreport/sugarloaf/status-standby.svg" alt="Hold" class="icon" /> Snubber</li> '
+                '<li> <img src="/images/FaxReport/fax-closed.gif" alt="" /> Skidway</li> </ul></div> '
+                '<h3>Trails</h3><ul><li> <img src="/images/x/icon-open.png" /> A trail</li></ul>')
+        self.assertEqual([1, 4], collect.boyne_lift_list(page))
+        self.assertIsNone(collect.boyne_lift_list("<h3>Other</h3>"))
+
+
+class OpenLifts(unittest.TestCase):
+    def test_cannon(self):
+        page = "<div>5” SNOWFALL TO DATE</div><div>0</div><div>OPEN TRAILS</div><div>2</div><div>OPEN LIFTS</div>"
+        collect.get = lambda url: page
+        out = collect.open_lifts({"url": "https://www.cannonmt.com/mountain-report", "lifts_total": 10})
+        self.assertEqual([2, 10], out["lifts"])
+        self.assertNotIn("trails", out)
+        with self.assertRaises(ValueError):
+            collect.open_lifts({"url": "x", "lifts_total": 1})
+
+
 class Keep(unittest.TestCase):
     def test_only_real_recent_readings_are_kept(self):
         now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)

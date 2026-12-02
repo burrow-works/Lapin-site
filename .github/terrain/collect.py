@@ -162,8 +162,42 @@ def boyne_read(text):
     return count("Lifts"), count("Trails"), at
 
 
+def boyne_lift_list(page):
+    """Dec 2026: Sugarloaf's and Pleasant Mountain's reports print "OPEN LIFTS | 3" with no total, but list every lift
+    under "Lift Schedule" with an open or closed icon. Count the list: (open, total), or None without one."""
+    i = page.find("Lift Schedule</h3>")
+    if i < 0:
+        return None
+    end = page.find("</ul>", i)
+    rows = re.findall(r"<li>\s*<img[^>]+src=\"([^\"]+)\"", page[i:end if end > 0 else None])
+    if not rows or len(rows) > 400:
+        return None
+    names = [os.path.basename(r).lower() for r in rows]
+    return [sum(1 for n in names if "open" in n and "clos" not in n), len(rows)]
+
+
+def open_lifts(src):
+    """A report that prints only how many lifts are open ("0 OPEN LIFTS", Cannon): the total is the resort's lift
+    count from sources.json ("lifts_total", taken from the roster's own count and noted there)."""
+    page = get(src["url"])
+    page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    m = re.search(r"\b(\d+)\s+open\s+lifts\b", text, re.I)
+    total = int(src["lifts_total"])
+    if not m or int(m.group(1)) > total:
+        raise ValueError("no open-lift count on the page")
+    out = dict(url=src["url"], lifts=[int(m.group(1)), total])
+    t = re.search(r"\b(\d+)\s+open\s+trails\b", text, re.I)
+    if t and src.get("trails_total") and int(t.group(1)) <= int(src["trails_total"]):
+        out["trails"] = [int(t.group(1)), int(src["trails_total"])]
+    return out
+
+
 def boyne(src):
-    lifts, trails, at = boyne_read(boyne_text(get(src["url"])))
+    page = get(src["url"])
+    lifts, trails, at = boyne_read(boyne_text(page))
+    if not lifts:
+        lifts = boyne_lift_list(page)
     if not lifts and not trails:
         raise ValueError("no counts in the report")
     out = dict(url=src.get("page") or src["url"])
@@ -176,7 +210,7 @@ def boyne(src):
     return out
 
 
-KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne}
+KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne, "open_lifts": open_lifts}
 
 
 def local_day(now, lon):
