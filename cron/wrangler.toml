@@ -1,0 +1,19 @@
+# Lapin's clock: starts lapin-site's GitHub Actions on time, because GitHub's own schedules were dropping almost every
+# run (4 terrain-status runs in 4 days in Dec 2026 instead of ~48 a day). See cron/README.md.
+name = "lapin-cron"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+# No public URL: the Worker only runs on its schedule.
+workers_dev = false
+
+[vars]
+REPO = "burrow-works/lapin-site"
+
+[triggers]
+crons = [
+  # terrain-status: lift and trail status every 30 minutes, 06:00 to 00:30 US Eastern, November to April
+  # (the same times its workflow asks for).
+  "7,37 0-5,11-23 * 1-4,11,12 *",
+  # watch-openings: once a day, 6:17 am Eastern.
+  "17 11 * * *",
+]
