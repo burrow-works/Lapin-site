@@ -15,7 +15,7 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,3 +29,5 @@ jobs:
         if: ${{ inputs.step == '3' }}
       - run: python3 .github/terrain/discover4.py
         if: ${{ inputs.step == '4' }}
+      - run: python3 .github/terrain/discover5.py
+        if: ${{ inputs.step == '5' }}
