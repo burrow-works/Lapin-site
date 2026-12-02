@@ -235,6 +235,26 @@ def run(item):
         return rid, None, f"{type(e).__name__}: {str(e)[:120]}"
 
 
+def mark(entry, prev, day):
+    """The day's peak and the last day anything ran, from this reading and the previous file's entry.
+
+    liftsPeak: the most lifts seen open in the resort's ski day, so after closing "0 open" doesn't hide that they ran.
+    lastRan (Lapin 0.125): the last ski day any lift (or, on a page without lifts, any run) was open, carried across
+    runs, so the app can tell a mountain that ran yesterday from one that keeps saying it's about to open."""
+    if "lifts" in entry:
+        peak = entry["lifts"][0]
+        if prev.get("day") == day:
+            peak = max(peak, prev.get("liftsPeak", 0))
+        entry["day"], entry["liftsPeak"] = day, peak
+        ran = peak > 0
+    else:
+        ran = (entry.get("trails") or [0, 0])[0] > 0
+    last = day if ran else prev.get("lastRan")
+    if last:
+        entry["lastRan"] = last
+    return entry
+
+
 def keep(entry, now):
     """A failed read keeps the last good one for a day and a half: real numbers only, not an empty feed."""
     if not entry or not any((entry.get(k) or [0, 0])[1] for k in ("lifts", "trails")):
@@ -260,13 +280,7 @@ def main(out_dir):
             if entry:
                 # Lifts stop at closing time, so after hours "0 of 12 open" would hide that they ran: keep the most
                 # lifts seen open in the resort's ski day as liftsPeak (the app says "8 of 27 ran today").
-                if "lifts" in entry:
-                    day = local_day(now_dt, roster.get(rid, {}).get("lon", -75))
-                    prev = old.get(rid, {})
-                    peak = entry["lifts"][0]
-                    if prev.get("day") == day:
-                        peak = max(peak, prev.get("liftsPeak", 0))
-                    entry["day"], entry["liftsPeak"] = day, peak
+                mark(entry, old.get(rid, {}), local_day(now_dt, roster.get(rid, {}).get("lon", -75)))
                 resorts[rid] = entry; ok += 1
             else:
                 failed.append(f"{rid} ({err})")

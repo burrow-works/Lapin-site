@@ -69,6 +69,18 @@ class OpenLifts(unittest.TestCase):
             collect.open_lifts({"url": "x", "lifts_total": 1})
 
 
+class Mark(unittest.TestCase):
+    def test_last_ran_is_carried(self):
+        e = collect.mark({"lifts": [0, 8]}, {"day": "2026-12-01", "liftsPeak": 3, "lastRan": "2026-12-01"}, "2026-12-02")
+        self.assertEqual((0, "2026-12-01"), (e["liftsPeak"], e["lastRan"]))
+        e = collect.mark({"lifts": [2, 8]}, {"day": "2026-12-02", "liftsPeak": 0}, "2026-12-02")
+        self.assertEqual((2, "2026-12-02"), (e["liftsPeak"], e["lastRan"]))
+        e = collect.mark({"lifts": [0, 8]}, {}, "2026-12-02")
+        self.assertNotIn("lastRan", e)
+        e = collect.mark({"trails": [4, 60]}, {}, "2026-12-02")
+        self.assertEqual("2026-12-02", e["lastRan"])
+
+
 class Keep(unittest.TestCase):
     def test_only_real_recent_readings_are_kept(self):
         now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
