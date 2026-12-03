@@ -7,16 +7,16 @@ out the expected ones (a Vail feed with no lifts before the resort opens). Empty
 import datetime as dt, json, sys
 
 DAYS = 2
-EXPECTED = ("feed lists no lifts yet",)
+# A Vail feed lists no lifts before its resort opens; past this many days it may mean the feed changed instead.
+EXPECTED, EXPECTED_DAYS = ("feed lists no lifts yet",), 10
 
 
 def broken(status, now):
     out = []
     for rid, f in sorted(status.get("failing", {}).items()):
-        if any(e in f.get("error", "") for e in EXPECTED):
-            continue
+        days = EXPECTED_DAYS if any(e in f.get("error", "") for e in EXPECTED) else DAYS
         since = dt.datetime.strptime(f["since"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-        if now - since >= dt.timedelta(days=DAYS):
+        if now - since >= dt.timedelta(days=days):
             out.append((rid, f["since"][:10], f.get("error", "")))
     return out
 

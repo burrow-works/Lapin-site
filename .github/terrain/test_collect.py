@@ -119,6 +119,8 @@ class Alert(unittest.TestCase):
             "a": {"since": "2026-12-01T00:00:00Z", "error": "ValueError: no counts on the page"},
             "b": {"since": "2026-12-05T00:00:00Z", "error": "ValueError: no counts on the page"},
             "c": {"since": "2026-11-20T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
+        self.assertEqual(["a", "c"], [r[0] for r in alert.broken(status, now)])
+        status["failing"]["c"]["since"] = "2026-11-30T00:00:00Z"
         self.assertEqual(["a"], [r[0] for r in alert.broken(status, now)])
         prev = collect.failing_entry(None, "x", now)
         self.assertEqual("2026-12-05T12:00:00Z", collect.failing_entry(prev, "y", now + dt.timedelta(days=1))["since"])
