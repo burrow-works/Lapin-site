@@ -7,7 +7,7 @@ on:
         required: false
         default: ""
       step:
-        description: "1 = find pages, 2 = look inside them"
+        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets"
         required: false
         default: "1"
 permissions:
@@ -42,3 +42,14 @@ jobs:
           git add -A
           git commit -qm "Status pages saved $(date -u +%FT%RZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery
+      - name: Step 7, save the Indy resorts' pages and widgets to the discovery-indy branch
+        if: ${{ inputs.step == '7' }}
+        run: |
+          python3 .github/terrain/discover7.py discovery-out
+          cd discovery-out
+          git init -q -b discovery-indy
+          git config user.name "lapin-discovery"
+          git config user.email "lapin-discovery@users.noreply.github.com"
+          git add -A
+          git commit -qm "Indy status pages saved $(date -u +%FT%RZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-indy
