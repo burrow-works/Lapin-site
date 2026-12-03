@@ -116,9 +116,9 @@ def pair(text, noun, style):
     return None
 
 
-def read_counts(text):
+def read_counts(text, only=None):
     best = (None, None)
-    for style in STYLES:
+    for style in (STYLES if only is None else STYLES[only:only + 1]):
         got = (pair(text, LIFT, style), pair(text, TRAIL, style))
         if sum(x is not None for x in got) > sum(x is not None for x in best):
             best = got
@@ -129,7 +129,7 @@ def counts(src):
     page = get(src["url"])
     page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    lifts, trails = read_counts(text)
+    lifts, trails = read_counts(text, src.get("style"))   # "style": an index into STYLES, where another misreads
     if not lifts and not trails:
         raise ValueError("no counts on the page")
     out = dict(url=src["url"])

@@ -294,13 +294,13 @@ class Browser(unittest.TestCase):
         here = os.path.dirname(os.path.abspath(__file__))
         sources = json.load(open(os.path.join(here, "sources.json")))
         # Alyeska, cut down from the rendered page: a name over two cells, parks with no status.
-        page = ("<h3>LIFT STATUS REPORT AND HOURS</h3><div>AERIAL TRAM</div><span>● OPEN</span><p>10:30am - 2:30pm</p>"
-                "<div>CHAIR 7</div><span>● CLOSED</span><p>10:00am - 5:00pm</p><div>GLACIER BOWL</div><div>EXPRESS</div>"
-                "<span>● OPEN</span><p>10:30am - 3:00pm</p><h4>TERRAIN PARKS</h4><span>● Refinery Park</span>"
-                "<span>● Progression Park</span><div>FINNLAND</div><span>● CLOSED</span><p>10:00am - 5:00pm</p>"
+        page = ("<h3>Lift Status Report and Hours</h3><div>Aerial Tram</div><i>●</i><span>OPEN</span><p>10:30am - 2:30pm</p>"
+                "<div>Chair 7</div><i>●</i><span>CLOSED</span><p>10:00am - 5:00pm</p><div>Glacier Bowl</div><div>Express</div>"
+                "<i>●</i><span>OPEN</span><p>10:30am - 3:00pm</p><h4>Terrain Parks</h4><span>● Refinery Park</span>"
+                "<span>● Progression Park</span><div>Finnland</div><i>●</i><span>CLOSED</span><p>10:00am - 5:00pm</p>"
                 "<p>For updates on all trails, lifts, conditions, and mountain status</p>")
         e = browse.read(sources["alyeska"], page)
-        self.assertEqual(([2, 4], ["AERIAL TRAM", "GLACIER BOWL EXPRESS"]), (e["lifts"], e["openLifts"]))
+        self.assertEqual(([2, 4], ["Aerial Tram", "Glacier Bowl Express"]), (e["lifts"], e["openLifts"]))
         self.assertTrue(e["browser"])
         page = ("<h2>CURRENT LIFT OPERATIONAL STATUS</h2><h4>Chair 1 - Triple Nugget</h4><b>OPEN</b><p>Type: Triple Chair</p>"
                 "<h4>Chair 3 - Motherlode</h4><b>CLOSED</b><p>Type: Triple Chair</p><h2>CURRENT TRAIL OPERATIONAL STATUS</h2>"
@@ -308,6 +308,10 @@ class Browser(unittest.TestCase):
         self.assertEqual([1, 2], browse.read(sources["dodge-ridge"], page)["lifts"])
         page = "<div>MOUNTAIN REPORT</div><div>LIFTS OPEN</div><div>3</div><div>of</div><div>4</div>"
         self.assertEqual([3, 4], browse.read(sources["cherry-peak"], page)["lifts"])
+        # Showdown's report reads "Trails open 0 of 38 Lifts open 0 of 4": the first style took "0 of 38 Lifts open"
+        page = "<p>On the mountain Trails open 0 of 38 Lifts open 0 of 4 Primary surface</p><p>0 of 39 trails open</p>"
+        e = browse.read(sources["showdown"], page)
+        self.assertEqual(([0, 4], [0, 38]), (e["lifts"], e["trails"]))
 
 
 if __name__ == "__main__":

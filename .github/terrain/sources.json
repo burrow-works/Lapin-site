@@ -35,7 +35,7 @@
   "url": "https://www.alyeskaresort.com/mountain-report-winter/",
   "start": "LIFT STATUS REPORT AND HOURS",
   "end": "For updates on all trails",
-  "row": "\\|\\s*([^|●\\d][^|●]*?(?:\\s*\\|\\s*[^|●\\d][^|●]*?)?)\\s*\\|\\s*●\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+  "row": "\\|\\s*([^|●\\d][^|●]*?(?:\\s*\\|\\s*[^|●\\d][^|●]*?)?)\\s*\\|\\s*●\\s*(?:\\|\\s*)?(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
   "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026. A name may span two cells (GLACIER BOWL | EXPRESS)."
  },
  "arapahoe-basin": {
@@ -272,16 +272,6 @@
  "granite-peak": {
   "kind": "counts",
   "url": "https://www.skigranitepeak.com/mountain-info/mountain-report"
- },
- "great-divide-ski-area": {
-  "kind": "counts",
-  "browser": true,
-  "hours": [
-   8,
-   17
-  ],
-  "url": "https://www.skigd.com/weather-and-conditions",
-  "note": "Drawn by script ('Lifts 3/6 Trails 2/100'): read by browse.py in headless Chromium, Dec 2026."
  },
  "greek-peak": {
   "kind": "rows",
@@ -533,7 +523,8 @@
    17
   ],
   "url": "https://www.showdownmontana.com/snow-report",
-  "note": "Drawn by script ('LIFTS OPEN 0 of 4'): read by browse.py in headless Chromium, Dec 2026."
+  "note": "Drawn by script ('LIFTS OPEN 0 of 4'): read by browse.py in headless Chromium, Dec 2026.",
+  "style": 2
  },
  "sierra-at-tahoe": {
   "kind": "counts",
