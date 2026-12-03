@@ -85,6 +85,15 @@ class Rows(unittest.TestCase):
         collect.get = lambda url: page
         self.assertEqual([1, 3], collect.alta({"url": "u"})["lifts"])
 
+    def test_trails_list_and_open_count(self):
+        page = "<td>Coy Dog</td><td>Blue</td><td>Closed</td><td>MG</td><td>Glades</td><td>Black</td><td>Open</td><td>x</td>"
+        collect.get = lambda url: page
+        out = collect.rows({"url": "u", "start": r"\|", "what": "trails",
+                            "row": r"\|\s*([^|]+?)\s*\|\s*(?:Green|Blue|Black)\s*\|\s*(Open|Closed)(?=\s*\|)"})
+        self.assertEqual([1, 2], out["trails"])
+        collect.get = lambda url: "<b>Runs Open</b> <b>0</b> <b>Lifts Open</b> <b>2</b>"
+        self.assertEqual([2, 9], collect.open_lifts({"url": "u", "lifts_total": 9, "pattern": r"Lifts Open\s*(\d+)"})["lifts"])
+
     def test_more_count_styles(self):
         self.assertEqual(([1, 6], [59, 95]), collect.read_counts("Lifts 1 /6 Trails 59 /95 Groomed 20 /95"))
         self.assertEqual(([0, 4], [0, 53]), collect.read_counts('0" BASE SNOW 0/53 TRAILS 0/4 LIFTS SNOW REPORT'))

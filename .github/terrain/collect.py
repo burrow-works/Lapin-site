@@ -185,7 +185,10 @@ def open_lifts(src):
     page = get(src["url"])
     page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    m = re.search(r"\b(\d+)\s+open\s+lifts\b", text, re.I) or re.search(r"\b(\d+)\s+lifts\s+open\b", text, re.I)
+    # A page whose labels come before their numbers ("Runs Open 0 Lifts Open 2", Chestnut) gives its own `pattern`:
+    # read loosely, "0 Lifts Open" there would take the runs' number.
+    m = (re.search(src["pattern"], text, re.I) if src.get("pattern") else
+         re.search(r"\b(\d+)\s+open\s+lifts\b", text, re.I) or re.search(r"\b(\d+)\s+lifts\s+open\b", text, re.I))
     total = int(src["lifts_total"])
     if not m or int(m.group(1)) > total:
         raise ValueError("no open-lift count on the page")
@@ -208,11 +211,16 @@ def rows(src):
         raise ValueError("no lift list on the page")
     e = re.search(src["end"], text[s.end():], re.I) if src.get("end") else None
     seg = text[s.end(): s.end() + e.start()] if e else text[s.end():]
+    if not seg.lstrip().startswith("|"):
+        seg = " | " + seg          # the start pattern may have taken the first row's separator
     found = [(n.strip(), st.strip()) for n, st in re.findall(src["row"], seg, re.I)]
-    if len(found) < 2 or len(found) > 60:
+    if len(found) < 2 or len(found) > (200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
+    # "what": "trails" for a page that lists runs, not lifts (West Mountain).
+    if src.get("what") == "trails":
+        return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
     return dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
 
 

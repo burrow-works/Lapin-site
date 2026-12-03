@@ -17,6 +17,13 @@
   ],
   "kind": "mtnpowder"
  },
+ "arctic-valley": {
+  "kind": "rows",
+  "url": "https://arcticvalley.org/conditions/",
+  "start": "Lift Status",
+  "end": "Grooming Report",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A)\\b"
+ },
  "attitash": {
   "kind": "vail",
   "url": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -68,11 +75,25 @@
   "kind": "counts",
   "url": "https://bryceresort.com/mountain-info/conditions"
  },
+ "buffalo-ski-club": {
+  "kind": "rows",
+  "url": "https://www.buffaloskicenter.com/trail-conditions/",
+  "start": "\\| Lifts \\|",
+  "end": "Area \\(",
+  "row": "\\|\\s*(?:Chair Lift|Conveyor|Handle Tow|T-Bar|Rope Tow|Surface Lift)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(open|closed|on hold)(?=\\s*\\|)"
+ },
  "cannon": {
   "kind": "open_lifts",
   "url": "https://www.cannonmt.com/mountain-report",
   "lifts_total": 10,
   "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026."
+ },
+ "chestnut-mountain": {
+  "kind": "open_lifts",
+  "url": "https://www.chestnutmtn.com/",
+  "lifts_total": 9,
+  "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026.",
+  "pattern": "Lifts Open\\s*(\\d+)"
  },
  "china-peak": {
   "kind": "rows",
@@ -147,6 +168,12 @@
  "hidden-valley-pa": {
   "kind": "vail",
   "url": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "hudson-bay-mountain": {
+  "kind": "rows",
+  "url": "https://www.hudsonbaymountain.com/",
+  "start": "\\|",
+  "row": "\\|\\s*([^|]*?(?:T-Bar|Chair Lift|Chair|Carpet Lift|Rope Tow))\\s*\\|\\s*(OPEN|CLOSED|ON HOLD)\\s*\\|"
  },
  "hunter": {
   "kind": "vail",
@@ -344,13 +371,32 @@
   ],
   "kind": "mtnpowder"
  },
+ "trollhaugen": {
+  "kind": "rows",
+  "url": "https://trollhaugen.com/snow-report/",
+  "start": "LIFT STATUS",
+  "end": "TRAIL STATUS",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)\\b"
+ },
  "vail": {
   "kind": "vail",
   "url": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "west-mountain": {
+  "kind": "rows",
+  "what": "trails",
+  "url": "https://westmountain.com/trail-conditions/",
+  "start": "\\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(?:Green|Blue|Black|Double Black|Terrain Park|Park)\\s*\\|\\s*(Open|Closed)(?=\\s*\\|)"
+ },
  "whistler": {
   "kind": "vail",
   "url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "white-pass": {
+  "kind": "counts",
+  "url": "https://skiwhitepass.com/fragments/conditions-snapshot",
+  "note": "The report page loads this fragment; tried Dec 2026, drop it if it never reads."
  },
  "whitetail": {
   "kind": "vail",
