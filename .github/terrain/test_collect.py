@@ -79,6 +79,28 @@ class Rows(unittest.TestCase):
         self.assertEqual([2, 3], out["lifts"])
         self.assertEqual(["Olympic Express Quad", "Magic Carpet"], out["openLifts"])
 
+    def test_raw_html_and_names_over_two_cells(self):
+        # Le Relais, cut down: the day status is only a class name.
+        page = ('<table class="align-middle lifts-list"><tr><th>Remontées</th></tr>'
+                '<tr><td class="lift-number"><span>A</span></td><td>Tapis bout&rsquo;chou</td>\n'
+                '  <td align="center"><span class="element-status open"></span></td><td><span class="element-status close"></span></td></tr>'
+                '<tr><td class="lift-number"><span>B</span></td><td>Téléski simple</td>'
+                '<td align="center"><span class="element-status close"></span></td></tr></table><table><td>Piste</td></table>')
+        collect.get = lambda url: page
+        out = collect.rows({"url": "u", "raw": True, "start": 'class="align-middle lifts-list"', "end": "</table>",
+                            "row": r'<td>([^<]+)</td>\s*<td[^>]*>\s*<span class="element-status (\w+)', "open": "open"})
+        self.assertEqual([1, 2], out["lifts"])
+        self.assertEqual(["Tapis bout’chou"], out["openLifts"])
+        # Saint-Bruno: "A | Télésiège triple | Ouvert", in French, in two tables.
+        collect.get = lambda url: ("<h3>Remontées</h3><td>A</td><td>Télésiège triple</td><td>Ouvert</td>"
+                                   "<td>1 – Piste 10</td><td>Tapis de remontée</td><td>Fermé</td><h3>Pistes</h3>"
+                                   "<td>12</td><td>La Passe</td><td>Facile</td><td>Fermé</td>"
+                                   "<h3>Remontées</h3><td>D</td><td>Télésiège triple</td><td>Fermé</td><p>Adresse</p>")
+        out = collect.rows({"url": "u", "start": r"\| Remontées \|", "open": "ouverte?|en attente",
+                            "row": r"\|\s*([^|]+?\s*\|\s*(?:Télésiège|Téléski|Tapis)[^|]*?)\s*\|\s*(Ouvert|Fermé|En attente)(?=\s*\|)"})
+        self.assertEqual([1, 3], out["lifts"])
+        self.assertEqual(["A Télésiège triple"], out["openLifts"])
+
     def test_alta(self):
         page = ('x"liftStatus":{"lifts":[{"id":2,"name":"Sunnyside","open":true},{"id":5,"name":"Collins","open":false},'
                 '{"id":7,"name":"Wildcat","open":false}],"x":1} y')

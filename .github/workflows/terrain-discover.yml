@@ -7,7 +7,7 @@ on:
         required: false
         default: ""
       step:
-        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets"
+        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets, 8 = try the readers named in states (ids), nothing pushed"
         required: false
         default: "1"
 permissions:
@@ -53,3 +53,8 @@ jobs:
           git add -A
           git commit -qm "Indy status pages saved $(date -u +%FT%RZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-indy
+      - name: Step 8, read the given sources.json entries now and print them (nothing is pushed)
+        if: ${{ inputs.step == '8' }}
+        env:
+          IDS: ${{ inputs.states }}
+        run: python3 .github/terrain/try_sources.py "$IDS"

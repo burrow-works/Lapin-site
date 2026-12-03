@@ -88,6 +88,17 @@
   "lifts_total": 10,
   "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026."
  },
+ "cataloochee": {
+  "kind": "rows",
+  "url": "https://cataloochee.com/the-mountain/snow-report/",
+  "start": "\\| LIFTS \\| Lift \\| Status",
+  "end": "Links \\| Slope Passes",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)"
+ },
+ "catamount": {
+  "kind": "counts",
+  "url": "https://catamountski.com/lift-status"
+ },
  "chestnut-mountain": {
   "kind": "open_lifts",
   "url": "https://www.chestnutmtn.com/",
@@ -101,6 +112,13 @@
   "start": "S = SCHEDULED",
   "end": "LEARN MORE",
   "row": "\\|\\s*((?:Chair \\w+|\\w+ Carpet)):\\s*\\|\\s*(OPEN|CLOSED|SCHEDULED)\\b"
+ },
+ "coffee-mill": {
+  "kind": "rows",
+  "url": "https://coffeemillskiarea.com/pages/mountain-report-lift-status",
+  "start": "\\| LIFTS \\| STATUS \\| VERTICAL",
+  "end": "\\| TRAILS \\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET"
  },
  "cranmore": {
   "kind": "counts",
@@ -203,6 +221,16 @@
   "lifts_total": 13,
   "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026."
  },
+ "le-relais": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.skirelais.com/hiver/pistes-conditions-de-neige/",
+  "start": "class=\"align-middle lifts-list\"",
+  "end": "</table>",
+  "row": "<td>([^<]+)</td>\\s*<td[^>]*>\\s*<span class=\"element-status (\\w+)",
+  "open": "open|ouvert|hold",
+  "note": "The lift table gives each lift's day status as a class name (close or open); the night column is not read."
+ },
  "liberty": {
   "kind": "vail",
   "url": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -228,6 +256,15 @@
  "monarch": {
   "kind": "counts",
   "url": "https://skimonarch.com/conditions/"
+ },
+ "montana-snowbowl": {
+  "kind": "rows",
+  "url": "https://www.montanasnowbowl.com/trails-report/index.php",
+  "start": "\\| Lifts \\| Lift \\| Status",
+  "end": "Trails by Location",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*((?:Open|Closed|On Hold|Hold)[^|]*?)(?=\\s*\\|)",
+  "open": "(?:open|on hold|hold).*",
+  "note": "The lift report the snow report page shows in a frame."
  },
  "mount-snow": {
   "kind": "vail",
@@ -271,6 +308,13 @@
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/pm/printablereports"
  },
+ "saskadena-six": {
+  "kind": "rows",
+  "url": "https://www.saskadenasix.com/winter/conditions",
+  "start": "\\| Lifts \\|(?=\\s*[^|]+\\|\\s*(?:Open|Closed|On Hold)\\b)",
+  "end": "(?<=\\| )Trails \\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)"
+ },
  "seven-springs": {
   "kind": "vail",
   "url": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -286,6 +330,14 @@
  "ski-martock": {
   "kind": "counts",
   "url": "https://www.martock.com/mountain/conditions/"
+ },
+ "ski-saint-bruno": {
+  "kind": "rows",
+  "url": "https://skisaintbruno.ca/conditions-de-glisse/",
+  "start": "\\| Remontées \\|",
+  "row": "\\|\\s*([^|]+?\\s*\\|\\s*(?:Télésiège|Téléski|Tapis|Fil|Remontée)[^|]*?)\\s*\\|\\s*(Ouvert|Ouverte|Fermé|Fermée|En attente)(?=\\s*\\|)",
+  "open": "ouverte?|en attente",
+  "note": "French: Ouvert = open, Fermé = closed, En attente = on hold. Two lift tables (A to C and the carpets, then D)."
  },
  "snow-creek": {
   "kind": "vail",
