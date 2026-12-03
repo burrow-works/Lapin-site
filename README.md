@@ -24,3 +24,14 @@ Corduroy), served by GitHub Pages from `main`.
   ridge hides it), from `tools/render_views.py` in the app repo. The app downloads a resort's pair the first time its
   3D view or a 3D replay there opens, then keeps it. Added in batches as the renders finish; a resort without a pair
   yet simply shows no view.
+
+## Lift status (open lifts today)
+
+- `.github/terrain/collect.py`, run by `terrain-status.yml` every 30 minutes, November to April, reads each resort in
+  `.github/terrain/sources.json` from its own published status and writes `status.json` to the `terrain` branch, which
+  the app reads (Best bets uses the share of lifts turning). `browse.py`, run by `terrain-browser.yml` hourly, reads the
+  pages built by script in headless Chromium, only in each resort's lift hours, and saves its readings on the
+  `terrain-browser` branch; `collect.py` carries the last one. Both run on GitHub's free Actions time (public repo).
+- **Before each season (late October):** GitHub turns off scheduled workflows in a public repo after 60 days with no
+  activity, and these stop pushing from May to October. Check under Actions that terrain-status and terrain-browser
+  are enabled (re-enable them if not), or start each once by hand.
