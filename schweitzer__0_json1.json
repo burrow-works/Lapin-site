@@ -1,0 +1,202 @@
+{
+  "resortIds": [168],
+  "bearerToken": "KfmBnMqN4SP3Y4A3Qfy0achT8VGoWOfQtyRm7jwgQFE",
+  "themeName": "schweitzer",
+  "colors": {
+    "loadingColor": "#0ed772"
+  },
+  "webfontloaderConfig": {
+    "typekit": {
+      "id": "hpa4ijc"
+    },
+    "custom": {
+      "families": ["Duplicate Sans"],
+      "urls": ["/src/assets/fonts/DuplicateSans-Bold.ttf", "/src/assets/fonts/DuplicateSans-Medium.ttf"]
+    }
+  },
+  "utilityFont": "proxima-nova, sans-serif",
+  "brandFont": "Duplicate Sans, sans-serif",
+  "loadingFont": "Duplicate Sans, sans-serif",
+  "altFont": "proxima-nova, sans-serif",
+  "brandFontWeights": {
+    "thick": "900",
+    "regular": "700"
+  },
+  "utilityFontWeights": {
+    "extraThick": "800",
+    "thick": "700",
+    "medium": "500",
+    "regular": "400"
+  },
+  "addMarginTop": true,
+  "contentBlocks": [
+    {
+      "_type": "mainTitle",
+      "title": "Mountain Report"
+    },
+    {
+      "_type": "header",
+      "isSticky": true,
+      "useSecondaryCTAColors": true,
+      "anchors": [{ "_type": "weather" }, { "_type": "liftTrailsTabs" }, { "_type": "activitiesTabs" }, { "_type": "maps" }]
+    },
+    {
+      "_type": "weather",
+      "_id": "weather-and-conditions",
+      "title": "Weather",
+      "stormAlertBanner": false,
+      "tabs": [
+        { "key": "zero", "isDefault": true },
+        { "key": "two" }
+      ],
+      "weatherCard": {
+        "items": [
+          { "type": "tempHighLow", "label": "H", "secondLabel": "L" },
+          { "type": "wind", "label": "Wind" }
+        ]
+      },
+      "snowfallCard": {
+        "label": "Base",
+        "hideSummit12Hour": true,
+        "items": [
+          { "type": "baseConditions", "label": "Conditions" },
+          { "type": "seasonTotal", "label": "Season Total" },
+          { "type": "last12Hour", "label": "Last 12 Hour" },
+          { "type": "last24Hour", "label": "Last 24 Hour" },
+          { "type": "last48Hour", "label": "Last 48 Hour" }
+        ]
+      },
+      "forecastCard": {
+        "items": [
+          { "type": "forecastTempHighLow", "label": "H", "secondLabel": "L" },
+          { "type": "forecastWind", "label": "Wind" },
+          { "type": "forecastSkies", "label": "Skies" }
+        ]
+      },
+      "forecastTitleSource": "zero",
+      "details": false,
+      "snowFallBannerSource": "zero",
+      "renderSnowfallBannerCondensedVariant": true,
+      "renderSnowfallBanner": false,
+      "renderStats": true,
+      "displayStats": {
+        "zero": {
+          "rows": [
+            {
+              "liftsOpenPerTotal": "Lifts Spinning",
+              "trailsGroomedPerTotal": "Groomed Runs",
+              "trailsOpenPerTotal": "Open Trails",
+              "terrainOpenPerTotal": "Acres of Open Terrain"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_type": "promo",
+      "image": "dataFeedPromo"
+    },
+    {
+      "_type": "dailyMessage",
+      "useSecondaryCTAColors": true,
+      "dailyMessage": {
+        "title": "Daily Message",
+        "endPoint": "Report"
+      },
+      "usefulLinks": {
+        "title": "More Resources",
+        "links": "dataFeedUsefulLinks"
+      }
+    },
+    {
+      "_type": "parking",
+      "title": "Parking Status",
+      "link": "dataFeed"
+    },
+    {
+      "_type": "liftTrailsTabs",
+      "_id": "lift-and-trail-status",
+      "title": "Lifts & Trails",
+      "allTabsLabel": "All Lifts/Trails"
+    },
+    {
+      "_type": "lifts",
+      "title": "Lifts",
+      "options": {
+        "showClosedToggleDefaultValue": false
+      }
+    },
+    {
+      "_type": "trailsWidget",
+      "title": "Trails",
+      "options": {
+        "openEndpoint": "TotalOpenTrails",
+        "totalEndpoint": "TotalTrails",
+        "showClosedToggleDefaultValue": true,
+        "showLegendToggleDefaultValue": true,
+        "showUphillToggleDefaultValue": false,
+        "showUphillToggle": false,
+        "showLegendOnLoad": true,
+        "showSort": true
+      },
+      "trailFeatureMappings": {
+        "SnowMaking": "Snowmaking",
+        "Snowmaking Tonight": "Snowmaking Tonight",
+        "Overnight": "Overnight",
+        "Nighttime": "Nighttime",
+        "Groomers Choice": "Groomers Choice",
+        "Grooming": "Grooming",
+        "Grooming 1st Shift": "Grooming 1st Shift",
+        "Grooming 2nd Shift": "Grooming 2nd Shift",
+        "Grooming Tonight": "Grooming Tonight",
+        "Grooming Top": "Grooming Top",
+        "Grooming Bottom": "Grooming Bottom",
+        "Grooming Nightly": "Grooming Overnight",
+        "Groomed with Tracks Set": "Groomed with Tracks Set",
+        "NightSkiing": "Night Skiing",
+        "Moguls": "Moguls",
+        "Moguls Top": "Moguls Top",
+        "Moguls Bottom": "Moguls Bottom",
+        "Glades": "Glades",
+        "Touring": "Touring",
+        "Nordic": "Nordic",
+        "TerrainParkOnRun": "Terrain Park",
+        "RunOfTheDay": "Run of the Day"
+      },
+      "sortOptionsLabelMappings": {
+        "Alphabetical (A-Z)": "Alphabetical (A-Z)",
+        "Alphabetical (Z-A)": "Alphabetical (Z-A)",
+        "Easiest-Difficult": "Easiest-Difficult",
+        "Difficult-Easiest": "Difficult-Easiest",
+        "Grooming Only": "Grooming Only",
+        "Night Session Only": "Night Skiing Only",
+        "Snow Making Only": "Snowmaking Only",
+        "Snowmaking Tonight": "Snowmaking Tonight",
+        "Snowmaking Overnight": "Snowmaking Overnight",
+        "Snowmaking Nighttime": "Snowmaking Nighttime"
+      }
+    },
+    {
+      "_type": "activitiesTabs",
+      "_id": "activity-status",
+      "title": "Activities",
+      "allTabsLabel": "All Activities",
+      "categorizedActivitiesSwitchOn": true
+    },
+    {
+      "_type": "activities",
+      "title": "Activities",
+      "_comment": "Make sure to have the same boolean value for categorizedActivitiesSwitchOn in the activitiesTab content block",
+      "categorizedActivitiesSwitchOn": true,
+      "link": "dataFeed"
+    },
+    {
+      "_type": "maps",
+      "_id": "maps",
+      "extraMarginTop": true,
+      "title": "Resort Maps",
+      "link": "dataFeed",
+      "maps": "dataFeed"
+    }
+  ]
+}

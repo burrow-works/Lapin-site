@@ -1,0 +1,202 @@
+{
+  "data" : {
+    "settings" : {
+      "botName" : "Jackson Hole - ACTIVE",
+      "welcomeTitle" : "Hey there!",
+      "welcomeSubtitle" : "Ready to start a journey with our chatbot?",
+      "widgetName" : "Plan Your Dream Trip",
+      "logo" : "https://bots.getskitickets.com/api/file/1789489536888-logo.webp",
+      "color" : "#a41e23",
+      "isLoginNameInputEnabled" : false,
+      "isLoginEmailInputEnabled" : false,
+      "isBackgroundBlurred" : true,
+      "isComposerInputEnabled" : true,
+      "voiceChatAvailable" : false,
+      "dictationAvailable" : false,
+      "isDesign3Enabled" : true,
+      "weather" : {
+        "enabled" : false,
+        "source" : "DIRECT_FEED",
+        "season" : "WINTER",
+        "base" : {
+          "lat" : 43.5875,
+          "lng" : -110.8279,
+          "elevationFt" : 6311.0
+        },
+        "summit" : {
+          "lat" : 43.5969,
+          "lng" : -110.8716,
+          "elevationFt" : 10449.0
+        },
+        "directFeed" : null
+      },
+      "gsbAppearance" : {
+        "embedSearch" : {
+          "borderRadius" : 2,
+          "borderThickness" : 1.5,
+          "width" : "fixed"
+        },
+        "searchButton" : {
+          "size" : 44,
+          "shape" : "square",
+          "background" : "transparent",
+          "iconWeight" : "thin",
+          "label" : ""
+        },
+        "backgroundImage" : null,
+        "bgTextMode" : null,
+        "launcher" : {
+          "bubbleStyle" : "traditional",
+          "ctaText" : "Need help?",
+          "slideInLabel" : "HELP",
+          "statusPillFeatures" : {
+            "liveAgent" : false,
+            "weather" : false,
+            "needHelpCta" : true
+          },
+          "autoHideOnScroll" : false,
+          "mobileSlideIn" : false,
+          "cornerRadius" : 2,
+          "launcherScale" : 1.0,
+          "customIconUrl" : null,
+          "customIconSize" : 56
+        },
+        "panel" : {
+          "panelStyle" : "full",
+          "sideDistance" : 24
+        },
+        "typography" : {
+          "bodyFont" : "DM Sans",
+          "displayFont" : "DM Serif Text",
+          "textScale" : 0.99,
+          "displayScale" : 1.0,
+          "bodyFontCategory" : "ss",
+          "displayFontCategory" : "se",
+          "bodyFontWeights" : [ 400, 600, 700 ],
+          "displayFontWeights" : [ 400 ]
+        },
+        "animationStyle" : "scale",
+        "typingIndicator" : "dots",
+        "messageStyle" : "classic",
+        "effectMode" : "radiate",
+        "effectIntensity" : 65,
+        "snowfall" : {
+          "enabled" : true,
+          "style" : "crystalline",
+          "intensity" : 90,
+          "showOnMobile" : true,
+          "pauseWhenIdle" : true
+        }
+      },
+      "chatHistoryLevel" : "LOCAL_STORAGE",
+      "startButton" : "Start",
+      "nameInputPlaceholder" : "Your name",
+      "nameInputError" : "Username can only contain letters, spaces, and hyphens",
+      "emailInputPlaceholder" : "Your email",
+      "emailInputError" : "Email is not valid",
+      "emailInputEmptyError" : "Email should not be blank",
+      "startLabel" : "Jump into the chat by entering your info",
+      "inputPlaceholder" : "Ask me anything!",
+      "searchBarPlaceholder" : "Ask us anything!",
+      "isRtl" : false,
+      "hasPersistentMenu" : true,
+      "endConversation" : {
+        "title" : "End conversation",
+        "subtitle" : "We won't be able to send you messages anymore."
+      },
+      "rating" : {
+        "title" : "How would  you rate the conversation?",
+        "commentInputPlaceholder" : "Type comment here"
+      },
+      "widgetActions" : {
+        "maximizeWidgetTitle" : "Maximize widget",
+        "minimizeWidgetTitle" : "Minimize widget",
+        "soundOnTitle" : "Sound on",
+        "soundOffTitle" : "Sound off",
+        "endConversationTitle" : "End conversation"
+      },
+      "unreadMessagesTitle" : "Unread messages",
+      "failMessageSendTitle" : "Message failed to send. Do you want to try again?",
+      "promptButtons" : {
+        "endTitle" : "End",
+        "cancelTitle" : "Cancel",
+        "sendTitle" : "Send",
+        "tryAgainTitle" : "Try again"
+      },
+      "widgetSettings" : {
+        "doEnableSoundNotifications" : true,
+        "doShowPopupMessagePreview" : false,
+        "doAskForRating" : false,
+        "doEnableAttachments" : true,
+        "doEnableVoiceChat" : false
+      },
+      "statusesLabels" : {
+        "agentJoined" : "Agent joined the conversation",
+        "agentLeft" : "Agent left the conversation",
+        "userEnded" : "You ended the conversation",
+        "sessionExpired" : "Session expired"
+      },
+      "hero" : {
+        "source" : "WEBCAM",
+        "webcams" : [ {
+          "url" : "https://cams.jacksonhole.com/webcam/codybowl.jpg",
+          "title" : "Cody Bowl",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "image",
+          "kindOverride" : null,
+          "poster" : null
+        }, {
+          "url" : "https://cams.jacksonhole.com/webcam/gondi_bottom.jpg",
+          "title" : "Base of Bridger Gondola",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "image",
+          "kindOverride" : null,
+          "poster" : null
+        }, {
+          "url" : "https://cams.jacksonhole.com/webcam/SouthHoback.jpg",
+          "title" : "Mountain View",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "image",
+          "kindOverride" : null,
+          "poster" : null
+        } ],
+        "featuredImages" : [ ]
+      },
+      "chatHeaderColor" : "#ffffff",
+      "logoMaxHeight" : 44,
+      "avatar" : {
+        "kind" : "IMAGE",
+        "url" : "https://bots.getskitickets.com/api/file/1789489536888-logo.webp"
+      },
+      "avatarShape" : "circle",
+      "avatarSize" : "medium",
+      "welcomeMessage" : "Welcome to Jackson Hole. I’m an AI assistant here to help. What can I answer for you?",
+      "liveAgentAvailable" : false,
+      "recentUpdateSource" : "classic_flow",
+      "recentUpdateLabel" : "Welcome to The Big One"
+    },
+    "conversationStarters" : {
+      "enabled" : false,
+      "conversationStarters" : [ {
+        "text" : "Help me plan my Jackson Hole trip",
+        "position" : 0
+      }, {
+        "text" : "How can I save on my trip?",
+        "position" : 1
+      }, {
+        "text" : "What lift ticket or season pass should I buy?",
+        "position" : 2
+      } ]
+    },
+    "greetingMessagePopupSettings" : {
+      "popupLogoUrl" : "https://bots.getskitickets.com/api/file/1731946036244-jh-chatbot.svg",
+      "popupLogoSize" : 60,
+      "alignment" : "RIGHT",
+      "bottomSpacing" : 32,
+      "sideSpacing" : 13
+    }
+  }
+}
