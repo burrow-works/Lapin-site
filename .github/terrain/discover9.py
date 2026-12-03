@@ -39,7 +39,11 @@ URLS = [
     "https://www.highlandsharborsprings.com/mountain-report",
     "https://www.bigskyresort.com/current-conditions",
     "https://middleburysnowbowl.com/conditions/feed/",
+    # Second run: the two Boyne reports added to sources.json, to see their lift icons
+    "https://globalconditionsfeed.azurewebsites.net/bm/printablereports",
+    "https://globalconditionsfeed.azurewebsites.net/br/printablereports",
 ]
+SCAN_FEEDS = False          # the first run listed them (feeds.txt there); nothing new on mtnpowder
 BOYNE = "bm bh hi hs hh br bri bs bsr bsk cy cyp cm ss sq snq sum ts gb gv".split()
 
 
@@ -61,6 +65,8 @@ def main(out):
         index.append(row)
     json.dump(index, open(os.path.join(out, "index.json"), "w"), indent=1)
 
+    if not SCAN_FEEDS:
+        return
     lines = []
     probe = "https://www.mtnpowder.com/feed?resortId=1"
     if allowed(probe):
