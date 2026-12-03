@@ -1,0 +1,54 @@
+name: terrain-browser
+# Lapin: lift status pages that only a browser can read (see .github/terrain/browse.py). Once an hour, November to
+# April; each resort is opened only in its own lift hours (local time), so most hours start nothing. Readings go to
+# the `terrain-browser` branch as one commit replaced each run; terrain-status (every 30 minutes) carries the last
+# reading, with the time it was made, into status.json. GitHub may start a scheduled run late or skip one when busy.
+on:
+  schedule:
+    - cron: "23 * * 1-4,11,12 *"
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Read these sources.json ids now, whatever the hour (comma-separated); empty = the ones in their lift hours"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: terrain-browser
+  cancel-in-progress: false
+jobs:
+  browse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Anything in its lift hours?
+        id: due
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          n=$(python3 .github/terrain/browse.py --due)
+          echo "$n in their lift hours"
+          if [ "$n" = "0" ] && [ -z "$IDS" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Read them in headless Chromium
+        if: steps.due.outputs.go == 'yes'
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          pip install -q playwright==1.49.1
+          python3 -m playwright install --with-deps chromium > /dev/null
+          if [ -n "$IDS" ]; then python3 .github/terrain/browse.py out "$IDS"; else python3 .github/terrain/browse.py out; fi
+      - name: Publish to the terrain-browser branch (one commit, replaced each run)
+        if: steps.due.outputs.go == 'yes'
+        run: |
+          cd out
+          git init -q -b terrain-browser
+          git config user.name "lapin-terrain"
+          git config user.email "lapin-terrain@users.noreply.github.com"
+          git add browser.json
+          git commit -qm "Browser readings $(date -u +%FT%RZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" terrain-browser

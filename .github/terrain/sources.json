@@ -25,6 +25,19 @@
   "kind": "alta",
   "url": "https://www.alta.com/lift-terrain-status"
  },
+ "alyeska": {
+  "kind": "rows",
+  "browser": true,
+  "hours": [
+   8,
+   18
+  ],
+  "url": "https://www.alyeskaresort.com/mountain-report-winter/",
+  "start": "LIFT STATUS REPORT AND HOURS",
+  "end": "For updates on all trails",
+  "row": "\\|\\s*([^|●\\d][^|●]*?(?:\\s*\\|\\s*[^|●\\d][^|●]*?)?)\\s*\\|\\s*●\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+  "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026. A name may span two cells (GLACIER BOWL | EXPRESS)."
+ },
  "arapahoe-basin": {
   "ids": [
    93
@@ -37,6 +50,20 @@
   "start": "Lift Status",
   "end": "Grooming Report",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A)\\b"
+ },
+ "aspen-mountain": {
+  "kind": "json",
+  "url": "https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=AspenMountain&areas=&isSummer=False",
+  "list": "liftStatuses.*",
+  "name": "liftName",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
+ "aspen-snowmass": {
+  "kind": "json",
+  "url": "https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=Snowmass&areas=&isSummer=False",
+  "list": "liftStatuses.*",
+  "name": "liftName",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
  "attitash": {
   "kind": "vail",
@@ -66,6 +93,13 @@
  "big-boulder": {
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "big-sky": {
+  "kind": "json",
+  "url": "https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
  "bittersweet": {
   "kind": "rows",
@@ -100,6 +134,13 @@
   "kind": "counts",
   "url": "https://bridgerbowl.com"
  },
+ "brighton": {
+  "kind": "json",
+  "url": "https://www.brightonresort.com/api/reportpal?resortName=br&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
  "bromley": {
   "kind": "counts",
   "url": "https://bromley.com/snow-report"
@@ -131,6 +172,16 @@
   "start": "\\| LIFTS \\| Lift \\| Status",
   "end": "Links \\| Slope Passes",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)"
+ },
+ "cherry-peak": {
+  "kind": "counts",
+  "browser": true,
+  "hours": [
+   9,
+   22
+  ],
+  "url": "https://www.skicpr.com/ski-report",
+  "note": "Wix page drawn by script ('LIFTS OPEN 3 of 4'): read by browse.py in headless Chromium, Dec 2026."
  },
  "chestnut-mountain": {
   "kind": "open_lifts",
@@ -171,11 +222,31 @@
   ],
   "kind": "mtnpowder"
  },
+ "cypress": {
+  "kind": "json",
+  "url": "https://www.cypressmountain.com/api/reportpal?resortName=cy&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
  "deer-valley": {
   "ids": [
    49
   ],
   "kind": "mtnpowder"
+ },
+ "dodge-ridge": {
+  "kind": "rows",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://dodgeridge.com/lift-status/",
+  "start": "CURRENT LIFT OPERATIONAL STATUS",
+  "end": "CURRENT TRAIL OPERATIONAL STATUS",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|\\s*Type)",
+  "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026."
  },
  "donner-ski-ranch": {
   "kind": "counts",
@@ -201,6 +272,16 @@
  "granite-peak": {
   "kind": "counts",
   "url": "https://www.skigranitepeak.com/mountain-info/mountain-report"
+ },
+ "great-divide-ski-area": {
+  "kind": "counts",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://www.skigd.com/weather-and-conditions",
+  "note": "Drawn by script ('Lifts 3/6 Trails 2/100'): read by browse.py in headless Chromium, Dec 2026."
  },
  "greek-peak": {
   "kind": "rows",
@@ -246,6 +327,13 @@
  "jack-frost": {
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "jackson-hole": {
+  "kind": "json",
+  "url": "https://jacksonhole-prod.zaneray.com/api/all.json",
+  "list": "lifts.*",
+  "status": "openingStatus",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026. FORECAST = expected to open today, not open yet."
  },
  "june": {
   "ids": [
@@ -412,6 +500,13 @@
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/pm/printablereports"
  },
+ "powder-mountain": {
+  "kind": "json",
+  "url": "https://powdermountain.com/api/conditions",
+  "list": "status.sectorsData.*.lifts.*",
+  "status": "openingStatus",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
  "saskadena-six": {
   "kind": "rows",
   "url": "https://www.saskadenasix.com/winter/conditions",
@@ -419,9 +514,26 @@
   "end": "(?<=\\| )Trails \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)"
  },
+ "schweitzer": {
+  "kind": "mtnpowder",
+  "ids": [
+   168
+  ],
+  "note": "MtnPowder resort 168, the feed schweitzer.com's report loads, Dec 2026."
+ },
  "seven-springs": {
   "kind": "vail",
   "url": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "showdown": {
+  "kind": "counts",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://www.showdownmontana.com/snow-report",
+  "note": "Drawn by script ('LIFTS OPEN 0 of 4'): read by browse.py in headless Chromium, Dec 2026."
  },
  "sierra-at-tahoe": {
   "kind": "counts",
@@ -442,6 +554,12 @@
   "row": "\\|\\s*([^|]+?\\s*\\|\\s*(?:Télésiège|Téléski|Tapis|Fil|Remontée)[^|]*?)\\s*\\|\\s*(Ouvert|Ouverte|Fermé|Fermée|En attente)(?=\\s*\\|)",
   "open": "ouverte?|en attente",
   "note": "French: Ouvert = open, Fermé = closed, En attente = on hold. Two lift tables (A to C and the carpets, then D)."
+ },
+ "ski-santa-fe": {
+  "kind": "json",
+  "url": "https://www.skisantafe.com/api/lifts?limit=100",
+  "list": "docs.*",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
  "snow-creek": {
   "kind": "vail",
@@ -570,6 +688,14 @@
  "whitetail": {
   "kind": "vail",
   "url": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "whitewater": {
+  "kind": "json",
+  "url": "https://whitewatermountainresort.com/lifts-json/",
+  "list": "lifts.*",
+  "name": "@key",
+  "status": "key",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026. Keyed by lift (silver_king_lift)."
  },
  "wild-mountain": {
   "kind": "counts",
