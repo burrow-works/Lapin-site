@@ -121,6 +121,41 @@ class Rows(unittest.TestCase):
         self.assertEqual(([0, 4], [0, 53]), collect.read_counts('0" BASE SNOW 0/53 TRAILS 0/4 LIFTS SNOW REPORT'))
 
 
+class Rcr(unittest.TestCase):
+    SET = "if (parent.document.getElementById('{0}')) {{parent.document.getElementById('{0}').innerHTML= {1};}}"
+
+    def test_lift_elements_and_save_date(self):
+        page = "".join(self.SET.format(k, v) for k, v in [
+            ("liftOpenCountHeader", "'2'"),
+            ("snowReportTH_SnowreportLiftsSaveDate", '"APRIL 23, 2026 | 10:05am "'),
+            ("snowReportGoldStatus", '"GOLD CHAIR: OPEN | Closes at 4:00 pm "'),
+            ("snowReportJellyBeanStatus", '"JELLY BEAN SURFACE LIFT: <span style=\'x\'>ON HOLD</span> "'),
+            ("snowReportSilverStatus", '"SILVER CHAIR: CLOSED "'),
+            ("snowReportTubeParkStatus", '"TUBE: OPEN"'),
+            ("snowReportCrossCountryStatus", '"CLOSED"'),
+            ("snowReportFaceTamarackStatus", '"TAMARACK RIDGECLOSED "'),
+            ("snowReportRailParksStatusGroom", '" RAIL:  OPEN "')])
+        collect.get = lambda url: page
+        out = collect.rcr({"url": "u", "page": "p", "tz": -7})
+        self.assertEqual([2, 3], out["lifts"])
+        self.assertEqual(["Gold Chair", "Jelly Bean Surface Lift"], out["openLifts"])
+        self.assertEqual("2026-04-23T17:05:00Z", out["reported"])
+        self.assertEqual("p", out["url"])
+
+    def test_day_count_and_date_only(self):
+        page = (self.SET.format("resortLifts", "'<div class=\"element-label-lift\">Jour<div class=\"v\">3 / 9</div>"
+                                "</div><div class=\"element-label-lift\">Soir<div class=\"v\">0 / 5</div>'")
+                + self.SET.format("lastupdate", 'unescape("2026-11-11 9:38")'))
+        collect.get = lambda url: page
+        self.assertEqual([3, 9], collect.rcr({"url": "u", "tz": -5})["lifts"])
+        self.assertEqual("2026-11-11T14:38:00Z", collect.rcr({"url": "u", "tz": -5})["reported"])
+        now = dt.datetime(2026, 12, 3, 3, tzinfo=dt.timezone.utc)             # Dec 2, 8 pm Mountain
+        dated = lambda d: self.SET.format("snowReportTH_SnowreportLiftsSaveDate", f'"{d}  "')  # noqa: E731
+        self.assertEqual(now, collect.rcr_when(dated("Dec 2, 2026"), -7, now))
+        self.assertEqual(dt.datetime(2026, 12, 1, 23, tzinfo=dt.timezone.utc),
+                         collect.rcr_when(dated("Dec 1, 2026"), -7, now))
+
+
 class Mark(unittest.TestCase):
     def test_last_ran_is_carried(self):
         e = collect.mark({"lifts": [0, 8]}, {"day": "2026-12-01", "liftsPeak": 3, "lastRan": "2026-12-01"}, "2026-12-02")
