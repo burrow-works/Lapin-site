@@ -106,5 +106,5 @@ jobs:
         run: |
           pip install -q playwright==1.49.1
           python3 -m playwright install --with-deps chromium > /dev/null
-          python3 .github/terrain/browse.py try-out "$IDS"
+          BROWSE_DUMP=1 python3 .github/terrain/browse.py try-out "$IDS"
           python3 -c "import json; print(json.dumps(json.load(open('try-out/browser.json')), indent=1)[:6000])"

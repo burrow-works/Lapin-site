@@ -72,6 +72,26 @@ def read(src, page):
     return entry
 
 
+def dump(rid, src, page):
+    """To fix a reader: print the rendered page's text around where the reader looks (terrain-discover step 12)."""
+    import re
+    body = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    flat = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+    text = collect.boyne_text(page)
+    print(f"---- {rid}: {len(page)} bytes rendered")
+    m = re.search(src["start"], text, re.I) if src.get("start") else None
+    if m:
+        print(text[max(0, m.start() - 200):m.start() + 2500])
+    else:
+        if src.get("start"):
+            print("(start not found)")
+        for k, m in enumerate(re.finditer(r"lifts?|chairs?|trails?|runs?", flat, re.I)):
+            if k >= 15:
+                break
+            print("  ..." + flat[max(0, m.start() - 90):m.end() + 90])
+    print("----")
+
+
 async def read_all(ids, sources, prev):
     from playwright.async_api import async_playwright
     readings = dict(prev.get("readings") or {})
@@ -84,7 +104,10 @@ async def read_all(ids, sources, prev):
             try:
                 if not collect.allowed(src["url"]):
                     raise ValueError("robots.txt disallows")
-                entry = read(src, await render(browser, src["url"]))
+                page = await render(browser, src["url"])
+                if os.environ.get("BROWSE_DUMP"):
+                    dump(rid, src, page)
+                entry = read(src, page)
                 readings[rid] = entry
                 failing.pop(rid, None)
                 print(f"  {rid}: lifts {entry.get('lifts')} trails {entry.get('trails')}")
