@@ -302,6 +302,11 @@ def mark(entry, prev, day):
     return entry
 
 
+def failing_entry(prev, err, now):
+    """Since when a source has failed without a break (the app ignores this key; alert.py reads it)."""
+    return {"since": (prev or {}).get("since") or now.strftime("%Y-%m-%dT%H:%M:%SZ"), "error": err}
+
+
 def keep(entry, now):
     """A failed read keeps the last good one for a day and a half: real numbers only, not an empty feed."""
     if not entry or not any((entry.get(k) or [0, 0])[1] for k in ("lifts", "trails")):
@@ -317,9 +322,12 @@ def main(out_dir):
         if src["kind"] in ("mtnpowder", "boyne"):
             src["page"] = roster.get(rid, {}).get("website")
     try:
-        old = json.loads(get(OLD)).get("resorts", {})
+        old_file = json.loads(get(OLD))
     except Exception:
-        old = {}
+        old_file = {}
+    old = old_file.get("resorts", {})
+    old_failing = old_file.get("failing", {})
+    failing = {}
     resorts, ok, failed = {}, 0, []
     now_dt = dt.datetime.now(dt.timezone.utc)
     with cf.ThreadPoolExecutor(6) as ex:
@@ -331,12 +339,14 @@ def main(out_dir):
                 resorts[rid] = entry; ok += 1
             else:
                 failed.append(f"{rid} ({err})")
+                failing[rid] = failing_entry(old_failing.get(rid), err, now_dt)
                 if keep(old.get(rid), now_dt):
                     resorts[rid] = old[rid]          # last good reading, with its own time
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "status.json"), "w") as f:
-        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts, "failing": failing}, f,
+                  ensure_ascii=False, separators=(",", ":"))
     print(f"{ok}/{len(sources)} read; kept {len(resorts) - ok} older entries")
     for line in failed:
         print("  failed:", line)

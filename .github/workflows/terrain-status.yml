@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: terrain-status
   cancel-in-progress: false
@@ -33,3 +34,16 @@ jobs:
           git add status.json
           git commit -qm "Lift and trail status $(date -u +%FT%RZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" terrain
+      - name: Open or update an issue when readers keep failing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 .github/terrain/alert.py out/status.json > alert.md
+          open=$(gh issue list --label terrain-broken --state open --json number --jq '.[0].number')
+          if [ -s alert.md ]; then
+            gh label create terrain-broken --color d93f0b --description "Lift-status readers that keep failing" 2>/dev/null || true
+            if [ -n "$open" ]; then gh issue edit "$open" --body-file alert.md
+            else gh issue create --title "Lift-status readers failing" --label terrain-broken --body-file alert.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "All readers are working again."
+          fi

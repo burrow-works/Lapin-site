@@ -111,6 +111,19 @@ class Mark(unittest.TestCase):
         self.assertEqual("2026-12-02", e["lastRan"])
 
 
+class Alert(unittest.TestCase):
+    def test_only_long_unexpected_failures(self):
+        import alert
+        now = dt.datetime(2026, 12, 5, 12, tzinfo=dt.timezone.utc)
+        status = {"failing": {
+            "a": {"since": "2026-12-01T00:00:00Z", "error": "ValueError: no counts on the page"},
+            "b": {"since": "2026-12-05T00:00:00Z", "error": "ValueError: no counts on the page"},
+            "c": {"since": "2026-11-20T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
+        self.assertEqual(["a"], [r[0] for r in alert.broken(status, now)])
+        prev = collect.failing_entry(None, "x", now)
+        self.assertEqual("2026-12-05T12:00:00Z", collect.failing_entry(prev, "y", now + dt.timedelta(days=1))["since"])
+
+
 class Keep(unittest.TestCase):
     def test_only_real_recent_readings_are_kept(self):
         now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
