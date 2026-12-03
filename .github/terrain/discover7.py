@@ -20,6 +20,10 @@ sys.path.insert(0, HERE)
 from discover6 import PATHS, allowed, get  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
+# Step 10 (Blake, 3 Dec 2026: "pick up the popular non pass ones"): the same search for resorts on no pass.
+NOPASS = os.environ.get("PT_NOPASS") == "1"     # the popular ones: five lifts or more
+PRIVATE = {"yellowstone-club", "wasatch-peaks-ranch", "the-hermitage-club-at-haystack-mountain", "georgian-peaks-club",
+           "craigleith-ski-club", "alpine-ski-club", "osler-bluff-ski-club", "windham-mountain-club"}
 EMBED = re.compile(r"""(?:src|data-src|href)\s*=\s*["']([^"']+)["']|["'](https?://[^"'\s]+)["']""", re.I)
 FEEDY = re.compile(r"embed|widget|feed|report|status|conditions|lifts?|trails?|\.json|/api/", re.I)
 SKIP = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|ico|css|woff2?|ttf|mp4|pdf)(?:\?|$)|google|facebook|youtube|instagram|"
@@ -99,8 +103,9 @@ def main(out):
     pages = json.load(open(os.path.join(HERE, "pages.json")))
     roster = json.load(open(os.path.join(ROOT, "resorts.json")))["resorts"]
     want = [r for r in roster if r["country"] in ("US", "CA") and r["id"] not in have
-            and any(a["passId"].startswith("indy") for a in r.get("access") or [])
-            and not set(r.get("tags") or []) & {"xc", "sightseeing"} and (r.get("lifts") or 0) > 0]
+            and (not r.get("access") if NOPASS else any(a["passId"].startswith("indy") for a in r.get("access") or []))
+            and not set(r.get("tags") or []) & {"xc", "sightseeing"} and (r.get("lifts") or 0) >= (5 if NOPASS else 1)
+            and r["id"] not in PRIVATE]
     want.sort(key=lambda r: -(r.get("verticalFt") or 0))
     print(len(want), "resorts")
     index = {}
@@ -115,4 +120,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "discovery-indy")
+    main(sys.argv[1] if len(sys.argv) > 1 else ("discovery-nopass" if NOPASS else "discovery-indy"))
