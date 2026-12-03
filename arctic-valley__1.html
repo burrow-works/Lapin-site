@@ -1,0 +1,1406 @@
+<!-- begin FB Javascript -->
+<div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.8&appId=1574904429438723";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+<!-- end FB Javascript -->
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arctic Valley Ski Area - A non-profit ski area in Anchorage, Alaska">
+<link rel="profile" href="http://gmpg.org/xfn/11">
+<link rel="pingback" href="https://arcticvalley.org/wp/xmlrpc.php">
+
+<!-- semi redundant new Font Awesome -->
+<script src="https://use.fontawesome.com/75c3ca5083.js"></script>
+    
+    <link rel="stylesheet" type="text/css" href="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/slick/slick-theme.css"/>
+    <style>
+        .hero-slider { max-height: 500px; }
+        .slick-list { 
+            width: 100%;
+            top: -100px;
+            max-height: 500px;
+        }
+        .slick-prev {
+            left: 25px;
+            z-index: 10;
+        }
+        .slick-next {
+            right: 25px;
+            z-index: 10;
+        }
+        .slick-prev:before, .slick-next:before {
+            font-size: 40px;
+        }
+    </style>
+    
+<title>Arctic Valley Ski Area &#8211; A non-profit ski area in Anchorage, Alaska</title>
+	<script>
+		var bookacti_localized = {"error":"An error occurred.","error_select_event":"You haven&#039;t selected any event. Please select an event.","error_corrupted_event":"There is an inconsistency in the selected events data, please select an event and try again.","error_less_avail_than_quantity":"You want to make %1$s bookings but only %2$s are available for the selected events. Please choose another event or decrease the quantity.","error_quantity_inf_to_0":"The amount of desired bookings is less than or equal to 0. Please increase the quantity.","error_not_allowed":"You are not allowed to do that.","error_user_not_logged_in":"You are not logged in. Please create an account and log in first.","error_password_not_strong_enough":"Your password is not strong enough.","select2_search_placeholder":"Please enter {nb} or more characters.","loading":"Loading","one_person_per_booking":"for one person","n_people_per_booking":"for %1$s people","booking":"booking","bookings":"bookings","go_to_button":"Go to","ajaxurl":"https:\/\/arcticvalley.org\/wp\/wp-admin\/admin-ajax.php","nonce_query_select2_options":"4b187d4480","fullcalendar_timezone":"UTC","fullcalendar_locale":"en","current_lang_code":"en","current_locale":"en_US","available_booking_methods":["calendar","waterfall"],"booking_system_attributes_keys":["id","class","hide_availability","hide_calendar","calendars","activities","group_categories","groups_only","groups_single_events","groups_first_event_only","multiple_bookings","bookings_only","tooltip_booking_list","tooltip_booking_list_columns","status","user_id","method","auto_load","display_period","availability_period","start","end","trim","out_of_period_events","past_events","past_events_bookable","use_global_days_off","days_off","check_roles","picked_events","form_id","form_action","when_perform_form_action","select_first_event","redirect_url_by_activity","redirect_url_by_group_category","display_data","context","custom_dataset","tooltip_event_info","datepicker_display","hide_timepicker","hide_events_price","in__resource_id","display_resource_availability","tooltip_resource_list","tooltip_resource_list_columns","waiting_list","waiting_list_action","waiting_list_random","product_by_activity","product_by_group_category","products_page_url"],"event_tiny_height":32,"event_small_height":75,"event_narrow_width":70,"event_wide_width":250,"calendar_width_classes":{"640":"bookacti-calendar-narrow-width","350":"bookacti-calendar-minimal-width"},"started_events_bookable":1,"started_groups_bookable":0,"started_days_off_bookable":0,"event_load_interval":14,"initial_view_threshold":640,"event_touch_press_delay":350,"date_format":"M, j - g:i A","date_format_long":"l, F j, Y g:i A","time_format":"g:i A","dates_separator":"&nbsp;&rarr;&nbsp;","date_time_separator":"&nbsp;&rarr;&nbsp;","single_event":"Single event","selected_event":"Selected event","selected_events":"Selected events","no_events":"No events available.","avail":"avail.","avails":"avail.","not_bookable":"unavail.","hide_availability_fixed":0,"dialog_button_ok":"OK","dialog_button_send":"Send","dialog_button_cancel":"Close","dialog_button_cancel_booking":"Cancel booking","dialog_button_reschedule":"Reschedule","dialog_button_refund":"Request a refund","plugin_path":"https:\/\/arcticvalley.org\/wp\/wp-content\/plugins\/booking-activities","is_admin":0,"current_user_id":0,"current_time":"2026-12-02 16:43:13","calendar_localization":"default","wp_date_format":"F j, Y","wp_time_format":"g:i a","wp_start_of_week":"0","price_format":"%1$s%2$s","price_currency_symbol":"&#36;","price_thousand_separator":",","price_decimal_separator":".","price_decimal_number":2,"pick_single_or_group_of_events":"Single or grouped with other events.","pick_group_of_events":"Grouped with other events.","calendar_button_list_year":"list year","calendar_button_list_month":"list month","calendar_button_list_week":"list week","calendar_button_list_day":"list day","calendar_button_flexible":"{days}-day","calendar_button_multiple_months":"{months}-month","tooltip_mouseover_timeout":350,"tooltip_mouseover_default":"auto","booking_form_submit_button":"Book","fcm_vapid_key":"","volume_discount_calculation":"cumulate","reschedule_ignore_price_check":"1","multiple_groups_price_label":"","credits_unit_singular":"credit","credits_unit_plural":"credits","price_in_credits_format":"%1$s&nbsp;%2$s","error_price_category_qty_min":"The minimum total quantity is {quantity}.","error_price_category_qty_max":"The maximum total quantity is {quantity}.","error_price_category_qty_match":"The sum of the quantity fields (%1$s) doesn&#039;t match the total quantity (%2$s).","resource_accommodation_interval":"each can accommodate between %1$s and %2$s bookings","resource_accommodation_max":"each can accommodate up to %s bookings","resource_accommodation_min":"for at least %s bookings","resource_accommodation_fixed":"each must accommodate %s bookings","waiting_list_event_text":"Waiting list","join_waiting_list_label":"Join the waiting list","confirm_waiting_list_booking_dialog_button":"Confirm","reject_waiting_list_booking_dialog_button":"Decline","expired":"expired","days":"days","day":"day","cart_item_expires":"This item expires in %s","cart_item_expired":"This item has expired.","cart_item_pending":"This item is pending payment.","error_cart_expired":"Your cart has expired.","add_product_to_cart_button_text":"Add to cart","add_booking_to_cart_button_text":"Book"};
+	</script>
+<meta name='robots' content='max-image-preview:large' />
+<script>window._wca = window._wca || [];</script>
+<link rel='dns-prefetch' href='//stats.wp.com' />
+<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel='preconnect' href='//i0.wp.com' />
+<link rel='preconnect' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Arctic Valley Ski Area &raquo; Feed" href="https://arcticvalley.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Arctic Valley Ski Area &raquo; Comments Feed" href="https://arcticvalley.org/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://arcticvalley.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farcticvalley.org%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://arcticvalley.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farcticvalley.org%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='wc-authorize-net-cim-credit-card-checkout-block-css' href='https://arcticvalley.org/wp/wp-content/plugins/woocommerce-gateway-authorize-net-cim/assets/css/blocks/wc-authorize-net-cim-checkout-block.css?ver=3.10.21' media='all' />
+<link rel='stylesheet' id='wc-authorize-net-cim-echeck-checkout-block-css' href='https://arcticvalley.org/wp/wp-content/plugins/woocommerce-gateway-authorize-net-cim/assets/css/blocks/wc-authorize-net-cim-checkout-block.css?ver=3.10.21' media='all' />
+<link rel='stylesheet' id='fullcalendar-skeleton-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/fullcalendar/skeleton.min.css?ver=7.1.3' media='all' />
+<link rel='stylesheet' id='fullcalendar-classic-theme-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/fullcalendar/themes/classic/theme.min.css?ver=7.1.3' media='all' />
+<link rel='stylesheet' id='fullcalendar-classic-palette-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/fullcalendar/themes/classic/palette.min.css?ver=7.1.3' media='all' />
+<link rel='stylesheet' id='jquery-tiptip-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/jquery-tiptip/tipTip.min.css?ver=1.3' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #fff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--blue: #007bff;--wp--preset--color--indigo: #6610f2;--wp--preset--color--purple: #5533ff;--wp--preset--color--pink: #e83e8c;--wp--preset--color--red: #dc3545;--wp--preset--color--orange: #fd7e14;--wp--preset--color--yellow: #ffc107;--wp--preset--color--green: #28a745;--wp--preset--color--teal: #20c997;--wp--preset--color--cyan: #17a2b8;--wp--preset--color--gray: #6c757d;--wp--preset--color--gray-dark: #343a40;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-indigo-color{color: var(--wp--preset--color--indigo) !important;}.has-purple-color{color: var(--wp--preset--color--purple) !important;}.has-pink-color{color: var(--wp--preset--color--pink) !important;}.has-red-color{color: var(--wp--preset--color--red) !important;}.has-orange-color{color: var(--wp--preset--color--orange) !important;}.has-yellow-color{color: var(--wp--preset--color--yellow) !important;}.has-green-color{color: var(--wp--preset--color--green) !important;}.has-teal-color{color: var(--wp--preset--color--teal) !important;}.has-cyan-color{color: var(--wp--preset--color--cyan) !important;}.has-gray-color{color: var(--wp--preset--color--gray) !important;}.has-gray-dark-color{color: var(--wp--preset--color--gray-dark) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-blue-background-color{background-color: var(--wp--preset--color--blue) !important;}.has-indigo-background-color{background-color: var(--wp--preset--color--indigo) !important;}.has-purple-background-color{background-color: var(--wp--preset--color--purple) !important;}.has-pink-background-color{background-color: var(--wp--preset--color--pink) !important;}.has-red-background-color{background-color: var(--wp--preset--color--red) !important;}.has-orange-background-color{background-color: var(--wp--preset--color--orange) !important;}.has-yellow-background-color{background-color: var(--wp--preset--color--yellow) !important;}.has-green-background-color{background-color: var(--wp--preset--color--green) !important;}.has-teal-background-color{background-color: var(--wp--preset--color--teal) !important;}.has-cyan-background-color{background-color: var(--wp--preset--color--cyan) !important;}.has-gray-background-color{background-color: var(--wp--preset--color--gray) !important;}.has-gray-dark-background-color{background-color: var(--wp--preset--color--gray-dark) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-blue-border-color{border-color: var(--wp--preset--color--blue) !important;}.has-indigo-border-color{border-color: var(--wp--preset--color--indigo) !important;}.has-purple-border-color{border-color: var(--wp--preset--color--purple) !important;}.has-pink-border-color{border-color: var(--wp--preset--color--pink) !important;}.has-red-border-color{border-color: var(--wp--preset--color--red) !important;}.has-orange-border-color{border-color: var(--wp--preset--color--orange) !important;}.has-yellow-border-color{border-color: var(--wp--preset--color--yellow) !important;}.has-green-border-color{border-color: var(--wp--preset--color--green) !important;}.has-teal-border-color{border-color: var(--wp--preset--color--teal) !important;}.has-cyan-border-color{border-color: var(--wp--preset--color--cyan) !important;}.has-gray-border-color{border-color: var(--wp--preset--color--gray) !important;}.has-gray-dark-border-color{border-color: var(--wp--preset--color--gray-dark) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='hb-front-end-style-selectize-css' href='https://arcticvalley.org/wp/wp-content/plugins/hbook/front-end/css/selectize.default.css?ver=2.1.7' media='all' />
+<link rel='stylesheet' id='hb-front-end-style-css' href='https://arcticvalley.org/wp/wp-content/plugins/hbook/front-end/css/hbook.css?ver=2.1.7' media='all' />
+<link rel='stylesheet' id='order-tip-for-woocommerce-front-style-css' href='https://arcticvalley.org/wp/wp-content/plugins/order-tip-for-woocommerce/public/css/style.css?ver=1.0.62' media='all' />
+<style id="order-tip-for-woocommerce-front-style-inline-css">
+
+            #pisol-otw-tips{
+                --owl-active-button-bg-color: #007bff;
+                --owl-button-bg-color: #cccccc;
+            }
+        
+/*# sourceURL=order-tip-for-woocommerce-front-style-inline-css */
+</style>
+<link rel='stylesheet' id='siteorigin-panels-front-css' href='https://arcticvalley.org/wp/wp-content/plugins/siteorigin-panels/css/front-flex.min.css?ver=2.34.3' media='all' />
+<link rel='stylesheet' id='woocommerce-layout-css' href='https://c0.wp.com/p/woocommerce/10.8.1/assets/css/woocommerce-layout.css' media='all' />
+<style id="woocommerce-layout-inline-css">
+
+	.infinite-scroll .woocommerce-pagination {
+		display: none;
+	}
+/*# sourceURL=woocommerce-layout-inline-css */
+</style>
+<link rel='stylesheet' id='woocommerce-smallscreen-css' href='https://c0.wp.com/p/woocommerce/10.8.1/assets/css/woocommerce-smallscreen.css' media='only screen and (max-width: 768px)' />
+<link rel='stylesheet' id='woocommerce-general-css' href='https://c0.wp.com/p/woocommerce/10.8.1/assets/css/woocommerce.css' media='all' />
+<style id="woocommerce-inline-inline-css">
+.woocommerce form .form-row .required { visibility: visible; }
+/*# sourceURL=woocommerce-inline-inline-css */
+</style>
+<link rel='stylesheet' id='wpos-slick-style-css' href='https://arcticvalley.org/wp/wp-content/plugins/wp-logo-showcase-responsive-slider-slider/assets/css/slick.css?ver=3.8.7' media='all' />
+<link rel='stylesheet' id='wpls-public-style-css' href='https://arcticvalley.org/wp/wp-content/plugins/wp-logo-showcase-responsive-slider-slider/assets/css/wpls-public.css?ver=3.8.7' media='all' />
+<link rel='stylesheet' id='wc-composite-css-css' href='https://arcticvalley.org/wp/wp-content/plugins/woocommerce-composite-products/assets/css/frontend/woocommerce.css?ver=8.6.1' media='all' />
+<link rel='stylesheet' id='child-understrap-styles-css' href='https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/css/child-theme.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='sv-wc-payment-gateway-payment-form-v6_2_4-css' href='https://arcticvalley.org/wp/wp-content/plugins/woocommerce-gateway-authorize-net-cim/vendor/skyverge/wc-plugin-framework/woocommerce/payment-gateway/assets/css/frontend/sv-wc-payment-gateway-payment-form.min.css?ver=6.2.4' media='all' />
+<link rel='stylesheet' id='wc-cp-checkout-blocks-css' href='https://arcticvalley.org/wp/wp-content/plugins/woocommerce-composite-products/assets/css/frontend/checkout-blocks.css?ver=8.6.1' media='all' />
+<link rel='stylesheet' id='bapap-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/css/global.min.css?ver=1.9.4' media='all' />
+<link rel='stylesheet' id='baofc-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-order-for-customers/css/global.min.css?ver=1.3.13' media='all' />
+<link rel='stylesheet' id='bookacti-css-woocommerce-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/css/woocommerce.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='bookacti-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/css/global.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='bookacti-css-fonts-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/css/fonts.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='bookacti-css-bookings-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/css/bookings.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='bookacti-css-forms-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/css/forms.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='bookacti-css-jquery-ui-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/jquery-ui/themes/booking-activities/jquery-ui.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='select2-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/select2/select2.min.css?ver=4.0.13' media='all' />
+<link rel='stylesheet' id='bapap-css-frontend-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/css/frontend.min.css?ver=1.9.4' media='all' />
+<link rel='stylesheet' id='baaf-css-woocommerce-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-advanced-forms/css/woocommerce.min.css?ver=1.5.10' media='all' />
+<link rel='stylesheet' id='baaf-css-custom-fields-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-advanced-forms/css/custom-fields.min.css?ver=1.5.10' media='all' />
+<link rel='stylesheet' id='badp-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/css/global.min.css?ver=1.6.2' media='all' />
+<link rel='stylesheet' id='banp-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-notification-pack/css/global.min.css?ver=1.5.4' media='all' />
+<link rel='stylesheet' id='bara-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-resource-availability/css/global.min.css?ver=1.3.4' media='all' />
+<link rel='stylesheet' id='bara-css-woocommerce-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-resource-availability/css/woocommerce.min.css?ver=1.3.4' media='all' />
+<link rel='stylesheet' id='bawl-css-global-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-waiting-list/css/global.min.css?ver=1.0.9' media='all' />
+<link rel='stylesheet' id='bookacti-css-frontend-css' href='https://arcticvalley.org/wp/wp-content/plugins/booking-activities/css/frontend.min.css?ver=1.19.2' media='all' />
+<link rel='stylesheet' id='badp-css-woocommerce-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/css/woocommerce.min.css?ver=1.6.2' media='all' />
+<link rel='stylesheet' id='baofc-css-frontend-css' href='https://arcticvalley.org/wp/wp-content/plugins/ba-order-for-customers/css/frontend.min.css?ver=1.3.13' media='all' />
+<script id="jquery-core-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/jquery.min.js"></script>
+<script id="jquery-migrate-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+<script id="file_uploads_nfpluginsettings-js-extra">
+var params = {"clearLogRestUrl":"https://arcticvalley.org/wp-json/nf-file-uploads/debug-log/delete-all","clearLogButtonId":"file_uploads_clear_debug_logger","downloadLogRestUrl":"https://arcticvalley.org/wp-json/nf-file-uploads/debug-log/get-all","downloadLogButtonId":"file_uploads_download_debug_logger"};
+//# sourceURL=file_uploads_nfpluginsettings-js-extra
+</script>
+<script id="file_uploads_nfpluginsettings-js" src="https://arcticvalley.org/wp/wp-content/plugins/ninja-forms-uploads/assets/js/nfpluginsettings.js?ver=3.3.33"></script>
+<script id="moment-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/vendor/moment.min.js"></script>
+<script id="moment-js-after">
+( function( settings ) {
+				moment.defineLocale( settings.locale, {
+					parentLocale: 'en',
+					months: settings.months,
+					monthsShort: settings.monthsShort,
+					weekdays: settings.weekdays,
+					weekdaysShort: settings.weekdaysShort,
+					week: {
+						dow: settings.dow,
+						doy: 7 + settings.dow - 1,
+					},
+					meridiem: function( hour, minute, isLowercase ) {
+						if ( hour < 12 ) {
+							return isLowercase ? settings.meridiem.am : settings.meridiem.AM;
+						}
+						return isLowercase ? settings.meridiem.pm : settings.meridiem.PM;
+					},
+					longDateFormat: {
+						LT: settings.longDateFormat.LT,
+						LTS: moment.localeData( 'en' ).longDateFormat( 'LTS' ),
+						L: moment.localeData( 'en' ).longDateFormat( 'L' ),
+						LL: settings.longDateFormat.LL,
+						LLL: settings.longDateFormat.LLL,
+						LLLL: moment.localeData( 'en' ).longDateFormat( 'LLLL' )
+					}
+				} );
+			} )( {"locale":"en_US","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"weekdaysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dow":0,"meridiem":{"am":"am","pm":"pm","AM":"AM","PM":"PM"},"longDateFormat":{"LT":"h[:]mm[ ]a","LTS":null,"L":null,"LL":"MMMM[ ]D[,][ ]YYYY","LLL":"MMMM[ ]D[,][ ]YYYY[ ]h[:]mm[ ]a","LLLL":null}} );
+//# sourceURL=moment-js-after
+</script>
+<script id="fullcalendar-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/fullcalendar/fullcalendar.global.min.js?ver=7.1.3"></script>
+<script id="jquery-tiptip-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/jquery-tiptip/jquery.tipTip.min.js?ver=1.3"></script>
+<script id="bookacti-js-global-var-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/global-var.min.js?ver=1.19.2"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/core.min.js"></script>
+<script id="jquery-ui-mouse-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/mouse.min.js"></script>
+<script id="jquery-ui-resizable-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/resizable.min.js"></script>
+<script id="jquery-ui-draggable-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/draggable.min.js"></script>
+<script id="jquery-ui-controlgroup-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/controlgroup.min.js"></script>
+<script id="jquery-ui-checkboxradio-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/checkboxradio.min.js"></script>
+<script id="jquery-ui-button-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/button.min.js"></script>
+<script id="jquery-ui-dialog-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/dialog.min.js"></script>
+<script id="jquery-ui-sortable-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/sortable.min.js"></script>
+<script id="bookacti-js-global-functions-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/global-functions.min.js?ver=1.19.2"></script>
+<script data-wp-strategy="defer" defer id="wc-jquery-blockui-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/jquery-blockui/jquery.blockUI.min.js"></script>
+<script id="wc-add-to-cart-js-extra">
+var wc_add_to_cart_params = {"ajax_url":"/wp/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_view_cart":"View cart","cart_url":"https://arcticvalley.org/shop/cart/","is_cart":"","cart_redirect_after_add":"yes"};
+//# sourceURL=wc-add-to-cart-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="wc-add-to-cart-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/frontend/add-to-cart.min.js"></script>
+<script data-wp-strategy="defer" defer id="wc-js-cookie-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/js-cookie/js.cookie.min.js"></script>
+<script id="woocommerce-js-extra">
+var woocommerce_params = {"ajax_url":"/wp/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_password_show":"Show password","i18n_password_hide":"Hide password"};
+//# sourceURL=woocommerce-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="woocommerce-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/frontend/woocommerce.min.js"></script>
+<script data-wp-strategy="defer" defer id="woocommerce-analytics-js" src="https://stats.wp.com/s-202649.js"></script>
+<script id="badp-js-global-var-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/js/global-var.min.js?ver=1.6.2"></script>
+<script id="bapap-js-global-var-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/global-var.min.js?ver=1.9.4"></script>
+<script id="bookacti-js-booking-method-calendar-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/booking-method-calendar.min.js?ver=1.19.2"></script>
+<script id="bara-js-forms-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-resource-availability/js/forms.min.js?ver=1.3.4"></script>
+<script id="bara-js-bookings-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-resource-availability/js/bookings.min.js?ver=1.3.4"></script>
+<script id="bawl-js-global-var-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-waiting-list/js/global-var.min.js?ver=1.0.9"></script>
+<script id="bawl-js-booking-system-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-waiting-list/js/booking-system.min.js?ver=1.0.9"></script>
+<script id="bawl-js-booking-list-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-waiting-list/js/booking-list.min.js?ver=1.0.9"></script>
+<link rel="https://api.w.org/" href="https://arcticvalley.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://arcticvalley.org/wp-json/wp/v2/pages/28" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://arcticvalley.org/wp/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<meta name="generator" content="WooCommerce 10.8.1" />
+<link rel="canonical" href="https://arcticvalley.org/" />
+<link rel='shortlink' href='https://arcticvalley.org/' />
+
+			<style type="text/css">
+			.payments-history-table th,
+			.payments-history-table td {
+				text-align: left;
+			}
+			.payments-history-table .total-text,
+			.payments-history-table .amount {
+				text-align: right;
+			}
+			.payments-history-table .total-text {
+				border-right: none;
+			}
+			.payments-history-table .amount {
+				border-left: none;
+			}
+			.payments-history-table td.empty {
+				border: none;
+			}
+			.payments-history-table .payment-date-head,
+			.payments-history-table .payment-method-head {
+				width: 37.5%;
+			}
+			.payments-history-table .amount-head {
+				width: 25%;
+			}
+			</style>
+
+							<style type="text/css">.hb-accom-list { max-width: 800px; }</style>
+							<style type="text/css">.hb-booking-details-form { max-width: 800px; }</style>
+							<style type="text/css">.hb-booking-search-form, .hb-accom-list, .hb-booking-details-form { margin: 0 auto; }</style>
+			<style type="text/css">.hb-datepick-popup-wrapper, .hb-datepick-wrapper { background: #ffffff; }.hb-day-available, .hb-day-taken-start, .hb-day-taken-end, .hb-avail-caption-available { background: #ffffff; }.hb-dp-day-past, .hb-dp-day-closed, .hb-dp-day-not-selectable, .hb-dp-day-past.hb-day-taken-start:before, .hb-dp-day-past.hb-day-taken-end:before, .hb-dp-day-past.hb-day-fully-taken,.hb-dp-day-closed.hb-day-taken-start:before, .hb-dp-day-closed.hb-day-taken-end:before, .hb-dp-day-closed.hb-day-fully-taken { background: #dddddd; }.hb-dp-day-past, .hb-dp-day-closed, .hb-dp-day-not-selectable, .hb-dp-day-no-check-in { color: #888888; }.hb-dp-day-check-in, .hb-dp-day-check-out { background: #ccf7cc; }.hb-day-taken-start:before, .hb-day-taken-end:before, .hb-day-fully-taken, .hb-avail-caption-occupied { background: #f7d7dc; }.hb-dp-cmd-wrapper a, .hb-dp-cmd-close, .hb-people-popup-wrapper-close { background: #333333; }.hb-dp-cmd-wrapper a:hover, .hb-dp-cmd-close:hover, .hb-people-popup-wrapper-close:hover { background: #6f6f6f; }.hb-dp-cmd-wrapper a.hb-dp-disabled { background: #aaaaaa; }.hb-dp-cmd-wrapper a, .hb-dp-cmd-wrapper a:hover, a.hb-dp-cmd-close, a.hb-dp-cmd-close:hover, a.hb-people-popup-wrapper-close, a.hb-people-popup-wrapper-close:hover { color: #ffffff; }.hb-dp-multi .hb-dp-month:not(.first), .hb-dp-month-row + .hb-dp-month-row, .hb-datepick-legend { border-color: #cccccc; }.hb-datepick-popup-wrapper { box-shadow: 0 0 30px rgba(0,0,0,0.33), 0 0 3px rgba(0,0,0,0.2); }.hb-availability-calendar .hb-datepick-wrapper { box-shadow: 0 0 4px rgba(0,0,0,0.5); }.hb-people-popup-wrapper { box-shadow: 0 0 30px rgba(0,0,0,0.33), 0 0 3px rgba(0,0,0,0.2); }.hb-people-popup-wrapper { background: #ffffff; }</style>	<style>img#wpstats{display:none}</style>
+		<style type="text/css">
+           	#full-width-page-wrapper:before, #page-wrapper:before, #single-wrapper:before, #woocommerce-wrapper:before, .top.jumbotron:before {
+           	 	background-image: url("./wp-content/themes/understrap-child-master/img/snow-effect-green.png");
+                display: none;
+           	}
+       	     </style><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arctic Valley Ski Area - A non-profit ski area in Anchorage, Alaska">
+	<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
+	<style media="all" id="siteorigin-panels-layouts-head">/* Layout 28 */ #pgc-28-0-0 { width:100%;width:calc(100% - ( 0 * 30px ) ) } #pl-28 .so-panel { margin-bottom:30px } #pl-28 .so-panel:last-of-type { margin-bottom:0px } @media (max-width:780px){ #pg-28-0.panel-no-style, #pg-28-0.panel-has-style > .panel-row-style, #pg-28-0 { -webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column } #pg-28-0 > .panel-grid-cell , #pg-28-0 > .panel-row-style > .panel-grid-cell { width:100%;margin-right:0 } #pl-28 .panel-grid-cell { padding:0 } #pg-28-0 .panel-grid-cell-empty { display:none } #pl-28 .panel-grid .panel-grid-cell-mobile-last { margin-bottom:0px }  } </style><link rel="icon" href="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2016/11/cropped-arctic-valley.png?fit=32%2C32&#038;ssl=1" sizes="32x32" />
+<link rel="icon" href="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2016/11/cropped-arctic-valley.png?fit=192%2C192&#038;ssl=1" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2016/11/cropped-arctic-valley.png?fit=180%2C180&#038;ssl=1" />
+<meta name="msapplication-TileImage" content="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2016/11/cropped-arctic-valley.png?fit=270%2C270&#038;ssl=1" />
+<style id="wp-custom-css">
+.ui-icon {background-size:auto}
+
+.wc-bookings-date-picker .ui-datepicker td.partial_booked a {
+background: linear-gradient(45deg, #2ecc71 50%, #C0392b54 50%) !important}
+
+.announcebox {
+	background: #FF0000;
+	font-size: 1.75rem;
+	color: #fff;
+}
+
+.woocommerce span.onsale {
+	background-color: #f70517;
+	min-height: 3.236em;
+  min-width: 3.236em;
+  font-size: 2em;
+}
+</style>
+
+<!-- easier late addition css -->
+<link rel="stylesheet" type="text/css" href="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/css/latecss.css"/>
+
+<link rel='stylesheet' id='wc-blocks-style-css' href='https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-blocks.css' media='all' />
+
+</head>
+
+<body class="home wp-singular page-template page-template-page-templates page-template-page-home page-template-page-templatespage-home-php page page-id-28 wp-embed-responsive wp-theme-understrap wp-child-theme-understrap-child-master theme-understrap siteorigin-panels siteorigin-panels-before-js siteorigin-panels-home woocommerce-no-js understrap-has-sidebar">
+
+<div id="page" class="hfeed site">
+    
+    <!-- ******************* The Navbar Area ******************* -->
+    <div class="wrapper-fluid wrapper-navbar" id="wrapper-navbar">
+	
+        <a class="skip-link screen-reader-text sr-only" href="#content">Skip to content</a>
+
+        <nav class="navbar site-navigation" itemscope="itemscope" itemtype="http://schema.org/SiteNavigationElement">
+                            
+
+                <div class="container">
+
+					<!-- announcement box. Only active when text is present in the announcement field on the home page edit screen --> 
+					<div class="announcebox" align="center">
+										</div>
+					
+			<div class="header-weather">
+                                                <!--span> &bull; Wind: </span-->
+                			</div>
+
+                            <div class="navbar-header">
+
+                                <!-- .navbar-toggle is used as the toggle for collapsed navbar content -->
+
+                                  <button class="navbar-toggle hidden-sm-up" type="button" data-toggle="collapse" data-target=".exCollapsingNavbar">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+
+                                <!-- Your site title as branding in the menu -->
+	                                		                                <a class="navbar-brand" href="https://arcticvalley.org/" title="Arctic Valley Ski Area" rel="home">
+                                            <img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/arctic-valley-stroke.png" alt="Arctic Valley Ski Area" />
+                                        </a>
+                                        <a class="navbar-brand-secondary" href="https://arcticvalley.org/" title="Arctic Valley Ski Area" rel="home">
+                                            <img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/arctic-valley-text.png" alt="Arctic Valley Ski Area" />
+                                        </a>
+	                                <!-- end custom logo -->
+
+                            </div>
+
+                            <!-- The WordPress Menu goes here -->
+                            <div class="collapse navbar-toggleable-xs exCollapsingNavbar"><ul id="main-menu" class="nav navbar-nav"><li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-6997" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-6997 nav-item"><a title="Summer" href="#" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link" id="menu-item-dropdown-6997">Summer</a>
+<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-6997" >
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-147" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-147 nav-item"><a title="Summer at Arctic Valley" href="https://arcticvalley.org/summer-2/" class="dropdown-item">Summer at Arctic Valley</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-67706" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67706 nav-item"><a title="Weddings &#038; Events" href="https://arcticvalley.org/lodge-rentals/" class="dropdown-item">Weddings &#038; Events</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-118294" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-118294 nav-item"><a title="Goetz Public Use Cabin" href="https://arcticvalley.org/summer-2/goetzcabin/" class="dropdown-item">Goetz Public Use Cabin</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-24022" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24022 nav-item"><a title="Chair 2 Public Use Cabin" href="https://arcticvalley.org/summer-2/chair-2-public-use-cabin/" class="dropdown-item">Chair 2 Public Use Cabin</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-95415" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-95415 nav-item"><a title="Hope Corner Cabin" href="https://arcticvalley.org/hopecabin/" class="dropdown-item">Hope Corner Cabin</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-74391" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74391 nav-item"><a title="Scenic Chairlift Rides" href="https://arcticvalley.org/summer-2/chairliftrides/" class="dropdown-item">Scenic Chairlift Rides</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-74127" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74127 nav-item"><a title="Chugach Fest – June 19 &amp; 20 2026" href="https://arcticvalley.org/calendar/chugachfest/" class="dropdown-item">Chugach Fest – June 19 &#038; 20 2026</a></li>
+</ul>
+</li>
+<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-508" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-508 nav-item"><a title="Winter" href="#" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link" id="menu-item-dropdown-508">Winter</a>
+<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-508" >
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-146" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-146 nav-item"><a title="Winter at Arctic Valley" href="https://arcticvalley.org/winter/" class="dropdown-item">Winter at Arctic Valley</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-6862" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6862 nav-item"><a title="Arctic Valley Ski Team" href="https://arcticvalley.org/winter/avst/" class="dropdown-item">Arctic Valley Ski Team</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-1303" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1303 nav-item"><a title="Conditions" href="https://arcticvalley.org/conditions/" class="dropdown-item">Conditions</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-66892" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-66892 nav-item"><a title="Events" href="https://arcticvalley.org/calendar/" class="dropdown-item">Events</a>
+	<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-508" >
+		<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-91822" class="menu-item menu-item-type-post_type menu-item-object-post menu-item-91822 nav-item"><a title="Merry Marmot – April 11 2026" href="https://arcticvalley.org/merrymarmot/" class="dropdown-item">Merry Marmot – April 11 2026</a></li>
+		<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-132322" class="menu-item menu-item-type-post_type menu-item-object-post menu-item-132322 nav-item"><a title="SHREDFEST – April 19 2026" href="https://arcticvalley.org/shredfest2026/" class="dropdown-item">SHREDFEST – April 19 2026</a></li>
+	</ul>
+</li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-395" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-395 nav-item"><a title="Lessons &#038; Classes" href="https://arcticvalley.org/winter/education-arctic-valley/" class="dropdown-item">Lessons &#038; Classes</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-24" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-24 nav-item"><a title="Lift Rates &#038; Hours" href="https://arcticvalley.org/winter/lift-rates-hours/" class="dropdown-item">Lift Rates &#038; Hours</a>
+	<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-508" >
+		<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-105956" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-105956 nav-item"><a title="Upload your season pass photo!" href="https://arcticvalley.org/winter/lift-rates-hours/upload-your-season-pass-photo/" class="dropdown-item">Upload your season pass photo!</a></li>
+	</ul>
+</li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-43505" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43505 nav-item"><a title="Safety &#038; Policies" href="https://arcticvalley.org/winter/policies/" class="dropdown-item">Safety &#038; Policies</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-63281" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-63281 nav-item"><a title="Ski Patrol" href="https://arcticvalley.org/winter/ski-patrol/" class="dropdown-item">Ski Patrol</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-82847" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82847 nav-item"><a title="Ski &amp; Snowboard Rentals" href="https://arcticvalley.org/rentals/" class="dropdown-item">Ski &#038; Snowboard Rentals</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-134918" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-134918 nav-item"><a title="Snow Tubing" href="https://arcticvalley.org/tubing/" class="dropdown-item">Snow Tubing</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-668" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-668 nav-item"><a title="The Mountain" href="https://arcticvalley.org/winter/ski-lifts/" class="dropdown-item">The Mountain</a></li>
+</ul>
+</li>
+<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-295" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-295 nav-item"><a title="Anchorage Ski Club" href="#" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link" id="menu-item-dropdown-295">Anchorage Ski Club</a>
+<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-295" >
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-67034" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67034 nav-item"><a title="Who We Are" href="https://arcticvalley.org/anchorage-ski-club/" class="dropdown-item">Who We Are</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-797" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-797 nav-item"><a title="Support Us" href="https://arcticvalley.org/anchorage-ski-club/support/" class="dropdown-item">Support Us</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-67051" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67051 nav-item"><a title="Membership" href="https://arcticvalley.org/anchorage-ski-club/membership/" class="dropdown-item">Membership</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-670" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-670 nav-item"><a title="Volunteering" href="https://arcticvalley.org/anchorage-ski-club/volunteer/" class="dropdown-item">Volunteering</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-65434" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-65434 nav-item"><a title="Preserving the Past" href="https://arcticvalley.org/anchorage-ski-club/aschistory/" class="dropdown-item">Preserving the Past</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-316" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-316 nav-item"><a title="Enjoying the Present (Events)" href="https://arcticvalley.org/calendar/" class="dropdown-item">Enjoying the Present (Events)</a>
+	<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-295" >
+		<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-74934" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-74934 nav-item"><a title="Arctic Valley&#039;s Annual Auction" href="https://anchorageskiclub.schoolauction.net/ascauction2026/" class="dropdown-item">Arctic Valley&#8217;s Annual Auction</a></li>
+	</ul>
+</li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-119153" class="menu-item menu-item-type-post_type menu-item-object-post menu-item-119153 nav-item"><a title="Arctic Valley’s Master Plan" href="https://arcticvalley.org/av-master-plan/" class="dropdown-item">Arctic Valley’s Master Plan</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-72722" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-72722 nav-item"><a title="Ensuring the Future" href="https://arcticvalley.org/ensuring-the-future/" class="dropdown-item">Ensuring the Future</a></li>
+</ul>
+</li>
+<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-23" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-23 nav-item"><a title="Contact" href="#" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link" id="menu-item-dropdown-23">Contact</a>
+<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-23" >
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-338" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-338 nav-item"><a title="Directions" href="https://arcticvalley.org/contact/directions-arctic-valley/" class="dropdown-item">Directions</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-340" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-340 nav-item"><a title="Contact" href="https://arcticvalley.org/contact/" class="dropdown-item">Contact</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-143211" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-143211 nav-item"><a title="Join Our Email List" href="https://arcticvalley.org/contact/join-mailing-list/" class="dropdown-item">Join Our Email List</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-117538" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-117538 nav-item"><a title="Jobs" href="https://arcticvalley.org/jobs/" class="dropdown-item">Jobs</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-66906" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-66906 nav-item"><a title="Volunteer" href="https://arcticvalley.org/anchorage-ski-club/volunteer/" class="dropdown-item">Volunteer</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-84674" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-84674 nav-item"><a title="Virtual Suggestion Box" href="https://arcticvalley.org/virtual-suggestion-box/" class="dropdown-item">Virtual Suggestion Box</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-134917" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-134917 nav-item"><a title="Donation Request" href="https://arcticvalley.org/donation-request/" class="dropdown-item">Donation Request</a></li>
+</ul>
+</li>
+<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-994" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-994 nav-item"><a title="Buy Online" href="#" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link" id="menu-item-dropdown-994">Buy Online</a>
+<ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-994" >
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-997" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-997 nav-item"><a title="Shop" href="https://arcticvalley.org/shop/" class="dropdown-item">Shop</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-995" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-995 nav-item"><a title="Cart" href="https://arcticvalley.org/shop/cart/" class="dropdown-item">Cart</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-996" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-996 nav-item"><a title="My Account" href="https://arcticvalley.org/shop/my-account/" class="dropdown-item">My Account</a></li>
+	<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-130135" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-130135 nav-item"><a title="Purchase Terms &amp; Conditions" href="https://arcticvalley.org/purchase-terms-conditions/" class="dropdown-item">Purchase Terms &amp; Conditions</a></li>
+</ul>
+</li>
+<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" id="menu-item-81217" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-81217 nav-item"><a title="Donate Now!" href="https://arcticvalley.org/anchorage-ski-club/support/" class="nav-link">Donate Now!</a></li>
+</ul></div>
+                </div> <!-- .container -->
+            
+        </nav><!-- .site-navigation -->
+        
+    </div><!-- .wrapper-navbar end -->
+<div class="wrapper" id="full-width-page-wrapper">
+        
+<div class="hero-slider">
+    
+        <a href="https://arcticvalley.org/anchorage-ski-club/membership/" style="position: relative; top:-1.5rem;">
+            <div class="jumbotron top feature-area" style="height: 500px; background-image: url('https://arcticvalley.org/wp/wp-content/uploads/2026/03/2026-2027-SEASON-PASSES-NOW-ON-SALE-2.png');">
+                <div class="hero_caption">
+                    <div class="row" style="margin-left: auto; margin-right: auto; padding-left: 15px; padding-right: 15px;">
+                        <div class="col-xs-12">
+                            <h2>Get Ready for the Season!</h2>
+<p>Set yourself up for a great winter of riding at Arctic Valley</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>    
+
+    
+        <a href="https://arcticvalley.org/jobs/" style="position: relative; top:-1.5rem;">
+            <div class="jumbotron top feature-area" style="height: 500px; background-image: url('https://arcticvalley.org/wp/wp-content/uploads/2025/02/20231230_11155502-scaled.jpg');">
+                <div class="hero_caption">
+                    <div class="row" style="margin-left: auto; margin-right: auto; padding-left: 15px; padding-right: 15px;">
+                        <div class="col-xs-12">
+                            <h2>Work at Arctic Valley!</h2>
+<p><span style="font-size: 16px;">Apply now to work at Arctic Valley this winter! We&#8217;re hiring for both full time and part time positions this winter &#8211; cooks, customer service, lift operators, snow tubing, ski patrol, and much more! Click for a full list, wages, and job descriptions.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>    
+
+    
+        <a href="https://arcticvalley.org/lodge-rentals/" style="position: relative; top:-1.5rem;">
+            <div class="jumbotron top feature-area" style="height: 500px; background-image: url('https://arcticvalley.org/wp/wp-content/uploads/2019/04/av-X3.jpg');">
+                <div class="hero_caption">
+                    <div class="row" style="margin-left: auto; margin-right: auto; padding-left: 15px; padding-right: 15px;">
+                        <div class="col-xs-12">
+                            <h2>Now booking 2027 weddings and events!</h2>
+<p>Click for photos, details, pricing and to set up a tour.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>    
+
+    </div>
+	
+<!-- dividing line-->
+	<hr />        
+	
+	
+<!-- Bloomerang signup form-->
+<div align = "center">    
+<script type="text/javascript" id="bloomerangForm55296"></script>
+<pre><script type="text/javascript">
+    var insertForm55296 = function() {
+        var html55296 = '<style text=\'text/css\'>' + 
+'.email-registration-form label{color: #404040;' + 
+'                display: inline;}' + 
+'' + 
+'.email-registration-form label.error{color:#900;' + 
+'                display: inline-block; ' + 
+'                padding: 0 10px;}' + 
+'' + 
+'.email-registration-form .field{padding: 4px 0;}' + 
+'' + 
+'.email-registration-form .consent{padding-bottom: 4px;}' + 
+'' + 
+'.email-registration-form .field .required-star{color: #aa0000; ' + 
+'                display: inline-block; ' + 
+'                margin-left: 5px;}' + 
+'' + 
+'.email-registration-form .field .checkboxes{max-width:275px;' + 
+'                border: 1px solid #A9A9A9;' + 
+'                -webkit-transition: all .3s ease-out;' + 
+'                -moz-transition: all .3s ease-out;' + 
+'                transition: all .3s ease-out;}' + 
+'' + 
+'.email-registration-form .field .checkbox{display:block;' + 
+'                position:relative;' + 
+'                -moz-box-sizing:border-box;' + 
+'                box-sizing:border-box;' + 
+'                height:30px;' + 
+'                line-height:26px;' + 
+'                padding:2px 28px 2px 8px;' + 
+'                border-bottom:1px solid rgba(0,0,0,0.1);' + 
+'                color:#404040;  ' + 
+'                overflow:hidden;' + 
+'                text-decoration:none; }' + 
+'' + 
+'.email-registration-form .field .checkbox input{opacity:0.01;' + 
+'                position:absolute;' + 
+'                left:-50px;  ' + 
+'                z-index:-5;}' + 
+'' + 
+'.email-registration-form .field .checkbox:last-child{border-bottom:none;}' + 
+'' + 
+'.email-registration-form .field .checkbox.selected{background: rgb(50, 142, 253);' + 
+'                color:#fff; }' + 
+'' + 
+'.email-registration-form .field .checkbox.selected:before{color:#fff;' + 
+'                line-height:30px;' + 
+'                position:absolute;' + 
+'                right:10px; }' + 
+'' + 
+'.email-registration-form .field input{padding: 4px; ' + 
+'                width: 275px;}' + 
+'' + 
+'.email-registration-form .errors{border: 1px solid #900;' + 
+'                color: #900;  ' + 
+'                padding: 10px;}' + 
+'' + 
+'.email-registration-form .hidden{display: none;}' + 
+'' + 
+'.btn-group .btn-submit-email{padding: 4px 10px;}' + 
+'' + 
+'input, select, textarea, button{font-family: inherit;}' + 
+'' + 
+'</style>' + 
+'' + 
+'<div id="email-registration-form-container">' + 
+'  <form id="email-registration-form" class="email-registration-form" method="post" action="javascript:void(0)">' + 
+'    <div class="errors hidden"></div>' + 
+'    <div class="section contact">' + 
+'      <h3>Sign Up for our Newsletter</h3>' + 
+'      <div class="field text name required" >' + 
+'<label for="first-name"><span class="label">First Name</span><span class="required-star">*&nbsp</span></label>' + 
+'<input id="first-name" name="first-name" class="required" type="text"></input>' + 
+'<label for="last-name"><span class="label">&nbsp&nbspLast Name</span><span class="required-star">*&nbsp</span></label>' + 
+'<input id="last-name" name="last-name" class="required" type="text"></input>' + 
+'<label for="email-address"><span class="label">&nbsp&nbspEmail</span><span class="required-star">*&nbsp</span></label>' + 
+'<input id="email-address" name="email-address" class="email required" type="email" placeholder="someone@website.com"></input>' + 
+'</div>' + 
+'<div class="consent">I want to receive emails at this address</div>' + 
+'' + 
+'</div>' + 
+'    ' + 
+'    <div class="section captcha">' + 
+'      <label id=\'noCaptchaResponseError\' class=\'error noCaptchaResponseError\' style=\'display: none\'>You must fill out the CAPTCHA</label><div id="captcha55296"></div>' + 
+'' + 
+'</div>' + 
+'    <div class="btn-group">' + 
+'      <input class="btn btn-submit btn-submit-email" type="submit" value="Sign up"/>' + 
+'    </div>' + 
+'  </form>' + 
+'</div>' + 
+'' + 
+'' +  '';var successHtml55296 = '<div class=\'donation-success\'>' +
+                                                       '  <h2>Thank you for Registering!</h2>' +
+                                                       '  <p>Your email address has been added to our mailing list.</p>' + 
+                                                        '\u003cdiv class=\"social-media-buttons\" style=\"margin-top:10px;\"\u003e\u003cdiv class=\"fb-like\" data-href=\"https://facebook.com/skiarctic\" data-layout=\"button_count\" data-show-faces=\"true\" style=\"padding-right: 10px;\" data-action=\"like\" \u003e\u003c/div\u003e\u003cdiv id=\"facebookShareOnly\" class=\"fb-share-button\" data-href=\"https://facebook.com/skiarctic\" data-layout=\"button_count\"\u003e\u003c/div\u003e\u003cscript type=\u0027text/javascript\u0027\u003edocument.getElementById(\u0027facebookShareOnly\u0027).setAttribute(\u0027data-href\u0027, window.location.href);\u003c/script\u003e\u003c/div\u003e  \u003cdiv id=\"fb-root\"\u003e\u003c/div\u003e \u003cscript\u003e(function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = \"//connect.facebook.net/en_US/sdk.js#xfbml=1\u0026version=v2.8\"; fjs.parentNode.insertBefore(js, fjs); }(document, \u0027script\u0027, \u0027facebook-jssdk\u0027));\u003c/script\u003e ' + 
+                                                        '</div>';( function($) {if (!Bloomerang.useEmailId('55296')) { 
+                                    html55296 = '<p style="color: red">Only one email sign-up form can be used on each page.</p>';
+                                }
+                                Bloomerang.Util.requireStripe();if (jQuery('#bloomerangForm55296').length) {
+                        
+                        jQuery('#bloomerangForm55296').after(html55296);
+                        
+                        
+                        
+                        
+                    };
+                    if (Bloomerang.emailSignupFormLoaded) {
+                                            return false;
+                                        }
+                                        Bloomerang.emailSignupFormLoaded = true;
+                      
+                        Bloomerang.reCaptchaV3SiteKey = '';
+                        Bloomerang.gRecaptchaV3Threshold = 0.5;
+
+                        window.captchaLoadCallback = function() {
+                            Bloomerang.gRecaptchaLoaded = true;
+                        };
+                        
+                        window.captchaV3LoadCallback = function() {
+                            Bloomerang.gRecaptchaV3Loaded = true;
+                        };
+
+                        if(Bloomerang.donationFormReCaptchaV3SelfHostedFlag === undefined) {
+                            function success (result) {
+                                Bloomerang.donationFormReCaptchaV3SelfHostedFlag = result.DonationFormReCaptchaV3SelfHostedFlag;
+                                initializeCaptcha();
+                            }
+                                
+                            function failure (result) {
+                                Bloomerang.donationFormReCaptchaV3SelfHostedFlag = false;
+                                initializeCaptcha();
+                            } 
+
+                            Bloomerang.Api._post('v1/ReCaptchaV3SelfHostedFlag', {}, success, failure);
+                        } else {
+                            initializeCaptcha();
+                        }
+                        
+                        function initializeCaptcha() {
+                            Bloomerang.Util.load('https://www.google.com/recaptcha/api.js?onload=captchaLoadCallback&render=explicit',
+                                function() { return Bloomerang.gRecaptchaLoaded; },
+                                function() {
+                                    jQuery('.section.captcha').removeAttr('style');
+                                    jQuery('form.email-registration-form').data('captcha-id', grecaptcha.render('captcha55296', { 'sitekey' : '6Lcv-gcrAAAAANkEqQUK-1v2B_yqFvPhI7ICh6NY' }));
+                                    
+                                    if((Bloomerang.donationFormReCaptchaV3Flag && Bloomerang.isBloomerangHostedForm && Bloomerang.isDonationForm) || (Bloomerang.donationFormReCaptchaV3SelfHostedFlag && !Bloomerang.isBloomerangHostedForm && Bloomerang.reCaptchaV3SiteKey && Bloomerang.isDonationForm)) {
+                                        jQuery('.section.captcha').attr('style', 'display: none');
+                                    }
+                                },
+                                true,
+                                true);
+                            
+                            if((Bloomerang.donationFormReCaptchaV3Flag && Bloomerang.isBloomerangHostedForm && Bloomerang.isDonationForm) || (Bloomerang.donationFormReCaptchaV3SelfHostedFlag && !Bloomerang.isBloomerangHostedForm && Bloomerang.isDonationForm && Bloomerang.reCaptchaV3SiteKey)) {
+                                 Bloomerang.Util.load(`https://www.google.com/recaptcha/api.js?onload=captchaV3LoadCallback&render=${Bloomerang.reCaptchaV3SiteKey}`,
+                                    function() { return Bloomerang.gRecaptchaV3Loaded; },
+                                    function() {
+                                        grecaptcha.ready(function() {
+                                          grecaptcha.execute(Bloomerang.reCaptchaV3SiteKey, {action: 'submit'}).then(function(token) {
+                                              function success (result) {
+                                                if(parseFloat(result.Score) < Bloomerang.gRecaptchaV3Threshold) {
+                                                    Bloomerang.isForcePuzzle = true;
+                                                    jQuery('.section.captcha').attr('style', 'display: block');
+                                                }
+                                               }
+                                                
+                                               function failure (result) {
+                                                Bloomerang.isForcePuzzle = true;
+                                                jQuery('.section.captcha').attr('style', 'display: block');
+                                               }
+                                                
+                                               var data = {
+                                                  token: token,
+                                                  isSelfHosted: !Bloomerang.isBloomerangHostedForm
+                                               };
+                                                
+                                                Bloomerang.Api._post('v1/ReCaptchaV3', data, success, failure);
+                                          });
+                                        });
+                                    },
+                                    true,
+                                    true);
+                               }
+                           }
+                            
+                    
+                    Bloomerang.useKey('pub_a3d9fd82-6af9-11ef-9e7a-0abe7fff0dfd');
+
+        // Register proper callbacks for various stages/outcomes of submission
+        Bloomerang.Widget.Email.OnSubmit = function (args) {
+            jQuery(".btn-submit-email").val("Registering...").prop("disabled", true).addClass("disabled");
+            var val = function (selector) { return jQuery(selector).val(); };
+            Bloomerang.Account
+                    .individual()
+                    .firstName(val(".email-registration-form #first-name"))
+                    .lastName(val(".email-registration-form #last-name"))
+                    .homeEmail(val(".email-registration-form #email-address"))
+                    .applyEmailSignupCustomFields();
+                    
+           Bloomerang.Interaction.applyEmailSignupCustomFields();
+        };
+        Bloomerang.ValidateEmailSignupFormCaptcha = function() {
+            if (typeof(grecaptcha) !== "undefined" && jQuery("#captcha" + Bloomerang.Data.WidgetIds.EmailSignup).children().length) {
+                var captchaResponse = grecaptcha.getResponse(jQuery(".email-registration-form").data("captcha-id"));
+                if (captchaResponse) {
+                    jQuery(".email-registration-form .noCaptchaResponseError").hide();
+                    Bloomerang.captchaResponse(captchaResponse);
+                    return true;
+                } else {
+                    jQuery(".email-registration-form .noCaptchaResponseError").show();
+                    return false;
+                }
+            } else return true;
+        };
+        Bloomerang.Api.OnSuccess = Bloomerang.Widget.Email.OnSuccess = function (response) {
+            jQuery("#email-registration-form-container").html(successHtml55296);
+            var distance = 100;
+            var offset = jQuery("#email-registration-form-container").offset().top;
+            var offsetTop = offset > distance ? offset - distance : offset;
+		        jQuery('html, body').animate({ scrollTop : offsetTop}, 500);
+        };
+        Bloomerang.Api.OnError = Bloomerang.Widget.Email.OnError = function (response) {
+            jQuery(".btn-submit-email").val("Register").prop("disabled", false).removeClass("disabled");
+            jQuery("#email-registration-form-container .errors").removeClass("hidden").html(response.Message);
+            var distance = 100;
+            var offset = jQuery("#email-registration-form-container .errors").offset().top;
+            var offsetTop = offset > distance ? offset - distance : offset;
+		        jQuery('html, body').animate({ scrollTop : offsetTop}, 500);
+            if (typeof(grecaptcha) !== "undefined" && jQuery("#captcha" + Bloomerang.Data.WidgetIds.EmailSignup).children().length) {
+              grecaptcha.reset(jQuery(".email-registration-form").data("captcha-id"));
+            }
+        };
+        
+        Bloomerang.Util.applyEmailSignupCustomFields = function (obj, type) {
+        
+            // Clear any fields from a previous failed submission
+            obj.clearCustomFields();
+        
+            // Apply all <input> (not multiselect), <select> and <textarea> fields
+            jQuery(".email-registration-form .section.custom-fields :input:not(a > input, select)[id*=" + type + "]").each(function() {
+                if (jQuery(this).val().hasValue()) {
+                    obj.customFreeformField(jQuery(this).attr("id").toUntypedValue(), jQuery(this).val());
+                }
+            });
+            
+            // Apply all <select> fields
+            jQuery(".email-registration-form .section.custom-fields select[id*=" + type + "]").each(function() {
+                if (jQuery(this).val().hasValue()) {
+                    obj.customPickField(jQuery(this).attr("id").toUntypedValue(), jQuery(this).val());
+                }
+            });
+                
+            // Apply all multiselect fields
+            jQuery(".email-registration-form .section.custom-fields .checkboxes[id*=" + type + "]").each(function() {
+                obj.customPickField(jQuery(this).attr("id").toUntypedValue(),
+                jQuery.map(jQuery(this).children(".checkbox.selected"), function(v) { return jQuery(v).attr("data-id"); }));
+            });
+        };
+        
+        String.prototype.hasValue = function() {
+            return (this && jQuery.trim(this)); //IE8 doesn't have a native trim function
+        };
+        
+        Bloomerang.Account.applyEmailSignupCustomFields = function () {
+            Bloomerang.Util.applyEmailSignupCustomFields(this, "Account");
+            return this;
+        };
+        
+        Bloomerang.Interaction.applyEmailSignupCustomFields = function () {
+            Bloomerang.Util.applyEmailSignupCustomFields(this, "Interaction");
+            return this;
+        };
+        
+        String.prototype.toUntypedValue = function() {
+            return this.substring(this.indexOf('_') + 1);
+        };
+
+        jQuery.validator.addMethod("currency", function (value, element, options) {
+            return !value ||
+                value
+                  .replace("$", "")
+                  .replace(".", "")
+                  .split(",").join("")
+                  .match(/^\d+$/g);
+        }, "Not a valid currency");
+
+        jQuery.validator.classRuleSettings.currency = { currency: true };
+
+        jQuery.validator.addMethod("number", function (value, element, options) {
+            return !value ||
+                value
+                  .replace(".", "")
+                  .split(",").join("")
+                  .match(/^\d+$/g);
+        }, "Not a valid number");
+
+        jQuery.validator.classRuleSettings.number = { number: true };
+        
+        jQuery.validator.addMethod("validYear", function (value, element, options) {
+            try {
+                return (!value || value.match(/^[1-9]\d\d\d$/)) ? true : false;
+            }
+            catch (e) {
+                return false;
+            }
+        }, function () { return "Must be a 4 digit year"; });
+
+        jQuery.validator.classRuleSettings.validYear = { validYear: true };
+
+        // Intercept form submission to validate then submit via API
+        jQuery("#email-registration-form-container form").validate({
+            submitHandler: function () {
+                if (!Bloomerang.ValidateEmailSignupFormCaptcha()) {
+                  return false;
+                }
+            
+                // Restore proper callbacks in case there are multiple widgets on the page
+                Bloomerang.Api.OnSubmit = Bloomerang.Widget.Email.OnSubmit;
+                Bloomerang.Api.OnSuccess = Bloomerang.Widget.Email.OnSuccess;
+                Bloomerang.Api.OnError = Bloomerang.Widget.Email.OnError;
+                Bloomerang.Api.joinMailingList();
+            }
+        });
+        
+})(jQuery);
+    };
+    
+                var startBloomerangLoad = function() {
+                    if (window.bloomerangLoadStarted == undefined) {
+                        window.bloomerangLoadStarted = true;
+                        var script = document.createElement('script');
+                        script.type = 'text/javascript';
+                        script.src = 'https://crm.bloomerang.co/Content/Scripts/Api/Bloomerang-v2.js?nocache=1734641697';
+                        document.getElementsByTagName('head')[0].appendChild(script);
+                        waitForBloomerangLoad(function() { Bloomerang.Util.requireJQueryValidation(function() { insertForm55296(); })});
+                    }
+                    else {
+                        waitForBloomerangLoad(function() { Bloomerang.Util.requireJQueryValidation(function() { insertForm55296(); })});
+                    }
+                };
+
+                var waitForBloomerangLoad = function(callback) {
+                    if (typeof(Bloomerang) === 'undefined' || !Bloomerang._isReady) {
+                        setTimeout(function () { waitForBloomerangLoad(callback) }, 500);
+                    }
+                    else {
+                        if (true) {
+                            callback();
+                        } else {
+                            window.bloomerangLoadStarted = undefined;
+                            Bloomerang = undefined; // The version of Blomerang.js is not what we want. So blow it away and reload.
+                            startBloomerangLoad();
+                        }
+                    }
+                };
+
+                startBloomerangLoad();
+</script></pre></div>
+<!-- End Bloomerang signup form-->
+    
+<!-- dividing line-->	
+	<hr />        
+
+
+<!-- donate button -->
+<div align="center">
+	<h3>
+	Make a donation today, and support access to affordable outdoor recreation at Arctic Valley
+	</h3>
+		<a class="btn understrap-read-more-link" href="https://arcticvalley.org/anchorage-ski-club/support/">Donate</a>
+</div>
+<!--End donate button -->
+	
+	
+	
+    <div  id="content" class="container">
+    
+<!-- weather widget-->    
+    	   <div class="col-md-5 weather-widget">
+            <br />Widget not in any sidebars<br /> 
+    	   </div> 
+<!-- end weather widget-->
+    	   
+    	   
+    	   
+   
+<!-- dividing line-->    	           
+    	   <hr />        
+    	           
+	   <div id="primary" class="col-md-12 content-area">                   
+                     <main id="main" class="site-main" role="main">
+                     
+                     <h1>News &amp; Events</h1>
+                    
+                    
+                         
+                        
+                        
+                                                                                 
+                         
+                         
+                                
+						<div class="col-xs-12" style="margin: 1.5rem 0;">
+						   <a href="https://arcticvalley.org/kickoff2026/"><div class="col-md-4" style="background-color: gainsboro; background-image:url(https://arcticvalley.org/wp/wp-content/uploads/2026/10/Mountains-of-the-Moon-social-1000-x-1050-px.png); height: 250px;"></div></a>		<div class="col-md-8">
+						      <h5 style="margin-bottom: 5px;">Arctic Valley's Winter Kickoff Party</h5>
+                              <em style="font-size: .75rem; display: block; margin-bottom: 5px;">Friday, 16 Oct 2026</em>
+						      <p>Arctic Valley's Winter Kickoff Party is on Thursday, November 12th at 49th State Brewing. Help us kickoff our 90th Anniversary year in style! 🚪 Doors: 5pm 🎸 The Meat Rockets: 6pm 🎥 Mountains of the Moon: 7pm 🎸 Wiley Post:...</p>
+						      <br /><a class="btn understrap-read-more-link" href="https://arcticvalley.org/kickoff2026/">Read</a>
+						   </div>
+						</div>
+						<div class="col-xs-12" style="margin: 1.5rem 0;">
+						   <a href="https://arcticvalley.org/arctic-valleys-annual-gala-auction-october-3rd/"><div class="col-md-4" style="background-color: gainsboro; background-image:url(https://arcticvalley.org/wp/wp-content/uploads/2026/08/Auction-2026-Postcard.png); height: 250px;"></div></a>		<div class="col-md-8">
+						      <h5 style="margin-bottom: 5px;">Arctic Valley's Annual Gala &amp; Auction - October 3rd</h5>
+                              <em style="font-size: .75rem; display: block; margin-bottom: 5px;">Sunday, 30 Aug 2026</em>
+						      <p>Join us for a 1937-themed gala &amp; auction at Arctic Valley Lodge on October 3rd! 2027 is our 90th Anniversary, so we're kicking off a season-long celebration. We hope you'll be a part of it by participating in our online...</p>
+						      <br /><a class="btn understrap-read-more-link" href="https://arcticvalley.org/arctic-valleys-annual-gala-auction-october-3rd/">Read</a>
+						   </div>
+						</div>
+						<div class="col-xs-12" style="margin: 1.5rem 0;">
+						   <a href="https://arcticvalley.org/2026-27-season-pass-photo-contest/"><div class="col-md-4" style="background-color: gainsboro; background-image:url(https://arcticvalley.org/wp/wp-content/uploads/2026/07/Season-Pass-Contest.png); height: 250px;"></div></a>		<div class="col-md-8">
+						      <h5 style="margin-bottom: 5px;">2026-27 Season Pass Photo Contest!</h5>
+                              <em style="font-size: .75rem; display: block; margin-bottom: 5px;">Tuesday, 21 Jul 2026</em>
+						      <p>Just imagine if all that rain the past two weeks was snow! While we're waiting for the real thing to come, this is your opportunity to look back through last season's Arctic Valley photos and send us one (or many!)...</p>
+						      <br /><a class="btn understrap-read-more-link" href="https://arcticvalley.org/2026-27-season-pass-photo-contest/">Read</a>
+						   </div>
+						</div>
+						<div class="col-xs-12" style="margin: 1.5rem 0;">
+						   <a href="https://arcticvalley.org/arctic-valleys-fairways-to-fresh-tracks-golf-tournament/"><div class="col-md-4" style="background-color: gainsboro; background-image:url(https://arcticvalley.org/wp/wp-content/uploads/2026/06/Anchorage-Ski-Clubs-6.png); height: 250px;"></div></a>		<div class="col-md-8">
+						      <h5 style="margin-bottom: 5px;">Arctic Valley's Fairways to Fresh Tracks Golf Tournament</h5>
+                              <em style="font-size: .75rem; display: block; margin-bottom: 5px;">Wednesday, 24 Jun 2026</em>
+						      <p>Friday, September 11, 2026 at Moose Run Golf Course Learn More and Sign Up</p>
+						      <br /><a class="btn understrap-read-more-link" href="https://arcticvalley.org/arctic-valleys-fairways-to-fresh-tracks-golf-tournament/">Read</a>
+						   </div>
+						</div>
+						<div class="col-xs-12" style="margin: 1.5rem 0;">
+						   <a href="https://arcticvalley.org/2026-anchorage-ski-club-annual-meeting-info/"><div class="col-md-4" style="background-color: gainsboro; background-image:url(https://arcticvalley.org/wp/wp-content/uploads/2026/03/Anchorage-Ski-Club-Annual-Meeting-1.png); height: 250px;"></div></a>		<div class="col-md-8">
+						      <h5 style="margin-bottom: 5px;">2026 Anchorage Ski Club Annual Meeting Info</h5>
+                              <em style="font-size: .75rem; display: block; margin-bottom: 5px;">Tuesday, 31 Mar 2026</em>
+						      <p>Meeting When: April 12th, 2026 at 6:15pmWhere: Alpenglow Lodge at Arctic Valley Ski AreaPurpose: To allow Board of Directors to report on the business and affairs of the corporation for the current year, elect directors for expiring (or vacant) board...</p>
+						      <br /><a class="btn understrap-read-more-link" href="https://arcticvalley.org/2026-anchorage-ski-club-annual-meeting-info/">Read</a>
+						   </div>
+						</div>
+                                                
+<div class="col-xs-12" style="margin: 1.5rem 0; text-align:center;">
+        <a href="https://arcticvalley.org/news-events/" alt="Older Posts">--- Read Older Posts ---</a>
+</div>                  
+                        
+                    
+                    <br />                    
+                    <hr />
+                    <br />
+
+                    <h2 style="text-align: center;">Thank you to our generous sponsors</h2>
+                    <hr />
+                    <br />						 
+                    <style>.logo_showcase .slick-slide { height: auto; }</style>
+                    <br />
+                    
+		<style>
+			#wpls-logo-showcase-slider-1 .wpls-fix-box,
+			#wpls-logo-showcase-slider-1 .wpls-fix-box img.wp-post-image{max-height:250px; }
+		</style>
+
+		<div class="wpls-wrap wpls-logo-showcase-slider-wrp wpls-logo-clearfix wpls-design-1 " data-conf="{&quot;slides_column&quot;:4,&quot;slides_scroll&quot;:1,&quot;dots&quot;:&quot;true&quot;,&quot;arrows&quot;:&quot;true&quot;,&quot;autoplay&quot;:&quot;true&quot;,&quot;autoplay_interval&quot;:3000,&quot;loop&quot;:&quot;true&quot;,&quot;rtl&quot;:&quot;false&quot;,&quot;speed&quot;:800,&quot;center_mode&quot;:&quot;false&quot;,&quot;lazyload&quot;:&quot;&quot;}">
+			<div class="wpls-logo-showcase logo_showcase wpls-logo-slider  sliderimage_hide_border " id="wpls-logo-showcase-slider-1" >
+				<div class="wpls-logo-cnt">
+	<div class="wpls-fix-box">
+				<a href="http://www.matson.com" target="_blank">
+			<img class="wp-post-image"  src="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2017/03/matson.jpg?fit=1450%2C327&#038;ssl=1" alt="" />
+		</a>
+			</div>
+	</div><div class="wpls-logo-cnt">
+	<div class="wpls-fix-box">
+				<a href="http://www.alaskawaste.net" target="_blank">
+			<img class="wp-post-image"  src="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2017/06/AlaskaWaste300x300-e1677023412724.jpg?fit=300%2C109&#038;ssl=1" alt="" />
+		</a>
+			</div>
+	</div><div class="wpls-logo-cnt">
+	<div class="wpls-fix-box">
+				<a href="https://www.akortho.com/" target="_blank">
+			<img class="wp-post-image"  src="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2024/01/Final-AOS-Logo-for-Online-e1705442344390.jpg?fit=1042%2C422&#038;ssl=1" alt="" />
+		</a>
+			</div>
+	</div><div class="wpls-logo-cnt">
+	<div class="wpls-fix-box">
+				<a href="https://www.anchorage.net/" target="_blank">
+			<img class="wp-post-image"  src="https://i0.wp.com/arcticvalley.org/wp/wp-content/uploads/2025/05/visitanchorage.png?fit=360%2C92&#038;ssl=1" alt="" />
+		</a>
+			</div>
+	</div><div class="wpls-logo-cnt">
+	<div class="wpls-fix-box">
+				<a href="https://arcticvalley.org/wp/wp-content/uploads/2026/03/Logo.png.png" target="_blank">
+			<img class="wp-post-image"  src="" alt="" />
+		</a>
+			</div>
+	</div>			</div>
+		</div>
+
+		                    
+                    
+                        
+                    </main><!-- #main -->
+                   
+    	       </div><!-- #primary -->
+        
+            
+            </div><!-- .row -->
+           
+       </div><!-- Container end -->
+        
+    </div><!-- Wrapper end -->
+
+
+
+<div class="wrapper" id="wrapper-footer">
+    
+    <div class="container">
+
+        <div class="row" style="margin-top: 3rem;">
+
+	    <div class="col-md-5" style="margin-bottom: 2rem;">
+	    	<a href="/" class="footer-logo"><img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/arctic-valley-white.png" alt="Arctic Valley" /></a>
+	    	<div class="menu-main-container"><ul id="menu-main" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6997"><a href="https://arcticvalley.org/summer-2/">Summer</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-147"><a href="https://arcticvalley.org/summer-2/">Summer at Arctic Valley</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67706"><a href="https://arcticvalley.org/lodge-rentals/">Weddings &#038; Events</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-118294"><a href="https://arcticvalley.org/summer-2/goetzcabin/">Goetz Public Use Cabin</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24022"><a href="https://arcticvalley.org/summer-2/chair-2-public-use-cabin/">Chair 2 Public Use Cabin</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-95415"><a href="https://arcticvalley.org/hopecabin/">Hope Corner Cabin</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74391"><a href="https://arcticvalley.org/summer-2/chairliftrides/">Scenic Chairlift Rides</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-74127"><a href="https://arcticvalley.org/calendar/chugachfest/">Chugach Fest – June 19 &#038; 20 2026</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-508"><a href="https://arcticvalley.org/winter/ski-lifts/">Winter</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-146"><a href="https://arcticvalley.org/winter/">Winter at Arctic Valley</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6862"><a href="https://arcticvalley.org/winter/avst/">Arctic Valley Ski Team</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1303"><a href="https://arcticvalley.org/conditions/">Conditions</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-66892"><a href="https://arcticvalley.org/calendar/">Events</a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-post menu-item-91822"><a href="https://arcticvalley.org/merrymarmot/">Merry Marmot – April 11 2026</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-post menu-item-132322"><a href="https://arcticvalley.org/shredfest2026/">SHREDFEST – April 19 2026</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-395"><a href="https://arcticvalley.org/winter/education-arctic-valley/">Lessons &#038; Classes</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-24"><a href="https://arcticvalley.org/winter/lift-rates-hours/">Lift Rates &#038; Hours</a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-105956"><a href="https://arcticvalley.org/winter/lift-rates-hours/upload-your-season-pass-photo/">Upload your season pass photo!</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43505"><a href="https://arcticvalley.org/winter/policies/">Safety &#038; Policies</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-63281"><a href="https://arcticvalley.org/winter/ski-patrol/">Ski Patrol</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82847"><a href="https://arcticvalley.org/rentals/">Ski &#038; Snowboard Rentals</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-134918"><a href="https://arcticvalley.org/tubing/">Snow Tubing</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-668"><a href="https://arcticvalley.org/winter/ski-lifts/">The Mountain</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-295"><a href="https://arcticvalley.org/anchorage-ski-club/">Anchorage Ski Club</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67034"><a href="https://arcticvalley.org/anchorage-ski-club/">Who We Are</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-797"><a href="https://arcticvalley.org/anchorage-ski-club/support/">Support Us</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67051"><a href="https://arcticvalley.org/anchorage-ski-club/membership/">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-670"><a href="https://arcticvalley.org/anchorage-ski-club/volunteer/">Volunteering</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-65434"><a href="https://arcticvalley.org/anchorage-ski-club/aschistory/">Preserving the Past</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-316"><a href="https://arcticvalley.org/calendar/">Enjoying the Present (Events)</a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-74934"><a href="https://anchorageskiclub.schoolauction.net/ascauction2026/">Arctic Valley&#8217;s Annual Auction</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-post menu-item-119153"><a href="https://arcticvalley.org/av-master-plan/">Arctic Valley’s Master Plan</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-72722"><a href="https://arcticvalley.org/ensuring-the-future/">Ensuring the Future</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-23"><a href="https://arcticvalley.org/contact/">Contact</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-338"><a href="https://arcticvalley.org/contact/directions-arctic-valley/">Directions</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-340"><a href="https://arcticvalley.org/contact/">Contact</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-143211"><a href="https://arcticvalley.org/contact/join-mailing-list/">Join Our Email List</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-117538"><a href="https://arcticvalley.org/jobs/">Jobs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-66906"><a href="https://arcticvalley.org/anchorage-ski-club/volunteer/">Volunteer</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-84674"><a href="https://arcticvalley.org/virtual-suggestion-box/">Virtual Suggestion Box</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-134917"><a href="https://arcticvalley.org/donation-request/">Donation Request</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-994"><a href="https://arcticvalley.org/shop/">Buy Online</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-997"><a href="https://arcticvalley.org/shop/">Shop</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-995"><a href="https://arcticvalley.org/shop/cart/">Cart</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-996"><a href="https://arcticvalley.org/shop/my-account/">My Account</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-130135"><a href="https://arcticvalley.org/purchase-terms-conditions/">Purchase Terms &amp; Conditions</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-81217"><a href="https://arcticvalley.org/anchorage-ski-club/support/">Donate Now!</a></li>
+</ul></div>	    	<div class="social-links">
+	    		<a href="https://www.facebook.com/SkiArctic/"><img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/fb.png" alt="Arctic Valley on Facebook" /></a>
+	    		<a href="https://www.instagram.com/arcticvalley/"><img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/insta.png" alt="Arctic Valley on Instagram" /></a>
+	    		<a href="https://goo.gl/maps/C2CBUN2jChr75WBXA"><img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/gp.png" alt="Arctic Valley on Google Maps" /></a>
+	    	</div>
+	    </div>
+    	    <div class="col-md-7" style="border-left: 1px solid white;">
+	    	<div class="col-xs-4">
+			<img src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/img/asc-logo.png" alt="Anchorage Ski Club" />
+	    	</div>
+	    	<div class="col-xs-8" style="margin-bottom: 2rem;">
+			<p style="margin-top: 2rem; border-bottom: 1px solid white; padding-bottom: 1rem;">Arctic Valley is run by volunteers and staff from the Anchorage Ski Club, a 501(c)3 Non-Profit.</p>
+		    	<div class="menu-nonprofit-container"><ul id="menu-nonprofit" class="menu"><li id="menu-item-495" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-495"><a href="https://arcticvalley.org/anchorage-ski-club/">About ASC</a></li>
+<li id="menu-item-494" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-494"><a href="https://arcticvalley.org/anchorage-ski-club/volunteer/">Volunteer</a></li>
+<li id="menu-item-496" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-496"><a href="https://arcticvalley.org/contact/">Contact</a></li>
+<li id="menu-item-146423" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-146423"><a href="https://arcticvalley.org/jobs/">Jobs</a></li>
+</ul></div>	    	</div>
+	    </div>
+
+            <div class="col-md-12">
+    
+                <footer id="colophon" class="site-footer" role="contentinfo">
+
+                    <div class="site-info">
+                        &copy; 2026 Anchorage Ski Club, Arctic Valley, and Alpenglow Lodge | Registered 501(c)(3) organization 
+ Tax ID: 92-6003384 | PO Box 200546 Anchorage, AK 99520-0546 | 18800 Arctic Valley Road, Anchorage, AK 99505 | Information: 907-428-1208 | Lodge: 907-301-1031
+                    </div><!-- .site-info -->
+
+                </footer><!-- #colophon -->
+
+            </div><!--col end -->
+
+        </div><!-- row end -->
+        
+    </div><!-- container end -->
+    
+</div><!-- wrapper end -->
+
+</div><!-- #page -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp/wp-*.php","/wp/wp-admin/*","/wp/wp-content/uploads/*","/wp/wp-content/*","/wp/wp-content/plugins/*","/wp/wp-content/themes/understrap-child-master/*","/wp/wp-content/themes/understrap/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="text/javascript">jQuery(function($){		function load_authorize_net_cim_credit_card_payment_form_handler() {
+			window.wc_authorize_net_cim_credit_card_payment_form_handler = new WC_Authorize_Net_Payment_Form_Handler( {"plugin_id":"authorize_net_cim","id":"authorize_net_cim_credit_card","id_dasherized":"authorize-net-cim-credit-card","type":"credit-card","csc_required":true,"csc_required_for_tokens":false,"logging_enabled":false,"lightbox_enabled":false,"login_id":"57tdL53CS","client_key":"37sUTU9Xn55PBPUMTsHqqXVh489xhTZCgs3G49TE4aQB485c2sy3ywqf2ZGReSk4","general_error":"An error occurred, please try again or try an alternate form of payment.","ajax_url":"https:\/\/arcticvalley.org\/wp\/wp-admin\/admin-ajax.php","ajax_log_nonce":"c4bbeae287","enabled_card_types":["visa","mastercard","amex","discover"]} );window.jQuery( document.body ).trigger( "update_checkout" );		}
+
+		try {
+
+			if ( 'undefined' !== typeof WC_Authorize_Net_Payment_Form_Handler ) {
+				load_authorize_net_cim_credit_card_payment_form_handler();
+			} else {
+				window.jQuery( document.body ).on( 'wc_authorize_net_payment_form_handler_loaded', load_authorize_net_cim_credit_card_payment_form_handler );
+			}
+
+		} catch ( err ) {
+
+			
+		var errorName    = '',
+		    errorMessage = '';
+
+		if ( 'undefined' === typeof err || 0 === err.length || ! err ) {
+			errorName    = 'A script error has occurred.';
+			errorMessage = 'The script WC_Authorize_Net_Payment_Form_Handler could not be loaded.';
+		} else {
+			errorName    = 'undefined' !== typeof err.name    ? err.name    : '';
+			errorMessage = 'undefined' !== typeof err.message ? err.message : '';
+		}
+
+		
+		jQuery.post( 'https://arcticvalley.org/wp/wp-admin/admin-ajax.php', {
+			action:   'wc_authorize_net_cim_credit_card_payment_form_log_script_event',
+			security: '0effeb1aac',
+			name:     errorName,
+			message:  errorMessage,
+		} );
+
+				}
+		});</script><script type="text/javascript">jQuery(function($){		function load_authorize_net_cim_echeck_payment_form_handler() {
+			window.wc_authorize_net_cim_echeck_payment_form_handler = new WC_Authorize_Net_Payment_Form_Handler( {"plugin_id":"authorize_net_cim","id":"authorize_net_cim_echeck","id_dasherized":"authorize-net-cim-echeck","type":"echeck","csc_required":false,"csc_required_for_tokens":false,"logging_enabled":false,"lightbox_enabled":false,"login_id":"57tdL53CS","client_key":"37sUTU9Xn55PBPUMTsHqqXVh489xhTZCgs3G49TE4aQB485c2sy3ywqf2ZGReSk4","general_error":"An error occurred, please try again or try an alternate form of payment.","ajax_url":"https:\/\/arcticvalley.org\/wp\/wp-admin\/admin-ajax.php","ajax_log_nonce":"00a7e55d66"} );window.jQuery( document.body ).trigger( "update_checkout" );		}
+
+		try {
+
+			if ( 'undefined' !== typeof WC_Authorize_Net_Payment_Form_Handler ) {
+				load_authorize_net_cim_echeck_payment_form_handler();
+			} else {
+				window.jQuery( document.body ).on( 'wc_authorize_net_payment_form_handler_loaded', load_authorize_net_cim_echeck_payment_form_handler );
+			}
+
+		} catch ( err ) {
+
+			
+		var errorName    = '',
+		    errorMessage = '';
+
+		if ( 'undefined' === typeof err || 0 === err.length || ! err ) {
+			errorName    = 'A script error has occurred.';
+			errorMessage = 'The script WC_Authorize_Net_Payment_Form_Handler could not be loaded.';
+		} else {
+			errorName    = 'undefined' !== typeof err.name    ? err.name    : '';
+			errorMessage = 'undefined' !== typeof err.message ? err.message : '';
+		}
+
+		
+		jQuery.post( 'https://arcticvalley.org/wp/wp-admin/admin-ajax.php', {
+			action:   'wc_authorize_net_cim_echeck_payment_form_log_script_event',
+			security: 'ded2a157ee',
+			name:     errorName,
+			message:  errorMessage,
+		} );
+
+				}
+		});</script>	<script>
+		(function () {
+			var c = document.body.className;
+			c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
+			document.body.className = c;
+		})();
+	</script>
+	<script id="react-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/vendor/react.min.js"></script>
+<script id="react-jsx-runtime-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/vendor/react-jsx-runtime.min.js"></script>
+<script id="wp-hooks-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/hooks.min.js"></script>
+<script id="wp-deprecated-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/deprecated.min.js"></script>
+<script id="wp-dom-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/dom.min.js"></script>
+<script id="react-dom-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/vendor/react-dom.min.js"></script>
+<script id="wp-escape-html-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/escape-html.min.js"></script>
+<script id="wp-element-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/element.min.js"></script>
+<script id="wp-is-shallow-equal-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/is-shallow-equal.min.js"></script>
+<script id="wp-i18n-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/i18n.min.js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-keycodes-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/keycodes.min.js"></script>
+<script id="wp-priority-queue-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/priority-queue.min.js"></script>
+<script id="wp-private-apis-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/private-apis.min.js"></script>
+<script id="wp-undo-manager-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/undo-manager.min.js"></script>
+<script id="wp-compose-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/compose.min.js"></script>
+<script id="wp-primitives-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/primitives.min.js"></script>
+<script id="wp-plugins-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/plugins.min.js"></script>
+<script id="wp-polyfill-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/vendor/wp-polyfill.min.js"></script>
+<script id="wc-cart-checkout-base-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-cart-checkout-base-frontend.js"></script>
+<script id="wc-cart-checkout-vendors-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-cart-checkout-vendors-frontend.js"></script>
+<script id="wc-types-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-types.js"></script>
+<script id="wc-blocks-checkout-events-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/blocks-checkout-events.js"></script>
+<script id="wp-url-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/url.min.js"></script>
+<script id="wp-api-fetch-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/api-fetch.min.js"></script>
+<script id="wp-api-fetch-js-after">
+wp.apiFetch.use( wp.apiFetch.createRootURLMiddleware( "https://arcticvalley.org/wp-json/" ) );
+wp.apiFetch.nonceMiddleware = wp.apiFetch.createNonceMiddleware( "d617675f2b" );
+wp.apiFetch.use( wp.apiFetch.nonceMiddleware );
+wp.apiFetch.use( wp.apiFetch.mediaUploadMiddleware );
+wp.apiFetch.nonceEndpoint = "https://arcticvalley.org/wp/wp-admin/admin-ajax.php?action=rest-nonce";
+//# sourceURL=wp-api-fetch-js-after
+</script>
+<script id="wc-settings-js-before">
+var wcSettings = JSON.parse( decodeURIComponent( '%7B%22shippingCostRequiresAddress%22%3Afalse%2C%22adminUrl%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fwp%5C%2Fwp-admin%5C%2F%22%2C%22countries%22%3A%7B%22AF%22%3A%22Afghanistan%22%2C%22AX%22%3A%22%5Cu00c5land%20Islands%22%2C%22AL%22%3A%22Albania%22%2C%22DZ%22%3A%22Algeria%22%2C%22AS%22%3A%22American%20Samoa%22%2C%22AD%22%3A%22Andorra%22%2C%22AO%22%3A%22Angola%22%2C%22AI%22%3A%22Anguilla%22%2C%22AQ%22%3A%22Antarctica%22%2C%22AG%22%3A%22Antigua%20and%20Barbuda%22%2C%22AR%22%3A%22Argentina%22%2C%22AM%22%3A%22Armenia%22%2C%22AW%22%3A%22Aruba%22%2C%22AU%22%3A%22Australia%22%2C%22AT%22%3A%22Austria%22%2C%22AZ%22%3A%22Azerbaijan%22%2C%22BS%22%3A%22Bahamas%22%2C%22BH%22%3A%22Bahrain%22%2C%22BD%22%3A%22Bangladesh%22%2C%22BB%22%3A%22Barbados%22%2C%22BY%22%3A%22Belarus%22%2C%22PW%22%3A%22Belau%22%2C%22BE%22%3A%22Belgium%22%2C%22BZ%22%3A%22Belize%22%2C%22BJ%22%3A%22Benin%22%2C%22BM%22%3A%22Bermuda%22%2C%22BT%22%3A%22Bhutan%22%2C%22BO%22%3A%22Bolivia%22%2C%22BQ%22%3A%22Bonaire%2C%20Saint%20Eustatius%20and%20Saba%22%2C%22BA%22%3A%22Bosnia%20and%20Herzegovina%22%2C%22BW%22%3A%22Botswana%22%2C%22BV%22%3A%22Bouvet%20Island%22%2C%22BR%22%3A%22Brazil%22%2C%22IO%22%3A%22British%20Indian%20Ocean%20Territory%22%2C%22BN%22%3A%22Brunei%22%2C%22BG%22%3A%22Bulgaria%22%2C%22BF%22%3A%22Burkina%20Faso%22%2C%22BI%22%3A%22Burundi%22%2C%22KH%22%3A%22Cambodia%22%2C%22CM%22%3A%22Cameroon%22%2C%22CA%22%3A%22Canada%22%2C%22CV%22%3A%22Cape%20Verde%22%2C%22KY%22%3A%22Cayman%20Islands%22%2C%22CF%22%3A%22Central%20African%20Republic%22%2C%22TD%22%3A%22Chad%22%2C%22CL%22%3A%22Chile%22%2C%22CN%22%3A%22China%22%2C%22CX%22%3A%22Christmas%20Island%22%2C%22CC%22%3A%22Cocos%20%28Keeling%29%20Islands%22%2C%22CO%22%3A%22Colombia%22%2C%22KM%22%3A%22Comoros%22%2C%22CG%22%3A%22Congo%20%28Brazzaville%29%22%2C%22CD%22%3A%22Congo%20%28Kinshasa%29%22%2C%22CK%22%3A%22Cook%20Islands%22%2C%22CR%22%3A%22Costa%20Rica%22%2C%22HR%22%3A%22Croatia%22%2C%22CU%22%3A%22Cuba%22%2C%22CW%22%3A%22Cura%26ccedil%3Bao%22%2C%22CY%22%3A%22Cyprus%22%2C%22CZ%22%3A%22Czech%20Republic%22%2C%22DK%22%3A%22Denmark%22%2C%22DJ%22%3A%22Djibouti%22%2C%22DM%22%3A%22Dominica%22%2C%22DO%22%3A%22Dominican%20Republic%22%2C%22EC%22%3A%22Ecuador%22%2C%22EG%22%3A%22Egypt%22%2C%22SV%22%3A%22El%20Salvador%22%2C%22GQ%22%3A%22Equatorial%20Guinea%22%2C%22ER%22%3A%22Eritrea%22%2C%22EE%22%3A%22Estonia%22%2C%22SZ%22%3A%22Eswatini%22%2C%22ET%22%3A%22Ethiopia%22%2C%22FK%22%3A%22Falkland%20Islands%22%2C%22FO%22%3A%22Faroe%20Islands%22%2C%22FJ%22%3A%22Fiji%22%2C%22FI%22%3A%22Finland%22%2C%22FR%22%3A%22France%22%2C%22GF%22%3A%22French%20Guiana%22%2C%22PF%22%3A%22French%20Polynesia%22%2C%22TF%22%3A%22French%20Southern%20Territories%22%2C%22GA%22%3A%22Gabon%22%2C%22GM%22%3A%22Gambia%22%2C%22GE%22%3A%22Georgia%22%2C%22DE%22%3A%22Germany%22%2C%22GH%22%3A%22Ghana%22%2C%22GI%22%3A%22Gibraltar%22%2C%22GR%22%3A%22Greece%22%2C%22GL%22%3A%22Greenland%22%2C%22GD%22%3A%22Grenada%22%2C%22GP%22%3A%22Guadeloupe%22%2C%22GU%22%3A%22Guam%22%2C%22GT%22%3A%22Guatemala%22%2C%22GG%22%3A%22Guernsey%22%2C%22GN%22%3A%22Guinea%22%2C%22GW%22%3A%22Guinea-Bissau%22%2C%22GY%22%3A%22Guyana%22%2C%22HT%22%3A%22Haiti%22%2C%22HM%22%3A%22Heard%20Island%20and%20McDonald%20Islands%22%2C%22HN%22%3A%22Honduras%22%2C%22HK%22%3A%22Hong%20Kong%22%2C%22HU%22%3A%22Hungary%22%2C%22IS%22%3A%22Iceland%22%2C%22IN%22%3A%22India%22%2C%22ID%22%3A%22Indonesia%22%2C%22IR%22%3A%22Iran%22%2C%22IQ%22%3A%22Iraq%22%2C%22IE%22%3A%22Ireland%22%2C%22IM%22%3A%22Isle%20of%20Man%22%2C%22IL%22%3A%22Israel%22%2C%22IT%22%3A%22Italy%22%2C%22CI%22%3A%22Ivory%20Coast%22%2C%22JM%22%3A%22Jamaica%22%2C%22JP%22%3A%22Japan%22%2C%22JE%22%3A%22Jersey%22%2C%22JO%22%3A%22Jordan%22%2C%22KZ%22%3A%22Kazakhstan%22%2C%22KE%22%3A%22Kenya%22%2C%22KI%22%3A%22Kiribati%22%2C%22XK%22%3A%22Kosovo%22%2C%22KW%22%3A%22Kuwait%22%2C%22KG%22%3A%22Kyrgyzstan%22%2C%22LA%22%3A%22Laos%22%2C%22LV%22%3A%22Latvia%22%2C%22LB%22%3A%22Lebanon%22%2C%22LS%22%3A%22Lesotho%22%2C%22LR%22%3A%22Liberia%22%2C%22LY%22%3A%22Libya%22%2C%22LI%22%3A%22Liechtenstein%22%2C%22LT%22%3A%22Lithuania%22%2C%22LU%22%3A%22Luxembourg%22%2C%22MO%22%3A%22Macao%22%2C%22MG%22%3A%22Madagascar%22%2C%22MW%22%3A%22Malawi%22%2C%22MY%22%3A%22Malaysia%22%2C%22MV%22%3A%22Maldives%22%2C%22ML%22%3A%22Mali%22%2C%22MT%22%3A%22Malta%22%2C%22MH%22%3A%22Marshall%20Islands%22%2C%22MQ%22%3A%22Martinique%22%2C%22MR%22%3A%22Mauritania%22%2C%22MU%22%3A%22Mauritius%22%2C%22YT%22%3A%22Mayotte%22%2C%22MX%22%3A%22Mexico%22%2C%22FM%22%3A%22Micronesia%22%2C%22MD%22%3A%22Moldova%22%2C%22MC%22%3A%22Monaco%22%2C%22MN%22%3A%22Mongolia%22%2C%22ME%22%3A%22Montenegro%22%2C%22MS%22%3A%22Montserrat%22%2C%22MA%22%3A%22Morocco%22%2C%22MZ%22%3A%22Mozambique%22%2C%22MM%22%3A%22Myanmar%22%2C%22NA%22%3A%22Namibia%22%2C%22NR%22%3A%22Nauru%22%2C%22NP%22%3A%22Nepal%22%2C%22NL%22%3A%22Netherlands%22%2C%22NC%22%3A%22New%20Caledonia%22%2C%22NZ%22%3A%22New%20Zealand%22%2C%22NI%22%3A%22Nicaragua%22%2C%22NE%22%3A%22Niger%22%2C%22NG%22%3A%22Nigeria%22%2C%22NU%22%3A%22Niue%22%2C%22NF%22%3A%22Norfolk%20Island%22%2C%22KP%22%3A%22North%20Korea%22%2C%22MK%22%3A%22North%20Macedonia%22%2C%22MP%22%3A%22Northern%20Mariana%20Islands%22%2C%22NO%22%3A%22Norway%22%2C%22OM%22%3A%22Oman%22%2C%22PK%22%3A%22Pakistan%22%2C%22PS%22%3A%22Palestinian%20Territory%22%2C%22PA%22%3A%22Panama%22%2C%22PG%22%3A%22Papua%20New%20Guinea%22%2C%22PY%22%3A%22Paraguay%22%2C%22PE%22%3A%22Peru%22%2C%22PH%22%3A%22Philippines%22%2C%22PN%22%3A%22Pitcairn%22%2C%22PL%22%3A%22Poland%22%2C%22PT%22%3A%22Portugal%22%2C%22PR%22%3A%22Puerto%20Rico%22%2C%22QA%22%3A%22Qatar%22%2C%22RE%22%3A%22Reunion%22%2C%22RO%22%3A%22Romania%22%2C%22RU%22%3A%22Russia%22%2C%22RW%22%3A%22Rwanda%22%2C%22ST%22%3A%22S%26atilde%3Bo%20Tom%26eacute%3B%20and%20Pr%26iacute%3Bncipe%22%2C%22BL%22%3A%22Saint%20Barth%26eacute%3Blemy%22%2C%22SH%22%3A%22Saint%20Helena%22%2C%22KN%22%3A%22Saint%20Kitts%20and%20Nevis%22%2C%22LC%22%3A%22Saint%20Lucia%22%2C%22SX%22%3A%22Saint%20Martin%20%28Dutch%20part%29%22%2C%22MF%22%3A%22Saint%20Martin%20%28French%20part%29%22%2C%22PM%22%3A%22Saint%20Pierre%20and%20Miquelon%22%2C%22VC%22%3A%22Saint%20Vincent%20and%20the%20Grenadines%22%2C%22WS%22%3A%22Samoa%22%2C%22SM%22%3A%22San%20Marino%22%2C%22SA%22%3A%22Saudi%20Arabia%22%2C%22SN%22%3A%22Senegal%22%2C%22RS%22%3A%22Serbia%22%2C%22SC%22%3A%22Seychelles%22%2C%22SL%22%3A%22Sierra%20Leone%22%2C%22SG%22%3A%22Singapore%22%2C%22SK%22%3A%22Slovakia%22%2C%22SI%22%3A%22Slovenia%22%2C%22SB%22%3A%22Solomon%20Islands%22%2C%22SO%22%3A%22Somalia%22%2C%22ZA%22%3A%22South%20Africa%22%2C%22GS%22%3A%22South%20Georgia%5C%2FSandwich%20Islands%22%2C%22KR%22%3A%22South%20Korea%22%2C%22SS%22%3A%22South%20Sudan%22%2C%22ES%22%3A%22Spain%22%2C%22LK%22%3A%22Sri%20Lanka%22%2C%22SD%22%3A%22Sudan%22%2C%22SR%22%3A%22Suriname%22%2C%22SJ%22%3A%22Svalbard%20and%20Jan%20Mayen%22%2C%22SE%22%3A%22Sweden%22%2C%22CH%22%3A%22Switzerland%22%2C%22SY%22%3A%22Syria%22%2C%22TW%22%3A%22Taiwan%22%2C%22TJ%22%3A%22Tajikistan%22%2C%22TZ%22%3A%22Tanzania%22%2C%22TH%22%3A%22Thailand%22%2C%22TL%22%3A%22Timor-Leste%22%2C%22TG%22%3A%22Togo%22%2C%22TK%22%3A%22Tokelau%22%2C%22TO%22%3A%22Tonga%22%2C%22TT%22%3A%22Trinidad%20and%20Tobago%22%2C%22TN%22%3A%22Tunisia%22%2C%22TR%22%3A%22T%5Cu00fcrkiye%22%2C%22TM%22%3A%22Turkmenistan%22%2C%22TC%22%3A%22Turks%20and%20Caicos%20Islands%22%2C%22TV%22%3A%22Tuvalu%22%2C%22UG%22%3A%22Uganda%22%2C%22UA%22%3A%22Ukraine%22%2C%22AE%22%3A%22United%20Arab%20Emirates%22%2C%22GB%22%3A%22United%20Kingdom%20%28UK%29%22%2C%22US%22%3A%22United%20States%20%28US%29%22%2C%22UM%22%3A%22United%20States%20%28US%29%20Minor%20Outlying%20Islands%22%2C%22UY%22%3A%22Uruguay%22%2C%22UZ%22%3A%22Uzbekistan%22%2C%22VU%22%3A%22Vanuatu%22%2C%22VA%22%3A%22Vatican%22%2C%22VE%22%3A%22Venezuela%22%2C%22VN%22%3A%22Vietnam%22%2C%22VG%22%3A%22Virgin%20Islands%20%28British%29%22%2C%22VI%22%3A%22Virgin%20Islands%20%28US%29%22%2C%22WF%22%3A%22Wallis%20and%20Futuna%22%2C%22EH%22%3A%22Western%20Sahara%22%2C%22YE%22%3A%22Yemen%22%2C%22ZM%22%3A%22Zambia%22%2C%22ZW%22%3A%22Zimbabwe%22%7D%2C%22currency%22%3A%7B%22code%22%3A%22USD%22%2C%22precision%22%3A2%2C%22symbol%22%3A%22%24%22%2C%22symbolPosition%22%3A%22left%22%2C%22decimalSeparator%22%3A%22.%22%2C%22thousandSeparator%22%3A%22%2C%22%2C%22priceFormat%22%3A%22%251%24s%252%24s%22%7D%2C%22currentUserId%22%3A0%2C%22currentUserIsAdmin%22%3Afalse%2C%22currentThemeIsFSETheme%22%3Afalse%2C%22dateFormat%22%3A%22F%20j%2C%20Y%22%2C%22homeUrl%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2F%22%2C%22locale%22%3A%7B%22siteLocale%22%3A%22en_US%22%2C%22userLocale%22%3A%22en_US%22%2C%22weekdaysShort%22%3A%5B%22Sun%22%2C%22Mon%22%2C%22Tue%22%2C%22Wed%22%2C%22Thu%22%2C%22Fri%22%2C%22Sat%22%5D%7D%2C%22isRemoteLoggingEnabled%22%3Afalse%2C%22dashboardUrl%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fshop%5C%2Fmy-account%5C%2F%22%2C%22orderStatuses%22%3A%7B%22pending%22%3A%22Pending%20payment%22%2C%22processing%22%3A%22Processing%22%2C%22on-hold%22%3A%22On%20hold%22%2C%22completed%22%3A%22Completed%22%2C%22cancelled%22%3A%22Cancelled%22%2C%22refunded%22%3A%22Refunded%22%2C%22failed%22%3A%22Failed%22%2C%22checkout-draft%22%3A%22Draft%22%7D%2C%22placeholderImgSrc%22%3A%22https%3A%5C%2F%5C%2Fi0.wp.com%5C%2Farcticvalley.org%5C%2Fwp%5C%2Fwp-content%5C%2Fuploads%5C%2Fwoocommerce-placeholder.png%3Fresize%3D300%252C300%26ssl%3D1%22%2C%22productsSettings%22%3A%7B%22cartRedirectAfterAdd%22%3Atrue%7D%2C%22siteTitle%22%3A%22Arctic%20Valley%20Ski%20Area%22%2C%22storePages%22%3A%7B%22myaccount%22%3A%7B%22id%22%3A159%2C%22title%22%3A%22My%20Account%22%2C%22permalink%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fshop%5C%2Fmy-account%5C%2F%22%7D%2C%22shop%22%3A%7B%22id%22%3A154%2C%22title%22%3A%22Shop%22%2C%22permalink%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fshop%5C%2F%22%7D%2C%22cart%22%3A%7B%22id%22%3A157%2C%22title%22%3A%22Cart%22%2C%22permalink%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fshop%5C%2Fcart%5C%2F%22%7D%2C%22checkout%22%3A%7B%22id%22%3A158%2C%22title%22%3A%22Checkout%22%2C%22permalink%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fshop%5C%2Fcheckout%5C%2F%22%7D%2C%22privacy%22%3A%7B%22id%22%3A0%2C%22title%22%3A%22%22%2C%22permalink%22%3Afalse%7D%2C%22terms%22%3A%7B%22id%22%3A125507%2C%22title%22%3A%22Purchase%20Terms%20%26amp%3B%20Conditions%22%2C%22permalink%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fpurchase-terms-conditions%5C%2F%22%7D%7D%2C%22wcAssetUrl%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fwp%5C%2Fwp-content%5C%2Fplugins%5C%2Fwoocommerce%5C%2Fassets%5C%2F%22%2C%22wcVersion%22%3A%2210.8.1%22%2C%22wpLoginUrl%22%3A%22https%3A%5C%2F%5C%2Farcticvalley.org%5C%2Fwp%5C%2Fwp-login.php%22%2C%22wpVersion%22%3A%227.1.5%22%2C%22experimentalWcRestApiV4%22%3Afalse%7D' ) );
+//# sourceURL=wc-settings-js-before
+</script>
+<script id="wc-settings-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-settings.js"></script>
+<script id="wp-redux-routine-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/redux-routine.min.js"></script>
+<script id="wp-data-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/data.min.js"></script>
+<script id="wp-data-js-after">
+( function() {
+	var userId = 0;
+	var storageKey = "WP_DATA_USER_" + userId;
+	wp.data
+		.use( wp.data.plugins.persistence, { storageKey: storageKey } );
+} )();
+//# sourceURL=wp-data-js-after
+</script>
+<script id="wc-blocks-registry-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-blocks-registry.js"></script>
+<script id="wp-data-controls-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/data-controls.min.js"></script>
+<script id="wp-html-entities-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/html-entities.min.js"></script>
+<script id="wp-dom-ready-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/dom-ready.min.js"></script>
+<script id="wp-a11y-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/a11y.min.js"></script>
+<script id="wp-date-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/date.min.js"></script>
+<script id="wp-date-js-after">
+wp.date.setSettings( {"l10n":{"locale":"en_US","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"weekdaysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"meridiem":{"am":"am","pm":"pm","AM":"AM","PM":"PM"},"relative":{"future":"%s from now","past":"%s ago","s":"a second","ss":"%d seconds","m":"a minute","mm":"%d minutes","h":"an hour","hh":"%d hours","d":"a day","dd":"%d days","M":"a month","MM":"%d months","y":"a year","yy":"%d years"},"startOfWeek":0},"formats":{"time":"g:i a","date":"F j, Y","datetime":"F j, Y g:i a","datetimeAbbreviated":"M j, Y g:i a"},"timezone":{"offset":-9,"offsetFormatted":"-9","string":"America/Anchorage","abbr":"AKST"}} );
+//# sourceURL=wp-date-js-after
+</script>
+<script id="wp-rich-text-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/rich-text.min.js"></script>
+<script id="wp-theme-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/theme.min.js"></script>
+<script id="wp-warning-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/warning.min.js"></script>
+<script id="wp-components-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/components.min.js"></script>
+<script id="wp-notices-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/dist/notices.min.js"></script>
+<script id="wc-blocks-middleware-js-before">
+			var wcBlocksMiddlewareConfig = {
+				storeApiNonce: 'aa231c402b',
+				wcStoreApiNonceTimestamp: '1796262193'
+			};
+			
+//# sourceURL=wc-blocks-middleware-js-before
+</script>
+<script id="wc-blocks-middleware-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-blocks-middleware.js"></script>
+<script id="wc-blocks-data-store-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/wc-blocks-data.js"></script>
+<script id="wc-sanitize-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/admin/sanitize/index.js"></script>
+<script id="wc-blocks-components-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/blocks-components.js"></script>
+<script id="wc-blocks-checkout-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/client/blocks/blocks-checkout.js"></script>
+<script id="pisol-order-tip-for-woocommerce-js" src="https://arcticvalley.org/wp/wp-content/plugins/order-tip-for-woocommerce/block/tip-block/js/block-script.js?ver=1.0.62"></script>
+<script id="fullcalendar-locales-all-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/fullcalendar/locales-all/global.min.js?ver=7.1.3"></script>
+<script id="fullcalendar-classic-theme-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/fullcalendar/themes/classic/global.min.js?ver=7.1.3"></script>
+<script id="jquery-effects-core-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/effect.min.js"></script>
+<script id="jquery-effects-highlight-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/effect-highlight.min.js"></script>
+<script id="bookacti-js-booking-system-functions-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/booking-system-functions.min.js?ver=1.19.2"></script>
+<script id="child-understrap-scripts-js" src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/js/child-theme.min.js?ver=0.1.0"></script>
+<script data-wp-strategy="defer" defer id="woocommerce-analytics-client-js" src="https://arcticvalley.org/wp/wp-content/plugins/jetpack/jetpack_vendor/automattic/woocommerce-analytics/build/woocommerce-analytics-client.js?minify=false&#038;ver=b433043b2981b1432749"></script>
+<script data-wp-strategy="defer" id="wc-jquery-payment-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/jquery-payment/jquery.payment.min.js"></script>
+<script id="sv-wc-payment-gateway-payment-form-v6_2_4-js-extra">
+var sv_wc_payment_gateway_payment_form_params = {"order_button_text":"Place order","card_number_missing":"Card number is missing","card_number_invalid":"Card number is invalid","card_number_digits_invalid":"Card number is invalid (only digits allowed)","card_number_length_invalid":"Card number is invalid (wrong length)","card_type_invalid":"Card is invalid","card_type_invalid_specific_type":"{card_type} card is invalid","cvv_missing":"Card security code is missing","cvv_digits_invalid":"Card security code is invalid (only digits are allowed)","cvv_length_invalid":"Card security code is invalid (must be 3 or 4 digits)","card_exp_date_invalid":"Card expiration date is invalid","check_number_digits_invalid":"Check Number is invalid (only digits are allowed)","check_number_missing":"Check Number is missing","drivers_license_state_missing":"Driver's license state is missing","drivers_license_number_missing":"Driver's license number is missing","drivers_license_number_invalid":"Driver's license number is invalid","account_number_missing":"Account Number is missing","account_number_invalid":"Account Number is invalid (only digits are allowed)","account_number_length_invalid":"Account Number is invalid (must be between 5 and 17 digits)","routing_number_missing":"Routing Number is missing","routing_number_digits_invalid":"Routing Number is invalid (only digits are allowed)","routing_number_length_invalid":"Routing Number is invalid (must be 9 digits)"};
+//# sourceURL=sv-wc-payment-gateway-payment-form-v6_2_4-js-extra
+</script>
+<script id="sv-wc-payment-gateway-payment-form-v6_2_4-js" src="https://arcticvalley.org/wp/wp-content/plugins/woocommerce-gateway-authorize-net-cim/vendor/skyverge/wc-plugin-framework/woocommerce/payment-gateway/assets/dist/frontend/sv-wc-payment-gateway-payment-form.js?ver=6.2.4"></script>
+<script id="sourcebuster-js-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/sourcebuster/sourcebuster.min.js"></script>
+<script id="wc-order-attribution-js-extra">
+var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":false,"ajaxurl":"https://arcticvalley.org/wp/wp-admin/admin-ajax.php","prefix":"wc_order_attribution_","allowTracking":true},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
+//# sourceURL=wc-order-attribution-js-extra
+</script>
+<script id="wc-order-attribution-js" src="https://c0.wp.com/p/woocommerce/10.8.1/assets/js/frontend/order-attribution.min.js"></script>
+<script id="badp-js-global-calendar-hooks-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/js/global-calendar-hooks.min.js?ver=1.6.2"></script>
+<script id="jquery-ui-datepicker-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/datepicker.min.js"></script>
+<script id="jquery-ui-datepicker-js-after">
+jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":0,"isRTL":false});});
+//# sourceURL=jquery-ui-datepicker-js-after
+</script>
+<script id="jquery-ui-menu-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/menu.min.js"></script>
+<script id="jquery-ui-selectmenu-js" src="https://c0.wp.com/c/7.1.5/wp-includes/js/jquery/ui/selectmenu.min.js"></script>
+<script id="badp-js-global-functions-waterfall-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/js/global-functions-waterfall.min.js?ver=1.6.2"></script>
+<script id="badp-js-global-booking-method-hooks-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/js/global-booking-method-hooks.min.js?ver=1.6.2"></script>
+<script id="banp-js-global-booking-system-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-notification-pack/js/global-booking-system.min.js?ver=1.5.4"></script>
+<script id="bapap-js-global-functions-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/global-functions.min.js?ver=1.9.4"></script>
+<script id="bapap-js-global-booking-system-hooks-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/global-booking-system-hooks.min.js?ver=1.9.4"></script>
+<script id="bapap-js-bookings-dialogs-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/bookings-dialogs.min.js?ver=1.9.4"></script>
+<script id="baofc-js-booking-passes-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-order-for-customers/js/booking-passes.min.js?ver=1.3.13"></script>
+<script id="baofc-js-waiting-list-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-order-for-customers/js/waiting-list.min.js?ver=1.3.13"></script>
+<script id="bookacti-js-woocommerce-global-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/woocommerce-global.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-bookings-functions-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/bookings-functions.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-woocommerce-frontend-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/woocommerce-frontend.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-woocommerce-blocks-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/woocommerce-blocks.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-booking-system-dialogs-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/booking-system-dialogs.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-booking-system-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/booking-system.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-bookings-dialogs-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/bookings-dialogs.min.js?ver=1.19.2"></script>
+<script id="bookacti-js-forms-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/js/forms.min.js?ver=1.19.2"></script>
+<script id="select2-js" src="https://arcticvalley.org/wp/wp-content/plugins/booking-activities/lib/select2/select2.full.min.js?ver=4.0.13"></script>
+<script id="bapap-js-woocommerce-frontend-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/woocommerce-frontend.min.js?ver=1.9.4"></script>
+<script id="baaf-js-user-profile-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-advanced-forms/js/user-profile.min.js?ver=1.5.10"></script>
+<script id="baaf-js-custom-fields-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-advanced-forms/js/custom-fields.min.js?ver=1.5.10"></script>
+<script id="badp-js-resource-availability-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-display-pack/js/resource-availability.min.js?ver=1.6.2"></script>
+<script id="banp-js-notifications-sms-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-notification-pack/js/notifications-sms.min.js?ver=1.5.4"></script>
+<script id="bara-js-waiting-list-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-resource-availability/js/waiting-list.min.js?ver=1.3.4"></script>
+<script id="bapap-js-custom-fields-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/custom-fields.min.js?ver=1.9.4"></script>
+<script id="bapap-js-resources-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-prices-and-credits/js/resources.min.js?ver=1.9.4"></script>
+<script id="baaf-js-woocommerce-frontend-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-advanced-forms/js/woocommerce-frontend.min.js?ver=1.5.10"></script>
+<script id="baofc-js-customer-field-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-order-for-customers/js/customer-field.min.js?ver=1.3.13"></script>
+<script id="baofc-js-woocommerce-frontend-js" src="https://arcticvalley.org/wp/wp-content/plugins/ba-order-for-customers/js/woocommerce-frontend.min.js?ver=1.3.13"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"138772123","post":"28","tz":"-9","srv":"arcticvalley.org","j":"1:15.9.2"} ]);
+_stq.push([ "clickTrackerInit", "138772123", "28" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer id="jetpack-stats-js" src="https://stats.wp.com/e-202649.js"></script>
+<script id="wpos-slick-jquery-js" src="https://arcticvalley.org/wp/wp-content/plugins/wp-logo-showcase-responsive-slider-slider/assets/js/slick.min.js?ver=3.8.7"></script>
+<script id="wpls-public-js-js-extra">
+var Wpls = {"elementor_preview":"0","is_mobile":"0","is_rtl":"0","is_avada":"0"};
+//# sourceURL=wpls-public-js-js-extra
+</script>
+<script id="wpls-public-js-js" src="https://arcticvalley.org/wp/wp-content/plugins/wp-logo-showcase-responsive-slider-slider/assets/js/wpls-public.js?ver=3.8.7"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://arcticvalley.org/wp/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://arcticvalley.org/wp/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<script>document.body.className = document.body.className.replace("siteorigin-panels-before-js","");</script>		<script type="text/javascript">
+			(function() {
+				window.wcAnalytics = window.wcAnalytics || {};
+				const wcAnalytics = window.wcAnalytics;
+
+				// Set the assets URL for webpack to find the split assets.
+				wcAnalytics.assets_url = 'https://arcticvalley.org/wp/wp-content/plugins/jetpack/jetpack_vendor/automattic/woocommerce-analytics/src/../build/';
+
+				// Set the REST API tracking endpoint URL.
+								wcAnalytics.trackEndpoint = "https://arcticvalley.org/wp-json/woocommerce-analytics/v1/track";
+
+				// Set common properties for all events.
+				wcAnalytics.commonProps = {"session_id":null,"landing_page":null,"is_engaged":null,"ui":0,"blog_id":138772123,"store_id":"a961ce69-6c92-46b8-b281-59ecb1ec3d0e","url":"https://arcticvalley.org","woo_version":"10.8.1","wp_version":"7.1.5","store_admin":0,"device":"desktop","store_currency":"USD","timezone":"America/Anchorage","is_guest":1,"_via_ua":"LapinTerrainDiscovery/1.0 (+https://github.com/burrow-works/lapin-site)","_via_ip":"20.55.223.217","_lg":"","_dr":"","_dl":"https://arcticvalley.org/","_via_ref":""};
+
+				// Set the event queue.
+				wcAnalytics.eventQueue = [];
+
+				// Features.
+				wcAnalytics.features = {
+					ch: false,
+					sessionTracking: false,
+					proxy: false,
+				};
+
+				wcAnalytics.breadcrumbs = ["Home"];
+
+				// Page context flags.
+				wcAnalytics.pages = {
+					isAccountPage: false,
+					isCart: false,
+				};
+			})();
+		</script>
+		
+    <script type="text/javascript" src="https://arcticvalley.org/wp/wp-content/themes/understrap-child-master/slick/slick.min.js"></script>
+    
+<script>
+jQuery(document).ready(function($){
+  $('.hero-slider').slick({
+      infinite: true,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 5000,
+      fade: true,
+  });
+});
+</script>
+
+
+</body>
+
+</html>

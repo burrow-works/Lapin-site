@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en-gb" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+	<meta name="author" content="Jacob">
+	<meta name="robots" content="index,follow">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="generator" content="Joomla! - Open Source Content Management">
+	<title>Wild Mountain - Snow Report</title>
+	<link href="/images/Wild_Mountain_2020edit.png" rel="icon" sizes="any">
+	<link href="https://wildmountain.com/favicon.ico" rel="icon" type="image/svg+xml">
+	<link href="https://wildmountain.com/favicon.ico#2" rel="apple-touch-icon">
+	<link href="/favicon.ico" rel="icon" type="image/vnd.microsoft.icon">
+	<link href="/media/vendor/bootstrap/css/bootstrap.min.css?5.3.8" rel="stylesheet">
+	<link href="/media/vendor/joomla-custom-elements/css/joomla-alert.min.css?0.4.1" rel="stylesheet">
+	<link href="/media/system/css/joomla-fontawesome.min.css?5.0.56" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link href="/templates/yootheme/css/theme.139.css?1795466410" rel="stylesheet">
+	<link href="/templates/yootheme/css/custom.css?5.0.56" rel="stylesheet">
+	<link href="/media/plg_system_jcemediabox/css/jcemediabox.min.css?eb6775d1512159161e78f11c8b83a3a1" rel="stylesheet">
+	<link href="/media/plg_system_jcepro/site/css/content.min.css?86aa0286b6232c4a5b58f892ce080277" rel="stylesheet">
+	<link href="/media/com_rsform/css/front.min.css?21b0c0" rel="stylesheet">
+
+        <script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"MDL_MODALTXT_CLOSE":"close","MDL_MODALTXT_DIALOG":"Modal dialog","MDL_MODALTXT_PREVIOUS":"previous","MDL_MODALTXT_NEXT":"next","ERROR":"Error","MESSAGE":"Message","NOTICE":"Notice","WARNING":"Warning","SUCCESS":"Success","JCLOSE":"Close","JOK":"OK","JOPEN":"Open"},"system.paths":{"root":"","rootFull":"https:\/\/wildmountain.com\/","base":"","baseFull":"https:\/\/wildmountain.com\/"},"csrf.token":"c3ad54f7e8b676009839d4c2a06d0ec4","system.keepalive":{"interval":300000,"uri":"\/component\/ajax\/?format=json"}}</script>
+	<script src="/media/system/js/core.min.js?a289f797b41d5fc09813a788487a4c11"></script>
+	<script src="/media/vendor/jquery/js/jquery.min.js?3.7.1"></script>
+	<script src="/media/legacy/js/jquery-noconflict.min.js?a289f797b41d5fc09813a788487a4c11"></script>
+	<script src="/media/vendor/bootstrap/js/alert.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/button.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/carousel.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/collapse.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/dropdown.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/modal.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/offcanvas.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/popover.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/scrollspy.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/tab.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/toast.min.js?5.3.8" type="module"></script>
+	<script src="/media/system/js/keepalive.min.js?a289f797b41d5fc09813a788487a4c11" type="module"></script>
+	<script src="/media/system/js/messages.min.js?a289f797b41d5fc09813a788487a4c11" type="module"></script>
+	<script src="/templates/yootheme/vendor/assets/uikit/dist/js/uikit.min.js?5.0.56"></script>
+	<script src="/templates/yootheme/vendor/assets/uikit/dist/js/uikit-icons-trek.min.js?5.0.56"></script>
+	<script src="/templates/yootheme/assets/site/js/theme.js?5.0.56"></script>
+	<script src="/media/plg_system_jcemediabox/js/jcemediabox.min.js?eb6775d1512159161e78f11c8b83a3a1"></script>
+	<script src="/media/com_rsform/js/script.min.js?21b0c0"></script>
+	<script src="/media/com_widgetkit/js/maps.js" defer></script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wildmountain.com/#/schema/Organization/base","name":"Wild Mountain","url":"https://wildmountain.com/"},{"@type":"WebSite","@id":"https://wildmountain.com/#/schema/WebSite/base","url":"https://wildmountain.com/","name":"Wild Mountain","publisher":{"@id":"https://wildmountain.com/#/schema/Organization/base"}},{"@type":"WebPage","@id":"https://wildmountain.com/#/schema/WebPage/base","url":"https://wildmountain.com/mountain-info/snow-report","name":"Wild Mountain - Snow Report","isPartOf":{"@id":"https://wildmountain.com/#/schema/WebSite/base"},"about":{"@id":"https://wildmountain.com/#/schema/Organization/base"},"inLanguage":"en-GB"},{"@type":"Article","@id":"https://wildmountain.com/#/schema/com_content/article/394","name":"Snow Report","headline":"Snow Report","inLanguage":"en-GB","isPartOf":{"@id":"https://wildmountain.com/#/schema/WebPage/base"}}]}</script>
+	<script>window.yootheme ||= {}; yootheme.theme = {"i18n":{"close":{"label":"Close"},"totop":{"label":"Back to top"},"marker":{"label":"Open"},"navbarToggleIcon":{"label":"Open Menu"},"paginationPrevious":{"label":"Previous page"},"paginationNext":{"label":"Next Page"},"searchIcon":{"toggle":"Open Search","submit":"Submit Search"},"slider":{"next":"Next slide","previous":"Previous slide","slideX":"Slide %s","slideLabel":"%s of %s"},"slideshow":{"next":"Next slide","previous":"Previous slide","slideX":"Slide %s","slideLabel":"%s of %s"},"lightboxPanel":{"next":"Next slide","previous":"Previous slide","slideLabel":"%s of %s","close":"Close"}}};</script>
+	<script>jQuery(document).ready(function(){WfMediabox.init({"base":"\/","theme":"standard","width":"","height":"","lightbox":0,"shadowbox":0,"icons":0,"overlay":1,"overlay_opacity":0.8,"overlay_color":"#000000","transition_speed":500,"close":2,"labels":{"close":"Close","next":"Next","previous":"Previous","cancel":"Cancel","numbers":"{{numbers}}","numbers_count":"{{current}} of {{total}}","download":"Download"},"swipe":true,"expand_on_click":true,"display_mode":"fit"});});</script>
+	<script>RSFormPro.scrollToError = true;</script>
+	<script>document.addEventListener('DOMContentLoaded', function() {
+   var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+   var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+       return new bootstrap.Tooltip(tooltipTriggerEl)
+   });
+});</script>
+	<script>RSFormPro.Ajax.URL = "\/component\/rsform\/?task=ajaxValidate&Itemid=1560";</script>
+	<script>RSFormProUtils.addEvent(window, 'load', function(){
+    RSFormPro.Ajax.overrideSubmit(28, {"parent":"","field":"is-invalid"}, false);
+});</script>
+	<script>ajaxExtraValidationScript[28] = function(task, formId, data){ 
+var formComponents = {};
+formComponents[374]='Email';
+RSFormPro.Ajax.displayValidationErrors(formComponents, task, formId, data);
+};
+</script>
+	<style>
+#rsform_28_page_0 input#Email {
+    background-color: rgba(255, 255, 255, .1);
+color: rgba(255, 255, 255, .9);
+}
+#rsform_28_page_0 label.col-sm-3 {
+    display: none;
+}
+#rsform_28_page_0 .rsform-block-email .formControls.col-sm-9 {
+    width: 96%;
+}
+#rsform_28_page_0 .row .col-md-12 {
+    display: flex;
+}
+</style>
+	<script src="https://app.termly.io/resource-blocker/43889e50-6693-4021-b375-b8750237e8d8?autoBlock=on"></script>
+	<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KN8RBG3');</script>
+<!-- End Google Tag Manager -->
+
+    </head>
+    <body class="">
+
+        <div class="uk-hidden-visually uk-notification uk-notification-top-left uk-width-auto">
+            <div class="uk-notification-message">
+                <a href="#tm-main" class="uk-link-reset">Skip to main content</a>
+            </div>
+        </div>
+
+        
+        
+        <div class="tm-page">
+
+                        
+
+
+<header class="tm-header-mobile uk-hidden@m">
+
+
+    
+        <div class="uk-navbar-container">
+
+            <div class="uk-container uk-container-expand">
+                <nav aria-label="Main navigation" class="uk-navbar" uk-navbar="{&quot;align&quot;:&quot;left&quot;,&quot;container&quot;:&quot;.tm-header-mobile&quot;,&quot;boundary&quot;:&quot;.tm-header-mobile .uk-navbar-container&quot;,&quot;target-x&quot;:&quot;.tm-header-mobile .uk-navbar&quot;,&quot;target-y&quot;:&quot;.tm-header-mobile .uk-navbar-container&quot;,&quot;dropbar&quot;:true,&quot;dropbar-anchor&quot;:&quot;.tm-header-mobile .uk-navbar-container&quot;,&quot;dropbar-transparent-mode&quot;:&quot;remove&quot;}">
+
+                    
+                                        <div class="uk-navbar-center">
+
+                                                    <a href="https://wildmountain.com/" aria-label="Back to home" class="uk-logo uk-navbar-item">
+    <picture><source type="image/webp" srcset="/media/yootheme/cache/97/Wild-Mountain_Logo-v2-970e54ef.webp 152w" sizes="(min-width: 152px) 152px"><img src="/images/Wild-Mountain_Logo-v2.png" width="152" height="52" alt></picture></a>
+                        
+                        
+                    </div>
+                    
+                                        <div class="uk-navbar-right">
+
+                        
+                                                    <a uk-toggle href="#tm-dialog-mobile" class="uk-navbar-toggle" aria-controls="tm-dialog-mobile">
+
+        
+        <div uk-navbar-toggle-icon></div>
+
+        
+    </a>
+                        
+                    </div>
+                    
+                </nav>
+            </div>
+
+        </div>
+
+    
+
+
+
+    
+    
+        <div id="tm-dialog-mobile" class="uk-dropbar uk-dropbar-top" uk-drop="{&quot;flip&quot;:&quot;false&quot;,&quot;container&quot;:&quot;.tm-header-mobile&quot;,&quot;target-y&quot;:&quot;.tm-header-mobile .uk-navbar-container&quot;,&quot;mode&quot;:&quot;click&quot;,&quot;target-x&quot;:&quot;.tm-header-mobile .uk-navbar-container&quot;,&quot;stretch&quot;:true,&quot;pos&quot;:&quot;bottom-left&quot;,&quot;bgScroll&quot;:&quot;false&quot;,&quot;animation&quot;:&quot;reveal-top&quot;,&quot;animateOut&quot;:true,&quot;duration&quot;:300,&quot;toggle&quot;:&quot;false&quot;}">
+
+        <div class="tm-height-min-1-1 uk-flex uk-flex-column">
+
+            
+                        <div class="uk-margin-auto-bottom">
+                
+<div class="uk-panel" id="module-menu-dialog-mobile">
+
+    
+    
+<ul class="uk-nav uk-nav-default uk-nav-accordion" uk-nav="targets: &gt; .js-accordion">
+    
+	<li class="item-1657 js-accordion uk-parent"><a href>Summer <span uk-nav-parent-icon></span></a>
+	<ul class="uk-nav-sub">
+
+		<li class="item-2341"><a href="/summer/attractions">Attractions</a></li>
+		<li class="item-2335"><a href="/waterpark/ticket-pricing">Tickets & Hours</a></li>
+		<li class="item-2336"><a href="/summer/season-passes">Season Passes</a></li>
+		<li class="item-2374"><a href="/summer/tent-rentals">Tent Rentals</a></li>
+		<li class="item-2340"><a href="/waterpark/birthday-parties">Birthday Parties</a></li>
+		<li class="item-2362 uk-nav-header">Groups</li>
+		<li class="item-2337"><a href="/waterpark/group-rates">Group Rates</a></li>
+		<li class="item-2338"><a href="/waterpark/group-rates/group-picnics">Group Picnics</a></li>
+		<li class="item-2339"><a href="/waterpark/group-rates/group-inquiry-wp">Group Inquiry</a></li>
+		<li class="item-2923"><a href="/summer/groups/scout-4h-deals-summer">Scout & 4H Deals</a></li>
+		<li class="item-2347"><a href="/waterpark/faq-s">FAQ's</a></li>
+		<li class="item-2364"><a href="/summer/events">Events</a></li>
+		<li class="item-4120"><a href="/summer/test" class="hide">Wild mountain</a></li></ul></li>
+	<li class="item-1539 uk-active js-accordion uk-open uk-parent"><a href>Winter <span uk-nav-parent-icon></span></a>
+	<ul class="uk-nav-sub">
+
+		<li class="item-2320 uk-active uk-nav-header">Mountain Info</li>
+		<li class="item-2299"><a href="/ski-ride/lift-tickets">Tickets & Rentals</a></li>
+		<li class="item-2324"><a href="/wild-mountain/mountain-info/hours-of-operation">Hours of Operation</a></li>
+		<li class="item-2785"><a href="/wild-mountain/mountain-info/seasonal-rental">Seasonal Rental</a></li>
+		<li class="item-2321 uk-active"><a href="/mountain-info/snow-report">Snow Report</a></li>
+		<li class="item-2322"><a href="/mountain-info/skisb-trail-map">Trail Map</a></li>
+		<li class="item-2325"><a href="/mountain-info/f-a-q-s">F.A.Q's</a></li>
+		<li class="item-2326"><a href="/mountain-info/safety">Safety</a></li>
+		<li class="item-2301 uk-nav-header">Season Passes</li>
+		<li class="item-2375"><a href="/wild-mountain/season-passes/season-pass-prices">Season Passes</a></li>
+		<li class="item-4002"><a href="/wild-mountain/season-passes/x3-cards">X3 Cards</a></li>
+		<li class="item-2658"><a href="/wild-mountain/season-passes/skisb-season-pass-benefits">Season Pass Benefits</a></li>
+		<li class="item-2377"><a href="/wild-mountain/season-passes/season-pass-insurance">Season Pass Insurance</a></li>
+		<li class="item-2327 uk-nav-header">Tubing</li>
+		<li class="item-2328"><a href="/snow-tubing/pricing-and-hours">Pricing and Hours</a></li>
+		<li class="item-2329"><a href="/snow-tubing/tubing-birthday-parties">Birthday Parties</a></li>
+		<li class="item-2331"><a href="/snow-tubing/snow-tubing-groups">Group Rates</a></li>
+		<li class="item-2485"><a href="/wild-mountain/tubing/group-tubing-inquiry">Group Tubing Inquiry</a></li>
+		<li class="item-2333"><a href="/snow-tubing/starlight-snow-tubing">Starlight Snow Tubing</a></li>
+		<li class="item-3180"><a href="/wild-mountain/tubing/science-of-snow-tubing">Science of Snow Tubing</a></li>
+		<li class="item-2334"><a href="/snow-tubing/f-a-q-s">F.A.Q's</a></li>
+		<li class="item-2540 uk-nav-header">Groups</li>
+		<li class="item-2300"><a href="/ski-ride/skisb-groups">Group Rates</a></li>
+		<li class="item-2356"><a href="/wild-mountain/groups/group-inquiries">Group Inquiries</a></li>
+		<li class="item-1940"><a href="/wild-mountain/groups/scout-4h-days">Scout & 4H Days</a></li>
+		<li class="item-2303 uk-nav-header">Lessons</li>
+		<li class="item-3049 uk-nav-header">Youth (Ages 4 – 17)</li>
+		<li class="item-2310"><a href="/skisb-lessons-new/wild-cat-club">Wild Cats</a></li>
+		<li class="item-2850"><a href="/wild-mountain/lessons/youth/little-eagles">Little Eagles</a></li>
+		<li class="item-2851"><a href="/wild-mountain/lessons/youth/birds-of-prey">Birds of Prey</a></li>
+		<li class="item-4366"><a href="/wild-mountain/lessons/youth/learn-to-ski-ride">Learn To Ski & Ride</a></li>
+		<li class="item-2309"><a href="/skisb-lessons-new/get-hooked">Get Hooked</a></li>
+		<li class="item-2308"><a href="/wild-mountain/lessons/youth/private-lessons">Private Lessons</a></li>
+		<li class="item-2304"><a href="/skisb-lessons-new/group-lessons">Group Lessons</a></li>
+		<li class="item-2484"><a href="/wild-mountain/lessons/youth/home-school">Homeschool</a></li>
+		<li class="item-3050 uk-nav-header">Adult</li>
+		<li class="item-4367"><a href="/wild-mountain/lessons/youth/learn-to-ski-ride">Learn To Ski & Ride</a></li>
+		<li class="item-3051"><a href="/skisb-lessons-new/get-hooked">Get Hooked</a></li>
+		<li class="item-3052"><a href="/wild-mountain/lessons/youth/private-lessons">Private Lessons</a></li>
+		<li class="item-3053"><a href="/skisb-lessons-new/group-lessons">Group Lessons</a></li>
+		<li class="item-3054"><a href="/skisb-lessons-new/women-of-wild">Women of Wild</a></li>
+		<li class="item-2314 uk-nav-header">Competition</li>
+		<li class="item-2312"><a href="/camps-teams/d-team">Talons Racing</a></li>
+		<li class="item-3055"><a href="/wild-mountain/camps-teams/freestyle-ski-snowboard-teams">Electro Freestyle</a></li>
+		<li class="item-3056"><a href="/wild-mountain/camps-teams/race-league">Race League</a></li>
+		<li class="item-2316"><a href="/camps-teams/team-gilboa">Four Degrees</a></li>
+		<li class="item-3151"><a href="/wild-mountain/camps-teams/nastar">Nastar</a></li>
+		<li class="item-2582"><a href="/wild-mountain/events">Events</a></li>
+		<li class="item-2633"><a href="https://wildpatrol.org/" target="_blank">Ski Patrol</a></li></ul></li>
+	<li class="item-1543 js-accordion uk-parent"><a href>Groups <span uk-nav-parent-icon></span></a>
+	<ul class="uk-nav-sub">
+
+		<li class="item-3265 uk-nav-header">Winter Groups</li>
+		<li class="item-3268"><a href="/ski-ride/skisb-groups">Group Rates</a></li>
+		<li class="item-3269"><a href="/wild-mountain/groups/group-inquiries">Group Inquiries</a></li>
+		<li class="item-3270"><a href="/wild-mountain/groups/scout-4h-days">Scouts & 4H Days</a></li>
+		<li class="item-3266 uk-nav-header">Summer Groups</li>
+		<li class="item-3271"><a href="/waterpark/group-rates">Group Rates</a></li>
+		<li class="item-3272"><a href="/waterpark/group-rates/group-picnics">Group Picnics</a></li>
+		<li class="item-3273"><a href="/waterpark/group-rates/group-inquiry-wp">Group Inquiries</a></li>
+		<li class="item-3274"><a href="/summer/groups/scout-4h-deals-summer">Scout & 4H Days</a></li>
+		<li class="item-2583"><a href="/groups/meetings-room-rentals">Conference Space</a></li>
+		<li class="item-883"><a href="/groups/weddings-and-receptions">Weddings</a></li></ul></li>
+	<li class="item-2294 js-accordion uk-parent"><a href>Keep It Wild <span uk-nav-parent-icon></span></a>
+	<ul class="uk-nav-sub">
+
+		<li class="item-3057"><a href="/keep-it-wild/keep-it-wild">Capital Improvements</a></li>
+		<li class="item-3058"><a href="/keep-it-wild/reducing-our-impact">Reducing Our Impact</a></li>
+		<li class="item-3059"><a href="/keep-it-wild/environmental-giving">Environmental Giving</a></li>
+		<li class="item-3060"><a href="/keep-it-wild/1-for-all">1 For All</a></li>
+		<li class="item-3061"><a href="/keep-it-wild/responsibility-report">Responsibility Report</a></li></ul></li>
+	<li class="item-2355"><a href="/search" class="menu-search" aria-label="Search"><span uk-icon="icon: search;"></span> </a></li>
+	<li class="item-3839"><a href="https://shop.wildmountain.com/" target="_blank" class="buynow-txt">Buy Now</a></li></ul>
+
+</div>
+
+            </div>
+            
+            
+        </div>
+
+    </div>
+    
+
+</header>
+
+
+
+
+<header class="tm-header uk-visible@m">
+
+
+
+    
+        <div class="uk-navbar-container">
+
+            <div class="uk-container uk-container-expand">
+                <nav aria-label="Main navigation" class="uk-navbar" uk-navbar="{&quot;align&quot;:&quot;left&quot;,&quot;container&quot;:&quot;.tm-header&quot;,&quot;boundary&quot;:&quot;.tm-header .uk-navbar-container&quot;,&quot;target-x&quot;:&quot;.tm-header .uk-navbar&quot;,&quot;target-y&quot;:&quot;.tm-header .uk-navbar-container&quot;,&quot;dropbar&quot;:true,&quot;delay-hide&quot;:&quot;200&quot;,&quot;dropbar-anchor&quot;:&quot;.tm-header .uk-navbar-container&quot;,&quot;dropbar-transparent-mode&quot;:&quot;remove&quot;}">
+
+                                        <div class="uk-navbar-left ">
+
+                                                    <a href="https://wildmountain.com/" aria-label="Back to home" class="uk-logo uk-navbar-item">
+    <picture><source type="image/webp" srcset="/media/yootheme/cache/97/Wild-Mountain_Logo-v2-970e54ef.webp 152w" sizes="(min-width: 152px) 152px"><img src="/images/Wild-Mountain_Logo-v2.png" width="152" height="52" alt></picture></a>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+                                        <div class="uk-navbar-right">
+
+                                                    
+<ul class="uk-navbar-nav">
+    
+	<li class="item-1657 uk-parent"><a role="button">Summer</a>
+	<div class="uk-drop uk-navbar-dropdown uk-navbar-dropdown-width-2" mode="click" pos="bottom-center"><div class="uk-drop-grid uk-child-width-1-2" uk-grid><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2341"><a href="/summer/attractions">Attractions</a></li>
+		<li class="item-2335"><a href="/waterpark/ticket-pricing">Tickets & Hours</a></li>
+		<li class="item-2336"><a href="/summer/season-passes">Season Passes</a></li>
+		<li class="item-2374"><a href="/summer/tent-rentals">Tent Rentals</a></li>
+		<li class="item-2340"><a href="/waterpark/birthday-parties">Birthday Parties</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2362 uk-nav-header uk-parent">Groups</li>
+		<li class="item-2337"><a href="/waterpark/group-rates">Group Rates</a></li>
+		<li class="item-2338"><a href="/waterpark/group-rates/group-picnics">Group Picnics</a></li>
+		<li class="item-2339"><a href="/waterpark/group-rates/group-inquiry-wp">Group Inquiry</a></li>
+		<li class="item-2923"><a href="/summer/groups/scout-4h-deals-summer">Scout & 4H Deals</a></li>
+		<li class="item-2347"><a href="/waterpark/faq-s">FAQ's</a></li>
+		<li class="item-2364"><a href="/summer/events">Events</a></li>
+		<li class="item-4120"><a href="/summer/test" class="hide">Wild mountain</a></li></ul></div></div></div></li>
+	<li class="item-1539 uk-active uk-parent"><a role="button">Winter</a>
+	<div class="uk-drop uk-navbar-dropdown uk-navbar-dropdown-width-4" mode="click" pos="bottom-center"><div class="uk-drop-grid uk-child-width-1-4" uk-grid><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2320 uk-active uk-nav-header uk-parent">Mountain Info</li>
+		<li class="item-2299"><a href="/ski-ride/lift-tickets">Tickets & Rentals</a></li>
+		<li class="item-2324"><a href="/wild-mountain/mountain-info/hours-of-operation">Hours of Operation</a></li>
+		<li class="item-2785"><a href="/wild-mountain/mountain-info/seasonal-rental">Seasonal Rental</a></li>
+		<li class="item-2321 uk-active"><a href="/mountain-info/snow-report">Snow Report</a></li>
+		<li class="item-2322"><a href="/mountain-info/skisb-trail-map">Trail Map</a></li>
+		<li class="item-2325"><a href="/mountain-info/f-a-q-s">F.A.Q's</a></li>
+		<li class="item-2326"><a href="/mountain-info/safety">Safety</a></li>
+		<li class="item-2301 uk-nav-header uk-parent">Season Passes</li>
+		<li class="item-2375"><a href="/wild-mountain/season-passes/season-pass-prices">Season Passes</a></li>
+		<li class="item-4002"><a href="/wild-mountain/season-passes/x3-cards">X3 Cards</a></li>
+		<li class="item-2658"><a href="/wild-mountain/season-passes/skisb-season-pass-benefits">Season Pass Benefits</a></li>
+		<li class="item-2377"><a href="/wild-mountain/season-passes/season-pass-insurance">Season Pass Insurance</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2327 uk-nav-header uk-parent">Tubing</li>
+		<li class="item-2328"><a href="/snow-tubing/pricing-and-hours">Pricing and Hours</a></li>
+		<li class="item-2329"><a href="/snow-tubing/tubing-birthday-parties">Birthday Parties</a></li>
+		<li class="item-2331"><a href="/snow-tubing/snow-tubing-groups">Group Rates</a></li>
+		<li class="item-2485"><a href="/wild-mountain/tubing/group-tubing-inquiry">Group Tubing Inquiry</a></li>
+		<li class="item-2333"><a href="/snow-tubing/starlight-snow-tubing">Starlight Snow Tubing</a></li>
+		<li class="item-3180"><a href="/wild-mountain/tubing/science-of-snow-tubing">Science of Snow Tubing</a></li>
+		<li class="item-2334"><a href="/snow-tubing/f-a-q-s">F.A.Q's</a></li>
+		<li class="item-2540 uk-nav-header uk-parent">Groups</li>
+		<li class="item-2300"><a href="/ski-ride/skisb-groups">Group Rates</a></li>
+		<li class="item-2356"><a href="/wild-mountain/groups/group-inquiries">Group Inquiries</a></li>
+		<li class="item-1940"><a href="/wild-mountain/groups/scout-4h-days">Scout & 4H Days</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2303 uk-nav-header uk-parent">Lessons</li>
+		<li class="item-3049 uk-nav-header uk-parent">Youth (Ages 4 – 17)</li>
+		<li class="item-2310"><a href="/skisb-lessons-new/wild-cat-club">Wild Cats</a></li>
+		<li class="item-2850"><a href="/wild-mountain/lessons/youth/little-eagles">Little Eagles</a></li>
+		<li class="item-2851"><a href="/wild-mountain/lessons/youth/birds-of-prey">Birds of Prey</a></li>
+		<li class="item-4366"><a href="/wild-mountain/lessons/youth/learn-to-ski-ride">Learn To Ski & Ride</a></li>
+		<li class="item-2309"><a href="/skisb-lessons-new/get-hooked">Get Hooked</a></li>
+		<li class="item-2308"><a href="/wild-mountain/lessons/youth/private-lessons">Private Lessons</a></li>
+		<li class="item-2304"><a href="/skisb-lessons-new/group-lessons">Group Lessons</a></li>
+		<li class="item-2484"><a href="/wild-mountain/lessons/youth/home-school">Homeschool</a></li>
+		<li class="item-3050 uk-nav-header uk-parent">Adult</li>
+		<li class="item-4367"><a href="/wild-mountain/lessons/youth/learn-to-ski-ride">Learn To Ski & Ride</a></li>
+		<li class="item-3051"><a href="/skisb-lessons-new/get-hooked">Get Hooked</a></li>
+		<li class="item-3052"><a href="/wild-mountain/lessons/youth/private-lessons">Private Lessons</a></li>
+		<li class="item-3053"><a href="/skisb-lessons-new/group-lessons">Group Lessons</a></li>
+		<li class="item-3054"><a href="/skisb-lessons-new/women-of-wild">Women of Wild</a></li>
+		<li class="item-2314 uk-nav-header uk-parent">Competition</li>
+		<li class="item-2312"><a href="/camps-teams/d-team">Talons Racing</a></li>
+		<li class="item-3055"><a href="/wild-mountain/camps-teams/freestyle-ski-snowboard-teams">Electro Freestyle</a></li>
+		<li class="item-3056"><a href="/wild-mountain/camps-teams/race-league">Race League</a></li>
+		<li class="item-2316"><a href="/camps-teams/team-gilboa">Four Degrees</a></li>
+		<li class="item-3151"><a href="/wild-mountain/camps-teams/nastar">Nastar</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2582"><a href="/wild-mountain/events">Events</a></li>
+		<li class="item-2633"><a href="https://wildpatrol.org/" target="_blank">Ski Patrol</a></li></ul></div></div></div></li>
+	<li class="item-1543 uk-parent"><a role="button">Groups</a>
+	<div class="uk-drop uk-navbar-dropdown uk-navbar-dropdown-width-2" mode="click" pos="bottom-center"><div class="uk-drop-grid uk-child-width-1-2" uk-grid><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-3265 uk-nav-header uk-parent">Winter Groups</li>
+		<li class="item-3268"><a href="/ski-ride/skisb-groups">Group Rates</a></li>
+		<li class="item-3269"><a href="/wild-mountain/groups/group-inquiries">Group Inquiries</a></li>
+		<li class="item-3270"><a href="/wild-mountain/groups/scout-4h-days">Scouts & 4H Days</a></li>
+		<li class="item-3266 uk-nav-header uk-parent">Summer Groups</li>
+		<li class="item-3271"><a href="/waterpark/group-rates">Group Rates</a></li>
+		<li class="item-3272"><a href="/waterpark/group-rates/group-picnics">Group Picnics</a></li>
+		<li class="item-3273"><a href="/waterpark/group-rates/group-inquiry-wp">Group Inquiries</a></li>
+		<li class="item-3274"><a href="/summer/groups/scout-4h-deals-summer">Scout & 4H Days</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-2583"><a href="/groups/meetings-room-rentals">Conference Space</a></li>
+		<li class="item-883"><a href="/groups/weddings-and-receptions">Weddings</a></li></ul></div></div></div></li>
+	<li class="item-2294 uk-parent"><a role="button">Keep It Wild</a>
+	<div class="uk-drop uk-navbar-dropdown uk-navbar-dropdown-width-2" mode="click" pos="bottom-center"><div class="uk-drop-grid uk-child-width-1-2" uk-grid><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-3057"><a href="/keep-it-wild/keep-it-wild">Capital Improvements</a></li>
+		<li class="item-3058"><a href="/keep-it-wild/reducing-our-impact">Reducing Our Impact</a></li>
+		<li class="item-3059"><a href="/keep-it-wild/environmental-giving">Environmental Giving</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav">
+
+		<li class="item-3060"><a href="/keep-it-wild/1-for-all">1 For All</a></li>
+		<li class="item-3061"><a href="/keep-it-wild/responsibility-report">Responsibility Report</a></li></ul></div></div></div></li>
+	<li class="item-2355"><a href="/search" class="menu-search uk-preserve-width" aria-label="Search"><span uk-icon="icon: search;"></span> </a></li>
+	<li class="item-3839"><a href="https://shop.wildmountain.com/" target="_blank" class="buynow-txt">Buy Now</a></li></ul>
+
+                        
+                                                    
+                        
+                    </div>
+                    
+                </nav>
+            </div>
+
+        </div>
+
+    
+
+
+
+
+
+
+
+</header>
+
+            
+            
+
+            <main id="tm-main">
+
+                
+                <div id="system-message-container" aria-live="polite"></div>
+
+                <!-- Builder #page -->
+<div class="uk-section-primary uk-section-overlap uk-overflow-hidden uk-position-relative">
+        <div class="uk-background-norepeat uk-background-cover uk-background-bottom-center uk-section uk-section-xlarge" data-sources="[{&quot;type&quot;:&quot;image\/webp&quot;,&quot;srcset&quot;:&quot;\/media\/yootheme\/cache\/b7\/snow-report-header-2025-b769d3c9.webp 768w, \/media\/yootheme\/cache\/25\/snow-report-header-2025-25d9c64b.webp 1024w, \/media\/yootheme\/cache\/b5\/snow-report-header-2025-b5f0feb9.webp 1366w, \/media\/yootheme\/cache\/10\/snow-report-header-2025-10c42fbe.webp 1600w, \/media\/yootheme\/cache\/c5\/snow-report-header-2025-c5460e7b.webp 1920w&quot;,&quot;sizes&quot;:&quot;(max-aspect-ratio: 1920\/1080) 178vh&quot;}]" data-src="/images/New%20Website%202025/Headers/snow-report-header-2025.jpg" loading="eager" uk-img uk-parallax="bgy: 0,-100; easing: 1; media: @m" uk-height-viewport="offset-top: true;">    
+        
+                <div class="uk-position-cover" style="background-image: linear-gradient(rgba(255,255,255,0) 95%, rgba(255,255,255,1) 100%); background-clip: padding-box;"></div>        
+        
+            
+                                <div class="uk-container uk-container-large uk-position-relative">                
+                    
+<div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+    
+        
+<div class="uk-width-1-1@m">
+    
+        
+            
+            
+            
+                
+                    
+<div class="uk-h3 uk-heading-line uk-text-danger uk-text-left" uk-parallax="y: 50,0; easing: 1; media: @m">
+        <span>    
+        
+                    News & Open Terrain        
+        
+        </span>    
+</div>
+<h1 class="uk-heading-xlarge uk-text-danger uk-margin-remove-top uk-text-left" uk-parallax="y: 50,0; easing: 1; media: @m">
+    
+        
+                    Snow Report        
+        
+    
+</h1><div class="uk-panel uk-text-large uk-text-danger uk-width-xlarge uk-text-left" uk-parallax="y: 50,0; easing: 1; media: @m"><p>Trails, Grooming, Terrain Parks and Snowmaking</p></div>
+                
+            
+        
+    
+</div>
+    
+</div>
+                                </div>                
+            
+        
+        </div>
+    
+</div>
+<div class="uk-section-default uk-section">
+    
+        
+        
+        
+            
+                                <div class="uk-container">                
+                    
+<div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+    
+        
+<div class="uk-width-1-1">
+    
+        
+            
+            
+            
+                
+                    <div>
+<div class="uk-panel" id="module-593">
+
+    
+        <h3>
+
+                Snow Report Module        
+        </h3>
+
+    
+    
+<div class="uk-margin-remove-last-child custom" ><p> 
+ 
+</p>
+<table class="snowreport" style="height: 221px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">Current Conditions</span></th><th style="width: 70%;">&nbsp;</th></tr>
+<tr>
+<td style="width: 30%;">&nbsp;</td>
+<td style="width: 70%;">&nbsp;</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Daily Notes&nbsp;</td>
+<td style="width: 70%;"><h3><strong>3 Chairs // 2 Ropes Open.</strong></h3>
+<h3><strong>8 of 26 Trails OPen.</strong></h3>
+<p data-end="178" data-start="127"></p>
+<p data-end="178" data-start="127">We are open today Monday to Friday from 4pm to 8pm. We are open 10am to 9pm on Saturday and Sunday.</p>
+<p data-end="178" data-start="127"></p>
+<p data-end="178" data-start="127">Future hours are TBD.</p>
+<p data-end="178" data-start="127">Stay tuned to our snow report and social channels for more updates.</p>
+<p><em>*We currently have Early Season Conditions. Guests may experience bare spots, grass, snowmaking mounds, snowmaking equipment, fencing, signage, rocks, inconsistent snow conditions and other obstacles. Please ski and ride with care.</em></p>
+<p><span style="background-color: inherit; color: inherit; font-family: inherit; font-size: 1rem; caret-color: #333333;"></span></p>
+<p>Stay tuned to <a href="https://www.facebook.com/WildMtnskisnowboardwaterpark">Facebook</a>&nbsp;and&nbsp;<a href="https://www.instagram.com/skiwildmtn/">Instagram</a>&nbsp;for updates, photos & information.&nbsp;</p></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Base Depth Range</td>
+<td style="width: 70%;">2-20"</td>
+</tr>
+<tr>
+<td style="width: 30%;">Snowmaking Last 24 Hours</td>
+<td style="width: 70%;">Yes </td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Depth of Natural Snow Last 24 Hours</td>
+<td style="width: 70%;">0</td>
+</tr>
+<tr>
+<td style="width: 30%;">Depth of Natural Snow Last 7 Days</td>
+<td style="width: 70%;">0</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Depth of Natural Snow All Season</td>
+<td style="width: 70%;">0</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Total Trails Open</td>
+<td style="width: 70%;">8</td>
+</tr>
+<tr>
+<td style="width: 30%;">Total Lifts Open</td>
+<td style="width: 70%;">5</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Surface Conditions</td>
+<td style="width: 70%;">MACHINE MADE, GROOMED</td>
+</tr>
+</tbody>
+</table>
+<h2 class="page-title" style="font-family: AurulentSansRegular, Helvetica, Arial, sans-serif; color: #77675e; line-height: 1em; margin-bottom: 7px;">Trail Status</h2>
+<table class="lifts printleft" style="height: 415px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">Lifts</span></th><th style="width: 20%;"><span style="color: #ffffff;">Status</span></th><th style="width: 50%;"><span style="color: #ffffff;">Notes&nbsp;</span></th></tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Chair 1</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr>
+<td style="width: 30%;">Chair 2</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Chair 3</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr>
+<td style="width: 30%;">Chair 4</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Beginner Hill Rope Tow</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr>
+<td style="width: 30%;">Front Stage Rope Tow</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Back Stage Rope Tow</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr>
+<td style="width: 30%;">Main Stage Rope Tow</td>
+<td style="width: 20%;">&nbsp;CLOSED</td>
+<td style="width: 50%;">&nbsp;</td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Conveyor</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;">&nbsp;Open during lesson periods</td>
+</tr>
+</tbody>
+</table>
+<table class="trails printleft" style="height: 196px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">Easier</span></th><th style="width: 20%;"><span style="color: #ffffff;">Status</span></th><th style="width: 50%;"><span style="color: #ffffff;">Notes</span></th></tr>
+<tr>
+<td style="width: 30%;">The Ridge</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;"><span style="width: 20%;"></span></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Dandy</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"><span style="width: 20%;"></span></td>
+</tr>
+<tr>
+<td style="width: 30%;">Sunshine Cut-off</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"><span style="width: 20%;"></span></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Upper Easy Rider</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;"><span style="width: 20%;"></span></td>
+</tr>
+<tr>
+<td style="width: 30%;">Lower Easy Rider</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"><span style="width: 20%;"></span></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Northern Route</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;"><span style="width: 20%;"></span></td>
+</tr>
+</tbody>
+</table>
+<table class="trails printleft" style="height: 261px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">More Difficult</span></th><th style="width: 20%;"><span style="color: #ffffff;">Status</span></th><th style="width: 50%;"><span style="color: #ffffff;">Notes</span></th></tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Expressway</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">Broadway</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Lower Sunshine</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">Upper Sunshine</td>
+<td style="width: 20%;">OPEN</td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Moonshine</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">Chicken Ridge</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;"></td>
+</tr>
+</tbody>
+</table>
+<table class="trails printleft" style="height: 296px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">Most Difficult</span></th><th style="width: 20%;"><span style="color: #ffffff;">Status</span></th><th style="width: 50%;"><span style="color: #ffffff;">Notes</span></th></tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Challenger</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">Competition</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Ego Alley</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">South Wild</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">North Wild</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">You Asked For It</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Bear</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Mad Cow</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+</tbody>
+</table>
+<table class="trails printleft" style="height: 56px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">Expert Only</span></th><th style="width: 20%;"><span style="color: #ffffff;">Status</span></th><th style="width: 50%;"><span style="color: #ffffff;">Notes</span></th></tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">The Wall</td>
+<td style="width: 20%;">CLOSED</td>
+<td style="width: 50%;"></td>
+</tr>
+</tbody>
+</table>
+<table class="trails printleft" style="height: 161px; width: 100%;">
+<tbody>
+<tr bgcolor="#302d84"><th style="width: 30%;"><span style="color: #ffffff;">Terrain Parks</span></th><th style="width: 20%;"><span style="color: #ffffff;">Status</span></th><th style="width: 50%;"><span style="color: #ffffff;">Notes</span></th></tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">The Main Stage<span style="color: #ff0000;"><strong><br /></strong></span></td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">The Back Stage</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr bgcolor="#eeeeee">
+<td style="width: 30%;">Front Stage</td>
+<td style="width: 20%;"><span style="width: 50%;">OPEN</span></td>
+<td style="width: 50%;"></td>
+</tr>
+<tr>
+<td style="width: 30%;">Quarter Rabbit</td>
+<td style="width: 20%;"><span style="width: 50%;">CLOSED</span></td>
+<td style="width: 50%;"></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p></div>
+
+</div>
+</div>
+                
+            
+        
+    
+</div>
+    
+</div>
+                                </div>                
+            
+        
+    
+</div>
+
+                
+            </main>
+
+            
+
+                        <footer>
+                <!-- Builder #footer --><style class="uk-margin-remove-adjacent">#footer\#0 a{text-decoration: none;}#footer\#1 a{text-decoration: none}</style>
+<div id="footer" class="uk-section-secondary uk-section uk-section-large" uk-scrollspy="target: [uk-scrollspy-class]; cls: uk-animation-slide-left-small; delay: false;">
+    
+        
+        
+        
+            
+                                <div class="uk-container uk-container-large">                
+                    
+<div class="uk-grid tm-grid-expand uk-grid-large" uk-grid>
+    
+        
+<div class="uk-width-1-1@s uk-width-1-3@m">
+    
+        
+            
+            
+            
+                
+                    
+<h3 class="uk-h4 uk-text-left@s uk-text-center" uk-scrollspy-class>
+    
+        
+                    Follow Us        
+        
+    
+</h3>
+<div class="uk-margin uk-text-left@s uk-text-center" uk-scrollspy-class>    <ul class="uk-child-width-auto uk-grid-small uk-flex-inline uk-flex-middle" uk-grid>
+            <li class="el-item">
+<a class="el-link uk-icon-button" href="https://www.facebook.com/WildMtnskisnowboardwaterpark"><span uk-icon="icon: facebook;"></span></a></li>
+            <li class="el-item">
+<a class="el-link uk-icon-button" href="https://www.youtube.com/c/wildmountain"><span uk-icon="icon: youtube;"></span></a></li>
+            <li class="el-item">
+<a class="el-link uk-icon-button" href="http://instagram.com/skiwildmtn"><span uk-icon="icon: instagram;"></span></a></li>
+            <li class="el-item">
+<a class="el-link uk-icon-button" href="https://www.tiktok.com/@skiwildmtn"><span uk-icon="icon: tiktok;"></span></a></li>
+    
+    </ul></div>
+<div class="uk-margin-medium uk-text-left" uk-scrollspy-class>
+        <a class="el-link" href="https://www.carbonneutral.com/" target="_blank"><img class="el-image" style="aspect-ratio: 225 / 206; object-position: left center;" src="/images/carbon_neutral.png" alt loading="lazy" width="225" height="206"></a>    
+    
+</div>
+                
+            
+        
+    
+</div>
+<div class="uk-width-1-2@s uk-width-expand@m">
+    
+        
+            
+            
+            
+                
+                    
+<h3 class="uk-h4 uk-text-left@s uk-text-center" uk-scrollspy-class>
+    
+        
+                    Quick Links                                 
+        
+    
+</h3>
+<ul class="uk-list uk-text-left@s uk-text-center" id="footer#0" uk-scrollspy-class>
+    
+    
+                <li class="el-item">            <div class="el-content uk-panel"><p><a href="/media-summer">Media Center</a></p>
+<p><a href="/employment">Employment</a></p>
+<p><a href="/contact-us-summer" title="Contact Us">Contact Us</a></p>
+<p><a href="https://shop.wildmountain.com/giftcards" target="_blank" rel="noopener noreferrer">Gift Certificates</a></p>
+<p><a href="/donation-request-winter">Donations</a></p>
+</div>        </li>        
+    
+    
+</ul>
+                
+            
+        
+    
+</div>
+<div class="uk-width-1-2@s uk-width-expand@m">
+    
+        
+            
+            
+            
+                
+                    
+<h3 class="uk-h4 uk-text-left@s uk-text-center" uk-scrollspy-class>
+    
+        
+                    Contact Us        
+        
+    
+</h3>
+<ul class="uk-list uk-text-left@s uk-text-center" uk-scrollspy-class>
+    
+    
+                <li class="el-item">            <div class="el-content uk-panel"><a href="/contact-us-summer" class="el-link uk-link-reset uk-margin-remove-last-child"><p>Wild Mountain<br />37200 Wild Mtn Rd<br />P.O. Box 455<br />Taylors Falls, MN 55084<br /><br />Phone:<br> (651) 465-6365</p></a></div>        </li>        
+    
+    
+</ul>
+                
+            
+        
+    
+</div>
+<div class="uk-width-1-1@s uk-width-1-3@m">
+    
+        
+            
+            
+            
+                
+                    
+<h3 class="uk-h4 uk-text-left@s uk-text-center" uk-scrollspy-class>
+    
+        
+                    Newsletter        
+        
+    
+</h3>
+<div class="uk-panel" uk-scrollspy-class>
+    
+    <div class="rsform">
+	<form method="post"  id="userForm" action="https://wildmountain.com/mountain-info/snow-report"><div id="rsform_error_28" style="display: none;"></div>
+<!-- Do not remove this ID, it is used to identify the page so that the pagination script can work correctly -->
+<div class="formContainer" id="rsform_28_page_0">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="row mb-3 rsform-block rsform-block-email rsform-type-textbox">
+				<label class="col-sm-3 col-form-label formControlLabel" data-bs-toggle="tooltip" title="" for="Email"></label>
+				<div class="formControls col-sm-9">
+					<input type="email" value="" size="30" placeholder="Email*" name="form[Email]" id="Email" class="rsform-input-box form-control" aria-required="true" />
+					<div><span class="formValidation"><span id="component374" class="formNoError">Invalid Input</span></span></div>
+				</div>
+			</div>
+			<div class="row mb-3 rsform-block rsform-block-subscribe rsform-type-submitbutton">
+				<span class="col-sm-3 col-form-label formControlLabel" data-bs-toggle="tooltip" title=""></span>
+				<div class="formControls col-sm-9">
+					<button type="submit" name="form[subscribe]" id="subscribe" class="rsform-submit-button  btn btn-primary" >Subscribe</button>
+					<div><span class="formValidation"></span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div><input type="hidden" name="form[formId]" value="28"/>
+<input type="hidden" name="c3ad54f7e8b676009839d4c2a06d0ec4" value="1"><div class="rsfp-hp" aria-hidden="true" style="position:absolute !important;left:-9999px !important;top:-9999px !important;width:1px;height:1px;overflow:hidden;"><label for="wm_website_url">Leave this field blank</label><input type="text" id="wm_website_url" name="form[website_url]" tabindex="-1" autocomplete="off" value=""></div></form></div>
+</div><div class="uk-panel uk-text-small uk-text-muted uk-text-left@s uk-text-center" id="footer#1" uk-scrollspy-class><p>©</p>
+<p>
+<script> document.currentScript.insertAdjacentHTML('afterend', '<time datetime="' + new Date().toJSON() + '">' + new Intl.DateTimeFormat(document.documentElement.lang, {year: 'numeric'}).format() + '</time>'); </script>
+</p>
+<p>Wild Mountain, All Rights Reserved. <br /><br /><a href="/terms-of-use">Terms of Use</a>  |  <a href="/privacy-policy">Privacy Policy</a>  |  <a href="/sitemap">Sitemap</a> | <a href="#" class="termly-display-preferences">Consent Preferences</a> | <a href="/cookie-policy">Cookie Policy</a></p></div>
+                
+            
+        
+    
+</div>
+    
+</div>
+                                </div>                
+            
+        
+    
+</div>            </footer>
+            
+        </div>
+
+        
+        <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KN8RBG3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+        
+
+    </body>
+</html>
