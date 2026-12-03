@@ -1,0 +1,5327 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <title>"Welch Signup"</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://unpkg.com/jquery@3.2.1/dist/jquery.min.js" defer></script>
+    <script src="https://unpkg.com/libphonenumber-js@1.12.7/bundle/libphonenumber-min.js" defer></script>
+    <script>
+        function rewriteImageUrls(iframe,  aOrigin) {
+            const iframeDoc = iframe.contentWindow.document;
+            const iframeBody = iframeDoc.body;
+
+            iframeBody.querySelectorAll('img').forEach(element => {
+                let source = element.getAttribute('src');
+                if(source.includes("dynUrl.href")) {
+                    let imgId = source.split("/").pop();
+                    element.setAttribute('src', `${aOrigin}${imgId}`);
+                    element.addEventListener('load', () => {
+                        iframe.style.height = iframeDoc.documentElement.offsetHeight + 'px';
+                    });
+                }
+            })
+        }
+
+        function resizeBodyInHtmlIframe(iframe) {
+            const iframeDoc = iframe.contentWindow.document;
+            let head = iframeDoc.getElementsByTagName("head")[0];
+            let css = document.createElement("style");
+            css.innerHTML = `<!-- GLOBAL STYLES HBS --><style key="2" type="text/css">
+    .fc--form * {
+      box-sizing: border-box;
+    }
+    div,
+    p,
+    a,
+    li,
+    td {
+      -webkit-text-size-adjust: none;
+      -ms-text-size-adjust: none;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    #outlook a {
+      padding: 0;
+    }
+
+    .fc--form {font-family:Arial, Helvetica, sans-serif;background-color:#ffffff;
+max-width: 640px;box-sizing: content-box;
+
+      box-sizing: border-box;
+      padding: 32px 32px 32px 32px;
+      margin: auto;
+      overflow-wrap: break-word;
+    }
+
+    @media screen and (max-width: 480px) {
+      .fc--form {
+        padding-top: min(24px, 32px);
+        padding-bottom: min(24px, 32px);
+        padding-left: min(24px, 32px);
+        padding-right: min(24px, 32px);
+        display: grid !important;
+      }
+    }
+
+    .fc--form h1,
+    .fc--form h2,
+    .fc--form h3,
+    .fc--form h4,
+    .fc--form h5,
+    .fc--form h6 {    font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;
+color: #13173D;    }
+
+    .fc--heading-1 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 40px;
+color: #13173D;    }
+
+    .fc--heading-2 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 32px;
+color: #13173D;    }
+
+    .fc--heading-3 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 28px;
+color: #13173D;    }
+
+    .fc--heading-4 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 24px;
+color: #13173D;    }
+
+    .fc--heading-5 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 20px;
+color: #13173D;    }
+
+    .fc--heading-6 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 16px;
+color: #13173D;    }
+
+    .fc--columns {
+      display: grid;
+      row-gap: 1rem;
+    }
+
+    .fc--column-content {
+      width: auto;
+    }
+
+    .fc--columns-1 {
+      grid-template-columns: repeat(1, minmax(100%, 1fr));
+    }
+
+    .fc--columns-2 {
+      grid-template-columns: repeat(2, minmax(50%, 1fr));
+    }
+
+    .fc--columns-3 {
+      grid-template-columns: repeat(3, minmax(33.333%, 1fr));
+    }
+
+    @media screen and (max-width: 480px) {
+      .form-wrapper {
+        min-width: 360px;
+      }
+      .fc--columns-2,
+      .fc--columns-3 {
+        grid-template-columns: repeat(1, minmax(100%, 1fr));
+      }
+    }
+
+    .fc--section {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .fc--layout-2-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .fc--layout-2-col-4-8 {
+      grid-template-columns: 1fr 2fr;
+    }
+    .fc--layout-2-col-8-4 {
+      grid-template-columns: 2fr 1fr;
+    }
+    .fc--layout-3-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .fc--layout-3-col-6-3-3 {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .fc--layout-3-col-3-6-3 {
+      grid-template-columns: 1fr 2fr 1fr;
+    }
+    .fc--layout-3-col-3-3-6 {
+      grid-template-columns: 1fr 1fr 2fr;
+    }
+    .fc--layout-4-col {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @font-face {
+        font-family: 'Twemoji Country Flags';
+        unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+        src: url('https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1/dist/TwemojiCountryFlags.woff2') format('woff2');
+    }
+
+    @media screen and (max-width: 480px) {
+      .fc--section {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .fc--block, .fc--section {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+      }
+
+      .fc--block__element {
+         padding-right:16px !important;
+         padding-left: 16px !important;
+       }
+    }
+
+    .fc--block-label-wrapper {
+      display: flex;
+      width: 100%;
+    }
+
+    .fc--block-label {
+      color: #5A5D77;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight:regular;
+      letter-spacing: 0.32px;
+      display: inline-block;
+      vertical-align: baseline;
+      line-height: 14px;
+      min-height: 1rem;
+    }
+
+    .fc--tooltip {
+      margin-left: 0.5rem;
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+     .fc--tooltip svg path {
+      fill: #5A5D77;
+    }
+
+    .fc--tooltip .fc--tooltip-text {
+      visibility: hidden;
+      box-shadow: 0 4px 8px 0 rgb(0 0 0 / 10%);
+      width: max-content;
+      max-width: 18rem;
+      background: #f3f3f4;
+      padding: 1rem;
+      border-radius: 0.125rem;
+      word-wrap: break-word;
+      color: #13173d;
+      text-align: left;
+      position: absolute;
+      z-index: 1;
+      right: -167px;
+      margin-top: 0.5rem;
+      left: 45px;
+      margin-left: -60px;
+      opacity: 1;
+      top: 15px;
+      font-size: 14px;
+    }
+
+    .fc--tooltip .fc--tooltip-text::after {
+      content: "";
+      position: absolute;
+      margin-top: 0.5rem;
+      bottom: 100%;
+      left: 23px;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent transparent #f3f3f4 transparent;
+    }
+
+    .fc--tooltip:hover .fc--tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .fc--toggle-wrapper {
+      display: flex;
+      align-items: start;
+      padding: 2px;     }
+
+     .fc--toggle-switch-wrapper {
+       height: 16px;
+       display: flex;
+       align-items: center;
+    }
+
+    .fc--toggle-switch {
+      position: relative;
+      display: inline-block;
+      min-width: 3rem;
+      height: 1.5rem;
+    }
+
+    .fc--toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .fc--toggle-icon {
+      position: absolute;
+      left: 0.625rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      top: 50%;
+      -webkit-transform: translateY(-50%);
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+
+    .fc--toggle-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #898B9E;
+      -webkit-transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+      transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+      box-shadow: 0 0 0 1px transparent, 0 0 0 3px transparent;    }
+
+    .fc--toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 1.125rem;
+      width: 1.125rem;
+      left: 0.1875rem;
+      bottom: 0.1875rem;
+      background-color: #FFFFFF;
+      -webkit-transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+      transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+    }
+
+    /* Consent and subscription groups still focus the <label>; the toggle
+       block focuses the checkbox itself (role="switch"), so both need the ring. */
+    .fc--toggle-switch:focus .fc--toggle-slider,
+    .fc--toggle-switch input:focus + .fc--toggle-slider {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    input:checked+.fc--toggle-slider {
+      background-color: #29AB87;
+    }
+
+    input:focus+.fc--toggle-slider {
+      box-shadow: 0 0 1px #29ab87;
+    }
+
+    input:checked+.fc--toggle-slider:before {
+      -webkit-transform: translateX(1.5rem);
+      -ms-transform: translateX(1.5rem);
+      transform: translateX(1.5rem);
+    }
+
+    input:disabled+.fc--toggle-slider {
+      background-color: #E6E7E9;
+      border-color: #B6B6BC;
+    }
+
+    .fc--toggle-slider.fc--round {  border-radius: 12px 12px 12px 12px;    }
+
+    .fc--toggle-slider.fc--round:before {
+      border-radius: 50%;
+    }
+
+    .fc--toggle-text {
+      position: relative;
+      margin-left: 0.5rem;
+      overflow: auto;
+      word-break: break-word;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+    }
+
+    .fc--disclaimer-text {
+      margin-top: 0.5rem;
+      background-color: #F3F3F4;
+      padding: 12px 16px 12px 16px;
+    }
+
+    .fc--input {  background-color: #F3F3F4;      padding: 12px 16px 12px 16px;min-height: 16px;border: none;
+  border-radius: 0px 0px 0px 0px;  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;      width: 100%;     }
+
+    .fc--input::placeholder {  color: #B8B9C5;    }
+
+    .fc--input:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    .fc--input:disabled {
+      background: #E6E7E9;
+      border-color: #E9E9E9;
+      color: #B6B6BC;
+    }
+
+    .fc--control-invalid .fc--input,
+    .fc--control-invalid .fc--dropdown__field,
+    .fc--control-invalid .fc--checkbox-indicator,
+    .fc--control-invalid .fc--radio-indicator,
+    .fc--control-invalid .fc--toggle-slider {
+      outline: 2px solid #ce0110 !important;
+      outline-offset: -2px;
+    }
+
+    .fc--control-invalid .fc--checkbox-indicator:hover {
+      box-shadow: 0 0 2px 0 #ce0110;
+    }
+
+    .fc--control-invalid svg {
+      fill: #ce0110 !important;
+      position: relative;
+    }
+    .fc--block-text-input-icon-wrapper {
+      display: flex;
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+    }
+    
+    .fc--control-errors {
+      display: block;
+      overflow: visible;
+      max-height: 12.5rem;
+      color: #ce0110;
+      font-family: 'National 2', sans-serif;
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .32px;
+    }
+    .fc--control-error {
+      color: inherit;
+      padding: 0.3rem 0rem 0rem 0rem;
+    }
+
+    .fc--block-text-input-wrapper {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .fc--block-text-input-icon {
+      fill: transparent;
+      position: relative;
+    }
+
+    .fc--checkbox {
+      display: block;
+      position: relative;
+      padding-left: 30px;
+      padding-right: 1rem;
+      padding-top: 2px;
+      margin-bottom: 0;
+      margin-left: 5px;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+    }
+
+    .fc--checkbox input {
+      position: absolute;
+      z-index: -1;
+      opacity: 0;
+    }
+
+    .fc--checkbox-indicator, .fc--sms-checkbox-indicator {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      height: 16px;
+      width: 16px;
+      background: #FFFFFF;    border-width: 2px;
+    border-style: solid;
+    border-color: #5A5D77;
+  border-radius: 0px 0px 0px 0px;    }
+    .fc--checkbox:hover .fc--checkbox-indicator, .fc--checkbox:hover .fc--sms-checkbox-indicator {
+      box-shadow: 0px 0px 2px 0px;
+    }
+    .fc--checkbox-indicator:focus, .fc--sms-checkbox-indicator:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    .fc--checkbox input:checked~.fc--checkbox-indicator, .fc--checkbox input:checked~.fc--sms-checkbox-indicator {
+      background: #5A5D77;
+      border-color: #5A5D77;
+    }
+
+    .fc--checkbox input:disabled~.fc--checkbox-indicator, .fc--checkbox input:disabled~.fc--sms-checkbox-indicator {
+      background: #B6B6BC;
+      opacity: 0.6;
+      border-color: #ffffff;
+    }
+
+    .fc--checkbox-indicator:after, .fc--sms-checkbox-indicator:after {
+      box-sizing: unset;
+      content: '';
+      position: absolute;
+      display: none;
+    }
+
+    .fc--checkbox input:checked~.fc--checkbox-indicator:after, .fc--checkbox input:checked~.fc--sms-checkbox-indicator:after {
+      display: block;
+    }
+
+    .fc--checkbox-label .fc--checkbox-indicator:after, .fc--checkbox-label .fc--sms-checkbox-indicator:after {
+      left: 5px;
+      top: 1px;
+      width: 3px;
+      height: 8px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .fc--checkbox-label input:disabled~.fc--checkbox-indicator:after, .fc--checkbox-label input:disabled~.fc--sms-checkbox-indicator:after {
+      border-color: #7b7b7b;
+    }
+
+    .fc--checkbox-label.fc--checkbox-select-all, .fc--toggle-switch-wrapper.fc--toggle-select-all  {
+      margin-bottom: 16px;
+    }
+
+    .fc--checkbox-value {font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+      word-break: break-word;
+    }
+
+    .fc--radio input[type=radio] {
+      visibility: hidden;
+      pointer-events: none;
+      position: absolute;
+    }
+    .fc--radio.fc--radio-label {
+      align-items: baseline;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      margin-left: 5px;
+      margin-bottom: 0;
+      padding-right: 1rem;
+    }
+    .fc--radio-indicator {
+      background: #FFFFFF;
+      border-radius: 50%;    border-width: 2px;
+    border-style: solid;
+    border-color: #5A5D77;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      height: 1rem;
+      justify-content: center;
+      justify-self: start;
+      position: relative;
+      width: 1rem;
+      min-width: 1rem;
+    }
+    .fc--radio-value {
+      margin-left: 14px;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+      word-break: break-word;
+      white-space: break-spaces;
+    }
+    .fc--radio:hover .fc--radio-indicator {
+      box-shadow: 0px 0px 2px 0px;
+    }
+
+    .fc--radio input:disabled ~ .fc--radio-indicator {
+      background: #B6B6BC;
+      opacity: 0.6;
+      border-color: #ffffff;
+    }
+    .fc--radio input ~ .fc--radio-indicator::before {
+      align-self: center;
+      border-radius: 50%;
+      content: '';
+      height: 0.5rem;
+      justify-self: center;
+      width: 0.5rem;
+    }
+    .fc--radio input:checked ~ .fc--radio-indicator::before {
+      background: #5A5D77;
+    }
+    .fc--radio input:checked ~ .fc--radio-indicator {
+      border-color: #5A5D77;
+    }
+
+    .fc--radio-indicator:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    .fc--radio,
+    .fc--checkbox {     }
+
+    .fc--dropdown {  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;       position: relative;
+    }
+
+    .fc--dropdown > select {
+      visibility: hidden;
+      position: absolute;
+    }
+
+    .fc--dropdown__field-value {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      flex: 0 1 auto;
+    }
+
+    .fc--dropdown__field > img, .fc--phone-dropdown__field > img {
+      flex: 0 1 auto;
+      transition: transform 70ms linear;
+      height: 14px;
+    }
+
+    .fc--dropdown__menu {
+      display: none;
+      box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow-y: auto;
+      max-height: 15rem;
+    }
+    .fc--phone-dropdown__menu--list{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 20rem;
+    }
+    .fc--dropdown__field,
+    .fc--phone-dropdown__field,
+    .fc--dropdown__menu-item {
+      outline: 2px solid transparent;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .fc--dropdown__field,
+    .fc--phone-dropdown__field {  background-color: #F3F3F4;  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;min-height: 16px;     }
+    .fc--dropdown__menu-item, .fc--phone-search {
+        background-color: #F3F3F4;
+    }
+    .fc--dropdown__menu-item {
+        font-size: 14px;
+        color: #13173D;
+        min-height: 16px;
+        box-sizing: content-box;
+    }
+
+    .fc--dropdown__menu-item:hover {
+      background: #E7E8EC;
+    }
+
+    .fc--dropdown__menu-item-disabled {
+      cursor: not-allowed;
+      color: #b6b6bc;
+    }
+
+    .fc--dropdown__field, .fc--phone-dropdown__field {  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 14px;
+  padding-right: 14px;border: none;
+  border-radius: 0px 0px 0px 0px;      padding: 12px 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fc--dropdown__menu-item {
+        padding: 12px 16px;
+    }
+
+    .fc--dropdown__field:focus,
+    .fc--phone-dropdown__field:focus,
+    .fc--phone-default__item:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    /* The keyboard position has to stay visible on any theme, so the option's
+       focus ring uses currentColor rather than the configurable field-border
+       colour. Measured against a live customer theme, the configured #29AB87
+       gives 2.6:1 against the menu — below the 3:1 WCAG 1.4.11 asks of a UI
+       state — while currentColor is the option's own text colour and so is
+       legible by construction. 2px matches the transparent outline already
+       reserved on every option above, so focusing shifts nothing, and the
+       negative offset keeps the ring inside the scrolling menu, which would
+       otherwise clip it.
+
+       Deliberately no background fill. Matching the hover grey looked tidy but
+       is a fixed light hex: on a dark theme it lands under light option text,
+       taking both the text and the ring to about 1.1:1. The ring alone is
+       theme-safe because it is the text colour, so it tracks the palette. */
+    .fc--dropdown__menu-item:focus {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+
+    .fc--dropdown__menu-divider {
+      margin-left:16px;
+      margin-right:16px;
+      background-color:#DCDCDC;
+      height: 1px;
+      opacity: 0.5;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .fc--dropdown__menu-divider:first-child,
+    .fc--dropdown__menu-divider:last-child {
+      display: none;
+    }
+    .fc--dropdown__menu.fc__dropdown-up{
+        top: 0;
+        transform: translateY(-100%);
+    }
+    .fc--dropdown__menu.fc__dropdown-down{
+        top: 100%;
+        transform: none;
+    }
+
+    .fc--dropdown--open {
+      z-index: 1;
+    }
+
+    .fc--dropdown--open > .fc--dropdown__field > img,
+    .fc--dropdown--open > .fc--phone-dropdown__field > img {
+      transform: rotate(180deg);
+    }
+
+    .fc--dropdown--open .fc--dropdown__menu, .fc--dropdown--open .fc--phone-search {
+      display: block;
+    }
+
+    .fc--date-wrapper {
+      display:flex;
+      position:relative;
+    }
+
+    .fc--date-wrapper div:nth-child(2) {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+    }
+
+    .fc--date-wrapper div:nth-child(1) {
+      width: 100%;
+      display: flex;
+    }
+
+    .fc--date-wrapper label {
+      position: absolute;
+      display: flex;
+      right: 0;
+      margin-top: 12px;
+      margin-right: 16px;     }
+
+    .fc--date-wrapper img {
+      height: 14px;
+    }
+
+    .fc--date-wrapper input.fc--date-picker-default-value {
+      position: absolute;
+      opacity: 0;
+      top: 0;
+      margin-top: -12px;
+      right: -16px;
+      z-index: 1;
+      width: calc(16px + 14px);
+      min-width: 12px;
+      padding-left: 0;
+    }
+
+    .fc--date-wrapper input.fc--text-default-value {  text-overflow: ellipsis;
+  padding-right: calc(16px + 14px);    }
+
+    .fc--date-wrapper input.fc--date-picker-default-value::-webkit-calendar-picker-indicator {
+      position: absolute;
+      top: -150%;
+      left: -150%;
+      width: 300%;
+      height: 300%;
+      cursor: pointer;
+    }
+
+    .fc--number-input-wrapper {
+      position: relative;
+      width: 100%;
+      display: flex;
+    }
+
+    .fc--number-input-wrapper input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .fc--number-input-wrapper input[type=number] {
+      -moz-appearance: textfield;
+      font-family:Arial, Helvetica, sans-serif;  text-overflow: ellipsis;
+  padding-right: calc(16px + 14px);    }
+
+    .fc--number-input-wrapper .fc--number__controls {
+      position: absolute;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 16px;
+      height: 100%;     }
+
+    .fc--number-input-wrapper .fc--number__control-btn {
+      cursor: pointer;
+      background:none;
+      border: 0;
+      display: flex;
+      position:relative;
+    }
+
+    .fc--number-input-wrapper .fc--number__control-btn img {
+      height: calc(14px / 4);
+      position: relative;
+    }
+
+    .fc--number-input-wrapper button.fc--arrow-up {
+      padding-top: 12px;
+    }
+
+    .fc--number-input-wrapper button.fc--arrow-down {
+       padding-bottom: 12px;
+    }
+
+    .fc--number-input-wrapper .fc--arrow-up img {
+      top: 50%;
+    }
+
+    .fc--number-input-wrapper .fc--arrow-down img {
+      top: -50%;
+    }
+
+    .fc--html {
+      pointer-events: none;
+    }
+
+    .fc--html img {
+      max-width: 100%;
+    }
+
+    .fc--html a {
+      pointer-events:auto;
+      text-decoration: none;
+    }
+
+    .fc--block a {
+      color: #29AB87;text-underline-color: #29AB87;
+      font-weight: Regular;
+      font-size: 14px;
+      
+      text-decoration: none !important;
+      
+    }
+
+    .fc--block a span {
+      text-decoration-color: #29AB87 !important;
+      text-decoration: none !important;
+    }
+    
+    .fc--block a:hover {
+      color: #36948D;
+    }
+
+    @media screen and (max-width: 480px) {
+      .displayNone {
+        display: none !important;
+      }
+      .show-on-mobile {
+        display: block !important;
+      }
+
+      .hide-on-mobile {
+        display: none !important;
+      }
+
+      .layout-body .hide-on-desktop {
+        display: block !important;
+      }
+    }
+
+    @media screen and (min-width: 480px) {
+      .show-on-mobile {
+        display: none !important;
+      }
+
+      .hide-on-mobile {
+        display: block !important;
+      }
+
+      .layout-body .hide-on-desktop {
+        display: none !important;
+      }
+    }
+
+    .fc--no-options-warning {
+      color: #5a5d77;
+      letter-spacing: 0.32px;
+      line-height: 1rem;
+      font-size: 0.75rem;
+      font-style: italic;
+    }
+
+    .fc--toast__container {
+      left: 50%;
+      transform: translateX(-50%);
+      position: absolute;
+      width: 100%;
+      min-width: 18rem;
+      max-width: 38rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .fc--block-error {
+      border: 1px solid #ce0110;
+    }
+    .fc--recaptcha{
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        border-radius: 3px;
+        padding: 8px 10px;
+        background: #FAFAFA;
+        color: #000000;
+        border: 1px solid #d3d3d3;
+        display: flex;
+    }
+    .fc--recaptcha.normal {
+        width: 302px;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .fc--recaptcha.compact{
+        width: 158px;
+    }
+
+    .fc--recaptcha.dark {
+        background: #222;
+        border: 1px solid #525252;
+        color: #FFFFFF;
+    }
+    .fc--recaptcha-body{
+        display: flex;
+        align-items: center;
+    }
+    .fc--recaptcha-body.compact{
+        margin: 20px 0;
+    }
+    .fc--recaptcha-text{
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .fc--recaptcha-checkbox{
+        width: 28px;
+        height: 28px;
+        background: #FFFFFF;
+        border: 2px solid #C1C1C1;
+        border-radius: 2px;
+        margin-right: 12px;
+    }
+    .fc--recaptcha-privacy-image{
+        display: block;
+        margin: 0 auto 5px;
+    }
+
+    .fc--recaptcha-privacy-image.compact{
+        width: 24px;
+        height: 24px;
+        margin: 0 2px 0 0;
+    }
+    .fc--recaptcha-privacy-block.compact{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .fc--recaptcha-privacy-text{
+        padding-top: 3px;
+        margin: 0;
+        font-size: 8px;
+        color: #555;
+        line-height: 8px;
+        text-align: center;
+    }
+    .fc--recaptcha-privacy-block-text{
+        margin: 0;
+        font-size: 10px;
+        color: #555;
+        line-height: 10px;
+        text-align: center;
+    }
+    .fc--recaptcha-privacy-text.dark, .fc--recaptcha-privacy-block-text.dark{
+        color: #f5f5f5;
+    }
+
+    .fc--recaptcha-error {
+      display: none;
+      color: #ce0110;
+      line-height: 1rem;
+      font-size: 0.75rem;
+      margin-top: 0.375rem;
+    }
+
+    .fc--recaptcha-mock {
+      pointer-events: none;
+    }
+    .fc--input--wrap {
+        flex: 1;
+        height: 100%;
+    }
+    .fc--input--wrap input{
+        min-height: 40px;
+    }
+
+    .fc--phone-element {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .fc--phone-dropdown {
+        min-height: 44px;
+        min-width: 120px;
+        height: 100%;
+    }
+
+    .fc--phone-default__item{
+        min-height: 44px;
+        display: flex;
+        margin-right: 4px;
+        min-width: 105px;
+        background-color: #F3F3F4;
+        padding: 10px 14px;
+    }
+    .fc--phone-dropdown__item {
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: visible;
+    }
+    .fc--dropdown__menu-item--active{
+        background: #e7e8ec;
+    }
+    .fc--dropdown__menu-item--active:hover{
+        background: #d9dae0;
+    }
+    .fc--phone-dropdown__flag {
+        font-family: "Twemoji Country Flags";
+        height: 24px;
+        font-size: 28px;
+        line-height: 100%;
+        margin-right: 8px;
+        position: absolute;
+    }
+    .fc--phone-dropdown__number{  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;        padding-left: 40px;
+    }
+    .fc--phone-dropdown__field {
+         height: 100%;
+         min-height: 40px;
+    }
+    .fc--phone-dropdown__menu{
+        max-height: 23rem;
+    }
+
+    .fc--phone-search{
+        padding: 4px 8px 0 8px;
+    }
+    .fc--phone-search__input {
+        border: none;
+        font-size: 14px;
+        width: 100%;
+        padding: 10px 10px 10px 32px;
+        background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'%3E%3C/path%3E%3C/svg%3E") no-repeat 10px center;
+        background-size: 14px 14px;
+    }
+
+    .fc--phone-search__input:focus {
+        outline: 2px solid #29ab87;
+        outline-offset: -2px;
+    }
+    .fc--phone-search__input::placeholder {
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 0.16px;
+        color: #B8B9C5;
+    }
+
+     div.fc--phone-default__item{  background-color: #F3F3F4;border: none;
+  border-radius: 0px 0px 0px 0px;         min-height: 40px;
+         height: 100%;
+         padding: 12px 16px 12px 16px;
+         position: relative;
+    }
+
+    .fc--phone-dropdown__menu-divider{
+        margin-top: 5px;
+        margin-left:16px;
+        margin-right:16px;
+        background-color:#DCDCDC;
+        height: 1px;
+        opacity: 0.5;
+        margin-bottom: 0;
+    }
+    .fc--phone-dropdown__menu-no-items{
+        margin: 0;
+        padding: 8px 6px;
+        line-height: 18px;
+        letter-spacing: 0.16px;
+    }
+
+    .fc--phone--input{
+      display: none;
+    }
+
+    .fc--cookie-disclaimer {
+      box-sizing: border-box;
+      padding: 24px 64px;
+      background: #ffffff;
+      bottom: 0;
+      position: fixed;
+      font-family: 'National 2', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 18px;
+      box-shadow: 0px -1px 4px #b6b6bb;
+      width: 100%;
+      word-break: break-word;
+      display: none;
+    }
+
+    .fc--cookie-button {
+      text-align: center;
+      letter-spacing: 0.16px;
+      padding: 16px 32px;
+      box-sizing: border-box;
+      overflow: auto;
+      border: none;
+      
+    }
+
+    .fc--cookie-button--disabled {
+      background-color: #B6B6BC;
+      color: #85868F;
+      pointer-events:none;
+    }
+
+    .fc--cookie-button--enabled {
+      background-color: #046961;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .fc--cookie-checkbox {
+      margin: 32px 0 16px 0;
+    }
+
+    .fc--cookie-checkbox input:checked~.fc--checkbox-indicator {
+      background: #5A5D77;
+      border-color: #5A5D77;
+    }
+
+    .fc--cookie-checkbox input:disabled~.fc--checkbox-indicator {
+      background: #B6B6BC;
+      border-color: #ffffff;
+    }
+
+    .fc--cookie-checkbox-indicator {
+      background: #FFFFFF;
+      border-radius: inherit;
+      border: 1px solid #5A5D77;
+    }
+
+    .fc--cookie-checkbox-indicator:focus {
+      outline: #29AB87 solid 1;
+    }
+
+    .fc--cookie-link {
+      color: #047970;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .fc--no-event:active {
+        pointer-events: none;
+    }
+
+    .fc--block-visible {
+        border: 1px dashed #B8B9C5;
+        position: relative;
+    }
+
+    .fc--block-visible:after {
+        content: '';
+        background:url(https://content-us-9.content-cms.com/7b68b254-52ed-4493-aaea-56b244d83dbb//acoustic/form/images/visibility-icon.svg);
+        background-size: 16px 16px;
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        margin-left: -8px;
+        top: 40%;
+        left: 0;
+    }
+
+    .fc--block-hidden {
+        visibility: hidden;
+        height: 0;
+    }
+
+    .fc--consent-checkbox {
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .fc--consent-checkbox-label {
+      margin-left: 0;
+    }
+
+    .fc--consent-group-toggle-label {
+      display: flex;
+      align-items: center;
+      min-width: 2.8rem;
+      height: 1.75rem;
+      cursor: pointer;
+
+      img {
+        /*top: 8%;*/
+        left: 0.45rem;
+        transform: translateY(-95%);
+      }
+
+      @media screen and (max-width: 480px) {
+        min-width: 2.5rem;
+        input:checked+.fc--toggle-slider:before {
+            transform: translateX(1.15rem) !important;
+        }
+      }
+    }
+
+    .fc--consent-group-table-cell-data {
+      align-content: flex-end !important;
+      display: table-cell; 
+      .fc--checkbox.fc--checkbox-label.fc--checkbox-value {
+        @media screen and (max-width: 480px) {
+          left: 8px;
+        }
+      }
+    }
+
+    .fc--consent-group-table-cell-label {
+      font-size: .875rem;
+      font-weight: 400;
+      letter-spacing: .16px;
+      display: table-cell;
+      padding: 0rem 0rem 0rem 0.8rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .fc--block-consent-element {
+      display: flex;
+      @media screen and (max-width: 480px) {
+          overflow: auto;
+      }
+    }
+
+    .fc--consent-group-table {
+      border-collapse: collapse;
+      border-spacing: 0;
+      width: 100%;
+
+      th {
+        font-size: 0.75rem;
+        text-align: left;
+        
+        text-transform: capitalize;
+
+        @media screen and (max-width: 480px) {
+          font-size: 0.6rem;
+        }
+      }
+      th,td {
+            align-content: center;
+            white-space: nowrap;
+            padding-left: 0.8rem;
+      }
+      tr {
+          height: 1.8rem;
+      }
+
+      hr {
+        margin: 0rem !important;
+        width: 100%;
+        height: 1px;
+        background: #e7e8ec;
+      }
+      tbody {
+        tr {
+          td:nth-child(4) {
+            div.fc--checkbox-indicator {
+              @media screen and (max-width: 480px) {
+                left: -23px;
+              }
+            }
+          }
+        }
+        tr:last-of-type {
+          border: none !important;
+        }
+      }
+
+      .fc--toggle-slider:before {
+        bottom: 0.1rem;
+        height: 1rem;
+        width: 1rem;
+      }
+      .fc--checkbox-indicator {
+        top: -20px;
+        @media screen and (max-width: 480px) {
+          left: -10px;
+        }
+      }
+
+      .fc--checkbox-value {
+        font-size: 0.75rem;
+        position: absolute;
+        top: -19px;
+        @media screen and (max-width: 480px) {
+          font-size: 0.6rem;
+          padding: 0rem 0.8rem 0rem 0.8rem;
+          left: -4px;
+        }
+      }
+
+      .fc--toggle-text { 
+        font-size: 0.75rem;
+        padding: 0 0 0.5rem;
+        @media screen and (max-width: 480px) {
+          font-size: 0.6rem;
+        }
+      }
+    }
+    
+    .fc--consent-group-toggle {
+      top: -1px;
+      bottom: 10px;
+    }
+    .fc--consent-group-table-head {
+      font-weight: 600;
+      th:first-of-type {
+        white-space: normal;
+        max-width: 2rem;
+        padding: 0rem 0rem 0rem 0.8rem;
+      }
+      td:nth-child(4) {
+        label.fc--checkbox.fc--checkbox-label {
+          span.fc--checkbox-value {
+            @media screen and (max-width: 480px) {
+              left: -16px;
+            }
+          }
+          div.fc--checkbox-indicator {
+            @media screen and (max-width: 480px) {
+              left: -23px;
+            }
+          }
+        }
+      }
+    } 
+    .fc--consent-block-tool-tip {
+      padding: 0.4rem 0rem;
+      width: fit-content;
+    }
+  </style>
+  <!-- GLOBAL STYLE HBS END -->
+`;
+            head.appendChild(css);
+            rewriteImageUrls(iframe, `https://content-us-9.content-cms.com/7b68b254-52ed-4493-aaea-56b244d83dbb/dxdyn/__default-dyn-token__/`);
+            iframe.style.height = iframeDoc.documentElement.offsetHeight + 'px';
+        }
+    </script>
+    <script>
+      const FC__KEYS = {
+        SPACE: " ",
+        ENTER: "Enter",
+        ARROW_DOWN: "ArrowDown",
+        ARROW_UP: "ArrowUp",
+        ESCAPE: "Escape",
+        HOME: "Home",
+        END: "End",
+      };
+
+      const FC__CLASSES = {
+        FC_FORM: 'fc--form',
+        DROPDOWN_OPEN: "fc--dropdown--open",
+        DROPDOWN_DOWN: "fc__dropdown-down",
+        DROPDOWN_UP: "fc__dropdown-up",
+        DROPDOWN_ITEM_ACTIVE: "fc--dropdown__menu-item--active",
+        PHONE_DROPDOWN: "fc--phone-dropdown",
+      };
+
+      const FC__SELECTORS = {
+        DROPDOWN: ".fc--dropdown",
+        DROPDOWN_OPEN: `.${FC__CLASSES.DROPDOWN_OPEN}`,
+        DROPDOWN_MENU: ".fc--dropdown__menu",
+        DROPDOWN_MENU_ITEM: ".fc--dropdown__menu-item",
+        DROPDOWN_FIELD: ".fc--dropdown__field",
+        DROPDOWN_FIELD_VALUE: ".fc--dropdown__field-value",
+        DROPDOWN_SELECT: ".fc--dropdown__select",
+        SUBMIT_BUTTON: ".fc--submit-button",
+        LOADING_INDICATOR: ".fc--loading__svg",
+        SUBMIT_TEXT: ".fc--submit-text",
+        RECAPTCHA_ERROR: ".fc--recaptcha-error",
+      };
+
+      const FC__SUBMISSION_MESSAGE = {
+        SUCCESS: 'The form has been sent.',
+        ERROR: 'The form submission failed. Try again later.',
+      };
+
+      // Store reCAPTCHA widget ID for Shadow DOM
+      let FC__RECAPTCHA_WIDGET_ID = null;
+
+      const FC__SUBMIT_ERRORS_MESSAGES = {
+        AUDIENCE_EXCEPTION_ERROR: 'Duplicate ContactID found in Audience.',
+        NON_EXISTING_CONTACT: 'The contact you want to update wasn’t found in the audience. Add the contact to the audience.',
+        EXTERNAL_SERVICE_ERROR: 'External Service unable to process after maximum retry attempts. Please check connectivity.',
+        INVALID_ATTRIBUTE_VALUE: 'One of the fields has an invalid value. Please check your entries and try again.',
+        INVALID_EMAIL_VALUE: 'The email format is invalid. Please enter a valid email.',
+        INVALID_PHONE_NUMBER_VALUE: 'The phone number is invalid. Enter it with the country code.',
+      }
+
+      class fc__Toast extends HTMLElement {
+        static get observedAttributes() {
+          return ['data-type', 'data-title', 'data-message'];
+        }
+
+        static TIMEOUT = 5000;
+        static SUCCESS = 'success';
+        static ERROR = 'error';
+
+        static ICONS_MAP = {
+          [fc__Toast.SUCCESS]:
+            '<svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1C4.1,1,1,4.1,1,8c0,3.9,3.1,7,7,7s7-3.1,7-7C15,4.1,11.9,1,8,1z M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"></path><path d="M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z" data-icon-path="inner-path" opacity="0"></path><title>notification</title></svg>',
+          [fc__Toast.ERROR]:
+            '<svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z"></path><path fill="none" d="M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z" data-icon-path="inner-path" opacity="0"></path><title>notification</title></svg>',
+          CLOSE:
+            '<svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M24 9.4L22.6 8 16 14.6 9.4 8 8 9.4 14.6 16 8 22.6 9.4 24 16 17.4 22.6 24 24 22.6 17.4 16 24 9.4z"></path></svg>',
+        };
+
+        static TOAST_MARKUP = `
+          <dialog class="toast">
+            <div class="toast__icon"></div>
+            <header class="toast__title"></header>
+            <p class="toast__message"></p>
+            <button class="toast__close-button">${fc__Toast.ICONS_MAP.CLOSE}</button>
+          </dialog>
+        `
+
+        static STYLE_MARKUP = `
+          <style>
+            .toast {
+              font-family: "National 2", sans-serif;
+              width: 100%;
+              background: #424564;
+              color: white;
+              min-height: 3rem;
+              z-index: 1000;
+              display: flex;
+              align-items: center;
+              position: relative;
+              padding: 0;
+            }
+
+            .toast__title,
+            .toast__message {
+              font-size: 0.875rem;
+              line-height: 1.125rem;
+              letter-spacing: 0.16px;
+              display: flex;
+              align-items: center;
+            }
+
+            .toast__title {
+              font-weight: bold;
+              margin-right: 6px;
+            }
+
+            .toast__icon,
+            .toast__close-button {
+              width: 3rem;
+              height: 3rem;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+
+            .toast__close-button {
+              margin-left: auto;
+              border: none;
+              background: none;
+              cursor: pointer;
+            }
+
+            .toast__close-button:active,
+            .toast__close-button:focus {
+              outline: 2px solid #ffffff;
+              outline-offset: -2px;
+            }
+
+            .toast__close-button > svg {
+              color: white;
+            }
+
+            .toast::before {
+              content: " ";
+              width: 3px;
+              top: 0;
+              left: 0;
+              bottom: 0;
+              position: absolute;
+            }
+
+            .toast--success .toast__icon > svg {
+              color: #1bf7a8;
+            }
+
+            .toast--success::before {
+              background: #1bf7a8;
+            }
+
+            .toast--error::before {
+              background: #e81e32;
+            }
+
+            .toast--error .toast__icon > svg {
+              color: #e81e32;
+            }
+          </style>
+        `
+
+        static createToast = ({type, title, message}) => {
+          const toast = document.createElement('fc-toast');
+
+          toast.setAttribute('data-type', type);
+          toast.setAttribute('data-title', title);
+          toast.setAttribute('data-message', message);
+
+          return toast;
+        }
+
+        static createSuccessToast(args) {
+          return fc__Toast.createToast({ title: "Success!", ...args, type: fc__Toast.SUCCESS });
+        }
+
+        static createErrorToast(args) {
+          return fc__Toast.createToast({ title: "Error", ...args, type: fc__Toast.ERROR });
+        }
+
+        constructor() {
+          super();
+          this.timeout = fc__Toast.TIMEOUT;
+
+          const shadowRoot = this.attachShadow({mode: 'open'});
+          shadowRoot.innerHTML = `
+            ${fc__Toast.STYLE_MARKUP}
+            ${fc__Toast.TOAST_MARKUP}
+          `;
+        }
+
+        stopTimeout = () => {
+            clearTimeout(this.timeoutId);
+        };
+
+        hide = () => {
+          this.stopTimeout();
+          this.dispatchEvent(new CustomEvent('hide'));
+          this.remove();
+        };
+
+        startTimeout = () => {
+          this.timeoutId = setTimeout(this.hide, this.timeout);
+        };
+
+        get toastElement() {
+          return this.shadowRoot.querySelector('.toast');
+        }
+
+        get iconElement() {
+          return this.shadowRoot.querySelector('.toast__icon');
+        }
+
+        get titleElement() {
+          return this.shadowRoot.querySelector('.toast__title');
+        }
+
+        get messageElement() {
+          return this.shadowRoot.querySelector('.toast__message');
+        }
+
+        get closeButtonElement() {
+          return this.shadowRoot.querySelector('.toast__close-button');
+        }
+
+        set type(type) {
+          this.toastElement.classList.add(`toast--${type}`);
+          this.iconElement.innerHTML = fc__Toast.ICONS_MAP[type];
+        }
+
+        set title(title) {
+          this.titleElement.textContent = title;
+        }
+
+        set message(message) {
+          this.messageElement.textContent = message;
+        }
+
+        attributeChangedCallback(attribute, oldValue, newValue) {
+          this[attribute.replace('data-', '')] = newValue;
+        }
+
+        connectedCallback() {
+          const {toastElement, closeButtonElement, stopTimeout, startTimeout, hide} = this
+
+          toastElement.addEventListener("mouseenter", stopTimeout);
+          toastElement.addEventListener("mouseleave", startTimeout);
+          closeButtonElement.addEventListener('click', hide);
+
+          startTimeout();
+        }
+      }
+      customElements.define('fc-toast', fc__Toast);
+
+      fc__getToastContainer = (target) => {
+        const containerClass = "fc--toast__container";
+        const rootElement = target.getRootNode();
+
+        const appendContainer = () => {
+        const toastContainer = document.createElement("div");
+        toastContainer.classList.add(containerClass);
+
+        const form = rootElement.querySelector("form") || document.getElementsByClassName(FC__CLASSES.FC_FORM)[0];
+        const formToAppend = form;
+        formToAppend.appendChild(toastContainer);
+        return toastContainer;
+        };
+
+        return (
+          rootElement.querySelector(`.${containerClass}`) ??
+          appendContainer()
+        );
+      };
+
+      const fc__showToast = async ({type, title, message, target}) => {
+        return new Promise((resolve) => {
+          const toast = fc__Toast.createToast({ type, title, message });
+
+          toast.addEventListener('hide', function handleHide() {
+            resolve();
+            toast.removeEventListener('hide', handleHide)
+          });
+
+          fc__getToastContainer(target).appendChild(toast);
+        })
+      }
+
+      const fc__showSuccessToast = ({ message, target }) =>
+        fc__showToast({ type: fc__Toast.SUCCESS, title: 'Success!', message, target });
+      const fc__showErrorToast = ({ message, target }) =>
+        fc__showToast({ type: fc__Toast.ERROR, title: 'Error' , message, target });
+
+      const fc__isInIframe = () => {
+        try {
+          return window.self !== window.top;
+        } catch (e) {
+          return true;
+        }
+      };
+
+      // URLs are read from data attributes: HTML escaping is correct there, unlike inside a JS string
+      const fc__redirect = (url, toParent) => {
+        if (toParent && fc__isInIframe()) {
+          try {
+            let isTopNavigating = false;
+            window.addEventListener('beforeunload', () => { isTopNavigating = true; }, { once: true });
+            window.top.location.href = url;
+            // some browsers ignore a blocked top navigation instead of throwing, redirect the frame then
+            setTimeout(() => {
+              if (!isTopNavigating) {
+                window.location.href = url;
+              }
+            }, 1000);
+            return;
+          } catch (e) {
+            // top navigation blocked by sandbox or browser, redirect the frame instead
+          }
+        }
+        window.location.href = url;
+      };
+
+      function fc__handleCancelForm(button) {
+        const urlDestination = button.dataset.cancelUrl;
+        const isInIframe = fc__isInIframe();
+
+        if(isInIframe) {
+          window.open(urlDestination, '_blank');
+        }
+        else {
+          window.location.href = urlDestination;
+        }
+      }
+
+      const fc__handleValidateMap = {
+        date: fc__handleValidateDate,
+        phoneNumber: fc__handleValidatePhoneNumber,
+        toggle: fc__handleValidateToggle,
+        checkbox: fc__handleValidateCheckbox,
+      }
+
+      function fc__getSmsCampaigns() {
+        const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+        let element = rootElement.querySelector('.fc--sms-number');
+        const campaignId = element.parentElement.querySelector('.campaign-id').value;
+        const phone = element.value;
+
+        return {programId: campaignId, phoneNumber: phone};
+      }
+
+      function fc__validateForm(formData) {
+        const formRoot = formData.getRootNode();
+
+        [...formRoot.querySelectorAll(`[name]:not([type='hidden'])`)].forEach(element => {
+          const type = element.dataset.fcBlockType;
+          const name = element.attributes.name.value;
+
+          if(name !== '$sms_consent') {
+            const handleValidate = fc__handleValidateMap[type] ?? fc__handleValidate;
+            handleValidate(element);
+          }
+        });
+        const errors = formRoot.querySelectorAll(".fc--control-error");
+
+        return { numberOfErrors: errors.length, isValid: +errors.length === 0 }
+      }
+
+      function fc__sendCookie(xmlData) {            const parser = new DOMParser();
+            const xmlDOM = parser.parseFromString(xmlData, 'text/xml');
+            const spUserId = xmlDOM.getElementsByTagName('spUserId')[0]?.childNodes[0]?.nodeValue;
+            if (spUserId) {
+                document.cookie = `sp-identity-forms-590814918768132096=${spUserId};path=/`;
+                localStorage.setItem(`sp-identity-forms-590814918768132096`, spUserId);
+            }}
+
+      function fc__handleSubmitErrorMessage(data) {
+        const errorDetails = data?.errorDetails;
+
+        if(errorDetails) {
+          const errorCode = errorDetails[0]?.errorCode;
+          const errorMessage = errorDetails[0]?.errorMessage;
+          const isInvalidPhoneNumber = /\bPHONE_(FORMAT|MIN_LENGTH|MAX_LENGTH)\b/.test(errorMessage ?? '');
+          const isInvalidEmail = /\bEMAIL_FORMAT\b/.test(errorMessage ?? '');
+          if (isInvalidPhoneNumber){
+            return FC__SUBMIT_ERRORS_MESSAGES.INVALID_PHONE_NUMBER_VALUE;
+          } else if (isInvalidEmail) {
+            return FC__SUBMIT_ERRORS_MESSAGES.INVALID_EMAIL_VALUE;
+          } else if (Object.keys(FC__SUBMIT_ERRORS_MESSAGES).includes(errorCode)) {
+            return FC__SUBMIT_ERRORS_MESSAGES[errorCode];
+          } else {
+            return FC__SUBMISSION_MESSAGE.ERROR;
+          }
+        } else {
+          return FC__SUBMISSION_MESSAGE.ERROR;
+        }
+      }
+
+      function fc__toE164(phoneNumber) {
+        if (typeof phoneNumber !== 'string' || !phoneNumber.startsWith('+')) {
+          return phoneNumber;
+        }
+
+        try {
+          const numberInfo = libphonenumber.parsePhoneNumber(phoneNumber);
+          return numberInfo?.isValid() ? numberInfo.number : phoneNumber;
+        } catch (error) {
+          return phoneNumber;
+        }
+      }
+
+      function fc__buildConsentGroup(consentGroups) {
+        const parsedConsentGroups = [...consentGroups].reduce((res, { dataset, value }) => {
+          const { consentChannel, id } = dataset;
+          const consentChannelUpperCase = consentChannel.toUpperCase();
+
+          if (!res[id]) {
+              res[id] = { [consentChannelUpperCase]: value, };
+          }
+
+          res[id][consentChannelUpperCase] = value;
+          return res;
+        }, {});
+
+        const consentGroupsIds = Object.keys(parsedConsentGroups);
+
+        return consentGroupsIds.map(consentGroupId => ({
+            consentGroupId,
+            channels: parsedConsentGroups[consentGroupId],
+          })
+        );
+      }
+
+      function fc__buildConsentOptions() {
+        try {
+          const consentSelections = JSON.parse("[{}]".replaceAll('&quot;','"'))
+          const formType = 'standard';
+          const isDoubleOptIn = formType === 'double-opt-in';
+          const isSingleOptIn = formType === 'opt-in';
+          const isOptOut =  formType === 'opt-out';
+
+          const STATUS_TYPES = {
+            OPT_OUT: "OPT_OUT",
+            OPT_IN: "OPT_IN",
+            OPT_IN_UNVERIFIED: "OPT_IN_UNVERIFIED"
+          };
+
+          const CHANNELS_MAP = {
+            EMAIL: "EMAIL",
+            SMS: "SMS",
+            WHATSAPP: "WHATSAPP",
+          };
+
+          let channelValue = "";
+
+          return consentSelections.map(({id, channels, hasSelections})=> {
+            if(!hasSelections.value) return;
+            const parsedChannels = channels.reduce((acc, value)=> {
+              Object.keys(value).forEach(channel => {
+                const upperCaseChannel = channel.toUpperCase();
+
+                if (isSingleOptIn) channelValue = STATUS_TYPES.OPT_IN;
+                if (isOptOut) channelValue = STATUS_TYPES.OPT_OUT;
+                if (isDoubleOptIn && upperCaseChannel === CHANNELS_MAP.EMAIL) channelValue = STATUS_TYPES.OPT_IN_UNVERIFIED;
+
+                if(value[channel].value) {
+                  acc[upperCaseChannel] = channelValue;
+                }
+              });
+              return acc;
+            },{});
+
+            return {consentGroupId: id, channels: parsedChannels};
+          }).filter(Boolean);
+        }
+        catch(e) {
+          console.error(e);
+        }
+      }
+      async function fc__handleSubmit(formData, event) {
+        event.preventDefault();
+        const target = event.target;
+        const rootElement = target.getRootNode();
+        const isEmbededForm = target.classList.contains("embeded-form");
+        const { numberOfErrors, isValid } = fc__validateForm(formData);
+        if (!isValid) {
+          fc__showErrorToast({ message: `The Form submission failed. Review ${numberOfErrors} ${numberOfErrors > 1 ? 'errors' : 'error'} in this form and try again.` , target: target});
+          return;
+        }
+
+        const recaptchaError = rootElement.querySelector(FC__SELECTORS.RECAPTCHA_ERROR);
+        const isRecaptcha = !!recaptchaError;
+
+        if (isRecaptcha) {
+          // Get reCAPTCHA response - use widget ID if available, otherwise default
+          const recaptchaResponse = FC__RECAPTCHA_WIDGET_ID !== null
+            ? grecaptcha.getResponse(FC__RECAPTCHA_WIDGET_ID)
+            : grecaptcha.getResponse();
+
+          if (recaptchaResponse == "") {
+            // Show error in Shadow DOM (works for both embedded and normal forms)
+            if (recaptchaError) {
+              recaptchaError.style.display = 'block';
+              const errorParent = recaptchaError.parentElement;
+              if (errorParent && errorParent.parentElement) {
+                errorParent.parentElement.classList.add("fc--block-error");
+              }
+            }
+
+            return false;
+          } else {
+            // Hide error if reCAPTCHA is completed
+            if (recaptchaError) {
+              recaptchaError.style.display = 'none';
+              const errorParent = recaptchaError.parentElement;
+              if (errorParent && errorParent.parentElement) {
+                errorParent.parentElement.classList.remove("fc--block-error");
+              }
+            }
+          }
+        }
+
+        const submitButton = rootElement.querySelector(FC__SELECTORS.SUBMIT_BUTTON);
+        const submitText = rootElement.querySelector(FC__SELECTORS.SUBMIT_TEXT);
+        const loadingIndicator = rootElement.querySelector(FC__SELECTORS.LOADING_INDICATOR);
+
+        submitButton.setAttribute("disabled", "true");
+        submitButton.style.pointerEvents = 'none';
+        submitText.style.display = 'none';
+        loadingIndicator.style.display = 'inline-block';
+
+         try {
+          let data = new FormData(formData);const checkboxValues = [];
+
+        const values = [...new Set([...data.keys()])]
+          .filter((key) => {
+            const input = rootElement.querySelector(`input[name="${key}"]`);
+            return input && input.getAttribute("data-fc-block-type") === "checkbox";
+          })
+          .forEach((key) => {
+            const values = data.getAll(key).filter((value) => !!value);
+
+            if (!values.length) {
+              values.push("");
+            }
+
+            data.delete(key);
+            values.forEach((value) => {
+              data.append(key, value);
+              checkboxValues.push([`${key.replaceAll(' ', '+')}=${value.replaceAll(' ', '+')}`, [key, value]]);
+            });
+          });
+
+          if(rootElement.querySelector('.fc--sms-number')) {
+            data.append('send_MO_message', JSON.stringify(fc__getSmsCampaigns()));
+          }          const body = new URLSearchParams(data);
+          if (body.get('snooze') === "true" && !body.get('snooze-days')) {
+            body.delete('snooze');
+          }
+          const submitUrl = 'https://app.goacoustic.com/content/api/delivery/v1/contact/16362541';
+const consentGroupInputs = rootElement.querySelectorAll(`input[data-consent-group]`);
+
+          if (consentGroupInputs.length) {
+            body.append('consentGroups', JSON.stringify(fc__buildConsentGroup(consentGroupInputs)));
+          }
+
+          const hasConsentSelections = "false";
+          const formType = 'standard';
+          const isConsentSettingsFormType = formType === 'opt-in' ||  formType === 'opt-out' ||  formType === 'double-opt-in';
+
+          if(hasConsentSelections && isConsentSettingsFormType) {
+            body.append('consentGroups', JSON.stringify(fc__buildConsentOptions()));
+          }
+
+          const response = await fetch(submitUrl, {
+            method: 'POST',
+            body: body,
+            headers: {
+              'x-acoustic-region': 'us-east-1',
+              'x-ibm-dx-tenant-id': '7b68b254-52ed-4493-aaea-56b244d83dbb'
+            },
+          });
+          const isConfirmationPageOn = true;
+          const urlDestination = target.dataset.submitUrl;
+          // an empty URL resolves to the form itself, which must not replace the host page
+          const shouldRedirectParent = target.dataset.redirectParent === 'true' && !!urlDestination;
+
+          const areCookiesAccepted = localStorage.getItem('cookiesAccepted-590814918768132096');
+
+          let isAutoPopulate = false;            isAutoPopulate = true;
+const responseText = await response.text();
+
+          if (areCookiesAccepted || isAutoPopulate) {
+            fc__sendCookie(responseText);
+          }
+
+          if (response.ok) {
+            if (isEmbededForm) {
+              fc__showSuccessToast({ message: FC__SUBMISSION_MESSAGE.SUCCESS, target: target })
+              // Reset button state after successful submission
+              submitButton.removeAttribute("disabled");
+              submitButton.style.pointerEvents = 'auto';
+              submitText.style.display = 'inline-block';
+              loadingIndicator.style.display = 'none';
+            } else {
+              if (isConfirmationPageOn) {
+                window.location.href = `https://content-us-9.content-cms.com/api/7b68b254-52ed-4493-aaea-56b244d83dbb/forms/590814918768132096?rcPage=confirmation`;
+              } else {
+                fc__redirect(urlDestination, shouldRedirectParent);
+              }
+            }
+          } else {
+            let data = null;
+            try {
+              data = JSON.parse(responseText);
+            } catch (e) {
+              data = null;
+            }
+            fc__showErrorToast({ message: fc__handleSubmitErrorMessage(data), target: target })
+            submitButton.removeAttribute("disabled");
+            submitButton.style.pointerEvents = 'auto';
+            submitText.style.display = 'inline-block';
+            loadingIndicator.style.display = 'none';
+          }
+        }
+        catch (error) {
+          fc__showErrorToast({ message: FC__SUBMISSION_MESSAGE.ERROR, target: target });
+          // Reset button state after error
+          submitButton.removeAttribute("disabled");
+          submitButton.style.pointerEvents = 'auto';
+          submitText.style.display = 'inline-block';
+          loadingIndicator.style.display = 'none';
+        }
+      }
+
+      let fc__listboxSeq = 0;
+
+      // An embedded form is injected into a shadow root (see embedForm.js), which
+      // document queries cannot see, so prefer the root of the element the caller
+      // was already handling and fall back to walking the embed hosts.
+      function fc__dropdownRoots(elem) {
+        const roots = [];
+        const push = root => { if (root && roots.indexOf(root) === -1) roots.push(root); };
+
+        push(elem && elem.getRootNode && elem.getRootNode());
+        push(document.querySelector('.fc--form')?.getRootNode());
+        document.querySelectorAll('embed-form').forEach(host => push(host.shadowRoot));
+
+        if (!roots.length) { push(document); }
+        return roots;
+      }
+
+      // Mirrors the open state onto every combobox and wires it to its listbox.
+      // The listbox id is generated here rather than rendered from the database
+      // field name: aria-controls is an IDREF list, so a field name containing a
+      // space would split into several references that resolve to nothing, and
+      // two blocks bound to the same field would collide.
+      function fc__syncDropdownAria(elem) {
+        fc__dropdownRoots(elem).forEach(root => {
+          const findById = id => root.getElementById
+            ? root.getElementById(id)
+            : document.getElementById(id);
+
+          root.querySelectorAll(FC__SELECTORS.DROPDOWN).forEach(dropdown => {
+            const isOpen = dropdown.classList.contains(FC__CLASSES.DROPDOWN_OPEN);
+            const listbox = dropdown.querySelector('[role="listbox"]');
+
+            if (listbox && !listbox.id) {
+              let id;
+              do { id = 'fc-listbox-' + (++fc__listboxSeq); } while (findById(id));
+              listbox.id = id;
+            }
+
+            dropdown.querySelectorAll(FC__SELECTORS.DROPDOWN_FIELD).forEach(field => {
+              field.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              if (listbox) {
+                field.setAttribute('aria-controls', listbox.id);
+              }
+            });
+          });
+        });
+      }
+
+      function fc__toggleDropdownMenu(elem) {
+        $(elem)
+          .parents(FC__SELECTORS.DROPDOWN)
+          .toggleClass(FC__CLASSES.DROPDOWN_OPEN);
+        fc__syncDropdownAria(elem);
+      }
+
+      function fc__closeDropdownMenu(elem) {
+        $(elem)
+          .parents(FC__SELECTORS.DROPDOWN)
+          .removeClass(FC__CLASSES.DROPDOWN_OPEN);
+        fc__syncDropdownAria(elem);
+      }
+
+      function fc__openDropdownMenu(elem) {
+        $(elem)
+          .parents(FC__SELECTORS.DROPDOWN)
+          .addClass(FC__CLASSES.DROPDOWN_OPEN);
+        fc__syncDropdownAria(elem);
+      }
+
+      let fc__dropdownPointerDown = false;
+
+      // Pressing the mouse inside the widget, on the menu's own scrollbar for
+      // instance, blurs the combobox with a null relatedTarget. Closing on that
+      // would collapse the menu mid-drag, so a pointer press inside suppresses
+      // the next focusout. Cleared on the next task, once focusout has run.
+      function fc__handleDropdownPointerDown() {
+        fc__dropdownPointerDown = true;
+        window.setTimeout(function () { fc__dropdownPointerDown = false; }, 0);
+      }
+
+      function fc__handleDropdownFocusOut(event) {
+        const dropdown = event.target.closest(FC__SELECTORS.DROPDOWN);
+        if (!dropdown) { return; }
+        if (fc__dropdownPointerDown) { return; }
+
+        // Moving between the combobox and its own options is not leaving.
+        const receiving = event.relatedTarget;
+        if (receiving && dropdown.contains(receiving)) { return; }
+
+        dropdown.classList.remove(FC__CLASSES.DROPDOWN_OPEN);
+        fc__syncDropdownAria(dropdown);
+      }
+
+      function fc__focusLastOption(elem) {
+        fc__visibleOptions(elem).last().focus();
+      }
+
+      // Options sit one level deeper in the phone and SMS dropdowns than in
+      // the plain one, so .children() misses them there; .find() covers both.
+      // The display filter skips whatever fc__phoneSearch has filtered out —
+      // .focus() on a display:none element is a no-op, so without it the
+      // keyboard stalls on a hidden option after typing in the search box.
+      function fc__visibleOptions(elem) {
+        return $(elem)
+          .parents(FC__SELECTORS.DROPDOWN)
+          .find(FC__SELECTORS.DROPDOWN_MENU_ITEM)
+          .filter(function () { return this.style.display !== 'none'; });
+      }
+
+      function fc__focusFirstOption(elem) {
+        fc__visibleOptions(elem).first().focus();
+      }
+
+      function fc__focusNextOption(elem) {
+        const options = fc__visibleOptions(elem);
+        const current = options.index($(elem).closest(FC__SELECTORS.DROPDOWN_MENU_ITEM));
+
+        options.slice(current + 1).first().focus();
+      }
+
+      function fc__focusPreviousOption(elem) {
+        const options = fc__visibleOptions(elem);
+        const current = options.index($(elem).closest(FC__SELECTORS.DROPDOWN_MENU_ITEM));
+
+        if (current > 0) {
+          options.eq(current - 1).focus();
+        }
+      }
+
+      function fc__focusPlaceholder(elem) {
+        $(elem)
+          .parents(FC__SELECTORS.DROPDOWN)
+          .children(FC__SELECTORS.DROPDOWN_FIELD)
+          .focus();
+      }
+
+      function fc__selectOption(elem) {
+        const value = $(elem).closest('.fc--dropdown__menu-item').attr("data-value");
+        const label = $(elem).closest('.fc--dropdown__menu-item').html();
+        const dropdown = $(elem).parents(FC__SELECTORS.DROPDOWN);
+        const select = dropdown.children(FC__SELECTORS.DROPDOWN_SELECT)
+
+        if (dropdown[0].classList.contains(FC__CLASSES.PHONE_DROPDOWN)){
+          const phoneBlock = elem.closest('.fc--phone-element');
+          const phoneDropdownField = phoneBlock.querySelector('.fc--phone-dropdown__field');
+          phoneDropdownField.dataset.value = value;
+        }
+        select.val([value]);
+        dropdown.find(FC__SELECTORS.DROPDOWN_FIELD_VALUE).html(label) ;
+        fc__handleValidate(select[0]);
+      }
+
+      function fc__showSelectedItem(elem){
+          const dropdownMenu = elem.closest(FC__SELECTORS.DROPDOWN_MENU);
+          const dropdownMenuList = dropdownMenu.querySelectorAll(FC__SELECTORS.DROPDOWN_MENU_ITEM);
+          dropdownMenuList.forEach(item => {
+              item.classList.remove(FC__CLASSES.DROPDOWN_ITEM_ACTIVE);
+              item.setAttribute('aria-selected', 'false');
+          });
+          const selectedItem = elem.closest(FC__SELECTORS.DROPDOWN_MENU_ITEM);
+          selectedItem.classList.add(FC__CLASSES.DROPDOWN_ITEM_ACTIVE);
+          selectedItem.setAttribute('aria-selected', 'true');
+      }
+
+      function fc__handleClick(event) {
+        fc__selectDefaultDropdownItem(event.target);
+        fc__toggleDropdownMenu(event.target);
+      }
+
+      function fc__selectDefaultDropdownItem(target){
+          const element = target.closest(FC__SELECTORS.DROPDOWN_FIELD);
+          const dropdown = target.closest(FC__SELECTORS.DROPDOWN);
+          const dropdownMenuList = dropdown.querySelectorAll(FC__SELECTORS.DROPDOWN_MENU_ITEM);
+          const convertToArray = Array.from(dropdownMenuList);
+          let findElement;
+          if (dropdown.classList.contains(FC__CLASSES.PHONE_DROPDOWN)){
+               findElement = convertToArray.find(item =>
+                   item.dataset.value === element.dataset.value);
+          }else {
+               findElement = convertToArray.find(item =>
+                       item.textContent.trim() === element.querySelector('span').textContent.trim());
+          }
+          if (findElement) {
+              convertToArray.forEach(item => {
+                  item.classList.remove(FC__CLASSES.DROPDOWN_ITEM_ACTIVE);
+                  item.setAttribute('aria-selected', 'false');
+              });
+              findElement.classList.add(FC__CLASSES.DROPDOWN_ITEM_ACTIVE);
+              findElement.setAttribute('aria-selected', 'true');
+          }
+      }
+
+      function fc__handleOptionClick(event) {
+        fc__showSelectedItem(event.target);
+        fc__selectOption(event.target);
+        fc__closeDropdownMenu(event.target);
+        fc__focusPlaceholder(event.target);
+        fc__phoneValidationAfterChange(event.target);
+      }
+
+      function fc__phoneValidationAfterChange(target) {
+          const phoneBlock = target.closest('.fc--phone-element')
+          const phoneDropdown = target.closest('.fc--phone-dropdown')
+          if (phoneBlock && phoneDropdown){
+              const inputToStore = phoneBlock.querySelector('.fc--phone--input');
+              inputToStore.textContent && fc__handleValidatePhoneNumber(inputToStore);
+          }
+      }
+
+      function fc__handleKeyDown(event) {
+        switch (event.key) {
+          case FC__KEYS.SPACE:
+          case FC__KEYS.ENTER:
+            event.preventDefault();
+            fc__toggleDropdownMenu(event.target);
+            break;
+
+          case FC__KEYS.ARROW_DOWN:
+            event.preventDefault();
+            fc__openDropdownMenu(event.target);
+            fc__focusFirstOption(event.target);
+            break;
+
+          // ArrowUp opens onto the last option, per the APG combobox pattern
+          // and the way a native select behaves.
+          case FC__KEYS.ARROW_UP:
+            event.preventDefault();
+            fc__openDropdownMenu(event.target);
+            fc__focusLastOption(event.target);
+            break;
+
+          case FC__KEYS.ESCAPE:
+            fc__focusPlaceholder(event.target);
+            fc__closeDropdownMenu(event.target);
+            break;
+
+          default:
+            break;
+        }
+      }
+
+      function fc__handleOptionKeyDown(event) {
+        switch (event.key) {
+          case FC__KEYS.ARROW_DOWN:
+            event.preventDefault();
+            fc__focusNextOption(event.target);
+            break;
+
+          case FC__KEYS.ARROW_UP:
+            event.preventDefault();
+            fc__focusPreviousOption(event.target);
+            break;
+
+          case FC__KEYS.HOME:
+            event.preventDefault();
+            fc__focusFirstOption(event.target);
+            break;
+
+          case FC__KEYS.END:
+            event.preventDefault();
+            fc__focusLastOption(event.target);
+            break;
+
+          case FC__KEYS.ESCAPE:
+            fc__closeDropdownMenu(event.target);
+            fc__focusPlaceholder(event.target);
+            break;
+
+          case FC__KEYS.ENTER:
+          case FC__KEYS.SPACE:
+            event.preventDefault();
+            // Reuse the mouse path rather than repeating its steps. The country
+            // dropdowns pair it with fc__handleCountryCodeClick in the template,
+            // and that is the only place the submitted "+code number" is
+            // written, so committing by keyboard has to call it too.
+            fc__handleOptionClick(event);
+            if ($(event.target).parents(FC__SELECTORS.DROPDOWN).hasClass(FC__CLASSES.PHONE_DROPDOWN)) {
+              fc__handleCountryCodeClick(event);
+            }
+            break;
+
+          default:
+            break;
+        }
+      }
+
+    function fc__phoneSearch(event) {
+        const filter = event.target.value.toUpperCase();
+        const phoneDropdown = event.target.closest('.fc--phone-dropdown');
+        const phoneDropdownMenu = phoneDropdown.querySelector('.fc--phone-dropdown__menu');
+        const phoneDropdownMenuDivider = phoneDropdown.querySelector('.fc--dropdown__menu-divider');
+        const phoneDropdownMenuItems = phoneDropdownMenu.querySelectorAll(".fc--phone-dropdown__menu-item");
+        const convertToArray = Array.from(phoneDropdownMenuItems);
+
+        phoneDropdownMenuItems.forEach((item, key) => {
+            const textValue = phoneDropdownMenuItems[key].getAttribute('data-value');
+            const getNumberValue = item.querySelector('.fc--phone-dropdown__number').textContent;
+            if (textValue.toUpperCase().indexOf(filter) > -1 || getNumberValue.indexOf(filter) > -1 ) {
+                phoneDropdownMenuItems[key].style.display = "";
+            } else {
+                phoneDropdownMenuItems[key].style.display = "none";
+            }
+        });
+        const noResultElement = phoneDropdownMenu.querySelector('.fc--phone-dropdown__menu-no-items')
+        const checkList = convertToArray.some(item => item.style.display === "");
+
+        if (!checkList && !noResultElement){
+            const noResultEl = document.createElement("p");
+            noResultEl.classList.add("fc--phone-dropdown__menu-no-items");
+            const node = document.createTextNode("No results found.");
+            phoneDropdownMenuDivider.style.display = "none";
+            noResultEl.appendChild(node);
+            phoneDropdownMenu.appendChild(noResultEl);
+        }
+        else if (checkList && noResultElement){
+            phoneDropdownMenuDivider.style.display = "";
+            noResultElement.remove();
+        }
+    }
+
+    function fc__handleSelectAll(source) {
+      const checkboxes = source.parentElement.parentElement.parentElement.querySelectorAll('input[type="checkbox"]') ;
+      const toggleValue = !checkboxes[0].checked;
+      checkboxes.forEach(checkbox => {
+        checkbox.checked = toggleValue;
+      })
+    }
+
+    function fc__handleToggle(source, field) {
+      const checkbox = source.querySelector('input[type="checkbox"]')
+      const labelText = source.parentNode.parentNode.querySelector('.fc--toggle-text')
+      const checkIcon = source.parentNode.querySelector('.fc--toggle-icon')
+      const offValue = source.querySelector('[data-toggle="toggle-off-value"]');
+      offValue.value = checkbox.checked ? '' : 'No';
+      offValue.name = checkbox.checked ? '' : field;
+      labelText.innerText = checkbox.checked ? source.dataset.onLabel : source.dataset.offLabel
+      checkIcon.style.visibility = checkbox.checked ? 'visible' : 'hidden';
+    }
+
+    function fc__handleSelectAllConsent(channel) {
+      const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+      const [selectAll, ...consentGroupsChannelToggles] = rootElement.querySelectorAll(`input[data-consent-channel=${channel.toLowerCase()}]`);
+      const isSelectAllToggleChecked = selectAll.checked;
+
+      consentGroupsChannelToggles.forEach((consentGroupsChannelToggle) => {
+        if (isSelectAllToggleChecked) {
+          consentGroupsChannelToggle.checked = true;
+          consentGroupsChannelToggle.value = "OPT_IN";
+          return;
+        }
+          consentGroupsChannelToggle.checked = false;
+          consentGroupsChannelToggle.value = "OPT_OUT";
+      })
+    }
+
+    function fc__handleConsentToggle(source) {
+      if (!source) return;
+
+      if(source.checked) {
+        source.value = "OPT_IN";
+        return;
+      }
+      source.value = "OPT_OUT";
+    }
+
+    function fc__handleDateChange(source, dateFormat) {
+      const textInput = source.parentElement.parentElement.querySelector('.fc--text-default-value');
+      const dateInputValue = source.value;
+      if(dateInputValue) {
+        const date = dateInputValue.split('-');
+        const year = date[0];
+        const month = date[1];
+        const day = date[2];
+        textInput.value = dateFormat.replace('MM', month).replace('DD', day).replace('YYYY', year);
+      } else {
+        textInput.value = '';
+      }
+      fc__handleValidateDate(textInput)
+    }
+
+    function fc__handleCalendarClick(source, dateFormat, requirements) {
+      const dateInput = source;
+      const textInput = source.parentElement.parentElement.querySelector('.fc--text-default-value');
+      const dateIsValid = JSON.stringify(new Date(textInput.value)) !== "null";
+      const isValidateOn = requirements[1];
+
+      if (isValidateOn) {
+        requirements[0]?.forEach(item => {
+            const calendarFormat = 'YYYY-MM-DD';
+            if (item.selected === 'dateFrom') {
+                const { dateFrom } = item.dateFrom;
+                dateInput.min = getDate(dateFrom, calendarFormat);
+            }
+            if (item.selected === 'dateTo') {
+                const { dateTo } = item.dateTo;
+                dateInput.max = getDate(dateTo, calendarFormat);
+            }
+            if (item.selected === 'dateRange') {
+                const { dateTo, dateFrom } = item.dateRange;
+                dateInput.min = getDate(dateFrom, calendarFormat);
+                dateInput.max = getDate(dateTo, calendarFormat);
+            }
+        });
+      }
+
+      if (dateIsValid) {
+        dateInput.value = correctDateFormat(textInput.value, dateFormat);
+      } else {
+          textInput.value = '';
+          dateInput.value = '';
+      }
+    }
+    const yearReg = '([1-2][0-9][0-9][0-9]|20[0-9][0-9])';
+    const monthReg = '(0[1-9]|1[0-2])';
+    const dayReg = '(0[1-9]|1[0-9]|2[0-9]|3[0-1])';
+
+    const getRegex = format => {
+      if (format === 'DD/MM/YYYY')
+          return new RegExp(`^${dayReg}/${monthReg}/${yearReg}$`, 'g');
+      else if (format === 'MM/DD/YYYY')
+          return new RegExp(`^${monthReg}/${dayReg}/${yearReg}$`, 'g');
+      else if (format === 'YYYY/MM/DD')
+          return new RegExp(`^${yearReg}/${monthReg}/${dayReg}$`, 'g');
+      return null;
+    };
+
+    const correctNumericFormat = (value) => value < 9 ? `0${value}` : value;
+
+    function getDate (value, format) {
+      const newDateValue = new Date(value);
+      const day = correctNumericFormat(newDateValue.getDate());
+      const month = correctNumericFormat(newDateValue.getMonth() + 1);
+      const year = newDateValue.getFullYear();
+      return format.replace('MM',month).replace('DD',day).replace('YYYY',year);
+    }
+
+      const FC__CALENDAR_DATE_FORMAT = "YYYY-MM-DD";
+
+      function toDateRegExp(dateFormat) {
+        const dayRegExp = /(?<day>0[1-9]|[1-2]\d|30|31)/;
+        const monthRegExp = /(?<month>0[1-9]|10|11|12)/;
+        const yearRegExp = /(?<year>\d{4})/;
+
+        const regExpString = dateFormat
+          .replace('YYYY', yearRegExp.source)
+          .replace('MM', monthRegExp.source)
+          .replace('DD', dayRegExp.source)
+
+        return new RegExp(regExpString);
+      }
+
+      function convertDate({value, fromFormat, toFormat}) {
+        const { groups: { day, month, year } } = toDateRegExp(fromFormat).exec(value);
+        return toFormat
+          .replace('YYYY', year)
+          .replace('MM', month)
+          .replace('DD', day);
+      }
+
+      function correctDateFormat (text, dateFormat) {
+        const calendarFormat = "YYYY-MM-DD";
+        const dateRegExp = toDateRegExp(dateFormat);
+
+        if (!dateRegExp.test(text)) {
+          return '';
+        }
+
+        return convertDate({
+          value: text,
+          fromFormat: dateFormat,
+          toFormat: calendarFormat,
+        });
+      }
+
+      function parseDateErrorMessage(errorMessage, date, format) {
+        const formattedDate = convertDate({
+          value: date,
+          fromFormat: FC__CALENDAR_DATE_FORMAT,
+          toFormat: format,
+        })
+        return errorMessage.replace(format, formattedDate);
+      }
+
+      function fc__handleArrowClick(event, source, direction) {
+          event.preventDefault();
+          const numberInput = source.parentElement.parentElement.querySelector('input[type="number"]');
+          if(direction === 'up') {
+              numberInput.value++;
+              fc__handleValidate(numberInput);
+          }
+          if(direction === 'down') {
+              numberInput.value--;
+              fc__handleValidate(numberInput);
+          }
+      }
+
+      function fc__validateUrlFormat(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage } = requirement;
+
+        const regex = /^(((https?:\/\/)?www\.([^\.\/]+)+)|((?!https?:\/\/)(?!www)([^\.\/]+)+)|(https?:\/\/(?!www)([^\.\/]+)+)|((https?:\/\/)?([^\.\/]+)(\.[^\.\/]+)))(\.[^\.\/])*(\.[^\.\/]{2,}).*$/;
+        const isValid = regex.test(value);
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateRegex(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage, regex } = requirement;
+        const regexString = new RegExp(regex);
+        const isValid = regexString.test(value);
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateMaxCharacters(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage, maxCharacters } = requirement;
+        const regexString = `^.{0,${maxCharacters}}$`;
+        const regex = new RegExp(regexString);
+        const isValid = regex.test(value);
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateMinCharacters(value, requirement) {
+          if (!value) {
+            return;
+          }
+
+        const { errorMessage, minCharacters } = requirement;
+        const regexString = `^.{${minCharacters},}$`;
+        const regex = new RegExp(regexString);
+        const isValid = regex.test(value);
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateNumbersOnly(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage } = requirement;
+        const isValid = /^[0-9]+$/.test(value);
+        if (!isValid) {
+            return errorMessage;
+        }
+      }
+
+      function fc__validateAlphabeticalOnly(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage } = requirement;
+        const isValid = /^[a-zA-Z]+$/.test(value);
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateZipCode(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage } = requirement;
+        const isValid = /^[0-9]{5}(?:-[0-9]{4})?$/.test(value);
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateExcludeCharacters(value, requirement) {
+        if (!value) {
+          return;
+        }
+
+        const { errorMessage, excludeCharacters } = requirement;
+        const excludedCharactersArr = excludeCharacters ? excludeCharacters.split(' ') : [];
+        const isValid = !excludedCharactersArr.some(excluded => value.includes(excluded));
+        if (!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateRequired(value) {
+        if (!value || (value.className && !value.value)){
+          return 'This field is required.';
+        }
+      }
+
+      function fc__validateRequiredToggle(value, requirements, context) {
+        if (!/on/i.test(value)) {
+          return 'This field is required.';
+        }
+      }
+
+      function fc__validateRequiredCheckbox(value, requirements, context) {
+        const {name} = context;
+        const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+        const hasValue = [...rootElement.querySelectorAll(`[name="${name}"]`)]
+          .filter(e => e.type === 'checkbox')
+          .some(e => !!e.checked);
+
+        if (!hasValue) {
+          return 'This field is required';
+        }
+      }
+
+      function fc__validateRequiredPhoneNumber(value, requirements, context) {
+        if(value.value == "" || (value.value.indexOf("+") !== -1 && value.value.split(" ")[1] == "")) {
+          return 'This field is required.';
+        }
+      }
+
+      function fc__validateDateFormat(formattedDate, requirement, context) {
+        const { dateFormat } = context;
+
+        const dateRegExp = toDateRegExp(dateFormat);
+
+        if (formattedDate && !dateRegExp.test(formattedDate)) {
+          return `Enter date in ${dateFormat} format.`;
+        }
+      }
+
+      function fc__validateDateFrom(formattedDate, requirement, context) {
+        const { dateFormat } = context;
+        const dateRegExp = toDateRegExp(dateFormat);
+        if (!dateRegExp.test(formattedDate)) {
+          return;
+        }
+
+        const { dateFrom: dateFromString, errorMessage } = requirement;
+        const dateString  = convertDate({
+          value: formattedDate,
+          fromFormat: dateFormat,
+          toFormat: FC__CALENDAR_DATE_FORMAT,
+        });
+        const date = new Date(dateString).getTime();
+        const dateFrom = new Date(dateFromString).getTime();
+
+        if (date < dateFrom) {
+          return parseDateErrorMessage(errorMessage, dateFromString, dateFormat);
+        }
+      }
+
+      function fc__validateDateTo(formattedDate, requirement, context) {
+        const { dateFormat } = context;
+        const dateRegExp = toDateRegExp(dateFormat);
+        if (!dateRegExp.test(formattedDate)) {
+          return;
+        }
+
+        const { dateTo: dateToString, errorMessage } = requirement;
+
+        const dateString  = convertDate({
+          value: formattedDate,
+          fromFormat: dateFormat,
+          toFormat: FC__CALENDAR_DATE_FORMAT,
+        });
+        const date = new Date(dateString).getTime();
+        const dateTo = new Date(dateToString).getTime();
+
+        if (date > dateTo) {
+          return parseDateErrorMessage(errorMessage, dateToString, dateFormat);
+        }
+      }
+
+      function fc__validateDateRange(formattedDate, requirement, context) {
+        const { dateFormat } = context;
+        const dateRegExp = toDateRegExp(dateFormat);
+        if (!dateRegExp.test(formattedDate)) {
+          return;
+        }
+
+        const { dateTo: dateToString, dateFrom: dateFromString, errorMessage } = requirement;
+        const dateString  = convertDate({
+          value: formattedDate,
+          fromFormat: dateFormat,
+          toFormat: FC__CALENDAR_DATE_FORMAT,
+        });
+        const date = new Date(dateString).getTime();
+        const dateTo = new Date(dateToString).getTime();
+        const dateFrom = new Date(dateFromString).getTime();
+
+        if (date < dateFrom || date > dateTo) {
+          return errorMessage
+        }
+      }
+
+      function fc__validateEmailFormat(value, requirement) {
+        if (!value) {
+          return
+        }
+
+        const { errorMessage } = requirement;
+        const emailFormatRegExp = /.*@.*/;
+        if (!emailFormatRegExp.test(value)) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateSpecificDomain(value, requirement) {
+        if (!value) {
+          return
+        }
+
+        const {domainName, errorMessage} = requirement;
+        const regexString = `([\s]?)@${domainName}`;
+        const regex = new RegExp(regexString, "g");
+        const isValid = regex.test(value);
+        if(!isValid) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateNumberFrom(value, requirement) {
+        if (!value) {
+          return
+        }
+
+        const { numberFrom, errorMessage } = requirement;
+        if (Number(value) < numberFrom) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateNumberTo(value, requirement) {
+        if (!value) {
+          return
+        }
+
+        const {numberTo, errorMessage } = requirement;
+        if (Number(value) > numberTo) {
+          return errorMessage;
+        }
+      }
+
+      function fc__validateNumberRange(value, requirement) {
+        if (!value) {
+          return
+        }
+
+        const { numberFrom, numberTo, errorMessage } = requirement;
+        if (Number(value) < numberFrom || Number(value) > numberTo) {
+          return errorMessage;
+        }
+      }
+      function fc__validatePhoneNumberCharacters({ value }) {
+          const isValid = /^([\d()+-]\s?)+$/.test(value);
+          const splittedValue = value.split(' ');
+          const hasCountryCodeSeparated = value && splittedValue[1] && value.search(/[+]/) > -1;
+          const hasCountryCode = value && !splittedValue[1] && value.search(/[+]/) > -1;
+          let countryCodeLength = 0;
+
+          if (hasCountryCodeSeparated){
+               countryCodeLength = value.split(' ')[0].length + 1;
+          }
+          if (hasCountryCode){
+               countryCodeLength = 1;
+          }
+          if (!isValid && value) {
+              return 'Add numbers, special characters, and space only.';
+          } else if (value && value.length < 7 + countryCodeLength){
+              return 'Enter a phone number of minimum 7 digits.';
+          }
+      }
+
+      function fc__validatePhoneNumberCountryCodeMatch(target) {
+            const phoneBlock = target.closest('.fc--phone-element');
+            const inputValueWithPlus = target.value.search(/[+]/);
+            const phoneNumber = target.value.split(' ')[1];
+
+            if (phoneBlock && inputValueWithPlus > -1) {
+                const countryCode = target.value.split(' ')[0].replace('+', '');
+                const dropdownField = phoneBlock.querySelector('.fc--phone-dropdown__field');
+                const countryNameField = dropdownField || phoneBlock.querySelector('.fc--phone-dropdown__flag');
+                const countryName = countryNameField ? countryNameField.getAttribute('data-value') : null;
+                const parsePhoneNumber = phoneNumberParsers[countryCode];
+                const phoneNumberErrors = fc__validatePhoneNumberCharacters(target);
+                if (!countryName || !parsePhoneNumber || phoneNumberErrors) {
+                    return
+                }
+                if (parsePhoneNumber(phoneNumber) !== countryName) {
+                    return dropdownField
+                        ? `Enter a phone number from ${countryName} or select a country code matching the number you entered.`
+                        : `Enter a phone number from ${countryName}. The phone number you entered is from ${parsePhoneNumber(
+                                    phoneNumber,
+                            )}.`
+                }
+            }
+      }
+
+      function fc__validatePhoneNumberBrackets({ value, dataset }) {
+          const isValid = /^([\d()+-]\s?)+$/.test(value);
+          const characters = value.split('');
+          const numberOfRightBrackets = characters.filter(item => item === '(').length;
+          const numberOfLeftBrackets = characters.filter(item => item === ')').length;
+          if (isValid && value && numberOfRightBrackets !== numberOfLeftBrackets && !dataset.format) {
+              return 'Add a missing bracket.';
+          }
+      }
+      function fc__validatePhoneNumberCountryCode(target) {
+          const phoneBlock = target.closest('.fc--phone-element');
+          const inputValueWithPlus = target.value.search(/[+]/);
+
+          if (phoneBlock && inputValueWithPlus > -1) {
+              const countryCode = target.value.split(' ')[0];
+              const phoneDefaultCodeWrap = phoneBlock.querySelector('.fc--phone-default__item');
+              const countryCodeList = phoneBlock.querySelectorAll('.fc--phone-dropdown__item');
+              const countryCodeArray = Array.from(countryCodeList);
+
+              if (phoneDefaultCodeWrap) {
+                  const phoneDefaultItem = phoneBlock.querySelector('.fc--phone-dropdown__number');
+                  const errorText =
+                          'The phone number you enter must have the same country code as the predefined code.';
+                  const condition = phoneDefaultItem.textContent.trim() === countryCode;
+
+                  if (!condition) {
+                      return errorText;
+                  }
+              } else if (countryCodeArray.length) {
+                  const foundCountryCode = countryCodeArray.find(
+                          item => item.querySelector('.fc--phone-dropdown__number').textContent.trim() === countryCode,
+                  );
+                  const errorText =
+                          'The phone number you enter must have the same country code as one of the codes on the list.';
+                  if (!foundCountryCode) {
+                      return errorText;
+                  }
+              }
+          }
+      }
+      function fc__validatePhoneNumberFormatting({value, dataset}) {
+          const isValid = /^([\d()+-]\s?)+$/.test(value);
+          if (isValid && dataset.format){
+              if (value[0] === '+'){
+                  const phoneCode = value.split(' ')[0];
+                  return fc__checkPhoneFormatError(value, dataset, phoneCode)
+              }else {
+                  return fc__checkPhoneFormatError(value, dataset)
+              }
+          }
+      }
+
+      function fc__checkPhoneFormatError(value, dataset, phoneCode = -1) {
+          const phoneWithoutCode = value.slice(phoneCode.length + 1).replace(/[()+-]?\s?/g, '').length;
+          if (phoneWithoutCode && phoneWithoutCode !== 10){
+              return `The phone number should follow the ${dataset.format} format.`;
+          }
+      }
+
+      const validationsMap = {
+        numbersOnly: fc__validateNumbersOnly,
+        alphabeticalCharactersOnly: fc__validateAlphabeticalOnly,
+        zipCode: fc__validateZipCode,
+        excludeCharacters: fc__validateExcludeCharacters,
+        maxCharacters: fc__validateMaxCharacters,
+        minCharacters: fc__validateMinCharacters,
+        isRequired: fc__validateRequired,
+        requiredToggle: fc__validateRequiredToggle,
+        requiredCheckbox: fc__validateRequiredCheckbox,
+        requiredPhoneNumber: fc__validateRequiredPhoneNumber,
+        regex: fc__validateRegex,
+        urlFormat: fc__validateUrlFormat,
+        dateFormat: fc__validateDateFormat,
+        dateFrom: fc__validateDateFrom,
+        dateTo: fc__validateDateTo,
+        dateRange: fc__validateDateRange,
+        emailFormat: fc__validateEmailFormat,
+        specificDomain: fc__validateSpecificDomain,
+        numberFrom: fc__validateNumberFrom,
+        numberTo: fc__validateNumberTo,
+        numberRange: fc__validateNumberRange,
+        phoneNumberCharacters: fc__validatePhoneNumberCharacters,
+        phoneNumberCountryCodeMatch: fc__validatePhoneNumberCountryCodeMatch,
+        phoneNumberBrackets: fc__validatePhoneNumberBrackets,
+        phoneNumberCountryCode: fc__validatePhoneNumberCountryCode,
+        phoneNumberFormatting: fc__validatePhoneNumberFormatting,
+      }
+
+      function fc__validateValue(value, requirements, context) {
+        return requirements.reduce((errors, requirement) => {
+          const { selected } = requirement;
+          const validate = validationsMap[selected];
+
+          if (validate) {
+            const error = validate(value, requirement[selected], context);
+
+            if (error) {
+              return [...errors, error];
+            }
+          }
+
+          return errors;
+        }, []);
+      }
+
+      function getControlErrorElement(blockElement) {
+        const controlErrorElement = $(blockElement).find('.fc--control-errors');
+        if (!controlErrorElement.length) {
+          const errorContainer = document.createElement('div')
+          errorContainer.classList.add('fc--control-errors');
+          blockElement.append(errorContainer);
+        }
+
+        return $(blockElement).find('.fc--control-errors');
+      }
+
+      function fc__setErrors(target, errors) {
+        const blockElement = $(target).parents('.fc--block__element');
+        const controlErrorElement = getControlErrorElement(blockElement);
+        const isValid = errors.length <= 0;
+
+        if (isValid) {
+          blockElement.removeClass('fc--control-invalid');
+        } else {
+          blockElement.addClass('fc--control-invalid');
+        }
+
+        const errorElements = errors.map(error => {
+          const errorElement = document.createElement('div');
+          errorElement.classList.add('fc--control-error');
+          errorElement.innerText = error;
+          return errorElement;
+        });
+
+        controlErrorElement.empty();
+        controlErrorElement.html(errorElements);
+      }
+
+      function fc__parseTargetAttrs(target) {
+        const { name } = target;
+        let value = target.value;
+        const formShadow = target.getRootNode().querySelector("form");
+        const formElement = formShadow || document.querySelector('form');
+
+        if (name && formElement){
+          value = new FormData(formElement).getAll(name)?.[0];
+        }
+        const requirements = JSON.parse(target.dataset.fcValidations ?? "[]");
+        const required = JSON.parse(target.dataset.fcRequired ?? "false");
+        const context = JSON.parse(target.dataset.fcContext ?? "{}");
+
+        if (required) {
+          requirements.unshift({ selected: 'isRequired' });
+        }
+
+        return { value, requirements, context };
+      }
+
+      function fc__handleValidate(target) {
+        if (!target.name) {
+          return;
+        }
+        const { value, requirements, context } = fc__parseTargetAttrs(target);
+
+        const errors = fc__validateValue(value, requirements, context);
+        fc__setErrors(target, errors);
+      }
+
+      function fc__handleValidateDate(target) {
+        const { value, requirements, context } = fc__parseTargetAttrs(target);
+
+        requirements.unshift({selected: 'dateFormat'});
+
+        const errors = fc__validateValue(value, requirements, context);
+        fc__setErrors(target, errors);
+      }
+
+      function fc__handleValidateToggle(target) {
+        const { requirements, context } = fc__parseTargetAttrs(target);
+
+        const validateRequired = requirements.find(({selected}) => selected === 'isRequired');
+        if (validateRequired) {
+          const index = requirements.indexOf(validateRequired);
+          requirements.splice(index, 1);
+          requirements.unshift({ selected: 'requiredToggle' })
+        }
+
+        const toggleValue = target.checked ? 'on' : 'off';
+
+        const errors = fc__validateValue(toggleValue, requirements, context);
+        fc__setErrors(target, errors);
+      }
+      function fc__handleValidatePhoneNumber(target) {
+          const { requirements, context } = fc__parseTargetAttrs(target);
+          requirements.unshift({selected: 'phoneNumberCharacters'});
+          requirements.unshift({selected: 'phoneNumberBrackets'});
+          requirements.unshift({selected: 'phoneNumberCountryCode'});
+          requirements.unshift({selected: 'phoneNumberFormatting'});
+          requirements.unshift({selected: 'phoneNumberCountryCodeMatch'});
+
+          const validateRequired = requirements.find(({selected}) => selected === 'isRequired');
+          if (validateRequired) {
+            const index = requirements.indexOf(validateRequired);
+            requirements.splice(index, 1);
+            requirements.unshift({ selected: 'requiredPhoneNumber' });
+          }
+
+          const errors = fc__validateValue(target, requirements, context);
+          fc__setErrors(target, errors);
+      }
+
+      function fc__handleValidateCheckbox(target) {
+          const { requirements, context } = fc__parseTargetAttrs(target);
+
+          const validateRequired = requirements.find(({selected}) => selected === 'isRequired');
+          if (validateRequired) {
+            const index = requirements.indexOf(validateRequired);
+            requirements.splice(index, 1);
+            requirements.unshift({ selected: 'requiredCheckbox' })
+          }
+
+          const errors = fc__validateValue(target, requirements, {...context, name: target.name});
+          fc__setErrors(target, errors);
+      }
+
+      document.addEventListener("DOMContentLoaded", function(event) {
+        const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+        const recaptchaBlock = rootElement.querySelector(".fc--recaptcha");
+        if (recaptchaBlock) {
+            recaptchaBlock.style.display = 'none';
+        }
+
+        let isPreviewMode = false;
+
+        try {
+          isPreviewMode = window.parent.location.pathname.search('preview') !== -1;
+        } catch(e) {
+          isPreviewMode = false;
+        }
+
+        if (isPreviewMode) {
+          const cancelButton = rootElement.querySelector(".fc--cancel-button");
+          const cookieButton = rootElement.querySelector(".fc--cookie-button");
+          const submitButton = rootElement.querySelector(".fc--submit-button");
+          submitButton.classList.add("fc--no-event");
+          if (cancelButton){
+              cancelButton.classList.add("fc--no-event");
+          }
+          if (cookieButton){
+              cookieButton.style.pointerEvents = 'none';
+          }
+          const form = rootElement.querySelector(".fc--form");
+          form.style.maxHeight = 'calc(100vh - 50px)';
+          form.style.overflow = 'auto';
+        }
+        const cookieDisclaimer = rootElement.querySelector(".fc--cookie-disclaimer");
+        const areCookiesAccepted = localStorage.getItem('cookiesAccepted-590814918768132096');
+
+        if (!isPreviewMode && cookieDisclaimer && !areCookiesAccepted) {
+          cookieDisclaimer.style.display = 'block';
+        }
+
+        if (rootElement.querySelector(FC__SELECTORS.RECAPTCHA_ERROR) && isPreviewMode) {
+          rootElement.querySelector(".g-recaptcha").style.display = 'none';
+          rootElement.querySelector(".fc--recaptcha").style.display = 'flex';
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+          if (event.target.closest(FC__SELECTORS.DROPDOWN_OPEN)) {
+              fc__closeAllDropDownMenu();
+              const currentElementClassList = event.target.closest(FC__SELECTORS.DROPDOWN).classList;
+
+              if (currentElementClassList.contains(FC__CLASSES.DROPDOWN_OPEN)) {
+                  currentElementClassList.remove(FC__CLASSES.DROPDOWN_OPEN);
+              } else {
+                  currentElementClassList.add(FC__CLASSES.DROPDOWN_OPEN);
+              }
+              fc__createUpwardDropdown(event.target);
+          } else {
+              fc__closeAllDropDownMenu();
+          }
+          fc__syncDropdownAria(event.target);
+      });
+
+      function fc__closeAllDropDownMenu() {
+          const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+          const dropDownList = rootElement.querySelectorAll(FC__SELECTORS.DROPDOWN);
+          if (dropDownList) {
+              dropDownList.forEach(item => item.classList.remove(FC__CLASSES.DROPDOWN_OPEN));
+          }
+          fc__syncDropdownAria();
+      }
+
+      function fc__createUpwardDropdown(target) {
+          const dropdown = target.closest(FC__SELECTORS.DROPDOWN);
+          const dropdownMenu = dropdown.querySelector(FC__SELECTORS.DROPDOWN_MENU);
+          const dropdownMenuHeight = dropdownMenu.clientHeight;
+          const dropdownCoordinates = dropdown.getBoundingClientRect();
+          const checkedDropdownPosition = window.innerHeight - dropdownCoordinates.bottom - dropdownMenuHeight;
+
+          if (checkedDropdownPosition < 0) {
+              dropdownMenu.classList.add(FC__CLASSES.DROPDOWN_UP);
+              dropdownMenu.classList.remove(FC__CLASSES.DROPDOWN_DOWN);
+          } else {
+              dropdownMenu.classList.remove(FC__CLASSES.DROPDOWN_UP);
+              dropdownMenu.classList.add(FC__CLASSES.DROPDOWN_DOWN);
+          }
+      }
+
+      function fc__formatPhoneNumber(event, requirements, maxlength) {
+          const formatType = requirements[0];
+          const input = event.target;
+
+          if (input.value[0] !== '+' && event.key === '+' && event.target.selectionStart === 0) {
+              input.maxLength = maxlength + 1;
+          } else if (input.value[0] === '+') {
+              const leftSidePhoneCode = input.value.slice(0, event.target.selectionStart);
+              const phoneWithoutWritingCode = input.value.slice(leftSidePhoneCode.length);
+              const isNumber = /^[0-9]$/i.test(event.key);
+              if (isNumber && leftSidePhoneCode.search(/[+]/) > -1 && leftSidePhoneCode.length < 5) {
+                  event.preventDefault();
+                  input.maxLength += 1;
+                  const codeWithPressedButton = leftSidePhoneCode.concat(event.key);
+                  if (phoneWithoutWritingCode[0] !== ' ' && phoneWithoutWritingCode[0]?.search(/[()-]/g) < 0) {
+                      const rightSidePhoneCode = phoneWithoutWritingCode.split(' ')[0];
+                      input.value = `${codeWithPressedButton}${rightSidePhoneCode} ${phoneWithoutWritingCode
+                              .slice(rightSidePhoneCode.length).trim()}`;
+                  } else {
+                      input.value = `${codeWithPressedButton} ${phoneWithoutWritingCode.trim()}`;
+                  }
+                  event.target.setSelectionRange(leftSidePhoneCode.length + 1, leftSidePhoneCode.length + 1);
+                  return;
+              }
+              const phoneCode = input.value.split(' ')[0];
+              const formattedValue = input.value.replace(/[()-]\s?/g, '');
+              const phoneWithoutCode = formattedValue.slice(phoneCode.length + 1).replace(/[+]/g, '').trim();
+              if (phoneCode.slice(1).length < 5 && phoneCode.search(/[()-]/g) < 0) {
+                  input.maxLength = maxlength + phoneCode.length + 1;
+              }
+              formatType && phoneWithoutCode && checkPhoneFormat(input, phoneWithoutCode, formatType, phoneCode);
+          } else {
+              input.maxLength = maxlength;
+              const formattedValue = input.value.replace(/[()+-]\s?/g, '');
+              formatType && checkPhoneFormat(input, formattedValue, formatType);
+          }
+      }
+
+      function checkPhoneFormat(input, formattedValue, formatType, phoneCode) {
+          if (formatType === 'phoneInBrackets') {
+              phoneInputFormat(input, formattedValue, '($1) ', '($1) $2-', '($1) $2-$3', phoneCode);
+          } else if (formatType === 'phoneInHyphen') {
+              phoneInputFormat(input, formattedValue, '$1-', '$1-$2-', '$1-$2-$3', phoneCode);
+          }
+      }
+
+      function phoneInputFormat(input, formattedValue, firstPart, secondPart, thirdPart, phoneCode) {
+          if (formattedValue.length < 6) {
+              input.value = phoneCode
+                      ? `${phoneCode} ${formattedValue.replace(/(\d{3})/, firstPart)}`
+                      : `${formattedValue.replace(/(\d{3})/, firstPart)}`;
+          } else if (formattedValue.length < 10) {
+              input.value = phoneCode
+                      ? (input.value = `${phoneCode} ${formattedValue.replace(/(\d{3})(\d{3})/, secondPart)}`)
+                      : `${formattedValue.replace(/(\d{3})(\d{3})/, secondPart)}`;
+          } else if (formattedValue.length < 11) {
+              input.value = phoneCode
+                      ? `${phoneCode} ${formattedValue.replace(/(\d{3})(\d{3})(\d{4})/, thirdPart)}`
+                      : `${formattedValue.replace(/(\d{3})(\d{3})(\d{4})/, thirdPart)}`;
+          } else {
+              input.value = phoneCode
+                      ? `${phoneCode} ${formattedValue.replace(/(\d{3})(\d{3})(\d{4})/, thirdPart)}`
+                      : `${formattedValue.replace(/(\d{3})(\d{3})(\d{4})/, thirdPart)}`;
+          }
+      }
+      function fc__phoneFormatCleaning(event) {
+          const input = event.target;
+          const formattedValue = input.value.replace(/[()+-]\s?/g, '');
+          let formattedPrevValue;
+          if (input.oldValue) {
+              formattedPrevValue = input.oldValue.replace(/[()+-]\s?/g, '');
+          }
+          if (event.key === 'Backspace' && input.value.slice(-1) === ')') {
+              input.value = input.value.slice(0, -2);
+          } else if (event.key === 'Backspace' && formattedValue === formattedPrevValue) {
+              input.value = input.value.slice(0, -1);
+          }
+      }
+
+      function fc__phoneValidate(event, requirements) {
+          const input = event.target;
+          input.value = input.value
+                  .replace(/[(]{2,}/g, '(')
+                  .replace(/[)]{2,}/g, ')')
+                  .replace(/[+]{2,}/g, '+')
+                  .replace(/[-]{2,}/g, '-')
+                  .replace(/\s{2,}/g, ' ')
+                  .trim();
+          const phoneBlock = input.closest('.fc--phone-element');
+          const inputToStore = input.parentElement.querySelector('.fc--phone--input');
+
+          if (phoneBlock) {
+              const phoneDefaultCodeWrap = phoneBlock.querySelector('.fc--phone-default__item');
+              const phoneDropdown = phoneBlock.querySelector('.fc--phone-dropdown');
+
+              if (input.value[0] === '+') {
+                  inputToStore.value = input.value;
+              } else {
+                  const dropdownSelectedItem = phoneBlock.querySelector('.fc--phone-dropdown__field')
+                  if (dropdownSelectedItem){
+                      const selectedValue = dropdownSelectedItem
+                              .querySelector('.fc--phone-dropdown__number')
+                              .textContent.trim();
+                      inputToStore.value = `${selectedValue} ${input.value}`;
+                  }
+                  else if (phoneDefaultCodeWrap){
+                      const selectedValue = phoneDefaultCodeWrap
+                              .querySelector('.fc--phone-dropdown__number')
+                              .textContent.trim();
+                      inputToStore.value = `${selectedValue} ${input.value}`;
+                  }
+              }
+              const countryCode = input.value.split(' ')[0];
+
+              phoneDefaultCodeWrap && fc__phoneWithDefaultCodeValidation(input, phoneBlock, countryCode);
+              phoneDropdown && fc__phoneWithDropdownValidation(input, phoneBlock, countryCode);
+          } else {
+              inputToStore.value = input.value;
+          }
+
+          const formatType = requirements[0];
+          if (formatType) {
+              const formattedValue = input.value.replace(/[()-]?\s?/g, '');
+              const phoneCode = input.value.split(' ')[0];
+              if (phoneCode && phoneCode.search(/[+]/) > -1) {
+                  const phoneWithoutCode = formattedValue.slice(phoneCode.length).replace(/[+]/g, '');
+                  checkPhoneFormat(input, phoneWithoutCode, formatType, phoneCode);
+              } else checkPhoneFormat(input, formattedValue, formatType);
+          }
+          fc__handleValidatePhoneNumber(inputToStore);
+      }
+
+      function fc__phoneWithDropdownValidation(input, phoneBlock, countryCode) {
+          const countryCodeList = phoneBlock.querySelectorAll('.fc--phone-dropdown__item');
+          const countryCodeArray = Array.from(countryCodeList);
+          const dropdownSearch = phoneBlock.querySelector('.fc--phone-search__input');
+          const foundCountryCode = countryCodeArray.find(
+                  item => item.querySelector('.fc--phone-dropdown__number').textContent.trim() === countryCode,
+          );
+          const selectedDropdownField = phoneBlock.querySelector('.fc--phone-dropdown__field');
+          if (foundCountryCode) {
+              replacePhoneSelectedValue(selectedDropdownField, foundCountryCode);
+              input.value = input.value.slice(countryCode.length).trim();
+              if (dropdownSearch) {
+                  dropdownSearch.value = countryCode;
+                  $(dropdownSearch).keyup();
+              }
+          }
+      }
+
+      function fc__phoneWithDefaultCodeValidation(input, phoneBlock, countryCode) {
+          const phoneDefaultItem = phoneBlock.querySelector('.fc--phone-dropdown__number');
+          if (phoneDefaultItem.textContent.trim() === countryCode) {
+              input.value = input.value.slice(countryCode.length).trim();
+          }
+      }
+
+      function replacePhoneSelectedValue(selectedDropdownField, foundCountryCode) {
+          const selectedCode = selectedDropdownField.querySelector('.fc--phone-dropdown__number');
+          const foundedCode = foundCountryCode.querySelector('.fc--phone-dropdown__number');
+
+          if (selectedCode.textContent.trim() !== foundedCode.textContent.trim()) {
+              const selectedFlag = selectedDropdownField.querySelector('.fc--phone-dropdown__flag');
+              const foundedFlag = foundCountryCode.querySelector('.fc--phone-dropdown__flag');
+              selectedCode.textContent = foundedCode.textContent.trim();
+              selectedFlag.textContent = foundedFlag.textContent;
+          }
+      }
+
+      function fc__handleCountryCodeClick(event) {
+        const { target } = event;
+        const blockElement = $(target).parents('.fc--block');
+        const phoneNumberInput = blockElement.find('.fc--input');
+
+        // closest, not parents: a click lands on a descendant of the option but
+        // a keyboard commit targets the <li> itself, and parents() skips self.
+        const countryCode = $(target).closest('li').attr('data-code');
+        const phoneNumber = phoneNumberInput.val();
+
+        const fullPhoneNumberInput = blockElement.find(`[name]`);
+        fullPhoneNumberInput.val(`+${countryCode} ${phoneNumber}`)
+        const phoneBlock = target.closest('.fc--phone-element');
+        const inputToStore = phoneBlock.querySelector('.fc--phone--input');
+
+        if(countryCode && phoneNumber) {
+            fc__handleValidatePhoneNumber(inputToStore);
+        }
+      }
+
+        function fc__handleCheckboxChange(checkbox) {
+          const cookieButton = checkbox.parentElement.parentElement.querySelector('.fc--cookie-button');
+          if (checkbox.checked) {
+            cookieButton.classList.add('fc--cookie-button--enabled');
+            cookieButton.classList.remove('fc--cookie-button--disabled');
+          } else {
+            cookieButton.classList.add('fc--cookie-button--disabled');
+            cookieButton.classList.remove('fc--cookie-button--enabled');
+          }
+        }
+
+        function fc__acceptCookieConsent(button) {
+          const cookieDisclaimer = button.parentElement.parentElement.querySelector(
+            '.fc--cookie-disclaimer',
+          );
+          localStorage.setItem('cookiesAccepted-590814918768132096', 'true');
+          cookieDisclaimer.style.display = 'none';
+        }
+
+        function fc__handleUrlClick(urlDestination) {
+          window.open(urlDestination, '_blank');
+        }
+
+        const getNumberInfo = fullPhoneNumber => {
+          try {
+            return libphonenumber.parsePhoneNumber(fullPhoneNumber);
+          }
+          catch (error) {
+            console.error('Failed to load libphonenumber-js: ', error);
+          }
+        }
+
+      const fc__getCountryCode = fullPhoneNumber => {
+        const numberInfo = getNumberInfo(fullPhoneNumber);
+
+        if(numberInfo){
+          return numberInfo.countryCallingCode;
+        }
+      }
+
+      const fc__getPhoneNumber = (fullPhoneNumber) => {
+        if (!fullPhoneNumber.startsWith("+")) {
+          return fullPhoneNumber;
+        }
+
+        const numberInfo = getNumberInfo(fullPhoneNumber);
+        if(numberInfo){
+          return numberInfo.nationalNumber;
+        }
+      }
+
+      const fc__canadaPrefixes = ["204", "226", "236", "249", "250", "289", "306", "343", "365",
+        "403", "416", "418", "431", "437", "438", "450", "506", "514", "519", "579", "581", "587",
+        "604", "613", "639", "647", "705", "709", "778", "780", "807", "819", "867", "873", "902",
+        "905"];
+
+      const fc__kazakhstanPrefixes = ["6", "7"];
+
+      const fc__svalbardPrefixes = ["79"];
+
+      const fc__mayottePrefixes = ["269", "639"];
+
+      const fc__alandPrefixes = ["18"];
+
+      const fc__southGeorgiaPrefixes = ["4"];
+
+      const fc__curacaoPrefixes = ["9"];
+
+      const fc__crownDependencies = {
+        "1481": "Guernsey",
+        "1534": "Jersey",
+        "1624": "Isle of Man"
+      }
+
+      const fc__australiaExternalTerritories = {
+        "89162": "Cocos (Keeling) Islands",
+        "89164": "Christmas Island"
+      }
+
+      const fc__parseByPrefix = (prefixes, prefixCountry, defaultCountry) => phoneNumber =>  {
+        const length = prefixes[0].length;
+        return prefixes.includes(phoneNumber.slice(0, length)) ? prefixCountry : defaultCountry;
+      }
+
+      const fc__parseByMap = (map, defaultCountry) => phoneNumber => {
+        const length = Object.keys(map)[0].length;
+        return map[phoneNumber.slice(0, length)] ?? defaultCountry;
+      }
+
+      const phoneNumberParsers = {
+        1: fc__parseByPrefix(fc__canadaPrefixes, "Canada", "United States"),
+        7: fc__parseByPrefix(fc__kazakhstanPrefixes, "Kazakhstan", "Russia"),
+        44: fc__parseByMap(fc__crownDependencies, "United Kingdom"),
+        47: fc__parseByPrefix(fc__svalbardPrefixes, "Svalbard and Jan Mayen", "Norway"),
+        61: fc__parseByMap(fc__australiaExternalTerritories, "Australia"),
+        262: fc__parseByPrefix(fc__mayottePrefixes, "Mayotte", "Réunion"),
+        358: fc__parseByPrefix(fc__alandPrefixes, "Åland Islands", "Finland"),
+        500: fc__parseByPrefix(fc__southGeorgiaPrefixes, "South Georgia", "Falkland Islands (Malvinas)"),
+        599: fc__parseByPrefix(fc__curacaoPrefixes, "Curaçao", "Bonaire, Sint Eustatius and Saba"),
+      }
+
+      const fc__getCountry = (countryCode, phoneNumber) => {
+        if (!countryCode) {
+          return;
+        }
+
+        const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+        const option = rootElement.querySelector(`[data-code="${countryCode}"]`);
+        if (!option) {
+          return;
+        }
+
+        const parsePhoneNumber = phoneNumberParsers[countryCode];
+
+        if (parsePhoneNumber) {
+          return parsePhoneNumber(phoneNumber);
+        }
+
+        return option.getAttribute('data-value');
+      }
+
+      const fc__setPhoneNumberValue = (dbField, fullPhoneNumber) => {
+        const fullPhoneNumberInput = $(`[name="${dbField}"]`);
+        const blockElement = fullPhoneNumberInput.parents('.fc--block');
+        const phoneNumberInput = blockElement.find('.fc--input');
+        const hasSeparateCountryCode = blockElement.find('.fc--phone-element').length > 0;
+
+        const phoneNumber = hasSeparateCountryCode
+          ? fc__getPhoneNumber(fullPhoneNumber)
+          : fullPhoneNumber;
+
+        const countryCode = fc__getCountryCode(fullPhoneNumber);
+
+        // Validators and the manual-edit handlers expect the stored value as "+<code> <number>"
+        const storedPhoneNumber = hasSeparateCountryCode && countryCode && phoneNumber
+          ? `+${countryCode} ${phoneNumber}`
+          : fullPhoneNumber;
+
+        fullPhoneNumberInput.val(storedPhoneNumber);
+        phoneNumberInput.val(phoneNumber);
+
+        const country = fc__getCountry(countryCode, phoneNumber);
+
+        if (!country) {
+          return;
+        }
+
+        const selectedOption = blockElement.find(`li[data-value="${country}"]`)[0];
+        if (!selectedOption) {
+          return;
+        }
+
+        fc__handleOptionClick({target: selectedOption});
+      }
+
+      const fc__getFieldsByType = (formData, type) => Object.keys(formData).filter(dbField => {
+        const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+        const element = rootElement.querySelector(`[name="${dbField}"]`);
+        return element?.getAttribute('data-fc-block-type') === type;
+      })
+
+      // Function to initialize reCAPTCHA - moves it out of Shadow DOM to main document
+      function fc__initRecaptchaInShadowDOM(rootElement) {
+        const recaptchaElement = rootElement.querySelector('.g-recaptcha');
+        if (recaptchaElement && window.grecaptcha) {
+          // Check if already initialized
+          if (recaptchaElement.hasAttribute('data-recaptcha-initialized')) {
+            return;
+          }
+
+          const sitekey = recaptchaElement.getAttribute('data-sitekey');
+          const theme = recaptchaElement.getAttribute('data-theme') || 'light';
+          const size = recaptchaElement.getAttribute('data-size') || 'normal';
+
+          // SOLUTION: Move reCAPTCHA element out of Shadow DOM to main document
+          // reCAPTCHA v2 doesn't work inside Shadow DOM due to cross-origin iframe issues
+          const isInShadowDOM = rootElement !== document;
+
+          if (isInShadowDOM) {
+            // Get the actual placeholder that will hold the space
+            const placeholderRecaptcha = rootElement.querySelector('.fc--recaptcha');
+
+            // Get the position of the placeholder element to position reCAPTCHA correctly
+            const getRecaptchaPosition = () => {
+              // Use the visible placeholder element for accurate positioning
+              const positionElement = placeholderRecaptcha || recaptchaElement;
+              const positionRect = positionElement.getBoundingClientRect();
+
+              return {
+                top: positionRect.top + window.scrollY,
+                left: positionRect.left + window.scrollX,
+                width: positionRect.width
+              };
+            };
+
+            const position = getRecaptchaPosition();
+            if (!position) return;
+
+            // Create a wrapper in the main document with absolute positioning
+            const mainDocWrapper = document.createElement('div');
+            mainDocWrapper.id = 'fc-recaptcha-main-doc-wrapper';
+            mainDocWrapper.style.cssText = `
+              position: absolute;
+              top: ${position.top}px;
+              left: ${position.left}px;
+              z-index: 1000;
+            `;
+
+            // Clone the reCAPTCHA div to main document
+            const mainRecaptchaDiv = document.createElement('div');
+            mainRecaptchaDiv.className = 'g-recaptcha';
+            mainRecaptchaDiv.setAttribute('data-sitekey', sitekey);
+            if (theme) mainRecaptchaDiv.setAttribute('data-theme', theme);
+            if (size) mainRecaptchaDiv.setAttribute('data-size', size);
+
+            mainDocWrapper.appendChild(mainRecaptchaDiv);
+            document.body.appendChild(mainDocWrapper);
+
+            // Update position on scroll and resize
+            const updatePosition = () => {
+              const newPosition = getRecaptchaPosition();
+              if (newPosition) {
+                mainDocWrapper.style.top = `${newPosition.top}px`;
+                mainDocWrapper.style.left = `${newPosition.left}px`;
+              }
+            };
+
+            window.addEventListener('scroll', updatePosition);
+            window.addEventListener('resize', updatePosition);
+
+            // Keep the original in Shadow DOM invisible but preserve its space for positioning
+            recaptchaElement.style.visibility = 'hidden';
+            recaptchaElement.style.pointerEvents = 'none';
+
+            // Keep the placeholder visible to maintain spacing (already declared above)
+            if (placeholderRecaptcha) {
+              // Keep it visible but make it transparent/non-interactive
+              placeholderRecaptcha.style.opacity = '0';
+              placeholderRecaptcha.style.pointerEvents = 'none';
+            }
+
+            // Render in the main document element
+            window.grecaptcha.ready(() => {
+              try {
+                recaptchaElement.setAttribute('data-recaptcha-initialized', 'true');
+
+                FC__RECAPTCHA_WIDGET_ID = window.grecaptcha.render(mainRecaptchaDiv, {
+                  'sitekey': sitekey,
+                  'theme': theme,
+                  'size': size
+                });
+
+                // Recalculate position after reCAPTCHA renders (in case layout shifted)
+                setTimeout(() => {
+                  const newPosition = getRecaptchaPosition();
+                  if (newPosition) {
+                    mainDocWrapper.style.top = `${newPosition.top}px`;
+                    mainDocWrapper.style.left = `${newPosition.left}px`;
+                  }
+                }, 100);
+              } catch (e) {
+                console.error('Error rendering reCAPTCHA:', e);
+                recaptchaElement.removeAttribute('data-recaptcha-initialized');
+              }
+            });
+          } else {
+            // Normal rendering for non-Shadow DOM
+            window.grecaptcha.ready(() => {
+              try {
+                recaptchaElement.setAttribute('data-recaptcha-initialized', 'true');
+
+                FC__RECAPTCHA_WIDGET_ID = window.grecaptcha.render(recaptchaElement, {
+                  'sitekey': sitekey,
+                  'theme': theme,
+                  'size': size
+                });
+
+                const placeholderRecaptcha = recaptchaElement.parentElement.querySelector('.fc--recaptcha');
+                if (placeholderRecaptcha) {
+                  placeholderRecaptcha.style.display = 'none';
+                }
+              } catch (e) {
+                console.error('Error rendering reCAPTCHA:', e);
+                recaptchaElement.removeAttribute('data-recaptcha-initialized');
+              }
+            });
+          }
+        }
+      }
+
+      // INITIALIZATION PATH 1: For normal forms loaded directly on the page
+      // This runs in the form's context and handles standard (non-embedded) forms
+      window.onload = () => {
+        try {
+          const autoPopulateData = JSON.parse("{&quot;rcPage&quot;:&quot;&quot;}".replaceAll("&quot;", '"').replaceAll("\\", "").replace(/"consentGroups":"\[/, '"consentGroups":[').replace(/\]"/, ']'));
+          const phoneNumberFields = fc__getFieldsByType(autoPopulateData, "phoneNumber");
+          phoneNumberFields.forEach((dbField) => {
+            const fullPhoneNumber = autoPopulateData[dbField];
+            fc__setPhoneNumberValue(dbField, fullPhoneNumber);
+          })
+        } catch (error) {
+            console.error("Invalid JSON string:", error);
+        }
+
+        const rootElement = document.querySelector('.fc--form')?.getRootNode() || document;
+        const isRecaptcha = rootElement.querySelectorAll(FC__SELECTORS.RECAPTCHA_ERROR).length > 0;
+
+        if(isRecaptcha) {
+          // Check if script is already loaded
+          if (!document.querySelector('script[src*="google.com/recaptcha"]')) {
+            const script = document.createElement('script');
+            script.src = "https://www.google.com/recaptcha/api.js";
+            script.async = true;
+            script.defer = true;
+
+            // Initialize reCAPTCHA after script loads (handles both Shadow DOM and normal forms)
+            script.onload = () => fc__initRecaptchaInShadowDOM(rootElement);
+
+            document.head.appendChild(script);
+          } else if (window.grecaptcha) {
+            // Script already loaded, render immediately (handles both Shadow DOM and normal forms)
+            fc__initRecaptchaInShadowDOM(rootElement);
+          }
+        }
+      }
+
+      // INITIALIZATION PATH 2: For embedded forms (via <embed-form> custom element)
+      // This runs from parent document context and finds forms inside Shadow DOM
+      // Needed because window.onload inside Shadow DOM may not fire reliably
+      function fc__initEmbeddedFormRecaptcha() {
+        const embedFormElements = document.querySelectorAll('embed-form');
+        embedFormElements.forEach(embedForm => {
+          if (embedForm.shadowRoot) {
+            const rootElement = embedForm.shadowRoot;
+            const isRecaptcha = rootElement.querySelectorAll(FC__SELECTORS.RECAPTCHA_ERROR).length > 0;
+
+            if (isRecaptcha) {
+              const scriptExists = document.querySelector('script[src*="google.com/recaptcha"]');
+
+              if (!scriptExists) {
+                const script = document.createElement('script');
+                script.src = "https://www.google.com/recaptcha/api.js";
+                script.async = true;
+                script.defer = true;
+                script.onload = () => fc__initRecaptchaInShadowDOM(rootElement);
+                document.head.appendChild(script);
+              } else if (window.grecaptcha) {
+                fc__initRecaptchaInShadowDOM(rootElement);
+              } else {
+                // Wait for grecaptcha to be ready
+                const checkGrecaptcha = setInterval(() => {
+                  if (window.grecaptcha) {
+                    clearInterval(checkGrecaptcha);
+                    fc__initRecaptchaInShadowDOM(rootElement);
+                  }
+                }, 100);
+                // Give up after 10 seconds
+                setTimeout(() => clearInterval(checkGrecaptcha), 10000);
+              }
+            }
+          }
+        });
+      }
+
+      // Initialize embedded forms once on page load
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(fc__initEmbeddedFormRecaptcha, 100);
+        });
+      } else {
+        setTimeout(fc__initEmbeddedFormRecaptcha, 100);
+      }
+
+      // aria-controls and the listbox id are assigned rather than rendered, so
+      // the first pass has to run for embedded forms too, whose script is
+      // injected after DOMContentLoaded has already fired. Idempotent, so the
+      // delayed second pass costs nothing once the shadow root is populated.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => fc__syncDropdownAria());
+      } else {
+        fc__syncDropdownAria();
+      }
+      setTimeout(() => fc__syncDropdownAria(), 100);
+
+    </script>
+    <!-- GLOBAL STYLES HBS --><style key="2" type="text/css">
+    .fc--form * {
+      box-sizing: border-box;
+    }
+    div,
+    p,
+    a,
+    li,
+    td {
+      -webkit-text-size-adjust: none;
+      -ms-text-size-adjust: none;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    #outlook a {
+      padding: 0;
+    }
+
+    .fc--form {font-family:Arial, Helvetica, sans-serif;background-color:#ffffff;
+max-width: 640px;box-sizing: content-box;
+
+      box-sizing: border-box;
+      padding: 32px 32px 32px 32px;
+      margin: auto;
+      overflow-wrap: break-word;
+    }
+
+    @media screen and (max-width: 480px) {
+      .fc--form {
+        padding-top: min(24px, 32px);
+        padding-bottom: min(24px, 32px);
+        padding-left: min(24px, 32px);
+        padding-right: min(24px, 32px);
+        display: grid !important;
+      }
+    }
+
+    .fc--form h1,
+    .fc--form h2,
+    .fc--form h3,
+    .fc--form h4,
+    .fc--form h5,
+    .fc--form h6 {    font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;
+color: #13173D;    }
+
+    .fc--heading-1 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 40px;
+color: #13173D;    }
+
+    .fc--heading-2 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 32px;
+color: #13173D;    }
+
+    .fc--heading-3 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 28px;
+color: #13173D;    }
+
+    .fc--heading-4 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 24px;
+color: #13173D;    }
+
+    .fc--heading-5 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 20px;
+color: #13173D;    }
+
+    .fc--heading-6 {  font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;font-size: 16px;
+color: #13173D;    }
+
+    .fc--columns {
+      display: grid;
+      row-gap: 1rem;
+    }
+
+    .fc--column-content {
+      width: auto;
+    }
+
+    .fc--columns-1 {
+      grid-template-columns: repeat(1, minmax(100%, 1fr));
+    }
+
+    .fc--columns-2 {
+      grid-template-columns: repeat(2, minmax(50%, 1fr));
+    }
+
+    .fc--columns-3 {
+      grid-template-columns: repeat(3, minmax(33.333%, 1fr));
+    }
+
+    @media screen and (max-width: 480px) {
+      .form-wrapper {
+        min-width: 360px;
+      }
+      .fc--columns-2,
+      .fc--columns-3 {
+        grid-template-columns: repeat(1, minmax(100%, 1fr));
+      }
+    }
+
+    .fc--section {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .fc--layout-2-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .fc--layout-2-col-4-8 {
+      grid-template-columns: 1fr 2fr;
+    }
+    .fc--layout-2-col-8-4 {
+      grid-template-columns: 2fr 1fr;
+    }
+    .fc--layout-3-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .fc--layout-3-col-6-3-3 {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .fc--layout-3-col-3-6-3 {
+      grid-template-columns: 1fr 2fr 1fr;
+    }
+    .fc--layout-3-col-3-3-6 {
+      grid-template-columns: 1fr 1fr 2fr;
+    }
+    .fc--layout-4-col {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @font-face {
+        font-family: 'Twemoji Country Flags';
+        unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+        src: url('https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1/dist/TwemojiCountryFlags.woff2') format('woff2');
+    }
+
+    @media screen and (max-width: 480px) {
+      .fc--section {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .fc--block, .fc--section {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+      }
+
+      .fc--block__element {
+         padding-right:16px !important;
+         padding-left: 16px !important;
+       }
+    }
+
+    .fc--block-label-wrapper {
+      display: flex;
+      width: 100%;
+    }
+
+    .fc--block-label {
+      color: #5A5D77;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight:regular;
+      letter-spacing: 0.32px;
+      display: inline-block;
+      vertical-align: baseline;
+      line-height: 14px;
+      min-height: 1rem;
+    }
+
+    .fc--tooltip {
+      margin-left: 0.5rem;
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+     .fc--tooltip svg path {
+      fill: #5A5D77;
+    }
+
+    .fc--tooltip .fc--tooltip-text {
+      visibility: hidden;
+      box-shadow: 0 4px 8px 0 rgb(0 0 0 / 10%);
+      width: max-content;
+      max-width: 18rem;
+      background: #f3f3f4;
+      padding: 1rem;
+      border-radius: 0.125rem;
+      word-wrap: break-word;
+      color: #13173d;
+      text-align: left;
+      position: absolute;
+      z-index: 1;
+      right: -167px;
+      margin-top: 0.5rem;
+      left: 45px;
+      margin-left: -60px;
+      opacity: 1;
+      top: 15px;
+      font-size: 14px;
+    }
+
+    .fc--tooltip .fc--tooltip-text::after {
+      content: "";
+      position: absolute;
+      margin-top: 0.5rem;
+      bottom: 100%;
+      left: 23px;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent transparent #f3f3f4 transparent;
+    }
+
+    .fc--tooltip:hover .fc--tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .fc--toggle-wrapper {
+      display: flex;
+      align-items: start;
+      padding: 2px;     }
+
+     .fc--toggle-switch-wrapper {
+       height: 16px;
+       display: flex;
+       align-items: center;
+    }
+
+    .fc--toggle-switch {
+      position: relative;
+      display: inline-block;
+      min-width: 3rem;
+      height: 1.5rem;
+    }
+
+    .fc--toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .fc--toggle-icon {
+      position: absolute;
+      left: 0.625rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      top: 50%;
+      -webkit-transform: translateY(-50%);
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+
+    .fc--toggle-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #898B9E;
+      -webkit-transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+      transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+      box-shadow: 0 0 0 1px transparent, 0 0 0 3px transparent;    }
+
+    .fc--toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 1.125rem;
+      width: 1.125rem;
+      left: 0.1875rem;
+      bottom: 0.1875rem;
+      background-color: #FFFFFF;
+      -webkit-transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+      transition: transform 70ms cubic-bezier(0.2, 0, 1, 0.9), -webkit-transform 70ms cubic-bezier(0.2, 0, 1, 0.9);
+    }
+
+    /* Consent and subscription groups still focus the <label>; the toggle
+       block focuses the checkbox itself (role="switch"), so both need the ring. */
+    .fc--toggle-switch:focus .fc--toggle-slider,
+    .fc--toggle-switch input:focus + .fc--toggle-slider {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    input:checked+.fc--toggle-slider {
+      background-color: #29AB87;
+    }
+
+    input:focus+.fc--toggle-slider {
+      box-shadow: 0 0 1px #29ab87;
+    }
+
+    input:checked+.fc--toggle-slider:before {
+      -webkit-transform: translateX(1.5rem);
+      -ms-transform: translateX(1.5rem);
+      transform: translateX(1.5rem);
+    }
+
+    input:disabled+.fc--toggle-slider {
+      background-color: #E6E7E9;
+      border-color: #B6B6BC;
+    }
+
+    .fc--toggle-slider.fc--round {  border-radius: 12px 12px 12px 12px;    }
+
+    .fc--toggle-slider.fc--round:before {
+      border-radius: 50%;
+    }
+
+    .fc--toggle-text {
+      position: relative;
+      margin-left: 0.5rem;
+      overflow: auto;
+      word-break: break-word;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+    }
+
+    .fc--disclaimer-text {
+      margin-top: 0.5rem;
+      background-color: #F3F3F4;
+      padding: 12px 16px 12px 16px;
+    }
+
+    .fc--input {  background-color: #F3F3F4;      padding: 12px 16px 12px 16px;min-height: 16px;border: none;
+  border-radius: 0px 0px 0px 0px;  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;      width: 100%;     }
+
+    .fc--input::placeholder {  color: #B8B9C5;    }
+
+    .fc--input:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    .fc--input:disabled {
+      background: #E6E7E9;
+      border-color: #E9E9E9;
+      color: #B6B6BC;
+    }
+
+    .fc--control-invalid .fc--input,
+    .fc--control-invalid .fc--dropdown__field,
+    .fc--control-invalid .fc--checkbox-indicator,
+    .fc--control-invalid .fc--radio-indicator,
+    .fc--control-invalid .fc--toggle-slider {
+      outline: 2px solid #ce0110 !important;
+      outline-offset: -2px;
+    }
+
+    .fc--control-invalid .fc--checkbox-indicator:hover {
+      box-shadow: 0 0 2px 0 #ce0110;
+    }
+
+    .fc--control-invalid svg {
+      fill: #ce0110 !important;
+      position: relative;
+    }
+    .fc--block-text-input-icon-wrapper {
+      display: flex;
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+    }
+    
+    .fc--control-errors {
+      display: block;
+      overflow: visible;
+      max-height: 12.5rem;
+      color: #ce0110;
+      font-family: 'National 2', sans-serif;
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .32px;
+    }
+    .fc--control-error {
+      color: inherit;
+      padding: 0.3rem 0rem 0rem 0rem;
+    }
+
+    .fc--block-text-input-wrapper {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .fc--block-text-input-icon {
+      fill: transparent;
+      position: relative;
+    }
+
+    .fc--checkbox {
+      display: block;
+      position: relative;
+      padding-left: 30px;
+      padding-right: 1rem;
+      padding-top: 2px;
+      margin-bottom: 0;
+      margin-left: 5px;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+    }
+
+    .fc--checkbox input {
+      position: absolute;
+      z-index: -1;
+      opacity: 0;
+    }
+
+    .fc--checkbox-indicator, .fc--sms-checkbox-indicator {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      height: 16px;
+      width: 16px;
+      background: #FFFFFF;    border-width: 2px;
+    border-style: solid;
+    border-color: #5A5D77;
+  border-radius: 0px 0px 0px 0px;    }
+    .fc--checkbox:hover .fc--checkbox-indicator, .fc--checkbox:hover .fc--sms-checkbox-indicator {
+      box-shadow: 0px 0px 2px 0px;
+    }
+    .fc--checkbox-indicator:focus, .fc--sms-checkbox-indicator:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    .fc--checkbox input:checked~.fc--checkbox-indicator, .fc--checkbox input:checked~.fc--sms-checkbox-indicator {
+      background: #5A5D77;
+      border-color: #5A5D77;
+    }
+
+    .fc--checkbox input:disabled~.fc--checkbox-indicator, .fc--checkbox input:disabled~.fc--sms-checkbox-indicator {
+      background: #B6B6BC;
+      opacity: 0.6;
+      border-color: #ffffff;
+    }
+
+    .fc--checkbox-indicator:after, .fc--sms-checkbox-indicator:after {
+      box-sizing: unset;
+      content: '';
+      position: absolute;
+      display: none;
+    }
+
+    .fc--checkbox input:checked~.fc--checkbox-indicator:after, .fc--checkbox input:checked~.fc--sms-checkbox-indicator:after {
+      display: block;
+    }
+
+    .fc--checkbox-label .fc--checkbox-indicator:after, .fc--checkbox-label .fc--sms-checkbox-indicator:after {
+      left: 5px;
+      top: 1px;
+      width: 3px;
+      height: 8px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .fc--checkbox-label input:disabled~.fc--checkbox-indicator:after, .fc--checkbox-label input:disabled~.fc--sms-checkbox-indicator:after {
+      border-color: #7b7b7b;
+    }
+
+    .fc--checkbox-label.fc--checkbox-select-all, .fc--toggle-switch-wrapper.fc--toggle-select-all  {
+      margin-bottom: 16px;
+    }
+
+    .fc--checkbox-value {font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+      word-break: break-word;
+    }
+
+    .fc--radio input[type=radio] {
+      visibility: hidden;
+      pointer-events: none;
+      position: absolute;
+    }
+    .fc--radio.fc--radio-label {
+      align-items: baseline;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      margin-left: 5px;
+      margin-bottom: 0;
+      padding-right: 1rem;
+    }
+    .fc--radio-indicator {
+      background: #FFFFFF;
+      border-radius: 50%;    border-width: 2px;
+    border-style: solid;
+    border-color: #5A5D77;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      height: 1rem;
+      justify-content: center;
+      justify-self: start;
+      position: relative;
+      width: 1rem;
+      min-width: 1rem;
+    }
+    .fc--radio-value {
+      margin-left: 14px;font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#13173D;
+line-height: 16px; 
+letter-spacing: 0.16px;
+      word-break: break-word;
+      white-space: break-spaces;
+    }
+    .fc--radio:hover .fc--radio-indicator {
+      box-shadow: 0px 0px 2px 0px;
+    }
+
+    .fc--radio input:disabled ~ .fc--radio-indicator {
+      background: #B6B6BC;
+      opacity: 0.6;
+      border-color: #ffffff;
+    }
+    .fc--radio input ~ .fc--radio-indicator::before {
+      align-self: center;
+      border-radius: 50%;
+      content: '';
+      height: 0.5rem;
+      justify-self: center;
+      width: 0.5rem;
+    }
+    .fc--radio input:checked ~ .fc--radio-indicator::before {
+      background: #5A5D77;
+    }
+    .fc--radio input:checked ~ .fc--radio-indicator {
+      border-color: #5A5D77;
+    }
+
+    .fc--radio-indicator:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    .fc--radio,
+    .fc--checkbox {     }
+
+    .fc--dropdown {  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;       position: relative;
+    }
+
+    .fc--dropdown > select {
+      visibility: hidden;
+      position: absolute;
+    }
+
+    .fc--dropdown__field-value {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      flex: 0 1 auto;
+    }
+
+    .fc--dropdown__field > img, .fc--phone-dropdown__field > img {
+      flex: 0 1 auto;
+      transition: transform 70ms linear;
+      height: 14px;
+    }
+
+    .fc--dropdown__menu {
+      display: none;
+      box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow-y: auto;
+      max-height: 15rem;
+    }
+    .fc--phone-dropdown__menu--list{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 20rem;
+    }
+    .fc--dropdown__field,
+    .fc--phone-dropdown__field,
+    .fc--dropdown__menu-item {
+      outline: 2px solid transparent;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .fc--dropdown__field,
+    .fc--phone-dropdown__field {  background-color: #F3F3F4;  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;min-height: 16px;     }
+    .fc--dropdown__menu-item, .fc--phone-search {
+        background-color: #F3F3F4;
+    }
+    .fc--dropdown__menu-item {
+        font-size: 14px;
+        color: #13173D;
+        min-height: 16px;
+        box-sizing: content-box;
+    }
+
+    .fc--dropdown__menu-item:hover {
+      background: #E7E8EC;
+    }
+
+    .fc--dropdown__menu-item-disabled {
+      cursor: not-allowed;
+      color: #b6b6bc;
+    }
+
+    .fc--dropdown__field, .fc--phone-dropdown__field {  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 14px;
+  padding-right: 14px;border: none;
+  border-radius: 0px 0px 0px 0px;      padding: 12px 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fc--dropdown__menu-item {
+        padding: 12px 16px;
+    }
+
+    .fc--dropdown__field:focus,
+    .fc--phone-dropdown__field:focus,
+    .fc--phone-default__item:focus {  outline-color:#29AB87;
+  outline-width:1px;
+  outline-style: solid;    }
+
+    /* The keyboard position has to stay visible on any theme, so the option's
+       focus ring uses currentColor rather than the configurable field-border
+       colour. Measured against a live customer theme, the configured #29AB87
+       gives 2.6:1 against the menu — below the 3:1 WCAG 1.4.11 asks of a UI
+       state — while currentColor is the option's own text colour and so is
+       legible by construction. 2px matches the transparent outline already
+       reserved on every option above, so focusing shifts nothing, and the
+       negative offset keeps the ring inside the scrolling menu, which would
+       otherwise clip it.
+
+       Deliberately no background fill. Matching the hover grey looked tidy but
+       is a fixed light hex: on a dark theme it lands under light option text,
+       taking both the text and the ring to about 1.1:1. The ring alone is
+       theme-safe because it is the text colour, so it tracks the palette. */
+    .fc--dropdown__menu-item:focus {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+
+    .fc--dropdown__menu-divider {
+      margin-left:16px;
+      margin-right:16px;
+      background-color:#DCDCDC;
+      height: 1px;
+      opacity: 0.5;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .fc--dropdown__menu-divider:first-child,
+    .fc--dropdown__menu-divider:last-child {
+      display: none;
+    }
+    .fc--dropdown__menu.fc__dropdown-up{
+        top: 0;
+        transform: translateY(-100%);
+    }
+    .fc--dropdown__menu.fc__dropdown-down{
+        top: 100%;
+        transform: none;
+    }
+
+    .fc--dropdown--open {
+      z-index: 1;
+    }
+
+    .fc--dropdown--open > .fc--dropdown__field > img,
+    .fc--dropdown--open > .fc--phone-dropdown__field > img {
+      transform: rotate(180deg);
+    }
+
+    .fc--dropdown--open .fc--dropdown__menu, .fc--dropdown--open .fc--phone-search {
+      display: block;
+    }
+
+    .fc--date-wrapper {
+      display:flex;
+      position:relative;
+    }
+
+    .fc--date-wrapper div:nth-child(2) {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+    }
+
+    .fc--date-wrapper div:nth-child(1) {
+      width: 100%;
+      display: flex;
+    }
+
+    .fc--date-wrapper label {
+      position: absolute;
+      display: flex;
+      right: 0;
+      margin-top: 12px;
+      margin-right: 16px;     }
+
+    .fc--date-wrapper img {
+      height: 14px;
+    }
+
+    .fc--date-wrapper input.fc--date-picker-default-value {
+      position: absolute;
+      opacity: 0;
+      top: 0;
+      margin-top: -12px;
+      right: -16px;
+      z-index: 1;
+      width: calc(16px + 14px);
+      min-width: 12px;
+      padding-left: 0;
+    }
+
+    .fc--date-wrapper input.fc--text-default-value {  text-overflow: ellipsis;
+  padding-right: calc(16px + 14px);    }
+
+    .fc--date-wrapper input.fc--date-picker-default-value::-webkit-calendar-picker-indicator {
+      position: absolute;
+      top: -150%;
+      left: -150%;
+      width: 300%;
+      height: 300%;
+      cursor: pointer;
+    }
+
+    .fc--number-input-wrapper {
+      position: relative;
+      width: 100%;
+      display: flex;
+    }
+
+    .fc--number-input-wrapper input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .fc--number-input-wrapper input[type=number] {
+      -moz-appearance: textfield;
+      font-family:Arial, Helvetica, sans-serif;  text-overflow: ellipsis;
+  padding-right: calc(16px + 14px);    }
+
+    .fc--number-input-wrapper .fc--number__controls {
+      position: absolute;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 16px;
+      height: 100%;     }
+
+    .fc--number-input-wrapper .fc--number__control-btn {
+      cursor: pointer;
+      background:none;
+      border: 0;
+      display: flex;
+      position:relative;
+    }
+
+    .fc--number-input-wrapper .fc--number__control-btn img {
+      height: calc(14px / 4);
+      position: relative;
+    }
+
+    .fc--number-input-wrapper button.fc--arrow-up {
+      padding-top: 12px;
+    }
+
+    .fc--number-input-wrapper button.fc--arrow-down {
+       padding-bottom: 12px;
+    }
+
+    .fc--number-input-wrapper .fc--arrow-up img {
+      top: 50%;
+    }
+
+    .fc--number-input-wrapper .fc--arrow-down img {
+      top: -50%;
+    }
+
+    .fc--html {
+      pointer-events: none;
+    }
+
+    .fc--html img {
+      max-width: 100%;
+    }
+
+    .fc--html a {
+      pointer-events:auto;
+      text-decoration: none;
+    }
+
+    .fc--block a {
+      color: #29AB87;text-underline-color: #29AB87;
+      font-weight: Regular;
+      font-size: 14px;
+      
+      text-decoration: none !important;
+      
+    }
+
+    .fc--block a span {
+      text-decoration-color: #29AB87 !important;
+      text-decoration: none !important;
+    }
+    
+    .fc--block a:hover {
+      color: #36948D;
+    }
+
+    @media screen and (max-width: 480px) {
+      .displayNone {
+        display: none !important;
+      }
+      .show-on-mobile {
+        display: block !important;
+      }
+
+      .hide-on-mobile {
+        display: none !important;
+      }
+
+      .layout-body .hide-on-desktop {
+        display: block !important;
+      }
+    }
+
+    @media screen and (min-width: 480px) {
+      .show-on-mobile {
+        display: none !important;
+      }
+
+      .hide-on-mobile {
+        display: block !important;
+      }
+
+      .layout-body .hide-on-desktop {
+        display: none !important;
+      }
+    }
+
+    .fc--no-options-warning {
+      color: #5a5d77;
+      letter-spacing: 0.32px;
+      line-height: 1rem;
+      font-size: 0.75rem;
+      font-style: italic;
+    }
+
+    .fc--toast__container {
+      left: 50%;
+      transform: translateX(-50%);
+      position: absolute;
+      width: 100%;
+      min-width: 18rem;
+      max-width: 38rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .fc--block-error {
+      border: 1px solid #ce0110;
+    }
+    .fc--recaptcha{
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        border-radius: 3px;
+        padding: 8px 10px;
+        background: #FAFAFA;
+        color: #000000;
+        border: 1px solid #d3d3d3;
+        display: flex;
+    }
+    .fc--recaptcha.normal {
+        width: 302px;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .fc--recaptcha.compact{
+        width: 158px;
+    }
+
+    .fc--recaptcha.dark {
+        background: #222;
+        border: 1px solid #525252;
+        color: #FFFFFF;
+    }
+    .fc--recaptcha-body{
+        display: flex;
+        align-items: center;
+    }
+    .fc--recaptcha-body.compact{
+        margin: 20px 0;
+    }
+    .fc--recaptcha-text{
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .fc--recaptcha-checkbox{
+        width: 28px;
+        height: 28px;
+        background: #FFFFFF;
+        border: 2px solid #C1C1C1;
+        border-radius: 2px;
+        margin-right: 12px;
+    }
+    .fc--recaptcha-privacy-image{
+        display: block;
+        margin: 0 auto 5px;
+    }
+
+    .fc--recaptcha-privacy-image.compact{
+        width: 24px;
+        height: 24px;
+        margin: 0 2px 0 0;
+    }
+    .fc--recaptcha-privacy-block.compact{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .fc--recaptcha-privacy-text{
+        padding-top: 3px;
+        margin: 0;
+        font-size: 8px;
+        color: #555;
+        line-height: 8px;
+        text-align: center;
+    }
+    .fc--recaptcha-privacy-block-text{
+        margin: 0;
+        font-size: 10px;
+        color: #555;
+        line-height: 10px;
+        text-align: center;
+    }
+    .fc--recaptcha-privacy-text.dark, .fc--recaptcha-privacy-block-text.dark{
+        color: #f5f5f5;
+    }
+
+    .fc--recaptcha-error {
+      display: none;
+      color: #ce0110;
+      line-height: 1rem;
+      font-size: 0.75rem;
+      margin-top: 0.375rem;
+    }
+
+    .fc--recaptcha-mock {
+      pointer-events: none;
+    }
+    .fc--input--wrap {
+        flex: 1;
+        height: 100%;
+    }
+    .fc--input--wrap input{
+        min-height: 40px;
+    }
+
+    .fc--phone-element {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .fc--phone-dropdown {
+        min-height: 44px;
+        min-width: 120px;
+        height: 100%;
+    }
+
+    .fc--phone-default__item{
+        min-height: 44px;
+        display: flex;
+        margin-right: 4px;
+        min-width: 105px;
+        background-color: #F3F3F4;
+        padding: 10px 14px;
+    }
+    .fc--phone-dropdown__item {
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: visible;
+    }
+    .fc--dropdown__menu-item--active{
+        background: #e7e8ec;
+    }
+    .fc--dropdown__menu-item--active:hover{
+        background: #d9dae0;
+    }
+    .fc--phone-dropdown__flag {
+        font-family: "Twemoji Country Flags";
+        height: 24px;
+        font-size: 28px;
+        line-height: 100%;
+        margin-right: 8px;
+        position: absolute;
+    }
+    .fc--phone-dropdown__number{  font-weight: regular; 
+  font-size: 14px;
+  color: #13173D;font-family:Arial, Helvetica, sans-serif;        padding-left: 40px;
+    }
+    .fc--phone-dropdown__field {
+         height: 100%;
+         min-height: 40px;
+    }
+    .fc--phone-dropdown__menu{
+        max-height: 23rem;
+    }
+
+    .fc--phone-search{
+        padding: 4px 8px 0 8px;
+    }
+    .fc--phone-search__input {
+        border: none;
+        font-size: 14px;
+        width: 100%;
+        padding: 10px 10px 10px 32px;
+        background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'%3E%3C/path%3E%3C/svg%3E") no-repeat 10px center;
+        background-size: 14px 14px;
+    }
+
+    .fc--phone-search__input:focus {
+        outline: 2px solid #29ab87;
+        outline-offset: -2px;
+    }
+    .fc--phone-search__input::placeholder {
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 0.16px;
+        color: #B8B9C5;
+    }
+
+     div.fc--phone-default__item{  background-color: #F3F3F4;border: none;
+  border-radius: 0px 0px 0px 0px;         min-height: 40px;
+         height: 100%;
+         padding: 12px 16px 12px 16px;
+         position: relative;
+    }
+
+    .fc--phone-dropdown__menu-divider{
+        margin-top: 5px;
+        margin-left:16px;
+        margin-right:16px;
+        background-color:#DCDCDC;
+        height: 1px;
+        opacity: 0.5;
+        margin-bottom: 0;
+    }
+    .fc--phone-dropdown__menu-no-items{
+        margin: 0;
+        padding: 8px 6px;
+        line-height: 18px;
+        letter-spacing: 0.16px;
+    }
+
+    .fc--phone--input{
+      display: none;
+    }
+
+    .fc--cookie-disclaimer {
+      box-sizing: border-box;
+      padding: 24px 64px;
+      background: #ffffff;
+      bottom: 0;
+      position: fixed;
+      font-family: 'National 2', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 18px;
+      box-shadow: 0px -1px 4px #b6b6bb;
+      width: 100%;
+      word-break: break-word;
+      display: none;
+    }
+
+    .fc--cookie-button {
+      text-align: center;
+      letter-spacing: 0.16px;
+      padding: 16px 32px;
+      box-sizing: border-box;
+      overflow: auto;
+      border: none;
+      
+    }
+
+    .fc--cookie-button--disabled {
+      background-color: #B6B6BC;
+      color: #85868F;
+      pointer-events:none;
+    }
+
+    .fc--cookie-button--enabled {
+      background-color: #046961;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .fc--cookie-checkbox {
+      margin: 32px 0 16px 0;
+    }
+
+    .fc--cookie-checkbox input:checked~.fc--checkbox-indicator {
+      background: #5A5D77;
+      border-color: #5A5D77;
+    }
+
+    .fc--cookie-checkbox input:disabled~.fc--checkbox-indicator {
+      background: #B6B6BC;
+      border-color: #ffffff;
+    }
+
+    .fc--cookie-checkbox-indicator {
+      background: #FFFFFF;
+      border-radius: inherit;
+      border: 1px solid #5A5D77;
+    }
+
+    .fc--cookie-checkbox-indicator:focus {
+      outline: #29AB87 solid 1;
+    }
+
+    .fc--cookie-link {
+      color: #047970;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .fc--no-event:active {
+        pointer-events: none;
+    }
+
+    .fc--block-visible {
+        border: 1px dashed #B8B9C5;
+        position: relative;
+    }
+
+    .fc--block-visible:after {
+        content: '';
+        background:url(https://content-us-9.content-cms.com/7b68b254-52ed-4493-aaea-56b244d83dbb//acoustic/form/images/visibility-icon.svg);
+        background-size: 16px 16px;
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        margin-left: -8px;
+        top: 40%;
+        left: 0;
+    }
+
+    .fc--block-hidden {
+        visibility: hidden;
+        height: 0;
+    }
+
+    .fc--consent-checkbox {
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .fc--consent-checkbox-label {
+      margin-left: 0;
+    }
+
+    .fc--consent-group-toggle-label {
+      display: flex;
+      align-items: center;
+      min-width: 2.8rem;
+      height: 1.75rem;
+      cursor: pointer;
+
+      img {
+        /*top: 8%;*/
+        left: 0.45rem;
+        transform: translateY(-95%);
+      }
+
+      @media screen and (max-width: 480px) {
+        min-width: 2.5rem;
+        input:checked+.fc--toggle-slider:before {
+            transform: translateX(1.15rem) !important;
+        }
+      }
+    }
+
+    .fc--consent-group-table-cell-data {
+      align-content: flex-end !important;
+      display: table-cell; 
+      .fc--checkbox.fc--checkbox-label.fc--checkbox-value {
+        @media screen and (max-width: 480px) {
+          left: 8px;
+        }
+      }
+    }
+
+    .fc--consent-group-table-cell-label {
+      font-size: .875rem;
+      font-weight: 400;
+      letter-spacing: .16px;
+      display: table-cell;
+      padding: 0rem 0rem 0rem 0.8rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .fc--block-consent-element {
+      display: flex;
+      @media screen and (max-width: 480px) {
+          overflow: auto;
+      }
+    }
+
+    .fc--consent-group-table {
+      border-collapse: collapse;
+      border-spacing: 0;
+      width: 100%;
+
+      th {
+        font-size: 0.75rem;
+        text-align: left;
+        
+        text-transform: capitalize;
+
+        @media screen and (max-width: 480px) {
+          font-size: 0.6rem;
+        }
+      }
+      th,td {
+            align-content: center;
+            white-space: nowrap;
+            padding-left: 0.8rem;
+      }
+      tr {
+          height: 1.8rem;
+      }
+
+      hr {
+        margin: 0rem !important;
+        width: 100%;
+        height: 1px;
+        background: #e7e8ec;
+      }
+      tbody {
+        tr {
+          td:nth-child(4) {
+            div.fc--checkbox-indicator {
+              @media screen and (max-width: 480px) {
+                left: -23px;
+              }
+            }
+          }
+        }
+        tr:last-of-type {
+          border: none !important;
+        }
+      }
+
+      .fc--toggle-slider:before {
+        bottom: 0.1rem;
+        height: 1rem;
+        width: 1rem;
+      }
+      .fc--checkbox-indicator {
+        top: -20px;
+        @media screen and (max-width: 480px) {
+          left: -10px;
+        }
+      }
+
+      .fc--checkbox-value {
+        font-size: 0.75rem;
+        position: absolute;
+        top: -19px;
+        @media screen and (max-width: 480px) {
+          font-size: 0.6rem;
+          padding: 0rem 0.8rem 0rem 0.8rem;
+          left: -4px;
+        }
+      }
+
+      .fc--toggle-text { 
+        font-size: 0.75rem;
+        padding: 0 0 0.5rem;
+        @media screen and (max-width: 480px) {
+          font-size: 0.6rem;
+        }
+      }
+    }
+    
+    .fc--consent-group-toggle {
+      top: -1px;
+      bottom: 10px;
+    }
+    .fc--consent-group-table-head {
+      font-weight: 600;
+      th:first-of-type {
+        white-space: normal;
+        max-width: 2rem;
+        padding: 0rem 0rem 0rem 0.8rem;
+      }
+      td:nth-child(4) {
+        label.fc--checkbox.fc--checkbox-label {
+          span.fc--checkbox-value {
+            @media screen and (max-width: 480px) {
+              left: -16px;
+            }
+          }
+          div.fc--checkbox-indicator {
+            @media screen and (max-width: 480px) {
+              left: -23px;
+            }
+          }
+        }
+      }
+    } 
+    .fc--consent-block-tool-tip {
+      padding: 0.4rem 0rem;
+      width: fit-content;
+    }
+  </style>
+  <!-- GLOBAL STYLE HBS END -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Domine:wght@400;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Merriweather+Sans:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap">
+  </head>
+  <body style="margin: 0;">
+      <style type="text/css">
+        .fc--required::after{ content: "*"}
+    </style>
+
+  <form
+    novalidate
+    class="fc--form layout-body"
+    data-submit-url=""
+    data-redirect-parent="false"
+    onsubmit="fc__handleSubmit(this, event)"
+  >
+    <input type="hidden" name="x-acoustic-content-id" value="590814918768132096">
+    <input type="hidden" name="x-acoustic-api-url" value="https://content-us-9.content-cms.com/api/7b68b254-52ed-4493-aaea-56b244d83dbb/">
+    <input type="hidden" name="x-acoustic-instance-id" value="Pod3">
+    <input type="hidden" name="x-acoustic-tenant-id" value="7b68b254-52ed-4493-aaea-56b244d83dbb">
+
+  <section class="fc--form__controls">
+      
+<div data-is-section="true"  class="fc--section fc--layout-1-col
+" style=" background-color: transparent;padding: 0px 0px 0px 0px;
+width:100%;
+grid-gap:30px;">
+      <div data-is-cell="true">
+              <div >
+        <div class="fc--block 
+" data-testid="text-input-block" style="padding: 0px 0px 0px 0px;
+">
+  <div class="fc--block__element"
+    style="background-color: transparent;padding: 16px 16px 16px 16px;
+border-radius: 0px 0px 0px 0px;
+width: auto;
+box-sizing: content-box;
+"><div class="fc--block-label-wrapper">
+    <label class="fc--block-label fc--required" for="First Name">First Name
+    </label>
+  
+</div>
+    <div class="fc--block-text-input-wrapper"><div class="fc--block-text-input-icon-wrapper">
+  <svg class="fc--block-text-input-icon" focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z"></path><path fill="none" d="M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z" data-icon-path="inner-path" opacity="0"></path><title>notification</title></svg>
+</div>
+      <input type="text" class="fc--input" autocomplete="off" placeholder="First Name"
+        name="First Name" data-fc-validations="[]" id="First Name"
+        value="" onchange="fc__handleValidate(event.target)"  data-fc-required="true"
+ data-block-type="text-input">
+    </div>
+  </div>
+</div>
+
+      </div>
+
+              <div >
+        <div class="fc--block 
+" data-testid="text-input-block" style="padding: 0px 0px 0px 0px;
+">
+  <div class="fc--block__element"
+    style="background-color: transparent;padding: 16px 16px 16px 16px;
+border-radius: 0px 0px 0px 0px;
+width: auto;
+box-sizing: content-box;
+"><div class="fc--block-label-wrapper">
+    <label class="fc--block-label fc--required" for="Last Name">Last Name
+    </label>
+  
+</div>
+    <div class="fc--block-text-input-wrapper"><div class="fc--block-text-input-icon-wrapper">
+  <svg class="fc--block-text-input-icon" focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z"></path><path fill="none" d="M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z" data-icon-path="inner-path" opacity="0"></path><title>notification</title></svg>
+</div>
+      <input type="text" class="fc--input" autocomplete="off" placeholder="Last Name"
+        name="Last Name" data-fc-validations="[]" id="Last Name"
+        value="" onchange="fc__handleValidate(event.target)"  data-fc-required="true"
+ data-block-type="text-input">
+    </div>
+  </div>
+</div>
+
+      </div>
+
+              <div >
+        <div class="fc--block" data-testid="email-block" style="padding: 0px 0px 0px 0px;
+">
+  <div class="fc--block__element"
+    style="background-color: transparent;padding: 16px 16px 16px 16px;
+border-radius: 0px 0px 0px 0px;
+width: auto;
+box-sizing: content-box;
+"><div class="fc--block-label-wrapper">
+    <label class="fc--block-label fc--required" for="Email">Email
+    </label>
+        
+</div>
+    <div class="fc--block-text-input-wrapper"><div class="fc--block-text-input-icon-wrapper">
+  <svg class="fc--block-text-input-icon" focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z"></path><path fill="none" d="M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z" data-icon-path="inner-path" opacity="0"></path><title>notification</title></svg>
+</div>
+      <input class="fc--input" autocomplete="off" id="Email" value=""
+        placeholder="youremail@domain.com" name="Email" data-fc-validations="[]"
+        onchange="fc__handleValidate(event.target)"  data-fc-required="true"
+/>
+    </div>
+  </div>
+</div>
+      </div>
+
+              <div >
+        <div class="fc--block 
+" data-testid="text-input-block" style="padding: 0px 0px 0px 0px;
+">
+  <div class="fc--block__element"
+    style="background-color: transparent;padding: 16px 16px 16px 16px;
+border-radius: 0px 0px 0px 0px;
+width: auto;
+box-sizing: content-box;
+"><div class="fc--block-label-wrapper">
+    <label class="fc--block-label fc--optional" for="Postal Code">Zip Code
+    </label>
+  
+</div>
+    <div class="fc--block-text-input-wrapper"><div class="fc--block-text-input-icon-wrapper">
+  <svg class="fc--block-text-input-icon" focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z"></path><path fill="none" d="M10.7,11.5L4.5,5.3l0.8-0.8l6.2,6.2L10.7,11.5z" data-icon-path="inner-path" opacity="0"></path><title>notification</title></svg>
+</div>
+      <input type="text" class="fc--input" autocomplete="off" placeholder="Zip Code"
+        name="Postal Code" data-fc-validations="[]" id="Postal Code"
+        value="" onchange="fc__handleValidate(event.target)"  data-fc-required="false"
+ data-block-type="text-input">
+    </div>
+  </div>
+</div>
+
+      </div>
+
+</div>
+</div>
+
+</section>
+    <section data-selectable="true" data-element-key="formButtons" class="fc--form__actions">
+      <style key="10" type="text/css">
+.fc--form {
+  display: flex;
+  flex-direction:column
+;
+}
+
+.fc--form__controls {
+  flex: 1 1 auto;
+}
+
+.fc--form__actions {
+  flex: 0 0 auto;
+}
+.fc--form-controls-wrapper {
+  display:flex;
+  align-items:center;
+  flex-direction:row
+;
+  gap: 16px;
+}
+.fc--align-left-horizontally,
+.fc--align-top-vertically {
+  justify-content:start;
+}
+.fc--align-center-horizontally,
+.fc--align-center-vertically {
+  justify-content:center;
+}
+.fc--align-right-horizontally,
+.fc--align-bottom-vertically {
+  justify-content:end;
+}
+.fc--control-button {font-family:Arial, Helvetica, sans-serif !important;font-size:14px;font-weight:regular;padding: 16px 48px 16px 48px;
+border-radius: 0px 0px 0px 0px;
+  width: 100%;
+  width: auto;box-sizing: content-box;
+
+  box-sizing: border-box;
+  overflow: auto;
+  
+}
+.fc--submit-button {            margin: calc(0px - 2px);;
+  background-color:#0E74BB;
+  color:#FFFFFF;border:none;}
+.fc--submit-button:hover{            margin: calc(0px - 2px);;
+  background-color: #065B54;
+  color:#FFFFFF;border:none;}
+.fc--cancel-button{
+  background-color: ;
+  color:#047970;border:none;}
+.fc--cancel-button:hover{
+  background-color: #065B54;
+  color:#FFFFFF;border:none;}
+@media screen and (max-width: 480px) {
+ .fc--form-controls-wrapper {
+   flex-direction: column-reverse;
+ }
+ .fc--control-button {
+    width: 100%;
+    box-sizing: border-box;
+ }
+}
+
+.fc--loading-basic-wrapper .fc--loading__svg circle {
+    stroke-linecap: round;
+}
+
+.fc--loading__svg{    
+  display: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font: inherit;
+  box-sizing: border-box;
+  fill: transparent;
+  -webkit-animation-name: rotate;
+  animation-name: rotate;
+  -webkit-animation-duration: 690ms;
+  animation-duration: 690ms;
+  -webkit-animation-timing-function: linear;
+  animation-timing-function: linear;
+  -webkit-animation-fill-mode: forwards;
+  animation-fill-mode: forwards;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+  width: 14px;
+}
+
+.fc--loading__svg circle {
+    stroke-width: 15;
+    stroke-linecap: butt;
+    stroke-dasharray: 240;
+}
+
+.fc--loading__stroke {
+    stroke: #FFFFFF;
+    stroke-dashoffset: 40;
+}
+
+@keyframes rotate {
+  0% {
+      transform: rotate(0deg);
+  }
+  100% {
+      transform: rotate(360deg);
+  }
+}
+</style>
+
+<div class="fc--block" style="width: 100%;
+height: 100%;
+padding: 0px 0px 0px 0px;
+">
+  <div class="fc--form-controls-wrapper  fc--align-center-horizontally
+" 
+    style="width: 100%;
+height: 100%;
+padding: 16px 16px 16px 16px;
+border-radius: 0px 0px 0px 0px;
+"
+  >
+    <button 
+      class="fc--control-button fc--submit-button"
+    >
+      <div class="fc--submit-text">
+      Submit
+      </div>    <svg class="fc--loading__svg" viewBox="-50 -50 100 100">
+        <circle class="fc--loading__stroke" cx="0" cy="0" r="37.5"></circle>
+    </svg>
+    </button>
+  </div>
+</div>
+
+    </section>
+  </form>
+  </body>
+  </html>

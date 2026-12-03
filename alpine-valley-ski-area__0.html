@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+		<style>:root,::before,::after{--mec-color-skin: #486d5d;--mec-color-skin-rgba-1: rgba(72,109,93,.25);--mec-color-skin-rgba-2: rgba(72,109,93,.5);--mec-color-skin-rgba-3: rgba(72,109,93,.75);--mec-color-skin-rgba-4: rgba(72,109,93,.11);--mec-container-normal-width: 1196px;--mec-container-large-width: 1690px;--mec-title-color: #183f2b;--mec-title-color-hover: #486d5d;--mec-content-color: #000000;--mec-fes-main-color: #40d9f1;--mec-fes-main-color-rgba-1: rgba(64, 217, 241, 0.12);--mec-fes-main-color-rgba-2: rgba(64, 217, 241, 0.23);--mec-fes-main-color-rgba-3: rgba(64, 217, 241, 0.03);--mec-fes-main-color-rgba-4: rgba(64, 217, 241, 0.3);--mec-fes-main-color-rgba-5: rgb(64 217 241 / 7%);--mec-fes-main-color-rgba-6: rgba(64, 217, 241, 0.2);--mec-fluent-main-color: #ade7ff;--mec-fluent-main-color-rgba-1: rgba(173, 231, 255, 0.3);--mec-fluent-main-color-rgba-2: rgba(173, 231, 255, 0.8);--mec-fluent-main-color-rgba-3: rgba(173, 231, 255, 0.1);--mec-fluent-main-color-rgba-4: rgba(173, 231, 255, 0.2);--mec-fluent-main-color-rgba-5: rgba(173, 231, 255, 0.7);--mec-fluent-main-color-rgba-6: rgba(173, 231, 255, 0.7);--mec-fluent-bold-color: #00acf8;--mec-fluent-bg-hover-color: #ebf9ff;--mec-fluent-bg-color: #f5f7f8;--mec-fluent-second-bg-color: #d6eef9;}.mec-wrap, .mec-wrap div:not([class^="elementor-"]), .lity-container, .mec-wrap h1, .mec-wrap h2, .mec-wrap h3, .mec-wrap h4, .mec-wrap h5, .mec-wrap h6, .entry-content .mec-wrap h1, .entry-content .mec-wrap h2, .entry-content .mec-wrap h3, .entry-content .mec-wrap h4, .entry-content .mec-wrap h5, .entry-content .mec-wrap h6, .mec-wrap .mec-totalcal-box input[type="submit"], .mec-wrap .mec-totalcal-box .mec-totalcal-view span, .mec-agenda-event-title a, .lity-content .mec-events-meta-group-booking select, .lity-content .mec-book-ticket-variation h5, .lity-content .mec-events-meta-group-booking input[type="number"], .lity-content .mec-events-meta-group-booking input[type="text"], .lity-content .mec-events-meta-group-booking input[type="email"],.mec-organizer-item a, .mec-single-event .mec-events-meta-group-booking ul.mec-book-tickets-container li.mec-book-ticket-container label{ font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;}.mec-event-content p, .mec-search-bar-result .mec-event-detail{ font-family: Roboto, sans-serif;} .mec-wrap .mec-totalcal-box input, .mec-wrap .mec-totalcal-box select, .mec-checkboxes-search .mec-searchbar-category-wrap, .mec-wrap .mec-totalcal-box .mec-totalcal-view span{ font-family: "Roboto", Helvetica, Arial, sans-serif; }.mec-event-grid-modern .event-grid-modern-head .mec-event-day, .mec-event-list-minimal .mec-time-details, .mec-event-list-minimal .mec-event-detail, .mec-event-list-modern .mec-event-detail, .mec-event-grid-minimal .mec-time-details, .mec-event-grid-minimal .mec-event-detail, .mec-event-grid-simple .mec-event-detail, .mec-event-cover-modern .mec-event-place, .mec-event-cover-clean .mec-event-place, .mec-calendar .mec-event-article .mec-localtime-details div, .mec-calendar .mec-event-article .mec-event-detail, .mec-calendar.mec-calendar-daily .mec-calendar-d-top h2, .mec-calendar.mec-calendar-daily .mec-calendar-d-top h3, .mec-toggle-item-col .mec-event-day, .mec-weather-summary-temp{ font-family: "Roboto", sans-serif; } .mec-fes-form, .mec-fes-list, .mec-fes-form input, .mec-event-date .mec-tooltip .box, .mec-event-status .mec-tooltip .box, .ui-datepicker.ui-widget, .mec-fes-form button[type="submit"].mec-fes-sub-button, .mec-wrap .mec-timeline-events-container p, .mec-wrap .mec-timeline-events-container h4, .mec-wrap .mec-timeline-events-container div, .mec-wrap .mec-timeline-events-container a, .mec-wrap .mec-timeline-events-container span{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }</style><style>.mec-event-list-minimal a.mec-detail-button {
+    background: #486d5d !important;
+    color: #ffffff !important;
+}
+
+
+.mec-booking-button a.mec-booking-button {
+    background: #486d5d !important;
+    color: #ffffff !important;
+}</style><title>Alpine Valley Michigan &#8211; Ski &amp; Snowboard</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Alpine Valley Michigan &raquo; Feed" href="https://skialpinevalley.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Alpine Valley Michigan &raquo; Comments Feed" href="https://skialpinevalley.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://skialpinevalley.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fskialpinevalley.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://skialpinevalley.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fskialpinevalley.com%2F&#038;format=xml" />
+<link rel="stylesheet" type="text/css" href="https://use.typekit.net/rqs6ysq.css"><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='mec-select2-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/select2/select2.min.css?ver=7.4.0' media='all' />
+<link rel='stylesheet' id='mec-font-icons-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/css/iconfonts.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='mec-frontend-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/css/frontend.min.css?ver=7.4.0' media='all' />
+<link rel='stylesheet' id='mec-tooltip-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltip.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='mec-tooltip-shadow-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltipster-sideTip-shadow.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='featherlight-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/featherlight/featherlight.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='mec-google-fonts-css' href='//fonts.googleapis.com/css?family=Montserrat:400,700|Roboto:100,300,400,700&#038;ver=7.1.5' media='all' />
+<link rel='stylesheet' id='mec-lity-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/lity/lity.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='mec-general-calendar-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/css/mec-general-calendar.css?ver=7.1.5' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='ski-area-snow-report-css' href='https://skialpinevalley.com/wp-content/plugins/ski-area-snow-report/public/css/ski-area-snow-report-public.css?ver=1.3.0' media='all' />
+<link rel='stylesheet' id='bootstrap-css' href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://skialpinevalley.com/wp-content/themes/hello-elementor/assets/css/theme.css?ver=3.4.5' media='all' />
+<link rel='stylesheet' id='hello-elementor-child-style-css' href='https://skialpinevalley.com/wp-content/themes/hello-elementor-child/style.css?ver=1.0.0' media='all' />
+<link rel='stylesheet' id='hello-elementor-css' href='https://skialpinevalley.com/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.4.5' media='all' />
+<link rel='stylesheet' id='hello-elementor-header-footer-css' href='https://skialpinevalley.com/wp-content/themes/hello-elementor/assets/css/header-footer.css?ver=3.4.5' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-5-css' href='https://skialpinevalley.com/wp-content/uploads/elementor/css/post-5.css?ver=1795809513' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-slideInRight-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/slideInRight.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-popup-css' href='https://skialpinevalley.com/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.57.0' media='all' />
+<link rel='stylesheet' id='elementor-post-2923-css' href='https://skialpinevalley.com/wp-content/uploads/elementor/css/post-2923.css?ver=1795809514' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-zoomIn-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/zoomIn.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-grow-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-grow.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='swiper-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css?ver=8.4.5' media='all' />
+<link rel='stylesheet' id='e-swiper-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-nested-carousel-css' href='https://skialpinevalley.com/wp-content/plugins/elementor-pro/assets/css/widget-nested-carousel.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInUp-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInLeft-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInLeft.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-fadeIn-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInRight-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInRight.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-social-icons-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-apple-webkit-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-2941-css' href='https://skialpinevalley.com/wp-content/uploads/elementor/css/post-2941.css?ver=1796137100' media='all' />
+<link rel='stylesheet' id='elementor-post-3683-css' href='https://skialpinevalley.com/wp-content/uploads/elementor/css/post-3683.css?ver=1796227808' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-roboto-css' href='https://skialpinevalley.com/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1742227748' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-robotoslab-css' href='https://skialpinevalley.com/wp-content/uploads/elementor/google-fonts/css/robotoslab.css?ver=1742227749' media='all' />
+<link rel='stylesheet' id='elementor-gf-montserrat-css' href='https://fonts.googleapis.com/css?family=Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=swap' media='all' />
+<link rel='stylesheet' id='elementor-icons-shared-0-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-solid-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-regular-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-brands-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css?ver=5.15.3' media='all' />
+<script id="jquery-core-js" src="https://skialpinevalley.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://skialpinevalley.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="mec-general-calendar-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/js/mec-general-calendar.js?ver=7.4.0"></script>
+<script id="mec-tooltip-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltip.js?ver=7.4.0"></script>
+<script id="mec-frontend-script-js-extra">
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"","ajax_url":"https://skialpinevalley.com/wp-admin/admin-ajax.php","fes_nonce":"0207a63514","fes_thankyou_page_time":"2000","fes_upload_nonce":"88cecd5dae","current_year":"2026","current_month":"12","datepicker_format":"yy-mm-dd&Y-m-d"};
+//# sourceURL=mec-frontend-script-js-extra
+</script>
+<script id="mec-frontend-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/js/frontend.js?ver=7.4.0"></script>
+<script id="mec-events-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/js/events.js?ver=7.4.0"></script>
+<script id="ski-area-snow-report-js" src="https://skialpinevalley.com/wp-content/plugins/ski-area-snow-report/public/js/ski-area-snow-report-public.js?ver=1.3.0"></script>
+<link rel="https://api.w.org/" href="https://skialpinevalley.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://skialpinevalley.com/wp-json/wp/v2/pages/2941" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://skialpinevalley.com/xmlrpc.php?rsd" />
+
+<link rel="canonical" href="https://skialpinevalley.com/" />
+<link rel='shortlink' href='https://skialpinevalley.com/' />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ2XCB8E1H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PQ2XCB8E1H');
+</script><meta name="generator" content="Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green-300x300.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green-300x300.png" />
+<meta name="msapplication-TileImage" content="https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green-300x300.png" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head>
+<body class="home wp-singular page-template page-template-elementor_canvas page page-id-2941 wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-elementor-child mec-theme-hello-elementor hello-elementor-default elementor-default elementor-template-canvas elementor-kit-5 elementor-page elementor-page-2941">
+			<div data-elementor-type="wp-page" data-elementor-id="2941" class="elementor elementor-2941" data-elementor-post-type="page">
+				<div class="elementor-element elementor-element-1dae3793 e-flex e-con-boxed e-con e-parent" data-id="1dae3793" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-7ff5fdc7 e-con-full e-flex e-con e-child" data-id="7ff5fdc7" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-bc33b5c elementor-view-framed elementor-shape-rounded elementor-widget elementor-widget-icon" data-id="bc33b5c" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjI5MjMiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D">
+			<i aria-hidden="true" class="fas fa-bars"></i>			</a>
+		</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-93f7fc9 e-con-full e-flex e-con e-child" data-id="93f7fc9" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-4f97ff18 elementor-widget elementor-widget-image" data-id="4f97ff18" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://skialpinevalley.com/">
+							<img fetchpriority="high" decoding="async" width="355" height="355" src="https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green.png" class="attachment-large size-large wp-image-3012" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green.png 355w, https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green-300x300.png 300w, https://skialpinevalley.com/wp-content/uploads/2025/12/AlpineValley_logo_circle_Green-150x150.png 150w" sizes="(max-width: 355px) 100vw, 355px" />								</a>
+															</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-1a9d513c e-con-full e-flex e-con e-child" data-id="1a9d513c" data-element_type="container" data-e-type="container">
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-33a148bd e-con-full e-flex e-con e-parent" data-id="33a148bd" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				</div>
+		<div class="elementor-element elementor-element-13079c1f e-con-full e-flex e-con e-parent" data-id="13079c1f" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+		<div class="elementor-element elementor-element-39094316 e-con-full e-flex e-con e-child" data-id="39094316" data-element_type="container" data-e-type="container">
+				</div>
+		<div class="elementor-element elementor-element-1eb5a611 e-con-full e-flex e-con e-child" data-id="1eb5a611" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-246c9e1c elementor-widget elementor-widget-html" data-id="246c9e1c" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<marquee style="color:#b67b44"><strong><h5>2026/27 Season Passes On Sale now.    
+
+ </h5></marquee>				</div>
+				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-399a9e43 e-flex e-con-boxed e-con e-parent" data-id="399a9e43" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-550b3e66 e-con-full e-flex e-con e-child" data-id="550b3e66" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;position&quot;:&quot;absolute&quot;}">
+				<div class="elementor-element elementor-element-602e0d28 elementor-align-start elementor-widget__width-initial elementor-absolute elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="602e0d28" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;}" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/snow-report/">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="far fa-snowflake"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/hours-of-oper">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="far fa-clock"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://reservations.skialpinevalley.com/">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-shopping-cart"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/event-calendar/">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-calendar-alt"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-722bc12e e-flex e-con-boxed elementor-invisible e-con e-parent" data-id="722bc12e" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-7fee0253 elementor-pagination-type-bullets elementor-pagination-position-outside elementor-widget elementor-widget-n-carousel" data-id="7fee0253" data-element_type="widget" data-e-type="widget" data-settings="{&quot;carousel_items&quot;:[{&quot;slide_title&quot;:&quot;Gift Cards&quot;,&quot;_id&quot;:&quot;39d2234&quot;},{&quot;slide_title&quot;:&quot;Cardboard Classic&quot;,&quot;_id&quot;:&quot;7f725d8&quot;},{&quot;slide_title&quot;:&quot;Racing&quot;,&quot;_id&quot;:&quot;593cab1&quot;},{&quot;slide_title&quot;:&quot;Breakfast with Santa&quot;,&quot;_id&quot;:&quot;9c5aabc&quot;},{&quot;slide_title&quot;:&quot;Quad Pass&quot;,&quot;_id&quot;:&quot;a820645&quot;}],&quot;slides_to_show&quot;:&quot;3&quot;,&quot;slides_to_show_tablet&quot;:&quot;2&quot;,&quot;slides_to_show_mobile&quot;:&quot;1&quot;,&quot;autoplay&quot;:&quot;yes&quot;,&quot;autoplay_speed&quot;:5000,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;speed&quot;:500,&quot;offset_sides&quot;:&quot;none&quot;,&quot;pagination&quot;:&quot;bullets&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="nested-carousel.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-carousel swiper" role="region" aria-roledescription="carousel" aria-label="Carousel" dir="ltr">
+			<div class="swiper-wrapper" aria-live="off">
+										<div class="swiper-slide" data-slide="1" role="group" aria-roledescription="slide" aria-label="1 of 5">
+							<div class="elementor-element elementor-element-3bc0109 e-flex e-con-boxed e-con e-child" data-id="3bc0109" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-a9284d3 elementor-widget elementor-widget-image" data-id="a9284d3" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="400" height="450" src="https://skialpinevalley.com/wp-content/uploads/2026/01/First-Tracks-2.png" class="attachment-medium_large size-medium_large wp-image-3226" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2026/01/First-Tracks-2.png 400w, https://skialpinevalley.com/wp-content/uploads/2026/01/First-Tracks-2-267x300.png 267w" sizes="(max-width: 400px) 100vw, 400px" />															</div>
+				</div>
+		<div class="elementor-element elementor-element-611e5c7 e-con-full e-flex e-con e-child" data-id="611e5c7" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-598ec0d elementor-widget elementor-widget-heading" data-id="598ec0d" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">First Tracks<br>Learn to ski/ride</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-39be72e elementor-widget elementor-widget-text-editor" data-id="39be72e" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p class="cvGsUA direction-ltr align-center para-style-body"><span class="a_GcMg font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none">1.5 Hour Lesson, </span><span class="a_GcMg font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none">Lift Ticket, Rental </span><span class="a_GcMg font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none">&amp; Helmet Included. </span><span class="a_GcMg font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none">Open to all ages. </span></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-7761d82 elementor-align-center elementor-widget elementor-widget-button" data-id="7761d82" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/lessons/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">BOOK NOW</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+								</div>
+											<div class="swiper-slide" data-slide="2" role="group" aria-roledescription="slide" aria-label="2 of 5">
+							<div class="elementor-element elementor-element-fbcf4a7 e-flex e-con-boxed e-con e-child" data-id="fbcf4a7" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;none&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-f6e0016 elementor-widget elementor-widget-image" data-id="f6e0016" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="400" height="450" src="https://skialpinevalley.com/wp-content/uploads/2026/10/Alpine-Valley-Classic.png" class="attachment-large size-large wp-image-3819" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2026/10/Alpine-Valley-Classic.png 400w, https://skialpinevalley.com/wp-content/uploads/2026/10/Alpine-Valley-Classic-267x300.png 267w" sizes="(max-width: 400px) 100vw, 400px" />															</div>
+				</div>
+		<div class="elementor-element elementor-element-b67abd7 e-con-full e-flex e-con e-child" data-id="b67abd7" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-df95253 elementor-widget elementor-widget-heading" data-id="df95253" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Cardboard <br>Classic 2027</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-a8c7e38 elementor-widget elementor-widget-text-editor" data-id="a8c7e38" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Want to sponsor the cardboard classic? Stop in our main office for details. </p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-143c78c elementor-align-center elementor-widget elementor-widget-button" data-id="143c78c" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/cardboard-classic-2024-photo-gallery/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">PHOTO GALLERY</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+								</div>
+											<div class="swiper-slide" data-slide="3" role="group" aria-roledescription="slide" aria-label="3 of 5">
+							<div class="elementor-element elementor-element-60a0b48 e-flex e-con-boxed e-con e-child" data-id="60a0b48" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;none&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-4b77f2a elementor-widget elementor-widget-image" data-id="4b77f2a" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" decoding="async" width="400" height="450" src="https://skialpinevalley.com/wp-content/uploads/2026/01/racing-home-page-.png" class="attachment-large size-large wp-image-3205" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2026/01/racing-home-page-.png 400w, https://skialpinevalley.com/wp-content/uploads/2026/01/racing-home-page--267x300.png 267w" sizes="(max-width: 400px) 100vw, 400px" />															</div>
+				</div>
+		<div class="elementor-element elementor-element-ed641f8 e-con-full e-flex e-con e-child" data-id="ed641f8" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-224ff30 elementor-widget elementor-widget-heading" data-id="224ff30" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Racing at<br>alpine valley</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-c609f21 elementor-widget elementor-widget-text-editor" data-id="c609f21" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p class="cvGsUA direction-ltr align-center para-style-body">Alpine + Boardercross racing at High School, Adult League, &amp; Club levels</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-40743b4 elementor-align-center elementor-widget elementor-widget-button" data-id="40743b4" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/racing/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">RACE INFO AND SCHEDULES</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+								</div>
+											<div class="swiper-slide" data-slide="4" role="group" aria-roledescription="slide" aria-label="4 of 5">
+							<div class="elementor-element elementor-element-6874621a e-flex e-con-boxed e-con e-child" data-id="6874621a" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;none&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-71f37a4f elementor-widget elementor-widget-image" data-id="71f37a4f" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" decoding="async" width="400" height="450" src="https://skialpinevalley.com/wp-content/uploads/2025/12/Lesson.jpg" class="attachment-large size-large wp-image-2977" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2025/12/Lesson.jpg 400w, https://skialpinevalley.com/wp-content/uploads/2025/12/Lesson-267x300.jpg 267w" sizes="(max-width: 400px) 100vw, 400px" />															</div>
+				</div>
+		<div class="elementor-element elementor-element-7c19f8c9 e-con-full e-flex e-con e-child" data-id="7c19f8c9" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-2d5d83ec elementor-widget elementor-widget-heading" data-id="2d5d83ec" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Lift <br>Tickets</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-7d3be947 elementor-widget elementor-widget-text-editor" data-id="7d3be947" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><strong>Lift Tickets and Rentals are sold in person at the Area, no online sales. </strong></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-3f1fe740 elementor-align-center elementor-widget elementor-widget-button" data-id="3f1fe740" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/lift-tickets/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">RATES</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+								</div>
+											<div class="swiper-slide" data-slide="5" role="group" aria-roledescription="slide" aria-label="5 of 5">
+							<div class="elementor-element elementor-element-38229176 e-flex e-con-boxed e-con e-child" data-id="38229176" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-25e1ee34 elementor-widget elementor-widget-image" data-id="25e1ee34" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" decoding="async" width="400" height="450" src="https://skialpinevalley.com/wp-content/uploads/2025/12/Passes.jpg" class="attachment-large size-large wp-image-2973" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2025/12/Passes.jpg 400w, https://skialpinevalley.com/wp-content/uploads/2025/12/Passes-267x300.jpg 267w" sizes="(max-width: 400px) 100vw, 400px" />															</div>
+				</div>
+		<div class="elementor-element elementor-element-70f49c62 e-con-full e-flex e-con e-child" data-id="70f49c62" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-2403e77f elementor-widget elementor-widget-heading" data-id="2403e77f" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">26/27 Season<br>PASS</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-491c1eb5 elementor-widget elementor-widget-text-editor" data-id="491c1eb5" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Don’t wait!  <strong data-start="204" data-end="269">Pass prices increase every month — grab yours today and save!</strong></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-5abe5d79 elementor-align-center elementor-widget elementor-widget-button" data-id="5abe5d79" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/season-passes/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">BUY NOW</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+								</div>
+								</div>
+		</div>
+					<div class="swiper-pagination"></div>
+						</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-569a52a2 e-flex e-con-boxed e-con e-parent" data-id="569a52a2" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-f39305e e-con-full e-transform e-flex elementor-invisible e-con e-child" data-id="f39305e" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInLeft&quot;,&quot;_transform_scale_effect_hover&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1.0500000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_hover_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_hover_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}">
+				<div class="elementor-element elementor-element-30aa4a40 elementor-align-center elementor-widget elementor-widget-button" data-id="30aa4a40" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/lift-tickets/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">LIFT TICKETS</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-683f153d e-con-full e-transform e-flex elementor-invisible e-con e-child" data-id="683f153d" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeIn&quot;,&quot;_transform_scale_effect_hover&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1.0500000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_hover_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_hover_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}">
+				<div class="elementor-element elementor-element-4be40625 elementor-align-center elementor-widget elementor-widget-button" data-id="4be40625" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/lessons/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">TAKE A LESSON</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-41285995 e-con-full e-transform e-flex elementor-invisible e-con e-child" data-id="41285995" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInRight&quot;,&quot;_transform_scale_effect_hover&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1.0500000000000000444089209850062616169452667236328125,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_hover_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_scale_effect_hover_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}">
+				<div class="elementor-element elementor-element-16995706 elementor-align-center elementor-widget elementor-widget-button" data-id="16995706" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://skialpinevalley.com/group-rates/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">BRING A GROUP</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-5c99488 e-flex e-con-boxed e-con e-parent" data-id="5c99488" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-4765bc0 elementor-widget elementor-widget-heading" data-id="4765bc0" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">UPCOMING EVENTS</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-15c4b9c elementor-widget elementor-widget-shortcode" data-id="15c4b9c" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode"><div class="mec-wrap mec-skin-carousel-container  " id="mec_skin_3100">
+        <div class="mec-skin-carousel-events-container" id="mec_skin_events_3100">
+        No event found!    </div>
+        </div></div>
+						</div>
+				</div>
+					</div>
+				</div>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-5afa854 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="5afa854" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-e3b8f04" data-id="e3b8f04" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-ac30a42 elementor-widget elementor-widget-heading" data-id="ac30a42" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">THE MOUNTAIN MINUTE</h2>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-59f66c2" data-id="59f66c2" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-261c91a elementor-widget elementor-widget-button" data-id="261c91a" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://skialpinevalley.com/email-sign-up/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">SIGN UP</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-8c14c63 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="8c14c63" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-c940891" data-id="c940891" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-4cf0961 elementor-widget elementor-widget-image" data-id="4cf0961" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://skialpinevalley.com/">
+							<img loading="lazy" decoding="async" width="400" height="245" src="https://skialpinevalley.com/wp-content/uploads/2023/07/AV_logo_white.png" class="attachment-large size-large wp-image-673" alt="" srcset="https://skialpinevalley.com/wp-content/uploads/2023/07/AV_logo_white.png 400w, https://skialpinevalley.com/wp-content/uploads/2023/07/AV_logo_white-300x184.png 300w" sizes="(max-width: 400px) 100vw, 400px" />								</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-68fe11d" data-id="68fe11d" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-9ef9957 elementor-widget elementor-widget-heading" data-id="9ef9957" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">CONTACT</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-5e2c235 elementor-widget elementor-widget-text-editor" data-id="5e2c235" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>6775 Highland Road <br />White Lake, MI 48383</p><p>Ph: 248-887-2180</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-ff9a987" data-id="ff9a987" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f6af18a elementor-widget elementor-widget-heading" data-id="f6af18a" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Quick Links</h2>				</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-e1b347d elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="e1b347d" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-40fa3ea" data-id="40fa3ea" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-03d9f54 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="03d9f54" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/contact/">
+
+											<span class="elementor-icon-list-text">Contact</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/snow-report/">
+
+											<span class="elementor-icon-list-text">Snow Report</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/lift-tickets/">
+
+											<span class="elementor-icon-list-text">Lift Tickets</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-149d535" data-id="149d535" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-c09cf65 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="c09cf65" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/gift-cards/">
+
+											<span class="elementor-icon-list-text">Gift Cards</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/season-passes/">
+
+											<span class="elementor-icon-list-text">Season Passes</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-e5539a6" data-id="e5539a6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b343a52 elementor-widget elementor-widget-heading" data-id="b343a52" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">FOLLOW US</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-12b8f48 e-grid-align-left e-grid-align-mobile-center elementor-shape-rounded elementor-grid-0 elementor-widget elementor-widget-social-icons" data-id="12b8f48" data-element_type="widget" data-e-type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook elementor-repeater-item-6431af8" href="https://www.facebook.com/SkiAlpineValley" target="_blank">
+						<span class="elementor-screen-only">Facebook</span>
+						<i aria-hidden="true" class="fab fa-facebook"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-1ff7291" href="https://www.instagram.com/alpinevalleyskiarea/" target="_blank">
+						<span class="elementor-screen-only">Instagram</span>
+						<i aria-hidden="true" class="fab fa-instagram"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-youtube elementor-repeater-item-68528cc" href="http://UCPISKHWsX92pUvLbhi04EPQ" target="_blank">
+						<span class="elementor-screen-only">Youtube</span>
+						<i aria-hidden="true" class="fab fa-youtube"></i>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-2df8904 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2df8904" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-98dab0f" data-id="98dab0f" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-ed3024b elementor-widget elementor-widget-text-editor" data-id="ed3024b" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>© 2026 Alpine Valley, All Rights Reserved. All Rights Reserved</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-8b554ff" data-id="8b554ff" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f1e7192 elementor-icon-list--layout-inline elementor-align-end elementor-mobile-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f1e7192" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://skialpinevalley.com/website-accessibility-policy/">
+
+											<span class="elementor-icon-list-text">Website Accessibility</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://skialpinevalley.com/privacy-policy-2/">
+
+											<span class="elementor-icon-list-text">Privacy Policy</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://skialpinevalley.com/contact/">
+
+											<span class="elementor-icon-list-text">Contact</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://epopstudio.com/" target="_blank">
+
+											<span class="elementor-icon-list-text">Site Credit</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hello-elementor-child/*","/wp-content/themes/hello-elementor/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<div data-elementor-type="popup" data-elementor-id="2923" class="elementor elementor-2923 elementor-location-popup" data-elementor-settings="{&quot;entrance_animation&quot;:&quot;fadeInDown&quot;,&quot;exit_animation&quot;:&quot;fadeInDown&quot;,&quot;entrance_animation_duration&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1.1999999999999999555910790149937383830547332763671875,&quot;sizes&quot;:[]},&quot;a11y_navigation&quot;:&quot;yes&quot;,&quot;timing&quot;:[]}" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-789f997b e-flex e-con-boxed e-con e-parent" data-id="789f997b" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-149ec0fb e-con-full e-flex e-con e-child" data-id="149ec0fb" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-5c7bfb39 elementor-widget elementor-widget-n-accordion" data-id="5c7bfb39" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-1550" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-1550" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> THE MOUNTAIN </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-1550" class="elementor-element elementor-element-f0039b3 e-con-full e-flex e-con e-child" data-id="f0039b3" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-62bb4e2f elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="62bb4e2f" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/snow-report/">
+
+											<span class="elementor-icon-list-text">SNOW REPORT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/live-cam/">
+
+											<span class="elementor-icon-list-text">LIVE CAM</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/trail-map/">
+
+											<span class="elementor-icon-list-text">TRAIL MAP</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/terrain-parks/">
+
+											<span class="elementor-icon-list-text">TERRAIN PARKS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/hours-of-operation/">
+
+											<span class="elementor-icon-list-text">HOURS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-79eee033 e-con-full e-flex e-con e-child" data-id="79eee033" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-67e4a225 elementor-widget elementor-widget-n-accordion" data-id="67e4a225" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-1740" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-1740" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> TICKETS &amp; PASSES </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-1740" class="elementor-element elementor-element-6372d2fb e-con-full e-flex e-con e-child" data-id="6372d2fb" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-3ba91418 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="3ba91418" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/lift-tickets/">
+
+											<span class="elementor-icon-list-text">LIFT TICKETS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/season-passes/">
+
+											<span class="elementor-icon-list-text">SEASON PASSES</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/rentals/">
+
+											<span class="elementor-icon-list-text">RENTALS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/lessons/">
+
+											<span class="elementor-icon-list-text">LESSONS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/racing/">
+
+											<span class="elementor-icon-list-text">RACING</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/group-rates/">
+
+											<span class="elementor-icon-list-text">GROUP RATES</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/gift-cards/">
+
+											<span class="elementor-icon-list-text">GIFT CARDS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-6b57c972 e-con-full e-flex e-con e-child" data-id="6b57c972" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-200d65a elementor-widget elementor-widget-n-accordion" data-id="200d65a" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-3360" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-3360" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> NEWS &amp; EVENTS </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-3360" class="elementor-element elementor-element-77fe5ccf e-con-full e-flex e-con e-child" data-id="77fe5ccf" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-41a2cc1e elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="41a2cc1e" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/event-calendar/">
+
+											<span class="elementor-icon-list-text">EVENT CALENDAR</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/employment/">
+
+											<span class="elementor-icon-list-text">EMPLOYMENT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/contact/">
+
+											<span class="elementor-icon-list-text">CONTACT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://skialpinevalley.com/directions">
+
+											<span class="elementor-icon-list-text">DIRECTIONS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+				<div data-elementor-type="popup" data-elementor-id="3683" class="elementor elementor-3683 elementor-location-popup" data-elementor-settings="{&quot;entrance_animation&quot;:&quot;slideInRight&quot;,&quot;exit_animation&quot;:&quot;slideInRight&quot;,&quot;entrance_animation_duration&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;1&quot;,&quot;sizes&quot;:[]},&quot;a11y_navigation&quot;:&quot;yes&quot;,&quot;triggers&quot;:{&quot;page_load&quot;:&quot;yes&quot;,&quot;page_load_delay&quot;:0},&quot;timing&quot;:{&quot;sources_sources&quot;:[&quot;search&quot;,&quot;external&quot;],&quot;sources&quot;:&quot;yes&quot;,&quot;browsers&quot;:&quot;yes&quot;,&quot;browsers_browsers&quot;:&quot;all&quot;}}" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-3bec5dd3 e-flex e-con-boxed e-con e-parent" data-id="3bec5dd3" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-3f8e7103 e-con-full e-flex e-con e-child" data-id="3f8e7103" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-202b26a3 elementor-widget elementor-widget-heading" data-id="202b26a3" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default"><br>26/27 Season passes<br>on sale now </h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-17dc13ed elementor-widget elementor-widget-text-editor" data-id="17dc13ed" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>*Office Open for pass pick pick up</p><h6>*11/30 Monday 10AM-3PM</h6><p>*12/01 Tuesday 10AM-3PM</p><p>*12/02 Wednesday 10AM-3PM</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-4cd34da elementor-align-center elementor-widget elementor-widget-button" data-id="4cd34da" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://skialpinevalley.com/season-passes/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Buy Online Click Here</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-5943d9d e-con-full elementor-hidden-mobile e-flex e-con e-child" data-id="5943d9d" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				</div>
+					</div>
+				</div>
+				</div>
+					<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<link rel='stylesheet' id='mec-owl-carousel-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/owl-carousel/owl.carousel.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='mec-owl-carousel-theme-style-css' href='https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/owl-carousel/owl.theme.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='widget-nested-accordion-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/css/widget-nested-accordion.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInDown-css' href='https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInDown.min.css?ver=4.4.2' media='all' />
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://skialpinevalley.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js" src="https://skialpinevalley.com/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js-after">
+jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":0,"isRTL":false});});
+//# sourceURL=jquery-ui-datepicker-js-after
+</script>
+<script id="mec-typekit-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/js/jquery.typewatch.js?ver=7.4.0"></script>
+<script id="featherlight-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/featherlight/featherlight.js?ver=7.4.0"></script>
+<script id="mec-select2-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/select2/select2.full.min.js?ver=7.4.0"></script>
+<script id="mec-lity-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/lity/lity.min.js?ver=7.4.0"></script>
+<script id="mec-colorbrightness-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/colorbrightness/colorbrightness.min.js?ver=7.4.0"></script>
+<script id="mec-owl-carousel-script-js" src="https://skialpinevalley.com/wp-content/plugins/modern-events-calendar/assets/packages/owl-carousel/owl.carousel.min.js?ver=7.4.0"></script>
+<script id="boot1-js" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js?ver=7.1.5"></script>
+<script id="hello-theme-frontend-js" src="https://skialpinevalley.com/wp-content/themes/hello-elementor/assets/js/hello-frontend.js?ver=3.4.5"></script>
+<script id="elementor-webpack-runtime-js" src="https://skialpinevalley.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-modules-js" src="https://skialpinevalley.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true,"mega-menu":true},"urls":{"assets":"https:\/\/skialpinevalley.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/skialpinevalley.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/skialpinevalley.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"e722ca98e8","atomicFormsSendForm":"14764d02da"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":2941,"title":"Alpine%20Valley%20Michigan%20%E2%80%93%20Ski%20%26%20Snowboard","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://skialpinevalley.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="swiper-js" src="https://skialpinevalley.com/wp-content/plugins/elementor/assets/lib/swiper/v8/swiper.min.js?ver=8.4.5"></script>
+<script id="wp-hooks-js" src="https://skialpinevalley.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://skialpinevalley.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/skialpinevalley.com\/wp-admin\/admin-ajax.php","nonce":"42b2945398","urls":{"assets":"https:\/\/skialpinevalley.com\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/skialpinevalley.com\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":true},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/skialpinevalley.com\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://skialpinevalley.com/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="pro-elements-handlers-js" src="https://skialpinevalley.com/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://skialpinevalley.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://skialpinevalley.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+<script>
+jQuery(document).ready(function()
+{
+    jQuery("#mec_skin_3100").mecCarouselView(
+    {
+        id: "3100",
+        start_date: "2026-12-02",
+        items: "3",
+        items_tablet: "2",
+        items_mobile: "1",
+        autoplay_status: "1",
+        autoplay: "1000",
+        loop: false,
+        style: "type1",
+        atts: "atts%5Blabel%5D=&atts%5Bcategory%5D=&atts%5Blocation%5D=&atts%5Borganizer%5D=&atts%5Btag%5D=&atts%5Bauthor%5D=&atts%5Bskin%5D=carousel&atts%5Bsk-options%5D%5Blist%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Blist%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Blist%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Blist%5D%5Bend_date_type%5D=date&atts%5Bsk-options%5D%5Blist%5D%5Bmaximum_date_range%5D=&atts%5Bsk-options%5D%5Blist%5D%5Border_method%5D=ASC&atts%5Bsk-options%5D%5Blist%5D%5Bclassic_date_format1%5D=M+d+Y&atts%5Bsk-options%5D%5Blist%5D%5Bminimal_date_format1%5D=d&atts%5Bsk-options%5D%5Blist%5D%5Bminimal_date_format2%5D=M&atts%5Bsk-options%5D%5Blist%5D%5Bminimal_date_format3%5D=l&atts%5Bsk-options%5D%5Blist%5D%5Bmodern_date_format1%5D=d&atts%5Bsk-options%5D%5Blist%5D%5Bmodern_date_format2%5D=F&atts%5Bsk-options%5D%5Blist%5D%5Bmodern_date_format3%5D=l&atts%5Bsk-options%5D%5Blist%5D%5Bstandard_date_format1%5D=d+M&atts%5Bsk-options%5D%5Blist%5D%5Baccordion_date_format1%5D=d&atts%5Bsk-options%5D%5Blist%5D%5Baccordion_date_format2%5D=F&atts%5Bsk-options%5D%5Blist%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Blist%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Binclude_events_times%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bpagination%5D=loadmore&atts%5Bsk-options%5D%5Blist%5D%5Bmonth_divider%5D=1&atts%5Bsk-options%5D%5Blist%5D%5Bdisplay_price%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bmap_on_top%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bset_geolocation%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bset_geolocation_focus%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bstatus_bar%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Btoggle_month_divider%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Blist%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bgrid%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bgrid%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bgrid%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bgrid%5D%5Bend_date_type%5D=date&atts%5Bsk-options%5D%5Bgrid%5D%5Bmaximum_date_range%5D=&atts%5Bsk-options%5D%5Bgrid%5D%5Border_method%5D=ASC&atts%5Bsk-options%5D%5Bgrid%5D%5Bclassic_date_format1%5D=d+F+Y&atts%5Bsk-options%5D%5Bgrid%5D%5Bclean_date_format1%5D=d&atts%5Bsk-options%5D%5Bgrid%5D%5Bclean_date_format2%5D=F&atts%5Bsk-options%5D%5Bgrid%5D%5Bminimal_date_format1%5D=d&atts%5Bsk-options%5D%5Bgrid%5D%5Bminimal_date_format2%5D=M&atts%5Bsk-options%5D%5Bgrid%5D%5Bmodern_date_format1%5D=d&atts%5Bsk-options%5D%5Bgrid%5D%5Bmodern_date_format2%5D=F&atts%5Bsk-options%5D%5Bgrid%5D%5Bmodern_date_format3%5D=l&atts%5Bsk-options%5D%5Bgrid%5D%5Bsimple_date_format1%5D=M+d+Y&atts%5Bsk-options%5D%5Bgrid%5D%5Bcolorful_date_format1%5D=d&atts%5Bsk-options%5D%5Bgrid%5D%5Bcolorful_date_format2%5D=F&atts%5Bsk-options%5D%5Bgrid%5D%5Bcolorful_date_format3%5D=l&atts%5Bsk-options%5D%5Bgrid%5D%5Bnovel_date_format1%5D=d+F+Y&atts%5Bsk-options%5D%5Bgrid%5D%5Bcount%5D=1&atts%5Bsk-options%5D%5Bgrid%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bgrid%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Binclude_events_times%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bpagination%5D=loadmore&atts%5Bsk-options%5D%5Bgrid%5D%5Bdisplay_price%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bmap_on_top%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bset_geolocation%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bset_geolocation_focus%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bgrid%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bagenda%5D%5Bstyle%5D=clean&atts%5Bsk-options%5D%5Bagenda%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bagenda%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bagenda%5D%5Bend_date_type%5D=date&atts%5Bsk-options%5D%5Bagenda%5D%5Bmaximum_date_range%5D=&atts%5Bsk-options%5D%5Bagenda%5D%5Border_method%5D=ASC&atts%5Bsk-options%5D%5Bagenda%5D%5Bclean_date_format1%5D=l&atts%5Bsk-options%5D%5Bagenda%5D%5Bclean_date_format2%5D=F+j&atts%5Bsk-options%5D%5Bagenda%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bagenda%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bagenda%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bagenda%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bagenda%5D%5Bpagination%5D=loadmore&atts%5Bsk-options%5D%5Bagenda%5D%5Bmonth_divider%5D=0&atts%5Bsk-options%5D%5Bagenda%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bagenda%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bagenda%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdefault_view%5D=list&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bmonthly_style%5D=clean&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Blist%5D=1&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdate_format_list%5D=d+M&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bend_date_type_list%5D=date&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bmaximum_date_range_list%5D=&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Border_method_list%5D=ASC&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bgrid%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bend_date_type_grid%5D=date&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bmaximum_date_range_grid%5D=&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Border_method_grid%5D=ASC&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Btile%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Byearly%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdate_format_yearly_1%5D=l&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdate_format_yearly_2%5D=F+j&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bmonthly%5D=1&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bactivate_first_date%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bactivate_current_day%5D=1&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdisplay_all%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bweekly%5D=1&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdaily%5D=1&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdisplay_price%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bfull_calendar%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bstyle%5D=modern&atts%5Bsk-options%5D%5Byearly_view%5D%5Bstart_date_type%5D=start_current_year&atts%5Bsk-options%5D%5Byearly_view%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmodern_date_format1%5D=l&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmodern_date_format2%5D=F+j&atts%5Bsk-options%5D%5Byearly_view%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B1%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B2%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B3%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B4%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B5%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B6%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B7%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B8%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B9%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B10%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B11%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bmonths%5D%5B12%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Byearly_view%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Byearly_view%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Byearly_view%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Byearly_view%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Byearly_view%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Byearly_view%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bstart_date_type%5D=start_current_month&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bactivate_first_date%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bactivate_current_day%5D=1&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bdisplay_all%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bdetailed_time%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bmonthly_view%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bmap%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bmap%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bmap%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bmap%5D%5Blimit%5D=200&atts%5Bsk-options%5D%5Bmap%5D%5Bgeolocation%5D=0&atts%5Bsk-options%5D%5Bmap%5D%5Bgeolocation_focus%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bdaily_view%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bdaily_view%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bdetailed_time%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bdaily_view%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bstart_date_type%5D=start_current_week&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bweekly_view%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bweekly_view%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bdetailed_time%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bweekly_view%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Btimetable%5D%5Bstyle%5D=modern&atts%5Bsk-options%5D%5Btimetable%5D%5Bstart_date_type%5D=start_current_week&atts%5Bsk-options%5D%5Btimetable%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Btimetable%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Btimetable%5D%5Bnumber_of_days_modern%5D=7&atts%5Bsk-options%5D%5Btimetable%5D%5Bnumber_of_days%5D=5&atts%5Bsk-options%5D%5Btimetable%5D%5Bweek_start%5D=-1&atts%5Bsk-options%5D%5Btimetable%5D%5Bstart_time%5D=1&atts%5Bsk-options%5D%5Btimetable%5D%5Bend_time%5D=13&atts%5Bsk-options%5D%5Btimetable%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Btimetable%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Btimetable%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Btimetable%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Btimetable%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Btimetable%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Btimetable%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bmasonry%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bmasonry%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bmasonry%5D%5Bend_date_type%5D=date&atts%5Bsk-options%5D%5Bmasonry%5D%5Bmaximum_date_range%5D=&atts%5Bsk-options%5D%5Bmasonry%5D%5Border_method%5D=ASC&atts%5Bsk-options%5D%5Bmasonry%5D%5Bdate_format1%5D=j&atts%5Bsk-options%5D%5Bmasonry%5D%5Bdate_format2%5D=F&atts%5Bsk-options%5D%5Bmasonry%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bmasonry%5D%5Bfilter_by%5D=&atts%5Bsk-options%5D%5Bmasonry%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bfit_to_row%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bmasonry_like_grid%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bpagination%5D=loadmore&atts%5Bsk-options%5D%5Bmasonry%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bmasonry%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bcover%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bcover%5D%5Bdate_format_clean1%5D=d&atts%5Bsk-options%5D%5Bcover%5D%5Bdate_format_clean2%5D=M&atts%5Bsk-options%5D%5Bcover%5D%5Bdate_format_clean3%5D=Y&atts%5Bsk-options%5D%5Bcover%5D%5Bdate_format_classic1%5D=F+d&atts%5Bsk-options%5D%5Bcover%5D%5Bdate_format_classic2%5D=l&atts%5Bsk-options%5D%5Bcover%5D%5Bdate_format_modern1%5D=l%2C+F+d+Y&atts%5Bsk-options%5D%5Bcover%5D%5Bevent_id%5D=3024&atts%5Bsk-options%5D%5Bcover%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bcover%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bcover%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bcountdown%5D%5Bstyle%5D=style1&atts%5Bsk-options%5D%5Bcountdown%5D%5Bdate_format_style11%5D=j+F+Y&atts%5Bsk-options%5D%5Bcountdown%5D%5Bdate_format_style21%5D=j+F+Y&atts%5Bsk-options%5D%5Bcountdown%5D%5Bdate_format_style31%5D=j&atts%5Bsk-options%5D%5Bcountdown%5D%5Bdate_format_style32%5D=F&atts%5Bsk-options%5D%5Bcountdown%5D%5Bdate_format_style33%5D=Y&atts%5Bsk-options%5D%5Bcountdown%5D%5Bevent_id%5D=-1&atts%5Bsk-options%5D%5Bcountdown%5D%5Bbg_color%5D=%23437df9&atts%5Bsk-options%5D%5Bcountdown%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bcountdown%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bcountdown%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Bstyle%5D=classic&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Bdate_format1%5D=j&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Bdate_format2%5D=F&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Bevent_id%5D=-1&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bavailable_spot%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bcarousel%5D%5Bstyle%5D=type1&atts%5Bsk-options%5D%5Bcarousel%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bcarousel%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bcarousel%5D%5Btype1_date_format1%5D=d&atts%5Bsk-options%5D%5Bcarousel%5D%5Btype1_date_format2%5D=F&atts%5Bsk-options%5D%5Bcarousel%5D%5Btype1_date_format3%5D=Y&atts%5Bsk-options%5D%5Bcarousel%5D%5Btype2_date_format1%5D=M+d%2C+Y&atts%5Bsk-options%5D%5Bcarousel%5D%5Btype3_date_format1%5D=M+d%2C+Y&atts%5Bsk-options%5D%5Bcarousel%5D%5Bcount%5D=3&atts%5Bsk-options%5D%5Bcarousel%5D%5Bcount_tablet%5D=2&atts%5Bsk-options%5D%5Bcarousel%5D%5Bcount_mobile%5D=1&atts%5Bsk-options%5D%5Bcarousel%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bcarousel%5D%5Bautoplay_status%5D=1&atts%5Bsk-options%5D%5Bcarousel%5D%5Bautoplay%5D=1000&atts%5Bsk-options%5D%5Bcarousel%5D%5Bloop_status%5D=1&atts%5Bsk-options%5D%5Bcarousel%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Bcarousel%5D%5Barchive_link%5D=&atts%5Bsk-options%5D%5Bcarousel%5D%5Bhead_text%5D=&atts%5Bsk-options%5D%5Bcarousel%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bcarousel%5D%5Binclude_events_times%5D=0&atts%5Bsk-options%5D%5Bcarousel%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bcarousel%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bcarousel%5D%5Bsed_method%5D=new&atts%5Bsk-options%5D%5Bcarousel%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bslider%5D%5Bstyle%5D=t1&atts%5Bsk-options%5D%5Bslider%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Bslider%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bslider%5D%5Btype1_date_format1%5D=d&atts%5Bsk-options%5D%5Bslider%5D%5Btype1_date_format2%5D=F&atts%5Bsk-options%5D%5Bslider%5D%5Btype1_date_format3%5D=l&atts%5Bsk-options%5D%5Bslider%5D%5Btype2_date_format1%5D=d&atts%5Bsk-options%5D%5Bslider%5D%5Btype2_date_format2%5D=F&atts%5Bsk-options%5D%5Bslider%5D%5Btype2_date_format3%5D=l&atts%5Bsk-options%5D%5Bslider%5D%5Btype3_date_format1%5D=d&atts%5Bsk-options%5D%5Bslider%5D%5Btype3_date_format2%5D=F&atts%5Bsk-options%5D%5Bslider%5D%5Btype3_date_format3%5D=l&atts%5Bsk-options%5D%5Bslider%5D%5Btype4_date_format1%5D=d&atts%5Bsk-options%5D%5Bslider%5D%5Btype4_date_format2%5D=F&atts%5Bsk-options%5D%5Bslider%5D%5Btype4_date_format3%5D=l&atts%5Bsk-options%5D%5Bslider%5D%5Btype5_date_format1%5D=d&atts%5Bsk-options%5D%5Bslider%5D%5Btype5_date_format2%5D=F&atts%5Bsk-options%5D%5Bslider%5D%5Btype5_date_format3%5D=l&atts%5Bsk-options%5D%5Bslider%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Bslider%5D%5Bautoplay%5D=&atts%5Bsk-options%5D%5Bslider%5D%5Btransition_time%5D=250&atts%5Bsk-options%5D%5Bslider%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bslider%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bslider%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bslider%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bstart_date_type%5D=today&atts%5Bsk-options%5D%5Btimeline%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Btimeline%5D%5Bend_date_type%5D=date&atts%5Bsk-options%5D%5Btimeline%5D%5Bmaximum_date_range%5D=&atts%5Bsk-options%5D%5Btimeline%5D%5Border_method%5D=ASC&atts%5Bsk-options%5D%5Btimeline%5D%5Bclassic_date_format1%5D=d+F+Y&atts%5Bsk-options%5D%5Btimeline%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Btimeline%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bpagination%5D=loadmore&atts%5Bsk-options%5D%5Btimeline%5D%5Bmonth_divider%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Btimeline%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Btile%5D%5Bstart_date_type%5D=start_current_month&atts%5Bsk-options%5D%5Btile%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Btile%5D%5Bclean_date_format1%5D=j&atts%5Bsk-options%5D%5Btile%5D%5Bclean_date_format2%5D=M&atts%5Bsk-options%5D%5Btile%5D%5Bcount%5D=4&atts%5Bsk-options%5D%5Btile%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bdisplay_categories%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bdisplay_organizer%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bnext_previous_button%5D=1&atts%5Bsk-options%5D%5Btile%5D%5Blimit%5D=&atts%5Bsk-options%5D%5Btile%5D%5Bpagination%5D=loadmore&atts%5Bsk-options%5D%5Btile%5D%5Bcustom_data%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Btile%5D%5Bimage_popup%5D=1&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Bstart_date_type%5D=start_current_month&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Bstart_date%5D=&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Bmore_event%5D=&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Binclude_local_time%5D=0&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Bdisplay_label%5D=0&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Breason_for_cancellation%5D=0&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Bsed_method%5D=0&atts%5Bsk-options%5D%5Bgeneral_calendar%5D%5Bimage_popup%5D=1&atts%5Bsf-options%5D%5Blist%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Blist%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Blist%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bgrid%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bgrid%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgrid%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bagenda%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bagenda%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bagenda%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bfull_calendar%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmonthly_view%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Byearly_view%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Byearly_view%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Byearly_view%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bmap%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bmap%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bmap%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bdaily_view%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bdaily_view%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bdaily_view%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bweekly_view%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bweekly_view%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bweekly_view%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Btimetable%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Btimetable%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btimetable%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Btile%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Btile%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Btime_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Btile%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Bcategory%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Blocation%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Borganizer%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Bspeaker%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Btag%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Blabel%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Baddress_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Baddress_search%5D%5Bplaceholder%5D=&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Bevent_cost%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Bmonth_filter%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Btext_search%5D%5Btype%5D=0&atts%5Bsf-options%5D%5Bgeneral_calendar%5D%5Btext_search%5D%5Bplaceholder%5D=&atts%5Bsf_status%5D=0&atts%5Bsf_display_label%5D=0&atts%5Bshow_past_events%5D=0&atts%5Bshow_only_past_events%5D=0&atts%5Bshow_only_ongoing_events%5D=0&atts%5B_edit_lock%5D=1767017397%3A1&atts%5B_edit_last%5D=1&atts%5Bex_category%5D=&atts%5Bex_location%5D=&atts%5Bex_organizer%5D=&atts%5Bsponsor%5D=&atts%5Bmec_icons%5D%5Blocation-pin%5D=&atts%5Bmec_icons%5D%5Bmap-marker%5D=&atts%5Bmec_icons%5D%5Bfolder%5D=&atts%5Bmec_icons%5D%5Bcalendar%5D=&atts%5Bmec_icons%5D%5Bclock%5D=&atts%5Bmec_icons%5D%5Bclock-o%5D=&atts%5Bmec_icons%5D%5Bwallet%5D=&atts%5Bmec_icons%5D%5Buser%5D=&atts%5Bmec_icons%5D%5Bmagnifier%5D=&atts%5Bmec_icons%5D%5Bcredit-card%5D=&atts%5Bmec_icons%5D%5Bmap%5D=&atts%5Bmec_icons%5D%5Bpin%5D=&atts%5Bmec_icons%5D%5Btag%5D=&atts%5Bmec_icons%5D%5Bmicrophone%5D=&atts%5Bsf_reset_button%5D=0&atts%5Bsf_refine%5D=0&atts%5Bshow_only_one_occurrence%5D=0&atts%5Bshow_ongoing_events%5D=0&atts%5Bicons%5D%5Blocation-pin%5D=&atts%5Bicons%5D%5Bmap-marker%5D=&atts%5Bicons%5D%5Bfolder%5D=&atts%5Bicons%5D%5Bcalendar%5D=&atts%5Bicons%5D%5Bclock%5D=&atts%5Bicons%5D%5Bclock-o%5D=&atts%5Bicons%5D%5Bwallet%5D=&atts%5Bicons%5D%5Buser%5D=&atts%5Bicons%5D%5Bmagnifier%5D=&atts%5Bicons%5D%5Bcredit-card%5D=&atts%5Bicons%5D%5Bmap%5D=&atts%5Bicons%5D%5Bpin%5D=&atts%5Bicons%5D%5Btag%5D=&atts%5Bicons%5D%5Bmicrophone%5D=&atts%5Bid%5D=3100",
+        ajax_url: "https://skialpinevalley.com/wp-admin/admin-ajax.php",
+        sed_method: "0",
+        image_popup: "1",
+    });
+});
+</script>
+	</body>
+</html>

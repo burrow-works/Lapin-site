@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+<meta charset="UTF-8">
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="profile" href="http://gmpg.org/xfn/11">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script src="/wp-content/themes/skidiscovery_theme/js/qtt-ppck-core.php" defer></script>
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Discovery Ski Area - Philipsburg, Montana</title>
+	<meta name="description" content="Discovery Ski Area is an alpine ski area near the old mining town of Philipsburg, Montana." />
+	<link rel="canonical" href="https://www.skidiscovery.com/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Discovery Ski Area - Philipsburg, Montana" />
+	<meta property="og:description" content="Discovery Ski Area is an alpine ski area near the old mining town of Philipsburg, Montana." />
+	<meta property="og:url" content="https://www.skidiscovery.com/" />
+	<meta property="og:site_name" content="Discovery Ski Area" />
+	<meta property="article:publisher" content="http://www.facebook.com/SkiDiscovery/" />
+	<meta property="article:modified_time" content="2026-11-28T20:18:28+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.skidiscovery.com\/","url":"https:\/\/www.skidiscovery.com\/","name":"Discovery Ski Area - Philipsburg, Montana","isPartOf":{"@id":"https:\/\/www.skidiscovery.com\/#website"},"about":{"@id":"https:\/\/www.skidiscovery.com\/#organization"},"datePublished":"2017-09-13T02:27:25+00:00","dateModified":"2026-11-28T20:18:28+00:00","description":"Discovery Ski Area is an alpine ski area near the old mining town of Philipsburg, Montana.","breadcrumb":{"@id":"https:\/\/www.skidiscovery.com\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.skidiscovery.com\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.skidiscovery.com\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https:\/\/www.skidiscovery.com\/#website","url":"https:\/\/www.skidiscovery.com\/","name":"Discovery Ski Area","description":"","publisher":{"@id":"https:\/\/www.skidiscovery.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.skidiscovery.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.skidiscovery.com\/#organization","name":"Discovery Ski Area","url":"https:\/\/www.skidiscovery.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.skidiscovery.com\/#\/schema\/logo\/image\/","url":"https:\/\/www.skidiscovery.com\/wp-content\/uploads\/2017\/10\/site-icon-ram.png","contentUrl":"https:\/\/www.skidiscovery.com\/wp-content\/uploads\/2017\/10\/site-icon-ram.png","width":512,"height":526,"caption":"Discovery Ski Area"},"image":{"@id":"https:\/\/www.skidiscovery.com\/#\/schema\/logo\/image\/"},"sameAs":["http:\/\/www.facebook.com\/SkiDiscovery\/","http:\/\/www.instagram.com\/discoveryskiarea\/"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="Discovery Ski Area &raquo; Feed" href="https://www.skidiscovery.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Discovery Ski Area &raquo; Comments Feed" href="https://www.skidiscovery.com/comments/feed/" />
+<link rel="alternate" type="text/calendar" title="Discovery Ski Area &raquo; iCal Feed" href="https://www.skidiscovery.com/events/?ical=1" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.skidiscovery.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.skidiscovery.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.skidiscovery.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.skidiscovery.com%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/assets/tokens/sb-tokens-local.css?ver=6.16.0' media='all' />
+<link rel='stylesheet' id='sbi_styles-css' href='https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/css/sbi-styles.min.css?ver=6.16.0' media='all' />
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='pctheme-style-css' href='https://www.skidiscovery.com/wp-content/themes/skidiscovery_theme/style.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='sbi_quickscroll-css' href='https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/css/sbi-quickscroll.css?ver=6.16.0' media='all' />
+<link rel='stylesheet' id='ari-fancybox-css' href='https://www.skidiscovery.com/wp-content/plugins/ari-fancy-lightbox/assets/fancybox/jquery.fancybox.min.css?ver=1.4.1' media='all' />
+<style id="ari-fancybox-inline-css">
+BODY .fancybox-container{z-index:200000}BODY .fancybox-is-open .fancybox-bg{opacity:0.87}BODY .fancybox-bg {background-color:#0f0f11}BODY .fancybox-thumbs {background-color:#ffffff}
+/*# sourceURL=ari-fancybox-inline-css */
+</style>
+<script id="jquery-core-js" src="https://www.skidiscovery.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.skidiscovery.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="ari-fancybox-js-extra">
+var ARI_FANCYBOX = {"lightbox":{"buttons":["slideShow","thumbs","close"],"backFocus":false,"trapFocus":false,"thumbs":{"hideOnClose":false},"touch":{"vertical":true,"momentum":true},"lang":"custom","i18n":{"custom":{"PREV":"Previous","NEXT":"Next","PLAY_START":"Start slideshow (P)","PLAY_STOP":"Stop slideshow (P)","FULL_SCREEN":"Full screen (F)","THUMBS":"Thumbnails (G)","CLOSE":"Close (Esc)","ERROR":"The requested content cannot be loaded. \u003Cbr/\u003E Please try again later."}}},"convert":{"images":{"convert":true}},"sanitize":null,"viewers":{"pdfjs":{"url":"https://www.skidiscovery.com/wp-content/plugins/ari-fancy-lightbox/assets/pdfjs/web/viewer.html"}}};
+//# sourceURL=ari-fancybox-js-extra
+</script>
+<script id="ari-fancybox-js" src="https://www.skidiscovery.com/wp-content/plugins/ari-fancy-lightbox/assets/fancybox/jquery.fancybox.min.js?ver=1.4.1"></script>
+<link rel="https://api.w.org/" href="https://www.skidiscovery.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.skidiscovery.com/wp-json/wp/v2/pages/14" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.skidiscovery.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://www.skidiscovery.com/' />
+<meta name="tec-api-version" content="v1"><meta name="tec-api-origin" content="https://www.skidiscovery.com"><link rel="alternate" href="https://www.skidiscovery.com/wp-json/tribe/events/v1/" /><style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style><!-- Custom Feeds for Instagram CSS -->
+<style type="text/css">
+#sb_instagram .sbi_hover_bottom .sbi_meta {
+    padding: 25px 0px 25px 0;
+}
+
+#sb_instagram .sbi_meta i {
+    font-size: 16px;
+}
+
+#sb_instagram .sbi_link .sbi_caption {
+    line-height: 1;
+    padding: 10px;
+}
+
+@media(max-width: 700px) {
+.sbi_item:nth-child(3) {
+display: none !important;
+}
+
+.sbi_item:nth-child(4) {
+display: none !important;
+}
+
+.sbi_item:nth-child(5) {
+display: none !important;
+}
+
+#sb_instagram.sbi_col_6.sbi_disable_mobile #sbi_images .sbi_item {
+    width: 33.33%;
+}
+}
+</style>
+<link rel="icon" href="https://www.skidiscovery.com/wp-content/uploads/2017/10/site-icon-ram-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://www.skidiscovery.com/wp-content/uploads/2017/10/site-icon-ram.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.skidiscovery.com/wp-content/uploads/2017/10/site-icon-ram.png" />
+<meta name="msapplication-TileImage" content="https://www.skidiscovery.com/wp-content/uploads/2017/10/site-icon-ram.png" />
+<!-- BEGIN Adobe Fonts for WordPress --><script>
+  (function(d) {
+    var config = {
+      kitId: 'duu5npc',
+      scriptTimeout: 3000,
+      async: false
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script><!-- END Adobe Fonts for WordPress --><style id="wp-custom-css">
+.webcam-push-down .webcam-wrapper .wecam-col-1 {
+	padding: 0;
+	margin-right: 2px;
+}
+    
+.webcam-push-down .webcam-wrapper .wecam-col-2 {
+      margin-left: 2px; 
+			padding: 0;
+}
+      
+.webcam-push-down .webcam-wrapper .wecam-col-2 img:nth-child(1) { padding-bottom: 0; 
+}
+.fancybox-button.fancybox-button--close::before {
+	content: "X";
+}
+</style>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TPXTMHW');</script>
+<!-- End Google Tag Manager -->
+
+<script> 
+var $buoop = {notify:{i:13,f:-4,o:-4,s:9,c:-4},unsecure:true,unsupported:false,api:5}; 
+function $buo_f(){ 
+ var e = document.createElement("script"); 
+ e.src = "//browser-update.org/update.min.js"; 
+ document.body.appendChild(e);
+};
+try {document.addEventListener("DOMContentLoaded", $buo_f,false)}
+catch(e){window.attachEvent("onload", $buo_f)}
+</script>
+
+
+<link rel='stylesheet' id='gforms_reset_css-css' href='https://www.skidiscovery.com/wp-content/plugins/gravityforms/legacy/css/formreset.min.css?ver=3.2.3.1' media='all' />
+<link rel='stylesheet' id='gforms_formsmain_css-css' href='https://www.skidiscovery.com/wp-content/plugins/gravityforms/legacy/css/formsmain.min.css?ver=3.2.3.1' media='all' />
+<link rel='stylesheet' id='gforms_ready_class_css-css' href='https://www.skidiscovery.com/wp-content/plugins/gravityforms/legacy/css/readyclass.min.css?ver=3.2.3.1' media='all' />
+<link rel='stylesheet' id='gforms_browsers_css-css' href='https://www.skidiscovery.com/wp-content/plugins/gravityforms/legacy/css/browsers.min.css?ver=3.2.3.1' media='all' />
+
+</head>
+
+
+
+
+
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+<body class="home wp-singular page-template page-template-homepage page-template-homepage-php page page-id-14 wp-theme-skidiscovery_theme tribe-no-js">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPXTMHW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<a name="top" id="top"></a> 
+<div id="page" class="site">
+
+	<header id="masthead" class="site-header" role="banner">
+		<div class="site-branding">
+			<span class="site-title">
+				<a href="https://www.skidiscovery.com/" rel="home">
+					<h1 class="title1">SKI</h1>
+					<img alt="Discovery ski areas rams head logo" class="ram-logo" src="/wp-content/uploads/2017/09/Disco-Ski-Logo-2.png"/>
+					<h1 class="title2">DISCOVERY</h1>
+				</a>
+			</span>
+		</div><!-- .site-branding -->
+		<div id="header-right">
+			<div id="weather-container">
+				<a id="mtn-stats">
+                   
+                    <p class="expand">Expand<br>
+                        <i class="fa fa-chevron-down" aria-hidden="true"></i></p>
+                       
+					<div class="weather">
+						<div id="day1-weather" class="weather-logo"></div>
+						<div class="temp-container">
+							<div id="current-temp"></div>
+							<div class="highLow">
+								<div id="todays-high"></div>
+								<div id="todays-low"></div>	
+							</div><!--.highLow-->
+						</div><!--.temp-container-->
+					</div><!--.weather-->
+
+																
+						<div class="base-depth">
+							<div>12</div>
+							<span>SUMMIT DEPTH</span>
+						</div>
+						<div class="trails-open">
+							<div>
+                0              </div>
+							<span>TERRAIN OPEN</span>
+						</div>
+
+					
+				</a>
+				<a class="webcam">
+                    <p class="webcam-expand">
+                        <i class="fa fa-chevron-down" aria-hidden="true"></i></p>
+
+					<img src="/wp-content/uploads/2017/09/webcam.png"/>
+					<span>WEBCAMS</span>
+				</a>
+			</div>
+			<a href="https://discovery.skiperformance.com/" target="_blank" class="header-cta">
+				<img alt="lift ticket" src="https://www.skidiscovery.com/wp-content/uploads/2017/10/rammy.png" />
+				<span class="cta-tickets">BUY TICKETS</span><span class="cta-passes">& PASSES</span>
+			</a>
+		</div>
+
+<!--
+		<script>
+$(document).ready(function(){
+    $(".weatherbutton").click(function(){
+        $("#div1").load("demo_test.txt");
+    });
+});
+</script>
+-->
+		
+	</header><!-- #masthead -->
+
+		<div class="push-down hiddenOnPageLoad">
+			<div class="push-down-wrapper">
+				<a id="close-dropdown"><span class="close-text">Close</span><i class="fa fa-lg fa-close"></i></a>
+	    	<h3 class="forecast-header">3-DAY FORECAST</h3>
+	    	<div id="forecast-row">
+	    		<div class="forecast-container">
+		    		<div id="day1" class="day">
+			    		<div id="day-name1" class="day-name">TODAY</div>
+			    		<div class="icon-temp">
+				    		<div id="day1-weather-logo" class="weather-logo"></div>
+								<div id="day1-highLow" class="highLow">
+									<div id="todays-high2" class="todays-high"></div>
+									<div id="todays-low2" class="todays-low"></div>
+								</div>
+							</div>
+							<div id="day1-description" class="day-desc"></div>
+						</div>
+
+						<div id="day2" class="day">
+			    		<div id="day-name2" class="day-name"></div>
+			    		<div class="icon-temp">
+				    		<div id="day2-weather-logo" class="weather-logo"></div>
+								<div id="day2-highLow" class="highLow">
+									<div id="day2-high" class="todays-high"></div>
+									<div id="day2-low" class="todays-low"></div>
+								</div>
+							</div>
+							<div id="day2-description" class="day-desc"></div>
+						</div>
+
+						<div id="day3" class="day">
+							<div id="day-name3" class="day-name"></div>
+							<div class="icon-temp">
+				    		<div id="day3-weather-logo" class="weather-logo"></div>
+								<div id="day3-highLow" class="highLow">
+									<div id="day3-high" class="todays-high"></div>
+									<div id="day3-low" class="todays-low"></div>
+								</div>
+							</div>
+							<div id="day3-description" class="day-desc"></div>
+						</div>
+					</div>
+
+					<a target="_blank" href="http://forecast.weather.gov/MapClick.php?lon=-113.2484329467772&lat=46.26245287038168#.WdPHjBNSxgc"><button class="main-button weather-button">FULL REPORT</button></a>
+	    	</div>
+	    	
+	    	<hr class="dark" />
+				
+
+								
+				<div class="report-row">
+					<div class="icon-report">
+						<img src="/wp-content/uploads/2017/10/snowflake.png"/>
+						<h3>SNOW REPORT</h3>
+					</div>
+					<div id="report-figures-row">
+						<div class="report-figures">
+							<div class="figures inch">0</div>
+							<span>NEW SNOW</span>
+						</div>
+
+						<div class="report-figures">
+							<div class="figures inch">0</div>
+							<span>24 HOURS</span>
+						</div>
+
+						<div class="report-figures">
+							<div class="figures inch">0</div>
+							<span>48 HOURS</span>
+						</div>
+
+						<div class="report-figures no-show-mobile">
+							<div class="figures inch">0</div>
+							<span>72 HOURS</span>
+						</div>
+
+						<div class="report-figures no-show-mobile">
+							<div class="figures inch">16</div>
+							<span>SEASON</span>
+						</div>
+					</div>
+					<a class="snow-terrain-button" href="/snow-report/"><button class="main-button weather-button">FULL REPORT</button></a>
+				</div>
+				
+				<hr class="dark" />
+
+				<div class="report-row">
+					<div class="icon-report">
+						<img src="/wp-content/uploads/2017/10/mountain-snow.png"/>
+						<h3>TERRAIN REPORT</h3>
+					</div>
+					<div id="report-figures-row">
+						
+						<div class="report-figures">
+							<div class="figures">0</div>
+							<span>TRAILS OPEN</span>
+						</div>
+
+						<div class="report-figures no-show-mobile">
+							<div class="figures">0<span class="lift-total">/8</span></div>
+							<span>LIFTS OPEN</span>
+						</div>
+
+						<div class="report-figures no-show-mobile">
+							<div class="figures percentage">0</div>
+							<span>TERRAIN OPEN</span>
+						</div>
+
+						<div class="report-figures">
+							<div class="figures inch">8</div>
+							<span>BASE DEPTH</span>
+						</div>
+
+						<div class="report-figures">
+							<div class="figures inch">12</div>
+							<span>SUMMIT DEPTH</span>
+						</div>
+					</div>
+
+					<a class="snow-terrain-button" href="/trail-report/"><button class="main-button weather-button">FULL REPORT</button></a>
+				</div>
+
+				
+    	</div class="figures">
+  	</div>
+
+		<div class="webcam-push-down hiddenOnPageLoad">
+			<div class="webcam-content">
+    		<a id="webcam-close-dropdown"><span class="webcam-close-text">Close</span><i class="fa fa-lg fa-close"></i></a>
+				<img src="/wp-content/uploads/2017/09/webcam.png"/>
+				<h3>WEBCAMS</h3>
+				<div><p>Our webcam shots are updated every 30 minutes to show the current weather conditions. The pictures are taken from the deck of Ski Patrol building, front of the base lodge, top of the Anaconda Chairlift, and top of the Rumsey Chairlift.</p>
+
+<p><small>Click on a webcam image below for a larger view.</small></p></div>
+			</div>
+
+			<a target="_blank" href="https://www.fairmontmontana.com/"><img class="banner-ad centering margining" src="/wp-content/uploads/2017/10/DIS-1832_FairmontBanner_v2_700px.jpg" /></a>
+
+      <div class="webcam-wrapper">
+        
+        <div class="wecam-col-1">
+  					<a href="https://webcam.skidiscovery.com/webcam-images/top-overview/top-overview/top-overview-webcam.jpg">
+  						<img src="https://webcam.skidiscovery.com/webcam-images/top-overview/top-overview/top-overview-webcam.jpg" alt="Top Overview webcam image" width="400"  /></a>
+  					<a href="https://webcam.skidiscovery.com/webcam-images/od-front/od-front/od-front-webcam.jpg">
+  						<img src="https://webcam.skidiscovery.com/webcam-images/od-front/od-front/od-front-webcam.jpg" alt="OD Front wecam image" width="400"  />
+  					</a>
+  	    	</div>
+  	    	<div class="wecam-col-2">
+  				<a href="https://webcam.skidiscovery.com/webcam-images/base-stake/base-stake/base-stake-webcam.jpg">
+  					<img src="https://webcam.skidiscovery.com/webcam-images/base-stake/base-stake/base-stake-webcam.jpg" alt="Base Stake webcam image" width="400" />
+  				</a>
+  				<a href="https://webcam.skidiscovery.com/webcam-images/top-stake/top-stake/top-stake-webcam.jpg">
+  					<img src="https://webcam.skidiscovery.com/webcam-images/top-stake/top-stake/top-stake-webcam.jpg" alt="Top Stake wecam image" width="400"  />
+  				</a>
+  	    	</div>
+          
+  	    </div><!--.webcam-wrapper-->
+  	
+    </div>
+
+		
+	
+	<nav id="site-navigation" class="main-navigation" role="navigation">
+		<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false">Primary Menu</button>
+		<div class="menu-menu-1-container"><ul id="primary-menu" class="menu"><li id="menu-item-130" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-130"><a href="https://www.skidiscovery.com/the-mountain/">The Mountain</a></li>
+<li id="menu-item-131" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-131"><a href="https://www.skidiscovery.com/tickets-passes/">Tickets &#038; Passes</a></li>
+<li id="menu-item-127" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-127"><a href="https://www.skidiscovery.com/lessons/">Learn</a></li>
+<li id="menu-item-1120" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1120"><a href="https://www.skidiscovery.com/rentals/">Rentals</a></li>
+<li id="menu-item-653220" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-653220"><a href="https://www.skidiscovery.com/food-and-drink/">Food and Drink</a></li>
+</ul></div>
+		<a href="#top"  class="goTop"><img src="/wp-content/uploads/2017/09/Chairlift.png"/></a>
+
+	</nav>
+
+
+	<div id="content" class="site-content">
+
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main" role="main">
+	
+			<section id="section1" class="section-overlay">
+				<div class="tile-image" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2026/01/home_2880-scaled.jpg')">
+					<div class="tile-content">
+						<h2 class="tile-header">Open Weekends</h2>
+						<hr>
+						<h6 class="tile-subtitle cta-subtitle">Check Snow Reports for the Latest</h6>
+												<a href=" https://discovery.skiperformance.com/en/store?skugroup_id=6688&amp;pool_id=371#/en/buy" target="_blank"><button class="main-button">Buy Now</button></a>
+											</div>
+				</div>
+			</section>
+
+			<section id="section2" class="section-width">
+				<h3 class="tile-heading">ON THE SNOW</h3>
+				<div class="tile-container">
+												<div class="main-tile clickable" id="post-tile">
+              	<a href="https://www.skidiscovery.com/rentals/" class="column-link">
+                  <div class="column-container">
+						        <div class="tile-image-deals" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2017/10/20110317_Athena_2692_770x550.jpg')"></div>
+						        <div class="main-content jcsb">
+							        <h4>Reserve your gear Online</h4>
+							        <hr />
+							        <div class="jcsbcolumn">
+								        <p>Reserve your rentals &amp; be on the slope in minutes.</p>
+								        <button class="secondary-button">Reserve Now</button>
+								      </div>
+							      </div>
+							    </div>
+							  </a>
+				      </div>
+
+													<div class="main-tile clickable" id="post-tile">
+              	<a href="https://www.opentable.com/restref/client/?rid=1144582&amp;corrid=1191ecbe-1f51-4fc5-9eda-3b5ef424ff2c" class="column-link">
+                  <div class="column-container">
+						        <div class="tile-image-deals" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2020/12/s485422430394423775_p177_i1_w6720.jpeg')"></div>
+						        <div class="main-content jcsb">
+							        <h4>Reserve Your Table</h4>
+							        <hr />
+							        <div class="jcsbcolumn">
+								        <p>Reserve your table for dining in. Reservations required for WEEKENDS and HOLIDAY times.</p>
+								        <button class="secondary-button">Book Now</button>
+								      </div>
+							      </div>
+							    </div>
+							  </a>
+				      </div>
+
+													<div class="main-tile clickable" id="post-tile">
+              	<a href="https://thanksboomerang.com/lost" class="column-link">
+                  <div class="column-container">
+						        <div class="tile-image-deals" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2017/11/WinterStorm.jpg')"></div>
+						        <div class="main-content jcsb">
+							        <h4>Lost Something?</h4>
+							        <hr />
+							        <div class="jcsbcolumn">
+								        <p>File a claim with Boomerang and get notified when your items are found.</p>
+								        <button class="secondary-button">Claim Now</button>
+								      </div>
+							      </div>
+							    </div>
+							  </a>
+				      </div>
+
+						
+				</div>
+			</section>
+
+			<section id="section3" class="section-overlay">
+				<div class="tile-image" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2017/10/Lurgio_Discov_Apr09_8218_1150x474.jpg')">
+					<div class="tile-content">
+						<h2 class="tile-header">Winter Trail Maps</h2>
+						<hr />
+						<h6 class="tile-subtitle trail-maps-subtitle">Prefer to cruise the groomers or shred the steeps? Find your favorite runs.</h6>
+													
+					        <a href="/trail-maps/"><button class="main-button">Trail maps</button></a>
+
+													</div>
+				</div>
+			</section>
+
+			<section id="section4" class="section-width">
+				<h3 class="tile-heading">GET YOUR TICKETS ONLINE</h3>
+				<div class="tile-container">
+												<div class="main-tile clickable" id="post-tile">
+              	<a target="_blank" href="https://discovery.skiperformance.com/en/store?product_id=10305&amp;skugroup_id=2118&amp;_gl=1*1xf3ot0*_ga*MTA4Mzc1MTQ1NS4xNjU5Mzg2ODg4*_ga_F8QW2J3JY1*MTY2ODYxNTQ3MC4zLjEuMTY2ODYxNTk1NS4wLjAuMA..#/en/buy" class="column-link">
+                  <div class="column-container">
+						        <div class="tile-image-deals" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2020/02/REP-Lifts.jpg')"></div>
+						        <div class="main-content jcsb">
+							        <h4>Daily Lift Tickets</h4>
+							        <hr />
+							        <div class="jcsbcolumn">
+								        <p>Buying a single day or several days, buy here and pick up at our mountain kiosk.</p>
+								        <button class="secondary-button">Buy Lift Tickets Now</button>
+								      </div>
+							      </div>
+							    </div>
+							  </a>
+				      </div>
+
+													<div class="main-tile clickable" id="post-tile">
+              	<a target="_blank" href="https://discovery.skiperformance.com/en/Discovery_ski_area_skiing_winter/store#/en/Discovery_ski_area_skiing_winter/buy?skugroup_id=2117" class="column-link">
+                  <div class="column-container">
+						        <div class="tile-image-deals" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2022/03/20150313_Athena_5489.jpg')"></div>
+						        <div class="main-content jcsb">
+							        <h4>Season Passes</h4>
+							        <hr />
+							        <div class="jcsbcolumn">
+								        <p>Available at any time, but only online. Buy yours here and pick up at the mountain kiosk.</p>
+								        <button class="secondary-button">Buy Season Passes Now</button>
+								      </div>
+							      </div>
+							    </div>
+							  </a>
+				      </div>
+
+						
+				</div>
+			</section>
+
+			<section id="section7-mtn" class="section-overlay">
+				<div class="tile-image" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2017/10/iStock-614500910_2_1440px.jpg')">
+					<div class="tile-content">
+						<h2 class="tile-header">Mountain Safety</h2>
+						<hr />
+						<div class="tile-subtitle trail-maps-subtitle">
+							Educate yourself on best practices for a safe season enjoying the snow, and read over our safety waiver. 						</div>
+		        <a href="/snow-safety/"><button class="main-button">Safety Info</button></a>
+					</div>
+				</div>
+			</section>
+
+			<section id="section5" class="section-overlay">
+				<div class="tile-image" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2017/10/Disco-Google-Map.jpg')">
+					<div class="tile-content">
+						<h2 class="tile-header">Getting Here</h2>
+						<hr />
+						<h6 class="tile-subtitle trail-maps-subtitle">Centrally located in Western Montana, Discovery's never too far away.</h6>
+						<a target="_blank" href="https://www.google.com/maps/dir/Current+Location/Discovery+Ski+Area,+180+Discovery+Basin+Rd,+Anaconda,+MT+59711/@46.2506538,-113.2355757,15z/data=!4m15!1m6!3m5!1s0x0:0x936062ae774d0e81!2sDiscovery+Ski+Area!8m2!3d46.2496151!4d-113.238451!4m7!1m0!1m5!1m1!1s0x535b90cdac65677b:0x936062ae774d0e81!2m2!1d-113.238451!2d46.2496151"><button class="main-button">Get directions</button></a>
+					</div>
+				</div>				
+			</section>
+
+			<section id="section6">
+				<div class="insta-header"><h1>Join the Conversation</h1></div>
+				<p style="text-align: center;">
+<div id="sb_instagram"  class="sbi sbi_mob_col_auto sbi_tab_col_2 sbi_col_6 sbi_disable_mobile sbi-theme sbi-default_theme sbi-style-regular" style="width: 100%; height: 100%;" data-post-style="regular"	 role="region" aria-label="Instagram feed"
+	 data-feedid="*1"  data-res="full" data-cols="6" data-colsmobile="auto" data-colstablet="2" data-num="6" data-nummobile="" data-header-size="small" data-item-padding=""	 data-shortcode-atts="{}"  data-postid="14" data-locatornonce="a67ae09dff2ebfc519e464c1f6a241e58998f699c1f25d613af41f4301fde657" data-options="{&quot;grid&quot;:true,&quot;avatars&quot;:{&quot;discoveryskiarea&quot;:&quot;https:\/\/scontent-fra5-1.cdninstagram.com\/v\/t51.2885-19\/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF&quot;,&quot;LCLdiscoveryskiarea&quot;:0},&quot;lightboxcomments&quot;:20,&quot;colsmobile&quot;:6,&quot;colstablet&quot;:2,&quot;captionsize&quot;:13,&quot;captionlength&quot;:50,&quot;imageaspectratio&quot;:&quot;1:1&quot;}" data-sbi-flags="resizeDisable">
+
+	
+	<div id="sbi_images" role="list">
+		<div class="sbi_item sbi_type_video sbi_new sbi_transition" role="listitem"	 id="sbi_18131781148856846" data-date="1795880276"
+	 data-numcomments="12" >
+	<div class="sbi_inner_wrap" >
+
+		
+			<div class="sbi_photo_wrap"  style="border-radius: inherit;">
+						<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>
+		<div  style="background: rgba(12,12,12,0.85)"  class="sbi_link " >
+			<div class="sbi_hover_top">
+
+					<p class="sbi_hover_caption_wrap"
+		>
+		<span
+			class="sbi_caption" style="color: rgba(255,255,255,1)">It’s going to be a grrreat Saturday!!! Jubilee is opening TODAY!<br><br>Lift Tickets: $40 for adults and $25 for ages 6-12<br><br>**Early season conditions, ski / ride cautiously and watch for hazards<br><br>#GETUPHERE</span>
+	</p>
+
+			</div>
+
+							<a class="sbi_instagram_link" target="_blank" rel="nofollow noopener"
+				   href="https://www.instagram.com/reel/DgSlar5xXQf/"  style="color: rgba(255,255,255,1)">
+					<span class="sbi-screenreader">
+						View Instagram post by discoveryskiarea					</span>
+					<svg class="svg-inline--fa fa-instagram fa-w-14" aria-hidden="true" data-fa-processed="" aria-label="Instagram" data-prefix="fab" data-icon="instagram" role="img" viewBox="0 0 448 512">
+                    <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                </svg>				</a>
+			
+			<div class="sbi_hover_bottom "  style="color: rgba(255,255,255,1)">
+
+				
+									<div
+						class="sbi_meta" >
+
+							<span
+		class="sbi_likes" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-heart fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="heart" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M414.9 24C361.8 24 312 65.7 288 89.3 264 65.7 214.2 24 161.1 24 70.3 24 16 76.9 16 165.5c0 72.6 66.8 133.3 69.2 135.4l187 180.8c8.8 8.5 22.8 8.5 31.6 0l186.7-180.2c2.7-2.7 69.5-63.5 69.5-136C560 76.9 505.7 24 414.9 24z"></path></svg>		973	</span>
+	<span
+		class="sbi_comments" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-comment fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="comment" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M576 240c0 115-129 208-288 208-48.3 0-93.9-8.6-133.9-23.8-40.3 31.2-89.8 50.3-142.4 55.7-5.2.6-10.2-2.8-11.5-7.7-1.3-5 2.7-8.1 6.6-11.8 19.3-18.4 42.7-32.8 51.9-94.6C21.9 330.9 0 287.3 0 240 0 125.1 129 32 288 32s288 93.1 288 208z"></path></svg>		12	</span>
+					</div>
+				
+			</div>
+
+			<a class="sbi_link_area nofancybox" rel="nofollow noopener" href="https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/936312118_18647039419028361_3822445818428604863_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=104&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=NhRIuWgk1mIQ7kNvwFX-7VB&#038;_nc_oc=AdpQ2Au19hn4V4byPlk3hU3m87qHHJug2pW6shB7z8-HhBsC1vyCZsgTe0st2nyinMI&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQJGRoaLdcTK3zaxEKT6aegKu3g4dc-_jC1UAP0_h-FJueBuvLLwkpL22MLjuK4g462XypWSux9Q-A&#038;_nc_ct=RQosPBUKFQ4AAAA&#038;oh=00_AQXx3VJk3BprWIf36FKohpiV2JUJZImROJCjN_8nauiNOw&#038;oe=6B164415"
+			   data-lightbox-sbi=""
+			   data-title="It’s going to be a grrreat Saturday!!! Jubilee is opening TODAY!&lt;br&gt;
+&lt;br&gt;
+Lift Tickets: $40 for adults and $25 for ages 6-12&lt;br&gt;
+&lt;br&gt;
+**Early season conditions, ski / ride cautiously and watch for hazards&lt;br&gt;
+&lt;br&gt;
+#GETUPHERE"
+			   data-video="missing"
+			   data-carousel=""
+			   data-id="sbi_18131781148856846" data-user="discoveryskiarea"
+			   data-url="https://www.instagram.com/reel/DgSlar5xXQf/" data-avatar="https://scontent-fra5-1.cdninstagram.com/v/t51.2885-19/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF"
+			   data-account-type="business"
+			   data-iframe=''
+			   data-media-type="reels"
+			   data-posted-on=""
+			   data-likes="973"
+			   data-comments="12"
+			   data-custom-avatar="">
+				<span class="sbi-screenreader">
+					Open post by discoveryskiarea with ID 18131781148856846				</span>
+				<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>			</a>
+		</div>
+
+		<a class="sbi_photo" target="_blank" rel="nofollow noopener" href="https://www.instagram.com/reel/DgSlar5xXQf/"
+		   data-full-res="https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/936312118_18647039419028361_3822445818428604863_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=104&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=NhRIuWgk1mIQ7kNvwFX-7VB&#038;_nc_oc=AdpQ2Au19hn4V4byPlk3hU3m87qHHJug2pW6shB7z8-HhBsC1vyCZsgTe0st2nyinMI&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQJGRoaLdcTK3zaxEKT6aegKu3g4dc-_jC1UAP0_h-FJueBuvLLwkpL22MLjuK4g462XypWSux9Q-A&#038;_nc_ct=RQosPBUKFQ4AAAA&#038;oh=00_AQXx3VJk3BprWIf36FKohpiV2JUJZImROJCjN_8nauiNOw&#038;oe=6B164415"
+		   data-img-src-set="{&quot;d&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/936312118_18647039419028361_3822445818428604863_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=NhRIuWgk1mIQ7kNvwFX-7VB&amp;_nc_oc=AdpQ2Au19hn4V4byPlk3hU3m87qHHJug2pW6shB7z8-HhBsC1vyCZsgTe0st2nyinMI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQJGRoaLdcTK3zaxEKT6aegKu3g4dc-_jC1UAP0_h-FJueBuvLLwkpL22MLjuK4g462XypWSux9Q-A&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQXx3VJk3BprWIf36FKohpiV2JUJZImROJCjN_8nauiNOw&amp;oe=6B164415&quot;,&quot;150&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/936312118_18647039419028361_3822445818428604863_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=NhRIuWgk1mIQ7kNvwFX-7VB&amp;_nc_oc=AdpQ2Au19hn4V4byPlk3hU3m87qHHJug2pW6shB7z8-HhBsC1vyCZsgTe0st2nyinMI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQJGRoaLdcTK3zaxEKT6aegKu3g4dc-_jC1UAP0_h-FJueBuvLLwkpL22MLjuK4g462XypWSux9Q-A&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQXx3VJk3BprWIf36FKohpiV2JUJZImROJCjN_8nauiNOw&amp;oe=6B164415&quot;,&quot;320&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/936312118_18647039419028361_3822445818428604863_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=NhRIuWgk1mIQ7kNvwFX-7VB&amp;_nc_oc=AdpQ2Au19hn4V4byPlk3hU3m87qHHJug2pW6shB7z8-HhBsC1vyCZsgTe0st2nyinMI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQJGRoaLdcTK3zaxEKT6aegKu3g4dc-_jC1UAP0_h-FJueBuvLLwkpL22MLjuK4g462XypWSux9Q-A&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQXx3VJk3BprWIf36FKohpiV2JUJZImROJCjN_8nauiNOw&amp;oe=6B164415&quot;,&quot;640&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/936312118_18647039419028361_3822445818428604863_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=NhRIuWgk1mIQ7kNvwFX-7VB&amp;_nc_oc=AdpQ2Au19hn4V4byPlk3hU3m87qHHJug2pW6shB7z8-HhBsC1vyCZsgTe0st2nyinMI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQJGRoaLdcTK3zaxEKT6aegKu3g4dc-_jC1UAP0_h-FJueBuvLLwkpL22MLjuK4g462XypWSux9Q-A&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQXx3VJk3BprWIf36FKohpiV2JUJZImROJCjN_8nauiNOw&amp;oe=6B164415&quot;}" tabindex="-1">
+			<img decoding="async" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png" alt="It’s going to be a grrreat Saturday!!! Jubilee is opening TODAY!
+
+Lift Tickets: $40 for adults and $25 for ages 6-12
+
+**Early season conditions, ski / ride cautiously and watch for hazards
+
+#GETUPHERE">
+		</a>
+	</div>
+
+
+		
+		<div class="sbi_info_wrapper">
+			<div class="sbi_info ">
+
+				
+				<div class="sbi_meta_wrap">
+					
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="sbi-divider"></div>
+</div>
+<div class="sbi_item sbi_type_carousel sbi_new sbi_transition" role="listitem"	 id="sbi_18416458747091187" data-date="1795707241"
+	 data-numcomments="5" >
+	<div class="sbi_inner_wrap" >
+
+		
+			<div class="sbi_photo_wrap"  style="border-radius: inherit;">
+				<svg class="svg-inline--fa fa-clone fa-w-16 sbi_lightbox_carousel_icon" aria-hidden="true" aria-label="Clone" data-fa-proƒcessed="" data-prefix="far" data-icon="clone" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <path fill="currentColor" d="M464 0H144c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h320c26.51 0 48-21.49 48-48v-48h48c26.51 0 48-21.49 48-48V48c0-26.51-21.49-48-48-48zM362 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h42v224c0 26.51 21.49 48 48 48h224v42a6 6 0 0 1-6 6zm96-96H150a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h308a6 6 0 0 1 6 6v308a6 6 0 0 1-6 6z"></path>
+                </svg>		
+		<div  style="background: rgba(12,12,12,0.85)"  class="sbi_link " >
+			<div class="sbi_hover_top">
+
+					<p class="sbi_hover_caption_wrap"
+		>
+		<span
+			class="sbi_caption" style="color: rgba(255,255,255,1)">TODAY IS THE DAY!! Discovery Opens for the 26/27 ski season TODAY!<br><br>We hope to see you up on the slopes before or after stuffing your face with Turkey 🦃<br><br>Easy Chair and Magic Carpet will be open with a mini @sunnyvaleterrainpark and surprise new lodge addition!<br><br>There is a good forecast for snow this weekend and we hope to open more terrain if conditions allow, stay tuned ❄️<br><br>📸: @ianfrankfilms <br><br>#GETUPHERE #skidisco #winter #ski #montana</span>
+	</p>
+
+			</div>
+
+							<a class="sbi_instagram_link" target="_blank" rel="nofollow noopener"
+				   href="https://www.instagram.com/p/DgNb_VjkcY4/"  style="color: rgba(255,255,255,1)">
+					<span class="sbi-screenreader">
+						View Instagram post by discoveryskiarea					</span>
+					<svg class="svg-inline--fa fa-instagram fa-w-14" aria-hidden="true" data-fa-processed="" aria-label="Instagram" data-prefix="fab" data-icon="instagram" role="img" viewBox="0 0 448 512">
+                    <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                </svg>				</a>
+			
+			<div class="sbi_hover_bottom "  style="color: rgba(255,255,255,1)">
+
+				
+									<div
+						class="sbi_meta" >
+
+							<span
+		class="sbi_likes" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-heart fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="heart" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M414.9 24C361.8 24 312 65.7 288 89.3 264 65.7 214.2 24 161.1 24 70.3 24 16 76.9 16 165.5c0 72.6 66.8 133.3 69.2 135.4l187 180.8c8.8 8.5 22.8 8.5 31.6 0l186.7-180.2c2.7-2.7 69.5-63.5 69.5-136C560 76.9 505.7 24 414.9 24z"></path></svg>		1152	</span>
+	<span
+		class="sbi_comments" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-comment fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="comment" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M576 240c0 115-129 208-288 208-48.3 0-93.9-8.6-133.9-23.8-40.3 31.2-89.8 50.3-142.4 55.7-5.2.6-10.2-2.8-11.5-7.7-1.3-5 2.7-8.1 6.6-11.8 19.3-18.4 42.7-32.8 51.9-94.6C21.9 330.9 0 287.3 0 240 0 125.1 129 32 288 32s288 93.1 288 208z"></path></svg>		5	</span>
+					</div>
+				
+			</div>
+
+			<a class="sbi_link_area nofancybox" rel="nofollow noopener" href="https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=102&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&#038;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&#038;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&#038;_nc_zt=23&#038;_nc_ht=scontent-mad1-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQI1yfb_t2cty4_5k8tYVvQbKfyYPixLigur1sog2S615K81THCr-HhjeKLmV-7gbAiHKHDwmeWfdA&#038;_nc_ct=RQosPBUKFQIAAAA&#038;oh=00_AQW-Kl3DB2ojx8GH2fbAUzNDEl7uRkhilhLKUx3SBuxJqg&#038;oe=6B1633C4"
+			   data-lightbox-sbi=""
+			   data-title="TODAY IS THE DAY!! Discovery Opens for the 26/27 ski season TODAY!&lt;br&gt;
+&lt;br&gt;
+We hope to see you up on the slopes before or after stuffing your face with Turkey 🦃&lt;br&gt;
+&lt;br&gt;
+Easy Chair and Magic Carpet will be open with a mini @sunnyvaleterrainpark and surprise new lodge addition!&lt;br&gt;
+&lt;br&gt;
+There is a good forecast for snow this weekend and we hope to open more terrain if conditions allow, stay tuned ❄️&lt;br&gt;
+&lt;br&gt;
+📸: @ianfrankfilms &lt;br&gt;
+&lt;br&gt;
+#GETUPHERE #skidisco #winter #ski #montana"
+			   data-video=""
+			   data-carousel="{&quot;data&quot;:[{&quot;type&quot;:&quot;image&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&amp;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQLVjIBL8VXh2yRo_-wEJUbLexgk7osNcJP7NyXJWO_DwMJmh3HwgIi8AMbeNHci2Yp7uo08t-VN-g&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQWE1nntzhRrquhZBRKT_IWDc2vn2FDfxmroJa-jSFDuzw&amp;oe=6B1633C4&quot;},{&quot;type&quot;:&quot;image&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/931742549_18646532749028361_7975904060006729149_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=7_wdU4CfzpgQ7kNvwE9g86l&amp;_nc_oc=AdpkK-ty0ddVDIzZBhBwEJzwYXSvaXwjtRyThQeWsVtNxMQInDyeUsLERwbAaQSOcjU&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQKqH8qchiJZJjHq5MXUANfWgF9e9Q6A3fb4rT0H7fuXpGdGG-idTZs7pH_MkAQQH_CyknIJyY8sAA&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQVSoTZa5IIP1G5rnPZwB2Gw5LbUtFSO0gjobAJNJYVMjg&amp;oe=6B164ADD&quot;},{&quot;type&quot;:&quot;image&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/928471996_18646532776028361_4311903541773236582_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=rO_VX-TzG14Q7kNvwEQlco4&amp;_nc_oc=AdplD4K4IoFnvkwDk3XEefgGYHFK3XJMvkELqlPC0S3nMtSjj9-Dg_RUvb1KGfF0Yhc&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQK_YRkF7Bc2yUHt0DLinqA_uk8GqXWgiMmLsuxtQqAbmp6nDEIUaWa2YURG9ywhv3CpaAogdfEOVg&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQWALusRM9NNWeoZ4aGUGBdxxKM-Yilap32f79gCcRaX8A&amp;oe=6B164B73&quot;},{&quot;type&quot;:&quot;image&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/930723559_18646532728028361_8804500555086207062_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=r3ddVrjboacQ7kNvwH7aA2W&amp;_nc_oc=AdqSZ98Dlso5jiBC3UC6EX9KNbFqOOIEuHZyG_t-gWlKgfwC4oXUL5NrZL1wCm7eyNY&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQI1ph-MNIgWQDhMIb5_pTQwNJAI4upsME6UyRanakSKmMZIYVBdHH7iA1Y71tw17ugVaLbcLuCx6g&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQVl8QFbi7w1KX1k8wWdZmzQC58IL4QXxDALCXeOuRoQhA&amp;oe=6B1667B4&quot;}],&quot;vid_first&quot;:false}"
+			   data-id="sbi_18416458747091187" data-user="discoveryskiarea"
+			   data-url="https://www.instagram.com/p/DgNb_VjkcY4/" data-avatar="https://scontent-fra5-1.cdninstagram.com/v/t51.2885-19/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF"
+			   data-account-type="business"
+			   data-iframe=''
+			   data-media-type="feed"
+			   data-posted-on=""
+			   data-likes="1152"
+			   data-comments="5"
+			   data-custom-avatar="">
+				<span class="sbi-screenreader">
+					Open post by discoveryskiarea with ID 18416458747091187				</span>
+							</a>
+		</div>
+
+		<a class="sbi_photo" target="_blank" rel="nofollow noopener" href="https://www.instagram.com/p/DgNb_VjkcY4/"
+		   data-full-res="https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=102&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&#038;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&#038;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&#038;_nc_zt=23&#038;_nc_ht=scontent-mad1-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQI1yfb_t2cty4_5k8tYVvQbKfyYPixLigur1sog2S615K81THCr-HhjeKLmV-7gbAiHKHDwmeWfdA&#038;_nc_ct=RQosPBUKFQIAAAA&#038;oh=00_AQW-Kl3DB2ojx8GH2fbAUzNDEl7uRkhilhLKUx3SBuxJqg&#038;oe=6B1633C4"
+		   data-img-src-set="{&quot;d&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&amp;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQI1yfb_t2cty4_5k8tYVvQbKfyYPixLigur1sog2S615K81THCr-HhjeKLmV-7gbAiHKHDwmeWfdA&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQW-Kl3DB2ojx8GH2fbAUzNDEl7uRkhilhLKUx3SBuxJqg&amp;oe=6B1633C4&quot;,&quot;150&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&amp;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQI1yfb_t2cty4_5k8tYVvQbKfyYPixLigur1sog2S615K81THCr-HhjeKLmV-7gbAiHKHDwmeWfdA&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQW-Kl3DB2ojx8GH2fbAUzNDEl7uRkhilhLKUx3SBuxJqg&amp;oe=6B1633C4&quot;,&quot;320&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&amp;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQI1yfb_t2cty4_5k8tYVvQbKfyYPixLigur1sog2S615K81THCr-HhjeKLmV-7gbAiHKHDwmeWfdA&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQW-Kl3DB2ojx8GH2fbAUzNDEl7uRkhilhLKUx3SBuxJqg&amp;oe=6B1633C4&quot;,&quot;640&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/929481442_18646532740028361_7689954632771032301_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=ISdF2lU_05sQ7kNvwFLRm2r&amp;_nc_oc=Ado8h92p_AKJ9RZj02cfylFW7ZU4w2hxAKzWVSCkaWmQI5r5UQWuAFmwVDoUH2gsZqI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQI1yfb_t2cty4_5k8tYVvQbKfyYPixLigur1sog2S615K81THCr-HhjeKLmV-7gbAiHKHDwmeWfdA&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQW-Kl3DB2ojx8GH2fbAUzNDEl7uRkhilhLKUx3SBuxJqg&amp;oe=6B1633C4&quot;}" tabindex="-1">
+			<img decoding="async" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png" alt="TODAY IS THE DAY!! Discovery Opens for the 26/27 ski season TODAY!
+
+We hope to see you up on the slopes before or after stuffing your face with Turkey 🦃
+
+Easy Chair and Magic Carpet will be open with a mini @sunnyvaleterrainpark and surprise new lodge addition!
+
+There is a good forecast for snow this weekend and we hope to open more terrain if conditions allow, stay tuned ❄️
+
+📸: @ianfrankfilms 
+
+#GETUPHERE #skidisco #winter #ski #montana">
+		</a>
+	</div>
+
+
+		
+		<div class="sbi_info_wrapper">
+			<div class="sbi_info ">
+
+				
+				<div class="sbi_meta_wrap">
+					
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="sbi-divider"></div>
+</div>
+<div class="sbi_item sbi_type_video sbi_new sbi_transition" role="listitem"	 id="sbi_18182700580451129" data-date="1795659938"
+	 data-numcomments="9" >
+	<div class="sbi_inner_wrap" >
+
+		
+			<div class="sbi_photo_wrap"  style="border-radius: inherit;">
+						<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>
+		<div  style="background: rgba(12,12,12,0.85)"  class="sbi_link " >
+			<div class="sbi_hover_top">
+
+					<p class="sbi_hover_caption_wrap"
+		>
+		<span
+			class="sbi_caption" style="color: rgba(255,255,255,1)">The crew finished up putting the final touches on the terrain for opening day!! We cannot wait to see you tomorrow for some Turkey Day laps 🦃 ⛷️ <br><br>🎥: @ianfrankfilms <br><br>#GETUPHERE #skidiscovery #winter #montana</span>
+	</p>
+
+			</div>
+
+							<a class="sbi_instagram_link" target="_blank" rel="nofollow noopener"
+				   href="https://www.instagram.com/reel/DgMA8-iRWC4/"  style="color: rgba(255,255,255,1)">
+					<span class="sbi-screenreader">
+						View Instagram post by discoveryskiarea					</span>
+					<svg class="svg-inline--fa fa-instagram fa-w-14" aria-hidden="true" data-fa-processed="" aria-label="Instagram" data-prefix="fab" data-icon="instagram" role="img" viewBox="0 0 448 512">
+                    <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                </svg>				</a>
+			
+			<div class="sbi_hover_bottom "  style="color: rgba(255,255,255,1)">
+
+				
+									<div
+						class="sbi_meta" >
+
+							<span
+		class="sbi_likes" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-heart fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="heart" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M414.9 24C361.8 24 312 65.7 288 89.3 264 65.7 214.2 24 161.1 24 70.3 24 16 76.9 16 165.5c0 72.6 66.8 133.3 69.2 135.4l187 180.8c8.8 8.5 22.8 8.5 31.6 0l186.7-180.2c2.7-2.7 69.5-63.5 69.5-136C560 76.9 505.7 24 414.9 24z"></path></svg>		736	</span>
+	<span
+		class="sbi_comments" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-comment fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="comment" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M576 240c0 115-129 208-288 208-48.3 0-93.9-8.6-133.9-23.8-40.3 31.2-89.8 50.3-142.4 55.7-5.2.6-10.2-2.8-11.5-7.7-1.3-5 2.7-8.1 6.6-11.8 19.3-18.4 42.7-32.8 51.9-94.6C21.9 330.9 0 287.3 0 240 0 125.1 129 32 288 32s288 93.1 288 208z"></path></svg>		9	</span>
+					</div>
+				
+			</div>
+
+			<a class="sbi_link_area nofancybox" rel="nofollow noopener" href="https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/932217305_18646386193028361_7501563110750239086_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=103&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=62q-s1Qny30Q7kNvwHWj4sF&#038;_nc_oc=AdqWY3M-UyjYq6_yQjIsQTCyo7fkz90QCxVoVXADV8ElMyWYHeR5wseApCh2lry4waU&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQL7Nvd15pDN2HZjllRt6z9F1WF0XB4GDILVmuAoDXH4JbLFq5f6ooekkfykLDjhhtc2tAI56qXKig&#038;_nc_ct=RQosPBUKFQ4AAAA&#038;oh=00_AQVClFrYx-b_oKsCKOXGYTR5UqSth3QCNBR1kWSHwQ8qNA&#038;oe=6B164C56"
+			   data-lightbox-sbi=""
+			   data-title="The crew finished up putting the final touches on the terrain for opening day!! We cannot wait to see you tomorrow for some Turkey Day laps 🦃 ⛷️ &lt;br&gt;
+&lt;br&gt;
+🎥: @ianfrankfilms &lt;br&gt;
+&lt;br&gt;
+#GETUPHERE #skidiscovery #winter #montana"
+			   data-video="missing"
+			   data-carousel=""
+			   data-id="sbi_18182700580451129" data-user="discoveryskiarea"
+			   data-url="https://www.instagram.com/reel/DgMA8-iRWC4/" data-avatar="https://scontent-fra5-1.cdninstagram.com/v/t51.2885-19/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF"
+			   data-account-type="business"
+			   data-iframe=''
+			   data-media-type="reels"
+			   data-posted-on=""
+			   data-likes="736"
+			   data-comments="9"
+			   data-custom-avatar="">
+				<span class="sbi-screenreader">
+					Open post by discoveryskiarea with ID 18182700580451129				</span>
+				<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>			</a>
+		</div>
+
+		<a class="sbi_photo" target="_blank" rel="nofollow noopener" href="https://www.instagram.com/reel/DgMA8-iRWC4/"
+		   data-full-res="https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/932217305_18646386193028361_7501563110750239086_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=103&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=62q-s1Qny30Q7kNvwHWj4sF&#038;_nc_oc=AdqWY3M-UyjYq6_yQjIsQTCyo7fkz90QCxVoVXADV8ElMyWYHeR5wseApCh2lry4waU&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQL7Nvd15pDN2HZjllRt6z9F1WF0XB4GDILVmuAoDXH4JbLFq5f6ooekkfykLDjhhtc2tAI56qXKig&#038;_nc_ct=RQosPBUKFQ4AAAA&#038;oh=00_AQVClFrYx-b_oKsCKOXGYTR5UqSth3QCNBR1kWSHwQ8qNA&#038;oe=6B164C56"
+		   data-img-src-set="{&quot;d&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/932217305_18646386193028361_7501563110750239086_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=62q-s1Qny30Q7kNvwHWj4sF&amp;_nc_oc=AdqWY3M-UyjYq6_yQjIsQTCyo7fkz90QCxVoVXADV8ElMyWYHeR5wseApCh2lry4waU&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQL7Nvd15pDN2HZjllRt6z9F1WF0XB4GDILVmuAoDXH4JbLFq5f6ooekkfykLDjhhtc2tAI56qXKig&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQVClFrYx-b_oKsCKOXGYTR5UqSth3QCNBR1kWSHwQ8qNA&amp;oe=6B164C56&quot;,&quot;150&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/932217305_18646386193028361_7501563110750239086_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=62q-s1Qny30Q7kNvwHWj4sF&amp;_nc_oc=AdqWY3M-UyjYq6_yQjIsQTCyo7fkz90QCxVoVXADV8ElMyWYHeR5wseApCh2lry4waU&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQL7Nvd15pDN2HZjllRt6z9F1WF0XB4GDILVmuAoDXH4JbLFq5f6ooekkfykLDjhhtc2tAI56qXKig&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQVClFrYx-b_oKsCKOXGYTR5UqSth3QCNBR1kWSHwQ8qNA&amp;oe=6B164C56&quot;,&quot;320&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/932217305_18646386193028361_7501563110750239086_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=62q-s1Qny30Q7kNvwHWj4sF&amp;_nc_oc=AdqWY3M-UyjYq6_yQjIsQTCyo7fkz90QCxVoVXADV8ElMyWYHeR5wseApCh2lry4waU&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQL7Nvd15pDN2HZjllRt6z9F1WF0XB4GDILVmuAoDXH4JbLFq5f6ooekkfykLDjhhtc2tAI56qXKig&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQVClFrYx-b_oKsCKOXGYTR5UqSth3QCNBR1kWSHwQ8qNA&amp;oe=6B164C56&quot;,&quot;640&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/932217305_18646386193028361_7501563110750239086_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=62q-s1Qny30Q7kNvwHWj4sF&amp;_nc_oc=AdqWY3M-UyjYq6_yQjIsQTCyo7fkz90QCxVoVXADV8ElMyWYHeR5wseApCh2lry4waU&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQL7Nvd15pDN2HZjllRt6z9F1WF0XB4GDILVmuAoDXH4JbLFq5f6ooekkfykLDjhhtc2tAI56qXKig&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQVClFrYx-b_oKsCKOXGYTR5UqSth3QCNBR1kWSHwQ8qNA&amp;oe=6B164C56&quot;}" tabindex="-1">
+			<img decoding="async" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png" alt="The crew finished up putting the final touches on the terrain for opening day!! We cannot wait to see you tomorrow for some Turkey Day laps 🦃 ⛷️ 
+
+🎥: @ianfrankfilms 
+
+#GETUPHERE #skidiscovery #winter #montana">
+		</a>
+	</div>
+
+
+		
+		<div class="sbi_info_wrapper">
+			<div class="sbi_info ">
+
+				
+				<div class="sbi_meta_wrap">
+					
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="sbi-divider"></div>
+</div>
+<div class="sbi_item sbi_type_carousel sbi_new sbi_transition" role="listitem"	 id="sbi_17925320430530212" data-date="1795574181"
+	 data-numcomments="12" >
+	<div class="sbi_inner_wrap" >
+
+		
+			<div class="sbi_photo_wrap"  style="border-radius: inherit;">
+				<svg class="svg-inline--fa fa-clone fa-w-16 sbi_lightbox_carousel_icon" aria-hidden="true" aria-label="Clone" data-fa-proƒcessed="" data-prefix="far" data-icon="clone" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <path fill="currentColor" d="M464 0H144c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h320c26.51 0 48-21.49 48-48v-48h48c26.51 0 48-21.49 48-48V48c0-26.51-21.49-48-48-48zM362 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h42v224c0 26.51 21.49 48 48 48h224v42a6 6 0 0 1-6 6zm96-96H150a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h308a6 6 0 0 1 6 6v308a6 6 0 0 1-6 6z"></path>
+                </svg>		
+		<div  style="background: rgba(12,12,12,0.85)"  class="sbi_link " >
+			<div class="sbi_hover_top">
+
+					<p class="sbi_hover_caption_wrap"
+		>
+		<span
+			class="sbi_caption" style="color: rgba(255,255,255,1)">You may have seen the ole Tucker parked on the sidelines covered in snow most of the ski season, but it still get’s put to work every year packing in the early season snow creating the solid base for some of your favorite runs! Being nearly 50yrs old, it’s a rough shaky ride but it still works hard every year prepping the mountain for the season!<br><br>We are stoked to see you back on the mountain in just a few days! We will still be opening with the Easy Chair and Totem off (Bunny Hill + Magic Carpet). The outlook for snow is looking epic over the weekend as of now so keep doing those snow dances! We will update with any additional terrain opening if/when we are able to!<br><br>#GETUPHERE #skidiscovery #winter #snow #montana</span>
+	</p>
+
+			</div>
+
+							<a class="sbi_instagram_link" target="_blank" rel="nofollow noopener"
+				   href="https://www.instagram.com/p/DgJeMw3EVLE/"  style="color: rgba(255,255,255,1)">
+					<span class="sbi-screenreader">
+						View Instagram post by discoveryskiarea					</span>
+					<svg class="svg-inline--fa fa-instagram fa-w-14" aria-hidden="true" data-fa-processed="" aria-label="Instagram" data-prefix="fab" data-icon="instagram" role="img" viewBox="0 0 448 512">
+                    <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                </svg>				</a>
+			
+			<div class="sbi_hover_bottom "  style="color: rgba(255,255,255,1)">
+
+				
+									<div
+						class="sbi_meta" >
+
+							<span
+		class="sbi_likes" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-heart fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="heart" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M414.9 24C361.8 24 312 65.7 288 89.3 264 65.7 214.2 24 161.1 24 70.3 24 16 76.9 16 165.5c0 72.6 66.8 133.3 69.2 135.4l187 180.8c8.8 8.5 22.8 8.5 31.6 0l186.7-180.2c2.7-2.7 69.5-63.5 69.5-136C560 76.9 505.7 24 414.9 24z"></path></svg>		977	</span>
+	<span
+		class="sbi_comments" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-comment fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="comment" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M576 240c0 115-129 208-288 208-48.3 0-93.9-8.6-133.9-23.8-40.3 31.2-89.8 50.3-142.4 55.7-5.2.6-10.2-2.8-11.5-7.7-1.3-5 2.7-8.1 6.6-11.8 19.3-18.4 42.7-32.8 51.9-94.6C21.9 330.9 0 287.3 0 240 0 125.1 129 32 288 32s288 93.1 288 208z"></path></svg>		12	</span>
+					</div>
+				
+			</div>
+
+			<a class="sbi_link_area nofancybox" rel="nofollow noopener" href="https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/926263796_18646126600028361_2965845583074252679_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=106&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&#038;_nc_ohc=LKx_14-3TxAQ7kNvwFak8ei&#038;_nc_oc=AdoFxrHRopVyGJhYsWJfB2G49dzc1RdbR3BDr1JjBsSROndA4jFL4wSXfUZBmh3aWoM&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQLDmw_5GE1S69hJlqHTa7bq0dk_WK4j_KmPJegE36G9nfMD1bMXAvil4og9DR--dlCRb5Qrl9-WXg&#038;_nc_ct=RQosPBUKFQoAAAA&#038;oh=00_AQUBKBhwT5VL2TB3uld-g9CBgABvYPbedBLpxSN6vTfiaA&#038;oe=6B166429"
+			   data-lightbox-sbi=""
+			   data-title="You may have seen the ole Tucker parked on the sidelines covered in snow most of the ski season, but it still get’s put to work every year packing in the early season snow creating the solid base for some of your favorite runs! Being nearly 50yrs old, it’s a rough shaky ride but it still works hard every year prepping the mountain for the season!&lt;br&gt;
+&lt;br&gt;
+We are stoked to see you back on the mountain in just a few days! We will still be opening with the Easy Chair and Totem off (Bunny Hill + Magic Carpet). The outlook for snow is looking epic over the weekend as of now so keep doing those snow dances! We will update with any additional terrain opening if/when we are able to!&lt;br&gt;
+&lt;br&gt;
+#GETUPHERE #skidiscovery #winter #snow #montana"
+			   data-video="https://scontent-mad1-1.cdninstagram.com/o1/v/t16/f2/m84/AQPl8MopDlRtChrQ_DVeFLxyuxbTC1YGvr4pIohz4OOcLLXWymUk4CaB5uzY_dAeby2Jkh5lOhjPU-WH1O7iY4XOgGp9ZDh8kFX0J1I.mp4?_nc_cat=107&amp;_nc_sid=5e9851&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;_nc_ohc=h93MMiOlAFwQ7kNvwEWBsTl&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NDYxMjY1NjQwMjgzNjEsImFzc2V0X2FnZV9kYXlzIjo3LCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;vs=243482b4fcd7021b&amp;_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMkE1RjA0MUJBRUU0N0Q5OERBRUFCQUM3NUU5QzdCM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmkr_J5LSjn0IVAigCQzMsF0AgAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXuB2XEngEA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;edm=ANo9K5cEAAAA&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_tpa=Q5bMBQKfctIMDAthYeh118eydUlbZl4nmb2NcF75A10v_MJ5vWy1D5Fbnzt12DLoYCSPs7E7KwgYsT_uDw&amp;_nc_enc=U4kehYyQmJCt8adRxHs6paoZAu4YTKzxUuGMQTKrfVPCFhagIm9tG_Gc0y-caU_jbJVQvmiG3tpKCRK2Fdrnvk5vCft359ZqcAipZul9Dt-yAwZo0RUlsO_sHa9kWc3odsAq-4V_u3E3rqfk&amp;oh=00_AQXEiOuAWkZVXHO1EA04PYqwW44lZApcYD9snDHsjZbFRw&amp;oe=6B124CE9"
+			   data-carousel="{&quot;data&quot;:[{&quot;type&quot;:&quot;video&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/o1\/v\/t16\/f2\/m84\/AQPl8MopDlRtChrQ_DVeFLxyuxbTC1YGvr4pIohz4OOcLLXWymUk4CaB5uzY_dAeby2Jkh5lOhjPU-WH1O7iY4XOgGp9ZDh8kFX0J1I.mp4?_nc_cat=107&amp;_nc_sid=5e9851&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;_nc_ohc=h93MMiOlAFwQ7kNvwEWBsTl&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NDYxMjY1NjQwMjgzNjEsImFzc2V0X2FnZV9kYXlzIjo3LCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;vs=243482b4fcd7021b&amp;_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMkE1RjA0MUJBRUU0N0Q5OERBRUFCQUM3NUU5QzdCM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmkr_J5LSjn0IVAigCQzMsF0AgAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXuB2XEngEA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;edm=ANo9K5cEAAAA&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_tpa=Q5bMBQKfctIMDAthYeh118eydUlbZl4nmb2NcF75A10v_MJ5vWy1D5Fbnzt12DLoYCSPs7E7KwgYsT_uDw&amp;_nc_enc=U4kehYyQmJCt8adRxHs6paoZAu4YTKzxUuGMQTKrfVPCFhagIm9tG_Gc0y-caU_jbJVQvmiG3tpKCRK2Fdrnvk5vCft359ZqcAipZul9Dt-yAwZo0RUlsO_sHa9kWc3odsAq-4V_u3E3rqfk&amp;oh=00_AQXEiOuAWkZVXHO1EA04PYqwW44lZApcYD9snDHsjZbFRw&amp;oe=6B124CE9&quot;},{&quot;type&quot;:&quot;video&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/o1\/v\/t16\/f2\/m84\/AQMU08KQnQHHtpNDPZPRR0zh7a3GcTNBnkhVHwtva2lkP77lD6B2I309o7TYh5impWLV7vHmWgINSjPUva3OIdhjAcFYyRx4TWm59us.mp4?_nc_cat=110&amp;_nc_sid=5e9851&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;_nc_ohc=sHvxTv0ehmsQ7kNvwE1bosE&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NDYxMjY1NjcwMjgzNjEsImFzc2V0X2FnZV9kYXlzIjo3LCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;vs=e9b86164d4c5215&amp;_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80NUVFQjlEQTY4Njk0RkQzODREOTk3NTBCMzRGRTMzOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmktq357Sjn0IVAigCQzMsF0AgAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXuB2XEngEA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;edm=ANo9K5cEAAAA&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_tpa=Q5bMBQLTZ4l00qZo2r-ht9AS0O1H5VJpcSTQBm_5rbHGXm-ornpSzVCnpA_IScisyrVEgS3KfrsJYXCLkA&amp;_nc_enc=U73OpcU07okxqAA3eFplIo8tkHT_czPhaYLCZZiZ6vEoHzNoPIxU7APFp8o4oYav4tlnigrrYXxTUst4_-gOUctiRwQQNaQqwPwzfIZJl5a28hBcUziIx1-wUtnAr3KyEHxVg-FrtG4qUhal&amp;oh=00_AQWBUwrMfMTpp84LARyfIz8_ddeWDSfu0E3VqK1NRgU3iQ&amp;oe=6B1242F2&quot;},{&quot;type&quot;:&quot;video&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/o1\/v\/t16\/f2\/m84\/AQPY0yWpbGJHQUVi7-kx3ZV8KvwDjB75u9KUAz57zEAOVZPF-fLTz0_HdKmXjeOEp4qF5N9zvGjihphBM-V56WahCVB1uuqBXSo4Wd8.mp4?_nc_cat=110&amp;_nc_sid=5e9851&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;_nc_ohc=Mw6b2HEHyIcQ7kNvwGFEgIy&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NDYxMjY2MTUwMjgzNjEsImFzc2V0X2FnZV9kYXlzIjo3LCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;vs=84b0eb79d74871a&amp;_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9FMTVERjVGREVGMzQ0MkZCQTRDQTgzRDc0NTlERDVEQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmkoqblbWjn0IVAigCQzMsF0AgAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXuB2XEngEA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;edm=ANo9K5cEAAAA&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_tpa=Q5bMBQIt6g4FL3_Xk1jAeiVH2GtHVRQocGwpQdGqHl2QaBzdggjrN6utCEY7xZ-XvL80Pw5TSi5LMGXMKA&amp;_nc_enc=U31u94Do-ryFPDi-7Pg97wV1DckEc7LMc7qgJYrfnecgdcXMxFORlqnjUFBSEM5ZJukTV0ePkBKgdHabIkP7BMxJF_T6Q1daSc0fN8TEDgGyCu4S71RPawkhcjXMYWy3l6OYKgURbHkzBCV0&amp;oh=00_AQW9ZbRXfmeOobYJr1tlAD_8_STljJUPaoQCmMW4moemEA&amp;oe=6B12663E&quot;},{&quot;type&quot;:&quot;video&quot;,&quot;media&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/o1\/v\/t16\/f2\/m84\/AQNHFmQ7QD8cggAkXncfhfCJ7KwVMX60tXZG8rxDY2Yw0dC-3Bwc7cvoKFu4B4ZB2sc7IEwug2JqrSg8DaprZXXcliobi_GF13lbP9w.mp4?_nc_cat=108&amp;_nc_sid=5e9851&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;_nc_ohc=CJOgcyGFv9EQ7kNvwHD6Kiz&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2NDYxMjY2NzIwMjgzNjEsImFzc2V0X2FnZV9kYXlzIjo3LCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;vs=16b385eda41f96c2&amp;_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMkYyNERCRDY5Qjc0QTQwODRDMjQ2MjQxQjQ5MERDRl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsDiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATESY29weV9zYW1wbGVfZ3JvdXBzATEVAAAmkovJy7Wjn0IVAigCQzMsF0AgAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXuB2XEngEA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;edm=ANo9K5cEAAAA&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_tpa=Q5bMBQKZp9zm9JxCBgokTPnGGGwmMuU6y3gpjXaO84mi1EB6S85ECkQc3cUEBhynCkO1pBQZotpLugaRyQ&amp;_nc_enc=U22NX6ovOcXs2HPebWfW2njvMwzpJ8FtarDUdM9nMYFcRSYCCyUqrOwPdWdmZwoZ9cJ9-oNLd097ER6CM96jSReI35rnnXVCVD4YcTCHLSFatqGVVOJLMZXDaRYVytM_XJZ-kEM4LYPIovrW&amp;oh=00_AQXURa9J1yyt8YnRoiVnWOd2UlcvP_goubCrdhcx0YbHRQ&amp;oe=6B125BEC&quot;}],&quot;vid_first&quot;:true}"
+			   data-id="sbi_17925320430530212" data-user="discoveryskiarea"
+			   data-url="https://www.instagram.com/p/DgJeMw3EVLE/" data-avatar="https://scontent-fra5-1.cdninstagram.com/v/t51.2885-19/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF"
+			   data-account-type="business"
+			   data-iframe=''
+			   data-media-type="feed"
+			   data-posted-on=""
+			   data-likes="977"
+			   data-comments="12"
+			   data-custom-avatar="">
+				<span class="sbi-screenreader">
+					Open post by discoveryskiarea with ID 17925320430530212				</span>
+							</a>
+		</div>
+
+		<a class="sbi_photo" target="_blank" rel="nofollow noopener" href="https://www.instagram.com/p/DgJeMw3EVLE/"
+		   data-full-res="https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/926263796_18646126600028361_2965845583074252679_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=106&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&#038;_nc_ohc=LKx_14-3TxAQ7kNvwFak8ei&#038;_nc_oc=AdoFxrHRopVyGJhYsWJfB2G49dzc1RdbR3BDr1JjBsSROndA4jFL4wSXfUZBmh3aWoM&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQLDmw_5GE1S69hJlqHTa7bq0dk_WK4j_KmPJegE36G9nfMD1bMXAvil4og9DR--dlCRb5Qrl9-WXg&#038;_nc_ct=RQosPBUKFQoAAAA&#038;oh=00_AQUBKBhwT5VL2TB3uld-g9CBgABvYPbedBLpxSN6vTfiaA&#038;oe=6B166429"
+		   data-img-src-set="{&quot;d&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/926263796_18646126600028361_2965845583074252679_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=LKx_14-3TxAQ7kNvwFak8ei&amp;_nc_oc=AdoFxrHRopVyGJhYsWJfB2G49dzc1RdbR3BDr1JjBsSROndA4jFL4wSXfUZBmh3aWoM&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQLDmw_5GE1S69hJlqHTa7bq0dk_WK4j_KmPJegE36G9nfMD1bMXAvil4og9DR--dlCRb5Qrl9-WXg&amp;_nc_ct=RQosPBUKFQoAAAA&amp;oh=00_AQUBKBhwT5VL2TB3uld-g9CBgABvYPbedBLpxSN6vTfiaA&amp;oe=6B166429&quot;,&quot;150&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/926263796_18646126600028361_2965845583074252679_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=LKx_14-3TxAQ7kNvwFak8ei&amp;_nc_oc=AdoFxrHRopVyGJhYsWJfB2G49dzc1RdbR3BDr1JjBsSROndA4jFL4wSXfUZBmh3aWoM&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQLDmw_5GE1S69hJlqHTa7bq0dk_WK4j_KmPJegE36G9nfMD1bMXAvil4og9DR--dlCRb5Qrl9-WXg&amp;_nc_ct=RQosPBUKFQoAAAA&amp;oh=00_AQUBKBhwT5VL2TB3uld-g9CBgABvYPbedBLpxSN6vTfiaA&amp;oe=6B166429&quot;,&quot;320&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/926263796_18646126600028361_2965845583074252679_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=LKx_14-3TxAQ7kNvwFak8ei&amp;_nc_oc=AdoFxrHRopVyGJhYsWJfB2G49dzc1RdbR3BDr1JjBsSROndA4jFL4wSXfUZBmh3aWoM&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQLDmw_5GE1S69hJlqHTa7bq0dk_WK4j_KmPJegE36G9nfMD1bMXAvil4og9DR--dlCRb5Qrl9-WXg&amp;_nc_ct=RQosPBUKFQoAAAA&amp;oh=00_AQUBKBhwT5VL2TB3uld-g9CBgABvYPbedBLpxSN6vTfiaA&amp;oe=6B166429&quot;,&quot;640&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.82787-15\/926263796_18646126600028361_2965845583074252679_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=LKx_14-3TxAQ7kNvwFak8ei&amp;_nc_oc=AdoFxrHRopVyGJhYsWJfB2G49dzc1RdbR3BDr1JjBsSROndA4jFL4wSXfUZBmh3aWoM&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQLDmw_5GE1S69hJlqHTa7bq0dk_WK4j_KmPJegE36G9nfMD1bMXAvil4og9DR--dlCRb5Qrl9-WXg&amp;_nc_ct=RQosPBUKFQoAAAA&amp;oh=00_AQUBKBhwT5VL2TB3uld-g9CBgABvYPbedBLpxSN6vTfiaA&amp;oe=6B166429&quot;}" tabindex="-1">
+			<img decoding="async" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png" alt="You may have seen the ole Tucker parked on the sidelines covered in snow most of the ski season, but it still get’s put to work every year packing in the early season snow creating the solid base for some of your favorite runs! Being nearly 50yrs old, it’s a rough shaky ride but it still works hard every year prepping the mountain for the season!
+
+We are stoked to see you back on the mountain in just a few days! We will still be opening with the Easy Chair and Totem off (Bunny Hill + Magic Carpet). The outlook for snow is looking epic over the weekend as of now so keep doing those snow dances! We will update with any additional terrain opening if/when we are able to!
+
+#GETUPHERE #skidiscovery #winter #snow #montana">
+		</a>
+	</div>
+
+
+		
+		<div class="sbi_info_wrapper">
+			<div class="sbi_info ">
+
+				
+				<div class="sbi_meta_wrap">
+					
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="sbi-divider"></div>
+</div>
+<div class="sbi_item sbi_type_video sbi_new sbi_transition" role="listitem"	 id="sbi_18222675085358156" data-date="1795475465"
+	 data-numcomments="16" >
+	<div class="sbi_inner_wrap" >
+
+		
+			<div class="sbi_photo_wrap"  style="border-radius: inherit;">
+						<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>
+		<div  style="background: rgba(12,12,12,0.85)"  class="sbi_link " >
+			<div class="sbi_hover_top">
+
+					<p class="sbi_hover_caption_wrap"
+		>
+		<span
+			class="sbi_caption" style="color: rgba(255,255,255,1)">IT’S HAPPENNING!!! Discovery Ski Area will be kicking off the 26/27 season on Thanksgiving - November 26th 🦃⛷️🏂🦃<br><br>We will be opening with the Easy Chair &amp; Magic Carpet (Bunny Hill terrain)<br><br>Adult tickets for this opening terrain will be $10 with kids 5 and under skiing for free<br><br>**SNOW is in the forecast and further terrain MIGHT open pending amounts along with Ski Patrol &amp; Mountain Ops evaluation of the terrain. We are hopeful for more terrain opening and will announce if/when it does!!<br><br>#GETUPHERE #skidiscovery #winter #snow #montana</span>
+	</p>
+
+			</div>
+
+							<a class="sbi_instagram_link" target="_blank" rel="nofollow noopener"
+				   href="https://www.instagram.com/reel/DgGgNAjxhmc/"  style="color: rgba(255,255,255,1)">
+					<span class="sbi-screenreader">
+						View Instagram post by discoveryskiarea					</span>
+					<svg class="svg-inline--fa fa-instagram fa-w-14" aria-hidden="true" data-fa-processed="" aria-label="Instagram" data-prefix="fab" data-icon="instagram" role="img" viewBox="0 0 448 512">
+                    <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                </svg>				</a>
+			
+			<div class="sbi_hover_bottom "  style="color: rgba(255,255,255,1)">
+
+				
+									<div
+						class="sbi_meta" >
+
+							<span
+		class="sbi_likes" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-heart fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="heart" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M414.9 24C361.8 24 312 65.7 288 89.3 264 65.7 214.2 24 161.1 24 70.3 24 16 76.9 16 165.5c0 72.6 66.8 133.3 69.2 135.4l187 180.8c8.8 8.5 22.8 8.5 31.6 0l186.7-180.2c2.7-2.7 69.5-63.5 69.5-136C560 76.9 505.7 24 414.9 24z"></path></svg>		1418	</span>
+	<span
+		class="sbi_comments" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-comment fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="comment" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M576 240c0 115-129 208-288 208-48.3 0-93.9-8.6-133.9-23.8-40.3 31.2-89.8 50.3-142.4 55.7-5.2.6-10.2-2.8-11.5-7.7-1.3-5 2.7-8.1 6.6-11.8 19.3-18.4 42.7-32.8 51.9-94.6C21.9 330.9 0 287.3 0 240 0 125.1 129 32 288 32s288 93.1 288 208z"></path></svg>		16	</span>
+					</div>
+				
+			</div>
+
+			<a class="sbi_link_area nofancybox" rel="nofollow noopener" href="https://scontent-mad2-1.cdninstagram.com/v/t51.71878-15/906098989_2284125465497481_7616675113259110680_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=104&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=ZnoffI_Fdj4Q7kNvwGuDeOj&#038;_nc_oc=Adq3cQ3TCZS3bRBRCYOFXmaqwOEvrYaVXdbQn3KvfTxCZBD6ZBLScS4ww9EGL1U4oaQ&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQK7PC7RjZ2SEBaw7igtaLD_P9_tU68tFmbkvN3Q6GiIXojgpPP0Iph6Cr_qP8-4x8964eCQ4MnlKw&#038;_nc_ct=RQosPBUKFQQAAAA&#038;oh=00_AQUoDMG4gHavQ5sehfCjfevUwsna8V2qR0LiEs4OioHGmA&#038;oe=6B165E24"
+			   data-lightbox-sbi=""
+			   data-title="IT’S HAPPENNING!!! Discovery Ski Area will be kicking off the 26/27 season on Thanksgiving - November 26th 🦃⛷️🏂🦃&lt;br&gt;
+&lt;br&gt;
+We will be opening with the Easy Chair &amp; Magic Carpet (Bunny Hill terrain)&lt;br&gt;
+&lt;br&gt;
+Adult tickets for this opening terrain will be $10 with kids 5 and under skiing for free&lt;br&gt;
+&lt;br&gt;
+**SNOW is in the forecast and further terrain MIGHT open pending amounts along with Ski Patrol &amp; Mountain Ops evaluation of the terrain. We are hopeful for more terrain opening and will announce if/when it does!!&lt;br&gt;
+&lt;br&gt;
+#GETUPHERE #skidiscovery #winter #snow #montana"
+			   data-video="missing"
+			   data-carousel=""
+			   data-id="sbi_18222675085358156" data-user="discoveryskiarea"
+			   data-url="https://www.instagram.com/reel/DgGgNAjxhmc/" data-avatar="https://scontent-fra5-1.cdninstagram.com/v/t51.2885-19/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF"
+			   data-account-type="business"
+			   data-iframe=''
+			   data-media-type="reels"
+			   data-posted-on=""
+			   data-likes="1418"
+			   data-comments="16"
+			   data-custom-avatar="">
+				<span class="sbi-screenreader">
+					Open post by discoveryskiarea with ID 18222675085358156				</span>
+				<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>			</a>
+		</div>
+
+		<a class="sbi_photo" target="_blank" rel="nofollow noopener" href="https://www.instagram.com/reel/DgGgNAjxhmc/"
+		   data-full-res="https://scontent-mad2-1.cdninstagram.com/v/t51.71878-15/906098989_2284125465497481_7616675113259110680_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=104&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=ZnoffI_Fdj4Q7kNvwGuDeOj&#038;_nc_oc=Adq3cQ3TCZS3bRBRCYOFXmaqwOEvrYaVXdbQn3KvfTxCZBD6ZBLScS4ww9EGL1U4oaQ&#038;_nc_zt=23&#038;_nc_ht=scontent-mad2-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQK7PC7RjZ2SEBaw7igtaLD_P9_tU68tFmbkvN3Q6GiIXojgpPP0Iph6Cr_qP8-4x8964eCQ4MnlKw&#038;_nc_ct=RQosPBUKFQQAAAA&#038;oh=00_AQUoDMG4gHavQ5sehfCjfevUwsna8V2qR0LiEs4OioHGmA&#038;oe=6B165E24"
+		   data-img-src-set="{&quot;d&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.71878-15\/906098989_2284125465497481_7616675113259110680_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ZnoffI_Fdj4Q7kNvwGuDeOj&amp;_nc_oc=Adq3cQ3TCZS3bRBRCYOFXmaqwOEvrYaVXdbQn3KvfTxCZBD6ZBLScS4ww9EGL1U4oaQ&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQK7PC7RjZ2SEBaw7igtaLD_P9_tU68tFmbkvN3Q6GiIXojgpPP0Iph6Cr_qP8-4x8964eCQ4MnlKw&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQUoDMG4gHavQ5sehfCjfevUwsna8V2qR0LiEs4OioHGmA&amp;oe=6B165E24&quot;,&quot;150&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.71878-15\/906098989_2284125465497481_7616675113259110680_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ZnoffI_Fdj4Q7kNvwGuDeOj&amp;_nc_oc=Adq3cQ3TCZS3bRBRCYOFXmaqwOEvrYaVXdbQn3KvfTxCZBD6ZBLScS4ww9EGL1U4oaQ&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQK7PC7RjZ2SEBaw7igtaLD_P9_tU68tFmbkvN3Q6GiIXojgpPP0Iph6Cr_qP8-4x8964eCQ4MnlKw&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQUoDMG4gHavQ5sehfCjfevUwsna8V2qR0LiEs4OioHGmA&amp;oe=6B165E24&quot;,&quot;320&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.71878-15\/906098989_2284125465497481_7616675113259110680_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ZnoffI_Fdj4Q7kNvwGuDeOj&amp;_nc_oc=Adq3cQ3TCZS3bRBRCYOFXmaqwOEvrYaVXdbQn3KvfTxCZBD6ZBLScS4ww9EGL1U4oaQ&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQK7PC7RjZ2SEBaw7igtaLD_P9_tU68tFmbkvN3Q6GiIXojgpPP0Iph6Cr_qP8-4x8964eCQ4MnlKw&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQUoDMG4gHavQ5sehfCjfevUwsna8V2qR0LiEs4OioHGmA&amp;oe=6B165E24&quot;,&quot;640&quot;:&quot;https:\/\/scontent-mad2-1.cdninstagram.com\/v\/t51.71878-15\/906098989_2284125465497481_7616675113259110680_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ZnoffI_Fdj4Q7kNvwGuDeOj&amp;_nc_oc=Adq3cQ3TCZS3bRBRCYOFXmaqwOEvrYaVXdbQn3KvfTxCZBD6ZBLScS4ww9EGL1U4oaQ&amp;_nc_zt=23&amp;_nc_ht=scontent-mad2-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQK7PC7RjZ2SEBaw7igtaLD_P9_tU68tFmbkvN3Q6GiIXojgpPP0Iph6Cr_qP8-4x8964eCQ4MnlKw&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQUoDMG4gHavQ5sehfCjfevUwsna8V2qR0LiEs4OioHGmA&amp;oe=6B165E24&quot;}" tabindex="-1">
+			<img decoding="async" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png" alt="IT’S HAPPENNING!!! Discovery Ski Area will be kicking off the 26/27 season on Thanksgiving - November 26th 🦃⛷️🏂🦃
+
+We will be opening with the Easy Chair &amp; Magic Carpet (Bunny Hill terrain)
+
+Adult tickets for this opening terrain will be $10 with kids 5 and under skiing for free
+
+**SNOW is in the forecast and further terrain MIGHT open pending amounts along with Ski Patrol &amp; Mountain Ops evaluation of the terrain. We are hopeful for more terrain opening and will announce if/when it does!!
+
+#GETUPHERE #skidiscovery #winter #snow #montana">
+		</a>
+	</div>
+
+
+		
+		<div class="sbi_info_wrapper">
+			<div class="sbi_info ">
+
+				
+				<div class="sbi_meta_wrap">
+					
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="sbi-divider"></div>
+</div>
+<div class="sbi_item sbi_type_video sbi_new sbi_transition" role="listitem"	 id="sbi_18000914670100210" data-date="1795287431"
+	 data-numcomments="18" >
+	<div class="sbi_inner_wrap" >
+
+		
+			<div class="sbi_photo_wrap"  style="border-radius: inherit;">
+						<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>
+		<div  style="background: rgba(12,12,12,0.85)"  class="sbi_link " >
+			<div class="sbi_hover_top">
+
+					<p class="sbi_hover_caption_wrap"
+		>
+		<span
+			class="sbi_caption" style="color: rgba(255,255,255,1)">We’ve been working hard across the mountain prepping to see YOU on the slopes again for the 26/27 season! #seeyousoon<br><br>Shout out to our entire crew from Mountain Ops to Cafe staff and everyone in between 🙌<br><br>#skidiscovery #winter #snow #montana</span>
+	</p>
+
+			</div>
+
+							<a class="sbi_instagram_link" target="_blank" rel="nofollow noopener"
+				   href="https://www.instagram.com/reel/DgA6YzCzPsw/"  style="color: rgba(255,255,255,1)">
+					<span class="sbi-screenreader">
+						View Instagram post by discoveryskiarea					</span>
+					<svg class="svg-inline--fa fa-instagram fa-w-14" aria-hidden="true" data-fa-processed="" aria-label="Instagram" data-prefix="fab" data-icon="instagram" role="img" viewBox="0 0 448 512">
+                    <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                </svg>				</a>
+			
+			<div class="sbi_hover_bottom "  style="color: rgba(255,255,255,1)">
+
+				
+									<div
+						class="sbi_meta" >
+
+							<span
+		class="sbi_likes" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-heart fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="heart" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M414.9 24C361.8 24 312 65.7 288 89.3 264 65.7 214.2 24 161.1 24 70.3 24 16 76.9 16 165.5c0 72.6 66.8 133.3 69.2 135.4l187 180.8c8.8 8.5 22.8 8.5 31.6 0l186.7-180.2c2.7-2.7 69.5-63.5 69.5-136C560 76.9 505.7 24 414.9 24z"></path></svg>		969	</span>
+	<span
+		class="sbi_comments" style="font-size: 13px;color: rgb(255,255,255);" >
+		<svg  style="font-size: 13px;color: rgb(255,255,255);" class="svg-inline--fa fa-comment fa-w-18" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="comment" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M576 240c0 115-129 208-288 208-48.3 0-93.9-8.6-133.9-23.8-40.3 31.2-89.8 50.3-142.4 55.7-5.2.6-10.2-2.8-11.5-7.7-1.3-5 2.7-8.1 6.6-11.8 19.3-18.4 42.7-32.8 51.9-94.6C21.9 330.9 0 287.3 0 240 0 125.1 129 32 288 32s288 93.1 288 208z"></path></svg>		18	</span>
+					</div>
+				
+			</div>
+
+			<a class="sbi_link_area nofancybox" rel="nofollow noopener" href="https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/917309126_18645136102028361_5564001514937124986_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=101&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=v6F18RjNuB0Q7kNvwE0fRU1&#038;_nc_oc=AdrEYXetgNTM5UrKcNZwNl0g4sNdu4eu9LbvlrrRviBuQBiBbqkJqtSy-dJUc3Q-TcE&#038;_nc_zt=23&#038;_nc_ht=scontent-mad1-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQKgVqh9dtuv-rRSZ1Nybp911TIn6vTitqx5D5MvVR4hnL8WK_LYPpioV08O_nvaDiJNj91CSnnx3Q&#038;_nc_ct=RQosPBUKFQ4AAAA&#038;oh=00_AQWb4t15w74x0cQOlKugm_paszba1n1iE-I_hrBh4_BxrQ&#038;oe=6B165FD4"
+			   data-lightbox-sbi=""
+			   data-title="We’ve been working hard across the mountain prepping to see YOU on the slopes again for the 26/27 season! #seeyousoon&lt;br&gt;
+&lt;br&gt;
+Shout out to our entire crew from Mountain Ops to Cafe staff and everyone in between 🙌&lt;br&gt;
+&lt;br&gt;
+#skidiscovery #winter #snow #montana"
+			   data-video="missing"
+			   data-carousel=""
+			   data-id="sbi_18000914670100210" data-user="discoveryskiarea"
+			   data-url="https://www.instagram.com/reel/DgA6YzCzPsw/" data-avatar="https://scontent-fra5-1.cdninstagram.com/v/t51.2885-19/84282250_2444233632558526_7702214029292339200_n.jpg?stp=dst-jpg_s240x240_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GIoLBgW_rWp9BK8IAAAAAADawuNqbkULAAAB2402400j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MTQuQzMifQ%3D%3D&amp;_nc_ohc=qXKJoJRtoJsQ7kNvwFwKUOa&amp;_nc_oc=AdqxszmEK0KftpanF8PpAdhNrUV6j009_Ct2DEZMmnGgHbme8WOroOd5PJNRpoN0tQA&amp;_nc_zt=24&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQJhhPv0CJG1-il3-nlGJf0Q1tkaFkw5Fzeu0Z_yLN9qItoeNkNQcWgjNRp7h1jOLKnC8QlSmT3_Rw&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQRD_IvTor0cwXWRiHXtMkxdY7niomiEpNM1OAOC322wjg&amp;oe=6B037EEF"
+			   data-account-type="business"
+			   data-iframe=''
+			   data-media-type="reels"
+			   data-posted-on=""
+			   data-likes="969"
+			   data-comments="18"
+			   data-custom-avatar="">
+				<span class="sbi-screenreader">
+					Open post by discoveryskiarea with ID 18000914670100210				</span>
+				<svg style="color: rgba(255,255,255,1)" class="svg-inline--fa fa-play fa-w-14 sbi_playbtn" aria-label="Play" aria-hidden="true" data-fa-processed="" data-prefix="fa" data-icon="play" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>			</a>
+		</div>
+
+		<a class="sbi_photo" target="_blank" rel="nofollow noopener" href="https://www.instagram.com/reel/DgA6YzCzPsw/"
+		   data-full-res="https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/917309126_18645136102028361_5564001514937124986_n.jpg?stp=dst-jpg_e35_tt6&#038;_nc_cat=101&#038;_nc_map=urlgen_bucketless&#038;ccb=7-5&#038;_nc_sid=18de74&#038;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&#038;_nc_ohc=v6F18RjNuB0Q7kNvwE0fRU1&#038;_nc_oc=AdrEYXetgNTM5UrKcNZwNl0g4sNdu4eu9LbvlrrRviBuQBiBbqkJqtSy-dJUc3Q-TcE&#038;_nc_zt=23&#038;_nc_ht=scontent-mad1-1.cdninstagram.com&#038;edm=ANo9K5cEAAAA&#038;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&#038;_nc_tpa=Q5bMBQKgVqh9dtuv-rRSZ1Nybp911TIn6vTitqx5D5MvVR4hnL8WK_LYPpioV08O_nvaDiJNj91CSnnx3Q&#038;_nc_ct=RQosPBUKFQ4AAAA&#038;oh=00_AQWb4t15w74x0cQOlKugm_paszba1n1iE-I_hrBh4_BxrQ&#038;oe=6B165FD4"
+		   data-img-src-set="{&quot;d&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/917309126_18645136102028361_5564001514937124986_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=v6F18RjNuB0Q7kNvwE0fRU1&amp;_nc_oc=AdrEYXetgNTM5UrKcNZwNl0g4sNdu4eu9LbvlrrRviBuQBiBbqkJqtSy-dJUc3Q-TcE&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQKgVqh9dtuv-rRSZ1Nybp911TIn6vTitqx5D5MvVR4hnL8WK_LYPpioV08O_nvaDiJNj91CSnnx3Q&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQWb4t15w74x0cQOlKugm_paszba1n1iE-I_hrBh4_BxrQ&amp;oe=6B165FD4&quot;,&quot;150&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/917309126_18645136102028361_5564001514937124986_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=v6F18RjNuB0Q7kNvwE0fRU1&amp;_nc_oc=AdrEYXetgNTM5UrKcNZwNl0g4sNdu4eu9LbvlrrRviBuQBiBbqkJqtSy-dJUc3Q-TcE&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQKgVqh9dtuv-rRSZ1Nybp911TIn6vTitqx5D5MvVR4hnL8WK_LYPpioV08O_nvaDiJNj91CSnnx3Q&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQWb4t15w74x0cQOlKugm_paszba1n1iE-I_hrBh4_BxrQ&amp;oe=6B165FD4&quot;,&quot;320&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/917309126_18645136102028361_5564001514937124986_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=v6F18RjNuB0Q7kNvwE0fRU1&amp;_nc_oc=AdrEYXetgNTM5UrKcNZwNl0g4sNdu4eu9LbvlrrRviBuQBiBbqkJqtSy-dJUc3Q-TcE&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQKgVqh9dtuv-rRSZ1Nybp911TIn6vTitqx5D5MvVR4hnL8WK_LYPpioV08O_nvaDiJNj91CSnnx3Q&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQWb4t15w74x0cQOlKugm_paszba1n1iE-I_hrBh4_BxrQ&amp;oe=6B165FD4&quot;,&quot;640&quot;:&quot;https:\/\/scontent-mad1-1.cdninstagram.com\/v\/t51.82787-15\/917309126_18645136102028361_5564001514937124986_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=v6F18RjNuB0Q7kNvwE0fRU1&amp;_nc_oc=AdrEYXetgNTM5UrKcNZwNl0g4sNdu4eu9LbvlrrRviBuQBiBbqkJqtSy-dJUc3Q-TcE&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;edm=ANo9K5cEAAAA&amp;_nc_gid=uubafjlIZcpH0t5-kDNeJQ&amp;_nc_tpa=Q5bMBQKgVqh9dtuv-rRSZ1Nybp911TIn6vTitqx5D5MvVR4hnL8WK_LYPpioV08O_nvaDiJNj91CSnnx3Q&amp;_nc_ct=RQosPBUKFQ4AAAA&amp;oh=00_AQWb4t15w74x0cQOlKugm_paszba1n1iE-I_hrBh4_BxrQ&amp;oe=6B165FD4&quot;}" tabindex="-1">
+			<img decoding="async" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png" alt="We’ve been working hard across the mountain prepping to see YOU on the slopes again for the 26/27 season! #seeyousoon
+
+Shout out to our entire crew from Mountain Ops to Cafe staff and everyone in between 🙌
+
+#skidiscovery #winter #snow #montana">
+		</a>
+	</div>
+
+
+		
+		<div class="sbi_info_wrapper">
+			<div class="sbi_info ">
+
+				
+				<div class="sbi_meta_wrap">
+					
+									</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="sbi-divider"></div>
+</div>
+	</div>
+
+	<div id="sbi_load" >
+
+	<div class="sbi-screenreader" aria-live="polite" aria-atomic="true" data-sbi-feed-status></div>
+
+	
+	
+</div>
+
+		<span class="sbi_resized_image_data" data-feed-id="*1"
+		  data-resized="[]">
+	</span>
+	
+</div>
+
+</p>
+				<div id="main-feed" class="social-container">
+					<span>Follow us on:</span>
+					<div class="social-row">
+						<a class="social facebook" target="_blank" href="https://www.facebook.com/SkiDiscovery/">Facebook</a>
+						<a class="social instagram" target="_blank" href="https://www.instagram.com/discoveryskiarea/">Instagram</a>
+					</div>
+				</div>
+			</section>
+
+			<section id="section7" class="section-overlay">
+				<div class="tile-image" style="background-image: url('https://www.skidiscovery.com/wp-content/uploads/2017/10/20170316_Athena_0261_1440px.jpg')">
+					<div class="tile-content">
+						<h2 class="tile-header">Stay in the Know</h2>
+						<hr />
+						<h6 class="tile-subtitle trail-maps-subtitle">With the latest snow conditions, deals and news sent straight to your inbox.</h6>
+						
+                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_2' ><form method='post' enctype='multipart/form-data'  id='gform_2'  action='/' data-formid='2' novalidate>
+                        <div class='gform-body gform_body'><ul id='gform_fields_2' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><li id="field_2_7" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_2_7' class='gfield_label gform-field-label' for='input_2_7'><span class='gform-field-label__text'>Instagram</span></label><div class='ginput_container'><input name='input_7' id='input_2_7' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_2_7'>This field is for validation purposes and should be left unchanged.</div></li><li id="field_2_2" class="gfield gfield--type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible" data-group-id="a570c110" data-field-span="12"><label id='gfield_label_2_2' class='gfield_label gform-field-label' for='input_2_2'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_2' id='input_2_2' type='email' value='' class='medium'    aria-required="true" aria-invalid="false"  />
+                        </div></li><li id="field_2_6" class="gfield gfield--type-checkbox gfield--type-choice field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical" data-group-id="b5e2304b" data-field-span="12"><label id='gfield_label_2_6' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Snow Alerts</span></label><div class='ginput_container ginput_container_checkbox'><ul class='gfield_checkbox' id='input_2_6'><li class='gchoice gchoice_2_6_1'>
+								<input class='gfield-choice-input' name='input_6.1' type='checkbox'  value='New Snow'  id='choice_2_6_1'    aria-labelledby="label_2_6_1 gfield_label_2_6"/>
+								<label for='choice_2_6_1' id='label_2_6_1' class='gform-field-label gform-field-label--type-inline'>New Snow</label>
+							</li><li class='gchoice gchoice_2_6_2'>
+								<input class='gfield-choice-input' name='input_6.2' type='checkbox'  value='Daily Snow'  id='choice_2_6_2'    />
+								<label for='choice_2_6_2' id='label_2_6_2' class='gform-field-label gform-field-label--type-inline'>Daily Snow</label>
+							</li></ul></div></li><li id="field_2_5" class="gfield gfield--type-checkbox gfield--type-choice field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical" data-group-id="cec362c4" data-field-span="12"><label id='gfield_label_2_5' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>e-Newsletters &amp; Reminders</span></label><div class='ginput_container ginput_container_checkbox'><ul class='gfield_checkbox' id='input_2_5'><li class='gchoice gchoice_2_5_1'>
+								<input class='gfield-choice-input' name='input_5.1' type='checkbox'  value='March Madness'  id='choice_2_5_1'    aria-labelledby="label_2_5_1 gfield_label_2_5"/>
+								<label for='choice_2_5_1' id='label_2_5_1' class='gform-field-label gform-field-label--type-inline'>Season Pass Sale Reminder</label>
+							</li><li class='gchoice gchoice_2_5_2'>
+								<input class='gfield-choice-input' name='input_5.2' type='checkbox'  value='Discovery Newsletter'  id='choice_2_5_2'    />
+								<label for='choice_2_5_2' id='label_2_5_2' class='gform-field-label gform-field-label--type-inline'>Discovery Newsletter</label>
+							</li></ul></div></li></ul></div><div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_2' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' >Submit</button> 
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_2' value='postback' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_2' id='gform_theme_2' value='legacy' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_2' id='gform_style_settings_2' value='[]' />
+            <input type='hidden' class='gform_hidden' name='is_submit_2' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='2' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='/s6/23Ayo4QswV/MfYrL0mUFGxXY7gZfXOagN862vZW4eHQwh8HufllYl1aCzBTyNDkWntpeDCcUZXdMMdPvorFwOTdB9j/J9ey0049fENwzSQI=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_2' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjA1OGM1MzM5YjM0NzI2ZjkxMzc2ZWYzNTAzODdmOTMwNjBhOTAzZmFiZDNlZGM5ZTkyYjNiZGJiMjZlMDVkM2FcIixcIjIwZjg5ZGQ5YzVjNmUxYjM1OTIzM2EwYTZlMzRlMzgzYTg0MWM2ZWY4ZmQwMDA4YjlhMmQzNGY2YjQ5OTFlMzNcIl0sXCJnZm9ybV90aGVtZVwiOlwiZmI3ZjIzNzIxMjFjNzgwY2QwNDE2M2NlOWI4NzhjNDY2NzRhNDdkNWViNjcwNWQyOTcxY2U2MDk0M2Q1Yzc0M1wiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcImY0NGMwNjA0NGZiZGIyM2RmMzAwYjc0MWEyNzJiMGEzMmNiMTM4YzM4OTFiOWZjMTk3MzdmMzJmZDgxYjE0ZmZcIixcImZvcm1faWRcIjpcIjJiZTg3OTVkNTM0Zjc4MGQ1NDFhNDE5NGJmNzRiNDY2ZWRkZDc2YzIyZjRhYTBhYjg2NWMwZjM4M2I1OTE4NmJcIixcInVybFwiOlwiNTIzOGExMTk4MTMwMzcxZTRiZWQ3ZTMwM2MwMjg3OWZkZDhmMjc1ZGJiYzYwZDAwOGQ2YzdkYWRlZjViZGEyOVwiLFwic3RhdGVfdGltZXN0YW1wXCI6XCIzMDE2OGJhZWViMjBjZDc2MzgyMGEzMDNjZTU3Y2I2YjQ2YzYxM2U3ZmE4NDE0MWVjMGE0M2NlYmMxNWFiMGViXCJ9IiwiODdlZjg4ZmYzYmU3NzAyMTk3NmUzMzVhMGI5ZTFkMzRjYWEyOGY3YWY5Yjc2OTk3ODdkNzY3NDVkYjQzZDI0OCIsMTc5NjI3MDQ3NV0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_2' id='gform_target_page_number_2' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_2' id='gform_source_page_number_2' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div>					</div>
+				</div>		
+			</section>
+
+			<section id="contact-section" class="section-width">
+				<img id="rams-head" src="/wp-content/uploads/2017/10/DIS_Logo_GS.png" />
+				<h3 class="tile-heading">Contact &amp; Hours</h3>
+				<div class="tile-container">
+					<div class="main-tile contact-tile">
+						<div class="main-content">
+							<h4>General Contact Info</h4>
+							<hr/>
+							<p class="little-title">Address</p>
+							<p class="little-text">Discovery Ski Corp.</p>
+							<p class="little-text">PO Box 1250</p>
+							<p class="little-text">Philipsburg, MT 59858</p>
+							<p class="little-title">Email</p>
+							<p class="little-text"><a href="mailto:info@skidiscovery.com">info@skidiscovery.com</a></p>
+							<p class="little-title">Phone</p>
+							<p class="little-text">(406) 563-2184</p>
+							<p class="little-title">Ski Patrol Dispatch</p>
+							<p class="little-text">(406) 560-7741</p>
+							<p class="little-title">Snow Report</p>
+							<p class="little-text"><a href="/snow-report/">Snow Report &gt;</a></p>
+							<p class="little-title">Snow Safety</p>
+							<a href="/snow-safety" >Stay Safe at Discovery ></a>
+							<p class="little-title">Social Media</p>
+							<div class="social-container">
+								<a class="social facebook" target="_blank" href="https://www.facebook.com/SkiDiscovery/">Facebook</a>
+								<a class="social instagram" target="_blank" href="https://www.instagram.com/discoveryskiarea/">Instagram</a>
+							</div>
+						</div>
+					</div>
+					<div class="main-tile contact-tile">
+						<div class="main-content">
+							<h4>Hours of Operation</h4>
+							<hr/>
+							<div class="row-main">
+								<p class="little-title">Winter Season</p>
+								<p class="little-title">Early Dec Weather Permitting - April 4</p>
+							</div>
+							<div class="row">
+								<p>LIFTS</p>
+								<p class="little-text">9:30 A.M. - 4 P.M.</p>
+							</div>
+							<div class="row">
+								<p>BACKSIDE LIFTS</p>
+								<p class="little-text">10 A.M. - 3:45 P.M.</p>
+							</div>
+							<div class="row">
+								<p>CAFE</p>
+								<p class="little-text">10 A.M. - 3:30 P.M. BY RESERVATION</p>
+							</div>
+							<div class="row">
+								<p>TAP 'ER LITE BAR</p>
+								<p class="little-text">Open Fri - Sun 10am - 5pm</p>
+							</div>
+							<div class="row">
+								<p>TICKET OFFICE</p>
+								<p class="little-text">9 A.M. - 4 P.M.</p>
+							</div>
+							<div class="row">
+								<p>RENTAL SHOP</p>
+								<p class="little-text">MUST RESERVE ONLINE</p>
+							</div>
+							<div class="row">
+								<p>HALF-DAY TICKETS</p>
+								<p class="little-text">12:30 P.M.</p>
+							</div>
+							<div class="row-main">
+								<p class="little-title">Summer Season</p>
+								<p class="little-title">Mid May - Mid October</p>
+							</div>
+							<div class="row-main">
+								<p class="little-text">SAT-SUN</p>
+								<p class="little-text">11am-5pm SAT &amp; SUN</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="search-row">
+
+				<div class="site-branding2">
+					<span class="site-title">
+						<a href="https://www.skidiscovery.com/" rel="home">
+							<h1 class="title1">SKI</h1>
+							<img alt="Discovery ski areas rams head logo" class="ram-logo" src="/wp-content/uploads/2017/09/Disco-Ski-Logo-2.png"/>
+							<h1 class="title2">DISCOVERY</h1>
+						</a>
+					</span>
+				</div><!-- .site-branding -->
+
+				<a href="https://www.fs.usda.gov/bdnf/" id="forest-service" target="_blank">
+					<img id="forest-service-img" src="/wp-content/uploads/2019/02/us_forest_service_logo.png">
+					<p>Discovery Ski Area is operated under a special use permit with the Beaverhead-Deerlodge National Forest and is an equal opportunity provider.</p>
+				</a>
+
+				<div id="searchform-container"> 
+					<form role="search" method="get" id="searchform" class="searchform" action="/"> 
+						<label class="screen-reader-text" for="s">Search for:</label> 
+						<input type="text" value="" name="s" id="s" placeholder="search"/> 
+						<input type="submit" id="searchsubmit" value="" /> 
+					</form>
+				</div>
+			</section>
+
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+	<footer id="colophon" class="site-footer" role="contentinfo">
+		<div class="site-info">
+			<a href="https://wordpress.org/">Proudly powered by WordPress</a>
+			<span class="sep"> | </span>
+			Theme: pctheme by <a href="https://automattic.com/" rel="designer">PartnersCreative</a>.		</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/skidiscovery_theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<script>
+		( function ( body ) {
+			'use strict';
+			body.className = body.className.replace( /\btribe-no-js\b/, 'tribe-js' );
+		} )( document.body );
+		</script>
+		<!-- Custom Feeds for Instagram JS -->
+<script type="text/javascript">
+var sbiajaxurl = "https://www.skidiscovery.com/wp-admin/admin-ajax.php";
+
+</script>
+<script> /* <![CDATA[ */var tribe_l10n_datatables = {"aria":{"sort_ascending":": activate to sort column ascending","sort_descending":": activate to sort column descending"},"length_menu":"Show _MENU_ entries","empty_table":"No data available in table","info":"Showing _START_ to _END_ of _TOTAL_ entries","info_empty":"Showing 0 to 0 of 0 entries","info_filtered":"(filtered from _MAX_ total entries)","zero_records":"No matching records found","search":"Search:","all_selected_text":"All items on this page were selected. ","select_all_link":"Select all pages","clear_selection":"Clear Selection.","pagination":{"all":"All","next":"Next","previous":"Previous"},"select":{"rows":{"0":"","_":": Selected %d rows","1":": Selected 1 row"}},"datepicker":{"dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesMin":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Prev","currentText":"Today","closeText":"Done","today":"Today","clear":"Clear"}};/* ]]> */ </script><script id="tec-user-agent-js" src="https://www.skidiscovery.com/wp-content/plugins/the-events-calendar/common/build/js/user-agent.js?ver=da75d0bdea6dde3898df"></script>
+<script id="pctheme-navigation-js" src="https://www.skidiscovery.com/wp-content/themes/skidiscovery_theme/js/navigation.js?ver=20151215"></script>
+<script id="pctheme-skip-link-focus-fix-js" src="https://www.skidiscovery.com/wp-content/themes/skidiscovery_theme/js/skip-link-focus-fix.js?ver=20151215"></script>
+<script id="sbi_quickscroll-js-extra">
+var sbiQuickScroll = {"enabled":"1","debug":""};
+//# sourceURL=sbi_quickscroll-js-extra
+</script>
+<script id="sbi_quickscroll-js" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/js/sbi-quickscroll.js?ver=6.16.0"></script>
+<script id="sbi_scripts-js-extra">
+var sb_instagram_js_options = {"font_method":"svg","resized_url":"https://www.skidiscovery.com/wp-content/uploads/sb-instagram-feed-images/","placeholder":"https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png","br_adjust":""};
+var sbiTranslations = {"share":"Share","couldn'tloadmoreposts.":"Couldn't load more posts.","couldn'tloadmoreposts.pleasetryagain.":"Couldn't load more posts. Please try again."};
+//# sourceURL=sbi_scripts-js-extra
+</script>
+<script id="sbi_scripts-js" src="https://www.skidiscovery.com/wp-content/plugins/instagram-feed-pro/js/sbi-scripts.min.js?ver=6.16.0"></script>
+<script id="wp-dom-ready-js" src="https://www.skidiscovery.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-hooks-js" src="https://www.skidiscovery.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://www.skidiscovery.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js" src="https://www.skidiscovery.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="gform_json-js" defer='defer' src="https://www.skidiscovery.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.2.3.1"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://www.skidiscovery.com/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://www.skidiscovery.com/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"b3cdecc5e1c85c0cd111e6f1b35d058b","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js" defer='defer' src="https://www.skidiscovery.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.2.3.1"></script>
+<script id="gform_gravityforms_utils-js" defer='defer' src="https://www.skidiscovery.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer='defer' src="https://www.skidiscovery.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=ddae8d403393f0e5eaeedeb511ce46e0"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"b3cdecc5e1c85c0cd111e6f1b35d058b"},"ajax":{"ajaxurl":"https://www.skidiscovery.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"7bbb8a8972","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"https://www.skidiscovery.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"c6996420d2"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer='defer' src="https://www.skidiscovery.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=a8d4a7930ad691a22b10c3831d089a1e"></script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 2) {} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "2", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_2" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_2";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_2" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 2, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+
+<script>
+
+</script>
+
+<script type="text/javascript">
+(function($) {          
+    $(document).ready(function(){                    
+        $(window).scroll(function(){                          
+            if ($(this).scrollTop() > 1200) {
+                $('.goTop').fadeIn(1300);
+            } else {
+                $('.goTop').fadeOut(1300);
+            }
+        });
+    });
+})(jQuery);
+</script>
+
+
+<script>
+	$(document).ready(function(){
+	  $.ajax({
+	    type: "GET",
+		url: "https://api.weather.gov/gridpoints/MSO/126,98/forecast",
+	    // url: "https://api.weather.gov/gridpoints/MSO/125,97/forecast",
+	    dataType: "json",
+	    success: function(json){
+	    console.log("hey hey hey 3day", json);
+
+	    //temperature for the Highs and Lows
+
+	    var high = json.properties.periods[0].temperature
+	    var todaysHigh = "<div>" + high + "</div>"
+
+		console.log("todaysHigh", high);
+
+	    var low = json.properties.periods[1].temperature
+	    var todaysLow = "<div>" + low + "</div>"
+
+		console.log("todaysLow", low);
+
+	    var day2Low = json.properties.periods[3].temperature
+	    var day2L = "<div>" + day2Low + "</div>"
+
+	    var day2High = json.properties.periods[2].temperature
+	    var day2H = "<div>" + day2High + "</div>"
+
+	    var day3High = json.properties.periods[4].temperature
+	    var day3H = "<div>" + day3High + "</div>"
+
+	    var day3Low = json.properties.periods[5].temperature
+	    var day3L = "<div>" + day3Low + "</div>"
+
+	    var day4High = json.properties.periods[6].temperature
+	    var day4H = "<div>" + day4High + "</div>"
+
+	    var day4Low = json.properties.periods[7].temperature
+	    var day4L = "<div>" + day4Low + "</div>"
+
+		var day5High = json.properties.periods[8].temperature
+	    var day5H = "<div>" + day5High + "</div>"
+
+	    var day5Low = json.properties.periods[9].temperature
+	    var day5L = "<div>" + day5Low + "</div>"
+
+	    //appending to id's in the html
+
+	    $( todaysHigh ).appendTo( "#todays-high" );
+	    $( todaysLow ).appendTo( "#todays-low" );
+	    $( todaysHigh ).appendTo( "#todays-high2" );
+	    $( todaysLow ).appendTo( "#todays-low2" );
+        $( todaysHigh ).appendTo( "#todays-high3" );
+	    $( todaysLow ).appendTo( "#todays-low3" );
+	    $( day2H ).appendTo( "#day2-high" );
+	    $( day2L ).appendTo( "#day2-low" );
+        $( day2H ).appendTo( "#day2-high2" );
+	    $( day2L ).appendTo( "#day2-low2" );
+	    $( day3H ).appendTo( "#day3-high" );
+	    $( day3L ).appendTo( "#day3-low" );
+        $( day3H ).appendTo( "#day3-high2" );
+	    $( day3L ).appendTo( "#day3-low2" );
+	    $( day4H ).appendTo( "#day4-high" );
+	    $( day4L ).appendTo( "#day4-low" );
+	    $( day5H ).appendTo( "#day5-high" );
+	    $( day5L ).appendTo( "#day5-low" );
+
+	    //creating variable to pass into
+	    var d = new Date();
+	    var weekday = new Array(7);
+	    weekday[0] = "SUN";
+	    weekday[1] = "MON";
+	    weekday[2] = "TUE";
+	    weekday[3] = "WED";
+	    weekday[4] = "THU";
+	    weekday[5] = "FRI";
+	    weekday[6] = "SAT";
+
+	    if(d.getDay() === 5) {
+				var day2 = "<div>" + weekday[d.getDay()+1] + "</div>";
+		    	var day3 = "<div>" + weekday[0] + "</div>";
+			} else if(d.getDay() === 6) {
+				var day2 = "<div>" + weekday[0] + "</div>";
+				var day3 = "<div>" + weekday[1] + "</div>";
+			} else {
+				var day2 = "<div>" + weekday[d.getDay()+1] + "</div>";
+				var day3 = "<div>" + weekday[d.getDay()+2] + "</div>";
+			}
+
+
+	    var sunday = "<div>" + "SUN" + "</div>"
+	    var monday = "<div>" + "MON" + "</div>"
+	    var tuesday = "<div>" + "TUE" + "</div>"
+	    var wednesday = "<div>" + "WED" + "</div>"
+	    var thursday = "<div>" + "THU" + "</div>"
+	    var friday = "<div>" + "FRI" + "</div>"
+	    var saturday = "<div>" + "SAT" + "</div>"
+	    var today = "<div>" + "TODAY" + "</div>"
+
+	    //filtering the json object for day names
+
+	    $( day2 ).appendTo( "#day-name2" );
+	    $( day3 ).appendTo( "#day-name3" );
+        $( day2 ).appendTo( "#day-name4" );
+	    $( day3 ).appendTo( "#day-name5" );
+
+
+	    if(json.properties.periods[1].name === "Sunday") {
+	    	$( sunday ).appendTo( "#day-name2" );
+	    } else if (json.properties.periods[1].name === "Monday") {
+	    	$( monday ).appendTo( "#day-name2" );
+	    } else if(json.properties.periods[1].name === "Tuesday") {
+	    	$( tuesday ).appendTo( "#day-name2" );
+	    } else if(json.properties.periods[1].name === "Wednesday") {
+	    	$( wednesday ).appendTo( "#day-name2" );
+	    } else if(json.properties.periods[1].name === "Thursday") {
+	    	$( thursday ).appendTo( "#day-name2" );
+	    } else if(json.properties.periods[1].name === "Friday") {
+	    	$( friday ).appendTo( "#day-name2" );
+	    } else if(json.properties.periods[1].name === "Saturday") {
+	    	$( saturday ).appendTo( "#day-name2" );
+	    } else {};
+
+			var day1desc = json.properties.periods[0].detailedForecast
+			var day1description = "<div>" + day1desc + "</div>"
+
+			var day2desc = json.properties.periods[2].detailedForecast
+			var day2description = "<div>" + day2desc + "</div>"
+
+			var day3desc = json.properties.periods[4].detailedForecast
+			var day3description = "<div>" + day3desc + "</div>"
+
+			var day4desc = json.properties.periods[6].detailedForecast
+			var day4description = "<div>" + day4desc + "</div>"
+
+			$( day1description ).appendTo( "#day1-description" );
+			$( day2description ).appendTo( "#day2-description" );
+			$( day3description ).appendTo( "#day3-description" );
+			$( day4description ).appendTo( "#day4-description" );
+            $( day1description ).appendTo( "#day1-description2" );
+			$( day2description ).appendTo( "#day2-description2" );
+			$( day3description ).appendTo( "#day3-description2" );
+			$( day4description ).appendTo( "#day4-description2" );
+
+
+
+
+			var sunny = "<img src='/wp-content/uploads/2017/10/sunny2.png' />"
+			var sunnyday = "<div>" + sunny + "</div>"
+
+			var partlycloudy = "<img src='/wp-content/uploads/2017/10/partly-cloudy2.png' />"
+			var partlycloudyday = "<div>" + partlycloudy + "</div>"
+
+			var rain = "<img src='/wp-content/uploads/2017/10/rain2.png' />"
+			var rainyday = "<div>" + rain + "</div>"
+
+			var tstorm = "<img src='/wp-content/uploads/2017/10/tstorm2.png' />"
+			var tstormday = "<div>" + tstorm + "</div>"
+
+			var snow = "<img src='/wp-content/uploads/2017/10/snow2.png' />"
+			var snowday = "<div>" + snow + "</div>"
+
+			var rainsnow = "<img src='/wp-content/uploads/2017/10/rain-snow2.png' />"
+			var rainsnowday = "<div>" + rainsnow + "</div>"
+
+			var sun = /sunny|sun/i;
+			var partcloud = /partly.*cloudy/i;
+			var thunder = /(thunder|lightning)/i;
+			var rainy = /rain/i;
+			var snowy = /snow/i;
+			var rainy = /rain.*snow/i;
+
+			if(json.properties.periods[0].shortForecast.match(sun)) {
+	    	$( sunnyday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    } else if (json.properties.periods[0].shortForecast.match(partcloud)) {
+	    	$( partlycloudyday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    } else if(json.properties.periods[0].shortForecast.match(thunder)) {
+	    	$( tstormday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    } else if(json.properties.periods[0].shortForecast.match(rainy)) {
+	    	$( rainyday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    } else if(json.properties.periods[0].shortForecast.match(snowy)) {
+	    	$( snowday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    } else if(json.properties.periods[0].shortForecast.match(rainy)) {
+	    	$( rainsnowday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    } else {
+	    	$( sunnyday ).appendTo( "#day1-weather-logo, #day1-weather" );
+	    };2
+
+	    if(json.properties.periods[2].shortForecast.match(sun)) {
+	    	$( sunnyday ).appendTo( "#day2-weather-logo" );
+	    } else if (json.properties.periods[2].shortForecast.match(partcloud)) {
+	    	$( partlycloudyday ).appendTo( "#day2-weather-logo" );
+	    } else if(json.properties.periods[2].shortForecast.match(thunder)) {
+	    	$( tstormday ).appendTo( "#day2-weather-logo" );
+	    } else if(json.properties.periods[2].shortForecast.match(rainy)) {
+	    	$( rainyday ).appendTo( "#day2-weather-logo" );
+	    } else if(json.properties.periods[2].shortForecast.match(snowy)) {
+	    	$( snowday ).appendTo( "#day2-weather-logo" );
+	    } else if(json.properties.periods[2].shortForecast.match(rainy)) {
+	    	$( rainsnowday ).appendTo( "#day2-weather-logo" );
+	    } else {
+	    	$( sunnyday ).appendTo( "#day2-weather-logo" );
+	    };
+            
+        // For Stanalone weather page //    
+        if(json.properties.periods[2].shortForecast.match(sun)) {
+	    	$( sunnyday ).appendTo( "#day2-weather-logo2" );
+	    } else if (json.properties.periods[2].shortForecast.match(partcloud)) {
+	    	$( partlycloudyday ).appendTo( "#day2-weather-logo2" );
+	    } else if(json.properties.periods[2].shortForecast.match(thunder)) {
+	    	$( tstormday ).appendTo( "#day2-weather-logo2" );
+	    } else if(json.properties.periods[2].shortForecast.match(rainy)) {
+	    	$( rainyday ).appendTo( "#day2-weather-logo2" );
+	    } else if(json.properties.periods[2].shortForecast.match(snowy)) {
+	    	$( snowday ).appendTo( "#day2-weather-logo2" );
+	    } else if(json.properties.periods[2].shortForecast.match(rainy)) {
+	    	$( rainsnowday ).appendTo( "#day2-weather-logo2" );
+	    } else {
+	    	$( sunnyday ).appendTo( "#day2-weather-logo2" );
+	    };
+
+	    if(json.properties.periods[4].shortForecast.match(sun)) {
+	    	$( sunnyday ).appendTo( "#day3-weather-logo" );
+	    } else if (json.properties.periods[4].shortForecast.match(partcloud)) {
+	    	$( partlycloudyday ).appendTo( "#day3-weather-logo" );
+	    } else if(json.properties.periods[4].shortForecast.match(thunder)) {
+	    	$( tstormday ).appendTo( "#day3-weather-logo" );
+	    } else if(json.properties.periods[4].shortForecast.match(rainy)) {
+	    	$( rainyday ).appendTo( "#day3-weather-logo" );
+	    } else if(json.properties.periods[4].shortForecast.match(snowy)) {
+	    	$( snowday ).appendTo( "#day3-weather-logo" );
+	    } else if(json.properties.periods[4].shortForecast.match(rainy)) {
+	    	$( rainsnowday ).appendTo( "#day3-weather-logo" );
+	    } else {
+	    	$( sunnyday ).appendTo( "#day3-weather-logo" );
+	    };
+            
+        // For Stanalone weather page //    
+        if(json.properties.periods[4].shortForecast.match(sun)) {
+	    	$( sunnyday ).appendTo( "#day3-weather-logo2" );
+	    } else if (json.properties.periods[4].shortForecast.match(partcloud)) {
+	    	$( partlycloudyday ).appendTo( "#day3-weather-logo2" );
+	    } else if(json.properties.periods[4].shortForecast.match(thunder)) {
+	    	$( tstormday ).appendTo( "#day3-weather-logo2" );
+	    } else if(json.properties.periods[4].shortForecast.match(rainy)) {
+	    	$( rainyday ).appendTo( "#day3-weather-logo2" );
+	    } else if(json.properties.periods[4].shortForecast.match(snowy)) {
+	    	$( snowday ).appendTo( "#day3-weather-logo2" );
+	    } else if(json.properties.periods[4].shortForecast.match(rainy)) {
+	    	$( rainsnowday ).appendTo( "#day3-weather-logo2" );
+	    } else {
+	    	$( sunnyday ).appendTo( "#day3-weather-logo2" );
+	    };
+
+	  },
+
+	  error: function() {
+	    console.log("An error occurred while processing XML file.");
+	  }
+	  });
+	});
+
+	$(document).ready(function(){
+	  $.ajax({
+	    type: "GET",
+		url: "https://api.weather.gov/gridpoints/MSO/126,98/forecast/hourly",
+	    // url: "https://api.weather.gov/gridpoints/MSO/125,97/forecast/hourly",
+	    dataType: "json",
+	    success: function(json){
+	    console.log("hey hey hey current", json);
+
+	    var current = json.properties.periods[0].temperature
+	    var currentTemp = "<div>" + current + "</div>"
+
+		console.log("current", current);
+
+	    $( currentTemp ).appendTo( "#current-temp" );
+	  },
+
+	  error: function() {
+	    console.log("An error occurred while processing XML file.");
+	  }
+	  });
+	});
+</script>
+
+<script>
+<!---------------------------- weather dropdown ------------------------------>
+
+
+
+$(window).ready(function() {
+  $('.hiddenOnPageLoad').removeClass('hiddenOnPageLoad');
+});
+
+
+$(function() {
+	$('.push-down, .webcam-push-down').hide();
+
+	var weatherState = 'closed';
+	var webcamState = 'closed';
+
+	$("#mtn-stats").on("click", function(){
+
+		if(weatherState === 'closed'){
+			weatherState = 'open'
+		} else {
+			weatherState = 'closed'
+		}
+
+		$(this).toggleClass('active');
+		$( ".push-down" ).insertAfter("#masthead");
+		$( ".push-down" ).slideToggle( "slow", function() {});
+
+		if(webcamState === 'open') {
+			webcamState = 'closed';
+			console.log('webcamState should equal closed ->',webcamState);
+			$( ".webcam-push-down" ).slideToggle( "slow", function() {});
+			// $('.webcam-push-down').hide();
+		}
+		// console.log('webcamState->',webcamState);
+	});
+
+$(".webcam").on("click", function(){
+
+	if(webcamState === 'closed'){
+		webcamState = 'open'
+	} else {
+		webcamState = 'closed'
+	}
+
+	$(this).toggleClass('active');
+	$( ".webcam-push-down" ).insertAfter("#masthead");
+	$( ".webcam-push-down" ).slideToggle( "slow", function() {});
+
+	if(weatherState === 'open') {
+		weatherState = 'closed';
+		console.log('weatherState should equal closed ->',weatherState);
+		$( ".push-down" ).slideToggle( "slow", function() {});
+		// $('.push-down').hide();
+	}
+		// console.log('weatherState->',weatherState);
+});
+
+
+	$('#close-dropdown').on("click", function(){
+    	$(this).toggleClass('active');
+		$( ".push-down" ).slideToggle( "slow", function() {
+  		});
+	});
+
+	$('#webcam-close-dropdown').on("click", function(){
+    	$(this).toggleClass('active');
+		$( ".webcam-push-down" ).slideToggle( "slow", function() {
+  		});
+	});
+
+});
+
+</script>
+
+
+<script type='text/javascript'>
+$('#goTop').on('click', function(e){
+    $("html, body").animate({scrollTop: $("#top").offset().top}, 500);
+});
+</script>
+
+<!---------------------------- TABS ------------------------------>
+
+<script>
+    // Get the element with id="defaultOpen" and click on it
+    document.getElementById("defaultOpen").click();
+
+    function openCity(evt, cityName) {
+      // Declare all variables
+      var i, tabcontent, tablinks;
+
+      // Get all elements with class="tabcontent" and hide them
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+          tabcontent[i].style.display = "none";
+      }
+
+      // Get all elements with class="tablinks" and remove the class "active"
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+
+      // Show the current tab, and add an "active" class to the button that opened the tab
+      document.getElementById(cityName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+
+    // Get the element with id="defaultOpen" and click on it
+    document.getElementById("defaultOpen").click();
+</script>
+
+<!----------- Smooth Scroll to Anchors ----------------->
+<script>
+jQuery(document).ready(function(){
+jQuery('a[href*=#]:not([href=#])').click(function() {
+if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'')
+|| location.hostname == this.hostname) {
+var target = jQuery(this.hash);
+target = target.length ? target : jQuery('[name=' + this.hash.slice(1) +']');
+if (target.length) {
+jQuery('html, body').animate({
+scrollTop: target.offset().top - 90 }, 1000);
+return false;
+}
+}
+});
+});
+jQuery(window).load(function(){
+function goToByScroll(id){
+jQuery("html, body").animate({scrollTop: jQuery("#"+id).offset().top - 90 }, 1000);
+}
+if(window.location.hash != '') {
+goToByScroll(window.location.hash.substr(1));
+}
+});
+
+
+var clicker1 = document.getElementById('flow-click');
+
+$(clicker1).click(function(){ var linkId1 = document.getElementById('flow'); $("html,body").animate({scrollTop: $(linkId1).offset().top-30}, "slow"); return false; });
+
+
+var clicker2 = document.getElementById('tech-click');
+
+$(clicker2).click(function(){ var linkId2 = document.getElementById('tech'); $("html,body").animate({scrollTop: $(linkId2).offset().top-30}, "slow"); return false; });
+
+
+    </script>
+
+</body>
+</html>

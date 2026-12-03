@@ -1,0 +1,1683 @@
+
+  <!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#" class="domain-crystal" data-domain="crystal">
+
+<head>
+
+            <!-- Google Tag Manager -->
+        <link href="https://www.googletagmanager.com" rel="preconnect" crossorigin>
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+        <script>(function(w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    'gtm.start':
+                        new Date().getTime(), event: 'gtm.js',
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-NXC23NJ');</script>
+        <!-- End Google Tag Manager -->
+    
+    <link rel="preload"
+      href="https://cdn.jsdelivr.net/combine/npm/@accessible360/accessible-slick@1.0.1/slick/slick.min.css" as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload"
+      href="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/accessible-slick-theme.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+<noscript>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/combine/npm/@accessible360/accessible-slick@1.0.1/slick/slick.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/accessible-slick-theme.min.css">
+</noscript>
+
+
+<script>
+    /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+    /* This file is meant as a standalone workflow for
+    - testing support for link[rel=preload]
+    - enabling async CSS loading in browsers that do not support rel=preload
+    - applying rel preload css once loaded, whether supported or not.
+    */
+    (function(w) {
+        'use strict';
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function() {
+            };
+        }
+        // define on the loadCSS obj
+        var rp = loadCSS.relpreload = {};
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function() {
+            var ret;
+            try {
+                ret = w.document.createElement('link').relList.supports('preload');
+            } catch (e) {
+                ret = false;
+            }
+            return function() {
+                return ret;
+            };
+        })();
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function(link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || 'all';
+
+            function enableStylesheet() {
+                // unbind listeners
+                if (link.addEventListener) {
+                    link.removeEventListener('load', enableStylesheet);
+                } else if (link.attachEvent) {
+                    link.detachEvent('onload', enableStylesheet);
+                }
+                link.setAttribute('onload', null);
+                link.media = finalMedia;
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener('load', enableStylesheet);
+            } else if (link.attachEvent) {
+                link.attachEvent('onload', enableStylesheet);
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function() {
+                link.rel = 'stylesheet';
+                link.media = 'only x';
+            });
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000);
+        };
+
+        // loop through link elements in DOM
+        rp.poly = function() {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return;
+            }
+            var links = w.document.getElementsByTagName('link');
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i];
+                // qualify links to those with rel=preload and as=style attrs
+                if (link.rel === 'preload' && link.getAttribute('as') === 'style' && !link.getAttribute('data-loadcss')) {
+                    // prevent rerunning on link
+                    link.setAttribute('data-loadcss', true);
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link);
+                }
+            }
+        };
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly();
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500);
+            if (w.addEventListener) {
+                w.addEventListener('load', function() {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            } else if (w.attachEvent) {
+                w.attachEvent('onload', function() {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            }
+        }
+
+
+        // commonjs
+        if (typeof exports !== 'undefined') {
+            exports.loadCSS = loadCSS;
+        } else {
+            w.loadCSS = loadCSS;
+        }
+    }(typeof global !== 'undefined' ? global : this));
+
+</script>
+<script></script><!-- here to ensure a non-blocking load still occurs in IE and Edge, even if scripts follow loadCSS in head -->
+    <meta charset="utf-8" />
+<style>/* @see https://github.com/aFarkas/lazysizes#broken-image-symbol */.js img.lazyload:not([src]) { visibility: hidden; }/* @see https://github.com/aFarkas/lazysizes#automatically-setting-the-sizes-attribute */.js img.lazyloaded[data-sizes=auto] { display: block; width: 100%; }/* Transition effect. */.js .lazyload, .js .lazyloading { opacity: 0; }.js .lazyloaded { opacity: 1; -webkit-transition: opacity 2000ms; transition: opacity 2000ms; }</style>
+<meta name="description" content="Come play in the snow with us! Whether it&#039;s your first time on skis, you&#039;re looking to hone your skills in the terrain park, or you just want some good old-fashioned fun on the tubing hill, we&#039;ve got a little something for everyone." />
+<link rel="shortlink" href="https://crystalridge.com/" />
+<link rel="canonical" href="https://crystalridge.com/" />
+<link rel="image_src" href="https://crystalridge.com/sites/default/files/styles/max_2600x2600/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=xbFOWZI_" />
+<meta property="og:site_name" content="Crystal Ridge" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://crystalridge.com/" />
+<meta property="og:title" content="All Winter Tickets are Live!" />
+<meta property="og:description" content="Come play in the snow with us! Whether it&#039;s your first time on skis, you&#039;re looking to hone your skills in the terrain park, or you just want some good old-fashioned fun on the tubing hill, we&#039;ve got a little something for everyone." />
+<meta property="og:image" content="https://crystalridge.com/sites/default/files/styles/max_2600x2600/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=xbFOWZI_" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://crystalridge.com/#organization",
+            "sameAs": [
+                "https://www.instagram.com/crystalridgeski",
+                "https://www.facebook.com/crystalridgeski"
+            ],
+            "url": "https://crystalridge.com/",
+            "name": "Crystal Ridge",
+            "telephone": "414 235 8818",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "414 235 8818",
+                "email": "info@crystalridge.com",
+                "url": "https://crystalridge.com/"
+            },
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://crystalridge.com/sites/default/files/styles/max_2600x2600/public/styles/max_2600x2600/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=Od4EADNl"
+            },
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://crystalridge.com//themes/custom/crystal/logo.svg"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "7011 S Ballpark Dr",
+                "addressLocality": "Franklin",
+                "addressRegion": "WI",
+                "postalCode": "53132",
+                "addressCountry": "US"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://crystalridge.com/node/98/#webpage",
+            "description": "Come play in the snow with us! Whether it\u0027s your first time on skis, you\u0027re looking to hone your skills in the terrain park, or you just want some good old-fashioned fun on the tubing hill, we\u0027ve got a little something for everyone.",
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://crystalridge.com/#organization"
+            },
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://crystalridge.com/#website",
+            "name": "Crystal Ridge",
+            "url": "https://crystalridge.com/",
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://crystalridge.com/#organization"
+            },
+            "inLanguage": "en-US"
+        }
+    ]
+}</script>
+<link rel="icon" href="/core/misc/favicon.ico" type="image/vnd.microsoft.icon" />
+
+        <title>All Winter Tickets are Live! | Crystal Ridge</title>
+        <link rel="stylesheet" media="all" href="/sites/default/files/css/css_HaFVz1WpoLDZLYgt410KRjNDyez35XVz-I2RQE_6sj0.css?delta=0&amp;language=en&amp;theme=crystal&amp;include=eJyFztsOwjAIBuAXWtdHMqzFjowWhPViPr1NdPFqesXh_0IAikC3wrIAT4nB_Yh3Yjz7iu5Q0M-5SR6ZGMYkVaVh230Wo0IthFUq6tCXgOrfNIBTxpBEj0v48wkdfwY1qXJJHp3SxtQ2f5MmVoHpOY7a4Ttw_NRJwaAY6OoxW1fg-buZe9O-MPmKefLhscYFHF8A0oJr" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1-wgLcAJOljKTr0J8xz-b0pfoDH1XuMdWoCp3A7UrRE.css?delta=1&amp;language=en&amp;theme=crystal&amp;include=eJyFztsOwjAIBuAXWtdHMqzFjowWhPViPr1NdPFqesXh_0IAikC3wrIAT4nB_Yh3Yjz7iu5Q0M-5SR6ZGMYkVaVh230Wo0IthFUq6tCXgOrfNIBTxpBEj0v48wkdfwY1qXJJHp3SxtQ2f5MmVoHpOY7a4Ttw_NRJwaAY6OoxW1fg-buZe9O-MPmKefLhscYFHF8A0oJr" />
+
+            <script src="https://app.termly.io/resource-blocker/e6672221-f672-41ef-a9ae-4ad178475add?autoBlock=on" async></script>
+
+
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+
+                <link rel="icon" type="image/svg+xml" href="/themes/custom/crystal/images/favicon/favicon.svg">
+                <link rel="apple-touch-icon" sizes="180x180"
+                      href="/themes/custom/crystal/images/favicon/apple-touch-icon.png">
+                <link rel="icon" type="image/png" sizes="32x32"
+                      href="/themes/custom/crystal/images/favicon/favicon-32x32.png">
+                <link rel="icon" type="image/png" sizes="16x16"
+                      href="/themes/custom/crystal/images/favicon/favicon-16x16.png">
+                <link rel="manifest" href="/themes/custom/crystal/images/favicon/site.webmanifest">
+                <link rel="mask-icon" href="/themes/custom/crystal/images/favicon/safari-pinned-tab.svg"
+                      color="#00334E">
+                <link rel="shortcut icon" href="/themes/custom/crystal/images/favicon/favicon.ico">
+                <meta name="msapplication-TileColor" content="#ffffff">
+                <meta name="msapplication-config" content="/themes/custom/crystal/images/favicon/browserconfig.xml">
+                <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body class="season--winter path-frontpage page-node-type-homepage">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXC23NJ"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+<a href="#main-content" class="center-horizontal pos-fixed opacity-0 focusable button primary skip-link">
+    Skip to main content
+</a>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="d-flex flex-direction-column layout-container">
+
+    <header class="transition-ui pos-fixed z-index-30 w-100 bg-white site-header" role="banner">
+    <div class="container d-flex jc-space-between ai-center header-inner">
+
+                    <a href="/" title="Home" rel="home" class="transition-ui d-block logo">
+                <svg fill="none" aria-label="Crystal Ridge" class="d-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 50">
+    <path
+            d="M37.393 9.617 21.382.945a3.663 3.663 0 0 0-3.502 0L1.87 9.617A3.54 3.54 0 0 0 0 12.723v24.555c0 1.291.717 2.482 1.87 3.106l16.01 8.671a3.673 3.673 0 0 0 3.501 0l16.011-8.671a3.538 3.538 0 0 0 1.87-3.106V12.723a3.539 3.539 0 0 0-1.87-3.106Z"
+            fill="#00334E" />
+    <path
+            d="m29.33 28.693.301 5.172-9.998 5.565-10.129-5.637V16.208l10.129-5.637 9.999 5.565-.303 5.183a.385.385 0 0 0 .39.403h4.906a.384.384 0 0 0 .388-.414l-.59-6.756a1.72 1.72 0 0 0-.89-1.502L20.501 5.798a1.787 1.787 0 0 0-1.74 0L5.732 13.05c-.552.307-.892.88-.892 1.502V35.45c0 .621.34 1.195.892 1.501l13.03 7.253a1.787 1.787 0 0 0 1.74 0l13.03-7.252c.551-.307.892-.88.892-1.502L35 28.704a.385.385 0 0 0-.389-.413h-4.895a.385.385 0 0 0-.388.403v-.001Z"
+            fill="#7ED3F6" />
+    <path
+            d="m16.18 26.31-2.433-.494-1.197 3.4a.304.304 0 0 0 .235.399l3.602.684.78-2.314 1.64-1.117-.163 3.361-1.653 1.818 2.405 2.716c.124.14.346.14.47 0l2.406-2.716-1.654-1.82-.167-3.36 1.645 1.12.78 2.312 3.601-.684a.304.304 0 0 0 .235-.398l-1.196-3.4-2.435.494-2.428-1.305 2.43-1.305 2.433.495 1.196-3.4a.304.304 0 0 0-.235-.399l-3.601-.684-.78 2.314-1.643 1.092.167-3.336 1.652-1.818-2.405-2.715a.316.316 0 0 0-.47 0l-2.405 2.715 1.653 1.82.169 3.368-1.646-1.128-.78-2.312-3.602.684a.304.304 0 0 0-.235.399l1.197 3.4 2.434-.495 2.442 1.3-2.443 1.31h-.001Z"
+            fill="#fff" />
+    <path
+            d="M57.013 18.337c-1.387 0-2.552-.509-3.461-1.513a5.164 5.164 0 0 1-1.371-3.566c0-1.432.466-2.654 1.385-3.63.922-.978 2.081-1.475 3.447-1.475 1.068 0 2.055.296 2.94.882a.328.328 0 0 0 .48-.134l1.32-2.925a.316.316 0 0 0-.1-.385c-1.627-1.18-3.503-1.776-5.58-1.776-2.621 0-4.892.942-6.75 2.8-1.855 1.854-2.796 4.056-2.796 6.544 0 2.489.962 4.796 2.856 6.605 1.896 1.81 4.143 2.728 6.678 2.728 2.534 0 4.55-.79 6.318-2.348.136-.12.14-.329.012-.458l-2.143-2.159a.333.333 0 0 0-.408-.046c-.952.57-1.902.857-2.828.857ZM72.312 22.234h4.14a.32.32 0 0 0 .302-.44l-2.565-6.253.067-.056c1.646-1.36 2.474-3.038 2.462-4.99 0-1.735-.658-3.26-1.956-4.531-1.297-1.272-2.844-1.917-4.597-1.917h-6.064a.323.323 0 0 0-.326.32v17.547c0 .176.146.32.326.32h4.589c.18 0 .326-.144.326-.32v-4.64c0-.176.146-.32.326-.32h.824c.143 0 .27.092.312.226L72 22.009a.326.326 0 0 0 .312.225h-.001Zm-3.322-9.2V8.017c0-.176.146-.32.326-.32h.536c.554 0 1.03.278 1.416.826.38.54.573 1.207.573 1.983s-.184 1.448-.546 1.993c-.376.566-.828.852-1.343.852h-.636a.323.323 0 0 1-.326-.32v.001ZM82.443 22.246h4.588c.18 0 .327-.143.327-.32v-8.492l.016-.028 5.222-8.867a.32.32 0 0 0-.282-.48h-3.548a.328.328 0 0 0-.282.16l-2.65 4.48a.33.33 0 0 1-.565 0L82.632 4.22a.328.328 0 0 0-.283-.16h-5.3a.32.32 0 0 0-.282.48l5.307 8.992a.316.316 0 0 1 .044.16v8.235c0 .176.146.32.326.32ZM96.572 14.37l.613.324a16.778 16.778 0 0 1 .923.59c.212.145.465.346.786.6l.022.017c.337.267.584.534.755.818.171.285.254.562.254.847 0 .393-.155.71-.46.942a1.703 1.703 0 0 1-1.052.344c-.305 0-.601-.066-.88-.196a2.492 2.492 0 0 1-.777-.58 8.518 8.518 0 0 1-.546-.648c-.14-.186-.305-.437-.495-.746-.035-.059-.07-.113-.101-.164a.33.33 0 0 0-.464-.094l-3.095 2.111a.316.316 0 0 0-.067.466c.937 1.101 1.896 1.954 2.858 2.538 1.064.648 2.306.977 3.692.977 1.734 0 3.222-.555 4.425-1.65 1.196-1.088 1.802-2.447 1.802-4.037 0-1.25-.404-2.377-1.201-3.35-.806-.985-1.843-1.826-3.082-2.5l-.102-.055.008-.017a12.113 12.113 0 0 1-.42-.222 8.43 8.43 0 0 1-.75-.45 15.143 15.143 0 0 1-.644-.482c-.27-.211-.464-.419-.593-.635a1.332 1.332 0 0 1-.205-.687c0-.343.114-.627.337-.846.223-.219.51-.33.85-.33.115 0 .249.023.399.067a2.499 2.499 0 0 1 .725.348 4.012 4.012 0 0 1 .475.393c.054.049.096.088.131.116.068.053.153.137.283.264.048.047.087.087.117.119l2.699-2.816a.317.317 0 0 0-.032-.468c-1.356-1.11-2.968-1.673-4.797-1.673-1.673 0-3.128.535-4.326 1.59-1.195 1.052-1.8 2.372-1.8 3.924 0 2.04 1.257 3.807 3.734 5.25ZM109.098 22.246h4.589c.18 0 .326-.143.326-.32V8.032c0-.177.146-.32.326-.32h3.815a.322.322 0 0 0 .325-.34l-.193-3.012a.323.323 0 0 0-.325-.299h-12.273a.323.323 0 0 0-.325.298l-.204 3.012a.323.323 0 0 0 .325.34h2.962c.18 0 .326.144.326.32v13.896c0 .177.146.32.326.32ZM123.7 4.26l-7.227 17.547a.32.32 0 0 0 .303.44h3.002c.133 0 .253-.08.302-.2l.737-1.787c.05-.12.169-.2.302-.2h5.012c.132 0 .251.079.301.2l.749 1.788c.049.12.169.199.301.199h4.558a.32.32 0 0 0 .302-.44L125.115 4.26a.326.326 0 0 0-.303-.2h-.809a.328.328 0 0 0-.303.2Zm-1.316 12.202.961-2.331a.328.328 0 0 1 .605.003l.932 2.33a.32.32 0 0 1-.303.436h-1.893a.32.32 0 0 1-.302-.439ZM138.744 18.276V4.38a.323.323 0 0 0-.326-.32h-4.588a.323.323 0 0 0-.326.32v17.547c0 .177.146.32.326.32h10.641c.171 0 .314-.13.325-.298l.204-3.012a.323.323 0 0 0-.325-.34h-5.605a.323.323 0 0 1-.326-.32v-.001ZM58.334 39.389c1.646-1.36 2.474-3.039 2.462-4.99 0-1.735-.658-3.26-1.955-4.532-1.298-1.272-2.845-1.917-4.598-1.917H48.18a.323.323 0 0 0-.327.32v17.547c0 .177.146.32.327.32h4.588c.18 0 .326-.143.326-.32v-4.64c0-.176.146-.319.326-.319h.824c.143 0 .27.091.312.225l1.523 4.83a.326.326 0 0 0 .311.225h4.14a.32.32 0 0 0 .303-.44l-2.566-6.253.067-.056Zm-2.961-2.986c-.376.566-.828.853-1.343.853h-.636a.323.323 0 0 1-.325-.32v-5.015c0-.177.145-.32.325-.32h.536c.553 0 1.03.278 1.416.825.38.54.573 1.207.573 1.984 0 .776-.184 1.448-.546 1.993ZM67.968 27.963h-4.6a.323.323 0 0 0-.327.32V45.83c0 .176.146.32.326.32h4.6c.18 0 .327-.144.327-.32V28.283a.323.323 0 0 0-.326-.32ZM77.2 27.975l-5.848-.011a.323.323 0 0 0-.327.32V45.83c0 .176.146.32.326.32h5.876a9.026 9.026 0 0 0 4.658-1.272c1.432-.847 2.568-1.977 3.376-3.358a8.696 8.696 0 0 0 1.224-4.445c0-2.5-.923-4.648-2.744-6.384-1.826-1.741-4.027-2.655-6.54-2.716Zm2.557 12.999c-.785 1.084-1.741 1.634-2.843 1.634h-.347a.323.323 0 0 1-.326-.32V31.847c0-.177.146-.32.326-.32h.36c1.118 0 2.075.567 2.844 1.686.762 1.108 1.148 2.407 1.148 3.86 0 1.454-.39 2.834-1.162 3.9ZM101.09 38.955c.18 0 .326.144.326.32v1.437l-.039.036c-1.1.99-2.224 1.492-3.34 1.492-1.415 0-2.589-.509-3.486-1.514-.892-1-1.345-2.2-1.345-3.566 0-1.455.465-2.724 1.382-3.773.922-1.055 2.074-1.59 3.424-1.59.91-.01 1.901.363 2.938 1.11a.33.33 0 0 0 .491-.126l1.335-2.914a.317.317 0 0 0-.101-.388c-1.627-1.177-3.506-1.774-5.59-1.774h-.025c-2.653.072-4.93 1.026-6.764 2.837-1.83 1.805-2.757 3.999-2.757 6.52v.135c.037 2.55 1.002 4.736 2.868 6.493 1.867 1.758 4.101 2.668 6.642 2.705h.023a10.487 10.487 0 0 0 4.477-1.092 9.894 9.894 0 0 0 3.384-2.73.318.318 0 0 0 .069-.199v-6.247a.323.323 0 0 0-.327-.32h-7.584a.324.324 0 0 0-.326.299l-.166 2.508a.322.322 0 0 0 .325.34h4.164l.002.001ZM117.876 31.274l-.194-3.012a.324.324 0 0 0-.326-.3h-9.876a.323.323 0 0 0-.326.32V45.83c0 .177.146.32.326.32h9.876a.324.324 0 0 0 .326-.3l.194-3.011a.323.323 0 0 0-.326-.34h-4.829a.323.323 0 0 1-.326-.32v-2.045c0-.176.146-.32.326-.32h3.612c.171 0 .313-.129.325-.296l.185-2.52a.321.321 0 0 0-.325-.343h-3.798a.323.323 0 0 1-.326-.32v-4.4c0-.177.146-.32.326-.32h4.83a.322.322 0 0 0 .325-.34h.001Z"
+            fill="#00334E" />
+</svg>
+
+                            </a>
+        
+        <button id="main-menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"
+                class="d-flex ai-center hide-large-layout hamburger hamburger--squeeze">
+            <span class="hamburger-box">
+                <span class="hamburger-inner">
+                </span>
+            </span>
+            <span class="t-t-uppercase text">
+                Menu
+            </span>
+        </button>
+
+        <div class="transition-visibility visibility-hidden opacity-0 border-radius main-menu">
+            <div class="hide-tp utility">
+
+    
+    
+    
+    <ul class="reset d-flex">
+        <li class="weather-icon">
+            <a href="/mountain-info/snow-report" class="d-block f-icon icon-gradient icon--snow" title="Weather Report">
+                <span class="visually-hidden">Weather Report</span>
+            </a>
+        </li>
+        <li>
+            <a href="/mountain-info/snow-report#webcams" class="d-block f-icon icon-gradient icon--webcam" title="Webcams">
+                <span class="visually-hidden">Webcams</span>
+            </a>
+        </li>
+        <li>
+            <a href="https://shop.crystalridge.com/account" target="_blank"
+               class="d-block f-icon icon-gradient icon--person"
+               title="Account">
+                <span class="visually-hidden">Account</span>
+            </a>
+        </li>
+    </ul>
+
+</div>
+            <nav role="navigation" aria-labelledby="block-crystal-main-menu-menu" id="block-crystal-main-menu" class="block block-menu navigation menu--crystal-ridge-main">
+            
+  <h2 class="visually-hidden" id="block-crystal-main-menu-menu">Crystal Ridge Main</h2>
+  
+
+        
+        <ul class="reset d-flex ai-center jc-center menu">
+                                                <li class="menu-item menu-item--expanded menu-item--active-trail">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-mountain-info"
+                                aria-expanded="false">Mountain Info</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/mountain-info/hours" class="d-flex ai-center" data-drupal-link-system-path="node/99">Hours</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/trail-map" class="d-flex ai-center" data-drupal-link-system-path="node/100">Trail Map</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/snow-report" class="d-flex ai-center" data-drupal-link-system-path="node/101">Snow Report</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/terrain-parks" class="d-flex ai-center" data-drupal-link-system-path="node/103">Terrain Parks</a>
+                                    </li>
+                                            <li class="menu-item menu-item--collapsed">
+                                            <a href="/mountain-info/events-calendar" class="d-flex ai-center" data-drupal-link-system-path="node/104">Events Calendar</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/safety-responsibility" class="d-flex ai-center" data-drupal-link-system-path="node/105">Safety &amp; Responsibility</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/about-us" title="History of Our Name" class="d-flex ai-center" data-drupal-link-system-path="node/242">About Us</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/weddings-events-0" class="d-flex ai-center" data-drupal-link-system-path="node/349">Weddings &amp; Events</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-ski-board"
+                                aria-expanded="false">Ski &amp; Board</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/ski-board/tickets" class="d-flex ai-center" data-drupal-link-system-path="node/108">Tickets</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/season-passes" class="d-flex ai-center" data-drupal-link-system-path="node/109">Season Passes</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/multi-visit-products" class="d-flex ai-center" data-drupal-link-system-path="node/354">Multi-Visit Products</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/ski-board-rentals" class="d-flex ai-center" data-drupal-link-system-path="node/197">Ski &amp; Board Rentals</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/ski-racing" class="d-flex ai-center" data-drupal-link-system-path="node/111">Ski Racing</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/group-bookings" class="d-flex ai-center" data-drupal-link-system-path="node/112">Group Bookings</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/first-tracks-fridays" class="d-flex ai-center" data-drupal-link-system-path="node/270">First Tracks Fridays</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-tubing"
+                                aria-expanded="false">Tubing</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/tubing/tickets-hours" class="d-flex ai-center" data-drupal-link-system-path="node/114">Tickets &amp; hours</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/tubing/groups-parties" class="d-flex ai-center" data-drupal-link-system-path="node/116">Groups &amp; Parties</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-lessons"
+                                aria-expanded="false">Lessons</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/lessons/beginners-guide" class="d-flex ai-center" data-drupal-link-system-path="node/122">Beginner&#039;s Guide</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/lesson-catalog" class="d-flex ai-center" data-drupal-link-system-path="node/118">Lesson Catalog</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/terrain-based-learning" class="d-flex ai-center" data-drupal-link-system-path="node/119">Terrain Based Learning</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="https://crystalridge.com/kids-clinics" class="d-flex ai-center">Kids Clinics</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/private-lessons" class="d-flex ai-center" data-drupal-link-system-path="node/120">Private Lessons</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="https://crystalridge.com/lessons/multi-week-lessons" class="d-flex ai-center">Multi-Week Academy</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/packages-0" class="d-flex ai-center" data-drupal-link-system-path="node/277">Packages</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-contact"
+                                aria-expanded="false">Contact</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/contact/general" class="d-flex ai-center" data-drupal-link-system-path="node/125">General</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/contact/ski-patrol" class="d-flex ai-center" data-drupal-link-system-path="node/124">Ski Patrol</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/contact/faqs-0" class="d-flex ai-center" data-drupal-link-system-path="node/117">FAQ&#039;s</a>
+                                    </li>
+                                            <li class="menu-item menu-item--collapsed">
+                                            <a href="/contact/media-center" class="d-flex ai-center" data-drupal-link-system-path="node/194">Media Center</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lost-items" class="d-flex ai-center" data-drupal-link-system-path="node/50">Lost Items</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                    </ul>
+                
+
+
+  </nav>
+
+        </div>
+
+        <div class="show-tp utility">
+
+    
+    
+    
+    <ul class="reset d-flex">
+        <li class="weather-icon">
+            <a href="/mountain-info/snow-report" class="d-block f-icon icon-gradient icon--snow" title="Weather Report">
+                <span class="visually-hidden">Weather Report</span>
+            </a>
+        </li>
+        <li>
+            <a href="/mountain-info/snow-report#webcams" class="d-block f-icon icon-gradient icon--webcam" title="Webcams">
+                <span class="visually-hidden">Webcams</span>
+            </a>
+        </li>
+        <li>
+            <a href="https://shop.crystalridge.com/account" target="_blank"
+               class="d-block f-icon icon-gradient icon--person"
+               title="Account">
+                <span class="visually-hidden">Account</span>
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+        
+        <a href="https://shop.crystalridge.com" target="_blank" class="button primary">Buy</a>
+
+    </div>
+</header>
+
+<div id="block-alert-bar" class="block block-config-pages block-config-pages-block">
+  
+    
+      
+
+    <div class="config_pages config_pages--type--alert-bar config_pages--view-mode--full config_pages--alert-bar--full bg-dark rte">
+
+        <div class="container t-body-small pos-relative">
+
+                
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy field--type-text-long field--label-hidden field__item"
+                        >
+
+            
+                                    <p>OPENING SOON - SNOWMAKING WHEN TEMPS ALLOW</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                            <p class="m-b-0 button-wrap">
+                    <a href="/ski-board/season-passes"
+                       target="" class="button-arrow">
+                        OWN YOUR WINTER
+                    </a>
+                </p>
+            
+            <button aria-label="Close alert bar" type="button" class="reset-button pos-absolute reset f-icon close"
+                    aria-controls="block-alert-bar">
+                <span class="visibility-hidden">Close</span>
+            </button>
+
+        </div>
+
+    </div>
+
+  </div>
+
+
+    
+
+    <main id="main-content" role="main"
+          class="  main-content">
+
+        <div class="  layout-content">
+
+            
+                      <div class="region region-content">
+    <div id="block-crystal-content" class="block block-system block-system-main-block">
+  
+    
+      
+
+<div data-history-node-id="98" class="node node--type-homepage node--view-mode-full has-hero-image" id="node-98">
+
+    
+
+<div class=" component-node">
+
+    
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+
+    
+
+<div class="container pos-relative row-padding p-t-0 inner-grid row-gap-0 hero no-image ">
+
+                <div class="grid-inner-full hero-links">
+
+            <h1>All Winter Tickets are Live!</h1>
+
+            <div class="items">
+                                                        <div class="row inner-grid">
+                        <div class="grid-inner-full container-offset-right pos-relative">
+                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=hKTEYDFD 320w, /sites/default/files/styles/scale_480/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=8p2fJrP9 480w, /sites/default/files/styles/scale_640/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=Y2pLI0Vl 640w, /sites/default/files/styles/scale_800/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=L2HM_1_L 800w, /sites/default/files/styles/scale_1024/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=4iSorqbx 1024w, /sites/default/files/styles/scale_1280/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=Wgn0oqrX 1280w, /sites/default/files/styles/scale_1920/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.webp?itok=IgJjNTu7 1336w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=hKTEYDFD 320w, /sites/default/files/styles/scale_480/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=8p2fJrP9 480w, /sites/default/files/styles/scale_640/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=Y2pLI0Vl 640w, /sites/default/files/styles/scale_800/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=L2HM_1_L 800w, /sites/default/files/styles/scale_1024/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=4iSorqbx 1024w, /sites/default/files/styles/scale_1280/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=Wgn0oqrX 1280w, /sites/default/files/styles/scale_1920/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=IgJjNTu7 1336w" data-sizes="auto"/>
+                  <img loading="lazy" width="1336" height="890" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.66616766467066" data-aspectratio="1.5011235955056" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Ski lift chairs over a snowy slope beneath snowmaking nighttime guns." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=KE4_enT8" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=hKTEYDFD 320w, /sites/default/files/styles/scale_480/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=8p2fJrP9 480w, /sites/default/files/styles/scale_640/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=Y2pLI0Vl 640w, /sites/default/files/styles/scale_800/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=L2HM_1_L 800w, /sites/default/files/styles/scale_1024/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=4iSorqbx 1024w, /sites/default/files/styles/scale_1280/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=Wgn0oqrX 1280w, /sites/default/files/styles/scale_1920/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=IgJjNTu7 1336w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                            <a href="/mountain-info/snow-report"
+                               class="button large hero-link">Snowmaking</a>
+                        </div>
+                    </div>
+                                                        <div class="row inner-grid">
+                        <div class="grid-inner-full container-offset-left pos-relative">
+                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2024-12/RockMisc__5.webp?itok=V0k3nEwR 320w, /sites/default/files/styles/scale_480/public/2024-12/RockMisc__5.webp?itok=glp4k-jS 480w, /sites/default/files/styles/scale_640/public/2024-12/RockMisc__5.webp?itok=6RFZRr44 640w, /sites/default/files/styles/scale_800/public/2024-12/RockMisc__5.webp?itok=xc1puXfT 800w, /sites/default/files/styles/scale_1024/public/2024-12/RockMisc__5.webp?itok=7iKU_OI- 1024w, /sites/default/files/styles/scale_1280/public/2024-12/RockMisc__5.webp?itok=z9VEv9PZ 1280w, /sites/default/files/styles/scale_1440/public/2024-12/RockMisc__5.webp?itok=DqVvze-g 1440w, /sites/default/files/styles/scale_1920/public/2024-12/RockMisc__5.webp?itok=vNCMvZz8 1920w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2024-12/RockMisc__5.JPG?itok=V0k3nEwR 320w, /sites/default/files/styles/scale_480/public/2024-12/RockMisc__5.JPG?itok=glp4k-jS 480w, /sites/default/files/styles/scale_640/public/2024-12/RockMisc__5.JPG?itok=6RFZRr44 640w, /sites/default/files/styles/scale_800/public/2024-12/RockMisc__5.JPG?itok=xc1puXfT 800w, /sites/default/files/styles/scale_1024/public/2024-12/RockMisc__5.JPG?itok=7iKU_OI- 1024w, /sites/default/files/styles/scale_1280/public/2024-12/RockMisc__5.JPG?itok=z9VEv9PZ 1280w, /sites/default/files/styles/scale_1440/public/2024-12/RockMisc__5.JPG?itok=DqVvze-g 1440w, /sites/default/files/styles/scale_1920/public/2024-12/RockMisc__5.JPG?itok=vNCMvZz8 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="5032" height="3355" data-x="19.992050874404" data-y="50.014903129657" style="--focal-point: 19.992050874404% 50.014903129657%;--intrinsic: 0.66673290937997" data-aspectratio="1.4998509687034" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="first tracks Fridays crystal ridge" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-12/RockMisc__5.JPG?itok=DqVvze-g" data-srcset="/sites/default/files/styles/scale_320/public/2024-12/RockMisc__5.JPG?itok=V0k3nEwR 320w, /sites/default/files/styles/scale_480/public/2024-12/RockMisc__5.JPG?itok=glp4k-jS 480w, /sites/default/files/styles/scale_640/public/2024-12/RockMisc__5.JPG?itok=6RFZRr44 640w, /sites/default/files/styles/scale_800/public/2024-12/RockMisc__5.JPG?itok=xc1puXfT 800w, /sites/default/files/styles/scale_1024/public/2024-12/RockMisc__5.JPG?itok=7iKU_OI- 1024w, /sites/default/files/styles/scale_1280/public/2024-12/RockMisc__5.JPG?itok=z9VEv9PZ 1280w, /sites/default/files/styles/scale_1440/public/2024-12/RockMisc__5.JPG?itok=DqVvze-g 1440w, /sites/default/files/styles/scale_1920/public/2024-12/RockMisc__5.JPG?itok=vNCMvZz8 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                            <a href="/ski-board/multi-visit-products"
+                               class="button large hero-link">Multi-Visit Passes</a>
+                        </div>
+                    </div>
+                            </div>
+
+        </div>
+
+    
+        
+    <div class="parallax pos-absolute fade-in bg-img trees" data-offset="-40"></div>
+
+</div>
+
+            <div class="node-content">
+
+            <div class="body-text container inner-grid">
+                    
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p><span>Come play in the snow with us! Whether it's your first time on skis, you're looking to hone your skills in the terrain park, or you just want some good old-fashioned fun on the tubing hill, we've got a little something for everyone.</span></p>
+
+                
+            
+            </div>
+
+        
+    
+
+            </div>
+
+                
+
+
+
+    
+        <div class="field field--name-field-promos field--type-entity-reference-revisions field--label-hidden field__items">
+
+            
+                
+                                        
+                                            <div class="field__item">
+                            
+
+<div class="paragraph paragraph--type--image-aside-copy paragraph--view-mode--default" id="paragraph-2026">
+
+    <div class="hide-caption container inner-grid align--right component-image-aside-copy">
+
+    <div class="fade-in grid-inner-full image-border media-portrait image-box horizontal top right image">
+                        
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="484" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=qHgthtFM 320w, /sites/default/files/styles/scale_480/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=ZqkYToJD 480w, /sites/default/files/styles/scale_640/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=IlFoXY1q 640w, /sites/default/files/styles/scale_800/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=gbzIfXJ2 800w, /sites/default/files/styles/scale_1024/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=jQUrXW1P 1024w, /sites/default/files/styles/scale_1280/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=Py41LDbI 1280w, /sites/default/files/styles/scale_1440/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=b27NKKVR 1440w, /sites/default/files/styles/scale_1920/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.webp?itok=EUi-xMvS 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="484" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=qHgthtFM 320w, /sites/default/files/styles/scale_480/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=ZqkYToJD 480w, /sites/default/files/styles/scale_640/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=IlFoXY1q 640w, /sites/default/files/styles/scale_800/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=gbzIfXJ2 800w, /sites/default/files/styles/scale_1024/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=jQUrXW1P 1024w, /sites/default/files/styles/scale_1280/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=Py41LDbI 1280w, /sites/default/files/styles/scale_1440/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=b27NKKVR 1440w, /sites/default/files/styles/scale_1920/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=EUi-xMvS 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2216" height="1340" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.60469314079422" data-aspectratio="1.6537313432836" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Family skiing on a snowy slope near a lodge and pine trees." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=b27NKKVR" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=qHgthtFM 320w, /sites/default/files/styles/scale_480/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=ZqkYToJD 480w, /sites/default/files/styles/scale_640/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=IlFoXY1q 640w, /sites/default/files/styles/scale_800/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=gbzIfXJ2 800w, /sites/default/files/styles/scale_1024/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=jQUrXW1P 1024w, /sites/default/files/styles/scale_1280/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=Py41LDbI 1280w, /sites/default/files/styles/scale_1440/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=b27NKKVR 1440w, /sites/default/files/styles/scale_1920/public/2026-11/Screenshot%202026-11-03%20at%2012.28.14%E2%80%AFPM.png?itok=EUi-xMvS 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </div>
+
+    <div class="fade-in grid-inner-full copy">
+
+                                    <div class="h4">
+                    Prices increase December 15
+                </div>
+                                        <h2>
+                    MULTI-WEEK ACADEMY REGISTRATION
+                </h2>
+                    
+                        
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p><a class="button primary" href="/lessons/multi-week-lessons" data-entity-type="node" data-entity-uuid="73732dd2-21dd-4291-8d80-344eaa06bc77" data-entity-substitution="canonical">Learn More</a></p>
+
+                
+            
+            </div>
+
+        
+    
+
+        
+    </div>
+
+</div>
+
+</div>
+
+                        </div>
+                    
+                
+                                        
+                                            <div class="field__item">
+                            
+
+<div class="paragraph paragraph--type--image-aside-copy paragraph--view-mode--default" id="paragraph-1957">
+
+    <div class="hide-caption container inner-grid align--right component-image-aside-copy">
+
+    <div class="fade-in grid-inner-full image-border media-portrait image-box horizontal top right image">
+                        
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/Rock%209%20%282%29.webp?itok=LMQj7LjD 320w, /sites/default/files/styles/scale_480/public/2026-11/Rock%209%20%282%29.webp?itok=5_N6JZSJ 480w, /sites/default/files/styles/scale_640/public/2026-11/Rock%209%20%282%29.webp?itok=kYFz-XI4 640w, /sites/default/files/styles/scale_800/public/2026-11/Rock%209%20%282%29.webp?itok=LRbEZ4Ra 800w, /sites/default/files/styles/scale_1024/public/2026-11/Rock%209%20%282%29.webp?itok=9u9YpmgU 1024w, /sites/default/files/styles/scale_1280/public/2026-11/Rock%209%20%282%29.webp?itok=rpajLugP 1280w, /sites/default/files/styles/scale_1440/public/2026-11/Rock%209%20%282%29.webp?itok=4xkyBeKQ 1440w, /sites/default/files/styles/scale_1920/public/2026-11/Rock%209%20%282%29.webp?itok=lPBLn0JC 1920w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/Rock%209%20%282%29.jpg?itok=LMQj7LjD 320w, /sites/default/files/styles/scale_480/public/2026-11/Rock%209%20%282%29.jpg?itok=5_N6JZSJ 480w, /sites/default/files/styles/scale_640/public/2026-11/Rock%209%20%282%29.jpg?itok=kYFz-XI4 640w, /sites/default/files/styles/scale_800/public/2026-11/Rock%209%20%282%29.jpg?itok=LRbEZ4Ra 800w, /sites/default/files/styles/scale_1024/public/2026-11/Rock%209%20%282%29.jpg?itok=9u9YpmgU 1024w, /sites/default/files/styles/scale_1280/public/2026-11/Rock%209%20%282%29.jpg?itok=rpajLugP 1280w, /sites/default/files/styles/scale_1440/public/2026-11/Rock%209%20%282%29.jpg?itok=4xkyBeKQ 1440w, /sites/default/files/styles/scale_1920/public/2026-11/Rock%209%20%282%29.jpg?itok=lPBLn0JC 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="3840" height="2160" data-x="64.010416666667" data-y="51.990740740741" style="--focal-point: 64.010416666667% 51.990740740741%;--intrinsic: 0.5625" data-aspectratio="1.7777777777778" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Snow-covered ski slope and lift at sunset, with a town in the valley below." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-11/Rock%209%20%282%29.jpg?itok=4xkyBeKQ" data-srcset="/sites/default/files/styles/scale_320/public/2026-11/Rock%209%20%282%29.jpg?itok=LMQj7LjD 320w, /sites/default/files/styles/scale_480/public/2026-11/Rock%209%20%282%29.jpg?itok=5_N6JZSJ 480w, /sites/default/files/styles/scale_640/public/2026-11/Rock%209%20%282%29.jpg?itok=kYFz-XI4 640w, /sites/default/files/styles/scale_800/public/2026-11/Rock%209%20%282%29.jpg?itok=LRbEZ4Ra 800w, /sites/default/files/styles/scale_1024/public/2026-11/Rock%209%20%282%29.jpg?itok=9u9YpmgU 1024w, /sites/default/files/styles/scale_1280/public/2026-11/Rock%209%20%282%29.jpg?itok=rpajLugP 1280w, /sites/default/files/styles/scale_1440/public/2026-11/Rock%209%20%282%29.jpg?itok=4xkyBeKQ 1440w, /sites/default/files/styles/scale_1920/public/2026-11/Rock%209%20%282%29.jpg?itok=lPBLn0JC 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </div>
+
+    <div class="fade-in grid-inner-full copy">
+
+                                    <div class="h4">
+                    Winter is right around the corner
+                </div>
+                                        <h2>
+                    SEASON PASSES
+                </h2>
+                    
+                        
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p><a class="button primary" href="/ski-board/season-passes" data-entity-type="node" data-entity-uuid="39786f85-3236-4876-9a7d-576503533c20" data-entity-substitution="canonical">Learn More</a></p>
+
+                
+            
+            </div>
+
+        
+    
+
+        
+    </div>
+
+</div>
+
+</div>
+
+                        </div>
+                    
+                
+                                        
+                                            <div class="field__item">
+                            
+
+<div class="paragraph paragraph--type--image-aside-copy paragraph--view-mode--default" id="paragraph-2033">
+
+    <div class="hide-caption container inner-grid align--right component-image-aside-copy">
+
+    <div class="fade-in grid-inner-full image-border media-portrait image-box horizontal top right image">
+                        
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="1067" data-srcset="/sites/default/files/styles/scale_320/public/2024-11/YURT.webp?itok=ifwKR0ex 320w, /sites/default/files/styles/scale_480/public/2024-11/YURT.webp?itok=3eUr34vN 480w, /sites/default/files/styles/scale_640/public/2024-11/YURT.webp?itok=Zf0WnV6g 640w, /sites/default/files/styles/scale_800/public/2024-11/YURT.webp?itok=FBcEfmvs 800w, /sites/default/files/styles/scale_1024/public/2024-11/YURT.webp?itok=Yi1DIDqJ 1024w, /sites/default/files/styles/scale_1280/public/2024-11/YURT.webp?itok=I6CpWUrG 1280w, /sites/default/files/styles/scale_1440/public/2024-11/YURT.webp?itok=V67LrD35 1440w, /sites/default/files/styles/scale_1920/public/2024-11/YURT.webp?itok=MLFWOyuf 1920w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="1067" data-srcset="/sites/default/files/styles/scale_320/public/2024-11/YURT.jpg?itok=ifwKR0ex 320w, /sites/default/files/styles/scale_480/public/2024-11/YURT.jpg?itok=3eUr34vN 480w, /sites/default/files/styles/scale_640/public/2024-11/YURT.jpg?itok=Zf0WnV6g 640w, /sites/default/files/styles/scale_800/public/2024-11/YURT.jpg?itok=FBcEfmvs 800w, /sites/default/files/styles/scale_1024/public/2024-11/YURT.jpg?itok=Yi1DIDqJ 1024w, /sites/default/files/styles/scale_1280/public/2024-11/YURT.jpg?itok=I6CpWUrG 1280w, /sites/default/files/styles/scale_1440/public/2024-11/YURT.jpg?itok=V67LrD35 1440w, /sites/default/files/styles/scale_1920/public/2024-11/YURT.jpg?itok=MLFWOyuf 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2948" height="3932" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 1.3337856173677" data-aspectratio="0.74974567650051" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Yurt Snow Tubing Birthday Party " class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-11/YURT.jpg?itok=V67LrD35" data-srcset="/sites/default/files/styles/scale_320/public/2024-11/YURT.jpg?itok=ifwKR0ex 320w, /sites/default/files/styles/scale_480/public/2024-11/YURT.jpg?itok=3eUr34vN 480w, /sites/default/files/styles/scale_640/public/2024-11/YURT.jpg?itok=Zf0WnV6g 640w, /sites/default/files/styles/scale_800/public/2024-11/YURT.jpg?itok=FBcEfmvs 800w, /sites/default/files/styles/scale_1024/public/2024-11/YURT.jpg?itok=Yi1DIDqJ 1024w, /sites/default/files/styles/scale_1280/public/2024-11/YURT.jpg?itok=I6CpWUrG 1280w, /sites/default/files/styles/scale_1440/public/2024-11/YURT.jpg?itok=V67LrD35 1440w, /sites/default/files/styles/scale_1920/public/2024-11/YURT.jpg?itok=MLFWOyuf 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </div>
+
+    <div class="fade-in grid-inner-full copy">
+
+                                    <div class="h4">
+                    Now available for the 26/27 season
+                </div>
+                                        <h2>
+                    Booking Group Yurt &amp; Domes
+                </h2>
+                    
+                        
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p><a class="button primary" href="/tubing/groups-parties" data-entity-type="node" data-entity-uuid="95a7e5d0-5a41-462e-b56a-889a2382e1e5" data-entity-substitution="canonical">Learn More</a></p>
+
+                
+            
+            </div>
+
+        
+    
+
+        
+    </div>
+
+</div>
+
+</div>
+
+                        </div>
+                    
+                
+                
+        </div>
+
+    
+
+
+                            <div class="row m-b-0">
+                        
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-pass-promo field--type-entity-reference-revisions field--label-hidden field__item"
+                        >
+
+            
+                                    
+<div class="paragraph paragraph--type--pass-promo paragraph--view-mode--default" id="paragraph-1808">
+    <div class="pos-relative bg-img trees-cover  component-pass-promo">
+    <div class="container row-padding row-padding-dbl-desktop inner-grid">
+        <div class="grid-inner-full border-radius component-pass-promo__content bg-highlight pos-relative d-flex flex-direction-column jc-center media-static">
+
+                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="800" data-srcset="/sites/default/files/styles/scale_320/public/2026-02/Private%20Lesson%20Search%20%281%29.webp?itok=jElC-yr1 320w, /sites/default/files/styles/scale_480/public/2026-02/Private%20Lesson%20Search%20%281%29.webp?itok=qQxtxJE- 480w, /sites/default/files/styles/scale_640/public/2026-02/Private%20Lesson%20Search%20%281%29.webp?itok=J2YYMtfa 640w, /sites/default/files/styles/scale_800/public/2026-02/Private%20Lesson%20Search%20%281%29.webp?itok=hmvkxb5_ 800w, /sites/default/files/styles/scale_1024/public/2026-02/Private%20Lesson%20Search%20%281%29.webp?itok=xuDi4tCz 1024w, /sites/default/files/styles/scale_1920/public/2026-02/Private%20Lesson%20Search%20%281%29.webp?itok=-BpvWxti 1080w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="800" data-srcset="/sites/default/files/styles/scale_320/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=jElC-yr1 320w, /sites/default/files/styles/scale_480/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=qQxtxJE- 480w, /sites/default/files/styles/scale_640/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=J2YYMtfa 640w, /sites/default/files/styles/scale_800/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=hmvkxb5_ 800w, /sites/default/files/styles/scale_1024/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=xuDi4tCz 1024w, /sites/default/files/styles/scale_1920/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=-BpvWxti 1080w" data-sizes="auto"/>
+                  <img loading="lazy" width="1080" height="1080" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 1" data-aspectratio="1" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Snowy ski slopes with a ski lift; dog and text graphic overlay." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=B67H-yCQ" data-srcset="/sites/default/files/styles/scale_320/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=jElC-yr1 320w, /sites/default/files/styles/scale_480/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=qQxtxJE- 480w, /sites/default/files/styles/scale_640/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=J2YYMtfa 640w, /sites/default/files/styles/scale_800/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=hmvkxb5_ 800w, /sites/default/files/styles/scale_1024/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=xuDi4tCz 1024w, /sites/default/files/styles/scale_1920/public/2026-02/Private%20Lesson%20Search%20%281%29.png?itok=-BpvWxti 1080w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            
+            <div class="component-pass-promo__content-inner">
+                <h2 class="h4">
+                    
+                </h2>
+                <h3 class="h2">
+                    Season Pass Sale
+                </h3>
+                <a href="https://shop.crystalridge.com/seasonpasses" class="button primary" target="_blank">
+                    Buy Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+
+                
+            
+            </div>
+
+        
+    
+
+                </div>
+            
+            <div class="explore hide-caption image row half">
+                <div class="container inner-grid">
+                    <div class="h1 text grid-inner-full jc-center">
+                                                                                                    <span>Explore</span>
+                            <span>Crystal</span>
+                            <span>Ridge</span>
+                                            </div>
+                </div>
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference-revisions field--label-hidden field__item"
+                        >
+
+            
+                                    
+
+<div class="paragraph paragraph--type--image paragraph--view-mode--default" id="paragraph-140">
+
+    
+<div class="fade-in width--wide  component-image">
+
+    
+        <div class="media-portrait image">
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-with-details">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="357" data-srcset="/sites/default/files/styles/scale_320/public/2024-08/IMG_4015%201.webp?itok=86ueZjdP 320w, /sites/default/files/styles/scale_480/public/2024-08/IMG_4015%201.webp?itok=u9QZQnUI 480w, /sites/default/files/styles/scale_640/public/2024-08/IMG_4015%201.webp?itok=am9yfWdV 640w, /sites/default/files/styles/scale_800/public/2024-08/IMG_4015%201.webp?itok=8P2F1aYI 800w, /sites/default/files/styles/scale_1024/public/2024-08/IMG_4015%201.webp?itok=-l1jU1Ge 1024w, /sites/default/files/styles/scale_1280/public/2024-08/IMG_4015%201.webp?itok=wlsiWx4H 1280w, /sites/default/files/styles/scale_1440/public/2024-08/IMG_4015%201.webp?itok=jBtDtYE7 1440w, /sites/default/files/styles/scale_1920/public/2024-08/IMG_4015%201.webp?itok=tGnCUdQl 1600w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="357" data-srcset="/sites/default/files/styles/scale_320/public/2024-08/IMG_4015%201.png?itok=86ueZjdP 320w, /sites/default/files/styles/scale_480/public/2024-08/IMG_4015%201.png?itok=u9QZQnUI 480w, /sites/default/files/styles/scale_640/public/2024-08/IMG_4015%201.png?itok=am9yfWdV 640w, /sites/default/files/styles/scale_800/public/2024-08/IMG_4015%201.png?itok=8P2F1aYI 800w, /sites/default/files/styles/scale_1024/public/2024-08/IMG_4015%201.png?itok=-l1jU1Ge 1024w, /sites/default/files/styles/scale_1280/public/2024-08/IMG_4015%201.png?itok=wlsiWx4H 1280w, /sites/default/files/styles/scale_1440/public/2024-08/IMG_4015%201.png?itok=jBtDtYE7 1440w, /sites/default/files/styles/scale_1920/public/2024-08/IMG_4015%201.png?itok=tGnCUdQl 1600w" data-sizes="auto"/>
+                  <img loading="lazy" width="1600" height="713" data-x="50" data-y="50.070126227209" style="--focal-point: 50% 50.070126227209%;--intrinsic: 0.445625" data-aspectratio="2.2440392706872" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Drone shot of ski hill" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-08/IMG_4015%201.png?itok=jBtDtYE7" data-srcset="/sites/default/files/styles/scale_320/public/2024-08/IMG_4015%201.png?itok=86ueZjdP 320w, /sites/default/files/styles/scale_480/public/2024-08/IMG_4015%201.png?itok=u9QZQnUI 480w, /sites/default/files/styles/scale_640/public/2024-08/IMG_4015%201.png?itok=am9yfWdV 640w, /sites/default/files/styles/scale_800/public/2024-08/IMG_4015%201.png?itok=8P2F1aYI 800w, /sites/default/files/styles/scale_1024/public/2024-08/IMG_4015%201.png?itok=-l1jU1Ge 1024w, /sites/default/files/styles/scale_1280/public/2024-08/IMG_4015%201.png?itok=wlsiWx4H 1280w, /sites/default/files/styles/scale_1440/public/2024-08/IMG_4015%201.png?itok=jBtDtYE7 1440w, /sites/default/files/styles/scale_1920/public/2024-08/IMG_4015%201.png?itok=tGnCUdQl 1600w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+        </div>
+
+    
+</div>
+    
+</div>
+
+                
+            
+            </div>
+
+        
+    
+
+            </div>
+
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-quicklinks field--type-entity-reference-revisions field--label-hidden field__item"
+                        >
+
+            
+                                    
+
+<div class=" component-quicklinks">
+    <div class="fade-in container inner-grid media-portrait">
+
+            
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/CrystalRidge__9.webp?itok=BHG3_mo6 320w, /sites/default/files/styles/scale_480/public/2025-01/CrystalRidge__9.webp?itok=EztpWGoL 480w, /sites/default/files/styles/scale_640/public/2025-01/CrystalRidge__9.webp?itok=j9euvBdk 640w, /sites/default/files/styles/scale_800/public/2025-01/CrystalRidge__9.webp?itok=AXw3zYIc 800w, /sites/default/files/styles/scale_1024/public/2025-01/CrystalRidge__9.webp?itok=1lhQUYyJ 1024w, /sites/default/files/styles/scale_1280/public/2025-01/CrystalRidge__9.webp?itok=xsxKi3yL 1280w, /sites/default/files/styles/scale_1440/public/2025-01/CrystalRidge__9.webp?itok=yhn89x1u 1440w, /sites/default/files/styles/scale_1920/public/2025-01/CrystalRidge__9.webp?itok=R9SQmRS- 1920w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/CrystalRidge__9.JPG?itok=BHG3_mo6 320w, /sites/default/files/styles/scale_480/public/2025-01/CrystalRidge__9.JPG?itok=EztpWGoL 480w, /sites/default/files/styles/scale_640/public/2025-01/CrystalRidge__9.JPG?itok=j9euvBdk 640w, /sites/default/files/styles/scale_800/public/2025-01/CrystalRidge__9.JPG?itok=AXw3zYIc 800w, /sites/default/files/styles/scale_1024/public/2025-01/CrystalRidge__9.JPG?itok=1lhQUYyJ 1024w, /sites/default/files/styles/scale_1280/public/2025-01/CrystalRidge__9.JPG?itok=xsxKi3yL 1280w, /sites/default/files/styles/scale_1440/public/2025-01/CrystalRidge__9.JPG?itok=yhn89x1u 1440w, /sites/default/files/styles/scale_1920/public/2025-01/CrystalRidge__9.JPG?itok=R9SQmRS- 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="6000" height="4000" data-x="52" data-y="32" style="--focal-point: 52% 32%;--intrinsic: 0.66666666666667" data-aspectratio="1.5" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="children tubing" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2025-01/CrystalRidge__9.JPG?itok=yhn89x1u" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/CrystalRidge__9.JPG?itok=BHG3_mo6 320w, /sites/default/files/styles/scale_480/public/2025-01/CrystalRidge__9.JPG?itok=EztpWGoL 480w, /sites/default/files/styles/scale_640/public/2025-01/CrystalRidge__9.JPG?itok=j9euvBdk 640w, /sites/default/files/styles/scale_800/public/2025-01/CrystalRidge__9.JPG?itok=AXw3zYIc 800w, /sites/default/files/styles/scale_1024/public/2025-01/CrystalRidge__9.JPG?itok=1lhQUYyJ 1024w, /sites/default/files/styles/scale_1280/public/2025-01/CrystalRidge__9.JPG?itok=xsxKi3yL 1280w, /sites/default/files/styles/scale_1440/public/2025-01/CrystalRidge__9.JPG?itok=yhn89x1u 1440w, /sites/default/files/styles/scale_1920/public/2025-01/CrystalRidge__9.JPG?itok=R9SQmRS- 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+
+        <div class="d-flex ai-center t-large rte copy">
+            <p>Our resort is the perfect place to dip your toe in snow sports or dive right in.&nbsp;</p>
+
+        </div>
+
+        <div class="pos-relative z-index-20 d-flex flex-direction-column links">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <a href="/tubing/tickets-hours" class="button large quicklink">
+                        Snow Tubing
+                    </a>
+                                                                <a href="/ski-board/tickets" class="button large quicklink">
+                        Ski Tickets
+                    </a>
+                                                                <a href="/ski-board/season-passes" class="button large quicklink">
+                        Season Passes
+                    </a>
+                                                                <a href="/ski-board/ski-board-rentals" class="button large quicklink">
+                        Rentals
+                    </a>
+                                                                <a href="/lessons/lesson-catalog" class="button large quicklink">
+                        Lessons
+                    </a>
+                                                                <a href="https://crystalridge.com/ski-board/stay-and-play" class="button large quicklink">
+                        Stay and Play Package
+                    </a>
+                                                                                            </div>
+    </div>
+</div>
+
+                
+            
+            </div>
+
+        
+    
+
+
+            <div class="row row-padding bg-dark pos-relative social-footer">
+                <div class="pos-absolute fade-in bg-img trees"></div>
+                <div class="container inner-grid">
+                    <div class="social-footer__heading grid-inner-full">
+                        <h2 class="h1">
+                            Join Our Community
+                        </h2>
+
+                        
+                        <p>
+                            <a href="https://instagram.com/crystalridgeski" target="_blank"
+                               class="button secondary instagram">
+                                Follow Us @crystalridgeski
+                            </a>
+                        </p>
+                    </div>
+                    <div class="fade-in image-box vertical left bottom social-footer__video ">
+                        
+    
+
+<article class="media media--type-video media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-video-file field--type-file field--label-hidden field__item"
+                        >
+
+            
+                                    
+<video  autoplay="autoplay" loop="loop" muted="muted" width="640" height="480">
+      <source  src="/sites/default/files/2024-08/ridge_website_vid.mp4" type="video/mp4" />
+  </video>
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                    </div>
+                    <div class="fade-in grid-inner-full d-flex flex-direction-column jc-center ai-center social-footer__content ">
+                        <div class="t-align-center rte copy">
+                            <p>
+                                Be the first to know about news, events, and snow.
+                            </p>
+                            <img class="d-inline arrow" aria-hidden="true" alt="" loading="lazy"
+     src="/themes/custom/crystal/images/arrow-down-alt.webp"  />
+                        </div>
+
+                        
+                        <a href="https://crystal.subscribe.space" class="button primary jc-center"
+                           target="_blank">Subscribe</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    
+</div>
+
+</div>
+
+  </div>
+
+  </div>
+
+
+                
+        </div>
+    </main>
+
+    <div class="fade-in row m-b-0 bg-img footer-trees"></div>
+
+<footer class="container site-footer" role="contentinfo">
+    <div class="rte inner-grid row-gap-0">
+
+        <div class="grid-inner-full logo">
+            <a href="/" title="Home" rel="home" class="transition-ui d-block">
+                <img loading="lazy" class="w-100" src="/themes/custom/crystal/logo.svg" alt="Home" />
+            </a>
+        </div>
+
+        <div class="grid-inner-full lh-1 address">
+                
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-address field--type-text-long field--label-hidden field__item"
+                        >
+
+            
+                                    <p>7011 S Ballpark Dr<br>Franklin, WI 53132</p>
+
+                
+            
+            </div>
+
+        
+    
+
+        </div>
+
+        <div class="grid-inner-full hours">
+            
+        </div>
+
+        <nav role="navigation" aria-labelledby="block-crystal-footer-menu" id="block-crystal-footer" class="block block-menu navigation menu--crystal-ridge-footer">
+            
+  <h2 class="visually-hidden" id="block-crystal-footer-menu">Crystal Ridge Footer</h2>
+  
+
+        
+        <ul class="menu reset d-flex flex-wrap">
+                                    <li class="menu-item">
+                <a href="https://shop.crystalridge.com/" class="button-arrow">Buy</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="https://shop.crystalridge.com/forms" class="button-arrow">Waivers</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/directions" class="button-arrow" data-drupal-link-system-path="node/195">Directions</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/lost-items" class="button-arrow" data-drupal-link-system-path="node/50">Lost Items</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="https://crystalridge.com/mountain-info/snow-report#webcams" class="button-arrow">Live Cams</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/press-room" class="button-arrow" data-drupal-link-system-path="node/328">Press Room</a>
+                            </li>
+            </ul>
+        
+
+
+  </nav>
+
+
+        <div class="copyright-social">
+            <nav role="navigation" aria-labelledby="block-crystal-copyright-menu" id="block-crystal-copyright" class="block block-menu navigation menu--crystal-ridge-copyright">
+            
+  <h2 class="visually-hidden" id="block-crystal-copyright-menu">Crystal Ridge Copyright</h2>
+  
+
+        
+        <ul class="menu reset d-flex">
+                                    <li class="menu-item">
+                <a href="/privacy-policy" class="button-arrow-secondary" data-drupal-link-system-path="node/199">Privacy Policy</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/terms-conditions" class="button-arrow-secondary" data-drupal-link-system-path="node/198">Terms &amp; Conditions</a>
+                            </li>
+            </ul>
+        
+
+
+  </nav>
+
+            <nav role="navigation" aria-labelledby="block-crystal-social-menu" id="block-crystal-social" class="block block-menu navigation menu--crystal-ridge-social">
+            
+  <h2 class="visually-hidden" id="block-crystal-social-menu">Crystal Ridge Social</h2>
+  
+
+        
+              <ul class="reset d-flex ai-center menu">
+                    <li class="menu-item">
+        <a href="https://www.instagram.com/crystalridgeski" target="_blank" class="f-icon"><span class="visually-hidden">Instagram</span></a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.facebook.com/crystalridgeski/" target="_blank" class="f-icon"><span class="visually-hidden">Facebook</span></a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+        </div>
+
+        <div class="grid-inner-full resorts">
+            <h2 class="t-t-uppercase t-body t-c-text f-w-normal">
+                Explore our other partner resorts
+            </h2>
+            <ul class="reset d-grid column-gap-base buttons">
+                <li class="switz">
+                    <a href="https://www.littleswitz.com/" class="button large switz" target="_blank">
+                        <img class=""  alt="Little Switz" loading="lazy"
+     src="/themes/custom/switz/logo.svg"  />
+                    </a>
+                </li>
+                <li class="nordic">
+                    <a href="https://www.nordicmountain.com/" class="button large nordic" target="_blank">
+                        <img class=""  alt="Nordic Mountain" loading="lazy"
+     src="/themes/custom/origin/images/logo-nordic-horizontal.svg"  />
+                    </a>
+                </li>
+                <li class="crystal">
+                    <a href="https://crystalridge.com" class="button large crystal" target="_blank">
+                        <img class=""  alt="Crystal Ridge" loading="lazy"
+     src="/themes/custom/crystal/logo.svg"  />
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <p class="grid-inner-full t-small t-align-center copyright">
+            &copy; 2026 Schmitz Brothers, LLC., Inc. <br class="hide-tp"> All Rights Reserved
+        </p>
+
+    </div>
+</footer>
+
+
+</div>
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/98","currentPathIsAdmin":false,"isFront":true,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"lazy":{"lazysizes":{"lazyClass":"lazyload","loadedClass":"lazyloaded","loadingClass":"lazyloading","preloadClass":"lazypreload","errorClass":"lazyerror","autosizesClass":"lazyautosizes","srcAttr":"data-src","srcsetAttr":"data-srcset","sizesAttr":"data-sizes","minSize":40,"customMedia":[],"init":true,"expFactor":1.5,"hFac":0.8,"loadMode":2,"loadHidden":true,"ricTimeout":0,"throttleDelay":125,"plugins":{"object-fit":"object-fit\/ls.object-fit","parent-fit":"parent-fit\/ls.parent-fit"}},"placeholderSrc":"data:image\/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==","preferNative":false,"minified":true,"libraryPath":"https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/lazysizes\/5.3.2"},"user":{"uid":0,"permissionsHash":"c8f0cb91bca7f84fe42e29ba50533fe7b7a78fbf16f320bd29fdd9ee6c541667"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_8uZtvSjchmV53a1bvonRcN-3F1X0JQ14LMbvbqyYaG4.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=crystal&amp;include=eJxLzNRPzIxPz8lPSszRyUmsqtQHETr5RZnpmXn6yfn52Zmp8clFlcUlQHmoKIQCAJDYFpg"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-inview@1.1.2/jquery.inview.min.js"></script>
+<script src="/sites/default/files/js/js_P0m8358KDv7eswCx-eJrLg1JeCvMj_IpjY_V5j7Lp5I.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=crystal&amp;include=eJxLzNRPzIxPz8lPSszRyUmsqtQHETr5RZnpmXn6yfn52Zmp8clFlcUlQHmoKIQCAJDYFpg"></script>
+
+
+</body>
+
+</html>

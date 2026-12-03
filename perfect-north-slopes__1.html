@@ -1,0 +1,2135 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script id="wpl-consent-core">
+window.wplConsentConfig = {"law":"gdpr","consentVersion":1,"categories":[{"slug":"necessary","necessary":true},{"slug":"marketing","necessary":false},{"slug":"analytics","necessary":false},{"slug":"preferences","necessary":false},{"slug":"unclassified","necessary":false}],"optoutCategories":["marketing"],"geoTargeted":false,"disabled":false,"cookie":{"name":"wpl_consent","days":365,"domain":""},"mirrorLegacy":true,"dnt":true,"tcf":false,"reload":{"accept":false,"decline":false},"gcm":{"on":false,"defaults":[{"region":[],"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","functionality_storage":"granted","personalization_storage":"denied","security_storage":"granted"}],"waitForUpdate":0,"adsRedact":false,"urlPassthrough":false},"blocker":{"on":false,"placeholder":"Accept %s cookies to view the content.","rules":[]},"inventory":[],"log":{"on":true,"url":"https://perfectnorth.com/wp-json/gdpr/v2/consent-log","banner":2,"sites":[]}};
+!function(a,b){"use strict";function c(a,b){for(var c=0;c<a.length;c++)if(a[c]===b)return c;return-1}function d(a,b){return Object.prototype.hasOwnProperty.call(a,b)}function e(){return Math.floor((new Date).getTime()/1e3)}function f(){var b=a.crypto||a.msCrypto;if(b&&"function"==typeof b.randomUUID)return b.randomUUID();var c=new Array(16);if(b&&b.getRandomValues)c=b.getRandomValues(new Uint8Array(16));else for(var d=0;d<16;d++)c[d]=Math.floor(256*Math.random());c[6]=15&c[6]|64,c[8]=63&c[8]|128;for(var e="",f=0;f<16;f++)e+=(c[f]+256).toString(16).substr(1),3!==f&&5!==f&&7!==f&&9!==f||(e+="-");return e}function g(b){try{return a.sessionStorage.getItem(b)}catch(a){return null}}function h(b,c){try{a.sessionStorage.setItem(b,c)}catch(a){}}function i(a){"loading"===b.readyState?b.addEventListener("DOMContentLoaded",a):a()}function j(a,c,d){var e;try{e=new CustomEvent(c,{detail:d})}catch(a){e=b.createEvent("CustomEvent"),e.initCustomEvent(c,!1,!1,d)}a.dispatchEvent(e)}function k(){return Na?Na.get.call(b):b.cookie}function l(a){Na?Na.set.call(b,a):b.cookie=a}function m(a){for(var b=k().split(";"),c=a+"=",d=0;d<b.length;d++){var e=b[d].replace(/^\s+/,"");if(0===e.indexOf(c)){var f=e.substring(c.length);try{return decodeURIComponent(f)}catch(a){return f}}}return null}function n(b,c,d,e){var f=b+"="+encodeURIComponent(c)+"; path=/; SameSite=Lax";if(d){var g=new Date;g.setTime(g.getTime()+864e5*d),f+="; expires="+g.toUTCString()}e&&(f+="; domain="+e),"https:"===a.location.protocol&&(f+="; Secure"),l(f)}function o(a,b){var c=a+"=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";l(c),b&&l(c+"; domain="+b)}function p(){return Number(Ha.consentVersion)||1}function q(a){return"both"===a?"both":-1!==c(Ka,a)?"optout":(c(Ja,a),"optin")}function r(){var a=q(Va.law);return"optin"===a||"both"===a}function s(){var a=q(Va.law);return"optout"===a||"both"===a}function t(a){if(!a||"object"!=typeof a||a.v!==Ia)return null;var b={v:Ia,id:"string"==typeof a.id&&/^[A-Za-z0-9-]{8,64}$/.test(a.id)?a.id:f(),ts:Number(a.ts)||0,cv:String(a.cv||""),law:"string"==typeof a.law?a.law.substr(0,20):"",decision:"string"==typeof a.decision?a.decision.substr(0,20):"",src:"string"==typeof a.src?a.src.substr(0,20):"banner"};if(a.categories&&"object"==typeof a.categories){b.categories={};for(var c in a.categories)d(a.categories,c)&&/^[a-z0-9_-]{1,50}$/.test(c)&&(b.categories[c]=!0===a.categories[c])}return"boolean"==typeof a.optout&&(b.optout=a.optout),b}function u(){var a=m(Pa);if(!a)return null;try{return t(JSON.parse(a))}catch(a){return null}}function v(a){n(Pa,JSON.stringify(a),Qa,Ra)}function w(a){return!!a&&Number(a.cv)===p()}function x(){return w(Va.record)?Va.record:null}function y(a){return a?JSON.parse(JSON.stringify(a)):null}function z(){var a=x();return!(!a||!a.categories)}function A(){var a=x();return!(!a||"boolean"!=typeof a.optout)}function B(a){return"optin"===a?z():"optout"===a?A():(!r()||z())&&(!s()||A())}function C(){if(Va.gpc)return!0;var a=x();return!(!a||!0!==a.optout)}function D(a){return!0===Ta[a]}function E(a){if(D(a))return!0;if(!Va.applies)return!0;if(r()){var b=x();if(!b||!b.categories||!0!==b.categories[a])return!1}return!s()||-1===c(Ua,a)||!C()}function F(){for(var a={},b=0;b<Sa.length;b++)a[Sa[b]]=E(Sa[b]);return a}function G(a,b){for(var c={},d=0;d<Sa.length;d++){var e=Sa[d];c[e]=D(e)||!0===b||!(!a||!0!==a[e])}return c}function H(a){"function"==typeof a&&Xa.push(a)}function I(a){var b=c(Xa,a);-1!==b&&Xa.splice(b,1)}function J(b,c){for(var d=0;d<b.length;d++)try{b[d](c)}catch(b){a.console&&a.console.error("WPLConsent listener failed:",b)}}function K(b){J(Wa,b),J(Xa.slice(),b),j(a,"wpl_consent_changed",b)}function L(a,b,c){var e=F(),f=[],g=[];for(var h in e)d(e,h)&&(c[h]&&!e[h]&&f.push(h),!c[h]&&e[h]&&g.push(h));return{type:a,action:b,record:y(x()),granted:e,previous:c,added:g,revoked:f,law:Va.law,applies:Va.applies}}function M(a){a=a||{};var b=String(a.action||"accept"),d=F(),g=x(),h={v:Ia,id:g?g.id:f(),ts:e(),cv:String(p()),law:Va.law,decision:b,src:a.src||"banner"};g&&g.categories&&(h.categories=g.categories),g&&"boolean"==typeof g.optout&&(h.optout=g.optout),(a.categories||!0===a.all||("reject"===b||"dismiss"===b)&&r())&&(h.categories=G(a.categories,!0===a.all)),"boolean"==typeof a.optout&&(h.optout=a.optout),Va.record=h,v(h);var i=L("change",b,d);return i.src=h.src,i.auto=-1!==c(La,b),K(i),y(h)}function N(a){if((a=!!a&&!Ha.disabled)!==Va.applies){var b=F();Va.applies=a,K(L("applies","",b))}}function O(a){Ha.geoTargeted&&(h("wpl_consent_geo",a?"on":"off"),N(!!a))}function P(a){if("string"==typeof a&&a&&a!==Va.law){var b=F();Va.law=a,da(),K(L("law","",b))}}function Q(){var a=m(Ma.viewed),b=m(Ma.optout),c=m(Ma.usprivacy);if(null===a&&null===b&&null===c)return null;var g=Number(m(Ma.version));if(!g||g!==p())return null;var h={v:Ia,id:f(),ts:e(),cv:String(p()),law:Va.law,decision:"legacy",src:"legacy"},i=!1;if("yes"===a||"no"===a){var j={};if("yes"===a){var k=null;try{k=JSON.parse(m(Ma.preference)||"null")}catch(a){k=null}if(k&&"object"==typeof k)for(var l in k)d(k,l)&&"yes"===k[l]&&(j[l]=!0)}h.categories=G(j,!1),i=!0}return"yes"===b||"no"===b?(h.optout="yes"===b,i=!0):c&&/^1[YN-][YN][YN-]$/.test(c)&&(h.optout="Y"===c.charAt(2),i=!0),i?h:null}function R(a){if(Ha.mirrorLegacy&&a){if(a.categories){for(var b={},c=0;c<Sa.length;c++){var d=Sa[c];b[d]=D(d)||!0===a.categories[d]?"yes":"no"}var e="yes";"dismiss"===a.decision?e="unset":"reject"!==a.decision&&"gpc"!==a.decision&&"dnt"!==a.decision||(e="no"),n(Ma.preference,JSON.stringify(b),Qa),n(Ma.viewed,e,Qa)}"boolean"==typeof a.optout&&n(Ma.optout,a.optout?"yes":"no",Qa),n(Ma.version,a.cv,Qa)}}function S(){null!==m(Ma.viewed)&&o(Ma.viewed),null!==m(Ma.preference)&&o(Ma.preference)}function T(){null!==m(Ma.optout)&&o(Ma.optout),null!==m(Ma.usprivacy)&&o(Ma.usprivacy)}function U(){o("wpl_tc_string"),o("IABTCF_AddtlConsent")}function V(){if(s()){var a=x();(a&&"boolean"==typeof a.optout||Va.gpc)&&n(Ma.usprivacy,"1Y"+(C()?"Y":"N")+"Y",Qa)}}function W(){a.dataLayer=a.dataLayer||[],a.dataLayer.push(arguments)}function X(){var a=E("marketing"),b=E("analytics"),c=E("preferences");return{ad_storage:a?"granted":"denied",ad_user_data:a?"granted":"denied",ad_personalization:a?"granted":"denied",analytics_storage:b?"granted":"denied",functionality_storage:"granted",personalization_storage:c?"granted":"denied",security_storage:"granted"}}function Y(){if(Ya.on){"function"!=typeof a.gtag&&(a.gtag=W);for(var b=Number(Ya.waitForUpdate)||0,c=Ya.defaults||[],d=0;d<c.length;d++){var e=c[d],f={ad_storage:e.ad_storage,ad_user_data:e.ad_user_data,ad_personalization:e.ad_personalization,analytics_storage:e.analytics_storage,functionality_storage:e.functionality_storage,personalization_storage:e.personalization_storage,security_storage:e.security_storage,wait_for_update:b};e.region&&e.region.length&&(f.region=e.region),a.gtag("consent","default",f)}a.gtag("set","ads_data_redaction",!!Ya.adsRedact),a.gtag("set","url_passthrough",!!Ya.urlPassthrough),a.gtag("set","developer_id.dZDM3Yj",!0)}}function Z(){Ya.on&&("function"!=typeof a.gtag&&(a.gtag=W),a.gtag("consent","update",X()))}function $(){if("function"!=typeof a.wp_set_consent)return void(Za||(Za=!0,i(function(){Za=!1,"function"==typeof a.wp_set_consent&&B()&&$()})));var b=function(a){return a?"allow":"deny"};a.wp_set_consent("functional","allow"),a.wp_set_consent("marketing",b(E("marketing"))),a.wp_set_consent("statistics",b(E("analytics"))),a.wp_set_consent("statistics-anonymous",b(E("analytics"))),a.wp_set_consent("preferences",b(E("preferences")))}function _(){var a=[];a.marketing=E("marketing")?"yes":"no",a.analytics=E("analytics")?"yes":"no",a.preferences=E("preferences")?"yes":"no",J($a,a)}function aa(b){if(_a.on&&_a.url){var c=b.record;if(c){var d={id:c.id,action:b.action,src:c.src,law:c.law,cv:c.cv,ts:c.ts,categories:c.categories||null,optout:"boolean"==typeof c.optout?c.optout:null,gpc:Va.gpc,banner:_a.banner||1,url:a.location.href,tcf:m("wpl_tc_string")||"",ac:m("IABTCF_AddtlConsent")||"",sites:_a.sites||[]},e=JSON.stringify(d);try{if(navigator.sendBeacon&&navigator.sendBeacon(_a.url,new Blob([e],{type:"text/plain"})))return}catch(a){}try{var f=new XMLHttpRequest;f.open("POST",_a.url,!0),f.setRequestHeader("Content-Type","text/plain"),f.send(e)}catch(a){}}}}function ba(b){Ha.tcf?a.setTimeout(function(){aa(b)},600):aa(b)}function ca(b){if("change"===b.type&&!b.auto){var c=!1;b.revoked.length&&(c=!0),"accept"!==b.action&&"accept_all"!==b.action&&"optin"!==b.action||!ab.accept||(c=!0),"reject"!==b.action&&"dismiss"!==b.action&&"optout"!==b.action||!ab.decline||(c=!0),c&&!bb&&(bb=a.setTimeout(function(){a.location.reload()},1e3))}}function da(){var a=x(),b=!!Ha.dnt&&(Va.dnt||Va.gpc);!s()||!Va.gpc&&!b||a&&!0===a.optout||(M({action:Va.gpc?"gpc":"dnt",optout:!0,src:Va.gpc?"gpc":"dnt"}),a=x()),r()&&b&&!z()&&M({action:Va.gpc?"gpc":"dnt",categories:{},src:Va.gpc?"gpc":"dnt"})}function ea(){for(var b,c=[],d=a,e=d;e;){try{if(e.frames.__tcfapiLocator)return}catch(a){}if(e===d.top)break;e=e.parent}!function a(){var b=d.document;if(!d.frames.__tcfapiLocator)if(b.body){var c=b.createElement("iframe");c.style.cssText="display:none",c.name="__tcfapiLocator",b.body.appendChild(c)}else setTimeout(a,5)}(),d.__tcfapi=function(){var a=Array.prototype.slice.call(arguments);if(!a.length)return c;"setGdprApplies"===a[0]?a.length>3&&2===parseInt(a[1],10)&&"boolean"==typeof a[3]&&(b=a[3],"function"==typeof a[2]&&a[2]("set",!0)):"ping"===a[0]?"function"==typeof a[2]&&a[2]({gdprApplies:b,cmpLoaded:!1,cmpStatus:"stub"}):c.push(a)},d.addEventListener("message",function(a){var b="string"==typeof a.data,c={};if(b)try{c=JSON.parse(a.data)}catch(a){}else c=a.data;var e=c&&"object"==typeof c?c.__tcfapiCall:null;if(e){var f=a.source;d.__tcfapi(e.command,e.version,function(a,c){var d={__tcfapiReturn:{returnValue:a,success:c,callId:e.callId}};f&&f.postMessage&&f.postMessage(b?JSON.stringify(d):d,"*")},e.parameter)}},!1)}function fa(a){return fb.call(a,"data-wpl-category")}function ga(a){if(ib[a]>0)return!1;for(var c=b.querySelectorAll('script[data-wpl-group="'+a+'"]'+gb),d=0;d<c.length;d++)if(!c[d].__wplDone)return!1;return!0}function ha(a){var b=fb.call(a,"data-wpl-after");if(!b)return!1;for(var c=b.split(/\s+/),d=0;d<c.length;d++)if(c[d]&&!ga(c[d]))return!0;return!1}function ia(a){a.__wplDone=!0;var c=a.parentNode;if(c){for(var d=db.call(b,"script"),e=a.attributes,f=0;f<e.length;f++){var g=e[f].name;"type"!==g&&0!==g.indexOf("data-wpl-")&&eb.call(d,g,e[f].value)}var h=fb.call(a,"data-wpl-type");h&&eb.call(d,"type",h),a.nonce&&(d.nonce=a.nonce),eb.call(d,"data-wpl-released",fa(a)||"");var i=fb.call(a,"data-wpl-group");if(a.hasAttribute("src")){var j=!a.hasAttribute("async");d.async=!j,j&&hb++,i&&(ib[i]=(ib[i]||0)+1);var k=!1,l=function(){k||(k=!0,j&&hb--,i&&ib[i]--,ja())};d.addEventListener("load",l),d.addEventListener("error",l)}else d.text=a.text;c.insertBefore(d,a),c.removeChild(a)}}function ja(){for(var a=0;a<jb.length;a++){var b=jb[a];if(!b.__wplDone&&b.parentNode){if(!ha(b)){if(!b.hasAttribute("src")&&hb>0)return;jb.splice(a--,1),ia(b)}}else jb.splice(a--,1)}for(var c=0;c<jb.length;c++)if(!ha(jb[c])&&(jb[c].hasAttribute("src")||0===hb))return void ja()}function ka(a){var c=a.tagName;if("SCRIPT"===c)return void(a.__wplQueued||(a.__wplQueued=!0,jb.push(a)));if(("IFRAME"===c||"EMBED"===c||"OBJECT"===c)&&"loading"===b.readyState)return void(a.__wplDeferred||(a.__wplDeferred=!0,i(function(){a.__wplDeferred=!1,!a.__wplDone&&fa(a)&&E(fa(a))&&ka(a)})));a.__wplDone=!0,a.__wplPlaceholder&&a.__wplPlaceholder.parentNode&&a.__wplPlaceholder.parentNode.removeChild(a.__wplPlaceholder),a.__wplPlaceholder=null;for(var d=[],e=0;e<a.attributes.length;e++)0===a.attributes[e].name.indexOf("data-wpl-attr-")&&d.push(a.attributes[e].name);for(var f=0;f<d.length;f++){var g=fb.call(a,d[f]);a.removeAttribute(d[f]),eb.call(a,d[f].substr("data-wpl-attr-".length),g)}a.hasAttribute("data-wpl-display")&&(a.style.display=fb.call(a,"data-wpl-display"),a.removeAttribute("data-wpl-display"));var h=fa(a);a.removeAttribute("data-wpl-category"),eb.call(a,"data-wpl-released",h||"")}function la(a){var c=a.tagName;if(!(a.__wplPlaceholder||"IFRAME"!==c&&"EMBED"!==c&&"OBJECT"!==c)&&a.parentNode){var d=fb.call(a,"width"),e=fb.call(a,"height"),f=function(a,b){return a?/^\d+$/.test(a)?a+"px":a:b},g=db.call(b,"div");g.className="wpl-iframe-placeholder",g.style.width=f(d,"100%"),g.style.height=f(e,"150px");var h=db.call(b,"div");h.className="wpl-inner-text";var i=String(cb.placeholder||"Accept %s cookies to view the content.").split("%s"),j=db.call(b,"a");j.className="wpl_manage_current_consent",j.textContent=fb.call(a,"data-wpl-placeholder")||fa(a)||"",h.appendChild(b.createTextNode(i[0]||"")),h.appendChild(j),h.appendChild(b.createTextNode(i.slice(1).join("%s"))),g.appendChild(h),a.parentNode.insertBefore(g,a),eb.call(a,"data-wpl-display",a.style.display||""),a.style.display="none",a.__wplPlaceholder=g}}function ma(a){if(!a.__wplDone){var b=fa(a);b&&E(b)?ka(a):la(a)}}function na(){for(var a=b.querySelectorAll(gb),c=0;c<a.length;c++)ma(a[c]);ja()}function oa(a){return a=String(a||"").replace(/^\s+|\s+$/g,"").toLowerCase(),a=a.replace(/^[a-z][a-z0-9+.-]*:/,"").replace(/^\/+/,""),0===a.indexOf("www.")&&(a=a.substr(4)),a}function pa(a){var b=oa(a);if(!b)return null;for(var c=null,d=0,e=0;e<kb.length;e++)for(var f=kb[e].u||[],g=0;g<f.length;g++)f[g].length>d&&-1!==b.indexOf(f[g])&&(c=kb[e],d=f[g].length);return c}function qa(a){var b=pa(a);return b&&!E(b.c)?b:null}function ra(a){return a.__wplDone||a.hasAttribute("data-wpl-released")||a.hasAttribute("data-wpl-skip")}function sa(a,b){eb.call(a,"data-wpl-category",b.c),eb.call(a,"data-wpl-key",b.k||""),b.n&&eb.call(a,"data-wpl-placeholder",b.n)}function ta(a,b,c){if(ra(a))return!1;var d=a.tagName,e=qa(c);if(!e)return!1;if("SCRIPT"===d){if(!a.hasAttribute("data-wpl-category")){var f=fb.call(a,"type");f&&"text/plain"!==f&&eb.call(a,"data-wpl-type",f),eb.call(a,"type","text/plain"),sa(a,e)}return!1}return eb.call(a,"data-wpl-attr-"+b,c),sa(a,e),a.parentNode&&la(a),!0}function ua(a,b){var c=a&&Object.getOwnPropertyDescriptor(a,b);c&&c.set&&c.configurable&&Object.defineProperty(a,b,{configurable:!0,enumerable:c.enumerable,get:c.get,set:function(a){ta(this,b,a)||c.set.call(this,a)}})}function va(){var a=Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,"type");a&&a.set&&a.configurable&&Object.defineProperty(HTMLScriptElement.prototype,"type",{configurable:!0,enumerable:a.enumerable,get:a.get,set:function(b){if(this.hasAttribute("data-wpl-category")&&!ra(this))return void eb.call(this,"data-wpl-type",b);a.set.call(this,b)}})}function wa(){ua(HTMLScriptElement.prototype,"src"),ua(HTMLIFrameElement.prototype,"src"),ua(HTMLImageElement.prototype,"src"),ua(HTMLImageElement.prototype,"srcset"),ua(HTMLEmbedElement.prototype,"src"),va(),Element.prototype.setAttribute=function(a,b){var c=String(a).toLowerCase(),d=this.tagName;if("src"!==c&&"srcset"!==c||"SCRIPT"!==d&&"IFRAME"!==d&&"IMG"!==d&&"EMBED"!==d){if("type"===c&&"SCRIPT"===d&&this.hasAttribute("data-wpl-category")&&!ra(this))return eb.call(this,"data-wpl-type",b)}else if(ta(this,c,b))return;return eb.apply(this,arguments)}}function xa(a){if(1===a.nodeType){var b=[a];if(a.querySelectorAll)for(var c=a.querySelectorAll("script,iframe,img,embed,"+gb),d=0;d<c.length;d++)b.push(c[d]);for(var e=0;e<b.length;e++){var f=b[e];if(!ra(f))if(f.hasAttribute("data-wpl-category"))ma(f);else if(cb.on){var g=f.tagName;if("IFRAME"===g||"IMG"===g||"EMBED"===g){var h=fb.call(f,"src");h&&ta(f,"src",h)&&f.removeAttribute("src")}else"SCRIPT"===g&&f.hasAttribute("src")&&ta(f,"src",fb.call(f,"src"))}}ja()}}function ya(){"undefined"!=typeof MutationObserver&&new MutationObserver(function(a){for(var b=0;b<a.length;b++)for(var c=a[b].addedNodes,d=0;d<c.length;d++)xa(c[d])}).observe(b.documentElement,{childList:!0,subtree:!0})}function za(a){return new RegExp("^"+String(a).replace(/[.+?^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*")+"$")}function Aa(a){return-1!==c(lb,a)||/^(wordpress_|wp-settings|wp_lang|comment_author_)/.test(a)}function Ba(a,b){if(!a||Aa(a))return null;for(var c=0;c<mb.length;c++){var d=mb[c];if(d.s===b&&d.re.test(a)&&!E(d.c))return d}return null}function Ca(){var b=a.location.hostname,c=[""];if(!b||/^[\d.]+$/.test(b)||-1!==b.indexOf(":")||-1===b.indexOf("."))return c;for(var d=b.split("."),e=0;e<d.length-1;e++)c.push(d.slice(e).join("."));return c}function Da(b){var d=["/"];b&&"/"!==b&&d.push(b);for(var e=a.location.pathname.split("/"),f="",g=1;g<e.length;g++)e[g]&&(f+="/"+e[g],-1===c(d,f)&&d.push(f));return d}function Ea(b,c){for(var d=Ca(),e=Da(c&&c.path),f="https:"===a.location.protocol?"; Secure":"",g=0;g<d.length;g++)for(var h=0;h<e.length;h++)l(b+"=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path="+e[h]+(d[g]?"; domain="+d[g]:"")+f)}function Fa(){if(mb.length){for(var b=k().split(";"),c=0;c<b.length;c++){var e=b[c].split("=")[0].replace(/^\s+|\s+$/g,""),f=Ba(e,"cookie");f&&Ea(e,f)}for(var g=0;g<mb.length;g++){var h=mb[g];!h.name||"/"===h.path||"cookie"!==h.s||Aa(h.name)||E(h.c)||Ea(h.name,h)}var i={local:"localStorage",session:"sessionStorage"};for(var j in i)if(d(i,j)){var l;try{l=a[i[j]];for(var m=l.length-1;m>=0;m--){var n=l.key(m);Ba(n,j)&&l.removeItem(n)}}catch(a){}}}}function Ga(){if(mb.length&&Na){try{Object.defineProperty(b,"cookie",{configurable:!0,enumerable:!0,get:function(){return Na.get.call(b)},set:function(a){var c=String(a),d=c.split(";")[0].split("=")[0].replace(/^\s+|\s+$/g,"");!/expires=thu, 01 jan 1970|max-age=(0|-)/i.test(c)&&Ba(d,"cookie")||Na.set.call(b,a)}})}catch(a){}a.cookieStore&&"function"==typeof a.cookieStore.addEventListener&&a.cookieStore.addEventListener("change",function(a){for(var b=a.changed||[],c=0;c<b.length;c++){var d=Ba(b[c].name,"cookie");d&&Ea(b[c].name,d)}})}}if(!a.WPLConsent&&a.wplConsentConfig){var Ha=a.wplConsentConfig,Ia=1,Ja=["gdpr","uk_gdpr","pipeda","au_app","sa_pdpl","eprivacy","lgpd"],Ka=["ccpa","us_state_laws"],La=["gpc","dnt","legacy"],Ma={viewed:"wpl_viewed_cookie",preference:"wpl_user_preference",optout:"wpl_optout_cookie",usprivacy:"usprivacy",version:"consent_version"},Na=Object.getOwnPropertyDescriptor(Document.prototype,"cookie")||Object.getOwnPropertyDescriptor(HTMLDocument.prototype,"cookie"),Oa=Ha.cookie||{},Pa=Oa.name||"wpl_consent",Qa=Number(Oa.days)||365,Ra=Oa.domain||"",Sa=[],Ta={};(Ha.categories||[]).forEach(function(a){a&&"string"==typeof a.slug&&(Sa.push(a.slug),a.necessary&&(Ta[a.slug]=!0))}),Sa.length||(Sa=["necessary","marketing","analytics","preferences","unclassified"],Ta.necessary=!0);var Ua=Ha.optoutCategories||["marketing"],Va={record:null,law:Ha.law||"gdpr",gpc:!0===navigator.globalPrivacyControl,dnt:"1"===navigator.doNotTrack||"1"===a.doNotTrack,applies:!Ha.disabled},Wa=[],Xa=[],Ya=Ha.gcm||{},Za=!1,$a=[];a.consentGiven=function(a){"function"==typeof a&&$a.push(a)};var _a=Ha.log||{},ab=Ha.reload||{},bb=null,cb=Ha.blocker||{},db=b.createElement,eb=Element.prototype.setAttribute,fb=Element.prototype.getAttribute,gb="[data-wpl-category]",hb=0,ib={},jb=[],kb=cb.rules||[],lb=[Pa,Ma.viewed,Ma.preference,Ma.optout,Ma.usprivacy,Ma.version,"wpl_tc_string","IABTCF_AddtlConsent"],mb=[];(Ha.inventory||[]).forEach(function(a){if(a&&a.p&&a.c)try{mb.push({re:za(a.p),name:-1===String(a.p).indexOf("*")?a.p:"",c:a.c,path:a.path||"/",s:a.s||"cookie"})}catch(a){}}),Wa.push(function(a){"change"===a.type&&(R(a.record),V())}),Wa.push(function(a){"change"!==a.type&&"law"!==a.type||Z()}),Wa.push(function(a){"change"===a.type&&($(),_())}),Wa.push(function(a){"change"===a.type&&ba(a)}),Wa.push(function(a){a.added.length&&na()}),Wa.push(Fa),Wa.push(ca),Ha.geoTargeted&&"off"===g("wpl_consent_geo")&&(Va.applies=!1),Va.record=u();var nb=null;Va.record||(nb=Q())&&(Va.record=nb,v(nb)),Va.record&&!w(Va.record)?(Va.record=null,o(Pa,Ra),o(Ma.version),S(),T(),U()):(z()||S(),A()||Va.gpc||T()),a.wp_consent_type=r()?"optin":"optout",Ha.tcf&&ea(),Y(),(B("optin")||B("optout"))&&Z(),a.WPLConsent={version:Ia,config:Ha,get:function(){return y(x())},law:function(){return Va.law},lawKind:function(){return q(Va.law)},applies:function(){return Va.applies},gpc:function(){return Va.gpc},categories:function(){return Sa.slice()},hasDecision:B,isGranted:E,isOptedOut:C,granted:F,update:M,setGeo:O,setLaw:P,on:H,off:I,readCookie:m,eraseCookie:o},nb&&(R(nb),aa({action:"legacy",record:y(nb)})),da(),V(),cb.on&&wa(),Ga(),Fa(),ya(),i(na),i(Fa),a.addEventListener("load",Fa),j(b,"wp_consent_type_defined"),j(a,"wpl_consent_ready",{record:y(x()),granted:F()})}}(window,document);
+</script>
+<title>Snow Report &#8211; Perfect North Slopes</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel="alternate" type="application/rss+xml" title="Perfect North Slopes &raquo; Feed" href="https://perfectnorth.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Perfect North Slopes &raquo; Comments Feed" href="https://perfectnorth.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://perfectnorth.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fperfectnorth.com%2Fsnow-report%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://perfectnorth.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fperfectnorth.com%2Fsnow-report%2F&#038;format=xml" />
+<link rel="stylesheet" type="text/css" href="https://use.typekit.net/cfj8fuq.css"><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+ 
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='ski-area-snow-report-css' href='https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/css/ski-area-snow-report-public.css?ver=1.3.0' media='all' />
+<link rel='stylesheet' id='bootstrap-css' href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://perfectnorth.com/wp-content/themes/hello-elementor/assets/css/theme.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='hello-elementor-child-style-css' href='https://perfectnorth.com/wp-content/themes/hello-elementor-child/style.css?ver=1.0.0' media='all' />
+<link rel='stylesheet' id='hello-elementor-css' href='https://perfectnorth.com/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='hello-elementor-header-footer-css' href='https://perfectnorth.com/wp-content/themes/hello-elementor/assets/css/header-footer.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-5-css' href='https://perfectnorth.com/wp-content/uploads/elementor/css/post-5.css?ver=1795738135' media='all' />
+<link rel='stylesheet' id='elementor-post-12729-css' href='https://perfectnorth.com/wp-content/uploads/elementor/css/post-12729.css?ver=1795738135' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-search-form-css' href='https://perfectnorth.com/wp-content/plugins/elementor-pro/assets/css/widget-search-form.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-grow-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-grow.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-social-icons-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-apple-webkit-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-5724-css' href='https://perfectnorth.com/wp-content/uploads/elementor/css/post-5724.css?ver=1795738194' media='all' />
+<link rel='stylesheet' id='elementor-post-10-css' href='https://perfectnorth.com/wp-content/uploads/elementor/css/post-10.css?ver=1795738135' media='all' />
+<link rel='stylesheet' id='elementor-post-64-css' href='https://perfectnorth.com/wp-content/uploads/elementor/css/post-64.css?ver=1795738136' media='all' />
+<style id="elementor-pro-custom-fonts-inline-css">
+@font-face {
+	font-family: 'Glorious';
+	font-display: auto;
+	src: url('https://perfectnorth.com/wp-content/uploads/2026/07/UT-Glorious-Condensed-Bold.ttf') format('truetype');
+}
+
+/*# sourceURL=elementor-pro-custom-fonts-inline-css */
+</style>
+<link rel='stylesheet' id='elementor-gf-local-roboto-css' href='https://perfectnorth.com/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1742276367' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-robotoslab-css' href='https://perfectnorth.com/wp-content/uploads/elementor/google-fonts/css/robotoslab.css?ver=1742276373' media='all' />
+<script id="jquery-core-js" src="https://perfectnorth.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://perfectnorth.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="ski-area-snow-report-js" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/js/ski-area-snow-report-public.js?ver=1.3.0"></script>
+<link rel="https://api.w.org/" href="https://perfectnorth.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://perfectnorth.com/wp-json/wp/v2/pages/5724" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://perfectnorth.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel="canonical" href="https://perfectnorth.com/snow-report/" />
+<link rel='shortlink' href='https://perfectnorth.com/?p=5724' />
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MCZBW5KD');</script>
+<!-- End Google Tag Manager -->
+
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+
+<script src="https://files.ascent360.com/ascent/webtrack.js?clientid=1192"></script>
+<script async src="https://files.ascent360.com/ascent/fp.min.js" onload="logAscentTraffic()"></script><meta name="generator" content="Elementor 4.4.2; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png" />
+<meta name="msapplication-TileImage" content="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png" />
+<style id="wp-custom-css">
+.cc-color-override-926764642 .cc-btn {
+	background-color: #009DD4 !important;
+}
+</style>
+</head>
+<body class="wp-singular page-template-default page page-id-5724 wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-elementor-child hello-elementor-default elementor-default elementor-kit-5 elementor-page elementor-page-5724">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCZBW5KD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<header data-elementor-type="header" data-elementor-id="10" class="elementor elementor-10 elementor-location-header" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-48e92a0 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="48e92a0" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-5602bf4" data-id="5602bf4" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-12c2640 elementor-widget elementor-widget-html" data-id="12c2640" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<marquee style="color:#ffffff"><strong> Winter loading soon!</marquee>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+		<div class="elementor-element elementor-element-06c2dd1 e-flex e-con-boxed e-con e-parent" data-id="06c2dd1" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-eebbced e-con-full e-flex e-con e-child" data-id="eebbced" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-1a2937d elementor-view-default elementor-widget elementor-widget-icon" data-id="1a2937d" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjEyNzI5IiwidG9nZ2xlIjpmYWxzZX0%3D">
+			<svg aria-hidden="true" class="e-font-icon-svg e-fas-bars" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"></path></svg>			</a>
+		</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-3400c40 e-con-full e-flex e-con e-child" data-id="3400c40" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-2fb64e5 elementor-widget elementor-widget-image" data-id="2fb64e5" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://perfectnorth.com">
+							<img fetchpriority="high" width="330" height="177" src="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png" class="attachment-large size-large wp-image-12" alt="" srcset="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png 330w, https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo-300x161.png 300w" sizes="(max-width: 330px) 100vw, 330px" />								</a>
+															</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-02e7b23 e-con-full e-flex e-con e-child" data-id="02e7b23" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-b083eab elementor-view-default elementor-widget elementor-widget-icon" data-id="b083eab" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="https://perfectnorth.com/snow-report/">
+			<svg aria-hidden="true" class="e-font-icon-svg e-far-snowflake" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M440.1 355.2l-39.2-23 34.1-9.3c8.4-2.3 13.4-11.1 11.1-19.6l-4.1-15.5c-2.2-8.5-10.9-13.6-19.3-11.3L343 298.2 271.2 256l71.9-42.2 79.7 21.7c8.4 2.3 17-2.8 19.3-11.3l4.1-15.5c2.2-8.5-2.7-17.3-11.1-19.6l-34.1-9.3 39.2-23c7.5-4.4 10.1-14.2 5.8-21.9l-7.9-13.9c-4.3-7.7-14-10.3-21.5-5.9l-39.2 23 9.1-34.7c2.2-8.5-2.7-17.3-11.1-19.6l-15.2-4.1c-8.4-2.3-17 2.8-19.3 11.3l-21.3 81-71.9 42.2v-84.5L306 70.4c6.1-6.2 6.1-16.4 0-22.6l-11.1-11.3c-6.1-6.2-16.1-6.2-22.2 0l-24.9 25.4V16c0-8.8-7-16-15.7-16h-15.7c-8.7 0-15.7 7.2-15.7 16v46.1l-24.9-25.4c-6.1-6.2-16.1-6.2-22.2 0L142.1 48c-6.1 6.2-6.1 16.4 0 22.6l58.3 59.3v84.5l-71.9-42.2-21.3-81c-2.2-8.5-10.9-13.6-19.3-11.3L72.7 84c-8.4 2.3-13.4 11.1-11.1 19.6l9.1 34.7-39.2-23c-7.5-4.4-17.1-1.8-21.5 5.9l-7.9 13.9c-4.3 7.7-1.8 17.4 5.8 21.9l39.2 23-34.1 9.1c-8.4 2.3-13.4 11.1-11.1 19.6L6 224.2c2.2 8.5 10.9 13.6 19.3 11.3l79.7-21.7 71.9 42.2-71.9 42.2-79.7-21.7c-8.4-2.3-17 2.8-19.3 11.3l-4.1 15.5c-2.2 8.5 2.7 17.3 11.1 19.6l34.1 9.3-39.2 23c-7.5 4.4-10.1 14.2-5.8 21.9L10 391c4.3 7.7 14 10.3 21.5 5.9l39.2-23-9.1 34.7c-2.2 8.5 2.7 17.3 11.1 19.6l15.2 4.1c8.4 2.3 17-2.8 19.3-11.3l21.3-81 71.9-42.2v84.5l-58.3 59.3c-6.1 6.2-6.1 16.4 0 22.6l11.1 11.3c6.1 6.2 16.1 6.2 22.2 0l24.9-25.4V496c0 8.8 7 16 15.7 16h15.7c8.7 0 15.7-7.2 15.7-16v-46.1l24.9 25.4c6.1 6.2 16.1 6.2 22.2 0l11.1-11.3c6.1-6.2 6.1-16.4 0-22.6l-58.3-59.3v-84.5l71.9 42.2 21.3 81c2.2 8.5 10.9 13.6 19.3 11.3L375 428c8.4-2.3 13.4-11.1 11.1-19.6l-9.1-34.7 39.2 23c7.5 4.4 17.1 1.8 21.5-5.9l7.9-13.9c4.6-7.5 2.1-17.3-5.5-21.7z"></path></svg>			</a>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-d87e536 elementor-view-default elementor-widget elementor-widget-icon" data-id="d87e536" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="https://perfectnorth.com/hours/">
+			<svg aria-hidden="true" class="e-font-icon-svg e-far-clock" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"></path></svg>			</a>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-ce7756d elementor-view-default elementor-widget elementor-widget-icon" data-id="ce7756d" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="https://perfectnorth.com/?keyword=sub_lifttickets" data-accesso-launch="">
+			<svg aria-hidden="true" class="e-font-icon-svg e-fas-shopping-cart" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg>			</a>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-fce3a9f elementor-search-form--skin-full_screen elementor-widget elementor-widget-search-form" data-id="fce3a9f" data-element_type="widget" data-e-type="widget" data-settings="{&quot;skin&quot;:&quot;full_screen&quot;}" data-widget_type="search-form.default">
+				<div class="elementor-widget-container">
+							<search role="search">
+			<form class="elementor-search-form" action="https://perfectnorth.com" method="get">
+												<div class="elementor-search-form__toggle" role="button" tabindex="0" aria-label="Search">
+					<div class="e-font-icon-svg-container"><svg aria-hidden="true" class="e-font-icon-svg e-fas-search" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg></div>				</div>
+								<div class="elementor-search-form__container">
+					<label class="elementor-screen-only" for="elementor-search-form-fce3a9f">Search</label>
+
+					
+					<input id="elementor-search-form-fce3a9f" placeholder="Search..." class="elementor-search-form__input" type="search" name="s" value="">
+					
+					
+										<div class="dialog-lightbox-close-button dialog-close-button" role="button" tabindex="0" aria-label="Close this search box.">
+						<svg aria-hidden="true" class="e-font-icon-svg e-eicon-close" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"></path></svg>					</div>
+									</div>
+			</form>
+		</search>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-dc2a987 e-flex e-con-boxed e-con e-parent" data-id="dc2a987" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-4401104 e-con-full e-flex e-con e-child" data-id="4401104" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				</div>
+					</div>
+				</div>
+				</header>
+		
+<main id="content" class="site-main post-5724 page type-page status-publish hentry">
+
+	
+	<div class="page-content">
+				<div data-elementor-type="wp-page" data-elementor-id="5724" class="elementor elementor-5724" data-elementor-post-type="page">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-75bcacd elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="75bcacd" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-8df3514" data-id="8df3514" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-81d7636 elementor-widget elementor-widget-heading" data-id="81d7636" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h1 class="elementor-heading-title elementor-size-default">SNOW REPORT</h1>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-d3d9337 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d3d9337" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-8c528f2" data-id="8c528f2" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-08b7764 elementor-widget elementor-widget-shortcode" data-id="08b7764" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode">
+	<div id="row sr_audio">
+		<h2>Audio Snow Report</h2>
+		<audio controls preload="auto" autobuffer>
+			<source src="https://perfectnorth.com/wp-content/uploads/2026/03/31126.mp3" type="audio/mpeg" />
+		</audio>
+		<p>&nbsp;</p>
+	</div> <!-- #sr_audio -->
+	
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+    <div class="container">
+        <div class="col-12">
+            <div class="row">
+                <h2>General Info</h2>
+            </div>
+            <div class="row">
+                <p><p>Perfect North Slopes is <strong>CLOSED </strong>for the fall season.</p>
+<p>Year after year, the fall season arrives, and the anticipation for the next winter season grows! </p>
+<p>As of November, there is no Opening Day set for the 26/27 winter season at Perfect North Slopes. </p>
+<p>Many hours of continuous snowmaking are required to plan for our first day back on the snow for the upcoming winter. Snowmaking will begin its testing and tuning phase once temperatures fall well below freezing, typically overnight and in the early morning. Continue to check for updates and check out the snow cams for a live look at snowmaking progress once colder temperatures return. </p>
+<p>Don't miss <a href="https://perfectnorth.com/northern-lights">Northern Lights</a> - a Holiday lights drive around the lake at Perfect North Slopes. Northern Lights will open each Friday and Saturday night from November 27th through December 26th (CLOSED 12/25)</p>
+<p><strong>SNOW TUBING IS CLOSED and will open later in December, weather permitting. </strong></p></p>
+            </div>
+        </div>
+    </div>
+    
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+<div class="container">
+    <div class="col-12">
+                <div class="row">
+            <h2>Mountain Info</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-2 col-sm-3 col-12 sections-icon-col">
+                                    <img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/mountain-icon.png">
+                                </div>
+            <div class="col-lg-10 col-sm-9 col-12 resort-content">
+                <div class="row resort-content-row resort-info-row">
+                                            <div class="col-md-4 col-12 resort-info-col">
+                            <p class="resort-info-title">Peak Elevation</p>
+                            <p>800 ft</p>
+                        </div>
+                                                <div class="col-md-4 col-12 resort-info-col">
+                            <p class="resort-info-title">Vertical Drop</p>
+                            <p>400 ft</p>
+                        </div>
+                                                <div class="col-md-4 col-12 resort-info-col">
+                            <p class="resort-info-title">Average Snowfall</p>
+                            <p>10 in</p>
+                        </div>
+                                        </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+<div class="container">
+    <div class="col-12">
+                <div class="row">
+            <h2>Current Conditions</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-2 col-sm-3 col-12 sections-icon-col">
+                <img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/snowflake-icon.png">
+            </div>
+            <div class="col-lg-10 col-sm-9 col-12 resort-content">
+                <div class="row resort-info-row">
+                    <div class="col-lg-4 col-sm-6 col-12 resort-info-col">
+                        <p class="resort-info-title">Snow Last 24 Hours</p>
+                        <p>0 in</p>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 resort-info-col">
+                        <p class="resort-info-title">Snow Last 7 Days</p>
+                        <p>0 in</p>
+                    </div>
+                </div>
+                <div class="row resort-info-row">
+                    <div class="col-lg-4 col-sm-6 resort-info-col">
+                        <p class="resort-info-title">Base Lo</p>
+                        <p>11 in</p>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 resort-info-col">
+                        <p class="resort-info-title">Base Hi</p>
+                        <p>35 in</p>
+                    </div>
+                </div>
+                <div class="row resort-info-row">
+                                    </div>
+                <div class="row resort-info-row">
+                                    </div>
+
+                            </div>
+        </div>
+    </div>
+</div>
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+<div class="container">
+    <div class="col-12">
+                <div class="row">
+            <h2>Lift Access</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-2 col-sm-3 col-12">
+                	<style>
+		/* progress_meter start */
+		#progress_meter_slope {
+			position: relative;
+			display:inline-block;
+			width: 100px;
+			height: 100px;
+			margin: 0 15px;
+			padding: 0;
+		}
+
+		#progress_meter_slope ul {
+			list-style-type: none;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+			
+		#progress_meter_slope li {
+			position: absolute;
+			top: 0px;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_slope p {
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_slope li p { -webkit-transition: all .7s ease-out;}
+
+		#progress_meter_slope span { display: block; width: 50px; height: 100px;}
+
+		#progress_meter_slope ul :nth-child(odd) { clip: rect(0px, 100px, 100px, 50px);}
+
+		#progress_meter_slope ul :nth-child(even) { clip: rect(0px, 50px, 100px, 0px);}
+
+		.pie_left_slope{
+			-moz-border-radius-topleft: 50px;
+			-moz-border-radius-bottomleft: 50px;
+			-webkit-border-top-left-radius: 50px;
+			-webkit-border-bottom-left-radius: 50px;
+			border-top-left-radius: 50px;
+			border-bottom-left-radius: 50px;
+		}
+
+		.pie_right_slope{
+			margin-left: 50px;
+			-moz-border-radius-topright: 50px;
+			-moz-border-radius-bottomright: 50px;
+			-webkit-border-top-right-radius: 50px;
+			-webkit-border-bottom-right-radius: 50px;
+			border-top-right-radius: 50px;
+			border-bottom-right-radius: 50px;
+		}
+
+		#c1_l_slope span,#c1_r_slope span{ 
+			background: #000;
+		}
+		
+		/* progress_meter data (degree value) */
+		#progress_meter_slope ul #c1_r_slope p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		#progress_meter_slope ul #c1_l_slope p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		/* progress */
+		
+		#center-circle_slope{
+			width:90px;height:90px;position:absolute;z-index:1000;top:5px;left:5px;background:#efefef;text-align:center;
+			border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;-khtml-border-radius:50%;-o-border-radius:50%;
+		}
+		#center-circle_slope span{
+			display:inline-block;margin-top:50%;line-height:0;font-weight:bold;color:#000;font-size:20px;
+		}
+	</style>
+	
+	<div class="row">
+		<div id="progress_meter_slope" >
+			<ul>
+				<li id="c1_r_slope"><p><span class="pie_left_slope"></span></p></li>
+				<li id="c1_l_slope"><p><span class="pie_right_slope"></span></p></li>
+			</ul>
+			<div id="center-circle_slope">
+				<span>0%</span>
+			</div>
+		</div>
+	</div>
+	            </div>
+            <div class="col-lg-10 col-sm-9 col-12 resort-content">
+                <div class="row resort-content-row">
+                                                <div class="col-lg-4 col-md-6 col-12">
+                                                    <div class="row">
+                            <p class="slope-access-name"><strong>Blue Chair:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed</p>
+                        </div>
+                                                <div class="row">
+                            <p class="slope-access-name"><strong>Green Chair:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed</p>
+                        </div>
+                                                    </div>
+                                                        <div class="col-lg-4 col-md-6 col-12">
+                                                    <div class="row">
+                            <p class="slope-access-name"><strong>Orange Chair:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed</p>
+                        </div>
+                                                <div class="row">
+                            <p class="slope-access-name"><strong>Red Chair:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed</p>
+                        </div>
+                                                    </div>
+                                                        <div class="col-lg-4 col-md-6 col-12">
+                                                    <div class="row">
+                            <p class="slope-access-name"><strong>White Chair:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed</p>
+                        </div>
+                                                    </div>
+                                            </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+    <div class="container">
+        <div class="col-12">
+            <p class="resort-info-title">Slope Comments</p>
+            <div class="row">
+                <p><p><strong>Racing has concluded for the season. Thank you for your support! </strong></p>
+<h4> </h4></p>
+            </div>
+        </div>
+    </div>
+    
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+    <div class="container">
+        <div class="col-12">
+                        <div class="row">
+                <h2>Trail Access</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-2 col-sm-3 col-12">
+                    	<style>
+		/* progress_meter start */
+		#progress_meter_trail {
+			position: relative;
+			display:inline-block;
+			width: 100px;
+			height: 100px;
+			margin: 0 15px;
+			padding: 0;
+		}
+
+		#progress_meter_trail ul {
+			list-style-type: none;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+			
+		#progress_meter_trail li {
+			position: absolute;
+			top: 0px;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_trail p {
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_trail li p { -webkit-transition: all .7s ease-out;}
+
+		#progress_meter_trail span { display: block; width: 50px; height: 100px;}
+
+		#progress_meter_trail ul :nth-child(odd) { clip: rect(0px, 100px, 100px, 50px);}
+
+		#progress_meter_trail ul :nth-child(even) { clip: rect(0px, 50px, 100px, 0px);}
+
+		.pie_left_trail{
+			-moz-border-radius-topleft: 50px;
+			-moz-border-radius-bottomleft: 50px;
+			-webkit-border-top-left-radius: 50px;
+			-webkit-border-bottom-left-radius: 50px;
+			border-top-left-radius: 50px;
+			border-bottom-left-radius: 50px;
+		}
+
+		.pie_right_trail{
+			margin-left: 50px;
+			-moz-border-radius-topright: 50px;
+			-moz-border-radius-bottomright: 50px;
+			-webkit-border-top-right-radius: 50px;
+			-webkit-border-bottom-right-radius: 50px;
+			border-top-right-radius: 50px;
+			border-bottom-right-radius: 50px;
+		}
+
+		#c1_l_trail span,#c1_r_trail span{ 
+			background: #000;
+		}
+		
+		/* progress_meter data (degree value) */
+		#progress_meter_trail ul #c1_r_trail p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		#progress_meter_trail ul #c1_l_trail p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		/* progress */
+		
+		#center-circle_trail{
+			width:90px;height:90px;position:absolute;z-index:1000;top:5px;left:5px;background:#efefef;text-align:center;
+			border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;-khtml-border-radius:50%;-o-border-radius:50%;
+		}
+		#center-circle_trail span{
+			display:inline-block;margin-top:50%;line-height:0;font-weight:bold;color:#000;font-size:20px;
+		}
+	</style>
+	
+	<div class="row">
+		<div id="progress_meter_trail" >
+			<ul>
+				<li id="c1_r_trail"><p><span class="pie_left_trail"></span></p></li>
+				<li id="c1_l_trail"><p><span class="pie_right_trail"></span></p></li>
+			</ul>
+			<div id="center-circle_trail">
+				<span>0%</span>
+			</div>
+		</div>
+	</div>
+	                </div>
+                <div class="col-lg-10 col-sm-9 col-12 resort-content">
+                    <div class="row resort-content-row">
+                                                            <div class="col-lg-4 col-md-6 col-12">
+                                                                    <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/beginner.png"> <strong>Broadway:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/beginner.png"> <strong>Call Back:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/beginner.png"> <strong>Cat Walk:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/beginner.png"> <strong>Rehearsal:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/beginner.png"> <strong>Understudy:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Intermission:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Runway:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Audition:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                    </div>
+                                                                        <div class="col-lg-4 col-md-6 col-12">
+                                                                    <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Backstage:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Clyde&#039;s Super Slide:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Ella Mae Way:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Hoyt Connection:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Jam Session:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Rewind:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Ski Wiz:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>The Far Side:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                    </div>
+                                                                        <div class="col-lg-4 col-md-6 col-12">
+                                                                    <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>The Meadow:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Tuff Enuff:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/expert.png"> <strong>Center Stage:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/expert.png"> <strong>Deception:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/expert.png"> <strong>Prime Time:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/expert.png"> <strong>Special Effects:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                <div class="row">
+                                                                        <p class="trail-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/expert-only.png"> <strong>Hollywood:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                                </div>
+                                                                    </div>
+                                                        </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+    
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+    <div class="container">
+        <div class="col-12">
+                        <div class="row">
+                <h2>Tubing Access</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-2 col-sm-3 col-12">
+                    	<style>
+		/* progress_meter start */
+		#progress_meter_tubing {
+			position: relative;
+			display:inline-block;
+			width: 100px;
+			height: 100px;
+			margin: 0 15px;
+			padding: 0;
+		}
+
+		#progress_meter_tubing ul {
+			list-style-type: none;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+			
+		#progress_meter_tubing li {
+			position: absolute;
+			top: 0px;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_tubing p {
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_tubing li p { -webkit-transition: all .7s ease-out;}
+
+		#progress_meter_tubing span { display: block; width: 50px; height: 100px;}
+
+		#progress_meter_tubing ul :nth-child(odd) { clip: rect(0px, 100px, 100px, 50px);}
+
+		#progress_meter_tubing ul :nth-child(even) { clip: rect(0px, 50px, 100px, 0px);}
+
+		.pie_left_tubing{
+			-moz-border-radius-topleft: 50px;
+			-moz-border-radius-bottomleft: 50px;
+			-webkit-border-top-left-radius: 50px;
+			-webkit-border-bottom-left-radius: 50px;
+			border-top-left-radius: 50px;
+			border-bottom-left-radius: 50px;
+		}
+
+		.pie_right_tubing{
+			margin-left: 50px;
+			-moz-border-radius-topright: 50px;
+			-moz-border-radius-bottomright: 50px;
+			-webkit-border-top-right-radius: 50px;
+			-webkit-border-bottom-right-radius: 50px;
+			border-top-right-radius: 50px;
+			border-bottom-right-radius: 50px;
+		}
+
+		#c1_l_tubing span,#c1_r_tubing span{ 
+			background: #000;
+		}
+		
+		/* progress_meter data (degree value) */
+		#progress_meter_tubing ul #c1_r_tubing p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		#progress_meter_tubing ul #c1_l_tubing p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		/* progress */
+		
+		#center-circle_tubing{
+			width:90px;height:90px;position:absolute;z-index:1000;top:5px;left:5px;background:#efefef;text-align:center;
+			border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;-khtml-border-radius:50%;-o-border-radius:50%;
+		}
+		#center-circle_tubing span{
+			display:inline-block;margin-top:50%;line-height:0;font-weight:bold;color:#000;font-size:20px;
+		}
+	</style>
+	
+	<div class="row">
+		<div id="progress_meter_tubing" >
+			<ul>
+				<li id="c1_r_tubing"><p><span class="pie_left_tubing"></span></p></li>
+				<li id="c1_l_tubing"><p><span class="pie_right_tubing"></span></p></li>
+			</ul>
+			<div id="center-circle_tubing">
+				<span>0%</span>
+			</div>
+		</div>
+	</div>
+	                </div>
+                <div class="col-lg-10 col-sm-9 col-12 resort-content">
+                    <div class="row resort-content-row">
+                                                        <div class="col-md-6 col-12">
+                                                            <div class="row">
+                                <p class="tubing-access-name"><strong>Tubing Park:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                            </div>
+                                                        <div class="row">
+                                <p class="tubing-access-name"><strong>Children&#039;s Area:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                            </div>
+                                                            </div>
+                                                                <div class="col-md-6 col-12">
+                                                            <div class="row">
+                                <p class="tubing-access-name"><strong>Tubing Carpet 1:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                            </div>
+                                                        <div class="row">
+                                <p class="tubing-access-name"><strong>Tubing Carpet 2:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                            </div>
+                                                            </div>
+                                                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+    <div class="container">
+        <div class="col-12">
+            <p class="resort-info-title">Tubing Comments</p>
+            <div class="row">
+                <p><p><strong>Snow tubing operations is now closed for the season.  Thank you for another fun winter of snow tubing!</strong></p></p>
+            </div>
+        </div>
+    </div>
+    
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+    <div class="container">
+        <div class="col-12">
+                        <div class="row">
+                <h2>Terrain Park Access</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-2 col-sm-3 col-12">
+                    	<style>
+		/* progress_meter start */
+		#progress_meter_terrain {
+			position: relative;
+			display:inline-block;
+			width: 100px;
+			height: 100px;
+			margin: 0 15px;
+			padding: 0;
+		}
+
+		#progress_meter_terrain ul {
+			list-style-type: none;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+			
+		#progress_meter_terrain li {
+			position: absolute;
+			top: 0px;
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_terrain p {
+			width: 100px;
+			height: 100px;
+			padding: 0;
+			margin: 0;
+		}
+
+		#progress_meter_terrain li p { -webkit-transition: all .7s ease-out;}
+
+		#progress_meter_terrain span { display: block; width: 50px; height: 100px;}
+
+		#progress_meter_terrain ul :nth-child(odd) { clip: rect(0px, 100px, 100px, 50px);}
+
+		#progress_meter_terrain ul :nth-child(even) { clip: rect(0px, 50px, 100px, 0px);}
+
+		.pie_left_terrain{
+			-moz-border-radius-topleft: 50px;
+			-moz-border-radius-bottomleft: 50px;
+			-webkit-border-top-left-radius: 50px;
+			-webkit-border-bottom-left-radius: 50px;
+			border-top-left-radius: 50px;
+			border-bottom-left-radius: 50px;
+		}
+
+		.pie_right_terrain{
+			margin-left: 50px;
+			-moz-border-radius-topright: 50px;
+			-moz-border-radius-bottomright: 50px;
+			-webkit-border-top-right-radius: 50px;
+			-webkit-border-bottom-right-radius: 50px;
+			border-top-right-radius: 50px;
+			border-bottom-right-radius: 50px;
+		}
+
+		#c1_l_terrain span,#c1_r_terrain span{ 
+			background: #000;
+		}
+		
+		/* progress_meter data (degree value) */
+		#progress_meter_terrain ul #c1_r_terrain p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		#progress_meter_terrain ul #c1_l_terrain p{ -moz-transform: rotate(0deg); -webkit-transform: rotate(0deg); -o-transform: rotate(0deg);}
+		/* progress */
+		
+		#center-circle_terrain{
+			width:90px;height:90px;position:absolute;z-index:1000;top:5px;left:5px;background:#efefef;text-align:center;
+			border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;-khtml-border-radius:50%;-o-border-radius:50%;
+		}
+		#center-circle_terrain span{
+			display:inline-block;margin-top:50%;line-height:0;font-weight:bold;color:#000;font-size:20px;
+		}
+	</style>
+	
+	<div class="row">
+		<div id="progress_meter_terrain" >
+			<ul>
+				<li id="c1_r_terrain"><p><span class="pie_left_terrain"></span></p></li>
+				<li id="c1_l_terrain"><p><span class="pie_right_terrain"></span></p></li>
+			</ul>
+			<div id="center-circle_terrain">
+				<span>0%</span>
+			</div>
+		</div>
+	</div>
+	                </div>
+                <div class="col-lg-10 col-sm-9 col-12 resort-content">
+                    <div class="row resort-content-row">
+                                                        <div class="col-sm-6">
+                                                            <div class="row">
+                                                                <p class="terrain-park-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/intermediate.png"> <strong>Audition Terrain Park:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                            </div>
+                                                            </div>
+                                                                <div class="col-sm-6">
+                                                            <div class="row">
+                                                                <p class="terrain-park-access-name"><img decoding="async" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/beginner.png"> <strong>Jam Session Beginner Park:</strong> <img decoding="async" class="status-icon" src="https://perfectnorth.com/wp-content/plugins/ski-area-snow-report/public/images/red-x-32.png"> Closed </p>
+                            </div>
+                                                            </div>
+                                                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+
+<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+
+</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+		
+		
+			</div>
+
+	
+</main>
+
+			<footer data-elementor-type="footer" data-elementor-id="64" class="elementor elementor-64 elementor-location-footer" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-0821c8b e-flex e-con-boxed e-con e-parent" data-id="0821c8b" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-2c9a814 e-con-full e-flex e-con e-child" data-id="2c9a814" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-36491b2 elementor-widget elementor-widget-heading" data-id="36491b2" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h4 class="elementor-heading-title elementor-size-default">STAY CONNECTED TO PERFECT NORTH SLOPES</h4>				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-dccdd17 e-con-full e-flex e-con e-child" data-id="dccdd17" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-4f9f973 elementor-widget elementor-widget-button" data-id="4f9f973" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://perfectnorth.com/email-signup/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">SIGN UP</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-388c918 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="388c918" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-69ca9db" data-id="69ca9db" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+				<div class="elementor-element elementor-element-3ed135e e-grid e-con-boxed e-con e-parent" data-id="3ed135e" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-0540cfa elementor-widget elementor-widget-image" data-id="0540cfa" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://perfectnorth.com/">
+							<img width="330" height="177" src="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png" class="attachment-large size-large wp-image-12" alt="" srcset="https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo.png 330w, https://perfectnorth.com/wp-content/uploads/2023/08/PNS_logo-300x161.png 300w" sizes="(max-width: 330px) 100vw, 330px" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-dc1f03a elementor-widget elementor-widget-text-editor" data-id="dc1f03a" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><span style="color: #ffffff; font-family: neue-kabel, sans-serif; font-weight: bold;">PERFECT NORTH SLOPES</span><br style="color: #ffffff; font-family: neue-kabel, sans-serif; font-weight: bold;" /><span style="color: #ffffff; font-family: neue-kabel, sans-serif; font-weight: bold;">19074 Perfect Lane</span><br style="color: #ffffff; font-family: neue-kabel, sans-serif; font-weight: bold;" /><span style="color: #ffffff; font-family: neue-kabel, sans-serif; font-weight: bold;">Lawrenceburg, IN 47025</span></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-aecaedc e-grid-align-mobile-center elementor-shape-rounded elementor-grid-0 e-grid-align-center elementor-widget elementor-widget-social-icons" data-id="aecaedc" data-element_type="widget" data-e-type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook elementor-repeater-item-519f4f6" href="https://www.facebook.com/perfectnorth" target="_blank">
+						<span class="elementor-screen-only">Facebook</span>
+						<svg aria-hidden="true" class="e-font-icon-svg e-fab-facebook" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"></path></svg>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon- elementor-repeater-item-348c384" href="https://twitter.com/skiridetubepns" target="_blank">
+						<span class="elementor-screen-only"></span>
+						<svg xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 462.799"><path fill-rule="nonzero" d="M403.229 0h78.506L310.219 196.04 512 462.799H354.002L230.261 301.007 88.669 462.799h-78.56l183.455-209.683L0 0h161.999l111.856 147.88L403.229 0zm-27.556 415.805h43.505L138.363 44.527h-46.68l283.99 371.278z"></path></svg>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-a2953f8" href="https://www.instagram.com/perfectnorth/?hl=en" target="_blank">
+						<span class="elementor-screen-only">Instagram</span>
+						<svg aria-hidden="true" class="e-font-icon-svg e-fab-instagram" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+					</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-2c73e44" data-id="2c73e44" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2c49175 elementor-widget elementor-widget-heading" data-id="2c49175" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default"><span style="font-family: neue-kabel, sans-serif;font-size: 18px;font-weight: 700">QUICK LINKS</span></h2>				</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-cfa0f82 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="cfa0f82" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-narrow">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-18b7b4d" data-id="18b7b4d" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-e23cb32 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="e23cb32" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/contact/">
+
+											<span class="elementor-icon-list-text">Contact</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/clubs/">
+
+											<span class="elementor-icon-list-text">Club Log-In</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/corporate-login-page/">
+
+											<span class="elementor-icon-list-text">Corporate Log-In</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/directions/">
+
+											<span class="elementor-icon-list-text">Directions</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/lost-item/">
+
+											<span class="elementor-icon-list-text">Lost Item</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-cc5c6e0" data-id="cc5c6e0" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-ff5150b elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="ff5150b" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/employment/">
+
+											<span class="elementor-icon-list-text">Employment</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/privacy-policy-2/">
+
+											<span class="elementor-icon-list-text">Privacy Policy</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/season-passes/">
+
+											<span class="elementor-icon-list-text">Season Passes</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/terms-conditions/">
+
+											<span class="elementor-icon-list-text">Terms &amp; Conditions</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/waivers/">
+
+											<span class="elementor-icon-list-text">Waivers</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-a5710b1" data-id="a5710b1" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-aaf607f elementor-widget elementor-widget-heading" data-id="aaf607f" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default"><span style="font-size: 18px">PERFECT FAMILY</span></h2>				</div>
+				</div>
+		<div class="elementor-element elementor-element-384a9ea e-grid e-con-full e-con e-child" data-id="384a9ea" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-9f14501 elementor-widget elementor-widget-image" data-id="9f14501" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://timberlinemountain.com/" target="_blank">
+							<img width="100" height="95" src="https://perfectnorth.com/wp-content/uploads/2025/07/Partner_TM.png" class="attachment-large size-large wp-image-9377" alt="" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-8a07c73 elementor-widget elementor-widget-image" data-id="8a07c73" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="http://www.skiswissvalley.com/" target="_blank">
+							<img width="100" height="95" src="https://perfectnorth.com/wp-content/uploads/2025/07/Partner_Swiss.png" class="attachment-large size-large wp-image-9378" alt="" />								</a>
+															</div>
+				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-d32fced elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d32fced" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-0d22818" data-id="0d22818" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-3e41000 elementor-widget elementor-widget-text-editor" data-id="3e41000" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>©2026 Perfect North Slopes, Lawrenceburg, IN, All Rights Reserved</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-2f7727f" data-id="2f7727f" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-de9dbb8 elementor-icon-list--layout-inline elementor-align-end elementor-mobile-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="de9dbb8" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://perfectnorth.com/website-accessibility-policy/">
+
+											<span class="elementor-icon-list-text">Website Accessibility Policy</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://perfectnorth.com/staff/">
+
+											<span class="elementor-icon-list-text">Staff</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://epopstudio.com" target="_blank">
+
+											<span class="elementor-icon-list-text">Site Credits</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</footer>
+		
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hello-elementor-child/*","/wp-content/themes/hello-elementor/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+
+
+
+
+
+
+
+<!-- cookie notice-->
+
+<div id="gdpr-cookie-consent-bar" class="gdpr gdpr-widget gdpr-default new_default theme-hello-elementor"  style="position: fixed; display: none; flex-direction: column; border-radius: 8px;left: 15px; bottom: 15px;padding: 14px;background: rgba(1, 38, 63, 1);border-style: none;border-color: #b15b00;border-width: 0px;font-family: inherit;gap: 5px;backdrop-filter: blur(0px);box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);; --vendor-link-color: #b15b00;">	
+		<div class="gdpr_notice_header" style="flex-direction: row; align-items: center; justify-content: start">
+					</div>
+
+	
+
+	<div class=" gdpr_main_body"  style="display: flex; flex-direction: column; gap: 5px;" >
+		<div class="gdpr-notice-content-body">
+			<div style="display: flex; flex-direction: column; gap: 10px;">
+				
+					
+				<p style="color: #ffffff;font-size: 16px;font-weight: 400;text-align: justify;"  class = "">
+																<span>
+							We use cookies to optimize your experience, analyze traffic, and personalize ads. Please choose whether you accept our use of non-essential cookies.						</span>
+																	<a style=" color: #ffffff;text-decoration: none;display: inline-block;" id="cookie_action_link" href="#" 
+												>
+							Read More						</a>
+									</p>
+			</div>
+		
+				</div>
+					<div class="gdpr group-description-buttons cookie_notice_buttons" style="margin-top: 5px; display: flex; flex-direction: row; gap: 10px;">
+				<div class="left_buttons" style="display: flex; flex-direction: row; gap: 10px; align-items: center; justify-content: start">
+										<a id="cookie_action_settings" class="gdpr_action_button btn" tabindex="0" aria-label="Cookie Settings" href="#"
+						data-gdpr_action="settings" data-toggle="gdprmodal" data-target="#gdpr-gdprmodal" style=" color: #074fa8;border-style: solid;border-color: #074fa8;border-width: 1px;border-radius: 0px;padding-inline: 16px; padding-block: 8px;background: rgba(255, 255, 255, 1);font-size: 16px;font-weight: 400;width: fit-content;min-width: 132px;">
+						Preferences					</a>
+									<a id="cookie_action_reject" class="gdpr_action_button btn" tabindex="0" aria-label="Reject"
+												data-gdpr_action="reject" style=" color: #ffffff;border-style: solid;border-color: #b15b00;border-width: 1px;border-radius: 0px;padding-inline: 16px; padding-block: 8px;background: rgba(177, 91, 0, 1);font-size: 16px;font-weight: 400;width: fit-content;min-width: 132px;" >
+						Reject All					</a>
+									<a id="cookie_action_accept_all" class="gdpr_action_button btn" tabindex="0" aria-label="Accept All"
+													href="#"
+													data-gdpr_action="accept_all" style=" color: #ffffff;border-style: solid;border-color: #b15b00;border-width: 1px;border-radius: 0px;padding-inline: 16px; padding-block: 8px;background: rgba(177, 91, 0, 1);font-size: 16px;font-weight: 400;width: fit-content;min-width: 132px;" >
+						Accept All					</a>
+								</div>
+				<div class="right_buttons" style="display: none;  flex-direction: row; gap: 10px; align-items: center; justify-content: end">
+									</div>
+			</div>
+				
+	</div>
+	</div>
+
+
+
+
+
+
+
+
+
+
+
+
+			<div class="gdpr_messagebar_detail layout-classic new_default theme-hello-elementor">
+			
+
+<div class="gdprmodal gdprfade" id="gdpr-gdprmodal" role="dialog" data-keyboard="false" data-backdrop="static" >
+	<div class="gdprmodal-dialog gdprmodal-dialog-centered">
+		<!-- Modal content-->
+		<div class="gdprmodal-content" 
+        style="
+            background-color: #01263FFF;
+            color: #ffffff;
+            border-style: none;
+            border-width: 0px;
+            border-radius: 8px;
+            border-color: #b15b00;
+			font-family: inherit;
+			backdrop-filter: blur( 0px);
+        ">
+			<div class="gdprmodal-header">
+				<p>Cookie Settings</p>
+				<button type="button" class="gdpr_action_button close" data-dismiss="gdprmodal" data-gdpr_action="close" 
+                style="cursor: pointer; display: inline-flex; align-items: center; justify-content: center; right: 24px; height: 20px; width: 20px; border-radius: 50%; color: #b15b00;background-color: transparent;">
+					<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="currentColor"/>
+					</svg>
+				</button>
+			</div>
+			<div class="gdprmodal-body classic classic-nvg" style="scrollbar-color: #b15b00 transparent;">
+				<div class="gdpr-details-content">
+					<div class="gdpr-groups-container">
+                 		                 										<div class="gdpr-about-cookies">Cookies are small text files that can be used by websites to make a user&#039;s experience more efficient. The law states that we can store cookies on your device if they are strictly necessary for the operation of this site. For all other types of cookies we need your permission. This site uses different types of cookies. Some cookies are placed by third party services that appear on our pages.</div>
+													<ul class="cat category-group tabContainer">
+															<li class="category-item">
+								
+								<div class="gdpr-column gdpr-category-toggle new_default">
+									<div class="gdpr-columns">
+										
+									 <div class="left">
+									 	<span class="gdpr-dropdown-arrow">
+											<svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M10.5303 0.53125L5.53027 5.53125L0.530273 0.531251" stroke="currentColor" stroke-width="1.5"/>
+											</svg>
+										</span>
+										<a href="#" class="btn category-header" tabindex="0">Necessary</a>
+									 </div>
+										
+									<div class="right">
+																					<div class="toggle-group">
+												<div class="always-active" style="color: #b15b00">Always Active</div>
+												<input id="gdpr_messagebar_body_button_necessary" type="hidden" name="gdpr_messagebar_body_button_necessary" value="necessary">
+											</div>
+																				</div>
+									
+									</div>
+								</div>
+								<div class="description-container hide" style=" border-color: #355266;">
+									<div class="group-description" tabindex="0">Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.</div>
+									<!-- sub groups -->
+																					<div class="category-cookies-list-container">
+																								</div>
+																				</div>
+								<hr style="
+                                    margin-top: 10px;
+                                    border-top: 1px solid #355266;
+                                ">
+							</li>
+																<li class="category-item">
+								
+								<div class="gdpr-column gdpr-category-toggle new_default">
+									<div class="gdpr-columns">
+										
+									 <div class="left">
+									 	<span class="gdpr-dropdown-arrow">
+											<svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M10.5303 0.53125L5.53027 5.53125L0.530273 0.531251" stroke="currentColor" stroke-width="1.5"/>
+											</svg>
+										</span>
+										<a href="#" class="btn category-header" tabindex="0">Marketing</a>
+									 </div>
+										
+									<div class="right">
+																					<div class="toggle-group">
+												<div class="toggle">
+													<div class="checkbox">
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+														<input 
+																												id="gdpr_messagebar_body_button_marketing" 
+														class="category-switch-handler" type="checkbox" name="gdpr_messagebar_body_button_marketing" value="marketing">
+														<label for="gdpr_messagebar_body_button_marketing">
+															<span class="label-text">Marketing</span>
+														</label>
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+													</div>
+												</div>
+											</div>
+																				</div>
+									
+									</div>
+								</div>
+								<div class="description-container hide" style=" border-color: #355266;">
+									<div class="group-description" tabindex="0">Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user and thereby more valuable for publishers and third party advertisers.</div>
+									<!-- sub groups -->
+																					<div class="category-cookies-list-container">
+																								</div>
+																				</div>
+								<hr style="
+                                    margin-top: 10px;
+                                    border-top: 1px solid #355266;
+                                ">
+							</li>
+																<li class="category-item">
+								
+								<div class="gdpr-column gdpr-category-toggle new_default">
+									<div class="gdpr-columns">
+										
+									 <div class="left">
+									 	<span class="gdpr-dropdown-arrow">
+											<svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M10.5303 0.53125L5.53027 5.53125L0.530273 0.531251" stroke="currentColor" stroke-width="1.5"/>
+											</svg>
+										</span>
+										<a href="#" class="btn category-header" tabindex="0">Analytics</a>
+									 </div>
+										
+									<div class="right">
+																					<div class="toggle-group">
+												<div class="toggle">
+													<div class="checkbox">
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+														<input 
+																												id="gdpr_messagebar_body_button_analytics" 
+														class="category-switch-handler" type="checkbox" name="gdpr_messagebar_body_button_analytics" value="analytics">
+														<label for="gdpr_messagebar_body_button_analytics">
+															<span class="label-text">Analytics</span>
+														</label>
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+													</div>
+												</div>
+											</div>
+																				</div>
+									
+									</div>
+								</div>
+								<div class="description-container hide" style=" border-color: #355266;">
+									<div class="group-description" tabindex="0">Analytics cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously.</div>
+									<!-- sub groups -->
+																					<div class="category-cookies-list-container">
+																								</div>
+																				</div>
+								<hr style="
+                                    margin-top: 10px;
+                                    border-top: 1px solid #355266;
+                                ">
+							</li>
+																<li class="category-item">
+								
+								<div class="gdpr-column gdpr-category-toggle new_default">
+									<div class="gdpr-columns">
+										
+									 <div class="left">
+									 	<span class="gdpr-dropdown-arrow">
+											<svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M10.5303 0.53125L5.53027 5.53125L0.530273 0.531251" stroke="currentColor" stroke-width="1.5"/>
+											</svg>
+										</span>
+										<a href="#" class="btn category-header" tabindex="0">Preferences</a>
+									 </div>
+										
+									<div class="right">
+																					<div class="toggle-group">
+												<div class="toggle">
+													<div class="checkbox">
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+														<input 
+																												id="gdpr_messagebar_body_button_preferences" 
+														class="category-switch-handler" type="checkbox" name="gdpr_messagebar_body_button_preferences" value="preferences">
+														<label for="gdpr_messagebar_body_button_preferences">
+															<span class="label-text">Preferences</span>
+														</label>
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+													</div>
+												</div>
+											</div>
+																				</div>
+									
+									</div>
+								</div>
+								<div class="description-container hide" style=" border-color: #355266;">
+									<div class="group-description" tabindex="0">Preference cookies enable a website to remember information that changes the way the website behaves or looks, like your preferred language or the region that you are in.</div>
+									<!-- sub groups -->
+																					<div class="category-cookies-list-container">
+																								</div>
+																				</div>
+								<hr style="
+                                    margin-top: 10px;
+                                    border-top: 1px solid #355266;
+                                ">
+							</li>
+																<li class="category-item">
+								
+								<div class="gdpr-column gdpr-category-toggle new_default">
+									<div class="gdpr-columns">
+										
+									 <div class="left">
+									 	<span class="gdpr-dropdown-arrow">
+											<svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M10.5303 0.53125L5.53027 5.53125L0.530273 0.531251" stroke="currentColor" stroke-width="1.5"/>
+											</svg>
+										</span>
+										<a href="#" class="btn category-header" tabindex="0">Unclassified</a>
+									 </div>
+										
+									<div class="right">
+																					<div class="toggle-group">
+												<div class="toggle">
+													<div class="checkbox">
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+														<input 
+																												id="gdpr_messagebar_body_button_unclassified" 
+														class="category-switch-handler" type="checkbox" name="gdpr_messagebar_body_button_unclassified" value="unclassified">
+														<label for="gdpr_messagebar_body_button_unclassified">
+															<span class="label-text">Unclassified</span>
+														</label>
+														<!-- DYNAMICALLY GENERATE Input ID  -->
+													</div>
+												</div>
+											</div>
+																				</div>
+									
+									</div>
+								</div>
+								<div class="description-container hide" style=" border-color: #355266;">
+									<div class="group-description" tabindex="0">Unclassified cookies are cookies that we are in the process of classifying, together with the providers of individual cookies.</div>
+									<!-- sub groups -->
+																					<div class="category-cookies-list-container">
+																								</div>
+																				</div>
+								<hr style="
+                                    margin-top: 10px;
+                                    border-top: 1px solid #355266;
+                                ">
+							</li>
+														</ul>
+						
+						
+					</div>
+				</div>
+			</div>
+			<div class="gdprmodal-footer" style="--backgorund-color-popup: #01263FFF; --popup_accent_color: #b15b00; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+								<div class="gdpr-footer-buttons">
+				<div class="gdpr-footer-left" style="display:flex; gap:10px; flex-wrap:wrap;">
+					<!-- DECLINE -->
+					<button id="cookie_action_reject" type="button" class="gdpr_action_button btn" data-gdpr_action="reject" data-dismiss="gdprmodal"
+						style="
+						background-color: #B15B00FF;
+						color: #ffffff;
+						border-style: solid;
+						border-width: 1px;
+						border-color: #b15b00;
+						border-radius: 0px;
+						padding: 12px 29px; text-transform: none; font-weight:400;
+						/* margin-right: 12.666666666667px; */
+					">Reject All</button>
+
+					<!-- Accept All -->
+					<button id="cookie_action_accept_all" type="button" class="gdpr_action_button btn" data-gdpr_action="accept_all" data-dismiss="gdprmodal"
+					style="
+						background-color: #B15B00FF;
+						color: #ffffff;
+						border-style: solid;
+						border-width: 1px;
+						border-color: #b15b00;
+						border-radius: 0px;
+						padding: 12px 29px; text-transform: none; font-weight:400;
+						/* margin-right: 12.666666666667px; */
+					">Accept All</button>
+
+				</div>
+
+
+				<!-- Save and Accept Button -->
+				<div class="gdpr-footer-right" style="display:flex; align-items:center; flex-wrap:wrap;">
+					<button id="cookie_action_save" type="button" class="gdpr_action_button btn" data-gdpr_action="accept" data-dismiss="gdprmodal"
+					style="
+						background-color: #B15B00FF;
+						color: #ffffff;
+						border-style: solid;
+						border-width: 1px;
+						border-color: #b15b00;
+						border-radius: 0px;
+						padding: 12px 29px; text-transform: none; font-weight:400;
+					">Save And Accept</button>
+				</div>
+				</div>
+
+				<div style="width:100%; ">
+									</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+		</div>
+							<div id="gdpr-cookie-consent-show-again" style="position: fixed; display:none; bottom: 10px; color: #ffffff; background-color: #b15b00; right: 5%; border-radius: 5px; box-shadow: 0px 6px 11px gray;">
+				<span>Cookie Settings</span>
+			</div>
+					<style>
+				.gdpr_messagebar_detail .category-group .category-item .description-container .group-toggle .checkbox input:checked+label,
+				.gdpr_messagebar_detail .category-group .category-item .inner-description-container .group-toggle .checkbox input:checked+label,
+				.gdpr_messagebar_detail .category-group .toggle-group .checkbox input:checked+label {
+					background: #b15b00 !important;
+				}
+				.gdpr_messagebar_detail .category-group .toggle-group .checkbox input:checked+label::after {
+					background: #ffffff !important;
+				}
+			</style>
+			<script id='satisfiScript' src='https://chat.satis.fi/popup/embedder?popupId=4846'></script>
+
+<script type="text/javascript" src="https://perfectnorth.secure-cdn.na3.accessoticketing.com/embed/accesso.js"></script>		<div data-elementor-type="popup" data-elementor-id="12729" class="elementor elementor-12729 elementor-location-popup" data-elementor-settings="{&quot;a11y_navigation&quot;:&quot;yes&quot;,&quot;timing&quot;:[]}" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-3c86ca9 e-flex e-con-boxed e-con e-parent" data-id="3c86ca9" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-e47cc1a e-con-full e-flex e-con e-child" data-id="e47cc1a" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-0ca2c23 e-con-full e-flex e-con e-child" data-id="0ca2c23" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-7d94b32 elementor-icon-list--layout-inline elementor-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="7d94b32" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://perfectnorth.com/?keyword=SUB_Lift">
+
+												<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fas-shopping-cart" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">BUY TICKETS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://perfectnorth.com/snow-report">
+
+												<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-far-snowflake" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M440.1 355.2l-39.2-23 34.1-9.3c8.4-2.3 13.4-11.1 11.1-19.6l-4.1-15.5c-2.2-8.5-10.9-13.6-19.3-11.3L343 298.2 271.2 256l71.9-42.2 79.7 21.7c8.4 2.3 17-2.8 19.3-11.3l4.1-15.5c2.2-8.5-2.7-17.3-11.1-19.6l-34.1-9.3 39.2-23c7.5-4.4 10.1-14.2 5.8-21.9l-7.9-13.9c-4.3-7.7-14-10.3-21.5-5.9l-39.2 23 9.1-34.7c2.2-8.5-2.7-17.3-11.1-19.6l-15.2-4.1c-8.4-2.3-17 2.8-19.3 11.3l-21.3 81-71.9 42.2v-84.5L306 70.4c6.1-6.2 6.1-16.4 0-22.6l-11.1-11.3c-6.1-6.2-16.1-6.2-22.2 0l-24.9 25.4V16c0-8.8-7-16-15.7-16h-15.7c-8.7 0-15.7 7.2-15.7 16v46.1l-24.9-25.4c-6.1-6.2-16.1-6.2-22.2 0L142.1 48c-6.1 6.2-6.1 16.4 0 22.6l58.3 59.3v84.5l-71.9-42.2-21.3-81c-2.2-8.5-10.9-13.6-19.3-11.3L72.7 84c-8.4 2.3-13.4 11.1-11.1 19.6l9.1 34.7-39.2-23c-7.5-4.4-17.1-1.8-21.5 5.9l-7.9 13.9c-4.3 7.7-1.8 17.4 5.8 21.9l39.2 23-34.1 9.1c-8.4 2.3-13.4 11.1-11.1 19.6L6 224.2c2.2 8.5 10.9 13.6 19.3 11.3l79.7-21.7 71.9 42.2-71.9 42.2-79.7-21.7c-8.4-2.3-17 2.8-19.3 11.3l-4.1 15.5c-2.2 8.5 2.7 17.3 11.1 19.6l34.1 9.3-39.2 23c-7.5 4.4-10.1 14.2-5.8 21.9L10 391c4.3 7.7 14 10.3 21.5 5.9l39.2-23-9.1 34.7c-2.2 8.5 2.7 17.3 11.1 19.6l15.2 4.1c8.4 2.3 17-2.8 19.3-11.3l21.3-81 71.9-42.2v84.5l-58.3 59.3c-6.1 6.2-6.1 16.4 0 22.6l11.1 11.3c6.1 6.2 16.1 6.2 22.2 0l24.9-25.4V496c0 8.8 7 16 15.7 16h15.7c8.7 0 15.7-7.2 15.7-16v-46.1l24.9 25.4c6.1 6.2 16.1 6.2 22.2 0l11.1-11.3c6.1-6.2 6.1-16.4 0-22.6l-58.3-59.3v-84.5l71.9 42.2 21.3 81c2.2 8.5 10.9 13.6 19.3 11.3L375 428c8.4-2.3 13.4-11.1 11.1-19.6l-9.1-34.7 39.2 23c7.5 4.4 17.1 1.8 21.5-5.9l7.9-13.9c4.6-7.5 2.1-17.3-5.5-21.7z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">SNOW REPORT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://perfectnorth.com/snow-cams/">
+
+												<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fas-video" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M336.2 64H47.8C21.4 64 0 85.4 0 111.8v288.4C0 426.6 21.4 448 47.8 448h288.4c26.4 0 47.8-21.4 47.8-47.8V111.8c0-26.4-21.4-47.8-47.8-47.8zm189.4 37.7L416 177.3v157.4l109.6 75.5c21.2 14.6 50.4-.3 50.4-25.8V127.5c0-25.4-29.1-40.4-50.4-25.8z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">SNOW CAMS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-1028377 e-flex e-con-boxed e-con e-parent" data-id="1028377" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-c4e496a e-con-full e-flex e-con e-child" data-id="c4e496a" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-3ad7900 elementor-widget elementor-widget-n-accordion" data-id="3ad7900" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-6170" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-6170" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> THE SLOPES </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-6170" class="elementor-element elementor-element-a9cadca e-con-full e-flex e-con e-child" data-id="a9cadca" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-ba444a9 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="ba444a9" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/snow-report/">
+
+											<span class="elementor-icon-list-text">SNOW REPORT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/snow-cams/">
+
+											<span class="elementor-icon-list-text">SNOW CAMS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/hours/">
+
+											<span class="elementor-icon-list-text">HOURS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/trail-map/">
+
+											<span class="elementor-icon-list-text">TRAIL MAP</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/photo-gallery/">
+
+											<span class="elementor-icon-list-text">PHOTO GALLERY</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/ski-snowboard-lessons/">
+
+											<span class="elementor-icon-list-text">SKI &amp; SNOWBOARD LESSONS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/terrain-parks/">
+
+											<span class="elementor-icon-list-text">TERRAIN PARKS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/snowmaking-and-grooming/">
+
+											<span class="elementor-icon-list-text">SNOWMAKING &amp; GROOMING</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/ski-patrol/">
+
+											<span class="elementor-icon-list-text">SKI PATROL</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/safety/">
+
+											<span class="elementor-icon-list-text">SAFETY</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-49a0e04 elementor-widget elementor-widget-n-accordion" data-id="49a0e04" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-7720" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-7720" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> SNOW TUBING </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-7720" class="elementor-element elementor-element-c9236ed e-con-full e-flex e-con e-child" data-id="c9236ed" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-1d189f3 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="1d189f3" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/hours/">
+
+											<span class="elementor-icon-list-text">HOURS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/snow-tubing-tickets/">
+
+											<span class="elementor-icon-list-text">SNOW TUBING TICKETS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/snow-tubing-season-pass/">
+
+											<span class="elementor-icon-list-text">SNOW TUBING SEASON PASS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/tubing-groups/">
+
+											<span class="elementor-icon-list-text">TUBING GROUPS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/private-tubing-tent-rental/">
+
+											<span class="elementor-icon-list-text">PRIVATE TUBING TENT RENTAL</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-d7b3204 e-con-full e-flex e-con e-child" data-id="d7b3204" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-2d0c53a elementor-widget elementor-widget-n-accordion" data-id="2d0c53a" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-4720" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-4720" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> TICKETS &amp; PASSES </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-4720" class="elementor-element elementor-element-53a3480 e-con-full e-flex e-con e-child" data-id="53a3480" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-f6f7e9a elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f6f7e9a" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/lift-tickets/">
+
+											<span class="elementor-icon-list-text">LIFT TICKETS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/season-passes/">
+
+											<span class="elementor-icon-list-text">SEASON PASSES</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/hours/">
+
+											<span class="elementor-icon-list-text">HOURS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/gift-cards/">
+
+											<span class="elementor-icon-list-text">GIFT CARDS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/waivers/">
+
+											<span class="elementor-icon-list-text">WAIVERS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/rfid-faqs/">
+
+											<span class="elementor-icon-list-text">RFID FAQ'S</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-8463a16 elementor-widget elementor-widget-n-accordion" data-id="8463a16" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-1380" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-1380" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> TAKE A LESSON </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-1380" class="elementor-element elementor-element-5f0814b e-con-full e-flex e-con e-child" data-id="5f0814b" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-a889bd6 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="a889bd6" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/ski-snowboard-lessons/">
+
+											<span class="elementor-icon-list-text">SKI &amp; SNOWBOARD LESSONS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/childrens-lessons/">
+
+											<span class="elementor-icon-list-text">CHILDREN'S LESSONS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/adaptive-programs/">
+
+											<span class="elementor-icon-list-text">ADAPTIVE PROGRAMS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/racing/">
+
+											<span class="elementor-icon-list-text">RACING PROGRAMS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-af5225f e-con-full e-flex e-con e-child" data-id="af5225f" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-5846905 elementor-widget elementor-widget-n-accordion" data-id="5846905" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-9250" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-9250" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> FIRST-TIMERS </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-9250" class="elementor-element elementor-element-c7f3333 e-con-full e-flex e-con e-child" data-id="c7f3333" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-8f4148c elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="8f4148c" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/where-to-go/">
+
+											<span class="elementor-icon-list-text">WHERE TO GO</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/ski-snowboard-lessons/">
+
+											<span class="elementor-icon-list-text">SKI &amp; SNOWBOARD LESSONS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/faqs/">
+
+											<span class="elementor-icon-list-text">FAQ'S</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/safety/">
+
+											<span class="elementor-icon-list-text">SAFETY</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-5ee4e07 elementor-widget elementor-widget-n-accordion" data-id="5ee4e07" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-9950" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-9950" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> BRING A GROUP </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-9950" class="elementor-element elementor-element-0306023 e-con-full e-flex e-con e-child" data-id="0306023" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-3a2f24d elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="3a2f24d" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/ski-board-groups/">
+
+											<span class="elementor-icon-list-text">SKI/BOARD GROUPS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/tubing-groups/">
+
+											<span class="elementor-icon-list-text">TUBING GROUPS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/club-programs/">
+
+											<span class="elementor-icon-list-text">CLUB PROGRAMS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/field-trip/">
+
+											<span class="elementor-icon-list-text">FIELD TRIP</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/corporate-deals/">
+
+											<span class="elementor-icon-list-text">CORPORATE DEALS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/private-tubing-tent-rental/">
+
+											<span class="elementor-icon-list-text">PRIVATE TUBING TENT RENTAL</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/scouts/">
+
+											<span class="elementor-icon-list-text">SCOUTS</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/waivers/">
+
+											<span class="elementor-icon-list-text">WAIVERS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-af8dc87 e-con-full e-flex e-con e-child" data-id="af8dc87" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-e26eaaf elementor-widget elementor-widget-n-accordion" data-id="e26eaaf" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-2370" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-2370" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> THE LODGE </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-2370" class="elementor-element elementor-element-09ab5ee e-con-full e-flex e-con e-child" data-id="09ab5ee" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-a9fbb52 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="a9fbb52" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/food-beverage/">
+
+											<span class="elementor-icon-list-text">FOOD &amp; BEVERAGE</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/loft-shop/">
+
+											<span class="elementor-icon-list-text">LOFT SHOP</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/ski-tuning/">
+
+											<span class="elementor-icon-list-text">SKI TUNING</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/lodging/">
+
+											<span class="elementor-icon-list-text">LODGING</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/directions/">
+
+											<span class="elementor-icon-list-text">DIRECTIONS</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-e94d633 elementor-widget elementor-widget-n-accordion" data-id="e94d633" data-element_type="widget" data-e-type="widget" data-settings="{&quot;default_state&quot;:&quot;all_collapsed&quot;,&quot;max_items_expended&quot;:&quot;one&quot;,&quot;n_accordion_animation_duration&quot;:{&quot;unit&quot;:&quot;ms&quot;,&quot;size&quot;:400,&quot;sizes&quot;:[]}}" data-widget_type="nested-accordion.default">
+				<div class="elementor-widget-container">
+							<div class="e-n-accordion" aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys">
+						<details id="e-n-accordion-item-2440" class="e-n-accordion-item" >
+				<summary class="e-n-accordion-item-title" data-accordion-index="1" tabindex="0" aria-expanded="false" aria-controls="e-n-accordion-item-2440" >
+					<span class='e-n-accordion-item-title-header'><div class="e-n-accordion-item-title-text"> NEWS &amp; INFO </div></span>
+									</summary>
+				<div role="region" aria-labelledby="e-n-accordion-item-2440" class="elementor-element elementor-element-aa5bda2 e-con-full e-flex e-con e-child" data-id="aa5bda2" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-05fdf52 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="05fdf52" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/calendar/">
+
+											<span class="elementor-icon-list-text">CALENDAR</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/employment/">
+
+											<span class="elementor-icon-list-text">EMPLOYMENT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/first-tracks-ski">
+
+											<span class="elementor-icon-list-text">FIRST TRACKS SKI AND SNOWBOARD</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/responsiblity-code/">
+
+											<span class="elementor-icon-list-text">RESPONSIBLITY CODE</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/code-of-conduct/">
+
+											<span class="elementor-icon-list-text">CODE OF CONDUCT</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/on-snow-allowed-devices/">
+
+											<span class="elementor-icon-list-text">ON SNOW ALLOWED DEVICES</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://perfectnorth.com/media-info/">
+
+											<span class="elementor-icon-list-text">MEDIA INFO</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+					</details>
+					</div>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+					<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<link rel='stylesheet' id='gdpr-cookie-consent-css' href='https://perfectnorth.com/wp-content/plugins/gdpr-cookie-consent/public/css/gdpr-cookie-consent-public.min.css?ver=4.5.0' media='all' />
+<link rel='stylesheet' id='gdpr-cookie-consent-custom-css' href='https://perfectnorth.com/wp-content/plugins/gdpr-cookie-consent/public/css/gdpr-cookie-consent-public-custom.min.css?ver=4.5.0' media='all' />
+<link rel='stylesheet' id='gdpr-cookie-consent-public-variables-css' href='https://perfectnorth.com/wp-content/plugins/gdpr-cookie-consent/public/css/gdpr-cookie-consent-public-variables.min.css?ver=4.5.0' media='all' />
+<link rel='stylesheet' id='gdpr-cookie-consent-frontend-css' href='https://perfectnorth.com/wp-content/plugins/gdpr-cookie-consent/public/css/gdpr-cookie-consent-frontend.min.css?ver=4.5.0' media='all' />
+<link rel='stylesheet' id='widget-nested-accordion-css' href='https://perfectnorth.com/wp-content/plugins/elementor/assets/css/widget-nested-accordion.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-popup-css' href='https://perfectnorth.com/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css?ver=4.4.2' media='all' />
+<script id="rtrar.appLocal-js-extra">
+var rtafr = {"rules":""};
+//# sourceURL=rtrar.appLocal-js-extra
+</script>
+<script id="rtrar.appLocal-js" src="https://perfectnorth.com/wp-content/plugins/real-time-auto-find-and-replace/assets/js/rtafar.local.js?ver=2.0.2"></script>
+<script id="boot1-js" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js?ver=7.1.5"></script>
+<script id="wp-legal-pages-jquery-cookie-js" defer src="https://perfectnorth.com/wp-content/plugins/wplegalpages/admin/js/jquery.cookie.min.js?ver=3.7.3"></script>
+<script id="ovverride-menu-js" src="https://perfectnorth.com/wp-content/themes/hello-elementor-child/js/jquery.smartmenus.min.js?ver=7.1.5"></script>
+<script id="hello-theme-frontend-js" src="https://perfectnorth.com/wp-content/themes/hello-elementor/assets/js/hello-frontend.js?ver=3.5.1"></script>
+<script id="elementor-webpack-runtime-js" src="https://perfectnorth.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-modules-js" src="https://perfectnorth.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://perfectnorth.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},
+"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/perfectnorth.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/perfectnorth.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/perfectnorth.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"9335e25203","atomicFormsSendForm":"6be686c350"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":5724,"title":"Snow%20Report%20%E2%80%93%20Perfect%20North%20Slopes","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://perfectnorth.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="rtrar.app-js" src="https://perfectnorth.com/wp-content/plugins/real-time-auto-find-and-replace/assets/js/rtafar.app.min.js?ver=2.0.2"></script>
+<script id="gdpr-cookie-consent-bootstrap-js-js" defer src="https://perfectnorth.com/wp-content/plugins/gdpr-cookie-consent/public/js/bootstrap/bootstrap.bundle.js?ver=4.5.0"></script>
+<script id="gdpr-cookie-consent-js-extra">
+var log_obj = {"ajax_url":"https://perfectnorth.com/wp-admin/admin-ajax.php","consent_logging_nonce":"1fd012a19d","consent_renew_nonce":"2f99be39d2","selected_script_category":"Preferences"};
+var background_obj = {"background":"#ffffff"};
+var cookie_options = {"active_law":"gdpr","background":"#01263f","background1":"#ffffff","background2":"#ffffff","background_legislation":"#ffffff","opacity":"1","opacity1":"0.80","opacity2":"0.80","opacity_legislation":"1","text":"#000000","text1":"#000000","text2":"#000000","text_legislation":"#000000"};
+var gdpr_cookies_obj = {"gdpr_cookies_list":"[{\"id_gdpr_cookie_category\":\"3\",\"gdpr_cookie_category_name\":\"Necessary\",\"gdpr_cookie_category_slug\":\"necessary\",\"gdpr_cookie_category_description\":\"Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.\",\"data\":[],\"total\":0,\"is_ticked\":false},{\"id_gdpr_cookie_category\":\"2\",\"gdpr_cookie_category_name\":\"Marketing\",\"gdpr_cookie_category_slug\":\"marketing\",\"gdpr_cookie_category_description\":\"Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user and thereby more valuable for publishers and third party advertisers.\",\"data\":[],\"total\":0,\"is_ticked\":false},{\"id_gdpr_cookie_category\":\"1\",\"gdpr_cookie_category_name\":\"Analytics\",\"gdpr_cookie_category_slug\":\"analytics\",\"gdpr_cookie_category_description\":\"Analytics cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously.\",\"data\":[],\"total\":0,\"is_ticked\":false},{\"id_gdpr_cookie_category\":\"4\",\"gdpr_cookie_category_name\":\"Preferences\",\"gdpr_cookie_category_slug\":\"preferences\",\"gdpr_cookie_category_description\":\"Preference cookies enable a website to remember information that changes the way the website behaves or looks, like your preferred language or the region that you are in.\",\"data\":[],\"total\":0,\"is_ticked\":false},{\"id_gdpr_cookie_category\":\"5\",\"gdpr_cookie_category_name\":\"Unclassified\",\"gdpr_cookie_category_slug\":\"unclassified\",\"gdpr_cookie_category_description\":\"Unclassified cookies are cookies that we are in the process of classifying, together with the providers of individual cookies.\",\"data\":[],\"total\":0,\"is_ticked\":false}]","gdpr_cookiebar_settings":"{\"animate_speed_hide\":\"500\",\"animate_speed_show\":\"500\",\"background\":\"#01263f\",\"cookie_settings_border_color\":\"#355266\",\"cookie_settings_overlay_color\":\"#0e3149\",\"opacity\":\"1\",\"background_border_width\":\"0\",\"background_border_style\":\"none\",\"background_border_color\":\"#b15b00\",\"background_border_radius\":\"8\",\"background1\":\"#ffffff\",\"text1\":\"#000000\",\"opacity1\":\"0.80\",\"background_border_width1\":\"0\",\"background_border_style1\":\"none\",\"background_border_color1\":\"#ffffff\",\"background_border_radius1\":\"0\",\"button_cancel_link_color1\":\"#074fa8\",\"button_confirm_link_color1\":\"#ffffff\",\"button_cancel_button_color1\":\"#ffffff\",\"button_cancel_button_hover1\":\"#cccccc\",\"button_confirm_button_color1\":\"#074fa8\",\"button_confirm_button_hover1\":\"#063f86\",\"button_accept_link_color1\":\"#ffffff\",\"button_accept_button_color1\":\"#074fa8\",\"button_accept_button_hover1\":\"#063f86\",\"button_accept_as_button1\":\"true\",\"button_accept_new_win1\":\"false\",\"button_accept_is_on1\":\"true\",\"button_accept_all_is_on1\":\"false\",\"button_accept_all_link_color1\":\"#ffffff\",\"button_accept_all_as_button1\":\"true\",\"button_accept_all_new_win1\":\"false\",\"button_accept_all_button_color1\":\"#074fa8\",\"button_accept_all_button_hover1\":\"#063f86\",\"button_donotsell_link_color1\":\"#074fa8\",\"button_donotsell_as_button1\":\"\",\"button_cancel_as_button1\":\"1\",\"button_confirm_as_button1\":\"1\",\"button_donotsell_is_on1\":\"1\",\"button_cancel_is_on1\":\"1\",\"button_confirm_is_on1\":\"1\",\"button_decline_link_color1\":\"#ffffff\",\"button_decline_button_color1\":\"#074fa8\",\"button_decline_button_hover1\":\"#063f86\",\"button_decline_as_button1\":\"true\",\"button_decline_new_win1\":\"false\",\"button_decline_is_on1\":\"true\",\"button_settings_link_color1\":\"#074fa8\",\"button_settings_button_color1\":\"#ffffff\",\"button_settings_button_hover1\":\"#cccccc\",\"button_settings_as_button1\":\"true\",\"button_settings_new_win1\":\"\",\"button_settings_is_on1\":\"true\",\"button_settings_display_cookies1\":\"false\",\"button_settings_as_popup1\":\"false\",\"font_family1\":\"inherit\",\"button_accept_button_opacity1\":\"1\",\"button_accept_all_btn_opacity1\":\"1\",\"button_decline_button_opacity1\":\"1\",\"button_settings_button_opacity1\":\"1\",\"button_confirm_button_opacity1\":\"1\",\"button_cancel_button_opacity1\":\"1\",\"button_accept_button_border_width1\":\"1\",\"button_accept_all_btn_border_width1\":\"1\",\"button_decline_button_border_width1\":\"1\",\"button_settings_button_border_width1\":\"1\",\"button_confirm_button_border_width1\":\"1\",\"button_cancel_button_border_width1\":\"1\",\"button_accept_button_border_style1\":\"solid\",\"button_accept_all_btn_border_style1\":\"solid\",\"button_decline_button_border_style1\":\"solid\",\"button_settings_button_border_style1\":\"solid\",\"button_confirm_button_border_style1\":\"solid\",\"button_cancel_button_border_style1\":\"solid\",\"button_accept_button_border_color1\":\"#074fa8\",\"button_accept_all_btn_border_color1\":\"#074fa8\",\"button_decline_button_border_color1\":\"#074fa8\",\"button_settings_button_border_color1\":\"#074fa8\",\"button_confirm_button_border_color1\":\"#074fa8\",\"button_cancel_button_border_color1\":\"#074fa8\",\"button_accept_button_border_radius1\":\"0\",\"button_accept_all_btn_border_radius1\":\"0\",\"button_decline_button_border_radius1\":\"0\",\"multiple_legislation_accept_all_border_radius1\":\"0\",\"button_settings_button_border_radius1\":\"0\",\"button_confirm_button_border_radius1\":\"0\",\"button_cancel_button_border_radius1\":\"0\",\"background2\":\"#ffffff\",\"text2\":\"#000000\",\"opacity2\":\"0.80\",\"background_border_width2\":\"0\",\"background_border_style2\":\"none\",\"background_border_color2\":\"#ffffff\",\"background_border_radius2\":\"0\",\"button_cancel_link_color2\":\"#074fa8\",\"button_confirm_link_color2\":\"#ffffff\",\"button_cancel_button_color2\":\"#ffffff\",\"button_cancel_button_hover2\":\"#cccccc\",\"button_confirm_button_color2\":\"#074fa8\",\"button_confirm_button_hover2\":\"#063f86\",\"button_accept_link_color2\":\"#ffffff\",\"button_accept_button_color2\":\"#074fa8\",\"button_accept_button_hover2\":\"#063f86\",\"button_accept_as_button2\":\"true\",\"button_accept_new_win2\":\"false\",\"button_accept_is_on2\":\"true\",\"button_accept_all_is_on2\":\"false\",\"button_accept_all_link_color2\":\"#ffffff\",\"button_accept_all_as_button2\":\"true\",\"button_accept_all_new_win2\":\"false\",\"button_accept_all_button_color2\":\"#074fa8\",\"button_accept_all_button_hover2\":\"#063f86\",\"button_donotsell_link_color2\":\"#074fa8\",\"button_donotsell_as_button2\":\"\",\"button_cancel_as_button2\":\"1\",\"button_confirm_as_button2\":\"1\",\"button_donotsell_is_on2\":\"1\",\"button_cancel_is_on2\":\"1\",\"button_confirm_is_on2\":\"1\",\"button_decline_link_color2\":\"#ffffff\",\"button_decline_button_color2\":\"#074fa8\",\"button_decline_button_hover2\":\"#063f86\",\"button_decline_as_button2\":\"true\",\"button_decline_new_win2\":\"false\",\"button_decline_is_on2\":\"true\",\"button_settings_link_color2\":\"#074fa8\",\"button_settings_button_color2\":\"#ffffff\",\"button_settings_button_hover2\":\"#cccccc\",\"button_settings_as_button2\":\"true\",\"button_settings_new_win2\":\"\",\"button_settings_is_on2\":\"true\",\"button_settings_display_cookies2\":\"false\",\"button_settings_as_popup2\":\"false\",\"font_family2\":\"inherit\",\"button_accept_button_opacity2\":\"1\",\"button_accept_all_btn_opacity2\":\"1\",\"button_decline_button_opacity2\":\"1\",\"button_settings_button_opacity2\":\"1\",\"button_confirm_button_opacity2\":\"1\",\"button_cancel_button_opacity2\":\"1\",\"button_accept_button_border_width2\":\"1\",\"button_accept_all_btn_border_width2\":\"1\",\"button_decline_button_border_width2\":\"1\",\"button_settings_button_border_width2\":\"1\",\"button_confirm_button_border_width2\":\"1\",\"button_cancel_button_border_width2\":\"1\",\"button_accept_button_border_style2\":\"solid\",\"button_accept_all_btn_border_style2\":\"solid\",\"button_decline_button_border_style2\":\"solid\",\"button_settings_button_border_style2\":\"solid\",\"button_confirm_button_border_style2\":\"solid\",\"button_cancel_button_border_style2\":\"solid\",\"button_accept_button_border_color2\":\"#074fa8\",\"button_accept_all_btn_border_color2\":\"#074fa8\",\"button_decline_button_border_color2\":\"#074fa8\",\"button_settings_button_border_color2\":\"#074fa8\",\"button_confirm_button_border_color2\":\"#074fa8\",\"button_cancel_button_border_color2\":\"#074fa8\",\"button_accept_button_border_radius2\":\"0\",\"button_accept_all_btn_border_radius2\":\"0\",\"button_decline_button_border_radius2\":\"0\",\"button_settings_button_border_radius2\":\"0\",\"button_confirm_button_border_radius2\":\"0\",\"button_cancel_button_border_radius2\":\"0\",\"border_color1\":\"#666666\",\"background_color1\":\"#e5e5e5\",\"background_active_color1\":\"#ffffff\",\"border_active_color1\":\"#ffffff\",\"border_color2\":\"#666666\",\"background_color2\":\"#e5e5e5\",\"background_active_color2\":\"#ffffff\",\"border_active_color2\":\"#ffffff\",\"template\":\"new_default\",\"button_cancel_link_color\":\"#074fa8\",\"button_confirm_link_color\":\"#ffffff\",\"button_cancel_button_color\":\"#ffffff\",\"button_cancel_button_hover\":\"#cccccc\",\"button_confirm_button_color\":\"#074fa8\",\"button_confirm_button_hover\":\"#063f86\",\"button_accept_link_color\":\"#ffffff\",\"button_accept_button_color\":\"#074fa8\",\"button_accept_button_hover\":\"#063f86\",\"button_accept_as_button\":true,\"button_accept_new_win\":false,\"button_accept_is_on\":false,\"button_accept_all_is_on\":true,\"button_accept_all_link_color\":\"#ffffff\",\"button_accept_all_as_button\":true,\"button_accept_all_new_win\":false,\"button_accept_all_button_color\":\"#b15b00\",\"button_accept_all_button_hover\":\"#8e4900\",\"button_donotsell_link_color\":\"#074fa8\",\"button_donotsell_as_button\":false,\"button_cancel_as_button\":true,\"button_confirm_as_button\":true,\"button_donotsell_is_on\":true,\"button_cancel_is_on\":true,\"button_confirm_is_on\":true,\"button_readmore_link_color\":\"#ffffff\",\"button_revoke_consent_text_color\":\"#ffffff\",\"button_revoke_consent_background_color\":\"#b15b00\",\"ccpa_button_revoke_consent_background_color\":\"#074fa8\",\"button_readmore_button_color\":\"#ffffff\",\"button_readmore_button_hover\":\"#cccccc\",\"button_readmore_as_button\":false,\"button_readmore_new_win\":false,\"button_readmore_is_on\":true,\"button_readmore_url_type\":true,\"button_readmore_wp_page\":false,\"button_readmore_page\":\"0\",\"button_readmore_link_color1\":\"#074fa8\",\"button_revoke_consent_text_color1\":\"#ffffff\",\"button_revoke_consent_background_color1\":\"#074fa8\",\"ccpa_button_revoke_consent_background_color1\":\"#074fa8\",\"button_readmore_button_color1\":\"#ffffff\",\"button_readmore_button_hover1\":\"#cccccc\",\"button_readmore_as_button1\":\"false\",\"button_readmore_new_win1\":\"false\",\"button_readmore_is_on1\":true,\"button_readmore_url_type1\":\"true\",\"button_readmore_wp_page1\":\"false\",\"button_readmore_page1\":\"0\",\"button_readmore_link_color2\":\"#074fa8\",\"button_revoke_consent_text_color2\":\"#ffffff\",\"button_revoke_consent_background_color2\":\"#074fa8\",\"ccpa_button_revoke_consent_background_color2\":\"#074fa8\",\"button_readmore_button_color2\":\"#ffffff\",\"button_readmore_button_hover2\":\"#cccccc\",\"button_readmore_as_button2\":\"false\",\"button_readmore_new_win2\":\"false\",\"button_readmore_is_on2\":true,\"button_readmore_url_type2\":\"true\",\"button_readmore_wp_page2\":\"false\",\"button_readmore_page2\":\"0\",\"button_decline_link_color\":\"#ffffff\",\"button_decline_button_color\":\"#b15b00\",\"button_decline_button_hover\":\"#8e4900\",\"button_decline_as_button\":true,\"button_decline_new_win\":false,\"button_decline_is_on\":true,\"button_settings_link_color\":\"#074fa8\",\"button_settings_button_color\":\"#ffffff\",\"button_settings_button_hover\":\"#cccccc\",\"button_settings_as_button\":true,\"button_settings_new_win\":false,\"button_settings_is_on\":true,\"button_settings_display_cookies\":true,\"button_settings_as_popup\":false,\"font_family\":\"inherit\",\"notify_animate_hide\":false,\"notify_animate_show\":false,\"notify_div_id\":\"#gdpr-cookie-consent-bar\",\"notify_position_vertical\":\"bottom\",\"notify_position_horizontal\":\"left\",\"text\":\"#000000\",\"cookie_bar_as\":\"widget\",\"cookie_usage_for\":\"gdpr\",\"law_selection_mode\":\"manual\",\"popup_overlay\":true,\"border_color\":\"#666666\",\"background_color\":\"#012239\",\"background_active_color\":\"#01263f\",\"border_active_color\":\"#01263f\",\"logging_on\":true,\"is_eu_on\":false,\"is_ccpa_on\":false,\"is_ccpa_iab_on\":false,\"is_worldwide_on\":true,\"is_selectedCountry_on\":false,\"is_worldwide_on_ccpa\":true,\"is_selectedCountry_on_ccpa\":false,\"is_ticked\":false,\"is_script_blocker_on\":false,\"is_script_dependency_on\":false,\"header_dependency\":\"\",\"footer_dependency\":\"\",\"auto_scroll\":false,\"auto_click\":false,\"auto_scroll_reload\":false,\"accept_reload\":false,\"decline_reload\":false,\"delete_on_deactivation\":false,\"auto_hide\":false,\"auto_hide_delay\":\"10000\",\"auto_banner_initialize\":false,\"auto_generated_banner\":false,\"auto_banner_initialize_delay\":\"10000\",\"auto_scroll_offset\":\"10\",\"cookie_expiry\":\"365\",\"show_again\":true,\"show_again1\":true,\"show_again2\":true,\"show_again_position\":\"right\",\"show_again_position1\":\"right\",\"show_again_position2\":\"right\",\"show_again_text\":\"Cookie Settings\",\"show_again_text1\":\"Cookie Settings\",\"show_again_text2\":\"Cookie Settings\",\"show_again_margin\":\"5\",\"show_again_margin1\":\"5\",\"show_again_margin2\":\"5\",\"show_again_div_id\":\"#gdpr-cookie-consent-show-again\",\"ccpa_show_again\":false,\"ccpa_show_again1\":false,\"ccpa_show_again2\":false,\"ccpa_show_again_position\":\"right\",\"ccpa_show_again_position1\":\"right\",\"ccpa_show_again_position2\":\"right\",\"ccpa_show_again_text\":\"Opt Out\",\"ccpa_show_again_text1\":\"Opt Out\",\"ccpa_show_again_text2\":\"Opt Out\",\"ccpa_show_again_margin\":\"5\",\"ccpa_show_again_margin1\":\"5\",\"ccpa_show_again_margin2\":\"5\",\"ccpa_show_again_div_id\":\"#ccpa-cookie-consent-show-again\",\"button_accept_button_opacity\":\"1\",\"button_accept_all_btn_opacity\":\"1\",\"button_decline_button_opacity\":\"1\",\"button_readmore_button_opacity\":\"1\",\"button_settings_button_opacity\":\"1\",\"button_confirm_button_opacity\":\"1\",\"button_cancel_button_opacity\":\"1\",\"button_accept_button_border_width\":\"1\",\"button_accept_all_btn_border_width\":\"1\",\"button_decline_button_border_width\":\"1\",\"button_readmore_button_border_width\":\"1\",\"button_settings_button_border_width\":\"1\",\"button_confirm_button_border_width\":\"1\",\"button_cancel_button_border_width\":\"1\",\"button_accept_button_border_style\":\"solid\",\"button_accept_all_btn_border_style\":\"solid\",\"button_decline_button_border_style\":\"solid\",\"button_readmore_button_border_style\":\"solid\",\"button_settings_button_border_style\":\"solid\",\"button_confirm_button_border_style\":\"solid\",\"button_cancel_button_border_style\":\"solid\",\"button_accept_button_border_color\":\"#074fa8\",\"button_accept_all_btn_border_color\":\"#b15b00\",\"button_decline_button_border_color\":\"#b15b00\",\"button_readmore_button_border_color\":\"#074fa8\",\"button_settings_button_border_color\":\"#074fa8\",\"button_confirm_button_border_color\":\"#074fa8\",\"button_cancel_button_border_color\":\"#074fa8\",\"button_accept_button_border_radius\":\"0\",\"button_accept_all_btn_border_radius\":\"0\",\"button_decline_button_border_radius\":\"0\",\"button_readmore_button_border_radius\":\"0\",\"button_settings_button_border_radius\":\"0\",\"button_confirm_button_border_radius\":\"0\",\"button_cancel_button_border_radius\":\"0\",\"button_confirm_text\":\"Save My Preferences\",\"button_confirm_button_size1\":\"medium\",\"consent_forward\":false,\"data_reqs_on\":true,\"consent_version\":\"1\",\"multiple_legislation_cookie_bar_color1\":\"#ffffff\",\"multiple_legislation_cookie_bar_color2\":\"#ffffff\",\"multiple_legislation_cookie_bar_opacity1\":\"1\",\"multiple_legislation_cookie_bar_opacity2\":\"1\",\"multiple_legislation_cookie_text_color1\":\"#000000\",\"multiple_legislation_cookie_text_color2\":\"#000000\",\"multiple_legislation_border_style1\":\"none\",\"multiple_legislation_border_style2\":\"none\",\"multiple_legislation_cookie_bar_border_width1\":\"0\",\"multiple_legislation_cookie_bar_border_width2\":\"0\",\"multiple_legislation_cookie_border_color1\":\"#ffffff\",\"multiple_legislation_cookie_border_color2\":\"#ffffff\",\"multiple_legislation_cookie_bar_border_radius1\":\"0\",\"multiple_legislation_cookie_bar_border_radius2\":\"0\",\"multiple_legislation_cookie_font1\":\"inherit\",\"multiple_legislation_cookie_font2\":\"inherit\",\"pro_active\":false,\"maxmind_integrated\":\"1\"}","iabtcf_consent_data":[],"gdpr_ab_options":{"ab_testing_enabled":false,"ab_testing_period":"30","ab_testing_auto":false,"noChoice1":0,"noChoice2":0,"accept1":0,"accept2":0,"acceptAll1":0,"acceptAll2":0,"reject1":0,"reject2":0,"bypass1":0,"bypass2":0},"gdpr_do_not_track":"true","ip_anonymization_on":"false","ip_masking_level":"2","gdpr_select_pages":[""],"gdpr_select_sites":null,"consent_forwarding":"","button_revoke_consent_text_color":"#ffffff","button_revoke_consent_background_color":"#b15b00","button_revoke_consent_text_color1":"#ffffff","button_revoke_consent_background_color1":"#074fa8","button_revoke_consent_text_color2":"#ffffff","button_revoke_consent_background_color2":"#074fa8","ccpa_button_revoke_consent_text_color":"#ffffff","ccpa_button_revoke_consent_background_color":"#074fa8","ccpa_button_revoke_consent_text_color1":"#ffffff","ccpa_button_revoke_consent_background_color1":"#074fa8","ccpa_button_revoke_consent_text_color2":"#ffffff","ccpa_button_revoke_consent_background_color2":"#074fa8","chosenBanner":"2","is_iabtcf_on":"","is_gcm_on":"","is_gcm_debug_on":"","vendor_data":[],"cookieSettingsPopupAccentColor":"#b15b00","template_parts":"new_default","gdpr_monthly_page_views_percent":"0","youtube_embed_category":{"slug":"preferences","name":"Preferences"},"gdpr_law_debug":""};
+//# sourceURL=gdpr-cookie-consent-js-extra
+</script>
+<script id="gdpr-cookie-consent-js" defer async src="https://perfectnorth.com/wp-content/plugins/gdpr-cookie-consent/public/js/gdpr-cookie-consent-public.min.js?ver=4.5.0"></script>
+<script id="wp-hooks-js" src="https://perfectnorth.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://perfectnorth.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/perfectnorth.com\/wp-admin\/admin-ajax.php","nonce":"725724ceb3","urls":{"assets":"https:\/\/perfectnorth.com\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/perfectnorth.com\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":true},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},
+"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/perfectnorth.com\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://perfectnorth.com/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="pro-elements-handlers-js" src="https://perfectnorth.com/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://perfectnorth.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://perfectnorth.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+</body>
+</html>
+
+
+<!-- Page supported by LiteSpeed Cache 7.9.4 on 2026-12-03 00:01:51 -->

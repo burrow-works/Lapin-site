@@ -1,0 +1,1560 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head><link rel="stylesheet" href="/DXR.axd?r=1_68,1_69,100_273-QWWYw&p=3e0ff3d9" />
+  <!-- Title -->
+  <title>
+	Conditions | Sunridge Ski Area
+</title>
+
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8" />
+  <!--  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=0" /><meta http-equiv="x-ua-compatible" content="ie=edge" />
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/favicon.png" type="image/vnd.microsoft.icon" />
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" /><link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Signika" />
+  <!-- CSS Global Compulsory -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+
+  <!-- CSS Global Icons -->
+
+  <link rel="stylesheet" href="/assets/vendor/icon-line/css/simple-line-icons.css" /><link rel="stylesheet" href="/assets/vendor/icon-hs/style.css" /><link rel="stylesheet" href="/assets/vendor/fancybox/jquery.fancybox.min.css" /><link rel="stylesheet" href="/assets/vendor/hs-megamenu/src/hs.megamenu.css" /><link rel="stylesheet" href="/assets/vendor/hamburgers/hamburgers.min.css" />
+
+  <!-- CSS Unify -->
+
+  <link rel="stylesheet" href="/assets/css/unify-core.css" /><link rel="stylesheet" href="/assets/css/unify-components.min.css" /><link rel="stylesheet" href="/assets/css/unify-globals.min.css" /> 
+
+  <!-- CSS Customization -->
+  <link rel="stylesheet" href="/assets/css/custom36.css" />
+
+  <!-- JS Global Compulsory -->
+
+
+  <script src="/assets/vendor/jquery/jquery.min.js"></script>
+  <script defer src="/assets/vendor/jquery-migrate/jquery-migrate.min.js"></script>
+  <script src="/assets/vendor/popper.js/popper.min.js"></script>
+  <script defer src="/assets/vendor/jquery.maskedinput/src/jquery.maskedinput.js"> </script>
+  <script defer src="/assets/vendor/bootstrap/bootstrap.min.js"></script>
+
+  <!-- JS Implementing Plugins -->
+  <script defer src="/assets/vendor/hs-megamenu/src/hs.megamenu.js"></script>
+  <script defer src="/assets/vendor/fancybox/jquery.fancybox.min.js"></script>  
+
+
+  <!-- JS Unify -->
+  <script defer src="/assets/js/hs.core.js"></script>
+  <script defer src="/assets/js/components/hs.carousel.js"></script>
+  <script defer src="/assets/js/components/hs.header.js"></script>
+  <script defer src="/assets/js/helpers/hs.hamburgers.js"></script>
+  <script defer src="/assets/js/components/hs.tabs.js"></script>
+  <script defer src="/assets/js/components/hs.popup.js"></script>
+  <script defer src="/assets/js/components/text-animation/hs.text-slideshow.js"></script>
+  <script defer src="/assets/js/components/hs.go-to.js"></script>
+
+  <!-- JS Customization -->
+  <script src="/assets/js/moment.js"></script>
+  <script src="/assets/js/countdown.js"></script>
+  <script src="/assets/js/custom2g.js"></script>
+
+  <!-- JS Sunridge Payment Checkout -->
+  <script src="/assets/js/checkout/sunridge-checkout25.js" ></script>
+  <script src="/assets/js/checkout/paypal-integrated13.js" ></script>
+
+  <!-- JS Plugins Init. and replacement for Custom.js-->
+
+  <!-- JS Font Awesome 6 -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/js/all.min.js"></script> 
+
+  
+  <link rel="stylesheet" href="/assets/css/winter.css">
+
+  
+
+
+
+  <script>
+
+    function seButtonClick(s, e) {
+      var v = s.GetValue();
+      var maxv = s.GetMaxValue();
+      var minv = s.GetMinValue();
+      switch (e.buttonIndex) {
+        case 0: if (v > minv) { v = v - 1 }; break;
+        case 1: if (v < maxv) { v = v + 1 }; break;
+      }
+      s.SetValue(v);
+    }
+
+    function leapYear(year) {
+      return ((year % 4 == 0) && (year % 100 != 0)) || (year % 400 == 0);
+    }
+
+    $(document).on('ready', function () {
+
+      // remember state of accordions - up to three
+
+      var fileName = location.href.split("/").slice(-1);
+      var ac1 = fileName + '_ac1';
+      var ac2 = fileName + '_ac2';
+      var ac3 = fileName + '_ac3';
+
+      $("#accordion-01").on('shown.bs.collapse', function () {
+        var active = $("#accordion-01 .show").attr('id');
+        setCookie(ac1, active, 1);
+      });
+      $("#accordion-02").on('shown.bs.collapse', function () {
+        var active = $("#accordion-02 .show").attr('id');
+        setCookie(ac2, active, 1);
+      });
+      $("#accordion-03").on('shown.bs.collapse', function () {
+        var active = $("#accordion-03 .show").attr('id');
+        setCookie(ac3, active, 1);
+      });
+
+      $("#accordion-01").on('hidden.bs.collapse', function () {
+        eraseCookie(ac1);
+      });
+      $("#accordion-02").on('hidden.bs.collapse', function () {
+        eraseCookie(ac2);
+      });
+      $("#accordion-03").on('hidden.bs.collapse', function () {
+        eraseCookie(ac3);
+      });
+      var last1 = getCookie(ac1);
+      if (last1 != null) {
+        if ($("#" + last1).hasClass("show") == false) {
+          $("#" + last1).addClass("show");
+        }
+      }
+      var last2 = getCookie(ac2);
+      if (last2 != null) {
+        if ($("#" + last2).hasClass("show") == false) {
+          $("#" + last2).addClass("show");
+        }
+      }
+      var last3 = getCookie(ac3);
+      if (last3 != null) {
+        if ($("#" + last3).hasClass("show") == false) {
+          $("#" + last3).addClass("show");
+        }
+      }
+
+      // initialization of carousel
+      $.HSCore.components.HSCarousel.init('.js-carousel');
+
+      // initialization of tabs
+      $.HSCore.components.HSTabs.init('[role="tablist"]');
+
+      // initialization of popups
+      $.HSCore.components.HSPopup.init('.js-fancybox');
+
+      // initialization of go to
+      $.HSCore.components.HSGoTo.init('.js-go-to');
+
+    });
+
+    $(window).on('load', function () {
+      // initialization of header
+      $.HSCore.components.HSHeader.init($('#js-header'));
+      $.HSCore.helpers.HSHamburgers.init('.hamburger');
+
+      // initialization of HSMegaMenu component
+      $('.js-mega-menu').HSMegaMenu({
+        event: 'hover',
+        pageContainer: $('.container'),
+        breakpoint: 991
+      });
+    });
+
+
+    $(window).on('resize', function () {
+      setTimeout(function () {
+        $.HSCore.components.HSTabs.init('[role="tablist"]');
+      }, 200);
+    });
+  </script>  
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '487600718338396');
+    fbq('track', 'PageView');
+</script>
+  <noscript>
+    <img height="1" width="1" style="display: none"
+      src="https://www.facebook.com/tr?id=487600718338396&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- MailChimp -->
+  <script defer id="mcjs">!function (c, h, i, m, p) { m = c.createElement(h), p = c.getElementsByTagName(h)[0], m.async = 1, m.src = i, p.parentNode.insertBefore(m, p) }(document, "script", "https://chimpstatic.com/mcjs-connected/js/users/80570519187674cdcd788d20a/837a0528cf41e020891c055c2.js");</script>
+
+  <link href="//cdn-images.mailchimp.com/embedcode/horizontal-slim-10_7.css" rel="stylesheet" type="text/css" />
+  <!-- End MailChimp -->
+
+  <!-- Google Ad Conversion -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-943143248"></script>
+  <script> 
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date()); gtag('config', 'AW-943143248');
+  </script>
+
+  
+  
+
+  <!-- End Google Ad Conversion -->
+
+  <!-- End -->
+
+</head>
+
+
+  <body class="theme-winter g-bg-gray-light-v4 sunridge-colors sunridge-fonts">
+    <div class="overlay"></div>
+    
+    <div id="newsletterModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="newsletterModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header g-bg-theme-main">
+            <h3 class="modal-title text-white font-weight-bold" id="newsletterModalLabel">Sign up for newsletter</h3>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span class="text-white asplabel-big" aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <!-- Begin MailChimp Signup Form -->
+            <div id="mc_embed_signup">
+              <form action="https://sunridgeskiarea.us18.list-manage.com/subscribe/post?u=80570519187674cdcd788d20a&amp;id=a5b2c8b554"
+                method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form"
+                class="validate" target="_blank" novalidate>
+                <div id="mc_embed_signup_scroll">
+                  <label for="mce-EMAIL" class="email">
+                    <h4 class="u-heading-v2__title asplabel">
+                      Enter your email below to receive updates on our sales and events.
+                    </h4>
+                  </label>
+                  <input type="email" value="" name="EMAIL" class="email asplabel" id="mce-EMAIL" placeholder="email address"
+                    required>
+                  <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+                  <div style="position: absolute; left: -5000px;" aria-hidden="true" class="button asplabel-big g-px-5--xs g-px-10--lg">
+                    <input type="text" name="b_80570519187674cdcd788d20a_a5b2c8b554" tabindex="-1" value="">
+                  </div>
+                  <div class="clear w-100">
+                    <input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe"
+                      class="g-bg-sunridgeorange text-white g-rounded-20 asplabel-big g-px-15 g-py-5 btn-theme-secondary w-100">
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!--End mc_embed_signup-->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-wrapper">
+        <form method="post" action="./conditions" id="formMaster">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="seIa+1db9eGgy2/Z9/UO3g8AgkY/EjmXitjJlQU2vnnC2qsPcWYvCuRoBZU2mX7wCzdrYlyAn6EVZYW6tciHfsKrGdHhdi/aMCG1EmozxAdz+n2hAx1C/sCljwvNbEe+MBzpn3O02drsR4AUnxtue3iqr7mLucZEV1t9coWPDmSenT2LK8uEyDDUNrD8oPnSv8knDF2ztSTJOwnJZeGwHNRwHDA0xXBW+VTAhtRyjIm0Et8gpH0Wi04iVWA6ywj0fe2XXXNecWtamHyeedKcxBiO/bGxBFzFipffgIxlIOhdGS/X7wDmz2+T6cbXs+wmj/MHa6kgISoC6TQImJQnBkSpi4KbJS6uM1wkzBUtB+N9Y7QohRIqNSmV79ii7E0Tn9jEuetnL7GmC+42KifEouJ4MKnQJOnEUxXTFg6/uTmcL79ngukb1nWlmju6YY/iAnDQVqS6tE3zhcC1eODX+n8Y84thJYG/voidzEHYr4IcQr+gOm/ZyjRQ39CgLnFklRYpVH2oJvyHftMRTP8Fq0VzRQdNTUd+gHNZlr1sITvKZ405i1Hmv5sPIBRyzoVO5u7ymt3/ZghliQKQKiWfV8AWKmA2oMlSPJcy1BIf3HrLfZ6kfqdrHwspHu5lHCXolnyeEHYgmpLAnekWQv99lJ9d9oyuvVEJ7wS0Pul/XQw5TIfzxSw14chARbd+wOAiqQPi9BrVkWgora0v4duG/h0vUrGTH6LXB46/sCaJh3j8B27e+xljkfgqyU9QRXwBN55h/5/yJM36u0QTBDeJyaRazPv0ZEeF3hy2u0Z4Iy+gMUAX70OJ5CDGgB5SOJ7fU9d8j63jOUJpkFFHv9AlsZliOwZ/HSWr+svA3NYRBorj0dtWLuelAWQ3j2kNCh5NdxfXhSomzRH+TDgTebEzkj5GUMK6C0B9dZLwk8OcidobaEtXR7xp5GNSvz3QVlo0M23AzyRmkybd48BOMFNfVeN3pEWA5wgJBVx9+YQ/kthuCg3Y0yrdOaELjaOC/q7kKv4rFLm2+pJrbLQyH4grHz80SczBo1KYJ2VpX9KnRz/McM+3TYsq0mQhQc5bq/M+QzSgcWulSlBwfz1n8tZCzBkaVwOSUV6R+U4SnEea16UyBdp/NOGQmj5/glV2C4ouw2uDK0C3zebLJG6JI8LEGWJtAad/kHk+udjiGiu/atBlhxltQGe9lHAL2ss8507Lf+aELTYJ0h7oaosTbbmqKcnnC7UXcQTVI6AJg0uU0KfPMIFozYmG5MVI1QqZkhreRJ5h4nfQBUzq55fB1ewuI8b0Y0MNSEPbD60uO2+lWn6MEGwEs66m76qUIMz64XFnZa4PBEUYp/2IvRP06ayNG4oYaOIVhCYSMbJISFjEcNUwWv7B/unSoIumU/Ahkild" />
+
+
+<script src="/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yBnSk7v0jQHzOjTvtiVDBLx6nZstZIfUyx906ODBQgz8stSEf7m9iM4vbBBg9h3ZenXn11gvwjeFG9-z_lpK0lYXS4eKrpbPnbDTe-VCWtTCP8LmaBFpXrww-lOP0GOsQqJNPWZYg3-jagqPVGN4FFA1&amp;t=ffffffffbec1863d" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="41D72A8A" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="E7mnyea0PF5hGGYjks6+ESYeKtmwnB3bGV02hmp89K0ZcGmwXuO4UD3ZONxxmu2EDMrfZZRKoUZqX3QXnW2JP3Sd5DDiSGWI/+5TNWI3LIki4p+uNe+uZ9l8USMc02lz6IOaB2JJnImltHtwM0qhOQ93dh7k5Xv7Gzwj7PREoBnCzHyxSbqwjPxaFVSwBqi3s0sVuyizmVc71KrlRvS+bchwyO6OJ/hOwKXVx2YQkvM=" />
+          <!-- End Message Popup -->
+          <input type="hidden"/><script id="dxis_440550306" src="/DXR.axd?r=1_11,1_12,1_252,1_23,1_64,1_13,1_14,1_15,1_49,1_42,1_32,1_8-QWWYw"></script><table class="dxlpLoadingPanel_myOS dxlpControl_myOS" id="Body_SunridgeLoadingPanel" style="position:absolute;left:0px;top:0px;z-index:30000;display:none;">
+	<tr>
+		<td class="dx"><img class="dxlp-imgPosLeft" src="/assets/img/loading-animation.gif" alt="" style="vertical-align:middle;" /></td>
+	</tr>
+</table><div id="Body_SunridgeLoadingPanel_LD" class="dxlpLoadingDiv_myOS dxlpControl_myOS dx-ft" style="opacity:0;left:0px;top:0px;z-index:29999;display:none;position:absolute;">
+
+</div><script id="dxss_1299120113">
+<!--
+ASPx.createControl(ASPxClientLoadingPanel,'Body_SunridgeLoadingPanel','SunridgeLoadingPanel',{'uniqueID':'ctl00$ctl00$Body$SunridgeLoadingPanel','containerElementID':'page-container','isTextEmpty':true});
+
+//-->
+</script>
+
+          
+
+          
+
+<script type="text/javascript">
+  var pageHeader;
+  var headerIsSticky = false;
+
+  $(document).ready(function () {
+    pageHeader = document.getElementById("page-header");
+    if (false) {
+      setNavbarScroll();
+    }
+  });
+
+  if (false) {
+    $(window).scroll(function () {
+      setNavbarScroll();
+    });
+  }
+
+  function setNavbarScroll() {
+    if (pageHeader) {
+      var scrollTop = $(window).scrollTop();
+      if ((scrollTop > 80) && !headerIsSticky) {
+        pageHeader.classList.add("page-header-reversed");
+        headerIsSticky = true;
+      } else if ((scrollTop <= 40) && headerIsSticky) {
+        pageHeader.classList.remove("page-header-reversed");
+        headerIsSticky = false;
+      }
+    }
+  }
+</script>
+
+<script type="text/javascript">
+  function geNavbarMain_ControlsInitialized(s, e) {
+    if (hfNavbarMain.Get("temperature")) {
+      navbarSecondaryItems_SetWind(hfNavbarMain.Get("wind"));
+      navbarSecondaryItems_SetTemperature(hfNavbarMain.Get("temperature"));
+    } else if (!hfNavbarMain.Get("attempted")) {
+      navbarSecondaryItems_LoadWeather();
+    }
+  }
+
+  function navbarSecondaryItems_LoadWeather() {
+    callbackNavbarMain.PerformCallback();
+  }
+
+  function callbackNavbarMain_EndCallback(s, e) {
+    if (callbackNavbarMain.cpTemperature) {
+      hfNavbarMain.Set("wind", callbackNavbarMain.cpWind);
+      hfNavbarMain.Set("temperature", callbackNavbarMain.cpTemperature);
+      navbarSecondaryItems_SetWind(hfNavbarMain.Get("wind"));
+      navbarSecondaryItems_SetTemperature(hfNavbarMain.Get("temperature"));
+    }
+    hfNavbarMain.Set("attempted", true);
+  }
+
+  function navbarSecondaryItems_SetWind(value) {
+    let windElements = document.querySelectorAll(".page-header-info-wind");
+    if (windElements) {
+      windElements.forEach(function (e) {
+        e.innerText = value;
+      });
+    }
+  }
+
+  function navbarSecondaryItems_SetTemperature(value) {
+    let tempElements = document.querySelectorAll(".page-header-info-temperature");
+    if (tempElements) {
+      tempElements.forEach(function (e) {
+        e.innerText = value;
+      });
+    }
+  } 
+
+  function Master_GetPageNavigationBarHeight() {
+    let pageHeader = document.getElementById("page-header");
+    if (pageHeader) {
+      return pageHeader.offsetHeight;
+    }
+  }
+
+  function Master_ScrollToElement(element) {
+    let elementBoundingRect = element.getBoundingClientRect();
+    let pageBoundingRect = document.body.getBoundingClientRect();
+    let elementVerticalPosition = elementBoundingRect.top - pageBoundingRect.top;
+    let scrollVerticalOffset = Master_GetPageNavigationBarHeight() * 2;
+
+    let targetScrollY = elementVerticalPosition - scrollVerticalOffset;
+    window.scroll({
+      top: targetScrollY,
+      left: 0,
+      behavior: "instant"
+    });
+  }
+</script>
+
+<script id="dxss_1085270937">
+<!--
+var dxo = ASPx.GetGlobalEvents();
+dxo.SetEvents({'ControlsInitialized':geNavbarMain_ControlsInitialized});
+
+//-->
+</script>
+<input type="hidden" id="ctl00$ctl00$Body$navbar$hfNavbarMain" name="ctl00$ctl00$Body$navbar$hfNavbarMain" value="" /><script id="dxss_985538650">
+<!--
+ASPx.createControl(ASPxClientHiddenField,'Body_navbar_hfNavbarMain','hfNavbarMain',{'callBack':function(arg) { WebForm_DoCallback('ctl00$ctl00$Body$navbar$hfNavbarMain',arg,ASPx.Callback,'Body_navbar_hfNavbarMain',ASPx.CallbackError,true); },'uniqueID':'ctl00$ctl00$Body$navbar$hfNavbarMain'});
+
+//-->
+</script>
+<script id="dxss_103113513">
+<!--
+ASPx.createControl(ASPxClientCallback,'Body_navbar_callbackNavbarMain','callbackNavbarMain',{'callBack':function(arg) { WebForm_DoCallback('ctl00$ctl00$Body$navbar$callbackNavbarMain',arg,ASPx.Callback,'Body_navbar_callbackNavbarMain',ASPx.CallbackError,true); },'uniqueID':'ctl00$ctl00$Body$navbar$callbackNavbarMain'},{'EndCallback':callbackNavbarMain_EndCallback});
+
+//-->
+</script>
+
+<input type="hidden" id="ctl00$ctl00$Body$navbar$hfMaster" name="ctl00$ctl00$Body$navbar$hfMaster" value="" /><script id="dxss_687785509">
+<!--
+ASPx.createControl(ASPxClientHiddenField,'hfMaster','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$ctl00$Body$navbar$hfMaster',arg,ASPx.Callback,'hfMaster',ASPx.CallbackError,true); },'uniqueID':'ctl00$ctl00$Body$navbar$hfMaster'});
+
+//-->
+</script>
+
+<div id="page-header" class="page-header page-header-reversed">
+  <div class="page-header-info asplabel g-py-5 g-px-10">
+    
+
+<div class="d-flex w-100 justify-content-between g-px-5">
+  <div class="d-flex align-self-start mt-1">
+    <ul class="u-list-inline">
+      <li class="d-none list-inline-item--md list-inline-item">
+        <span class="d-block text-white g-font-size-default">
+          <i class="fa-solid fa-phone mr-1"></i>
+          (780) 449 6555
+        </span>
+      </li>
+      <li class="d-none list-inline-item--md list-inline-item g-color-white-opacity-0_8">
+        <span>|</span>
+      </li>
+      <li class="d-none list-inline-item--md list-inline-item">
+        <a class="d-block text-white g-font-size-default g-color-white--hover" href="mailto:info@skisunridge.com">
+          info@skisunridge.com
+        </a>
+      </li>
+      <li class="d-inline-block d-md-none list-inline-item">
+        <a class="d-block text-white g-font-size-default g-color-white--hover" href="/about-us/winter#contact">
+          <i class="fa-solid fa-phone mr-1"></i>
+          Contact us
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="d-flex align-self-end">
+    <ul class="u-list-inline">
+      <li class="list-inline-item ">
+        <a href="/conditions" class="d-block g-font-size-default text-white g-color-white--hover">
+          <i class="fa-solid fa-snowflake mr-1"></i>
+          Conditions/Trail Guide
+        </a>
+      </li>
+      <li class="list-inline-item g-color-white-opacity-0_8 ">
+        <span>|</span>
+      </li>
+      <li class="list-inline-item">
+        <a href="/about-us/winter#hours" class="d-block g-font-size-default text-white g-color-white--hover">
+          <i class="fa-solid fa-clock mr-1"></i>
+          Hours
+        </a>
+      </li>
+      <li class="d-none d-sm-inline-block list-inline-item">
+        <div class="page-header-info-pill py-1 g-px-10 g-rounded-10">
+          <a href="https://www.wunderground.com/dashboard/pws/IALBERTA66" class="">
+            <span>
+              <i class="fa-solid fa-temperature-half pr-1"></i>
+              <span class="page-header-info-temperature">--</span>&deg;
+            </span>
+            <span class="page-header-item-gutter-small">|</span>
+            <span>
+              <i class="fa-solid fa-wind pr-1"></i>
+              <span class="page-header-info-wind">--</span> km/h
+            </span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+  </div>
+  <div class="page-header-main">
+    <div class="overlay solid"></div>
+    <div class="">
+      <nav class="page-navbar-main js-mega-menu navbar navbar-expand-lg hs-menu-initialized hs-menu-horizontal">
+        <div class="container-fluid">
+
+          <!-- Responsive Toggle Button -->
+
+          <button class="navbar-toggler navbar-toggler-right btn g-line-height-1 g-brd-none g-pa-0 g-pos-abs g-top-minus-3 g-right-0 g-mt-10"
+            type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navBar"
+            data-toggle="collapse" data-target="#navBar">
+            <span class="hamburger hamburger--slider">
+              <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+              </span>
+            </span>
+          </button>
+
+          <!-- End Responsive Toggle Button -->
+
+          <!-- Logo -->
+          <div class="page-header-logo-container">
+            <a href="/winter" class="page-header-logo">
+              <img src="/assets/img/Sunridge_reverse_RGB.png" class="page-header-logo-img" alt="Sunridge Ski Area">
+            </a>
+          </div>
+          <!-- End Logo -->
+
+          <!-- Navigation -->
+            <div id="navBar" class="page-navbar-items collapse navbar-collapse align-items-center flex-sm-row pt-0"> 
+              <!-- Seasonal Items -->
+              
+
+<ul class="page-navbar-items-container navbar-nav g-font-size-13 text-uppercase g-pos-rel g-font-weight-600 ml-auto">
+  <!-- Sunridge - Weather display for mobile -->
+  <li class="d-none-sm g-mt-5 ">
+    <div class="page-header-info-pill navigation py-1 g-px-10 g-rounded-10">
+      <a href="https://www.wunderground.com/dashboard/pws/IALBERTA66" class="">
+        <span>
+          <i class="fa-solid fa-temperature-half pr-1"></i>
+          <span class="page-header-info-temperature">--</span>&deg;
+        </span>
+        <span class="page-header-item-gutter-small">|</span>
+        <span>
+          <i class="fa-solid fa-wind pr-1"></i>
+          <span class="page-header-info-wind">--</span> km/h
+        </span>
+      </a>
+    </div>
+  </li>
+  <!-- End Sunridge - Weather display for mobile -->
+
+  <!-- Sunridge -->
+  <li class="nav-item hs-has-sub-menu g-px-10--lg g-px-15--xl" data-animation-in="fadeIn"
+    data-animation-out="fadeOut">
+    <a id="nav-link-sunridge" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover"
+      href="#!" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-sunridge">Sunridge</a>
+
+    <ul class="hs-sub-menu p-1 list-unstyled g-min-width-220 g-mt-10 g-mt-8--lg--scrolling"
+
+      id="nav-submenu-sunridge" aria-labelledby="nav-link-sunridge">
+      <!-- Sunridge - About us -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/about-us/winter">About us</a>
+      </li>
+      <!-- End Sunridge - About us -->
+
+      <!-- Sunridge - FAQS -->
+      <li class="dropdown-item">
+        <a class="nav-link" href="/FAQs/winter">FAQS</a>
+      </li>
+      <!-- End Sunridge - FAQS -->
+
+      <!-- Sunridge - Events -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/calendar">Sunridge Events</a>
+      </li>
+      <!-- End Sunridge - Events -->
+
+      <!-- Sunridge - Terrain parks -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/terrain">Terrain parks </a>
+      </li>
+      <!-- End Sunridge - Terrain parks -->
+      
+      <!-- Sunridge - Weddings -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/wedding">Weddings / Celebrations </a>
+      </li>
+      <!-- End Sunridge - Weddings -->
+
+       <!-- Sunridge - Corporate functions -->
+      <li class="dropdown-item d-none ">
+        <a class="nav-link" href="/wedding">Corporate Functions </a>
+      </li>
+      <!-- End Sunridge - Corporate functions -->
+
+
+      <!-- Sunridge - History -->
+      <li class="dropdown-item d-none">
+        <a class="nav-link" href="history.aspx">History </a>
+      </li>
+      <!-- End Sunridge - History -->
+
+      <!-- Sunridge - Employment -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/employment">Employment </a>
+      </li>
+      <!-- End Sunridge - Employment -->
+
+    </ul>
+  </li>
+  <!-- End Sunridge -->
+
+  <!-- Buy -->
+  <li class="nav-item hs-has-sub-menu g-px-10--lg g-px-15--xl" data-animation-in="fadeIn"
+    data-animation-out="fadeOut">
+    <a id="nav-link-buy" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover"
+      href="#!" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-demos">Buy</a>
+
+    <ul class="hs-sub-menu p-1 list-unstyled g-min-width-220 g-mt-10 g-mt-8--lg--scrolling"
+      id="nav-submenu-demos" aria-labelledby="nav-link-buy">
+
+      <!-- Buy - Season passes -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/passes">Season passes </a>
+      </li>
+      <!-- End Buy - Season passes -->
+
+      <!-- Buy - Tickets -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/tickets">Tickets and rentals </a>
+      </li>
+      <!-- End Buy - Tickets -->
+
+      <!-- Buy - Six packs -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/six-packs">Six packs</a>
+      </li>
+      <!-- End Buy - Six packs -->
+
+      <!-- Buy - Gift cards -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/gift-card">Gift cards</a>
+      </li>
+      <!-- End Buy - Gift cards -->
+
+      <!-- Buy - Light up the Night -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/lightupnight">Light up the Night </a>
+      </li>
+      <!-- End Buy - Light up the Night -->
+
+
+    </ul>
+  </li>
+  <!-- End Buy -->
+
+  <!-- Learn -->
+  <li class="nav-item hs-has-sub-menu g-px-10--lg g-px-15--xl" data-animation-in="fadeIn"
+    data-animation-out="fadeOut">
+    <a id="nav-link-learn" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover"
+      href="#!" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-demos">Learn</a>
+
+    <ul class="hs-sub-menu p-1 list-unstyled g-min-width-220 g-mt-10 g-mt-8--lg--scrolling"
+      id="nav-submenu-learn" aria-labelledby="nav-link-learn">
+
+      <!-- Learn - Ski and snowboard lessons -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/lessons/snow-school">Ski and snowboard lessons</a>
+      </li>
+      <!-- End Learn - Ski and snowboard lessons -->
+
+      <!-- Learn - Private lessons -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/lessons/private">Private lessons </a>
+      </li>
+      <!-- End Learn - Private lessons -->
+
+      <!-- Learn - Specialty Clubs -->
+      <li class="dropdown-item">
+        <a class="nav-link" href="/lessons/specialty-clubs">Specialty clubs</a>
+      </li>
+      <!-- End Learn - Specialty Clubs -->
+
+      <!-- Learn - Terrain Park Classes -->
+      <li class="dropdown-item">
+        <a class="nav-link" href="/lessons/terrain-park">Terrain park classes</a>
+      </li>
+      <!-- End Learn - Terrain Park Classes -->
+    </ul>
+  </li>
+  <!-- End Learn -->
+
+  <!-- Groups -->
+  <li class="nav-item hs-has-sub-menu g-px-10--lg g-px-15--xl" data-animation-in="fadeIn"
+    data-animation-out="fadeOut">
+    <a id="nav-link-groups" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover"
+      href="#!" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-groups">Groups</a>
+
+    <ul class="hs-sub-menu p-1 list-unstyled g-min-width-220 g-mt-10 g-mt-8--lg--scrolling"
+      id="nav-submenu-groups" aria-labelledby="nav-link-groups">
+
+      <!-- Groups - Schools -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/schools">Schools </a>
+      </li>
+      <!-- End Groups - Schools -->
+
+      <!-- Groups - Teams -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/clubs">Racing and freestyle teams </a>
+      </li>
+      <!-- End Groups - Clubs and teams --> 
+
+      <!-- Sunridge - Special events -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/special-events">Special events </a>
+      </li>
+      <!-- End Sunridge - Special events -->
+
+      <!-- Groups - Group discounts -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/group-discount">Group discounts </a>
+      </li>
+      <!-- End Groups - Group discounts  -->
+
+      <!-- Groups - Hill rentals -->
+      <li class="dropdown-item ">
+        <a class="nav-link" href="/hill-rentals">Hill rentals </a>
+      </li>
+      <!-- End Groups - Hill rentals -  -->
+    </ul>
+  </li>
+  <!-- End Groups -->
+  <!-- Concession -->
+  <li class="nav-item g-px-10--lg g-px-15--xl">
+    <a href="/concession" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover">Concession</a>
+  </li>
+  <!-- End Concession -->
+  <!-- Tubing -->
+  <li class="nav-item g-px-10--lg g-px-15--xl">
+    <a href="/tubing" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover">Tubing</a>
+  </li>
+  <!-- End Tubing -->
+  <!-- Account -->
+  
+
+<!-- Sign in -->
+<li id="Body_navbar_itemsWinter_itemAccount_liSignIn" class="nav-item g-px-10--lg g-px-15--xl g-color-white-opacity-0_8 g-color-white--hover">
+
+  <a href="/sign-in" class="nav-link g-py-7 g-px-0 g-color-white-opacity-0_8 g-color-white--hover">
+    <i class="fa fa-user-circle g-mr-5"></i>Sign in</a>
+</li>
+<!-- End Sign in -->
+
+<!-- Account -->
+ 
+  <!-- End Account -->
+
+  
+
+<li id="Body_navbar_itemsWinter_seasonToggle_navToggleSummer" class="">
+  <a href="/summer" class=" nav-season-toggle summer g-px-5--xs g-px-10--lg g-px-15--xl g-py-7">
+    <i class="fa-solid fa-sun mr-2"></i>
+    Summer
+  </a> 
+</li> 
+</ul> 
+              
+              <!-- End Seasonal Items --> 
+            </div> 
+          </div>
+        <!-- End Navigation -->
+      </nav>
+    </div>
+  </div>
+  <div class="u-header__section u-header__section--dark g-bg-sunridgeblue g-py-0">
+    <!-- Secondary Navbar -->
+    <nav id="secondaryNavbar">
+      
+    </nav>
+    <!-- End Secondary Navbar -->
+  </div>
+</div>
+            
+
+          <div id="page-container" class="page-container">
+            <section id="banner">
+              
+  
+
+<section class="page-banner small g-mb-30">
+  <div class="page-banner-overlay sunridge-background-gradients">
+    <div class="circle-overlay sunridge-banner-gradients">
+      <div class="banner-image transform-right transform-right-sm"
+            style="background: var(--sunridge-banner-gradient), url('/assets/img/banner/Conditions.jpg')">
+      </div>
+      <div class="background"></div>
+    </div>
+    <div class="circle-overlay"></div>
+  </div>
+  <div class="message-container bottom show">
+    <p class="header text-white asplabel-nocolor g-mb-10 text-right">Conditions</p>
+    <p class="description asplabel-nocolor text-white text-right mb-0">
+      
+    </p>
+  </div>
+</section>
+
+              
+            </section>
+
+            <section class="page-content g-py-30">
+              
+  <script type="text/javascript">
+    const STATUS_COUNT = 22;
+    const tags = [1, 2, 3];
+
+    function Conditions_ControlsInitialized(s, e) {
+      hfOpenCloseCounts.Clear();
+      for (var i = 2; i <= STATUS_COUNT + 2; i++) {
+        InitializeStatusRow(i);
+      }
+      InitializeStatusCounts();
+    }
+
+    function InitializeStatusRow(rowNumber) {
+      let rowElement = document.getElementById("oc" + rowNumber);
+      let rowElementValid = rowElement && (rowElement.style.display != "none");
+      let rowDescription = hfConditions.Get("oc" + rowNumber + "_description");
+      if (rowElementValid && rowDescription) {
+        let isOpen = hfConditions.Get("oc" + rowNumber + "_open");
+        let rowDescriptionElement = rowElement.querySelector("td > .name");
+        if (rowDescriptionElement) {
+          rowDescriptionElement.innerText = rowDescription;
+        }
+
+        let rowStatusElement = rowElement.querySelector("td > .status");
+        if (rowStatusElement) {
+          if (isOpen) {
+            rowStatusElement.innerText = "Open";
+          } else {
+            rowStatusElement.classList.add("text-danger");
+            rowStatusElement.innerText = "Closed";
+          }
+        }
+
+        IncTagTotal(hfConditions.Get("oc" + rowNumber + "_tag"), isOpen);
+      }
+    }
+
+    function IncTagTotal(tagValue, isOpen) {
+      if (tagValue) {
+        let totalKey = "Total_" + tagValue;
+        let countKey = "Count_" + tagValue;
+        let total = 0;
+        let count = 0;
+
+        if (hfOpenCloseCounts.Contains(totalKey)) {
+          total = hfOpenCloseCounts.Get(totalKey);
+        }
+        hfOpenCloseCounts.Set(totalKey, ++total);
+
+        if (isOpen) {
+          if (hfOpenCloseCounts.Contains(countKey)) {
+            count = hfOpenCloseCounts.Get(countKey);
+          }
+          hfOpenCloseCounts.Set(countKey, ++count);
+        }
+      }
+    }
+
+    function InitializeStatusCounts() {
+      for (var i = 0; i < tags.length; i++) {
+        var countElement = document.getElementById("oc" + tags[i] + "Count");
+        if (countElement) {
+          let tag = tags[i];
+          let count = hfOpenCloseCounts.Get("Count_" + tag);
+          let total = hfOpenCloseCounts.Get("Total_" + tag);
+
+          if (!count) { count = 0; }
+          if (total) { countElement.innerText = count + " of " + total; }
+        }
+      }
+    }
+  </script>
+
+  <input type="hidden" id="ctl00$ctl00$Body$Content$hfConditions" name="ctl00$ctl00$Body$Content$hfConditions" value="" /><script id="dxss_235752579">
+<!--
+ASPx.createControl(ASPxClientHiddenField,'hfConditions','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$ctl00$Body$Content$hfConditions',arg,ASPx.Callback,'hfConditions',ASPx.CallbackError,true); },'uniqueID':'ctl00$ctl00$Body$Content$hfConditions','properties':{'dxpoc12_tag':2,'dxpoc12_description':'ᑰᓇ Kôna Avenue: ','dxpoc12_open':false,'dxpoc2_tag':1,'dxpoc2_description':'Porcupine Carpet Lift (500 ft): ','dxpoc2_open':false,'dxpoc4_tag':1,'dxpoc4_description':'Thunder Snail Carpet Lift (100 ft): ','dxpoc4_open':false,'dxpoc5_tag':1,'dxpoc5_description':'Coal Miner Triple Chairlift: ','dxpoc5_open':false,'dxpoc6_tag':1,'dxpoc6_description':'Parkview Quad Chairlift: ','dxpoc6_open':false,'dxpoc8_tag':2,'dxpoc8_description':'Porcupine: ','dxpoc8_open':false,'dxpoc9_tag':2,'dxpoc9_description':'Bunny Hill: ','dxpoc9_open':false,'dxpoc10_tag':2,'dxpoc10_description':'Harolds Way: ','dxpoc10_open':false,'dxpoc11_tag':2,'dxpoc11_description':'Andys Gully: ','dxpoc11_open':false,'dxpoc13_tag':2,'dxpoc13_description':'Coyote Crossing: ','dxpoc13_open':false,'dxpoc15_tag':2,'dxpoc15_description':'Ridge Run: ','dxpoc15_open':false,'dxpoc16_tag':2,'dxpoc16_description':'Eagle Ridge: ','dxpoc16_open':false,'dxpoc17_tag':2,'dxpoc17_description':'Tornado Alley: ','dxpoc17_open':false,'dxpoc18_tag':2,'dxpoc18_description':'Yellowhead Trail: ','dxpoc18_open':false,'dxpoc21_tag':3,'dxpoc21_description':'Porcupine Park: ','dxpoc21_open':false,'dxpoc19_tag':2,'dxpoc19_description':'Tube Park: ','dxpoc19_open':false,'dxpoc1_tag':0,'dxpoc1_description':'Online concession: ','dxpoc1_open':false,'dxpoc14_tag':5,'dxpoc14_description':': ','dxpoc14_open':false,'dxpoc3_tag':1,'dxpoc3_description':'Sunrunner Carpet Lift (300 ft): ','dxpoc3_open':false,'dxpoc22_tag':3,'dxpoc22_description':'Yellowhead Park: ','dxpoc22_open':false,'dxpoc23_tag':3,'dxpoc23_description':'Big Park: ','dxpoc23_open':false,'dxpoc24_tag':3,'dxpoc24_description':'Skier / SB Cross: ','dxpoc24_open':false,'dxpoc7_tag':4,'dxpoc7_description':'Tube lift: ','dxpoc7_open':false,'dxpoc20_tag':5,'dxpoc20_description':': ','dxpoc20_open':false},'typeInfoTable':{'dxpoc12_tag':18,'dxpoc2_tag':18,'dxpoc4_tag':18,'dxpoc5_tag':18,'dxpoc6_tag':18,'dxpoc8_tag':18,'dxpoc9_tag':18,'dxpoc10_tag':18,'dxpoc11_tag':18,'dxpoc13_tag':18,'dxpoc15_tag':18,'dxpoc16_tag':18,'dxpoc17_tag':18,'dxpoc18_tag':18,'dxpoc21_tag':18,'dxpoc19_tag':18,'dxpoc1_tag':18,'dxpoc14_tag':18,'dxpoc3_tag':18,'dxpoc22_tag':18,'dxpoc23_tag':18,'dxpoc24_tag':18,'dxpoc7_tag':18,'dxpoc20_tag':18}});
+
+//-->
+</script>
+  <input type="hidden" id="ctl00$ctl00$Body$Content$hfOpenCloseCounts" name="ctl00$ctl00$Body$Content$hfOpenCloseCounts" value="" /><script id="dxss_537339933">
+<!--
+ASPx.createControl(ASPxClientHiddenField,'hfOpenCloseCounts','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$ctl00$Body$Content$hfOpenCloseCounts',arg,ASPx.Callback,'hfOpenCloseCounts',ASPx.CallbackError,true); },'uniqueID':'ctl00$ctl00$Body$Content$hfOpenCloseCounts'});
+
+//-->
+</script>
+  <script id="dxss_1671320460">
+<!--
+var dxo = ASPx.GetGlobalEvents();
+dxo.SetEvents({'ControlsInitialized':Conditions_ControlsInitialized});
+
+//-->
+</script>
+
+  <div class="container-fluid">
+    <div class="row justify-content-center g-mb-25">
+      <div class="col-12 col-sm-12 col-md-12 col-lg-10 col-xl-8">
+        <div class="g-bg-lightyellow g-rounded-20 u-shadow-v1-5 g-pa-20">
+          <h3>
+            <u><i class="fa-solid fa-newspaper mr-2"></i>Status Report</u>
+          </h3>
+          <p class="asplabel mb-0">
+            <span id="Body_Content_lblStatus">Our pre-season pass sale is on! Save 10% on your season pass if you buy before we open for the season.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-center g-mb-10">
+      <div class="col-12 col-sm-12 col-md-12 col-lg-10 col-xl-8">
+        <h2>Weather</h2>
+      </div>
+    </div>
+    <div class="row justify-content-center g-mb-15">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 g-mb-10">
+
+        <a href="https://www.wunderground.com/dashboard/pws/IALBERTA66">
+          <h4 class="h4">Weather at our chairlift:
+            <span class="font-weight-bold">
+              <i class="fa-solid fa-temperature-half mr-2"></i>
+              <span id="Body_Content_lblTemperature">-2.4C</span>
+              &nbsp;|&nbsp;
+              <i class="fa-solid fa-wind mr-2"></i>
+              <span id="Body_Content_lblWind">3.2km/h</span>
+            </span>
+          </h4>
+        </a>
+
+        <div class="g-brd-solid-2 g-brd-color-theme-main">
+          <a class="weatherwidget-io" href="https://forecast7.com/en/53d54n113d49/edmonton/"
+            data-label_1="EDMONTON" data-label_2="WEATHER" data-days="5" data-theme="sky">EDMONTON WEATHER
+          </a>
+        </div>
+        <script>
+          !function (d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (!d.getElementById(id)) { js = d.createElement(s); js.id = id; js.src = 'https://weatherwidget.io/js/widget.min.js'; fjs.parentNode.insertBefore(js, fjs); } }(document, 'script', 'weatherwidget-io-js');
+        </script>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 g-mb-10">
+        <div class="g-brd-solid-2 g-rounded-20 g-brd-color-theme-main-light g-bg-theme-main-lighter g-pa-20">
+          <h3>
+            <i class="fa-solid fa-snowflake mr-2"></i>
+            <u>Cold Weather Policy</u>
+            <i class="fa-solid fa-snowflake ml-2"></i>
+          </h3>
+          <p class="asplabel g-mb-10">
+            Sunridge may close for the day if:
+          </p>
+          <ul>
+            <li><a href="https://weather.gc.ca/en/location/index.html?coords=53.536,-113.494">Environment Canada</a> has issued an extreme cold warning,</li>
+            <li>daytime high temperatures not including windchills are -25&deg;C or colder,</li>
+            <li>our school groups have cancelled for the day due to the
+            cold.</li>
+          </ul>
+          <p class="asplabel g-mb-10">
+            If temperatures are -15&deg;C or colder (not including windchills) and
+            our weekday groups have cancelled, then we may open from 5pm to 9pm.
+          </p>
+          <p class="asplabel g-mb-10">
+            The tubing park may close if temperatures are -20&deg;C or colder (not including windchills).
+          </p>
+          <p class="asplabel mb-10">If Sunridge is open, scheduled lesson programming will go ahead.</p>
+          <p class="asplabel mb-0">
+            Please check our website and social media to confirm before coming out if temperatures
+            are very cold.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-center g-mb-15">
+      <div class="col-12 col-sm-12 col-md-12 col-lg-10 col-xl-8">
+        <h2>Lifts and trails</h2>
+      </div>
+    </div>
+    <div class="row justify-content-center g-mb-15">
+      <div class="col-12 col-sm-12 col-md-8 col-lg-10 col-xl-8">
+        <div class="card border g-bg-brightyellow g-color-black g-brd-around g-brd-5 g-brd-red mb-2 g-line-height-1_1 g-font-size-14">
+          <h3 class="g-bg-red g-color-white text-center g-py-5">For your safety</h3>
+          <ul class="g-pt-10 asplabel-nocolor">
+            <li class="g-pt-5">Use of the restraining bars on the chairlifts is mandatory.</li>
+            <li class="g-pt-5">Foot traffic is not permitted on the hills or lifts with the following exceptions:</li>
+            <ul>
+              <li class="g-pt-5">If you wish to walk beside or assist your child without wearing ski or snowboard equipment, you may only do so on or beside the Thunder Snail (100 ft) carpet lift and <strong>you must have a $5 walking ticket which can be purchased at reception </strong>(limit one walking ticket per child). Due to safety concerns and capacity restrictions, walking tickets may be limited or unavailable on specific dates and times.</li>
+              <li class="g-pt-5">If you wish to watch your child from the base of the Bunny Hill, then you must have a <strong>Spectator ticket</strong>. These tickets are FREE and can be picked up at reception. Spectator lift ticket holders are not permitted to walk on the Bunny Hill or use the carpet lifts and you must be wearing appropriate on-snow footwear.</li>
+              <li class="g-pt-5">If an event is taking place (ski race, terrain park event) and there is a designated spectator area, then you must have a <strong>Spectator ticket</strong>. These tickets are FREE at reception. Spectators must be wearing appropriate on-snow footwear and are limited to the designated walking paths and spectator areas that are marked during the event.</li>
+            </ul>
+            <li class="g-pt-5">Bikes (fat tire, mountain, road, ski), snow scooters, and sliding equipment (toboggans, sleds, trays etc.) are not permitted on the hills.</li>
+            <li class="g-pt-5">Pets or service animals are not permitted on the lifts or on the hill. Pets and services animals on a leash are allowed in areas where foot traffic is permitted as long as there is no one in the area who is uncomfortable or allergic to your pet or service animal.</li>
+          </ul>
+          <div class="g-mx-10">
+            
+
+<script type="text/javascript">
+  var accordionWalkingTickets = new SunridgeAccordion({
+    "ID": "accordionWalkingTickets",
+    "OnOpen": null
+  });
+</script>
+
+<script id="dxss_1328890884">
+<!--
+var dxo = ASPx.GetGlobalEvents();
+dxo.SetEvents({'ControlsInitialized':function (s,e) { accordionWalkingTickets.ControlsInitialized(s,e); }});
+
+//-->
+</script>
+<input type="hidden" id="ctl00$ctl00$Body$Content$ctl01$hfState" name="ctl00$ctl00$Body$Content$ctl01$hfState" value="" /><script id="dxss_1634509893">
+<!--
+ASPx.createControl(ASPxClientHiddenField,'Body_Content_ctl01_hfState','accordionWalkingTickets_SunridgeAccordion_hfState',{'callBack':function(arg) { WebForm_DoCallback('ctl00$ctl00$Body$Content$ctl01$hfState',arg,ASPx.Callback,'Body_Content_ctl01_hfState',ASPx.CallbackError,true); },'uniqueID':'ctl00$ctl00$Body$Content$ctl01$hfState'});
+
+//-->
+</script>
+
+<div class="card rounded-0 g-mb-10 g-brd-solid-2 g-brd-color-theme-secondary">
+  <div id="accordionWalkingTickets_SunridgeAccordion_accordion-heading" class="u-accordion__header g-bg-theme-secondary"
+    role="tab">
+    <h5 class="mb-0">
+      <a id="accordionWalkingTickets_SunridgeAccordion_accordion-link" class="d-flex u-link-v5 text-white asplabel-big collapsed accordion-arrow"
+        href="#accordionWalkingTickets_SunridgeAccordion_accordion-body"
+        data-toggle="collapse" aria-expanded="false" 
+        aria-controls="accordionWalkingTickets_SunridgeAccordion_accordion-body"><span class="u-accordion__control-icon text-white">
+          <i class="fa-solid fa-circle-chevron-up"></i>
+          <i class="fa-solid fa-circle-chevron-down"></i>
+          &nbsp;Walking and spectator areas&nbsp;
+          <i class="fa-solid fa-circle-info"></i>
+        </span>
+      </a>
+    </h5>
+  </div>
+  <div id="accordionWalkingTickets_SunridgeAccordion_accordion-body" class="collapse" role="tabpanel"  
+    aria-labelledby="accordionWalkingTickets_SunridgeAccordion_accordion-heading">
+    <div class="u-accordion__body asplabel g-brd-all g-brd-green g-py-10 px-0 g-px-10--md g-bg-theme-secondary-lighter-v2">
+      
+                  <div class="d-flex w-100 justify-content-center">
+                    <img alt="" class="img-fluid g-rounded-3 u-shadow-v2 g-my-20" src="/assets/img/walkingarea.jpg" />
+                  </div>
+
+                
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-center g-mb-15">
+
+      <div class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 g-mb-10">
+        <table class="table-category openclose g-brd-solid-2 g-brd-color-theme-main g-color-theme-main gridview-alternating-row alternating-row-theme">
+          <tr class="category">
+            <td>
+              <h4 class="header g-mb-5">Runs (<span id="oc2Count"></span>)</h4>
+            </td>
+            <td></td>
+          </tr>
+          <tr id="oc8" class="">
+            <td class="font-weight-bold">
+              <span class="icon green">A</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc9">
+            <td class="font-weight-bold">
+              <span class="icon green">B</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc10">
+            <td class="font-weight-bold">
+              <span class="icon blue">C</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc11">
+            <td class="font-weight-bold">
+              <span class="icon green">D</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc12">
+            <td class="font-weight-bold">
+              <span class="icon black">E</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc13">
+            <td class="font-weight-bold">
+              <span class="icon black">F</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr class="d-none" id="oc14">
+            <td class="font-weight-bold">
+              <span class="icon black">G</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc15">
+            <td class="font-weight-bold">
+              <span class="icon green">G</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc16">
+            <td class="font-weight-bold">
+              <span class="icon blue">H</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc17">
+            <td class="font-weight-bold">
+              <span class="icon black">I</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc18">
+            <td class="font-weight-bold">
+              <span class="icon green">J</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc19">
+            <td class="font-weight-bold">
+              <span class="icon green">K</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc20" class="d-none">
+            <td class="font-weight-bold">
+              <span class="icon green">M</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 g-mb-10">
+        <table class="table-category openclose g-brd-solid-2 g-brd-color-theme-main g-color-theme-main gridview-alternating-row alternating-row-theme g-mb-10">
+          <tr class="category">
+            <td>
+              <h4 class="header g-mb-5">Lifts (<span id="oc1Count"></span>)</h4>
+            </td>
+            <td></td>
+          </tr>
+          <tr id="oc2">
+            <td class="font-weight-bold">
+              <span class="icon lift">1</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc3">
+            <td class="font-weight-bold">
+              <span class="icon lift">2</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc4">
+            <td class="font-weight-bold">
+              <span class="icon lift">3</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc5">
+            <td class="font-weight-bold">
+              <span class="icon lift">4</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc6">
+            <td class="font-weight-bold">
+              <span class="icon lift">5</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc7" style="display: none;">
+            <td class="font-weight-bold">
+              <span class="icon lift">6</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+        </table>
+
+        <table class="table-category openclose g-brd-solid-2 g-brd-color-theme-main g-color-theme-main gridview-alternating-row alternating-row-theme">
+          <tr class="category">
+            <td>
+              <h4 class="header g-mb-5">Terrain parks (<span id="oc3Count"></span>)</h4>
+            </td>
+            <td></td>
+          </tr>
+          <tr id="oc21">
+            <td class="font-weight-bold">
+              <span class="icon orange">L</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc22">
+            <td class="font-weight-bold">
+              <span class="icon orange">M</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc23">
+            <td class="font-weight-bold">
+              <span class="icon orange">N</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+          <tr id="oc24">
+            <td class="font-weight-bold">
+              <span class="icon orange">O</span>
+              <span class="name"></span>
+            </td>
+            <td>
+              <span class="status"></span>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-10 col-sm-12">
+        <div class="d-flex w-100 justify-content-center">
+          <a href="javascript:;" id="Body_Content_a2" class="js-fancybox" data-src="/assets/img/WebTrailGuide2026Big.jpg" data-caption="Trail Guide" data-animate-in="bounceInRight" data-animate-out="bounceOutLeft" data-speed="1000" data-overlay-blur-bg="true">
+            <img class="img-fluid g-brd-solid-2 g-brd-color-theme-main g-rounded-3"
+              src="/assets/img/WebTrailGuide2026Small.jpg" />
+          </a>
+        </div>
+        <p class="text-center g-font-size-12">Trail guide by <a href="https://www.visionmapsstudio.com/" target="_blank">Vision Maps Studio</a></p>
+      </div>
+    </div>
+    <div class="row justify-content-center g-mb-15">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 g-mb-10">
+        <a href="javascript:;" id="Body_Content_abunny" class="js-fancybox" data-src="https://www.skisunridge.com/uploads/placeholder.jpg" data-caption="Bunny Hill from the chalet" data-animate-in="bounceInRight" data-animate-out="bounceOutLeft" data-speed="1000" data-overlay-blur-bg="true">
+          <img id="Body_Content_bunny" class="img-thumbnail img-fluid" src="https://www.skisunridge.com/uploads/placeholder.jpg" />
+        </a>
+        <p class="g-font-size-11 g-color-black">Bunny Hill from the chalet.</p>
+        <a href="javascript:;" id="Body_Content_aparkview" class="js-fancybox" data-src="https://www.skisunridge.com/uploads/placeholder.jpg" data-caption="Looking up the Parkview Quad" data-animate-in="bounceInRight" data-animate-out="bounceOutLeft" data-speed="1000" data-overlay-blur-bg="true">
+          <img id="Body_Content_parkview" class="img-thumbnail img-fluid" src="https://www.skisunridge.com/uploads/placeholder.jpg" />
+        </a>
+        <p class="g-font-size-11 g-color-black">Looking up the Parkview Quad.</p>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 g-mb-10">
+        <a href="javascript:;" id="Body_Content_ayellowhead" class="js-fancybox" data-src="https://www.skisunridge.com/uploads/placeholder.jpg" data-caption="Ridge Run towards Yellowhead" data-animate-in="bounceInRight" data-animate-out="bounceOutLeft" data-speed="1000" data-overlay-blur-bg="true">
+          <img id="Body_Content_yellowhead" class="img-thumbnail img-fluid" src="https://www.skisunridge.com/uploads/placeholder.jpg" />
+        </a>
+        <p class="g-font-size-11 g-color-black">Ridge Run towards Yellowhead.</p>
+        <a href="javascript:;" id="Body_Content_aporcupine" class="js-fancybox" data-src="https://www.skisunridge.com/uploads/placeholder.jpg" data-caption="Porcupine" data-animate-in="bounceInRight" data-animate-out="bounceOutLeft" data-speed="1000" data-overlay-blur-bg="true">
+          <img id="Body_Content_porcupine" class="img-thumbnail img-fluid" src="https://www.skisunridge.com/uploads/placeholder.jpg" />
+        </a>
+        <p class="g-font-size-11 g-color-black">Porcupine from top of chairlifts.</p>
+      </div>
+    </div>
+  </div>
+
+            </section>
+
+            <footer class="page-footer g-bg-gray-dark-v1 w-100">
+              
+
+<div class="main-footer">
+  <div class="background"></div>
+  <div class="overlay"></div>
+  <div class="container-fluid content g-color-white-opacity-0_8 g-px-25 g-pt-15">
+    <div class="row g-py-20 justify-content-center">
+      <!-- Popular links -->
+      <div class="col-sm-12 col-md-6 col-lg-6 col-xl-4 g-mb-25 text-center g-flex-centered text-md-left g-flex-left--md">
+        
+
+<div class="d-flex flex-column h-100">
+  <!-- Connect with us -->
+  <div class="u-heading-v2-3--bottom g-brd-white-opacity-0_8 g-mb-10">
+    <h3 class="u-heading-v2__title text-white h6 text-uppercase mb-0">
+      Connect with us
+    </h3>
+  </div>
+  <div class="d-lg-flex">
+    <address class="g-font-size-14 mb-0"">
+      <!-- Location -->
+      <div class="d-flex g-mb-20">
+        <div class="g-mr-10">
+          <span class="g-color-white-opacity-0_6">
+            <i class="fa fa-map-marker g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+          </span>
+        </div>
+        <p class="mb-0">
+          10980 17 Street NW
+          <br>
+          Edmonton AB T6S 1E4
+        </p>
+      </div>
+      <!-- End Location -->
+
+      <!-- Phone -->
+      <div class="d-flex g-mb-20">
+        <div class="g-mr-10">
+          <span class="g-color-white-opacity-0_6">
+            <i class="fa fa-phone g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+          </span>
+        </div>
+        <p class="mb-0">
+          (780) 449 6555
+        </p>
+      </div>
+      <!-- End Phone -->
+
+      <!-- Email and Website -->
+      <div class="d-flex g-mb-20">
+        <div class="g-mr-10">
+          <span class="g-color-white-opacity-0_6">
+            <i class="fa fa-globe g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+          </span>
+        </div>
+        <p class="mb-0">
+          <a class="g-color-white-opacity-0_8 g-color-white--hover" href="mailto:info@skisunridge.com">info@skisunridge.com</a>
+          <br>
+          <a class="g-color-white-opacity-0_8 g-color-white--hover" href="https://www.skisunridge.com">www.skisunridge.com</a>
+        </p>
+      </div>
+      <!-- End Email and Website -->
+    </address>
+  </div>
+  <!-- End Connect with us -->
+
+  <!-- Social media -->
+  <div class="u-heading-v2-3--bottom g-brd-white-opacity-0_8 g-mb-10">
+    <h3 class="u-heading-v2__title h6 text-white text-uppercase mb-0">
+      Follow us
+    </h3>
+  </div>
+  <div class="d-flex justify-content-center">
+    <div class="g-mr-10">
+        <a href="https://www.facebook.com/SunridgeSkiArea" target="_blank">
+          <i class="fa-brands fa-facebook g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+        </a>
+    </div>
+    <div class="g-mr-10 d-none">
+        <a href="https://twitter.com/SunridgeSkiArea" target="_blank">
+          <i class="fa-brands fa-twitter g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+        </a>
+    </div>
+    <div class="g-mr-10">
+        <a href="https://www.youtube.com/@SkiSunridge" target="_blank">
+          <i class="fa-brands fa-youtube g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+        </a>
+    </div>
+    <div class="g-mr-10">
+        <a href="https://www.instagram.com/sunridge/?hl=en" target="_blank">
+          <i class="fa-brands fa-instagram g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+        </a>
+    </div>
+    <div class="g-mr-10">
+        <a href="https://www.tiktok.com/@sunridge" target="_blank">
+          <i class="fa-brands fa-tiktok g-font-size-28 footer-icon g-pa-5 g-rounded-10"></i>
+        </a>
+    </div>
+  </div>
+  <!-- End Social media -->
+</div>
+      </div>
+      <!-- End Popular Links -->
+
+      <!-- Contact info -->
+      <div class="col-sm-12 col-md-6 col-lg-6 col-xl-4 g-mb-25 text-center text-lg-right text-md-right text-xl-center">
+        <div class="d-flex flex-column h-100 w-100">
+          <div class="u-heading-v2-3--bottom g-brd-white-opacity-0_8 g-mb-10">
+            <h3 class="u-heading-v2__title h6 text-white text-uppercase mb-0">
+              Popular Links
+            </h3>
+          </div>
+          <ul class="list-unstyled g-mt-minus-10 mb-0">
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/passes">Season
+                  passes</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/tickets">Lift
+                  tickets</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/six-packs">Six
+                  packs</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/gift-card">Gift
+                  cards</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/lessons/snow-school">Ski
+                  and snowboard
+                  lessons</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/about-us/winter#hours">Hours of operation</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/conditions">Conditions</a>
+              </h4>
+            </li>
+            <li class="g-pos-rel g-brd-bottom g-brd-white-opacity-0_1 g-py-10">
+              <h4 class="h6 mb-0">
+                <a class="g-color-white-opacity-0_8 g-color-white--hover" href="/employment">Employment</a>
+              </h4>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- End Contact info -->
+
+      <div class="col-sm-12 col-md-9 col-lg-6 col-xl-4 g-mb-15 text-center g-flex-centered text-xl-right g-flex-right--xl">
+        <div class="d-flex flex-column">
+          <div class="g-mb-25">
+            
+
+<!-- Begin MailChimp Signup Form -->
+<h3 class="u-heading-v2__title text-white">
+  Stay up-to-date on sales and events by subscribing to our newsletter!
+</h3>
+<button type="button" class="sunridge-button theme-secondary" data-toggle="modal" data-target="#newsletterModal">
+  <h3 class="mb-0 text-white">Subscribe</h3>
+</button>
+
+<!--End mc_embed_signup-->
+          </div>
+          <a href="http://www.skisafety.ca" target="_blank">
+            <img src="/assets/img/awareness.jpg" class="mx-auto g-ml-auto--xl d-block img-fluid" alt="Safety and Risk Awareness">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+              
+              
+
+<div class="container-fluid g-color-white-opacity-0_8 g-px-25">
+  <div class="row g-py-20">
+    <div class="col-md-12 text-center text-md-left g-mb-10 g-mb-0--md">
+      <div class="d-md-flex">
+        <span class="d-block g-font-size-default g-mr-10 g-mb-10 g-mb-0--md mt-1">
+          2026 &copy; All Rights Reserved.
+        </span>
+        <ul class="u-list-inline">
+          <li class="list-inline-item">
+            <span>|</span>
+          </li>
+          <li class="list-inline-item">
+            <a class="d-block g-font-size-default g-color-white-opacity-0_8 g-color-white--hover"
+              href="/policy/refund">Refund
+              Policy</a>
+          </li>
+          <li class="list-inline-item">
+            <span>|</span>
+          </li>
+          <li class="list-inline-item">
+            <a class="d-block g-font-size-default g-color-white-opacity-0_8 g-color-white--hover"
+              href="/policy/privacy">Privacy
+              Policy</a>
+          </li>
+          <li class="list-inline-item">
+            <span>|</span>
+          </li>
+          <li class="list-inline-item">
+            <a class="g-font-size-default g-color-white-opacity-0_8 g-color-white--hover" href="/staff/dashboard">Staff</a>
+          </li>
+          <li class="list-inline-item">
+            <span>|</span>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+            </footer>
+          </div>
+         </form>
+      </div>
+    </div>
+  </body>
+
+
+</html>

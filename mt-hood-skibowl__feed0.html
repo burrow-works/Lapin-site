@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+        <script type="text/javascript" src="/ruxitagentjs_ICANVfqru_10349261020121938.js" data-dtconfig="rid=RID_-206546941|rpid=278298111|domain=tripcheck.com|reportUrl=/rb_bf50281atb|app=c5fea7e5af478f89|srtbv=4|owasp=1|featureHash=ICANVfqru|srsr=25000|rdnt=1|uxrgce=1|cuc=ov5whh37|mel=100000|dpvc=1|lastModification=1794200135824|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICANVfqru_10349261020121938.js"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-BXXD4S25G5"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'G-BXXD4S25G5');
+        </script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <title>Road &amp; Weather Conditions Map | TripCheck - Oregon Traveler Information</title>
+
+    
+    <meta name="description" content="The TripCheck website provides roadside camera images and detailed information about Oregon road traffic congestion, incidents, weather conditions, services and commercial vehicle restrictions and registration.">
+    <meta name="keywords" content="traffic, congestion, road, conditions, construction, incidents, weather, cameras, services, commercial, truck, vehicle, registration, port of entry">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+
+    <!--    <link rel="manifest" href="/manifest.json">
+        <meta name="msapplication-config" content=" //www.tripcheck.com/browserconfig.xml"/>-->
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <meta name="application-name" content="TripCheck">
+    <meta name="apple-mobile-web-app-title" content="TripCheck">
+
+    <meta name="theme-color" content="#00a752"><!-- Chrome & Firefox OS -->
+    <meta name="msapplication-navbutton-color" content="#00a752"><!-- Windows Phone -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#00a752"><!-- iOS Safari -->
+
+    <link rel="shortcut icon" type="image/x-ico" href="/favicon.ico" /><!-- Legacy favicon -->
+    <!-- icon in the highest resolution we need it for -->
+    <link rel="icon" sizes="228x228" type="image/png" href="/Content/img/touch/icon-228.png">
+    <!-- reuse same icon for Safari -->
+    <link rel="apple-touch-icon" href="/Content/img/touch/icon-228.png">
+    <!-- multiple icons for IE -->
+    <meta name="msapplication-square70x70logo" content="/Content/img/touch/icon-128.png">
+    <meta name="msapplication-square150x150logo" content="/Content/img/touch/icon-270.png">
+    <meta name="msapplication-wide310x150logo" content="/Content/img/touch/icon-558x270.png">
+    <meta name="msapplication-square310x310logo" content="/Content/img/touch/icon-558.png">
+
+    <link href="/css?v=YCutLrSFPVJmxp6RTTPrM8Y0PvsOUiD1VDWn30WdNdY1" rel="stylesheet"/>
+
+    <link href="/css/phone?v=LfkbDYmVqNf2fi0cZPlhzmNpM5TBKOHJUD_GgkalgyM1" rel="stylesheet" media="only screen and (max-width: 959px)" />
+
+    <link href="/css/desktop?v=YhrGZ1_cB9MnqqChaoqQEW9NsFQ0GAO4Dxs9sbjnD741" rel="stylesheet" media="only screen and (min-width: 960px)" />
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Oswald" rel="stylesheet">
+    <link href="/css/fontAwesome?v=QWcqtmbzbZMJ5mPCz9XAoAK3wwIE-ioGLNg0R_T7Fgk1" rel="stylesheet"/>
+
+    <link href="/css/print?v=e9prU9ssWBYEj_H17WmePasUDu_6wlf5DD59U57gTUc1" rel="stylesheet" media="print" />
+
+    
+    <link rel="stylesheet" href="/ODOTMap/esri/css/esri.css" />
+<link rel="stylesheet" href="/ODOTMap/dijit/themes/claro/claro.css" />
+<link rel="stylesheet" href="/ODOTMap/OdotTad.Mapping/css/OdotTad.Mapping.css" />
+<link rel="stylesheet" href="/Content/css/map.min.css" />
+    <link rel="stylesheet" href="/Content/css/remodal-default-theme.css">
+
+
+
+
+    <!--[if lt IE 9]>
+        <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+        <script>window.html5 || document.write('<script src="/Scripts/vendor/html5shiv.js"><\/script>')</script>
+    <![endif]-->
+    <!-- REPLACE:[HEAD] -->
+
+</head>
+<body class="claro map">
+    <!--[if lt IE 9]>
+        <p class="chromeframe">You are using an outdated browser. <a href="http://outdatedbrowser.com/en" target="_blank">Upgrade your browser today</a> or <a href="http://www.google.com/chromeframe/?redirect=true target="_blank">install Google Chrome Frame</a> to better experience this site.</p>
+    <![endif]-->
+
+    <div id="container">
+        <div id="header" role="banner">
+            <div class="visuallyhidden focusable"><a href="#content">Skip Navigation</a></div>
+            <div class="brand"><a href="/" title="Go to TripCheck Home Page">TripCheck</a></div>
+            <ul class="dropdown" id="menu" role="navigation" aria-label="Main menu">
+    <li>
+        <a href="/">Road &amp; Weather</a>
+        <ul>
+            <li><a href="/">Road Conditions Map</a></li>
+            <li><a href="/Pages/Mountain-Passes">Mountain Passes</a></li>
+            <li><a href="/Pages/NOAA-Forecasts" title="National Oceanic and Atmospheric Administration Forecasts">NOAA Forecasts</a>   </li>
+            <li><a href="/Pages/Custom-Cameras">Custom Cameras</a></li>
+            <li><a href="/Pages/Trucking-Center">Trucking Center</a></li>
+            <li>
+                <a href="#">Winter Travel</a>
+                <ul>
+                    <li><a href="/Pages/Chain-Law">Chain Law</a></li>
+                    <li><a href="/Pages/Traction-Tires">Traction Tires</a></li>
+                    <li><a href="/Pages/Minimum-Chain-Requirements">Minimum Chain Requirements</a></li>
+                    <li><a href="/Pages/Winter-Road-Maintenance">Winter Road Maintenance</a></li>
+                    <li><a href="https://www.oregon.gov/ODOT/COMM/Pages/winterdriving.aspx" target="_blank">Winter Driving Safety</a></li>
+                    <li><a href="https://www.oregon.gov/odot/Safety/Documents/Winter-Driving-Guide.pdf" target="_blank">Winter Driving Guide</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#">Other State Links</a>
+                <ul>
+                    <li><a href="http://quickmap.dot.ca.gov/" target="_blank">California</a></li>
+                    <li><a href="https://511.idaho.gov" target="_blank">Idaho</a></li>
+                    <li><a href="https://www.nevadadot.com/traveler" target="_blank">Nevada</a></li>
+                    <li><a href="https://www.wsdot.com/traffic/" target="_blank">Washington</a></li>
+
+                </ul>
+            </li>
+        </ul>
+
+    </li>
+    <li>
+        <a href="/DynamicReports/Report/RoadConditions">Text Reports</a>
+        <ul>
+            <li><a href="/DynamicReports/Report/RoadConditions">Road Conditions</a></li>
+            <li><a href="/DynamicReports/Report/LocalEvents">Local Events</a></li>
+            <li><a href="/DynamicReports/Report/NoaaForecasts">NOAA Forecasts</a></li>
+            <li><a href="/DynamicReports/Report/WeatherStations">Weather Stations</a></li>
+            <li><a href="/DynamicReports/Report/Cameras">Cameras</a></li>
+            <li><a href="/DynamicReports/Report/TravelTime">Travel Time</a></li>
+            <!--<li><a href="/DynamicReports/Report/BridgeLift">Lift Bridges</a></li>-->
+            <li><a href="/Reports/PrintableConditionReport.pdf?v=887279168" class="printable-condition-report" target="_blank">Printable Condition Report</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="/Pages/Rest-Areas">Travel Center</a>
+        <ul>
+
+            <li>
+                <a href="/Pages/Rest-Areas">Rest Areas</a>
+                <ul>
+                    <li><a href="/Pages/Rest-Areas">Rest Areas Map</a></li>
+                    <li><a href="/Pages/Rest-Areas-Regulations">Rest Areas Rules of Use</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="/Pages/Sno-Parks">Sno-Parks</a>
+                <ul>
+                    <li><a href="/Pages/Sno-Parks">Sno-Parks</a></li>
+                    <li><a href="/Pages/Sno-Parks-Permits">Sno-Park Permits</a></li>
+                    <li><a href="https://dmv2u.oregon.gov/eServices/_/?link=snosearch" target="_blank">Sno-Park Permit Vendors</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="/Pages/Scenic-Byways">Scenic Byways</a>
+            </li>
+        </ul>
+    </li>
+    <li>
+        <a href="/Pages/Transit-More">Transit &amp; More</a>
+        <ul>
+            <li><a href="https://www.oregon.gov/ODOT/RPTD/Pages/Oregon-Transit-Providers.aspx" target="_blank">Transit Directory <i class="fa fa-external-link" aria-hidden="true"></i></a></li>
+            <li><a href="/Pages/Transit-More">Transit &amp; More</a></li>
+            <li><a href="/Pages/Bicycling-Walking">Bicycling &amp; Walking</a></li>
+            <li><a href="/Pages/Park-Ride">Park &amp; Ride</a></li>
+            <li><a href="/Pages/Commuting-Carpool">Commuting / Carpool</a></li>
+            <li><a href="/Pages/Car-Sharing">Car Sharing</a></li>
+            <li><a href="/Pages/Passenger-Rail">Passenger Rail</a></li>
+            <li><a href="/Pages/Airports">Airports</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="/Pages/New-Features">About TripCheck</a>
+        <ul>
+
+            <li><a href="/Pages/New-Features">New Features</a></li>
+            <li><a href="/Pages/Message-From-The-Director">Director&#39;s Message</a></li>
+            <li><a href="/Pages/Frequently-Asked-Questions">Frequently Asked Questions</a></li>
+            <li><a href="/Pages/Links">Related Links</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="/Pages/Mobile-511">On the Go</a>
+        <ul>
+            <li><a href="/Pages/511">511</a></li>
+            <li><a href="/RealTime">ODOT RealTime</a></li>
+            <li><a href="/tv/">TripCheck TV</a></li>
+            <li><a href="/Pages/TripCheck-On-X">TripCheck on X</a></li>
+            <li><a href="/Pages/API">TripCheck Data/API</a></li>
+        </ul>
+    </li>
+
+    <li><a href="/Pages/Contact">Contact Us</a></li>
+</ul>
+
+        </div>
+        <!-- /nav -->
+
+
+        <div id="main">
+
+            <div class="aside" id="sidebar1" role="complementary">
+                <!-- REPLACE:[LEFTBAR] -->
+                
+    <div id="mapControls">
+
+    <div id="mapLegend">
+        <h2>Map Features</h2>
+                <ul id="basemaps">
+                    <li><label><input type="radio" name="basemapType" id="streets" value="roadmap" checked="checked" onclick="showBasemap('streets')" autocomplete="off" /> Road Map</label></li>
+                    <li><label><input type="radio" name="basemapType" id="aerial" value="aerialmap" onclick="showBasemap('aerial')" autocomplete="off" /> Aerial Map</label></li>
+                </ul>
+            
+            <div id="tocLegend"></div>
+            <ul id="mapLayers">
+                <li><i class="fa fa-floppy-o"></i><a href="javascript:void(0);" onclick="app.controls.saveMapManager.addSavedMap();" id="saveMap">Save This Map</a></li>
+            </ul>
+            <hr />
+            <ul id="myMapLinks"></ul>
+    </div>
+</div>
+
+            </div>
+
+            <div class="section" id="content" role="main">
+                
+
+
+
+
+
+
+
+
+
+<div id="map">
+    <div id="LocateButton"></div>
+    <div id="MapLevel"></div>
+    <div id="LocationTracker"></div>
+</div>
+
+            </div>
+            <div class="aside" id="sidebar2" role="complementary">
+                <!-- REPLACE:[RIGHTBAR] -->
+                
+    <!-- alerts and announcements -->
+<div id="alertsPanel">
+    <div id="alerts" style="display: none;">
+        <h2><i class="fa fa-bell"></i> Alerts</h2>
+        <ul id="alertsList" role="alert"></ul>
+    </div>
+
+    <div id="announcements">
+        <h2><i class="fa fa-info-circle"></i> Announcements</h2>
+        <ul id="announcementsList"></ul>
+    </div>
+</div>
+<!-- image rotator -->
+
+<div class="slideshow">
+
+    <a href="https://geo.maps.arcgis.com/apps/instant/basic/index.html?appid=8e029d024d3b4c42bf867c21f6850c86" target="_blank" id="Construction Map" data-campaign-id="construction-map" data-partner-id="odot" data-announcement-name="Construction map">
+        <img src="/Content/img/announcements/tripcheck-CN-Logo.png" />
+    </a>
+
+    <a href="/Pages/New-Features" target="_self" id="Conditional-Closure" data-campaign-id="conditional-closure" data-partner-id="odot" data-announcement-name="Conditional closure">
+        <img src="/Content/img/announcements/conditional-closure.png" />
+    </a>
+</div>
+
+
+            </div>
+        </div>
+        <div id="footer" role="contentinfo">
+            <div class="text-report">
+                <ul role="navigation">
+                    <li class="mapButton"><a href="/"><i class="fa fa-map-marker fa-fw"></i> Map</a></li>
+                    <li><a href="/DynamicReports/Report/RoadConditions"><i class="fa fa-car fa-fw"></i> Road Conditions</a></li>
+                    <li><a href="/DynamicReports/Report/TravelTime"><i class="fa fa-clock-o fa-fw" aria-hidden="true"></i> Travel Time</a></li>
+                    <!--<li><a href="/DynamicReports/Report/LocalEvents"><i class="fa fa-map-marker fa-fw"></i> Local Events</a></li>-->
+                    <li><a href="/DynamicReports/Report/NoaaForecasts"><i class="fa fa-cloud fa-fw"></i> NOAA Forecasts</a></li>
+                    <li><a href="/DynamicReports/Report/WeatherStations"><i class="fa fa-flag fa-fw"></i> Weather Stations</a></li>
+                    <li><a href="/DynamicReports/Report/Cameras"><i class="fa fa-video-camera fa-fw"></i> Cameras</a></li>
+                    <li class="printable-condition-report"><a href="/Reports/PrintableConditionReport.pdf?v=887279168" class="printable-condition-report" target="_blank"><i class="fa fa-print"></i> Printable Condition Report</a></li>
+                </ul>
+            </div>
+            
+            <p class="copyright">Copyright &copy; 2026. All Rights Reserved. <a href="http://www.oregon.gov/odot/" target="_blank">Oregon Department of Transportation</a>.</p>
+        </div>
+    </div>
+
+    <div class="remodal" data-remodal-id="modal">
+    <button data-remodal-action="close" class="remodal-close"></button>
+    <h1>Your Opinion Matters!</h1>
+    <p>Please take a short survey (5 minutes or less) and help us understand what features are most important to you and what we could improve about TripCheck services.<br />Thank you!</p>
+    <br>
+    <a data-remodal-action="confirm" class="remodal-confirm survey2018" href="http://oregonstate.qualtrics.com/jfe/form/SV_dmACzPeen1mMhJr" target="_blank" style="color:#fff; text-decoration:none;">Take Survey</a> <a data-remodal-action="cancel" class="remodal-cancel" style="color:#fff; text-decoration:none;">Close</a>
+</div>
+    
+
+
+
+    <script src="/js/jquery?v=PbhmAQptFDl1awRTru-TEInv1ME3sb-9YVLjIeJ6afY1"></script>
+
+
+    <script src="/js/layout?v=b-rqeSdHcBCrj_dH7D1FLwRMvp9hsIIIe9i6fG8bpFU1"></script>
+
+
+    
+    
+
+    <script>
+	
+	var dojoConfig = {
+		async: true,
+		packages: [
+			{ name: "map", location: "/Scripts/map" },
+			{ name: "OdotTad.Mapping", location: "/ODOTMap/OdotTad.Mapping" },
+		],
+		paths: {
+'OdotTad.Mapping/Controls/LocationTracker': '/ODOTMap/OdotTad.Mapping/Controls/LocationTracker.js?638265969140000000',
+'OdotTad.Mapping/Controls/MapLinks': '/ODOTMap/OdotTad.Mapping/Controls/MapLinks.js?638265969140000000',
+'OdotTad.Mapping/Controls/TocLegend': '/ODOTMap/OdotTad.Mapping/Controls/TocLegend.js?638265969180000000',
+'map/plugins/Alerts': '/Scripts/map/plugins/Alerts.min.js?639287359480000000',
+'map/plugins/ldiSchedule': '/Scripts/map/plugins/ldiSchedule.min.js?639287359480000000',
+'map/plugins/SaveMapManager': '/Scripts/map/plugins/SaveMapManager.min.js?639287359480000000',
+'map/templates/alert': '/Scripts/map/templates/alert.min.js?639287359480000000',
+'map/templates/bridgeLift': '/Scripts/map/templates/bridgeLift.min.js?639287359480000000',
+'map/templates/camera': '/Scripts/map/templates/camera.min.js?639287359480000000',
+'map/templates/cvr': '/Scripts/map/templates/cvr.min.js?639287359480000000',
+'map/templates/event': '/Scripts/map/templates/event.min.js?639287359480000000',
+'map/templates/mountainPass': '/Scripts/map/templates/mountainPass.min.js?639287359480000000',
+'map/templates/parking': '/Scripts/map/templates/parking.min.js?639287359480000000',
+'map/templates/rw': '/Scripts/map/templates/rw.min.js?639287359480000000',
+'map/templates/rwis': '/Scripts/map/templates/rwis.min.js?639287359480000000',
+'map/templates/rwTrucking': '/Scripts/map/templates/rwTrucking.min.js?639287359480000000',
+'map/templates/tle': '/Scripts/map/templates/tle.min.js?639287359480000000',
+'map/templates/travelTimeInfo': '/Scripts/map/templates/travelTimeInfo.min.js?639287359480000000',
+'map/templates/waze': '/Scripts/map/templates/waze.min.js?639287358720000000',
+'map/templates/wazeJam': '/Scripts/map/templates/wazeJam.min.js?639287359480000000'
+		}
+	};
+
+	
+	
+</script>
+
+
+
+
+<script type="text/javascript" src="/ODOTMap/dojo/dojo.js?638265969680000000"></script>
+<script type="text/javascript" src="/ODOTMap/OdotTad.Mapping/OdotTad.Mapping.js?638265970520000000"></script>
+
+
+
+
+
+<script type="text/javascript" src="/Scripts/map/roadconditions.min.js?639287359480000000"></script>
+
+
+
+
+
+</body>
+</html>
+

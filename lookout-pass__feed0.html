@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Store - Lookout Pass</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="Description" content="Store - Lookout Pass">
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/bootstrap-datepicker.min.css">
+  <link rel="stylesheet" href="/css/bootstrap-select.min.css">
+  <link rel="stylesheet" href="/css/jquery-ui.min.css">
+  <link rel="stylesheet" href="/css/toastr.min.css">
+  <link rel="stylesheet" href="/css/store.css?v=1796270477">
+  <link rel="stylesheet" href="/css/store/lookoutpass.whitepeakstechnologies.com.css?v=1796270477">
+  <link rel="icon" type="image/x-icon" href="/images/shop.skilookout.com/favicon.png" />
+  
+  <!--<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">//-->
+        <!-- Google Tag Manager -->
+    <script>
+      (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', "GTM-PZFPG4TC");
+    </script>
+    <!-- End Google Tag Manager -->
+    <script type="text/javascript" src="/js/jquery2.min.js"></script>
+  <script type="text/javascript" src="/js/jquery-ui2.min.js"></script>
+  <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="/js/jquery.creditCardValidator.js"></script>
+  <script type="text/javascript">
+    $(function() {
+      function isES6Supported() {
+        try {
+          new Function("(a = 0) => a");
+          new Function("let a = 0;");
+          new Function("const a = 0;");
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+      if (!isES6Supported()) {
+        $('#modalUnsupportedBrowser').modal({
+          backdrop: 'static'
+        });
+      }
+    });
+  </script>
+  <script type="text/javascript" src="/js/bootstrap-datepicker.min.js"></script>
+  <script type="text/javascript" src="/js/bootstrap-select.min.js"></script>
+  <script type="text/javascript" src="/js/toastr.min.js"></script>
+  <script type="text/javascript" src="/js/validator.js?v=12"></script>
+  <script type="text/javascript" src="/js/jquery.cycle.lite.min.js"></script>
+  <script type="text/javascript" src="/js/cleave.min.js"></script>
+  <script type="text/javascript">
+    $(function() {
+      toastr.options.newestOnTop = false;
+      toastr.options.positionClass = "toast-top-center";
+    });
+    $(window).bind('resize load', function() {
+      if ($(this).width() < 1024) {
+        $('#cart').find('.collapse').removeClass('in');
+        $('#cart').find('.collapse').addClass('out');
+      } else {
+        $('#cart').find('.collapse').removeClass('out');
+        $('#cart').find('.collapse').addClass('in');
+      }
+    });
+  </script>
+    <script src="/js/cart.js?v=1.4"></script>
+  <script>
+    const cart = new Cart();
+
+    $(document).ready(function() {
+      cart.renderNotices([]);
+    });
+
+    // Keep modal state when closing a modal while multiple open
+    $(document).on('hidden.bs.modal', '.modal', function() {
+      $('.modal:visible').length && $(document.body).addClass('modal-open');
+    });
+  </script>
+          <script>
+      const gtmTracker = {
+        push(event, ecommerce) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            ecommerce: null
+          }); // clear previous
+          window.dataLayer.push({
+            event,
+            ecommerce
+          });
+        },
+
+        mapItems(items) {
+          return items.map((item) => ({
+            item_id: item.sku,
+            item_name: item.description,
+            item_category: item.type,
+            item_variant: item.date || undefined,
+            price: Number(item.amount),
+            quantity: Number(item.qty),
+            startDate: item.date || undefined,
+            date: item.date || undefined,
+          }));
+        },
+      };
+
+      cart.subscribe('beginCheckout', (data) => {
+        const mapped = gtmTracker.mapItems(data.items);
+        gtmTracker.push('begin_checkout', {
+          value: Number(data.total),
+          currency: 'USD',
+          items: mapped,
+        });
+      });
+
+      cart.subscribe('viewItemDetails', (data) => {
+        const mapped = gtmTracker.mapItems([data]);
+        gtmTracker.push('view_item', {
+          currency: 'USD',
+          items: mapped,
+        });
+      });
+
+      cart.subscribe('viewOrderConfirmation', (data) => {
+        const mapped = gtmTracker.mapItems(data.items);
+        gtmTracker.push('purchase', {
+          transaction_id: data.order_id,
+          value: Number(data.total),
+          tax: data.tax != null ? Number(data.tax) : undefined,
+          shipping: data.shipping != null ? Number(data.shipping) : undefined,
+          currency: 'USD',
+          coupon: data.coupon || undefined,
+          items: mapped,
+        });
+      });
+
+      cart.subscribe('addItem', (data) => {
+        const mapped = gtmTracker.mapItems(data.items);
+        gtmTracker.push('add_to_cart', {
+          value: mapped.reduce((sum, i) => sum + i.price * i.quantity, 0),
+          currency: 'USD',
+          items: mapped,
+        });
+      });
+
+      cart.subscribe('removeItem', (data) => {
+        const mapped = gtmTracker.mapItems(data.items);
+        gtmTracker.push('remove_from_cart', {
+          value: mapped.reduce((sum, i) => sum + i.price * i.quantity, 0),
+          currency: 'USD',
+          items: mapped,
+        });
+      });
+    </script>
+    <style>
+    #loading {
+      /* Adds a high-contrast background */
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 6px 6px rgba(0, 0, 0, 0.4);
+      z-index: 10005;
+      transform: translate(-50%, -50%);
+    }
+
+    .cart__item--sub-item {
+      transform: scale(0.9);
+    }
+
+    .cart__item .btn {
+      margin-bottom: 0.25em;
+    }
+
+    .pac-container {
+      z-index: 10006;
+    }
+  </style>
+
+  <script>
+  $(function() {
+    $('#liftdaygroup').datepicker({
+      weekStart: 1,
+      format: 'yyyy-mm-dd',
+      startDate: '2025-12-19',
+      autoclose: true
+    }).on('changeDate', function(e) {
+      changeCalendarDay($('#liftday').val());
+    });
+  });
+
+  function getItemsForDate(day) {
+    $('#loading').show();
+    $('.modal-cart-item-list .modal-body').html('');
+    $.post('/getitemsfordate.ajax', {
+      day: day,
+      ticketname: 'tickets',
+      slug: "/lifttickets"
+          }, function(data) {
+      $('#loading').hide();
+      $('.modal-cart-item-list .modal-body').html(data.html);
+      if (data.error.length) {
+        toastr.error(data.error);
+        return false;
+      } else {
+        $('.modal-cart-item-list').modal('show');
+      }
+    }, 'json');
+  }
+
+  function changeCalendarDay(day) {
+    let urlParams = new URLSearchParams(location.search.substr(1));
+    urlParams.set('day', day);
+    location.search = urlParams.toString();
+  }
+</script>
+</head>
+
+<body>
+  <div id="loading"><img src="/images/loading.gif" alt=""></div>
+      <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZFPG4TC"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+        <div id="topbar">
+      <a href="http://www.skilookout.com/">Back to Resort Website</a> - I-90 Exit 0, Mullan, ID 83846 | 208-744-1301          </div>
+    <header>
+      <div id="logowrapper">
+        <nav class="navbar navbar-default">
+          <div class="container-fluid">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="/"><img src="/images/shop.skilookout.com/logo.png" alt=""></a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+              <ul class="nav navbar-nav navbar-right">
+                <li><a href="/account">My Account</a></li>
+                <li><a href="/giftcards">Gift Cards</a></li>
+<li><a href="/seasonpasses">Season Passes</a></li>
+<li><a href="/peakpack">Peak Pack</a></li>
+<li><a href="/lifttickets">Lift Tickets</a></li>
+<li><a href="/seasonrentals">Season Rentals</a></li>
+<li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" area-haspopup="true" aria-expanded="false">Lessons<span class="caret"></span></a>
+                        <ul class="dropdown-menu"><li><a href="/lessons">Lessons Calendar</a></li>
+<li><a href="/123AND5Pack">1, 2, 3 Program and 5 packs</a></li>
+<li><a href="/Season_Programs">Season Long Programs</a></li>
+</ul></li>                <li><a href="/forms">Forms &amp; Waivers</a></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <div id="wrapper">
+    <aside id="cart" class="cart">
+      <div class="buffer">
+        <div class="panel-group">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">
+                <a data-toggle="collapse" data-parent="#cart" href="#collapseOne" id="carttitle" class="cart__title" title="Click to Expand/Collapse Cart">
+                  My Order                 </a>
+                <a href="/buy#checkout" class="btn btn-primary btn-xs cart__checkout" style="float: right" title="Click to Checkout">Checkout</a>
+              </h3>
+            </div>
+            <div class="panel-collapse collapse in" id="collapseOne">
+              <div class="panel-body cart__body" id="carthtml">
+                <p>Cart is Empty</p>              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+            
+    <!-- General Add-to-Cart Modal -->
+    <div class="modal-cart-item modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="cartItemDetailsTitle" data-backdrop="static" style="z-index: 10000;">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="cartItemDetailsTitle">Add to Cart</h4>
+          </div>
+          <div class="modal-body">
+          </div>
+          <div class="modal-footer">
+            <div class="col-sm-9 col-sm-offset-3">
+              <button type="button" class="btn btn-default modal-cart-item__add-item">Add to Cart</button>
+              <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>      
+    <div class="modal-cart-timeout modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="cartTimeoutTitle" style="z-index: 10001;">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="cartTimeoutTitle">Notice</h4>
+          </div>
+          <div class="modal-body">
+            <p>A reserved item in your cart is about to expire. Do you need 15 more minutes?</p>
+          </div>
+          <div class="modal-footer">
+            <div class="col-sm-9 col-sm-offset-3">
+              <button type="button" class="btn btn-default" data-dismiss="modal" onclick="cart.removeTimeoutItems(); return true;">No, Remove Items</button>
+              <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="cart.refreshTimeout(); return true;">Yes, More Time</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-cart-notice modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="cartNoticeTitle" style="z-index: 10001;">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="cartNoticeTitle">Notice</h4>
+          </div>
+          <div class="modal-body">
+            <p></p>
+          </div>
+          <div class="modal-footer">
+            <div class="col-sm-9 col-sm-offset-3">
+              <button type="button" class="btn btn-default" data-dismiss="modal">Ok</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+    cart.initTimeout("");
+    </script>
+          
+    <div class="modal-cart-tip modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="cartTipTitle">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="cartTipTitle">Select Tip</h4>
+          </div>
+          <div class="modal-body">
+
+            <div class="form-group">
+              <label for="tipSelect" class="control-label">Tip:</label>
+              <select class="form-control modal-cart-tip__tip" id="tipSelect" onChange="cart.onTipSelectChange()">
+              <option value="0" >0%</option><option value="10" >10%</option><option value="15" >15%</option><option value="18" >18%</option><option value="20" >20%</option><option value="custom" >Custom Amount</option>
+              </select>
+            </div>
+            <div class="modal-cart-tip__custom-section form-group" style="display:none;">
+              <label for="tipCustom" class="control-label">Custom Amount:</label>
+              <div class="input-group">
+                <span class="input-group-addon">$</span>
+                <input type="number" class="form-control modal-cart-tip__custom-tip" id="tipCustom" value="0.00" placeholder="0.00" min="0.00" step="0.01">
+              </div>
+            </div>
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="cart.updateTip()">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>      
+    <div class="modal-cart-coupon modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="cartCouponTitle">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="cartCouponTitle">Apply Coupon/Voucher</h4>
+          </div>
+          <div class="modal-body">
+            <p>If you have a coupon/voucher, please enter the code here.</p>
+            <p>Note: You can use multiple coupon codes per order, but each item can only have one coupon applied. The coupon that offers the most savings will be automatically selected for each item.</p>
+            <div class="form-group">
+              <label for="cartCoupon" class="control-label">Coupon/Voucher Code:</label>
+              <input type="text" class="form-control modal-cart-coupon-code" id="cartCoupon" value="">
+            </div>
+            <p>Gift Cards should be entered as a payment method at checkout.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="cart.updateCoupon($('#cartCoupon').val())">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>          <div class="modal-cart-table modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="cartTableTitle">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="cartTableTitle">Change Table/Location</h4>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="cartTableUUID" class="control-label">Table/Location:</label>
+              <select class="form-control modal-cart-table-uuid" id="cartTableUUID">
+                              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="cart.updateFoodTable($('#cartTableUUID').val())">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="modal-cart-item-list modal fade" style="z-index: 9999;" id="itemsForDateModal" tabindex="-1" role="dialog" aria-labelledby="itemsForDateModalLabel" aria-hidden="true" data-backdrop="static">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="itemsForDateModalLabel">Add To Cart</h4>
+          </div>
+          <div class="modal-body">
+          </div>
+          <div class="modal-footer">
+            <div class="col-sm-9 col-sm-offset-3">
+              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>    </aside>
+    <section id="content">
+<div class="buffer">
+  <div class="panel-group">
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Lift Tickets</h3>
+      </div>
+      <div class="panel-body">
+        <p><span style="font-family: 'arial black', sans-serif;"><strong>LIFT TICKETS: 2026-2027 WINTER SEASON</strong></span></p>
+<p><span style="font-family: 'arial black', sans-serif;"><strong>NO REFUNDS AT ANYTIME!</strong></span></p>
+<p>Specials on tickets like our <span style="text-decoration: underline;">"Bring a Friend Thursday"</span>, <span style="text-decoration: underline;">Advantage Card discounts </span>and <span style="text-decoration: underline;">Peak Pack tickets </span> are not available online.&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+<div class="row">
+  <div class="col-sm-3 text-center">
+    <button type="button" class="btn btn-primary btn-block" onClick="changeCalendarDay('2026-11-18');">Previous 2 Weeks</button>
+  </div>
+  <div class="col-sm-1 text-center"></div>
+  <div class="col-sm-4 text-center">
+    <form method="get" class="form-horizontal">
+      <div class="input-group date" id="liftdaygroup">
+        <input class="form-control" type="text" size="11" id="liftday" name="day" value="2026-12-02" readonly>
+        <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+      </div>
+    </form>
+  </div>
+  <div class="col-sm-1 text-center"></div>
+  <div class="col-sm-3 text-center">
+    <button type="button" class="btn btn-primary btn-block" onClick="changeCalendarDay('2026-12-16');">Next 2 Weeks</button>
+  </div>
+</div>
+
+<p>&nbsp;</p>
+
+<table class="table lifttable">
+  <thead><tr><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th class="wkend">Saturday</th><th class="wkend">Sunday</th></tr></thead>  <tbody>
+
+    <tr>
+        <td class="dealexpired  liftdaypassed">
+          <span class="liftdayofweek">Monday, </span>Nov 30
+          <br>
+          <br>
+          <div class="liftsubdeal"></div>
+        </td>
+        <td class="dealexpired  liftdaypassed">
+          <span class="liftdayofweek">Tuesday, </span>Dec 1
+          <br>
+          <br>
+          <div class="liftsubdeal"></div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Wednesday, </span>Today
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Thursday, </span>Dec 3
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Friday, </span>Dec 4
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Saturday, </span>Dec 5
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Sunday, </span>Dec 6
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td></tr><tr>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Monday, </span>Dec 7
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Tuesday, </span>Dec 8
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Wednesday, </span>Dec 9
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Thursday, </span>Dec 10
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Friday, </span>Dec 11
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Saturday, </span>Dec 12
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td>
+        <td class="dealexpired ">
+          <span class="liftdayofweek">Sunday, </span>Dec 13
+          <br>
+          <br>
+          <div class="liftsubdeal">Not Available Online</div>
+        </td></tr>
+  </tbody>
+</table>
+
+<div class="row hidden-md hidden-lg">
+  <div class="col-sm-3 text-center">
+    <a href="?day=2026-11-18" class="btn btn-primary btn-block">Previous 2 Weeks</a>
+  </div>
+  <div class="col-sm-6 text-center"></div>
+  <div class="col-sm-3 text-center">
+    <a href="?day=2026-12-16" class="btn btn-primary btn-block">Next 2 Weeks</a>
+  </div>
+</div>
+
+<p>&nbsp;</p>
+
+<p>To pick up tickets please bring all required ID, including college and military, to the ticket windows on the day your ticket is for.</p>
+<p>Tickets cannot be picked up in advance.</p>
+<p><strong>NEED TO CHANGE THE DATE?</strong> You may change your ticket reservation date any time<em> before midnight on the day prior to your ride date.</em> <span style="text-decoration: underline;">Changes cannot be made on or after your scheduled ride date.</span> To reschedule, please follow the instructions in <a href="https://lookoutpass.whitepeakstechnologies.com/account" target="_blank" rel="noopener">"My Account"</a>&nbsp;If a price adjustment applies, the <em>updated balance </em>will be displayed during the process.&nbsp;</p>
+<p>&nbsp;</p>      </div>
+    </div>
+  </div>
+</div>
+  </section>
+</div>
+  <div id="footer">
+    <p>Questions? Issues buying online? Call us at <a href="tel:+1-208-744-1301">1-208-744-1301</a> <a href="/privacypolicy">Privacy Policy</a></p>
+    <p>v1.5.8 (C)opyright 2026, Lookout Pass - All Rights Reserved</p>
+    <p>Powered By <a href="https://www.whitepeakstechnologies.com/" target="_blank">White Peaks Technologies</a></p>
+  </div>
+  
+<div id="modalUnsupportedBrowser" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="modalUnsupportedBrowserTitle" style="z-index: 10001; display: none;">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="modalUnsupportedBrowserTitle">Unsupported Browser</h4>
+      </div>
+      <div class="modal-body">
+        <p>If you're seeing this notice, your browser may not be supported and some features on this website will not work as expected.</p>
+        <p>We recommend updating to one of the following modern browsers:</p>
+        <ul>
+          <li><a href="https://www.google.com/chrome/" target="_blank" rel="nofollow">Google Chrome</a></li>
+          <li><a href="https://www.mozilla.org/en-US/firefox/" target="_blank" rel="nofollow">Mozilla Firefox</a></li>
+          <li><a href="https://www.apple.com/safari/" target="_blank" rel="nofollow">Apple Safari</a></li>
+          <li><a href="https://www.microsoft.com/en-us/edge" target="_blank" rel="nofollow">Microsoft Edge</a></li>
+        </ul>
+
+                  <p><br>If you're unable to update or use an alternate device, give us a call at <a href="tel:+1-208-744-1301">1-208-744-1301</a>.</p>
+                </div>
+      <div class="modal-footer">
+        <div class="col-sm-9 col-sm-offset-3">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Ok</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
