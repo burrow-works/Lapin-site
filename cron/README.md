@@ -7,17 +7,25 @@ sends nothing but that request. The workflows keep their own `schedule:` too, as
 
 ## Set it up (about 10 minutes, once)
 
-**1. A GitHub token that can only start lapin-site's workflows**
+**1. A GitHub token that can start lapin-site's workflows**
 
 github.com → your picture → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
 Generate new token.
 
-- Token name: `lapin-cron`
-- Resource owner: **burrow-works** (if the organization has to approve fine-grained tokens, approve it under the
-  organization's Settings → Personal access tokens)
-- Expiration: the longest allowed (put a reminder in your calendar to renew it)
-- Repository access: **Only select repositories** → `burrow-works/lapin-site`
-- Permissions → Repository permissions → **Actions: Read and write** (nothing else)
+- Token name `lapin-cron`; expiration the longest allowed (put a renewal reminder in your calendar).
+- Resource owner: **burrow-works**.
+- Repository access: **Only select repositories** → `lapin-site`. The permission list only appears once a
+  repository is picked.
+- Permissions: open **Repository permissions** (on newer pages, **+ Add permissions** → Repositories) and find
+  **Actions** (first in the list). Set it to **Read and write**. Metadata turns on by itself as read-only; leave it.
+
+If burrow-works isn't offered as the owner, or lapin-site isn't in the list, the organization doesn't allow
+fine-grained tokens yet: burrow-works → Settings → Personal access tokens → Settings → allow access via fine-grained
+personal access tokens (no approval needed), then start again.
+
+If that still won't work, use a **classic** token instead (Personal access tokens → Tokens (classic) → Generate new
+token) with only the **repo** scope. It works the same, but it can reach every repository you can, so keep it in the
+Worker's secret and nowhere else.
 
 Copy the token; GitHub shows it once.
 
