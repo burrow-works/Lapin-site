@@ -156,6 +156,15 @@ class Rcr(unittest.TestCase):
                          collect.rcr_when(dated("Dec 1, 2026"), -7, now))
 
 
+class BoyneList(unittest.TestCase):
+    def test_icon_names(self):
+        rows = "".join(f'<li> <img src="/images/FaxReport/{n}" alt="" /> Lift {i}</li>' for i, n in enumerate(
+            ["fax-day.gif", "fax-night.gif", "fax-dayNight.gif", "fax-closed.gif", "green-check.png",
+             "Icon-closed.png", "lift-open.png"]))
+        page = f'<h3>Lift Schedule</h3> <div class="runList"> <ul> {rows} </ul>'
+        self.assertEqual([5, 7], collect.boyne_lift_list(page))
+
+
 class Mark(unittest.TestCase):
     def test_last_ran_is_carried(self):
         e = collect.mark({"lifts": [0, 8]}, {"day": "2026-12-01", "liftsPeak": 3, "lastRan": "2026-12-01"}, "2026-12-02")

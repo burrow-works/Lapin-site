@@ -176,7 +176,8 @@ def boyne_lift_list(page):
     if not rows or len(rows) > 400:
         return None
     names = [os.path.basename(r).lower() for r in rows]
-    return [sum(1 for n in names if "open" in n and "clos" not in n), len(rows)]
+    # Open icons: "...open..." (Sugarloaf, Pleasant Mountain), "fax-day/-night/-dayNight" (Boyne Mountain), "green-check"
+    return [sum(1 for n in names if re.search(r"open|check|day|night", n) and "clos" not in n), len(rows)]
 
 
 def open_lifts(src):
