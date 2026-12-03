@@ -93,6 +93,9 @@ STYLES = (
     r"\b(\d+){SEP}(\d+)\s+{noun}\s+open\b",            # 5 of 12 lifts open
     r"\bopen\s+{noun}\s*:?\s*(\d+){SEP}(\d+)",          # Open Lifts 0/7
     r"\b{noun}\s+open\s*:?\s*(\d+){SEP}(\d+)",          # Lifts Open 0 of 8
+    # Dec 2026, last so they only win where the three above read less:
+    r"\b{noun}\s+(\d+)\s*/\s*(\d+)",                    # Lifts 1 /6 (Grand Targhee)
+    r"\b(\d+)\s*/\s*(\d+)\s+{noun}\b",                   # 0/4 LIFTS (Tenney)
 )
 
 
@@ -182,7 +185,7 @@ def open_lifts(src):
     page = get(src["url"])
     page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    m = re.search(r"\b(\d+)\s+open\s+lifts\b", text, re.I)
+    m = re.search(r"\b(\d+)\s+open\s+lifts\b", text, re.I) or re.search(r"\b(\d+)\s+lifts\s+open\b", text, re.I)
     total = int(src["lifts_total"])
     if not m or int(m.group(1)) > total:
         raise ValueError("no open-lift count on the page")
@@ -191,6 +194,41 @@ def open_lifts(src):
     if t and src.get("trails_total") and int(t.group(1)) <= int(src["trails_total"]):
         out["trails"] = [int(t.group(1)), int(src["trails_total"])]
     return out
+
+
+def rows(src):
+    """Dec 2026: a page that lists each lift with its status (Grouse, Beaver Mountain, China Peak, Greek Peak).
+
+    sources.json gives `start` and `end` (patterns around the lift list in the page's text, which reads as
+    "name | status | name | status ...") and `row`, a pattern with two groups, the lift's name and its status; a status
+    matching `open` (default "open|on hold|hold") counts as open. Total = the rows found, so no roster count is used."""
+    text = boyne_text(get(src["url"]))
+    s = re.search(src["start"], text, re.I)
+    if not s:
+        raise ValueError("no lift list on the page")
+    e = re.search(src["end"], text[s.end():], re.I) if src.get("end") else None
+    seg = text[s.end(): s.end() + e.start()] if e else text[s.end():]
+    found = [(n.strip(), st.strip()) for n, st in re.findall(src["row"], seg, re.I)]
+    if len(found) < 2 or len(found) > 60:
+        raise ValueError(f"{len(found)} lifts in the list")
+    is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
+    open_names = [n for n, st in found if is_open.fullmatch(st)]
+    return dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
+
+
+def alta(src):
+    """Dec 2026: Alta's lift and terrain status page carries its data as JSON; "liftStatus": {"lifts": [{"name": ..,
+    "open": true|false}, ..]} is the lift list the page draws."""
+    page = get(src["url"])
+    i = page.find('"liftStatus":')
+    if i < 0:
+        raise ValueError("no liftStatus in the page")
+    data, _ = json.JSONDecoder().raw_decode(page[i + len('"liftStatus":'):])
+    lifts = [(l["name"], bool(l.get("open"))) for l in data.get("lifts", []) if l.get("name")]
+    if len(lifts) < 3:
+        raise ValueError(f"{len(lifts)} lifts in the page data")
+    open_names = [n for n, o in lifts if o]
+    return dict(url=src["url"], lifts=[len(open_names), len(lifts)], openLifts=open_names)
 
 
 def boyne(src):
@@ -210,7 +248,8 @@ def boyne(src):
     return out
 
 
-KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne, "open_lifts": open_lifts}
+KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne, "open_lifts": open_lifts,
+         "rows": rows, "alta": alta}
 
 
 def local_day(now, lon):

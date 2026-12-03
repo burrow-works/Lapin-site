@@ -7,6 +7,10 @@
   "kind": "vail",
   "url": "https://www.alpinevalleyohio.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "alta": {
+  "kind": "alta",
+  "url": "https://www.alta.com/lift-terrain-status"
+ },
  "arapahoe-basin": {
   "ids": [
    93
@@ -24,6 +28,12 @@
  "beaver-creek": {
   "kind": "vail",
   "url": "https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "beaver-mountain": {
+  "kind": "rows",
+  "url": "https://www.skithebeav.com/mountain/conditions/",
+  "start": "\\|",
+  "row": "\\|\\s*([^|]*?(?:Lift|conveyor))\\s*\\|\\s*(open|closed)(?=\\s*\\|)"
  },
  "big-bear-ca": {
   "ids": [
@@ -64,6 +74,13 @@
   "lifts_total": 10,
   "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026."
  },
+ "china-peak": {
+  "kind": "rows",
+  "url": "https://www.skichinapeak.com/conditions",
+  "start": "S = SCHEDULED",
+  "end": "LEARN MORE",
+  "row": "\\|\\s*((?:Chair \\w+|\\w+ Carpet)):\\s*\\|\\s*(OPEN|CLOSED|SCHEDULED)\\b"
+ },
  "cranmore": {
   "kind": "counts",
   "url": "https://cranmore.com/snow-report"
@@ -92,9 +109,28 @@
   "kind": "counts",
   "url": "https://www.donnerskiranch.com/liftstatus"
  },
+ "grand-targhee": {
+  "kind": "counts",
+  "url": "https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report"
+ },
  "granite-peak": {
   "kind": "counts",
   "url": "https://www.skigranitepeak.com/mountain-info/mountain-report"
+ },
+ "greek-peak": {
+  "kind": "rows",
+  "url": "https://www.greekpeak.net/ski-ride/current-conditions/",
+  "start": "Lift \\| Day \\| Night",
+  "end": "Times are",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?(?=\\s*\\|)",
+  "open": "(?!closed\\b).+"
+ },
+ "grouse": {
+  "kind": "rows",
+  "url": "https://www.grousemountain.com/current_conditions",
+  "start": "Lift Operations",
+  "end": "Open at night|Run Status",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Standby|Scheduled)(?=\\s*\\|)"
  },
  "gunstock": {
   "kind": "counts",
@@ -133,6 +169,12 @@
  "kirkwood": {
   "kind": "vail",
   "url": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "lake-louise": {
+  "kind": "open_lifts",
+  "url": "https://www.skilouise.com/snow-conditions/",
+  "lifts_total": 13,
+  "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026."
  },
  "liberty": {
   "kind": "vail",
@@ -272,6 +314,10 @@
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/sl/printablereports"
  },
+ "sun-peaks": {
+  "kind": "counts",
+  "url": "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/weather-snow-report"
+ },
  "sun-valley": {
   "kind": "counts",
   "url": "https://www.sunvalley.com/the-mountain/mountain-report"
@@ -279,6 +325,18 @@
  "sunday-river": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/sr/printablereports"
+ },
+ "sunlight-mountain": {
+  "kind": "counts",
+  "url": "https://sunlightmtn.com/"
+ },
+ "tenney": {
+  "kind": "counts",
+  "url": "https://skitenney.com/snow-report/"
+ },
+ "terry-peak": {
+  "kind": "counts",
+  "url": "https://terrypeak.com/snow-report"
  },
  "tremblant": {
   "ids": [
@@ -297,6 +355,10 @@
  "whitetail": {
   "kind": "vail",
   "url": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "wild-mountain": {
+  "kind": "counts",
+  "url": "https://wildmountain.com/mountain-info/snow-report"
  },
  "wildcat": {
   "kind": "vail",

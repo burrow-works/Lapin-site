@@ -69,6 +69,27 @@ class OpenLifts(unittest.TestCase):
             collect.open_lifts({"url": "x", "lifts_total": 1})
 
 
+class Rows(unittest.TestCase):
+    def test_lift_list(self):
+        page = ("<h2>Lift Operations</h2><div>Olympic Express Quad</div><div>Open</div><div>Peak Quad</div><div>Closed</div>"
+                "<div>Magic Carpet</div><div>On Hold</div><h2>Run Status</h2><div>Paradise</div><div>Open</div>")
+        collect.get = lambda url: page
+        out = collect.rows({"url": "u", "start": "Lift Operations", "end": "Run Status",
+                            "row": r"\|\s*([^|]+?)\s*\|\s*(Open|Closed|On Hold)(?=\s*\|)"})
+        self.assertEqual([2, 3], out["lifts"])
+        self.assertEqual(["Olympic Express Quad", "Magic Carpet"], out["openLifts"])
+
+    def test_alta(self):
+        page = ('x"liftStatus":{"lifts":[{"id":2,"name":"Sunnyside","open":true},{"id":5,"name":"Collins","open":false},'
+                '{"id":7,"name":"Wildcat","open":false}],"x":1} y')
+        collect.get = lambda url: page
+        self.assertEqual([1, 3], collect.alta({"url": "u"})["lifts"])
+
+    def test_more_count_styles(self):
+        self.assertEqual(([1, 6], [59, 95]), collect.read_counts("Lifts 1 /6 Trails 59 /95 Groomed 20 /95"))
+        self.assertEqual(([0, 4], [0, 53]), collect.read_counts('0" BASE SNOW 0/53 TRAILS 0/4 LIFTS SNOW REPORT'))
+
+
 class Mark(unittest.TestCase):
     def test_last_ran_is_carried(self):
         e = collect.mark({"lifts": [0, 8]}, {"day": "2026-12-01", "liftsPeak": 3, "lastRan": "2026-12-01"}, "2026-12-02")
