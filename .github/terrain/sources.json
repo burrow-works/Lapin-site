@@ -7,6 +7,20 @@
   "kind": "vail",
   "url": "https://www.alpinevalleyohio.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "alpine-valley-resort": {
+  "kind": "rows",
+  "url": "https://www.alpinevalleyresort.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
+ "alpine-valley-ski-area": {
+  "kind": "rows",
+  "url": "https://skialpinevalley.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
  "alta": {
   "kind": "alta",
   "url": "https://www.alta.com/lift-terrain-status"
@@ -53,6 +67,13 @@
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "bittersweet": {
+  "kind": "rows",
+  "url": "https://skibittersweet.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
  "black-mountain-nh": {
   "kind": "counts",
   "url": "https://www.blackmt.com/conditions"
@@ -75,6 +96,14 @@
   "kind": "vail",
   "url": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "bridger-bowl": {
+  "kind": "counts",
+  "url": "https://bridgerbowl.com"
+ },
+ "bromley": {
+  "kind": "counts",
+  "url": "https://bromley.com/snow-report"
+ },
  "bryce": {
   "kind": "counts",
   "url": "https://bryceresort.com/mountain-info/conditions"
@@ -91,6 +120,10 @@
   "url": "https://www.cannonmt.com/mountain-report",
   "lifts_total": 10,
   "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026."
+ },
+ "cascade-mountain": {
+  "kind": "counts",
+  "url": "https://www.cascademountain.com/snow-report/"
  },
  "cataloochee": {
   "kind": "rows",
@@ -153,6 +186,13 @@
   "url": "https://skifernie.com/refresh/refresh.php",
   "page": "https://skifernie.com/conditions/lift-status/",
   "tz": -7
+ },
+ "glen-eden": {
+  "kind": "rows",
+  "url": "https://gleneden.on.ca/",
+  "start": "\\| Lifts \\| General",
+  "end": "\\| Easy \\| Intermediate",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
  "grand-targhee": {
   "kind": "counts",
@@ -253,6 +293,12 @@
   "kind": "vail",
   "url": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "lookout-pass": {
+  "kind": "rows",
+  "url": "https://skilookout.com/snow-report/",
+  "start": "Lift & Slope Status",
+  "row": "\\|\\s*(Chair \\d+:[^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
  "loon": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/lm/printablereports"
@@ -290,6 +336,13 @@
   "open": "(?:open|on hold|hold).*",
   "note": "The lift report the snow report page shows in a frame."
  },
+ "mount-ashland": {
+  "kind": "rows",
+  "url": "https://www.mtashland.com/mountain-report/",
+  "start": "\\| Chair Lift \\| Status",
+  "end": "Uphill Access",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
  "mount-snow": {
   "kind": "vail",
   "url": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -301,6 +354,13 @@
  "mt-brighton": {
   "kind": "vail",
   "url": "https://www.mtbrighton.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "mt-holly-ski-and-snowboard-resort": {
+  "kind": "rows",
+  "url": "https://skimtholly.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
  "nakiska": {
   "kind": "rcr",
@@ -333,6 +393,20 @@
  "park-city": {
   "kind": "vail",
   "url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "perfect-north-slopes": {
+  "kind": "rows",
+  "url": "https://perfectnorth.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
+ "pine-knob-ski-and-snowboard-resort": {
+  "kind": "rows",
+  "url": "https://skipineknob.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
  "pleasant-mountain": {
   "kind": "boyne",
@@ -431,6 +505,10 @@
   "kind": "counts",
   "url": "https://www.sunvalley.com/the-mountain/mountain-report"
  },
+ "sundance": {
+  "kind": "counts",
+  "url": "https://www.sundanceresort.com/mountain-report"
+ },
  "sunday-river": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/sr/printablereports"
@@ -439,6 +517,13 @@
   "kind": "counts",
   "url": "https://sunlightmtn.com/"
  },
+ "swiss-valley-ski-lodge": {
+  "kind": "rows",
+  "url": "https://skiswissvalley.com/snow-report/",
+  "start": "(?:Slope|Lift) Access \\| \\d+%",
+  "end": "Trail Access|Slope Comments|Terrain Park Access",
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
  "tenney": {
   "kind": "counts",
   "url": "https://skitenney.com/snow-report/"
@@ -446,6 +531,13 @@
  "terry-peak": {
   "kind": "counts",
   "url": "https://terrypeak.com/snow-report"
+ },
+ "timberline": {
+  "kind": "rows",
+  "url": "https://timberlinelodge.com/conditions/",
+  "start": "\\| Lifts \\| Status \\| Type \\| Operating Hours",
+  "end": "Parking Lots \\| Status|Webcams \\|",
+  "row": "\\|\\s*([^|]+?)\\s*(?:\\|\\s*at [^|]+?\\s*)?\\|\\s*[^|]+?\\s*\\|\\s*[^|]*(?:Chair|Conveyor|Express|Tow|Carpet|Lift|Gondola)[^|]*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
  "tremblant": {
   "ids": [

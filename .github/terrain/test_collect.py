@@ -116,6 +116,31 @@ class Rows(unittest.TestCase):
         collect.get = lambda url: "<b>Runs Open</b> <b>0</b> <b>Lifts Open</b> <b>2</b>"
         self.assertEqual([2, 9], collect.open_lifts({"url": "u", "lifts_total": 9, "pattern": r"Lifts Open\s*(\d+)"})["lifts"])
 
+    def test_no_pass_resorts(self):
+        # The entries in sources.json, on cut-down pages (Dec 2026).
+        import json
+        import os
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        # The shared "Snow Report" template: "Lift Access | 0%" then "Name: | Status" pairs.
+        collect.get = lambda url: ("<h3>Slope Access</h3><p>40%</p><p>Blue Chair:</p><p>Open</p><p>Red Chair:</p>"
+                                   "<p>Closed</p><h3>Trail Access</h3><p>Hill:</p><p>Open</p>")
+        out = collect.rows(src["perfect-north-slopes"])
+        self.assertEqual([1, 2], out["lifts"])
+        self.assertEqual(["Blue Chair"], out["openLifts"])
+        # Timberline: name | words | type | status; Heidi's carries a second cell "at Summit Pass"; the Snowcat isn't a lift.
+        collect.get = lambda url: ("<tr><td>Lifts</td><td>Status</td><td>Type</td><td>Operating Hours</td></tr>"
+                                   "<tr><td>Bruno's</td><td>Open 9-4</td><td>Quad Chair</td><td>Open</td></tr>"
+                                   "<tr><td>Palmer Snowcat</td><td>Waiting for Snow</td><td>Snowcat</td><td>Closed</td></tr>"
+                                   "<tr><td>Heidi's</td><td>at Summit Pass</td><td>Waiting for Snow</td><td>Conveyor</td>"
+                                   "<td>Closed</td></tr><h3>Shuttle & Parking Lots</h3><td>Status</td><td>Main Lot</td><td>Open</td>")
+        out = collect.rows(src["timberline"])
+        self.assertEqual([1, 2], out["lifts"])
+        self.assertEqual(["Bruno's"], out["openLifts"])
+        # Mount Ashland: the uphill route after the chairs is open but isn't a lift.
+        collect.get = lambda url: ("<h2>Lifts</h2><td>Chair Lift</td><td>Status</td><td>Lithia Triple Chair</td><td>Closed</td><td>Comer Triple Chair</td><td>Open</td>"
+                                   "<td>Uphill Access</td><td>Open</td>")
+        self.assertEqual([1, 2], collect.rows(src["mount-ashland"])["lifts"])
+
     def test_more_count_styles(self):
         self.assertEqual(([1, 6], [59, 95]), collect.read_counts("Lifts 1 /6 Trails 59 /95 Groomed 20 /95"))
         self.assertEqual(([0, 4], [0, 53]), collect.read_counts('0" BASE SNOW 0/53 TRAILS 0/4 LIFTS SNOW REPORT'))
