@@ -79,6 +79,28 @@ class Rows(unittest.TestCase):
         self.assertEqual([2, 3], out["lifts"])
         self.assertEqual(["Olympic Express Quad", "Magic Carpet"], out["openLifts"])
 
+    def test_raw_html_and_names_over_two_cells(self):
+        # Le Relais, cut down: the day status is only a class name.
+        page = ('<table class="align-middle lifts-list"><tr><th>Remontées</th></tr>'
+                '<tr><td class="lift-number"><span>A</span></td><td>Tapis bout&rsquo;chou</td>\n'
+                '  <td align="center"><span class="element-status open"></span></td><td><span class="element-status close"></span></td></tr>'
+                '<tr><td class="lift-number"><span>B</span></td><td>Téléski simple</td>'
+                '<td align="center"><span class="element-status close"></span></td></tr></table><table><td>Piste</td></table>')
+        collect.get = lambda url: page
+        out = collect.rows({"url": "u", "raw": True, "start": 'class="align-middle lifts-list"', "end": "</table>",
+                            "row": r'<td>([^<]+)</td>\s*<td[^>]*>\s*<span class="element-status (\w+)', "open": "open"})
+        self.assertEqual([1, 2], out["lifts"])
+        self.assertEqual(["Tapis bout’chou"], out["openLifts"])
+        # Saint-Bruno: "A | Télésiège triple | Ouvert", in French, in two tables.
+        collect.get = lambda url: ("<h3>Remontées</h3><td>A</td><td>Télésiège triple</td><td>Ouvert</td>"
+                                   "<td>1 – Piste 10</td><td>Tapis de remontée</td><td>Fermé</td><h3>Pistes</h3>"
+                                   "<td>12</td><td>La Passe</td><td>Facile</td><td>Fermé</td>"
+                                   "<h3>Remontées</h3><td>D</td><td>Télésiège triple</td><td>Fermé</td><p>Adresse</p>")
+        out = collect.rows({"url": "u", "start": r"\| Remontées \|", "open": "ouverte?|en attente",
+                            "row": r"\|\s*([^|]+?\s*\|\s*(?:Télésiège|Téléski|Tapis)[^|]*?)\s*\|\s*(Ouvert|Fermé|En attente)(?=\s*\|)"})
+        self.assertEqual([1, 3], out["lifts"])
+        self.assertEqual(["A Télésiège triple"], out["openLifts"])
+
     def test_alta(self):
         page = ('x"liftStatus":{"lifts":[{"id":2,"name":"Sunnyside","open":true},{"id":5,"name":"Collins","open":false},'
                 '{"id":7,"name":"Wildcat","open":false}],"x":1} y')
@@ -97,6 +119,50 @@ class Rows(unittest.TestCase):
     def test_more_count_styles(self):
         self.assertEqual(([1, 6], [59, 95]), collect.read_counts("Lifts 1 /6 Trails 59 /95 Groomed 20 /95"))
         self.assertEqual(([0, 4], [0, 53]), collect.read_counts('0" BASE SNOW 0/53 TRAILS 0/4 LIFTS SNOW REPORT'))
+
+
+class Rcr(unittest.TestCase):
+    SET = "if (parent.document.getElementById('{0}')) {{parent.document.getElementById('{0}').innerHTML= {1};}}"
+
+    def test_lift_elements_and_save_date(self):
+        page = "".join(self.SET.format(k, v) for k, v in [
+            ("liftOpenCountHeader", "'2'"),
+            ("snowReportTH_SnowreportLiftsSaveDate", '"APRIL 23, 2026 | 10:05am "'),
+            ("snowReportGoldStatus", '"GOLD CHAIR: OPEN | Closes at 4:00 pm "'),
+            ("snowReportJellyBeanStatus", '"JELLY BEAN SURFACE LIFT: <span style=\'x\'>ON HOLD</span> "'),
+            ("snowReportSilverStatus", '"SILVER CHAIR: CLOSED "'),
+            ("snowReportTubeParkStatus", '"TUBE: OPEN"'),
+            ("snowReportCrossCountryStatus", '"CLOSED"'),
+            ("snowReportFaceTamarackStatus", '"TAMARACK RIDGECLOSED "'),
+            ("snowReportRailParksStatusGroom", '" RAIL:  OPEN "')])
+        collect.get = lambda url: page
+        out = collect.rcr({"url": "u", "page": "p", "tz": -7})
+        self.assertEqual([2, 3], out["lifts"])
+        self.assertEqual(["Gold Chair", "Jelly Bean Surface Lift"], out["openLifts"])
+        self.assertEqual("2026-04-23T17:05:00Z", out["reported"])
+        self.assertEqual("p", out["url"])
+
+    def test_day_count_and_date_only(self):
+        page = (self.SET.format("resortLifts", "'<div class=\"element-label-lift\">Jour<div class=\"v\">3 / 9</div>"
+                                "</div><div class=\"element-label-lift\">Soir<div class=\"v\">0 / 5</div>'")
+                + self.SET.format("lastupdate", 'unescape("2026-11-11 9:38")'))
+        collect.get = lambda url: page
+        self.assertEqual([3, 9], collect.rcr({"url": "u", "tz": -5})["lifts"])
+        self.assertEqual("2026-11-11T14:38:00Z", collect.rcr({"url": "u", "tz": -5})["reported"])
+        now = dt.datetime(2026, 12, 3, 3, tzinfo=dt.timezone.utc)             # Dec 2, 8 pm Mountain
+        dated = lambda d: self.SET.format("snowReportTH_SnowreportLiftsSaveDate", f'"{d}  "')  # noqa: E731
+        self.assertEqual(now, collect.rcr_when(dated("Dec 2, 2026"), -7, now))
+        self.assertEqual(dt.datetime(2026, 12, 1, 23, tzinfo=dt.timezone.utc),
+                         collect.rcr_when(dated("Dec 1, 2026"), -7, now))
+
+
+class BoyneList(unittest.TestCase):
+    def test_icon_names(self):
+        rows = "".join(f'<li> <img src="/images/FaxReport/{n}" alt="" /> Lift {i}</li>' for i, n in enumerate(
+            ["fax-day.gif", "fax-night.gif", "fax-dayNight.gif", "fax-closed.gif", "green-check.png",
+             "Icon-closed.png", "lift-open.png"]))
+        page = f'<h3>Lift Schedule</h3> <div class="runList"> <ul> {rows} </ul>'
+        self.assertEqual([5, 7], collect.boyne_lift_list(page))
 
 
 class Mark(unittest.TestCase):

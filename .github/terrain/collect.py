@@ -176,7 +176,8 @@ def boyne_lift_list(page):
     if not rows or len(rows) > 400:
         return None
     names = [os.path.basename(r).lower() for r in rows]
-    return [sum(1 for n in names if "open" in n and "clos" not in n), len(rows)]
+    # Open icons: "...open..." (Sugarloaf, Pleasant Mountain), "fax-day/-night/-dayNight" (Boyne Mountain), "green-check"
+    return [sum(1 for n in names if re.search(r"open|check|day|night", n) and "clos" not in n), len(rows)]
 
 
 def open_lifts(src):
@@ -204,8 +205,12 @@ def rows(src):
 
     sources.json gives `start` and `end` (patterns around the lift list in the page's text, which reads as
     "name | status | name | status ...") and `row`, a pattern with two groups, the lift's name and its status; a status
-    matching `open` (default "open|on hold|hold") counts as open. Total = the rows found, so no roster count is used."""
-    text = boyne_text(get(src["url"]))
+    matching `open` (default "open|on hold|hold") counts as open. Total = the rows found, so no roster count is used.
+    "raw": true matches the page's HTML instead of its text, for a page that gives a lift's status only as a class name
+    (Le Relais: `<td>Téléski simple</td> <td><span class="element-status close">`). A name the row pattern takes across
+    two cells ("A | Télésiège triple", Saint-Bruno) is joined with a space."""
+    page = get(src["url"])
+    text = page if src.get("raw") else boyne_text(page)
     s = re.search(src["start"], text, re.I)
     if not s:
         raise ValueError("no lift list on the page")
@@ -213,7 +218,8 @@ def rows(src):
     seg = text[s.end(): s.end() + e.start()] if e else text[s.end():]
     if not seg.lstrip().startswith("|"):
         seg = " | " + seg          # the start pattern may have taken the first row's separator
-    found = [(n.strip(), st.strip()) for n, st in re.findall(src["row"], seg, re.I)]
+    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(n)).strip(), st.strip())
+             for n, st in re.findall(src["row"], seg, re.I | re.S)]
     if len(found) < 2 or len(found) > (200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
@@ -256,8 +262,67 @@ def boyne(src):
     return out
 
 
+RCR_SET = re.compile(r"getElementById\('snowReport(\w+?)Status\d*'\)\.innerHTML\s*=\s*\"([^\"]*)\"")
+RCR_NOT_LIFTS = re.compile(r"Face|CrossCountry|Tube|Rail|Nordic|Park", re.I)
+MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+                                       "dec"), 1)}
+
+
+def rcr_when(page, tz, now=None):
+    """The report's own time: "APRIL 23, 2026 | 10:05am" / "Dec 2, 2026" (the lifts' save date) or
+    "2026-11-11 9:38" (last update), local time at UTC+tz, never later than now."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    m = re.search(r"LiftsSaveDate'\)\.innerHTML\s*=\s*\"\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),\s*(\d{4})"
+                  r"(?:\s*\|\s*(\d{1,2}):(\d{2})\s*([ap]m))?", page, re.I)
+    if m:
+        mon, day, year, hh, mm, ap = m.groups()
+        if not hh:
+            # A date only, as Sunday River's: from today it is now, from an earlier day 4 pm that day.
+            day_ = dt.date(int(year), MONTHS[mon.lower()], int(day))
+            if day_ >= (now + dt.timedelta(hours=tz)).date():
+                return now
+            hh, mm, ap = "4", "00", "pm"
+        h = int(hh) % 12 + (12 if ap.lower() == "pm" else 0)
+        local = dt.datetime(int(year), MONTHS[mon.lower()], int(day), h, int(mm))
+    else:
+        m = re.search(r"(?:lastupdate|applicationDate)'\)\.innerHTML\s*=\s*(?:unescape\()?[\"']"
+                      r"(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})", page)
+        if not m:
+            return None
+        local = dt.datetime(*map(int, m.groups()))
+    at = local.replace(tzinfo=dt.timezone(dt.timedelta(hours=tz)))
+    return min(at, now).astimezone(dt.timezone.utc)
+
+
+def rcr(src):
+    """Dec 2026: Resorts of the Canadian Rockies sites (Kicking Horse, Fernie, Kimberley, Nakiska, Mont-Sainte-Anne)
+    fill their snow report from /refresh/refresh.php, which sets each element by script. The western four set one
+    element per lift, snowReport<Lift>Status = "GOLDEN EAGLE EXPRESS: CLOSED" (tube, rail park, cross-country and
+    terrain-face elements left out); Mont-Sainte-Anne sets only "Jour 0 / 9", its day lifts open of all."""
+    page = get(src["url"])
+    found = {}
+    for key, val in RCR_SET.findall(page):
+        name, sep, status = html.unescape(re.sub(r"<[^>]+>", "", val)).partition(":")
+        if not sep or RCR_NOT_LIFTS.search(key):
+            continue
+        found.setdefault(name.strip().title(), status.strip().split("|")[0].strip().lower())
+    out = dict(url=src.get("page") or src["url"])
+    if len(found) >= 2:
+        open_names = [n for n, st in found.items() if st.startswith(("open", "hold", "on hold"))]
+        out.update(lifts=[len(open_names), len(found)], openLifts=open_names)
+    else:
+        m = re.search(r"Jour\s*<div[^>]*>\s*(\d+)\s*/\s*(\d+)", page)
+        if not m:
+            raise ValueError("no lift status in the refresh script")
+        out["lifts"] = [int(m.group(1)), int(m.group(2))]
+    at = rcr_when(page, src.get("tz", -7))
+    if at:
+        out["reported"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return out
+
+
 KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne, "open_lifts": open_lifts,
-         "rows": rows, "alta": alta}
+         "rows": rows, "alta": alta, "rcr": rcr}
 
 
 def local_day(now, lon):
