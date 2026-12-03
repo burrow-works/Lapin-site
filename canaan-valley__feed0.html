@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" name="viewport" content="width=400, initial-scale=1">
+    <!-- responsive meta tag -->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Dyacon Weather Stations</title>
+        <script src="https://code.jquery.com/jquery-3.2.1.js" integrity="sha256-DZAnKJ/6XZ9si04Hgrsxu/8s717jcIzLy3oi35EouyE=" crossorigin="anonymous"></script>
+        <script> var sid = 130042; var globals = {};</script>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/jquery-ui.min.css" type="text/css">
+        <link rel="stylesheet" href="css/jquery-ui.structure.min.css" type="text/css">
+        <link rel="stylesheet" href="css/jquery-ui.theme.min.css" type="text/css">
+    <link rel="stylesheet" href="css/station.css?v=1p43" type="text/css">    <!-- Google Font -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Dosis|Open+Sans|Lato" type="text/css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+                    </ul>
+                </div>
+        </div>
+    </nav>
+
+<!-- Content -->
+<a target="_blank" style = "text-decoration:none;" href="https://dyacon.net/station.php?pid=a65b058e328e6d5703d0de1154279482">
+<div id="content" class="container-sm home">
+  <div style="text-align:left">
+  <h1 id="station">Loading</h1>
+  </div>
+<style>
+  #station {
+  margin-left: 0px !important;
+}
+#forecast, #forecast_hr{
+  padding-left: 0px !important;
+}
+nav, .hideMe, .observations, #customdata {display:none !important;}
+#station {font-size:150%; text-decoration: none;}
+</style>
+  <!-- Dashboard Area -->
+  <div class="row">
+    <!-- Dashboard Data -->
+    <div class="col-sm-6">
+        <!-- Last obs -->
+
+        <div class="observations">
+            <div id=obs_time>Last Observation:</div>
+            <!-- Sunrise / Sunset -->
+            <div id="sun"></div>
+        </div>
+
+        <div id="currentconditions" style="margin-bottom:25px;">
+          <div id="airdata">
+            <!-- Air Temperature Graphic -->
+            <img class="img-fluid" src="img/weather/thermotest.png">
+            <span id="airT">--</span>
+            <sup id="airUnit">&degF</sup>
+
+            <!-- Humidity, Pressure  -->
+            <table id="hpg-table">
+              <tr>
+                <td>Feels Like:</td><td id="like">--</td>
+              </tr>
+              <tr>
+                <td>Humidity:</td><td id="rh">--</td>
+              </tr>
+              <tr>
+              <td>Pressure:</td><td id='bp'>--</td>              </tr>
+              <tr id="dashprecip" class="hidden">
+                <td>Daily Precip:</td><td id="precip">--</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Windrose -->
+          <div id="windgraphic">
+                          <img class="hidden img-fluid" id="runway" src="img/weather/runway_V3.png">
+            <img class="img-fluid" id="windrose" src='img/weather/windring_V3.png'>
+            <img class="img-fluid" id="compass" src='img/weather/compass_V3.png'>
+          </div>
+
+          <!-- Wind data -->
+          <div id="winddirdata">
+            <table class="winddata">
+              <tr><th>Wind</th></tr>
+              <tr><td id="dashwinddir">--</td></tr>
+              <tr><td id="centerspeed">--</td></tr>
+            </table>
+
+            <table class="winddata">
+              <tr><th>Gusting</th></tr>
+              <tr><td id="gust">--</td></tr>
+              <tr><td><br></td></tr>
+              <tr><td><img style="width:100px;" src = 'img/Dyacon-Live-logo-194.png'></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Custom data table: summary or aviation -->
+        <div id="customdata">
+          
+<table id="sumtable" class="table table-bordered table-striped ">
+    <tr>
+        <th>Prior Day Summary</th>
+        <th>High</th>
+        <th>Low</th>
+        <th>Average</th>
+    </tr>
+    <tr>
+        <td>Temperature</td>
+        <td id="Thigh">--</td>
+        <td id="Tlow">--</td>
+        <td id="Tave">--</td>
+    </tr>
+    <tr>
+        <td>Humidity</td>
+        <td id="rhhigh">--</td>
+        <td id="rhlow">--</td>
+        <td id="rhave">--</td>
+    </tr>
+    <tr>
+        <td>Prior Day Precipitation</td>
+        <td id="totpre" colspan="3">--</td>
+    </tr>
+</table>        </div>
+    </div>
+
+    <!-- Right Map/Webcam -->
+    <div class="hideMe">
+        <div id="map" class="img-fluid"></div>
+    </div>
+  </div>
+
+  <!-- Forecast from OpenWeather -->
+  <style>#station {margin-left:16px;margin-bottom:0px !important;}</style>
+</div>
+</a>
+</div>
+
+<!--full image display -->
+<div class="full-image-toggle hidden"><img id="full-image" /></div>
+<span class="full-image-toggle close-img pointer hidden">&times;</span>
+<div class="overlay full-image-toggle hidden"></div>
+
+<!-- Load Global Variables to JS-->
+<script>
+    globals = {}
+    globals.dashtype = "basic";
+    globals.runwayDeg = "-99";
+    globals.lat = 39.006000518799;
+    globals.long = -79.421997070312;
+    globals.units = {
+        TZ: "America/Detroit",
+        TZnum: "-05:00",
+        T: "F",
+        P: "inHg",
+        W: "mph",
+        R: "in",
+        slp: 1    };
+    globals.lastobs = -99;
+    globals.name_location = "CabinMtn1-Bald Knob WV";
+</script>
+
+<!-- Load Javascript -->
+<script src="https://www.gstatic.com/charts/loader.js"></script> <!-- Google Charts -->
+<script src="js/dash.js?v=1p43"></script> <!-- Dashboard -->
+<script src="js/chartfuncs.js?v=1p43"></script> <!-- Chart helper functions -->
+<script src="js/charts.js?v=1p43"></script> <!-- Chart plotting -->
+<script src="js/station.js?v=1p43"></script> <!-- Station Metadata -->

@@ -1,0 +1,74 @@
+/* Showdown Montana trail status and grooming report for the website.
+   Squarespace loads this file with a Code block containing:
+     <div id="sdts"></div>
+     <script src="https://showdown-task.web.app/trail-status.js"></script>
+   Data: Firestore trailstatus/current (written from Admin > Snow > Trail status in Showdown HQ). */
+(function () {
+  var CSS = ".sdts{--navy:#041e42;--line:rgba(4,30,66,.12);--muted:#5b6b82;--yes:#1f8f3a;--yesbg:#e3f4e7;--groom:#1d5fc9;--groombg:#e4edfb;box-sizing:border-box;max-width:1200px;margin:0 auto;color:var(--navy);font-family:inherit;line-height:1.4;text-align:left}\n.sdts *{box-sizing:border-box}\n.sdts-loading{padding:40px 0;text-align:center;color:var(--muted)}\n.sdts-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-bottom:18px;border-bottom:2px solid var(--navy)}\n.sdts-title{margin:0;font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.01em;text-transform:uppercase;color:var(--navy)}\n.sdts-meta{text-align:right;font-size:14px;color:var(--muted)}\n.sdts-meta strong{display:block;font-size:17px;color:var(--navy)}\n.sdts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:28px}\n.sdts-area h3{margin:0 0 4px;font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.05;text-transform:uppercase;color:var(--navy)}\n.sdts-sub{font-size:14px;color:var(--muted);margin-bottom:12px}\n.sdts table{width:100%;border-collapse:collapse;font-size:15px}\n.sdts th{padding:8px 4px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:left;color:var(--muted);border-bottom:1px solid var(--line)}\n.sdts th+th,.sdts td+td{text-align:center;width:84px}\n.sdts td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:middle}\n.sdts-run{display:flex;align-items:center;gap:9px}\n.sdts-lv{flex:none;display:inline-block;width:13px;height:13px}\n.sdts-lv.g{border-radius:50%;background:#1f9a3c}\n.sdts-lv.b{background:#1d5fc9}\n.sdts-lv.k{width:11px;height:11px;margin:0 1px;background:#000;transform:rotate(45deg)}\n.sdts-tag{display:inline-block;min-width:48px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}\n.sdts-tag.no{color:var(--muted);font-weight:500}\n.sdts-tag.open{background:var(--yesbg);color:var(--yes)}\n.sdts-tag.groomed{background:var(--groombg);color:var(--groom)}\n.sdts-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}\n.sdts-key span{display:inline-flex;align-items:center;gap:7px}\n.sdts-lifts{margin-top:28px}\n.sdts-lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}\n.sdts-lift{padding:14px 16px;border:1px solid var(--line);border-radius:12px}\n.sdts-ltop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;font-weight:700}\n.sdts-ldet{margin-top:8px;font-size:13px;color:var(--muted)}\n.sdts-ldet b{color:var(--navy);font-weight:600}\n@media (max-width:980px){.sdts-grid,.sdts-lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media (max-width:640px){.sdts-grid{grid-template-columns:1fr}.sdts-lgrid{grid-template-columns:1fr;gap:8px}.sdts-lift{padding:12px}.sdts-meta{text-align:left}.sdts th+th,.sdts td+td{width:72px}}\n";
+  var URL = 'https://firestore.googleapis.com/v1/projects/showdown-task/databases/(default)/documents/trailstatus/current?key=AIzaSyCD6TSjPNneD0iGt99aBdjirOHh0OAStdA';
+  var TZ = 'America/Denver';
+  var me = document.currentScript;
+  var root = document.getElementById('sdts');
+  if (!root) { root = document.createElement('div'); root.id = 'sdts'; if (me && me.parentNode) me.parentNode.insertBefore(root, me); else document.body.appendChild(root); }
+  if (root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+  root.className = 'sdts'; root.setAttribute('aria-live', 'polite');
+  if (!root.firstChild) root.innerHTML = '<div class="sdts-loading">Loading trail status\u2026</div>';
+  if (!document.getElementById('sdts-style')) { var st = document.createElement('style'); st.id = 'sdts-style'; st.textContent = CSS; document.head.appendChild(st); }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function val(v) {
+    if (!v) return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if ('nullValue' in v) return null;
+    if ('timestampValue' in v) return Date.parse(v.timestampValue);
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(val);
+    if ('mapValue' in v) return fields(v.mapValue.fields || {});
+    return null;
+  }
+  function fields(f) { var o = {}; for (var k in f) o[k] = val(f[k]); return o; }
+  var LV = { g: 'Green circle', b: 'Blue square', k: 'Black diamond' };
+
+  function render(r) {
+    var h = [], areas = r.areas || [], lifts = r.lifts || [];
+    var when = r.at ? new Date(r.at).toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + new Date(r.at).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) : '';
+    h.push('<div class="sdts-head"><h2 class="sdts-title">Trail Status</h2><div class="sdts-meta"><strong>' + esc((lifts.length ? (r.liftsOpen || 0) + ' of ' + lifts.length + ' lifts \u00b7 ' : '') + (r.openCount || 0) + ' of ' + (r.total || 0) + ' trails open \u00b7 ' + (r.groomedCount || 0) + ' groomed') + '</strong>' + (when ? 'Last updated ' + esc(when) : '') + '</div></div>');
+    if (lifts.length) {
+      h.push('<div class="sdts-lifts sdts-area"><h3>Lifts</h3><div class="sdts-sub">' + (r.liftsOpen || 0) + ' of ' + lifts.length + ' open</div><div class="sdts-lgrid">');
+      lifts.forEach(function (l) {
+        h.push('<div class="sdts-lift"><div class="sdts-ltop"><span>' + esc(l.name) + '</span><span class="sdts-tag ' + (l.open ? 'open">Open' : 'no">Closed') + '</span></div>' +
+          '<div class="sdts-ldet"><b>' + esc(l.vertical) + '</b> vertical \u00b7 <b>' + esc(l.travel) + '</b> ride<br><b>' + esc(l.length) + '</b> long \u00b7 closes <b>' + esc(l.close) + '</b></div></div>');
+      });
+      h.push('</div></div>');
+    }
+    h.push('<div class="sdts-grid">');
+    areas.forEach(function (a) {
+      var runs = a.runs || [], open = runs.filter(function (x) { return x.open; }).length;
+      h.push('<div class="sdts-area"><h3>' + esc(a.name) + '</h3><div class="sdts-sub">' + open + ' of ' + runs.length + ' open</div><table><thead><tr><th scope="col">Trail</th><th scope="col">Open</th><th scope="col">Groomed</th></tr></thead><tbody>');
+      runs.forEach(function (x) {
+        h.push('<tr><td><span class="sdts-run"><span class="sdts-lv ' + esc(x.level) + '" role="img" aria-label="' + esc(LV[x.level] || '') + '"></span>' + esc(x.name) + '</span></td>' +
+          '<td><span class="sdts-tag ' + (x.open ? 'open">Yes' : 'no">No') + '</span></td>' +
+          '<td><span class="sdts-tag ' + (x.groomed ? 'groomed">Yes' : 'no">No') + '</span></td></tr>');
+      });
+      h.push('</tbody></table></div>');
+    });
+    h.push('</div><div class="sdts-key"><span><i class="sdts-lv g"></i>Easier</span><span><i class="sdts-lv b"></i>More difficult</span><span><i class="sdts-lv k"></i>Most difficult</span></div>');
+    root.innerHTML = h.join('');
+  }
+
+  function load() {
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 8000);
+    fetch(URL, { cache: 'no-store', signal: c ? c.signal : undefined }).then(function (res) { clearTimeout(t); if (!res.ok) throw new Error(res.status); return res.json(); }).then(function (d) {
+      var r = fields(d.fields || {});
+      if (!r.areas || !r.areas.length) throw new Error('empty');
+      render(r);
+    }).catch(function () {
+      if (!root.querySelector('.sdts-head')) root.innerHTML = '<div class="sdts-loading">Trail status couldn\u2019t load right now. Please refresh the page in a minute.</div>';
+    });
+  }
+  load();
+  setInterval(load, 5 * 60000);
+})();

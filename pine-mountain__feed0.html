@@ -1,0 +1,47 @@
+/**
+ * ADAwidget loader. Embedded on customer sites as:
+ *
+ *   <script>var __config = { key: 'CLIENT_TOKEN' };</script>
+ *   <script src="https://<host>/globaljs.js"></script>
+ *
+ * The API host comes from this script's own src, so embeds follow DNS when
+ * the app moves.
+ */
+
+// No 'use strict': the bundle runs through a direct eval() and assigns
+// implicit globals, so strict mode breaks the widget on every customer site.
+(function () {
+    if (typeof __config === 'undefined' || !__config || !__config.key) {
+        return;
+    }
+
+    var FALLBACK_ORIGIN = 'https://adawidget.zambezimarketing.com';
+
+    function apiBase() {
+        var el = document.currentScript;
+
+        if (!el) {
+            var scripts = document.getElementsByTagName('script');
+            for (var i = scripts.length - 1; i >= 0; i--) {
+                if (scripts[i].src && scripts[i].src.indexOf('globaljs.js') !== -1) {
+                    el = scripts[i];
+                    break;
+                }
+            }
+        }
+
+        return el && el.src ? el.src.replace(/\/globaljs\.js(\?.*)?$/, '') : FALLBACK_ORIGIN;
+    }
+
+    var xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function () {
+        if (this.readyState === 4 && this.status === 200) {
+            eval(xhttp.responseText);
+        }
+    };
+
+    xhttp.open('POST', apiBase() + '/api/checkUser', true);
+    xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    xhttp.send('key=' + encodeURIComponent(__config.key));
+})();

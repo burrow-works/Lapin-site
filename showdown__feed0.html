@@ -1,0 +1,194 @@
+/* Showdown Montana live snow report for the website.
+   Squarespace loads this file with a Code block containing:
+     <div id="sdsr"></div>
+     <script src="https://showdown-task.web.app/snow-report.js"></script>
+   Data: Firestore snowreport/current (written from Admin > Snow in Showdown HQ). Weather: National Weather Service.
+   The snowfall history dashboard at the bottom comes from snow-history.js and snow-stats.js. */
+(function () {
+  var CSS = ".sdsr{--navy:#041e42;--ink:#041e42;--line:rgba(4,30,66,.12);--muted:#5b6b82;--soft:#f3f5f8;--yes:#1f8f3a;--yesbg:#e3f4e7;box-sizing:border-box;max-width:1100px;margin:0 auto;padding:0;background:#fff;color:var(--ink);font-family:inherit;line-height:1.45;text-align:left}\n.sdsr *{box-sizing:border-box}\n.sdsr p{margin:0}\n.sdsr-loading{padding:40px 0;text-align:center;color:var(--muted)}\n.sdsr-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:18px;border-bottom:2px solid var(--navy)}\n.sdsr-title{margin:0;font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.01em;text-transform:uppercase;color:var(--navy)}\n.sdsr-date{font-size:clamp(18px,2.4vw,22px);font-weight:700;margin-top:10px}\n.sdsr-meta{text-align:right;font-size:14px;color:var(--muted)}\n.sdsr-upd{margin-top:8px}\n.sdsr-pill{display:inline-block;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--yesbg);color:var(--yes)}\n.sdsr-pill.is-closed{background:#eef1f5;color:var(--muted)}\n.sdsr-stale{margin-top:18px;padding:12px 16px;border-left:4px solid #ffb500;background:#fff8e6;font-size:15px}\n.sdsr-label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}\n.sdsr-h{margin:0 0 14px;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.1;text-transform:uppercase;color:var(--navy)}\n.sdsr-new{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:28px}\n.sdsr-tile{padding-top:12px;border-top:1px solid var(--line)}\n.sdsr-tile.is-main{border-top:3px solid var(--navy);padding-top:10px}\n.sdsr-big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:8px}\n.sdsr-depth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:24px}\n.sdsr-depth>div{padding-top:12px;border-top:1px solid var(--line)}\n.sdsr-mid{font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1;margin-top:8px}\n.sdsr-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin-top:44px}\n.sdsr-now{display:flex;align-items:center;gap:16px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}\n.sdsr-temp{font-size:clamp(44px,5vw,58px);font-weight:800;line-height:1}\n.sdsr-nowtxt{font-size:15px;color:var(--muted)}\n.sdsr-nowtxt strong{display:block;font-size:17px;color:var(--ink)}\n.sdsr-fname{font-size:15px;font-weight:700;margin-bottom:4px}\n.sdsr-ftext{font-size:16px}\n.sdsr-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}\n.sdsr-per{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}\n.sdsr-per strong{display:block;font-size:13px;color:var(--ink)}\n.sdsr-per b{display:block;font-size:20px;color:var(--ink);margin:2px 0}\n.sdsr-meter+.sdsr-meter{margin-top:18px}\n.sdsr-meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}\n.sdsr-meter-val{font-size:26px;font-weight:800}\n.sdsr-meter-val span{font-size:15px;font-weight:500;color:var(--muted)}\n.sdsr-bar{height:8px;border-radius:4px;background:#e6eaf0;margin-top:8px;overflow:hidden}\n.sdsr-bar i{display:block;height:100%;border-radius:4px;background:var(--navy)}\n.sdsr-surf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}\n.sdsr-surf>div{padding:12px 14px;border:1px solid var(--line);border-radius:10px}\n.sdsr-surf strong{display:block;font-size:18px;margin-top:4px}\n.sdsr-happen{margin-top:44px}\n.sdsr-happen p{font-size:17px}\n.sdsr-happen p+p{margin-top:12px}\n.sdsr-happen a{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-word}\n.sdsr-list{list-style:none;margin:0;padding:0}\n.sdsr-list li{padding:10px 0;font-size:16px;border-top:1px solid var(--line)}\n.sdsr-list li:first-child{border-top:0;padding-top:0}\n.sdsr-list b{margin-right:6px}\n.sdsr-links{margin-top:44px}\n.sdsr-links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n.sdsr-links a{display:block;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.04em;text-decoration:none}\n.sdsr-links a:hover,.sdsr-links a:focus-visible{border-color:var(--navy)}\n.sdsr-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}\n.sdsr-closer{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:.02em;text-transform:uppercase}\n.sdsr-credit{font-size:12px;color:var(--muted)}\n@media (max-width:760px){.sdsr-new{grid-template-columns:repeat(2,minmax(0,1fr))}.sdsr-cols{grid-template-columns:1fr}.sdsr-meta{text-align:left}}\n@media (max-width:420px){.sdsr-links ul{grid-template-columns:1fr}.sdsr-depth{gap:12px}.sdsr-periods{gap:6px}.sdsr-per{padding:8px}.sdsr-surf{grid-template-columns:1fr}}\n";
+  var REPORT_URL = 'https://firestore.googleapis.com/v1/projects/showdown-task/databases/(default)/documents/snowreport/current?key=AIzaSyCD6TSjPNneD0iGt99aBdjirOHh0OAStdA';
+  var NWS_POINT = 'https://api.weather.gov/points/46.8365,-110.7164';
+  var NWS_STATION = 'https://api.weather.gov/stations/PHYM8/observations/latest';
+  var TZ = 'America/Denver';
+  var LINKS = [
+    ['VISIT NATIONAL WEATHER SERVICE 7 DAY FORECAST', 'https://forecast.weather.gov/MapClick.php?lat=46.83647526765&lon=-110.71643829345703&site=tfx&smap=1&marine=0&unit=0&lg=en'],
+    ['VIEW ALL UPCOMING EVENTS', 'https://www.showdownmontana.com/events'],
+    ['VIEW GROOMING REPORT + TRAIL STATUS', 'https://www.showdownmontana.com/grooming-report-trail-status'],
+    ['VIEW MOUNTAIN CAMS', 'https://www.showdownmontana.com/mountain-cams']
+  ];
+  var me = document.currentScript;
+  var root = document.getElementById('sdsr');
+  if (!root) { root = document.createElement('div'); root.id = 'sdsr'; if (me && me.parentNode) me.parentNode.insertBefore(root, me); else document.body.appendChild(root); }
+  if (root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+  root.className = 'sdsr'; root.setAttribute('aria-live', 'polite');
+  var BASE = me && me.src ? me.src.replace(/[^\/?#]*([?#].*)?$/, '') : 'https://showdown-task.web.app/';
+  var reportEl = document.createElement('div'), statsEl = document.createElement('div');
+  root.innerHTML = '';
+  root.appendChild(reportEl); root.appendChild(statsEl);
+  reportEl.innerHTML = '<h1 class="sdsr-title">Snow Report</h1><div class="sdsr-loading">Loading today\u2019s snow report\u2026</div>';
+  if (!document.getElementById('sdsr-style')) { var st = document.createElement('style'); st.id = 'sdsr-style'; st.textContent = CSS; document.head.appendChild(st); }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function val(v) {
+    if (!v) return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if ('nullValue' in v) return null;
+    if ('timestampValue' in v) return Date.parse(v.timestampValue);
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(val);
+    if ('mapValue' in v) return fields(v.mapValue.fields || {});
+    return null;
+  }
+  function fields(f) { var o = {}; for (var k in f) o[k] = val(f[k]); return o; }
+  function json(u, accept) {
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 8000);
+    return fetch(u, { cache: 'no-store', headers: accept ? { Accept: accept } : {}, signal: c ? c.signal : undefined }).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function todayMT() { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  // Season calendar (2026-27). The "Open today" pill follows this, not the report form.
+  // Open: Dec 11-13; Dec 18 - Jan 3 except Dec 25; then Jan 6 - Apr 4 every Wednesday
+  // through Sunday, plus Martin Luther King Jr. Day and Presidents' Day. Any date
+  // outside these shows "Closed today". Update for next season.
+  var SEASON = { start: '2026-12-11', end: '2027-04-04',
+    open: [['2026-12-11', '2026-12-13'], ['2026-12-18', '2027-01-03']],
+    weekly: ['2027-01-06', '2027-04-04'],
+    extra: ['2027-01-18', '2027-02-15'],
+    shut: ['2026-12-25'] };
+  function openOn(k) {
+    if (!k || k < SEASON.start || k > SEASON.end || SEASON.shut.indexOf(k) >= 0) return false;
+    if (SEASON.extra.indexOf(k) >= 0) return true;
+    for (var i = 0; i < SEASON.open.length; i++) if (k >= SEASON.open[i][0] && k <= SEASON.open[i][1]) return true;
+    if (k >= SEASON.weekly[0] && k <= SEASON.weekly[1]) { var d = new Date(k + 'T12:00:00Z').getUTCDay(); return d === 0 || d >= 3; }
+    return false;
+  }
+  function longDate(k) { return new Date(k + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+  function inch(v) { var s = String(v == null ? '' : v).trim(); return s ? esc(s) + '″' : '—'; }
+  // [words](https://...) or a bare web address in the report text becomes a link.
+  function linked(s) {
+    var str = String(s == null ? '' : s), out = '', i = 0, m;
+    var re = /\[([^\]\n]+)\]\(\s*((?:https?:\/\/|www\.)[^\s)]+)\s*\)|((?:https?:\/\/|www\.)[^\s<>]*[^\s<>.,;:!?)\]'"\u2019\u201d])/gi;
+    while ((m = re.exec(str))) {
+      out += esc(str.slice(i, m.index));
+      var raw = m[2] || m[3], href = /^www\./i.test(raw) ? 'https://' + raw : raw;
+      out += '<a href="' + esc(href) + '"' + (/^https:\/\/www\.showdownmontana\.com/i.test(href) ? '' : ' target="_blank" rel="noopener"') + '>' + esc(m[1] || raw) + '</a>';
+      i = re.lastIndex;
+    }
+    return out + esc(str.slice(i));
+  }
+  function lines(s) { return String(s || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function pct(a, b) { a = parseFloat(a); b = parseFloat(b); return b > 0 && a >= 0 ? Math.min(100, Math.round(a / b * 100)) : 0; }
+  function compass(d) { return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round((((d % 360) + 360) % 360) / 45) % 8]; }
+  function mph(q) { return Math.round(/m_s-1/.test(q.unitCode || '') ? q.value * 2.23694 : q.value * 0.621371); }
+
+  function loadWeather() {
+    var wx = {};
+    var fc = json(NWS_POINT, 'application/geo+json').then(function (p) {
+      return Promise.all([json(p.properties.forecast, 'application/geo+json'), json(p.properties.forecastHourly, 'application/geo+json').catch(function () { return null; })]);
+    }).then(function (r) {
+      wx.periods = r[0].properties.periods || [];
+      if (r[1] && r[1].properties.periods[0]) wx.hourly = r[1].properties.periods[0];
+    }).catch(function () {});
+    var ob = json(NWS_STATION, 'application/geo+json').then(function (o) {
+      o = o.properties; var at = Date.parse(o.timestamp);
+      if (!at || Date.now() - at > 3 * 3600000) return;
+      var obs = { at: at };
+      if (o.temperature && o.temperature.value != null) obs.temp = Math.round(o.temperature.value * 9 / 5 + 32);
+      if (o.textDescription) obs.cond = o.textDescription;
+      if (o.windSpeed && o.windSpeed.value != null) {
+        obs.wind = 'Wind ' + (o.windDirection && o.windDirection.value != null ? compass(o.windDirection.value) + ' ' : '') + mph(o.windSpeed) + ' mph';
+        if (o.windGust && o.windGust.value != null) obs.wind += ', gusts ' + mph(o.windGust);
+      }
+      if (obs.temp != null) wx.obs = obs;
+    }).catch(function () {});
+    return Promise.all([fc, ob]).then(function () { return wx; });
+  }
+
+  function render(r, wx) {
+    var h = [], today = todayMT(), open = openOn(today) && !(r.date === today && r.open === false);
+    var upd = r.at ? new Date(r.at).toLocaleString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }).replace(/, (\d+:\d+)/, ' at $1') : '';
+    h.push('<div class="sdsr-head"><div><h1 class="sdsr-title">Snow Report</h1><div class="sdsr-date">' + esc(longDate(r.date)) + '</div></div>');
+    h.push('<div class="sdsr-meta"><span class="sdsr-pill' + (open ? '' : ' is-closed') + '">' + (open ? 'Open today' : 'Closed today') + '</span>' + (upd ? '<div class="sdsr-upd">Updated ' + esc(upd) + ' Mountain Time</div>' : '') + '</div></div>');
+    if (r.date && r.date < today) h.push('<div class="sdsr-stale">Today’s report is on its way. This is the latest one, from ' + esc(longDate(r.date)) + '.</div>');
+
+    h.push('<div class="sdsr-new">');
+    [['overnight', 'Overnight'], ['last24', 'Last 24 hours'], ['last7', 'Last 7 days'], ['storm', 'Storm total']].forEach(function (x, i) {
+      h.push('<div class="sdsr-tile' + (i === 0 ? ' is-main' : '') + '"><div class="sdsr-label">' + x[1] + '</div><div class="sdsr-big">' + inch(r[x[0]]) + '</div></div>');
+    });
+    h.push('</div><div class="sdsr-depth">');
+    [['summit', 'Summit depth'], ['base', 'Base depth'], ['ytd', 'Season total']].forEach(function (x) {
+      h.push('<div><div class="sdsr-label">' + x[1] + '</div><div class="sdsr-mid">' + inch(r[x[0]]) + '</div></div>');
+    });
+    h.push('</div><div class="sdsr-cols">');
+
+    var per = (wx && wx.periods) || [], p0 = per[0];
+    h.push('<div class="sdsr-card"><h3 class="sdsr-h">Weather</h3>');
+    var now = wx && wx.obs;
+    if (now) h.push('<div class="sdsr-now"><div class="sdsr-temp">' + now.temp + '°</div><div class="sdsr-nowtxt"><strong>At the summit now</strong>' + esc([now.cond, now.wind].filter(Boolean).join(' · ') || 'Porphyry Peak, 8,232 ft') + '</div></div>');
+    else if (wx && wx.hourly) h.push('<div class="sdsr-now"><div class="sdsr-temp">' + esc(wx.hourly.temperature) + '°</div><div class="sdsr-nowtxt"><strong>On the mountain now</strong>' + esc([wx.hourly.shortForecast, wx.hourly.windSpeed ? 'Wind ' + wx.hourly.windDirection + ' ' + wx.hourly.windSpeed : ''].filter(Boolean).join(' · ')) + '</div></div>');
+    if (r.forecastCustom) h.push('<div class="sdsr-fname">Today’s forecast</div><p class="sdsr-ftext">' + esc(r.forecastCustom) + '</p>');
+    else if (p0) h.push('<div class="sdsr-fname">' + esc(p0.name) + '</div><p class="sdsr-ftext">' + esc(p0.detailedForecast || p0.shortForecast) + '</p>');
+    else if (r.forecastAuto) h.push('<div class="sdsr-fname">' + esc(r.forecastName || 'Today’s forecast') + '</div><p class="sdsr-ftext">' + esc(r.forecastAuto) + '</p>');
+    if (per.length > 1) {
+      h.push('<div class="sdsr-periods">');
+      per.slice(1, 4).forEach(function (p) { h.push('<div class="sdsr-per"><strong>' + esc(p.name) + '</strong><b>' + esc(p.temperature) + '°</b>' + esc(p.shortForecast) + '</div>'); });
+      h.push('</div>');
+    }
+    h.push('</div>');
+
+    h.push('<div class="sdsr-card"><h3 class="sdsr-h">On the mountain</h3>');
+    [['trails', 'Trails open'], ['lifts', 'Lifts open']].forEach(function (x) {
+      var o = r[x[0] + 'Open'], t = r[x[0] + 'Total'];
+      if (o === '' || o == null) return;
+      h.push('<div class="sdsr-meter"><div class="sdsr-meter-top"><span class="sdsr-label">' + x[1] + '</span><span class="sdsr-meter-val">' + esc(o) + (t ? ' <span>of ' + esc(t) + '</span>' : '') + '</span></div><div class="sdsr-bar"><i style="width:' + pct(o, t) + '%"></i></div></div>');
+    });
+    if (r.primary || r.secondary) {
+      h.push('<div class="sdsr-surf">');
+      if (r.primary) h.push('<div><div class="sdsr-label">Primary surface</div><strong>' + esc(r.primary) + '</strong></div>');
+      if (r.secondary) h.push('<div><div class="sdsr-label">Secondary surface</div><strong>' + esc(r.secondary) + '</strong></div>');
+      h.push('</div>');
+    }
+    h.push('</div></div>');
+
+    var hp = lines(r.happening);
+    if (hp.length) h.push('<div class="sdsr-card sdsr-happen"><h3 class="sdsr-h">What’s happening</h3>' + hp.map(function (x) { return '<p>' + linked(x) + '</p>'; }).join('') + '</div>');
+
+    var sc = lines(r.schedule), ev = lines(r.events);
+    if (sc.length || ev.length) {
+      h.push('<div class="sdsr-cols">');
+      if (sc.length) h.push('<div class="sdsr-card"><h3 class="sdsr-h">Operating schedule</h3><ul class="sdsr-list">' + sc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>');
+      if (ev.length) h.push('<div class="sdsr-card"><h3 class="sdsr-h">Special events</h3><ul class="sdsr-list">' + ev.map(function (x) {
+        var i = x.indexOf(':');
+        return i > 0 && i < 28 ? '<li><b>' + esc(x.slice(0, i)) + '</b>' + esc(x.slice(i + 1).trim()) + '</li>' : '<li>' + esc(x) + '</li>';
+      }).join('') + '</ul></div>');
+      h.push('</div>');
+    }
+
+    h.push('<div class="sdsr-card sdsr-links"><h3 class="sdsr-h">Helpful links</h3><ul>' + LINKS.map(function (l) { return '<li><a href="' + esc(l[1]) + '"' + (/^https:\/\/www\.showdownmontana\.com/.test(l[1]) ? '' : ' target="_blank" rel="noopener"') + '>' + esc(l[0]) + '</a></li>'; }).join('') + '</ul></div>');
+
+    h.push('<div class="sdsr-foot"><div class="sdsr-closer">' + esc(r.closer || 'Ski you on the slopes') + '</div><div class="sdsr-credit">Weather from the National Weather Service and the Porphyry Peak summit station.</div></div>');
+    reportEl.innerHTML = h.join('');
+  }
+
+  var lastReport = null, lastWx = null;
+  function load() {
+    json(REPORT_URL).then(function (d) {
+      var r = fields(d.fields || {});
+      if (!r.date) throw new Error('empty');
+      lastReport = r;
+      render(r, lastWx);
+      return loadWeather().then(function (wx) { lastWx = wx; render(lastReport, wx); });
+    }).catch(function () {
+      if (lastReport) { render(lastReport, lastWx); return; }
+      if (!reportEl.querySelector('.sdsr-head')) reportEl.innerHTML = '<h1 class="sdsr-title">Snow Report</h1><div class="sdsr-loading">The snow report couldn’t load right now. Please refresh the page in a minute.</div>';
+    });
+  }
+  load();
+  setInterval(load, 10 * 60000);
+
+  // Snowfall history dashboard (snow-stats.js), shown below the report.
+  function addScript(src, done) { var sc = document.createElement('script'); sc.src = BASE + src; sc.async = true; sc.onload = done; document.head.appendChild(sc); }
+  addScript('snow-history.js', function () { addScript('snow-stats.js', function () { if (window.SDMT_SNOW_STATS) window.SDMT_SNOW_STATS(statsEl); }); });
+})();
