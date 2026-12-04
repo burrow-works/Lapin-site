@@ -1,6 +1,6 @@
 # Lapin privacy policy
 
-Last updated 25 November 2026.
+Last updated 4 December 2026.
 
 Lapin: Ski Pass & Resort Log ("Lapin") is made by Burrow Works LLC. Lapin keeps your ski days on your phone.
 No account is needed and there are no ads. Burrow Works does not sell your data and does not share it for anyone else's
@@ -19,8 +19,8 @@ purposes. What the app collects and sends is described below; if that changes, t
 - Trail maps of the resorts whose maps, pages or days you've opened, or saved over Wi-Fi.
 - 3D views of the resorts whose 3D view or replay you've opened (a picture and the grid that places a track on it).
 - Map backgrounds of the resorts whose maps you've opened, or saved over Wi-Fi (terrain, woods, roads, place names).
-- With Lapin+, the finer terrain of the mountains you've turned in Live 3D.
-- Whether you have Lapin+: the last answer from Google Play (see Lapin+ below).
+- With Burrow+, the finer terrain of the mountains you've turned in Live 3D.
+- Whether you have Burrow+: the last answer from Google Play (see Burrow+ below).
 
 All of this is deleted when you uninstall the app or clear its storage.
 
@@ -63,7 +63,7 @@ carries only what's listed. As with any internet request, the service also sees 
 - **Your phone's address lookup**: the town or ZIP code you type for your home location. Android's built-in geocoder
   sends it to Google to find it on the map.
 - **Google Play** (through the Play Store app on your phone): with the version from Google Play, the app asks Play
-  whether your Google account has Lapin+ and what it costs where you are. See Lapin+ below.
+  whether your Google account has Burrow+ and what it costs where you are. See Burrow+ below.
 - **Burrow Works** (api.burrowworks.app), only if you sign in to a Burrow Works account: see the account section
   below. Nothing is sent to it while you're signed out.
 - **GitHub** (raw.githubusercontent.com): the list of resorts and pass rules, and the list of resort events and opening days, at most
@@ -74,7 +74,7 @@ carries only what's listed. As with any internet request, the service also sees 
   resorts chosen can show which passes you hold and roughly where you ski. Also the map background of a resort
   (its woods, roads, car parks and place names): see Amazon below.
 - **Amazon Web Services** (elevation-tiles-prod.s3.amazonaws.com): terrain tiles for the area around a resort, for
-  the shaded relief under its trail map and, with Lapin+, the mountain in Live 3D. They're requested the first time you
+  the shaded relief under its trail map and, with Burrow+, the mountain in Live 3D. They're requested the first time you
   open a map or Live 3D of that resort, then kept on the phone. With map backgrounds on (Settings → Map backgrounds), the app also saves them, together with the GitHub
   file above, for the resorts on your passes within 200 miles of home, over Wi-Fi only. The requests carry only which
   map tiles or which resort; the resorts chosen can show which passes you hold and roughly where you ski. Your own
@@ -83,31 +83,32 @@ carries only what's listed. As with any internet request, the service also sees 
 Buttons such as Website, Snow report, Niehues painting, an event and Directions open your browser or maps app. Those apps and sites have their own
 privacy policies.
 
-## Lapin+ and Google Play
+## Burrow+ and Google Play
 
-Lapin is free. Lapin+ is an optional subscription that adds features. It is sold and billed by Google Play:
+Lapin is free. Burrow+ is an optional subscription that adds features, in Lapin and in Puffly. Each app sells it
+through Google Play:
 
 - You subscribe, pay, change plan and cancel in Google Play. Your payment details go to Google, never to Burrow Works.
-- Google Play tells the app on your phone whether your Google account has Lapin+, and the app keeps that answer on
+- Google Play tells the app on your phone whether your Google account has Burrow+, and the app keeps that answer on
   your phone. It isn't part of an export or of Android's backup, so a new phone asks Google Play again.
 - Burrow Works can see the sales reports Google Play gives every developer: for example, how many people subscribed,
   in which countries, and the order details Google shares with developers. It doesn't receive your ski days, tracks,
   location or anything else in the app.
 - Google handles the purchase under its own privacy policy and the Google Play terms.
 
-Lapin+ never deletes anything. If it ends, what you made with it (planned days, prices you typed) stays on your phone
+Burrow+ never deletes anything. If it ends, what you made with it (planned days, prices you typed) stays on your phone
 and comes back if you subscribe again.
 
 ## The Burrow Works account (optional)
 
 Burrow Works makes Lapin and Puffly. If you sign in with Google to a Burrow Works account (Settings → Burrow Works
-account), one subscription unlocks both apps: Lapin+ in Lapin and Puffly+ in Puffly. Nothing else in Lapin needs an
+account), your Burrow+ subscription works in both apps, whichever one you bought it in. Nothing else in Lapin needs an
 account, and without one everything works as described above.
 
 - **What is sent when you sign in:** the sign-in token Google gives the app, so our server (api.burrowworks.app) can
   check it with Google. The server keeps Google's number for your account (a user ID), not your email address or
   name. The app shows your email address from your phone's own Google sign-in; it isn't sent.
-- **What is sent while you're signed in:** the Google Play purchase token of your Lapin+ subscription, if you have
+- **What is sent while you're signed in:** the Google Play purchase token of your Burrow+ subscription, if you have
   one, and which app is asking. The server asks Google Play about that token and keeps what Google says: which
   product, whether it is active or renewing, when it runs out, and whether it was refunded. Google Play also tells the
   server when a subscription renews, is cancelled or is refunded. The server answers the app with a record it signs,
