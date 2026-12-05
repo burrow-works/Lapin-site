@@ -14,6 +14,7 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 2 | 141 | 0 | 141 | 121 |
 | + batch 3 | 143 | 17 | 160 | 138 |
 | + batch 4 | 143 | 43 | 186 | 149 |
+| + batch 5 | 143 | 81 | 224 | 166 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -96,6 +97,18 @@ Katschberg 11/16, Bad Kleinkirchheim 7/23, Gerlitzen 18/21, Turracher Höhe 10/1
 Hochficht 7/9, Saas-Fee 14/23, Gstaad 14/42, Sulden 8/11, Ofterschwang 0/7, Portes du Soleil 11/182; run counts too
 for all but Braunwald.
 
+### Batch 5: 38 more on Intermaps, names guessed from the roster (224)
+
+The roster's resorts in the Alps, Japan and nearby, each tried under its id and its name as Intermaps would write it
+(885 guesses, one run of step 13). 59 answered; kept the 38 updated since 25 November whose lift count is close to the
+roster's. Live reads on 5 Dec, open/total lifts: Andermatt-Sedrun 8/34 (Epic), Annaberg 0/6, Bergeralm 0/7,
+Brauneck 0/19, Cari 0/4, Damüls-Mellau 14/28, Diedamskopf 0/9, Forni di Sopra 4/8, Gargellen 4/8, Geisskopf 2/8,
+Goldeck 0/6, Kals-Matrei 8/18, Hoch-Ybrig 9/11, Hochzeiger 5/9 (Indy), Klippitztörl 3/6, Lachtal 7/10,
+Lauchernalp 4/6, Loser 4/10, Obergurgl-Hochgurgl 17/26, Kleinwalsertal 9/58 (with Oberstdorf; Indy), Petzen 0/6
+(Indy), Piancavallo 3/13, Planneralm 3/6, Rauris 0/10 (Indy), Riesneralm 5/8, Sappada 2/9, Serlesbahnen 0/5,
+Sillian 7/8, Sonnenkopf 0/10, Spitzingsee 4/11, Stuhleck 4/12, Sudelfeld 6/13, Tarvisio 10/13, Tauplitz 12/17,
+Vent 0/4, Weissensee 1/8, Weissee 0/8, Koralpe 0/7; run counts for all.
+
 ## Skipped
 
 | Resort | Why |
@@ -109,6 +122,8 @@ for all but Braunwald.
 | Camelback, Schuss (Shanty Creek), Caberfae, Big Snow, Granby Ranch, Spirit Mountain, Mt Washington, Gore | robots.txt refuses |
 | Centre Vorlage | its only lift count is Trailforks' bike data |
 | Windham, Shiga Kogen, Jungfrau, Engelberg, Aletsch Arena, Arosa Lenzerheide, Gudauri, Ishiuchi, Rosa Khutor area, Pal Arinsal, Bosco Gurin | Intermaps answers, but the feed was last changed in October or early November with every lift closed, though some of these are open: probably no longer kept up. Add when it updates |
+| Ankogel, Gitschtal, Grächen, Hakuba Norikura, Heiligenblut, Hochrindl, Innerkrems, Kasberg, Mönichkirchen, Ordino Arcalis, Passo Stelvio, Ratschings-Jaufen, Simonhöhe, Togakushi, Venet, Weinebene, Diavolezza | the same: an Intermaps feed last changed before 25 November, or mostly "unknown" |
+| Berwang, Hochoetz, Winterberg, Wurzeralm | the Intermaps feed's lift count is far from the roster's (another area's lifts in it, or the roster's count is off) |
 | Zell am See (Schmittenhöhe), SkiWelt, Hintertux, Spieljoch, St. Moritz (Corviglia), Hörnerbahn Bolsterlang, Salzkammergut areas | the Intermaps feed covers a larger group of areas than the roster's resort (Alpin Card, all of Engadin, Tux-Finkenberg ...), or most lifts read "unknown" |
 | Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Hintertux, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
 | Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
