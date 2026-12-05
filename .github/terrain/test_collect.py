@@ -290,6 +290,14 @@ class Json(unittest.TestCase):
         out = collect.json_list({"url": "u", "list": "Lifts.*", "name": "Name", "status": "Status.Open", "open": "true"})
         self.assertEqual([1, 2], out["lifts"])
 
+    def test_big_area_and_runs(self):
+        lifts = [{"popup": {"title": f"L{i}"}, "status": "open" if i < 50 else "closed"} for i in range(85)]
+        collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "open"}, {"status": "closed"}]})
+        with self.assertRaises(ValueError):
+            collect.json_list({"url": "u", "list": "lifts.*", "name": "popup.title"})
+        out = collect.json_list({"url": "u", "list": "lifts.*", "name": "popup.title", "max": 120, "trails": "slopes.*"})
+        self.assertEqual(([50, 85], [1, 2]), (out["lifts"], out["trails"]))
+
     def test_keyed_and_other_status_names(self):
         collect.get = lambda url: json.dumps({"lifts": {"silver_king_lift": {"key": "open"},
                                                         "summit_chair": {"key": "closed"}}})

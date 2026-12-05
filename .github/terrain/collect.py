@@ -280,7 +280,9 @@ def json_list(src):
     sources.json gives `list`, the dotted path to the lifts (see walk), `name` and `status`, the keys in each (dotted
     for a nested one: "popup.title" in Intermaps' feeds, "Status.Open" (true/false) in Wachusett's; `name`
     "@key" takes the object key, for a feed keyed by lift: "silver_king_lift" reads "Silver King Lift"), and optionally `open` (default "open|on hold|on_hold|hold")
-    and `updated`, the path to the feed's own time for its lifts, used as the reading's time."""
+    and `updated`, the path to the feed's own time for its lifts, used as the reading's time. `max` (default 60) is the
+    most lifts a reading may have, for the big linked Alpine areas (Ski Arlberg: 85). `trails`, a path to the runs
+    in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts."""
     data = json.loads(get(src["url"]))
     found = []
     for key, it in walk(data, src["list"]):
@@ -293,11 +295,16 @@ def json_list(src):
         st = pick(it, src.get("status", "status"))
         if name is not None and st is not None:
             found.append((str(name).strip(), str(st).strip()))
-    if len(found) < 2 or len(found) > 60:
+    if len(found) < 2 or len(found) > src.get("max", 60):
         raise ValueError(f"{len(found)} lifts in the feed")
     is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
     out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
+    if src.get("trails"):
+        runs = [str(pick(it, src.get("status", "status"))).strip() for _, it in walk(data, src["trails"])
+                if isinstance(it, dict) and pick(it, src.get("status", "status")) is not None]
+        if runs:
+            out["trails"] = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
     if src.get("updated"):
         got = walk(data, src["updated"])
         if got and got[0][1]:
