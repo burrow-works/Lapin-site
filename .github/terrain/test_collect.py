@@ -279,6 +279,17 @@ class Json(unittest.TestCase):
         self.assertEqual(["Cascade 3", "Little Thunder 2"], out["openLifts"])
         self.assertEqual("2026-12-03T00:00:02Z", out["reported"])
 
+    def test_nested_keys(self):
+        collect.get = lambda url: json.dumps({"lifts": [
+            {"popup": {"title": "Panoramabahn"}, "status": "open"}, {"popup": {"title": "Langwied"}, "status": "closed"},
+            {"popup": {"title": "Gletscherjet"}, "status": "open"}], "lastUpdate": "2026-12-04T17:05:35"})
+        out = collect.json_list({"url": "u", "list": "lifts.*", "name": "popup.title"})
+        self.assertEqual(([2, 3], ["Panoramabahn", "Gletscherjet"]), (out["lifts"], out["openLifts"]))
+        collect.get = lambda url: json.dumps({"Lifts": [{"Name": "Polar", "Status": {"Open": False}},
+                                                        {"Name": "Minuteman", "Status": {"Open": True}}]})
+        out = collect.json_list({"url": "u", "list": "Lifts.*", "name": "Name", "status": "Status.Open", "open": "true"})
+        self.assertEqual([1, 2], out["lifts"])
+
     def test_keyed_and_other_status_names(self):
         collect.get = lambda url: json.dumps({"lifts": {"silver_king_lift": {"key": "open"},
                                                         "summit_chair": {"key": "closed"}}})

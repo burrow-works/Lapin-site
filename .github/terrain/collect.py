@@ -264,11 +264,21 @@ def iso_utc(value):
     return t.astimezone(dt.timezone.utc).replace(tzinfo=None) if t.tzinfo else t
 
 
+def pick(it, path):
+    """A value inside one item by a dotted path ("popup.title", "Status.Open"); None when any step is missing."""
+    for part in path.split("."):
+        if not isinstance(it, dict):
+            return None
+        it = it.get(part)
+    return it
+
+
 def json_list(src):
     """Dec 2026: a resort's own JSON feed, the one its lift status page loads, listing each lift with its status
     (Big Sky's, Brighton's and Cypress's "reportpal", Aspen's LiftStatus feed, Ski Santa Fe, Jackson Hole).
 
-    sources.json gives `list`, the dotted path to the lifts (see walk), `name` and `status`, the keys in each (`name`
+    sources.json gives `list`, the dotted path to the lifts (see walk), `name` and `status`, the keys in each (dotted
+    for a nested one: "popup.title" in Intermaps' feeds, "Status.Open" (true/false) in Wachusett's; `name`
     "@key" takes the object key, for a feed keyed by lift: "silver_king_lift" reads "Silver King Lift"), and optionally `open` (default "open|on hold|on_hold|hold")
     and `updated`, the path to the feed's own time for its lifts, used as the reading's time."""
     data = json.loads(get(src["url"]))
@@ -279,8 +289,8 @@ def json_list(src):
         if src.get("name") == "@key":
             name = str(key).replace("_", " ").title() if key is not None else None
         else:
-            name = it.get(src.get("name", "name"))
-        st = it.get(src.get("status", "status"))
+            name = pick(it, src.get("name", "name"))
+        st = pick(it, src.get("status", "status"))
         if name is not None and st is not None:
             found.append((str(name).strip(), str(st).strip()))
     if len(found) < 2 or len(found) > 60:

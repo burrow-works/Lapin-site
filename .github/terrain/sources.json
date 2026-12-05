@@ -310,6 +310,11 @@
   "kind": "vail",
   "url": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "holiday-valley": {
+  "kind": "counts",
+  "url": "https://www.holidayvalley.com/snow-report/",
+  "note": "Snow report: LIFTS 0 / 13, TRAILS 0 / 60. Found by terrain-discover step 13, Dec 2026."
+ },
  "hudson-bay-mountain": {
   "kind": "rows",
   "url": "https://www.hudsonbaymountain.com/",
@@ -356,6 +361,24 @@
  "kirkwood": {
   "kind": "vail",
   "url": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "kitzbuhel": {
+  "kind": "jsoncounts",
+  "url": "https://www.kitzski.at/webapi/ski/livedata?client=https%3A%2F%2Fsgm.kitzski.at&lang=en&region=KitzSki&umbMessageType=4",
+  "page": "https://www.kitzski.at/en/",
+  "lifts_open": "lift.open",
+  "lifts_total": "lift.total",
+  "trails_open": "pists.open",
+  "trails_total": "pists.total",
+  "note": "KitzSki's own live data feed, loaded by its home page. Found by terrain-discover step 13, Dec 2026."
+ },
+ "kitzsteinhorn": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/kitzsteinhorn/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "page": "https://www.kitzsteinhorn.at/en",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "lake-louise": {
   "kind": "open_lifts",
@@ -531,6 +554,16 @@
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/pm/printablereports"
  },
+ "pontedilegno-tonale": {
+  "kind": "jsoncounts",
+  "url": "https://www.pontedilegnotonale.com/api/live-overview/stats?pageId=1112",
+  "page": "https://www.pontedilegnotonale.com/en/",
+  "lifts_open": "impianti.openCount",
+  "lifts_total": "impianti.totalCount",
+  "trails_open": "piste.openCount",
+  "trails_total": "piste.totalCount",
+  "note": "The resort's live overview feed (impianti = lifts, piste = runs). Found by terrain-discover step 13, Dec 2026."
+ },
  "powder-mountain": {
   "kind": "json",
   "url": "https://powdermountain.com/api/conditions",
@@ -574,6 +607,14 @@
  "silver-mountain": {
   "kind": "counts",
   "url": "https://silvermt.com/snow-report/"
+ },
+ "silvretta-montafon": {
+  "kind": "jsoncounts",
+  "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/en/navbar-live-info",
+  "page": "https://www.silvretta-montafon.at/en",
+  "lifts_open": "facility.value",
+  "lifts_total": "facility.maxValue",
+  "note": "The site's live info bar: cable cars and lifts open of all (runs are given in km, so not read). Found by terrain-discover step 13, Dec 2026."
  },
  "ski-martock": {
   "kind": "counts",
@@ -743,6 +784,16 @@
  "vail": {
   "kind": "vail",
   "url": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "wachusett": {
+  "kind": "json",
+  "url": "https://axiom-api.wachusett.com/api/SnowReport/Status",
+  "page": "https://www.wachusett.com/",
+  "list": "Lifts.*",
+  "name": "Name",
+  "status": "Status.Open",
+  "open": "true",
+  "note": "The resort's own snow report feed, loaded by its site. Found by terrain-discover step 13, Dec 2026."
  },
  "west-mountain": {
   "kind": "rows",
