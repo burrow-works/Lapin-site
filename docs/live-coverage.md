@@ -11,6 +11,7 @@ them on a pass). Cross-country and sightseeing-only areas aren't counted. Resort
 | main before this work (5 Dec 2026) | 116 / 705 | |
 | + PR #7 (resorts' own JSON feeds, hourly browser reader) | 130 / 705 | 111 / 288 |
 | + batch 1 | 136 / 705 | 117 / 288 |
+| + batch 2 | 141 / 705 | 121 / 288 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -39,11 +40,30 @@ Live reads on 5 Dec (open / total lifts):
 | The Highlands | Ikon | Boyne's reportpal feed (`json`) | 0/8 |
 | Middlebury Snow Bowl | Indy | Alpine Media widget, headless browser, hourly in lift hours | 0/4 |
 
+### Batch 2: five resorts (141)
+
+New kind `pattern`: a page's own words for its counts, one pattern each for lifts and trails.
+
+| Resort | Pass | Source | Read |
+|---|---|---|---|
+| Mont Sutton | Indy | conditions page, "Télésièges 0/7 ouverts" (`pattern`) | 0/7 lifts, 0/60 trails |
+| Owl's Head | Indy | conditions page, "Remontées mécaniques ouvertes 0/6" (`pattern`) | 0/6 lifts, 0/50 trails |
+| Snowy Range | Ikon | home page's Lift Report list (`rows`) | 0/5 |
+| Mount Kato | Indy | snow report's lift list, headless browser hourly (`rows`) | 0/9 |
+| Discovery Ski Area | none | snow report, "Lifts Open 0/8" (`counts`, lifts only) | 0/8 |
+
 ## Skipped
 
 | Resort | Why |
 |---|---|
 | Killington-Pico, Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt refuses on the resorts' sites and on their `api.` hosts |
+| Mount Snow and ~17 other Vail resorts | already in the feed; Vail's own terrain API (`cache.snow.com/api/TerrainApi/GetTerrainStatus`) answers "There was a problem getting the terrain status report" and the page's feed is empty, so nothing to read until Vail fixes it |
+| Roundtop, Laurel Mountain (Vail) | Roundtop's Vail page has the same empty feed; Laurel's has none |
+| Mt Abram | its only lift list is on the bike park's trail status page |
+| Mountain Creek | the lift list shows status as icons only; not tried further |
+| Bottineau, Hunt Hollow, Holimont, Whaleback, Big Rock, Hockley Valley, Canaan Valley, Crystal Mountain MI, Buck Hill, Bromont, Marquette | rendered pages have hours or news but no lift status or counts |
+| Camelback, Schuss (Shanty Creek), Caberfae, Big Snow, Granby Ranch, Spirit Mountain, Mt Washington, Gore | robots.txt refuses |
+| Centre Vorlage | its only lift count is Trailforks' bike data |
 | Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
 
 ## Notes

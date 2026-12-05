@@ -238,7 +238,8 @@
  "discovery-ski-area": {
   "kind": "counts",
   "url": "https://www.skidiscovery.com/snow-report/",
-  "note": "Snow report: Lifts Open 0/8. Found by terrain-discover step 13, Dec 2026."
+  "note": "Snow report: Lifts Open 0/8 (its trails line has no total, so lifts only). Found by terrain-discover step 13, Dec 2026.",
+  "what": "lifts"
  },
  "dodge-ridge": {
   "kind": "rows",
@@ -451,7 +452,8 @@
   "start": "Lifts Status",
   "end": "Tubing Conveyor|Back Trails",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
-  "note": "Snow report's Lifts Status list (eight lifts and the ski conveyor; the tubing conveyor left out). Found by terrain-discover step 13, Dec 2026."
+  "note": "Drawn by script: read by browse.py in headless Chromium. Snow report's Lifts Status list (eight lifts and the ski conveyor; the tubing conveyor left out). Found by terrain-discover step 13, Dec 2026.",
+  "browser": true
  },
  "mount-snow": {
   "kind": "vail",
