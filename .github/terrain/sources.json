@@ -70,6 +70,14 @@
   "page": "https://www.annaberg.info/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "anzere": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=212&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.anzere.ch",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
  "arapahoe-basin": {
   "ids": [
    93
@@ -656,6 +664,14 @@
   "list": "lifts.*",
   "status": "openingStatus",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026. FORECAST = expected to open today, not open yet."
+ },
+ "jaun": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=215&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.jaun.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
  },
  "june": {
   "ids": [
