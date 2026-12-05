@@ -335,12 +335,13 @@ def json_counts(src):
 def pattern(src):
     """Dec 2026: a page whose counts read in its own words ("Télésièges | 0/7 | ouverts", Mont Sutton; "Remontées
     mécaniques ouvertes | 0/6", Owl's Head). sources.json gives `lifts` and optionally `trails`, each a pattern with
-    two groups (open, total), matched on the page's text with cells separated by " | " (as rows reads it)."""
+    two groups (open, total), matched on the page's text with cells separated by " | " (as rows reads it). `max`
+    (default 60) is the most lifts a count may have (the 4 Vallées: 75)."""
     text = boyne_text(get(src["url"]))
     out = dict(url=src["url"])
     for what in ("lifts", "trails"):
         m = re.search(src[what], text, re.I) if src.get(what) else None
-        if m and 0 < int(m.group(2)) <= (400 if what == "trails" else 60) and int(m.group(1)) <= int(m.group(2)):
+        if m and 0 < int(m.group(2)) <= (400 if what == "trails" else src.get("max", 60)) and int(m.group(1)) <= int(m.group(2)):
             out[what] = [int(m.group(1)), int(m.group(2))]
     if "lifts" not in out:
         raise ValueError("no lift count on the page")

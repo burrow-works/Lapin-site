@@ -209,6 +209,13 @@ class JsonCounts(unittest.TestCase):
 
 
 class OwnWords(unittest.TestCase):
+    def test_big_area(self):
+        collect.get = lambda url: "<h2>Lifts (27 from 75 installations open)</h2>"
+        src = {"url": "u", "lifts": r"Lifts \((\d+) from (\d+) installations"}
+        with self.assertRaises(ValueError):
+            collect.pattern(src)
+        self.assertEqual([27, 75], collect.pattern(dict(src, max=90))["lifts"])
+
     def test_own_words(self):
         collect.get = lambda url: ("<div>Pistes</div><div>3/60</div><div>ouverts</div><div>T&eacute;l&eacute;si&egrave;ges"
                                    "</div><div>2/7</div><div>ouverts</div>")
