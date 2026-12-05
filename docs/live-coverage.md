@@ -10,6 +10,7 @@ them on a pass). Cross-country and sightseeing-only areas aren't counted. Resort
 |---|---|---|
 | main before this work (5 Dec 2026) | 116 / 705 | |
 | + PR #7 (resorts' own JSON feeds, hourly browser reader) | 130 / 705 | 111 / 288 |
+| + batch 1 | 136 / 705 | 117 / 288 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -25,10 +26,25 @@ plain readers, step 12 for browser ones) showing open and total lifts before it 
   Actions and saves the answers to the `discovery-probe` branch (resort sites aren't reachable from Claude sessions).
 - `rcr`: Stoneham's day table ("Remontées 0 / 6").
 
+### Batch 1: six resorts (136)
+
+Live reads on 5 Dec (open / total lifts):
+
+| Resort | Pass | Source | Read |
+|---|---|---|---|
+| Taos | Ikon | the resort's own conditions feed (`jsoncounts`, new kind) | 4/13 lifts, 8/120 trails |
+| Le Massif | Ikon | the site header's counts (`counts`) | 2/8 lifts, 7/53 trails |
+| Stoneham | Epic | Resorts of the Canadian Rockies refresh script (`rcr`, day table) | 0/6 lifts, 0/43 trails |
+| Summit at Snoqualmie | Ikon | Boyne's reportpal feed (`json`) | 0/25 |
+| The Highlands | Ikon | Boyne's reportpal feed (`json`) | 0/8 |
+| Middlebury Snow Bowl | Indy | Alpine Media widget, headless browser, hourly in lift hours | 0/4 |
+
 ## Skipped
 
 | Resort | Why |
 |---|---|
+| Killington-Pico, Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt refuses on the resorts' sites and on their `api.` hosts |
+| Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
 
 ## Notes
 
