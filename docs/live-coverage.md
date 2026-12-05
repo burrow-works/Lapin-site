@@ -15,6 +15,7 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 3 | 143 | 17 | 160 | 138 |
 | + batch 4 | 143 | 43 | 186 | 149 |
 | + batch 5 | 143 | 81 | 224 | 166 |
+| + batch 6 | 148 | 85 | 233 | 170 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -109,6 +110,23 @@ Lauchernalp 4/6, Loser 4/10, Obergurgl-Hochgurgl 17/26, Kleinwalsertal 9/58 (wit
 Sillian 7/8, Sonnenkopf 0/10, Spitzingsee 4/11, Stuhleck 4/12, Sudelfeld 6/13, Tarvisio 10/13, Tauplitz 12/17,
 Vent 0/4, Weissensee 1/8, Weissee 0/8, Koralpe 0/7; run counts for all.
 
+### Batch 6: sources from Liftie's resort list (233)
+
+Liftie (an open-source lift status site) lists the address each of its resorts' status comes from. Its addresses for
+roster resorts not yet read were tried (step 13); most are on sites whose robots.txt refuses us, but these answer:
+
+| Resort | Pass | Source | Read |
+|---|---|---|---|
+| Alta Badia | Ikon | open lifts page, "Open lifts 41 / 54" (`pattern`) | 41/54 |
+| Red Mountain | Ikon | the resort's own report API (`json`, with the report's time) | 0/9 (opens 12 Dec) |
+| Hotham | Epic | lifts and terrain page, "Open Lifts 0/14" (`pattern`) | 0/14, 0/105 runs |
+| King Pine | Indy | Resorts Interactive's (Vicomap) map feed (`json`) | 4/5 |
+| Bogus Basin | | trails page, "0 of 10 lifts are open" (`pattern`) | 0/10, 0/93 runs |
+| WinSport (Canada Olympic Park) | | hill report's lift list (`rows`) | 0/2 |
+| Mt Seymour | | today's conditions, each lift's "Run Status" (`rows`) | 0/4 |
+| Campo Felice | | lifts page, "Impianti aperti 0/14" (`pattern`) | 0/14, 0/24 runs |
+| Ovindoli | | live page, "Impianti aperti 0 / 12" (`pattern`) | 0/12, 0/24 runs |
+
 ## Skipped
 
 | Resort | Why |
@@ -126,6 +144,9 @@ Vent 0/4, Weissensee 1/8, Weissee 0/8, Koralpe 0/7; run counts for all.
 | Berwang, Hochoetz, Winterberg, Wurzeralm | the Intermaps feed's lift count is far from the roster's (another area's lifts in it, or the roster's count is off) |
 | Zell am See (Schmittenhöhe), SkiWelt, Hintertux, Spieljoch, St. Moritz (Corviglia), Hörnerbahn Bolsterlang, Salzkammergut areas | the Intermaps feed covers a larger group of areas than the roster's resort (Alpin Card, all of Engadin, Tux-Finkenberg ...), or most lifts read "unknown" |
 | Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Hintertux, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
+| Les 3 Vallées, Paradiski, Espace Diamant, Le Grand Domaine, Les Sybelles (Lumiplan) | Lumiplan's public map feed address (from the `ski-resort-status` package) now answers every map with the same web-app page, no data |
+| Pats Peak, Boreal, Shawnee, SilverStar, Bolton Valley, Falls Creek | their status APIs (from Liftie) are on hosts whose robots.txt refuses us |
+| Perisher, Serfaus-Fiss-Ladis, Cervinia | the page has counts but no total (Perisher: "Open: 0, Closed: 45"), or a bare "33/38" with no label, or "0 di 0" lifts |
 | Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
 
 ## Notes
