@@ -7,7 +7,7 @@ on:
         required: false
         default: ""
       step:
-        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets, 8 = try the readers named in states (ids), nothing pushed, 9 = save the step 9 addresses and list the shared feeds, 10 = step 7 for resorts on no pass"
+        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets, 8 = try the readers named in states (ids), nothing pushed, 9 = save the step 9 addresses and list the shared feeds, 10 = step 7 for resorts on no pass, 11 = open the bigger uncovered resorts' pages in headless Chromium, 12 = read the browser entries named in states (ids) in headless Chromium, nothing pushed"
         required: false
         default: "1"
 permissions:
@@ -82,3 +82,29 @@ jobs:
           git add -A
           git commit -qm "Step 9 pages saved $(date -u +%FT%RZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-9
+      - name: Step 11, open the bigger uncovered resorts' pages in headless Chromium, to the discovery-browser branch
+        if: ${{ inputs.step == '11' }}
+        run: |
+          pip install -q playwright==1.49.1
+          python3 -m playwright install --with-deps chromium > /dev/null
+          mkdir -p prev
+          for b in discovery discovery-indy discovery-nopass; do
+            git fetch -q origin "$b" && git show "FETCH_HEAD:index.json" > "prev/$b.json" || true
+          done
+          python3 .github/terrain/discover11.py discovery-out
+          cd discovery-out
+          git init -q -b discovery-browser
+          git config user.name "lapin-discovery"
+          git config user.email "lapin-discovery@users.noreply.github.com"
+          git add -A
+          git commit -qm "Rendered status pages saved $(date -u +%FT%RZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-browser
+      - name: Step 12, read the given browser entries in headless Chromium and print them (nothing is pushed)
+        if: ${{ inputs.step == '12' }}
+        env:
+          IDS: ${{ inputs.states }}
+        run: |
+          pip install -q playwright==1.49.1
+          python3 -m playwright install --with-deps chromium > /dev/null
+          BROWSE_DUMP=1 python3 .github/terrain/browse.py try-out "$IDS"
+          python3 -c "import json; print(json.dumps(json.load(open('try-out/browser.json')), indent=1)[:6000])"
