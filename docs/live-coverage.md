@@ -16,6 +16,7 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 4 | 143 | 43 | 186 | 149 |
 | + batch 5 | 143 | 81 | 224 | 166 |
 | + batch 6 | 148 | 85 | 233 | 170 |
+| + batch 7 | 148 | 95 | 243 | 177 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -127,6 +128,25 @@ roster resorts not yet read were tried (step 13); most are on sites whose robots
 | Campo Felice | | lifts page, "Impianti aperti 0/14" (`pattern`) | 0/14, 0/24 runs |
 | Ovindoli | | live page, "Impianti aperti 0 / 12" (`pattern`) | 0/12, 0/24 runs |
 
+### Batch 7: Infosnow, Swiss resorts (243)
+
+Infosnow (APG|SGA) is where many Swiss resorts report their lifts and slopes; each resort has a plain page
+(`infosnow.ch/~apgmontagne/?pid=N&tab=web-wi`) reading "Lifts (14 from 33 installations open)". Ids 1-450 were
+tried; 29 hold a resort, and these match one roster resort with a count (`pattern`, now with `max`):
+
+| Resort | Pass | Read (lifts, slopes) |
+|---|---|---|
+| Verbier 4 Vallées (Nendaz's page, all four valleys) | Epic | 27/75, 35/100 |
+| Leysin | Magic Pass | 4/13, 4/22 |
+| Pizol | Indy | 10/12, 15/40 |
+| Leukerbad | Indy | 5/7, 7/19 |
+| Aletsch Arena | | 0/35, 0/105 |
+| Grächen | | 0/12, 0/11 |
+| Flumserberg | | 12/17 |
+| Melchsee-Frutt | Magic Pass | 15/16, 9/17 |
+| Anzère | Magic Pass | 6/12, 7/35 |
+| Jaun | Magic Pass | 1/6, 1/18 |
+
 ## Skipped
 
 | Resort | Why |
@@ -146,10 +166,16 @@ roster resorts not yet read were tried (step 13); most are on sites whose robots
 | Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Hintertux, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
 | Les 3 Vallées, Paradiski, Espace Diamant, Le Grand Domaine, Les Sybelles (Lumiplan) | Lumiplan's public map feed address (from the `ski-resort-status` package) now answers every map with the same web-app page, no data |
 | Pats Peak, Boreal, Shawnee, SilverStar, Bolton Valley, Falls Creek | their status APIs (from Liftie) are on hosts whose robots.txt refuses us |
+| Villars-Diablerets, Gstaad, Arosa, Belalp, Brigels, Crans-Montana, Ovronnaz, Toggenburg (Infosnow) | the page has no count, counts per sector only, or covers part of the roster's area (Arosa without Lenzerheide); Gstaad is read from Intermaps |
 | Perisher, Serfaus-Fiss-Ladis, Cervinia | the page has counts but no total (Perisher: "Open: 0, Closed: 45"), or a bare "33/38" with no label, or "0 di 0" lifts |
 | Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
 
 ## Notes
+
+- `terrain-status` runs from 11:00 to 05:59 UTC (`7,37 0-5,11-23`), so it misses the European morning (07:00-11:00
+  local) when the Alpine lifts open. The app keeps the day's most lifts seen open (`liftsPeak`), but a morning
+  reading would be fresher; widening the hours (and the `lapin-cron` Worker's schedule) is Blake's call.
+- 243 sources at 6 at a time take a few minutes a run; the repo is public, so Actions minutes cost nothing.
 
 - About 20 Vail resorts read "feed lists no lifts yet" on 5 Dec (Mount Snow, Hunter, Stevens Pass, Seven Springs ...).
   These count as live (the reader is there) but show nothing until Vail fills its page's feed.
