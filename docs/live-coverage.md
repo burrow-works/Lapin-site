@@ -163,7 +163,7 @@ tried; 29 hold a resort, and these match one roster resort with a count (`patter
 | Ankogel, Gitschtal, Grächen, Hakuba Norikura, Heiligenblut, Hochrindl, Innerkrems, Kasberg, Mönichkirchen, Ordino Arcalis, Passo Stelvio, Ratschings-Jaufen, Simonhöhe, Togakushi, Venet, Weinebene, Diavolezza | the same: an Intermaps feed last changed before 25 November, or mostly "unknown" |
 | Berwang, Hochoetz, Winterberg, Wurzeralm | the Intermaps feed's lift count is far from the roster's (another area's lifts in it, or the roster's count is off) |
 | Zell am See (Schmittenhöhe), SkiWelt, Hintertux, Spieljoch, St. Moritz (Corviglia), Hörnerbahn Bolsterlang, Salzkammergut areas | the Intermaps feed covers a larger group of areas than the roster's resort (Alpin Card, all of Engadin, Tux-Finkenberg ...), or most lifts read "unknown" |
-| Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Hintertux, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
+| Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
 | Les 3 Vallées, Paradiski, Espace Diamant, Le Grand Domaine, Les Sybelles (Lumiplan) | Lumiplan's public map feed address (from the `ski-resort-status` package) now answers every map with the same web-app page, no data |
 | Pats Peak, Boreal, Shawnee, SilverStar, Bolton Valley, Falls Creek | their status APIs (from Liftie) are on hosts whose robots.txt refuses us |
 | Villars-Diablerets, Gstaad, Arosa, Belalp, Brigels, Crans-Montana, Ovronnaz, Toggenburg (Infosnow) | the page has no count, counts per sector only, or covers part of the roster's area (Arosa without Lenzerheide); Gstaad is read from Intermaps |
@@ -175,7 +175,7 @@ tried; 29 hold a resort, and these match one roster resort with a count (`patter
 - `terrain-status` runs from 11:00 to 05:59 UTC (`7,37 0-5,11-23`), so it misses the European morning (07:00-11:00
   local) when the Alpine lifts open. The app keeps the day's most lifts seen open (`liftsPeak`), but a morning
   reading would be fresher; widening the hours (and the `lapin-cron` Worker's schedule) is Blake's call.
-- 243 sources at 6 at a time take a few minutes a run; the repo is public, so Actions minutes cost nothing.
+- The collector reads six sources at a time; the repo is public, so its Actions minutes cost nothing.
 
 - About 20 Vail resorts read "feed lists no lifts yet" on 5 Dec (Mount Snow, Hunter, Stevens Pass, Seven Springs ...).
   These count as live (the reader is there) but show nothing until Vail fills its page's feed.
