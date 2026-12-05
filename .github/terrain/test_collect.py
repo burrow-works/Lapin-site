@@ -208,6 +208,17 @@ class JsonCounts(unittest.TestCase):
         self.assertEqual({"url": "u", "lifts": [2, 6]}, collect.counts({"url": "u", "what": "lifts"}))
 
 
+class OwnWords(unittest.TestCase):
+    def test_own_words(self):
+        collect.get = lambda url: ("<div>Pistes</div><div>3/60</div><div>ouverts</div><div>T&eacute;l&eacute;si&egrave;ges"
+                                   "</div><div>2/7</div><div>ouverts</div>")
+        out = collect.pattern({"url": "u", "lifts": r"T\S+si\S+ges \| (\d+)/(\d+) \| ouverts",
+                               "trails": r"Pistes \| (\d+)/(\d+) \| ouverts"})
+        self.assertEqual(([2, 7], [3, 60]), (out["lifts"], out["trails"]))
+        collect.get = lambda url: "<div>Pistes</div><div>3/60</div>"
+        self.assertRaises(ValueError, collect.pattern, {"url": "u", "lifts": r"Remont\S+ \| (\d+)/(\d+)"})
+
+
 class BoyneList(unittest.TestCase):
     def test_icon_names(self):
         rows = "".join(f'<li> <img src="/images/FaxReport/{n}" alt="" /> Lift {i}</li>' for i, n in enumerate(

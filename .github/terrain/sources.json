@@ -235,6 +235,11 @@
   ],
   "kind": "mtnpowder"
  },
+ "discovery-ski-area": {
+  "kind": "counts",
+  "url": "https://www.skidiscovery.com/snow-report/",
+  "note": "Snow report: Lifts Open 0/8. Found by terrain-discover step 13, Dec 2026."
+ },
  "dodge-ridge": {
   "kind": "rows",
   "browser": true,
@@ -417,6 +422,13 @@
   "page": "https://mont-sainte-anne.com/en/alpine-skiing-snow-conditions/",
   "tz": -5
  },
+ "mont-sutton": {
+  "kind": "pattern",
+  "url": "https://montsutton.com/conditions/",
+  "lifts": "T\\S+si\\S+ges \\| (\\d+)/(\\d+) \\| ouvert",
+  "trails": "Pistes \\| (\\d+)/(\\d+) \\| ouvert",
+  "note": "The conditions page: Télésièges 0/7 ouverts, Pistes 0/60 ouverts. Found by terrain-discover step 13, Dec 2026."
+ },
  "montana-snowbowl": {
   "kind": "rows",
   "url": "https://www.montanasnowbowl.com/trails-report/index.php",
@@ -432,6 +444,14 @@
   "start": "\\| Chair Lift \\| Status",
   "end": "Uphill Access",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
+ "mount-kato": {
+  "kind": "rows",
+  "url": "https://mountkato.com/pages/public/mountain/snow-report/index.html",
+  "start": "Lifts Status",
+  "end": "Tubing Conveyor|Back Trails",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Snow report's Lifts Status list (eight lifts and the ski conveyor; the tubing conveyor left out). Found by terrain-discover step 13, Dec 2026."
  },
  "mount-snow": {
   "kind": "vail",
@@ -465,6 +485,13 @@
  "okemo": {
   "kind": "vail",
   "url": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "owls-head": {
+  "kind": "pattern",
+  "url": "https://owlshead.com/conditions-de-ski/",
+  "lifts": "Remont\\S+es m\\S+caniques ouvertes \\| (\\d+)/(\\d+)",
+  "trails": "Pistes ouvertes \\| (\\d+)/(\\d+) \\| Remont",
+  "note": "The conditions page: Remontées mécaniques ouvertes 0/6, Pistes ouvertes 0/50. Found by terrain-discover step 13, Dec 2026."
  },
  "palisades": {
   "ids": [
@@ -581,6 +608,14 @@
    2
   ],
   "kind": "mtnpowder"
+ },
+ "snowy-range": {
+  "kind": "rows",
+  "url": "https://snowyrangeski.com/",
+  "start": "LIFT REPORT",
+  "end": "Fun Facts",
+  "row": "\\|\\s*([^|:]+?):\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+  "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026."
  },
  "solitude": {
   "ids": [
