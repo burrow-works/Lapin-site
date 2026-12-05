@@ -192,6 +192,22 @@ class Rcr(unittest.TestCase):
         self.assertEqual([12, 43], out["trails"])
 
 
+class JsonCounts(unittest.TestCase):
+    def test_counts_feed(self):
+        collect.get = lambda url: json.dumps({"liftsOpen": 4, "liftsTotal": 10, "trailsOpen": 12, "trailsTotal": 110,
+                                               "snowData": {"base": 21}})
+        out = collect.json_counts({"url": "u", "page": "p", "lifts_open": "liftsOpen", "lifts_total": "liftsTotal",
+                                   "trails_open": "trailsOpen", "trails_total": "trailsTotal"})
+        self.assertEqual(([4, 10], [12, 110], "p"), (out["lifts"], out["trails"], out["url"]))
+        collect.get = lambda url: json.dumps({"liftsOpen": None, "liftsTotal": 10})
+        self.assertRaises(ValueError, collect.json_counts, {"url": "u", "lifts_open": "liftsOpen",
+                                                             "lifts_total": "liftsTotal"})
+
+    def test_counts_lifts_only(self):
+        collect.get = lambda url: "Lifts 2 of 6 lifts open Chairlift A Easiest 0 of 8 trails open Gentle Ben"
+        self.assertEqual({"url": "u", "lifts": [2, 6]}, collect.counts({"url": "u", "what": "lifts"}))
+
+
 class BoyneList(unittest.TestCase):
     def test_icon_names(self):
         rows = "".join(f'<li> <img src="/images/FaxReport/{n}" alt="" /> Lift {i}</li>' for i, n in enumerate(

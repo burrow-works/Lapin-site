@@ -130,6 +130,8 @@ def counts(src):
     page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
     lifts, trails = read_counts(text, src.get("style"))   # "style": an index into STYLES, where another misreads
+    if src.get("what") == "lifts":
+        trails = None      # a page whose trail counts are per difficulty ("Easiest 0 of 8 trails open"): lifts only
     if not lifts and not trails:
         raise ValueError("no counts on the page")
     out = dict(url=src["url"])
@@ -293,6 +295,26 @@ def json_list(src):
     return out
 
 
+def json_counts(src):
+    """Dec 2026: a resort's own JSON feed that gives only counts (Taos: {"liftsOpen": 4, "liftsTotal": 10, ...}).
+    sources.json gives the dotted paths (see walk) `lifts_open`, `lifts_total` and optionally `trails_open`,
+    `trails_total`."""
+    data = json.loads(get(src["url"]))
+
+    def num(path):
+        got = walk(data, path) if path else []
+        return int(got[0][1]) if got and str(got[0][1]).isdigit() else None
+
+    out = dict(url=src.get("page") or src["url"])
+    for what in ("lifts", "trails"):
+        o, t = num(src.get(f"{what}_open")), num(src.get(f"{what}_total"))
+        if o is not None and t and 0 < t <= (400 if what == "trails" else 60) and o <= t:
+            out[what] = [o, t]
+    if "lifts" not in out:
+        raise ValueError("no lift counts in the feed")
+    return out
+
+
 def alta(src):
     """Dec 2026: Alta's lift and terrain status page carries its data as JSON; "liftStatus": {"lifts": [{"name": ..,
     "open": true|false}, ..]} is the lift list the page draws."""
@@ -396,7 +418,8 @@ def rcr(src):
 
 
 KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne, "open_lifts": open_lifts,
-         "rows": rows, "alta": alta, "rcr": rcr, "json": json_list}
+         "rows": rows, "alta": alta, "rcr": rcr, "json": json_list,
+         "jsoncounts": json_counts}
 
 
 def local_day(now, lon):

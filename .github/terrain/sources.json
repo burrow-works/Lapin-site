@@ -357,6 +357,11 @@
   "lifts_total": 13,
   "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026."
  },
+ "le-massif": {
+  "kind": "counts",
+  "url": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
+  "note": "The site's header prints Open Lifts 2 /8, Open Trails 7 /53. Found by terrain-discover step 13, Dec 2026."
+ },
  "le-relais": {
   "kind": "rows",
   "raw": true,
@@ -394,6 +399,13 @@
    60
   ],
   "kind": "mtnpowder"
+ },
+ "middlebury-snowbowl": {
+  "kind": "counts",
+  "browser": true,
+  "what": "lifts",
+  "url": "https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl",
+  "note": "Alpine Media's lift and trail widget (the resort's own report embeds it), drawn by script. Trails are counted per difficulty, so lifts only. Found by terrain-discover step 13, Dec 2026."
  },
  "monarch": {
   "kind": "counts",
@@ -586,6 +598,12 @@
   "kind": "vail",
   "url": "https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "stoneham": {
+  "kind": "rcr",
+  "url": "https://ski-stoneham.com/refresh/refresh.php",
+  "tz": -5,
+  "note": "Resorts of the Canadian Rockies' refresh script; Stoneham's day table (Remontées n / m). Found by terrain-discover step 13, Dec 2026."
+ },
  "stowe": {
   "kind": "vail",
   "url": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
@@ -605,6 +623,13 @@
  "sugarloaf": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/sl/printablereports"
+ },
+ "summit-snoqualmie": {
+  "kind": "json",
+  "url": "https://summitatsnoqualmie.com/api/reportpal?resortName=ss&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "Boyne's reportpal feed (Summit West, Central, East, Alpental). Found by terrain-discover step 13, Dec 2026."
  },
  "sun-peaks": {
   "kind": "counts",
@@ -633,6 +658,16 @@
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "taos": {
+  "kind": "jsoncounts",
+  "url": "https://www.skitaos.com/api/conditions?season=winter",
+  "page": "https://www.skitaos.com/lifts-trails",
+  "lifts_open": "liftsOpen",
+  "lifts_total": "liftsTotal",
+  "trails_open": "trailsOpen",
+  "trails_total": "trailsTotal",
+  "note": "The resort's own conditions feed, loaded by its lifts-trails page. Found by terrain-discover step 13, Dec 2026."
+ },
  "tenney": {
   "kind": "counts",
   "url": "https://skitenney.com/snow-report/"
@@ -640,6 +675,13 @@
  "terry-peak": {
   "kind": "counts",
   "url": "https://terrypeak.com/snow-report"
+ },
+ "the-highlands": {
+  "kind": "json",
+  "url": "https://www.highlandsharborsprings.com/api/reportpal?resortName=th&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "Boyne's reportpal feed, the one the resort's mountain report loads. Found by terrain-discover step 13, Dec 2026."
  },
  "timberline": {
   "kind": "rows",
@@ -660,6 +702,13 @@
   "start": "LIFT STATUS",
   "end": "TRAIL STATUS",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)\\b"
+ },
+ "tyrol-basin": {
+  "kind": "counts",
+  "browser": true,
+  "what": "lifts",
+  "url": "https://tyrol-basin.app.alpinemedia.com/embed/lifts-trails/conditions?resort=tyrol-basin",
+  "note": "Alpine Media's lift and trail widget (the resort's own report embeds it), drawn by script. Trails are counted per difficulty, so lifts only. Found by terrain-discover step 13, Dec 2026."
  },
  "vail": {
   "kind": "vail",
