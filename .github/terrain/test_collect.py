@@ -1,5 +1,7 @@
 """Run before every collection: the count reader on real wording from resort pages (Nov 2026)."""
 import datetime as dt
+import json
+import os
 import unittest
 
 import collect
@@ -224,6 +226,92 @@ class Keep(unittest.TestCase):
         self.assertFalse(collect.keep({"lifts": [0, 0], "trails": [0, 0], "at": "2026-11-30T02:00:00Z"}, now))
         self.assertFalse(collect.keep({"lifts": [2, 9], "at": "2026-11-28T02:00:00Z"}, now))
         self.assertFalse(collect.keep(None, now))
+
+
+class Json(unittest.TestCase):
+    def test_reportpal(self):
+        # Big Sky, cut down: lifts in areas, one area without lifts, the feed's own time for its lifts.
+        feed = {"liftsUpdated": "2026-12-03T00:00:02Z", "facilities": {"areas": {"area": [
+            {"name": "Cascade", "lifts": {"lift": [{"name": "Cascade 3", "status": "Open"},
+                                                   {"name": "Little Thunder 2", "status": "On Hold"}]}},
+            {"name": "Empty", "lifts": None},
+            {"name": "Explorer", "lifts": {"lift": [{"name": "Explorer Gondola", "status": "Scheduled"}]}}]}},
+            "summer": {"areas": {"area": [{"lifts": {"lift": [{"name": "Summer only", "status": "Open"}]}}]}}}
+        collect.get = lambda url: json.dumps(feed)
+        out = collect.json_list({"url": "u", "list": "facilities.areas.area.*.lifts.lift.*", "updated": "liftsUpdated"})
+        self.assertEqual([2, 3], out["lifts"])
+        self.assertEqual(["Cascade 3", "Little Thunder 2"], out["openLifts"])
+        self.assertEqual("2026-12-03T00:00:02Z", out["reported"])
+
+    def test_keyed_and_other_status_names(self):
+        collect.get = lambda url: json.dumps({"lifts": {"silver_king_lift": {"key": "open"},
+                                                        "summit_chair": {"key": "closed"}}})
+        out = collect.json_list({"url": "u", "list": "lifts.*", "name": "@key", "status": "key"})
+        self.assertEqual(([1, 2], ["Silver King Lift"]), (out["lifts"], out["openLifts"]))
+        # Jackson Hole: FORECAST means expected today, not open yet.
+        collect.get = lambda url: json.dumps({"lifts": {"a": {"name": "Teton Quad", "openingStatus": "FORECAST"},
+                                                        "b": {"name": "Tram", "openingStatus": "OPEN"},
+                                                        "c": {"name": "Sublette", "openingStatus": "ON_HOLD"}}})
+        out = collect.json_list({"url": "u", "list": "lifts.*", "status": "openingStatus"})
+        self.assertEqual([2, 3], out["lifts"])
+
+    def test_offset_times_and_empty_feed(self):
+        self.assertEqual(dt.datetime(2026, 12, 2, 13, 0), collect.iso_utc("2026-12-02T06:00:00.000-07:00"))
+        collect.get = lambda url: json.dumps({"docs": []})
+        with self.assertRaises(ValueError):
+            collect.json_list({"url": "u", "list": "docs.*"})
+
+
+class Browser(unittest.TestCase):
+    NOW = dt.datetime(2026, 12, 3, 20, 0, tzinfo=dt.timezone.utc)
+
+    def test_last_reading_with_its_own_time(self):
+        collect._browser.clear()
+        collect._browser.update({"readings": {
+            "fresh": {"kind": "rows", "lifts": [3, 7], "at": "2026-12-03T19:23:00Z"},
+            "old": {"kind": "rows", "lifts": [3, 7], "at": "2026-12-01T19:23:00Z"}},
+            "failing": {"old": {"since": "2026-12-02T15:00:00Z", "error": "ValueError: no lift list on the page"}}})
+        rid, entry, err = collect.browser_reading("fresh", self.NOW)
+        self.assertEqual(("2026-12-03T19:23:00Z", None), (entry["at"], err))
+        self.assertEqual((None, "ValueError: no lift list on the page"), collect.browser_reading("old", self.NOW)[1:])
+        self.assertIsNone(collect.browser_reading("never", self.NOW)[1])
+        # collect.run never downloads a browser entry itself
+        collect.get = lambda url: self.fail("fetched")
+        self.assertEqual([3, 7], collect.run(("fresh", {"kind": "rows", "url": "u", "browser": True}))[1]["lifts"])
+        collect._browser.clear()
+
+    def test_lift_hours_local_time(self):
+        import browse
+        sources = {"a": {"browser": True}, "b": {"browser": True, "hours": [9, 22]}, "c": {"kind": "vail"}}
+        roster = {"a": {"lon": -120}, "b": {"lon": -111.7}}
+        # 20:00 UTC: 12:00 at -120 (a, in 7-18), 13:00 at -111.7 (b)
+        self.assertEqual(["a", "b"], browse.due(sources, roster, self.NOW))
+        late = dt.datetime(2026, 12, 4, 3, 0, tzinfo=dt.timezone.utc)      # 19:00 / 20:00 local
+        self.assertEqual(["b"], browse.due(sources, roster, late))
+
+    def test_rendered_pages(self):
+        import browse
+        here = os.path.dirname(os.path.abspath(__file__))
+        sources = json.load(open(os.path.join(here, "sources.json")))
+        # Alyeska, cut down from the rendered page: a name over two cells, parks with no status.
+        page = ("<h3>Lift Status Report and Hours</h3><div>Aerial Tram</div><i>●</i><span>OPEN</span><p>10:30am - 2:30pm</p>"
+                "<div>Chair 7</div><i>●</i><span>CLOSED</span><p>10:00am - 5:00pm</p><div>Glacier Bowl</div><div>Express</div>"
+                "<i>●</i><span>OPEN</span><p>10:30am - 3:00pm</p><h4>Terrain Parks</h4><span>● Refinery Park</span>"
+                "<span>● Progression Park</span><div>Finnland</div><i>●</i><span>CLOSED</span><p>10:00am - 5:00pm</p>"
+                "<p>For updates on all trails, lifts, conditions, and mountain status</p>")
+        e = browse.read(sources["alyeska"], page)
+        self.assertEqual(([2, 4], ["Aerial Tram", "Glacier Bowl Express"]), (e["lifts"], e["openLifts"]))
+        self.assertTrue(e["browser"])
+        page = ("<h2>CURRENT LIFT OPERATIONAL STATUS</h2><h4>Chair 1 - Triple Nugget</h4><b>OPEN</b><p>Type: Triple Chair</p>"
+                "<h4>Chair 3 - Motherlode</h4><b>CLOSED</b><p>Type: Triple Chair</p><h2>CURRENT TRAIL OPERATIONAL STATUS</h2>"
+                "<h4>Alley Way</h4><b>OPEN</b><p>Area: Lower Mountain</p>")
+        self.assertEqual([1, 2], browse.read(sources["dodge-ridge"], page)["lifts"])
+        page = "<div>MOUNTAIN REPORT</div><div>LIFTS OPEN</div><div>3</div><div>of</div><div>4</div>"
+        self.assertEqual([3, 4], browse.read(sources["cherry-peak"], page)["lifts"])
+        # Showdown's report reads "Trails open 0 of 38 Lifts open 0 of 4": the first style took "0 of 38 Lifts open"
+        page = "<p>On the mountain Trails open 0 of 38 Lifts open 0 of 4 Primary surface</p><p>0 of 39 trails open</p>"
+        e = browse.read(sources["showdown"], page)
+        self.assertEqual(([0, 4], [0, 38]), (e["lifts"], e["trails"]))
 
 
 if __name__ == "__main__":
