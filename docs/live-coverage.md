@@ -3,15 +3,17 @@
 Which resorts Lapin can show live open/closed lifts for (`.github/terrain/sources.json`, read every 30 minutes by
 `terrain-status`; script-built pages hourly in lift hours by `terrain-browser`). Kept up to date batch by batch.
 
-**Live** = a reader in `sources.json`. **Total** = the roster's downhill resorts in the US and Canada (705; 288 of
-them on a pass). Cross-country and sightseeing-only areas aren't counted. Resorts abroad aren't counted yet.
+**Live** = a reader in `sources.json`. **Total** = the roster's downhill resorts (cross-country and sightseeing-only
+areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,181 abroad (344 on a pass), 1,886 in all.
 
-| | Live / total | On a pass |
-|---|---|---|
-| main before this work (5 Dec 2026) | 116 / 705 | |
-| + PR #7 (resorts' own JSON feeds, hourly browser reader) | 130 / 705 | 111 / 288 |
-| + batch 1 | 136 / 705 | 117 / 288 |
-| + batch 2 | 141 / 705 | 121 / 288 |
+| | US and Canada | Abroad | All | On a pass (of 632) |
+|---|---|---|---|---|
+| main before this work (5 Dec 2026) | 116 / 705 | 0 / 1,181 | 116 / 1,886 | 101 |
+| + PR #7 (resorts' own JSON feeds, hourly browser reader) | 130 | 0 | 130 | 111 |
+| + batch 1 | 136 | 0 | 136 | 117 |
+| + batch 2 | 141 | 0 | 141 | 121 |
+| + batch 3 | 143 | 17 | 160 | 138 |
+| + batch 4 | 143 | 43 | 186 | 149 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -52,6 +54,48 @@ New kind `pattern`: a page's own words for its counts, one pattern each for lift
 | Mount Kato | Indy | snow report's lift list, headless browser hourly (`rows`) | 0/9 |
 | Discovery Ski Area | none | snow report, "Lifts Open 0/8" (`counts`, lifts only) | 0/8 |
 
+### Batch 3: Intermaps, and six resorts' own feeds (160)
+
+Intermaps draws the interactive piste maps of many Alpine resorts, and each map loads a public JSON feed
+(`winter.intermaps.com/<area>/data`) with every lift's and run's status. One reader (`json`, now with `max` for
+areas over 60 lifts and `trails` for the run counts) covers all of them. Probing about 175 area names
+(`terrain-discover` step 13) found 60 that answer; batches 3 and 4 add the ones that match one roster resort and
+were updated within the last ten days.
+
+| Resort | Pass | Source | Read (lifts, runs) |
+|---|---|---|---|
+| Ischgl | Ikon | Intermaps (silvretta_arena) | 35/46, 54/89 |
+| Sölden | Epic | Intermaps | 26/31, 34/58 |
+| Ski Arlberg | Epic | Intermaps (85 lifts) | 42/85, 50/200 |
+| Zillertal Arena | Epic | Intermaps | 33/52, 38/85 |
+| Mayrhofen | Epic | Intermaps | 27/47, 32/62 |
+| Hochzillertal-Hochfügen | Epic | Intermaps | 17/47, 26/63 |
+| Corvatsch | Ikon | Intermaps | 0/14 (not open yet) |
+| Kronplatz | Ikon | Intermaps | 29/32, 43/54 |
+| Davos Klosters | | Intermaps, all of Davos Klosters | 18/50, 3/79 |
+| Obertauern | Indy | Intermaps | 22/26, 37/86 |
+| Stubai Glacier | Snow Card Tirol | Intermaps | 17/25, 18/36 |
+| Golm | | Intermaps | 8/9, 6/17 |
+| Brandnertal | | Intermaps | 6/15, 6/35 |
+| Kitzsteinhorn | Epic | Intermaps | 16/23, 12/33 |
+| Kitzbühel | Ikon | KitzSki's own live data (`jsoncounts`) | 30/58 |
+| Ponte di Legno-Tonale | Epic | the resort's own counts feed (`jsoncounts`) | 21/29 |
+| Silvretta Montafon | Epic | the site's header counts feed (`jsoncounts`) | 15/34 |
+| Wachusett | | the resort's own status API (`json`) | 0/8 |
+| Holiday Valley | | snow report, headless browser hourly (`counts`) | 0/13, 0/60 |
+
+### Batch 4: 26 more on Intermaps (186)
+
+Braunwald, Feldberg, Grebenzen, Hochkar, Malbun, Zoncolan, Saalbach (Skicircus, 73 lifts), Schladming-Dachstein (83),
+Madonna di Campiglio, Garmisch-Classic, Nauders, Pitztal Glacier, Dachstein West, Kreischberg, Katschberg,
+Bad Kleinkirchheim, Gerlitzen, Turracher Höhe, Mölltaler Gletscher, Hinterstoder, Hochficht, Saas-Fee, Gstaad,
+Sulden, Ofterschwang-Gunzesried, Portes du Soleil (182 lifts). Live reads on 5 Dec, open/total lifts: Braunwald 2/6,
+Feldberg 2/13, Grebenzen 6/8, Hochkar 5/8, Malbun 0/4, Zoncolan 6/11, Saalbach 52/73, Schladming 55/83, Madonna di
+Campiglio 49/59, Garmisch-Classic 1/19, Nauders 0/15, Pitztal 7/13, Dachstein West 14/21, Kreischberg 11/13,
+Katschberg 11/16, Bad Kleinkirchheim 7/23, Gerlitzen 18/21, Turracher Höhe 10/16, Mölltal 6/9, Hinterstoder 7/13,
+Hochficht 7/9, Saas-Fee 14/23, Gstaad 14/42, Sulden 8/11, Ofterschwang 0/7, Portes du Soleil 11/182; run counts too
+for all but Braunwald.
+
 ## Skipped
 
 | Resort | Why |
@@ -64,6 +108,9 @@ New kind `pattern`: a page's own words for its counts, one pattern each for lift
 | Bottineau, Hunt Hollow, Holimont, Whaleback, Big Rock, Hockley Valley, Canaan Valley, Crystal Mountain MI, Buck Hill, Bromont, Marquette | rendered pages have hours or news but no lift status or counts |
 | Camelback, Schuss (Shanty Creek), Caberfae, Big Snow, Granby Ranch, Spirit Mountain, Mt Washington, Gore | robots.txt refuses |
 | Centre Vorlage | its only lift count is Trailforks' bike data |
+| Windham, Shiga Kogen, Jungfrau, Engelberg, Aletsch Arena, Arosa Lenzerheide, Gudauri, Ishiuchi, Rosa Khutor area, Pal Arinsal, Bosco Gurin | Intermaps answers, but the feed was last changed in October or early November with every lift closed, though some of these are open: probably no longer kept up. Add when it updates |
+| Zell am See (Schmittenhöhe), SkiWelt, Hintertux, Spieljoch, St. Moritz (Corviglia), Hörnerbahn Bolsterlang, Salzkammergut areas | the Intermaps feed covers a larger group of areas than the roster's resort (Alpin Card, all of Engadin, Tux-Finkenberg ...), or most lifts read "unknown" |
+| Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Hintertux, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
 | Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
 
 ## Notes
