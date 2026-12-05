@@ -183,6 +183,15 @@ class Rcr(unittest.TestCase):
                          collect.rcr_when(dated("Dec 1, 2026"), -7, now))
 
 
+    def test_stoneham_day_table(self):
+        table = ("<div class=\"snowreport-column-wrapper\"><div>Pistes ouvertes</div><div>12 / 43</div>"
+                 "<div>Remont&eacute;es</div><div>3 / 6</div><div>A - L\\'Aliz&eacute;</div></div>")
+        collect.get = lambda url: self.SET.format("conditionsDay", f"'{table}'")
+        out = collect.rcr({"url": "u", "tz": -5})
+        self.assertEqual([3, 6], out["lifts"])
+        self.assertEqual([12, 43], out["trails"])
+
+
 class BoyneList(unittest.TestCase):
     def test_icon_names(self):
         rows = "".join(f'<li> <img src="/images/FaxReport/{n}" alt="" /> Lift {i}</li>' for i, n in enumerate(
@@ -277,6 +286,8 @@ class Browser(unittest.TestCase):
         self.assertIsNone(collect.browser_reading("never", self.NOW)[1])
         # collect.run never downloads a browser entry itself
         collect.get = lambda url: self.fail("fetched")
+        # run() reads the clock: a reading made just now (a fixed date here goes stale 36 hours later)
+        collect._browser["readings"]["fresh"]["at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         self.assertEqual([3, 7], collect.run(("fresh", {"kind": "rows", "url": "u", "browser": True}))[1]["lifts"])
         collect._browser.clear()
 

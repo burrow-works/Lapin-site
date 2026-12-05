@@ -361,7 +361,8 @@ def rcr(src):
     """Dec 2026: Resorts of the Canadian Rockies sites (Kicking Horse, Fernie, Kimberley, Nakiska, Mont-Sainte-Anne)
     fill their snow report from /refresh/refresh.php, which sets each element by script. The western four set one
     element per lift, snowReport<Lift>Status = "GOLDEN EAGLE EXPRESS: CLOSED" (tube, rail park, cross-country and
-    terrain-face elements left out); Mont-Sainte-Anne sets only "Jour 0 / 9", its day lifts open of all."""
+    terrain-face elements left out); Mont-Sainte-Anne sets only "Jour 0 / 9", its day lifts open of all; Stoneham its
+    day table with "Remontées 0 / 6" and "Pistes ouvertes 0 / 43"."""
     page = get(src["url"])
     found = {}
     for key, val in RCR_SET.findall(page):
@@ -375,9 +376,19 @@ def rcr(src):
         out.update(lifts=[len(open_names), len(found)], openLifts=open_names)
     else:
         m = re.search(r"Jour\s*<div[^>]*>\s*(\d+)\s*/\s*(\d+)", page)
-        if not m:
-            raise ValueError("no lift status in the refresh script")
-        out["lifts"] = [int(m.group(1)), int(m.group(2))]
+        if m:
+            out["lifts"] = [int(m.group(1)), int(m.group(2))]
+        else:
+            # Stoneham (Dec 2026): the day's table, conditionsDay, prints "Pistes ouvertes | 0 / 43 | Remontées | 0 / 6".
+            day = re.search(r"getElementById\('conditionsDay'\)\.innerHTML\s*=\s*'(.*?)';\s*\}", page, re.S)
+            text = boyne_text(day.group(1)) if day else ""
+            lifts = re.search(r"Remont\S*es \| (\d+) / (\d+) \|", text)
+            trails = re.search(r"Pistes ouvertes \| (\d+) / (\d+) \|", text)
+            if not lifts or not 0 < int(lifts.group(2)) <= 60 or int(lifts.group(1)) > int(lifts.group(2)):
+                raise ValueError("no lift status in the refresh script")
+            out["lifts"] = [int(lifts.group(1)), int(lifts.group(2))]
+            if trails and int(trails.group(1)) <= int(trails.group(2)):
+                out["trails"] = [int(trails.group(1)), int(trails.group(2))]
     at = rcr_when(page, src.get("tz", -7))
     if at:
         out["reported"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
