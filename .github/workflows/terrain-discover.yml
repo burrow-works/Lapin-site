@@ -7,7 +7,7 @@ on:
         required: false
         default: ""
       step:
-        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets, 8 = try the readers named in states (ids), nothing pushed, 9 = save the step 9 addresses and list the shared feeds, 10 = step 7 for resorts on no pass, 11 = open the bigger uncovered resorts' pages in headless Chromium, 12 = read the browser entries named in states (ids) in headless Chromium, nothing pushed"
+        description: "1 = find pages, 2 = look inside them, 6 = save pages, 7 = save Indy pages and their widgets, 8 = try the readers named in states (ids), nothing pushed, 9 = save the step 9 addresses and list the shared feeds, 10 = step 7 for resorts on no pass, 11 = open the bigger uncovered resorts' pages in headless Chromium, 12 = read the browser entries named in states (ids) in headless Chromium, nothing pushed, 13 = fetch the addresses in probe.json to the discovery-probe branch"
         required: false
         default: "1"
 permissions:
@@ -108,3 +108,18 @@ jobs:
           python3 -m playwright install --with-deps chromium > /dev/null
           BROWSE_DUMP=1 python3 .github/terrain/browse.py try-out "$IDS"
           python3 -c "import json; print(json.dumps(json.load(open('try-out/browser.json')), indent=1)[:6000])"
+      - name: Step 13, fetch the addresses in probe.json and save the answers to the discovery-probe branch
+        if: ${{ inputs.step == '13' }}
+        run: |
+          if grep -q '"browser": true' .github/terrain/probe.json; then
+            pip install -q playwright==1.49.1
+            python3 -m playwright install --with-deps chromium > /dev/null
+          fi
+          python3 .github/terrain/discover13.py discovery-out
+          cd discovery-out
+          git init -q -b discovery-probe
+          git config user.name "lapin-discovery"
+          git config user.email "lapin-discovery@users.noreply.github.com"
+          git add -A
+          git commit -qm "Probe answers saved $(date -u +%FT%RZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-probe
