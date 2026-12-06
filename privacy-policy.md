@@ -30,9 +30,9 @@ Location is used for two things, each off until you choose it: Day check-ins and
 
 **Day check-ins** are off until you turn them on in Settings.
 
-- When the app is open, it asks the phone where it is, to see whether you're at a resort on your passes.
-- If you also allow location all the time, Android watches the area around nearby resorts on your passes. After about
-  90 minutes at one, the app shows a notification asking whether to log the day. Nothing is logged unless you tap Log it.
+- When the app is open, it asks the phone where it is, to see whether you're at a resort on your passes, and if so asks
+  whether to log the day. Nothing is logged unless you tap Log it.
+- Check-ins use your location only while the app is open. Lapin doesn't ask for location all the time.
 
 Check-ins don't store your location.
 
