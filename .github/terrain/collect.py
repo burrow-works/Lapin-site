@@ -6,6 +6,11 @@ status and write status.json, which the app downloads. Three kinds of source, fo
   vail       the resort's lift-and-terrain page embeds FR.TerrainStatusFeed (lifts with Status, trails with IsOpen)
   mtnpowder  the MtnPowder feed the resort's own report page loads (www.mtnpowder.com/feed?resortId=N)
   counts     the report page prints "Lifts Open 4 of 9" / "Open Trails 12/60": the two numbers only
+  json       the resort's own JSON feed that its status page loads: a list of lifts with a name and a status
+  (and boyne, open_lifts, rows, alta, rcr for single sites and templates; see KINDS)
+
+An entry with "browser": true is a page built by script: browse.py reads it in headless Chromium, hourly in the
+resort's lift hours, and saves the reading on the terrain-browser branch; this script uses the last reading.
 
 Nothing is guessed: a page that can't be read or parsed keeps its last good entry, with that entry's own time, so the
 app can say how old it is. Polite: robots.txt is honoured, one request per resort per run, an identifying
@@ -25,8 +30,11 @@ import urllib.robotparser
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "LapinTerrainStatus/1.0 (+https://github.com/burrow-works/lapin-site)"
 OLD = "https://raw.githubusercontent.com/burrow-works/lapin-site/terrain/status.json"
+# Readings browse.py made in headless Chromium (hourly, lift hours only) for pages built by script.
+BROWSER = "https://raw.githubusercontent.com/burrow-works/lapin-site/terrain-browser/browser.json"
 FORMAT = 1
 _robots = {}
+_browser = {}
 
 
 def get(url):
@@ -108,9 +116,9 @@ def pair(text, noun, style):
     return None
 
 
-def read_counts(text):
+def read_counts(text, only=None):
     best = (None, None)
-    for style in STYLES:
+    for style in (STYLES if only is None else STYLES[only:only + 1]):
         got = (pair(text, LIFT, style), pair(text, TRAIL, style))
         if sum(x is not None for x in got) > sum(x is not None for x in best):
             best = got
@@ -121,7 +129,9 @@ def counts(src):
     page = get(src["url"])
     page = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    lifts, trails = read_counts(text)
+    lifts, trails = read_counts(text, src.get("style"))   # "style": an index into STYLES, where another misreads
+    if src.get("what") == "lifts":
+        trails = None      # a page whose trail counts are per difficulty ("Easiest 0 of 8 trails open"): lifts only
     if not lifts and not trails:
         raise ValueError("no counts on the page")
     out = dict(url=src["url"])
@@ -230,6 +240,114 @@ def rows(src):
     return dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
 
 
+def walk(o, path):
+    """The items at a dotted path in a JSON document: "facilities.areas.area.*.lifts.lift.*", where * is every item
+    of a list or every value of an object. Yields (key, item); key is the object key a * took, or None."""
+    items = [(None, o)]
+    for part in path.split("."):
+        nxt = []
+        for _, it in items:
+            if part == "*":
+                if isinstance(it, list):
+                    nxt += [(None, x) for x in it]
+                elif isinstance(it, dict):
+                    nxt += list(it.items())
+            elif isinstance(it, dict) and it.get(part) is not None:
+                nxt.append((None, it[part]))
+        items = nxt
+    return items
+
+
+def iso_utc(value):
+    """An ISO 8601 time with its offset ("2026-12-03T00:00:02Z", "2026-12-02T06:00:00.000-07:00") as naive UTC."""
+    t = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    return t.astimezone(dt.timezone.utc).replace(tzinfo=None) if t.tzinfo else t
+
+
+def pick(it, path):
+    """A value inside one item by a dotted path ("popup.title", "Status.Open"); None when any step is missing."""
+    for part in path.split("."):
+        if not isinstance(it, dict):
+            return None
+        it = it.get(part)
+    return it
+
+
+def json_list(src):
+    """Dec 2026: a resort's own JSON feed, the one its lift status page loads, listing each lift with its status
+    (Big Sky's, Brighton's and Cypress's "reportpal", Aspen's LiftStatus feed, Ski Santa Fe, Jackson Hole).
+
+    sources.json gives `list`, the dotted path to the lifts (see walk), `name` and `status`, the keys in each (dotted
+    for a nested one: "popup.title" in Intermaps' feeds, "Status.Open" (true/false) in Wachusett's; `name`
+    "@key" takes the object key, for a feed keyed by lift: "silver_king_lift" reads "Silver King Lift"), and optionally `open` (default "open|on hold|on_hold|hold")
+    and `updated`, the path to the feed's own time for its lifts, used as the reading's time. `max` (default 60) is the
+    most lifts a reading may have, for the big linked Alpine areas (Ski Arlberg: 85). `trails`, a path to the runs
+    in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts."""
+    data = json.loads(get(src["url"]))
+    found = []
+    for key, it in walk(data, src["list"]):
+        if not isinstance(it, dict):
+            continue
+        if src.get("name") == "@key":
+            name = str(key).replace("_", " ").title() if key is not None else None
+        else:
+            name = pick(it, src.get("name", "name"))
+        st = pick(it, src.get("status", "status"))
+        if name is not None and st is not None:
+            found.append((str(name).strip(), str(st).strip()))
+    if len(found) < 2 or len(found) > src.get("max", 60):
+        raise ValueError(f"{len(found)} lifts in the feed")
+    is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
+    open_names = [n for n, st in found if is_open.fullmatch(st)]
+    out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
+    if src.get("trails"):
+        runs = [str(pick(it, src.get("status", "status"))).strip() for _, it in walk(data, src["trails"])
+                if isinstance(it, dict) and pick(it, src.get("status", "status")) is not None]
+        if runs:
+            out["trails"] = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
+    if src.get("updated"):
+        got = walk(data, src["updated"])
+        if got and got[0][1]:
+            out["reported"] = iso_utc(got[0][1]).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return out
+
+
+def json_counts(src):
+    """Dec 2026: a resort's own JSON feed that gives only counts (Taos: {"liftsOpen": 4, "liftsTotal": 10, ...}).
+    sources.json gives the dotted paths (see walk) `lifts_open`, `lifts_total` and optionally `trails_open`,
+    `trails_total`."""
+    data = json.loads(get(src["url"]))
+
+    def num(path):
+        got = walk(data, path) if path else []
+        return int(got[0][1]) if got and str(got[0][1]).isdigit() else None
+
+    out = dict(url=src.get("page") or src["url"])
+    for what in ("lifts", "trails"):
+        o, t = num(src.get(f"{what}_open")), num(src.get(f"{what}_total"))
+        if o is not None and t and 0 < t <= (400 if what == "trails" else 60) and o <= t:
+            out[what] = [o, t]
+    if "lifts" not in out:
+        raise ValueError("no lift counts in the feed")
+    return out
+
+
+def pattern(src):
+    """Dec 2026: a page whose counts read in its own words ("Télésièges | 0/7 | ouverts", Mont Sutton; "Remontées
+    mécaniques ouvertes | 0/6", Owl's Head). sources.json gives `lifts` and optionally `trails`, each a pattern with
+    two groups (open, total), matched on the page's text with cells separated by " | " (as rows reads it). `max`
+    (default 60) is the most lifts a count may have (the 4 Vallées: 75)."""
+    text = boyne_text(get(src["url"]))
+    out = dict(url=src["url"])
+    for what in ("lifts", "trails"):
+        m = re.search(src[what], text, re.I) if src.get(what) else None
+        if m and 0 < int(m.group(2)) <= (400 if what == "trails" else src.get("max", 60)) and int(m.group(1)) <= int(m.group(2)):
+            out[what] = [int(m.group(1)), int(m.group(2))]
+    if "lifts" not in out:
+        raise ValueError("no lift count on the page")
+    return out
+
+
 def alta(src):
     """Dec 2026: Alta's lift and terrain status page carries its data as JSON; "liftStatus": {"lifts": [{"name": ..,
     "open": true|false}, ..]} is the lift list the page draws."""
@@ -298,7 +416,8 @@ def rcr(src):
     """Dec 2026: Resorts of the Canadian Rockies sites (Kicking Horse, Fernie, Kimberley, Nakiska, Mont-Sainte-Anne)
     fill their snow report from /refresh/refresh.php, which sets each element by script. The western four set one
     element per lift, snowReport<Lift>Status = "GOLDEN EAGLE EXPRESS: CLOSED" (tube, rail park, cross-country and
-    terrain-face elements left out); Mont-Sainte-Anne sets only "Jour 0 / 9", its day lifts open of all."""
+    terrain-face elements left out); Mont-Sainte-Anne sets only "Jour 0 / 9", its day lifts open of all; Stoneham its
+    day table with "Remontées 0 / 6" and "Pistes ouvertes 0 / 43"."""
     page = get(src["url"])
     found = {}
     for key, val in RCR_SET.findall(page):
@@ -312,9 +431,19 @@ def rcr(src):
         out.update(lifts=[len(open_names), len(found)], openLifts=open_names)
     else:
         m = re.search(r"Jour\s*<div[^>]*>\s*(\d+)\s*/\s*(\d+)", page)
-        if not m:
-            raise ValueError("no lift status in the refresh script")
-        out["lifts"] = [int(m.group(1)), int(m.group(2))]
+        if m:
+            out["lifts"] = [int(m.group(1)), int(m.group(2))]
+        else:
+            # Stoneham (Dec 2026): the day's table, conditionsDay, prints "Pistes ouvertes | 0 / 43 | Remontées | 0 / 6".
+            day = re.search(r"getElementById\('conditionsDay'\)\.innerHTML\s*=\s*'(.*?)';\s*\}", page, re.S)
+            text = boyne_text(day.group(1)) if day else ""
+            lifts = re.search(r"Remont\S*es \| (\d+) / (\d+) \|", text)
+            trails = re.search(r"Pistes ouvertes \| (\d+) / (\d+) \|", text)
+            if not lifts or not 0 < int(lifts.group(2)) <= 60 or int(lifts.group(1)) > int(lifts.group(2)):
+                raise ValueError("no lift status in the refresh script")
+            out["lifts"] = [int(lifts.group(1)), int(lifts.group(2))]
+            if trails and int(trails.group(1)) <= int(trails.group(2)):
+                out["trails"] = [int(trails.group(1)), int(trails.group(2))]
     at = rcr_when(page, src.get("tz", -7))
     if at:
         out["reported"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -322,7 +451,8 @@ def rcr(src):
 
 
 KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne, "open_lifts": open_lifts,
-         "rows": rows, "alta": alta, "rcr": rcr}
+         "rows": rows, "alta": alta, "rcr": rcr, "json": json_list,
+         "jsoncounts": json_counts, "pattern": pattern}
 
 
 def local_day(now, lon):
@@ -333,6 +463,8 @@ def local_day(now, lon):
 def run(item):
     rid, src = item
     url = src.get("url") or f"https://www.mtnpowder.com/feed?resortId={src['ids'][0]}"
+    if src.get("browser"):
+        return browser_reading(rid)
     try:
         if not allowed(url):
             return rid, None, "robots.txt disallows"
@@ -345,6 +477,17 @@ def run(item):
         return rid, entry, None
     except Exception as e:
         return rid, None, f"{type(e).__name__}: {str(e)[:120]}"
+
+
+def browser_reading(rid, now=None):
+    """A page that only a browser can read is read by browse.py, hourly in lift hours, not here: take its last reading,
+    with the time it was read, for a day and a half (overnight it is the day's last reading)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    got = (_browser.get("readings") or {}).get(rid)
+    if got and keep(got, now):
+        return rid, dict(got), None
+    err = ((_browser.get("failing") or {}).get(rid) or {}).get("error")
+    return rid, None, err or "no browser reading in the last 36 hours"
 
 
 def mark(entry, prev, day):
@@ -391,6 +534,11 @@ def main(out_dir):
     except Exception:
         old_file = {}
     old = old_file.get("resorts", {})
+    if any(src.get("browser") for src in sources.values()):
+        try:
+            _browser.update(json.loads(get(BROWSER)))
+        except Exception:
+            pass                         # none yet: those resorts read as failing until browse.py has run
     old_failing = old_file.get("failing", {})
     failing = {}
     resorts, ok, failed = {}, 0, []

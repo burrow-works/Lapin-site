@@ -3,6 +3,14 @@
   "kind": "vail",
   "url": "https://www.aftonalps.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "aletsch-arena": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=51&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.aletscharena.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
  "alpine-valley-oh": {
   "kind": "vail",
   "url": "https://www.alpinevalleyohio.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -25,6 +33,51 @@
   "kind": "alta",
   "url": "https://www.alta.com/lift-terrain-status"
  },
+ "alta-badia": {
+  "kind": "pattern",
+  "url": "https://www.altabadia.org/en/winter-holidays/italian-alps/open-lifts-snow-report.html",
+  "lifts": "Open lifts \\| (\\d+) / (\\d+) \\| Lifts",
+  "note": "Alta Badia's open lifts page: Open lifts 41 / 54. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "alyeska": {
+  "kind": "rows",
+  "browser": true,
+  "hours": [
+   8,
+   18
+  ],
+  "url": "https://www.alyeskaresort.com/mountain-report-winter/",
+  "start": "LIFT STATUS REPORT AND HOURS",
+  "end": "For updates on all trails",
+  "row": "\\|\\s*([^|●\\d\\s][^|●]*?(?:\\s*\\|\\s*[^|●\\d\\s][^|●]*?)?)\\s*\\|\\s*●\\s*(?:\\|\\s*)?(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+  "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026. A name may span two cells (GLACIER BOWL | EXPRESS)."
+ },
+ "andermatt-sedrun": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/andermatt_sedrun_disentis/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.andermatt-sedrun-disentis.ch/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "annaberg": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/annaberg/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.annaberg.info/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "anzere": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=212&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.anzere.ch",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
  "arapahoe-basin": {
   "ids": [
    93
@@ -38,9 +91,32 @@
   "end": "Grooming Report",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A)\\b"
  },
+ "aspen-mountain": {
+  "kind": "json",
+  "url": "https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=AspenMountain&areas=&isSummer=False",
+  "list": "liftStatuses.*",
+  "name": "liftName",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
+ "aspen-snowmass": {
+  "kind": "json",
+  "url": "https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=Snowmass&areas=&isSummer=False",
+  "list": "liftStatuses.*",
+  "name": "liftName",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
  "attitash": {
   "kind": "vail",
   "url": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "bad-kleinkirchheim": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/bad_kleinkirchheim/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.badkleinkirchheim.com/bergbahnen-skigebiet/skigebiet/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "banff-sunshine": {
   "kind": "counts",
@@ -56,6 +132,15 @@
   "start": "\\|",
   "row": "\\|\\s*([^|]*?(?:Lift|conveyor))\\s*\\|\\s*(open|closed)(?=\\s*\\|)"
  },
+ "bergeralm": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/bergeralm/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.bergeralm.net/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "big-bear-ca": {
   "ids": [
    57,
@@ -66,6 +151,13 @@
  "big-boulder": {
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "big-sky": {
+  "kind": "json",
+  "url": "https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
  "bittersweet": {
   "kind": "rows",
@@ -84,6 +176,13 @@
   ],
   "kind": "mtnpowder"
  },
+ "bogus-basin": {
+  "kind": "pattern",
+  "url": "https://bogusbasin.org/your-mountain/trails-grooming/",
+  "lifts": "(\\d+) of (\\d+) lifts are open",
+  "trails": "(\\d+) of (\\d+) trails are open",
+  "note": "Trails and grooming page: 0 of 10 lifts are open today. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
  "boston-mills": {
   "kind": "vail",
   "url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -91,6 +190,33 @@
  "boyne-mountain": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/bm/printablereports"
+ },
+ "brandnertal-brand-burserberg": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/brandnertal/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-diversity/active/skiing",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "brauneck": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/brauneck/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.brauneck-bergbahn.de/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "braunwald": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/braunwald/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.braunwald.ch/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "breckenridge": {
   "kind": "vail",
@@ -100,6 +226,13 @@
   "kind": "counts",
   "url": "https://bridgerbowl.com"
  },
+ "brighton": {
+  "kind": "json",
+  "url": "https://www.brightonresort.com/api/reportpal?resortName=br&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
  "bromley": {
   "kind": "counts",
   "url": "https://bromley.com/snow-report"
@@ -108,6 +241,13 @@
   "kind": "counts",
   "url": "https://bryceresort.com/mountain-info/conditions"
  },
+ "buck-hill": {
+  "kind": "rows",
+  "url": "https://buckhill.com/skiing-snowboarding/winter-trail-map/",
+  "start": "\\| LIFTS \\| STATUS \\| NOTES",
+  "row": "\\|\\s*\\d+\\s*-\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)\\s*\\|",
+  "note": "Numbered lift table under LIFTS | STATUS | NOTES ('5 - Redtail Ridge Rope Tow | OPEN'); found by the Dec 5-6 research run, read by terrain-discover step 8 on 6 Dec 2026 (1 of 10 open), Dec 2026."
+ },
  "buffalo-ski-club": {
   "kind": "rows",
   "url": "https://www.buffaloskicenter.com/trail-conditions/",
@@ -115,11 +255,27 @@
   "end": "Area \\(",
   "row": "\\|\\s*(?:Chair Lift|Conveyor|Handle Tow|T-Bar|Rope Tow|Surface Lift)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(open|closed|on hold)(?=\\s*\\|)"
  },
+ "campo-felice": {
+  "kind": "pattern",
+  "url": "https://www.campofelice.it/ita/impianti.php",
+  "lifts": "Impianti aperti : \\| (\\d+)/ (\\d+)",
+  "trails": "Piste aperte : \\| (\\d+)/ (\\d+)",
+  "note": "Lifts page: Impianti aperti 0/14, Piste aperte 0/24. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
  "cannon": {
   "kind": "open_lifts",
   "url": "https://www.cannonmt.com/mountain-report",
   "lifts_total": 10,
   "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026."
+ },
+ "cari": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/cari/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "http://www.cari.ch/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "cascade-mountain": {
   "kind": "counts",
@@ -131,6 +287,16 @@
   "start": "\\| LIFTS \\| Lift \\| Status",
   "end": "Links \\| Slope Passes",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)"
+ },
+ "cherry-peak": {
+  "kind": "counts",
+  "browser": true,
+  "hours": [
+   9,
+   22
+  ],
+  "url": "https://www.skicpr.com/ski-report",
+  "note": "Wix page drawn by script ('LIFTS OPEN 3 of 4'): read by browse.py in headless Chromium, Dec 2026."
  },
  "chestnut-mountain": {
   "kind": "open_lifts",
@@ -153,6 +319,15 @@
   "end": "\\| TRAILS \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET"
  },
+ "corvatsch": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/corvatsch/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.corvatsch-diavolezza.ch/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "cranmore": {
   "kind": "counts",
   "url": "https://cranmore.com/snow-report"
@@ -171,21 +346,144 @@
   ],
   "kind": "mtnpowder"
  },
+ "cypress": {
+  "kind": "json",
+  "url": "https://www.cypressmountain.com/api/reportpal?resortName=cy&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
+ "dachstein-west": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/dachstein_west/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.dachstein.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "damuls-mellau-faschina": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/damuels_mellau_faschina/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.damuels-mellau.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "davos-klosters": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/davos/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "note": "Intermaps' feed for the resort's interactive map covering all of Davos Klosters (Parsenn, Jakobshorn, Rinerhorn, Madrisa...; its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "deer-valley": {
   "ids": [
    49
   ],
   "kind": "mtnpowder"
  },
+ "diedamskopf": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/diedamskopf/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.diedamskopf.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "discovery-ski-area": {
+  "kind": "counts",
+  "url": "https://www.skidiscovery.com/snow-report/",
+  "note": "Snow report: Lifts Open 0/8 (its trails line has no total, so lifts only). Found by terrain-discover step 13, Dec 2026.",
+  "what": "lifts"
+ },
+ "dodge-ridge": {
+  "kind": "rows",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://dodgeridge.com/lift-status/",
+  "start": "CURRENT LIFT OPERATIONAL STATUS",
+  "end": "CURRENT TRAIL OPERATIONAL STATUS",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|\\s*Type)",
+  "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026."
+ },
  "donner-ski-ranch": {
   "kind": "counts",
   "url": "https://www.donnerskiranch.com/liftstatus"
+ },
+ "feldberg": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/feldberg/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.liftverbund-feldberg.de/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "fernie": {
   "kind": "rcr",
   "url": "https://skifernie.com/refresh/refresh.php",
   "page": "https://skifernie.com/conditions/lift-status/",
   "tz": -7
+ },
+ "flumserberg": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=37&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.flumserberg.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
+ "forni-di-sopra": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/forni_di_sopra/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.turismofvg.it/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "gargellen": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/gargellen/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.montafon.at/bergbahnen-gargellen",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "garmisch-classic": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/zugspitzbahn_garmisch/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://zugspitze.de/en/winter/skiarea/garmisch-classic",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "geikopf": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/geisskopf/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://geisskopf.de/winter/schneebericht-und-pisteninfos/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "gerlitzen-alpe": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/gerlitzen/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.gerlitzen.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "glen-eden": {
   "kind": "rows",
@@ -194,6 +492,32 @@
   "end": "\\| Easy \\| Intermediate",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "goldeck": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/goldeck/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://sportberg-goldeck.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "golm": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/golm/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.golm.at",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "grachen": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=52&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.graechen.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
  "grand-targhee": {
   "kind": "counts",
   "url": "https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report"
@@ -201,6 +525,15 @@
  "granite-peak": {
   "kind": "counts",
   "url": "https://www.skigranitepeak.com/mountain-info/mountain-report"
+ },
+ "grebenzen": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/grebenzen/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.grebenzen.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "greek-peak": {
   "kind": "rows",
@@ -216,6 +549,15 @@
   "start": "Lift Operations",
   "end": "Open at night|Run Status",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Standby|Scheduled)(?=\\s*\\|)"
+ },
+ "gstaad": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/gstaad/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.gstaad.ch/bergbahnen/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "gunstock": {
   "kind": "counts",
@@ -233,6 +575,73 @@
   "kind": "vail",
   "url": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "hinterstoder": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/hinterstoder/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://skisport.com/hinterstoder/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "hoch-ybrig": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/hoch_ybrig/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hoch-ybrig.ch",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "hochficht": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/hochficht/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hochficht.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "hochkar": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/hochkar/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hochkar.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "hochzeiger": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/hochzeiger/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hochzeiger.com",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "hochzillertal": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/hochzillertal/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hochzillertal.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "holiday-valley": {
+  "kind": "counts",
+  "url": "https://www.holidayvalley.com/snow-report/",
+  "note": "Snow report: LIFTS 0 / 13, TRAILS 0 / 60. Found by terrain-discover step 13, Dec 2026.",
+  "browser": true
+ },
+ "hotham": {
+  "kind": "pattern",
+  "url": "https://www.mthotham.com.au/on-mountain/conditions/lifts-terrain",
+  "lifts": "Open Lifts \\| (\\d+)/(\\d+)",
+  "trails": "Open Trails \\| (\\d+)/(\\d+)",
+  "note": "Lifts and terrain page: Open Lifts 0/14, Open Trails 0/105. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
  "hudson-bay-mountain": {
   "kind": "rows",
   "url": "https://www.hudsonbaymountain.com/",
@@ -243,15 +652,57 @@
   "kind": "vail",
   "url": "https://www.huntermtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "ischgl": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/silvretta_arena/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.ischgl.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "jack-frost": {
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "jackson-hole": {
+  "kind": "json",
+  "url": "https://jacksonhole-prod.zaneray.com/api/all.json",
+  "list": "lifts.*",
+  "status": "openingStatus",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026. FORECAST = expected to open today, not open yet."
+ },
+ "jaun": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=215&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.jaun.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
  },
  "june": {
   "ids": [
    59
   ],
   "kind": "mtnpowder"
+ },
+ "kals-matrei": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/kals_matrei/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.gg-resort.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "katschberg": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/katschberg/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.katschi.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "keystone": {
   "kind": "vail",
@@ -269,15 +720,111 @@
   "page": "https://skikimberley.com/",
   "tz": -7
  },
+ "king-pine": {
+  "kind": "json",
+  "url": "https://vicomap-cdn.resorts-interactive.com/api/details/821",
+  "list": "lifts.*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.kingpine.com/",
+  "note": "Resorts Interactive's (Vicomap) feed for King Pine's interactive trail map. A lift with no status (none given) isn't counted. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
  "kirkwood": {
   "kind": "vail",
   "url": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "kitzbuhel": {
+  "kind": "jsoncounts",
+  "url": "https://www.kitzski.at/webapi/ski/livedata?client=https%3A%2F%2Fsgm.kitzski.at&lang=en&region=KitzSki&umbMessageType=4",
+  "page": "https://www.kitzski.at/en/",
+  "lifts_open": "lift.open",
+  "lifts_total": "lift.total",
+  "trails_open": "pists.open",
+  "trails_total": "pists.total",
+  "note": "KitzSki's own live data feed, loaded by its home page. Found by terrain-discover step 13, Dec 2026."
+ },
+ "kitzsteinhorn": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/kitzsteinhorn/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "page": "https://www.kitzsteinhorn.at/en",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026.",
+  "trails": "slopes.*"
+ },
+ "kleinwalsertal": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/oberstdorf_kleinwalsertal/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.kleinwalsertal.com",
+  "note": "Intermaps' feed for the resort's interactive map with Oberstdorf's lifts too (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "klippitztorl": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/klippitztoerl/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.klippitz.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "koralpe": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/koralpe/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.koralpe-kaernten.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "kreischberg": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/kreischberg/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.kreischberg.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "kronplatz": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/kronplatz/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.kronplatz.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "lachtal": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/lachtal/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.lachtal.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "lake-louise": {
   "kind": "open_lifts",
   "url": "https://www.skilouise.com/snow-conditions/",
   "lifts_total": 13,
   "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026."
+ },
+ "lauchernalp": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/lauchernalp/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.loetschental.ch/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "le-massif": {
+  "kind": "counts",
+  "url": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
+  "note": "The site's header prints Open Lifts 2 /8, Open Trails 7 /53. Found by terrain-discover step 13, Dec 2026."
  },
  "le-relais": {
   "kind": "rows",
@@ -288,6 +835,22 @@
   "row": "<td>([^<]+)</td>\\s*<td[^>]*>\\s*<span class=\"element-status (\\w+)",
   "open": "open|ouvert|hold",
   "note": "The lift table gives each lift's day status as a class name (close or open); the night column is not read."
+ },
+ "leukerbad": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=48&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.leukerbad.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
+ "leysin": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=32&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://leysin.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
  },
  "liberty": {
   "kind": "vail",
@@ -303,6 +866,15 @@
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/lm/printablereports"
  },
+ "loser": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/loser/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.loser.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "lutsen": {
   "kind": "counts",
   "url": "https://www.lutsen.com/mountain-info/mountain-report"
@@ -311,11 +883,62 @@
   "kind": "vail",
   "url": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "madonna-di-campiglio": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/skiarea_campiglio_dolomiti_di_brenta/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.funiviecampiglio.it/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "malbun": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/malbun/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.bergbahnen.li/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "mammoth": {
   "ids": [
    60
   ],
   "kind": "mtnpowder"
+ },
+ "mayrhofen": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/mayrhofen/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.mayrhofner-bergbahnen.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "melchsee-frutt": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=117&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://www.melchsee-frutt.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
+ "middlebury-snowbowl": {
+  "kind": "counts",
+  "browser": true,
+  "what": "lifts",
+  "url": "https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl",
+  "note": "Alpine Media's lift and trail widget (the resort's own report embeds it), drawn by script. Trails are counted per difficulty, so lifts only. Found by terrain-discover step 13, Dec 2026."
+ },
+ "molltal-glacier": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/moelltaler_gletscher/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.moelltaler-gletscher.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "monarch": {
   "kind": "counts",
@@ -326,6 +949,13 @@
   "url": "https://mont-sainte-anne.com/refresh/refresh.php",
   "page": "https://mont-sainte-anne.com/en/alpine-skiing-snow-conditions/",
   "tz": -5
+ },
+ "mont-sutton": {
+  "kind": "pattern",
+  "url": "https://montsutton.com/conditions/",
+  "lifts": "T\\S+si\\S+ges \\| (\\d+)/(\\d+) \\| ouvert",
+  "trails": "Pistes \\| (\\d+)/(\\d+) \\| ouvert",
+  "note": "The conditions page: Télésièges 0/7 ouverts, Pistes 0/60 ouverts. Found by terrain-discover step 13, Dec 2026."
  },
  "montana-snowbowl": {
   "kind": "rows",
@@ -342,6 +972,15 @@
   "start": "\\| Chair Lift \\| Status",
   "end": "Uphill Access",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
+ "mount-kato": {
+  "kind": "rows",
+  "url": "https://mountkato.com/pages/public/mountain/snow-report/index.html",
+  "start": "Lifts Status",
+  "end": "Tubing Conveyor|Back Trails",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Drawn by script: read by browse.py in headless Chromium. Snow report's Lifts Status list (eight lifts and the ski conveyor; the tubing conveyor left out). Found by terrain-discover step 13, Dec 2026.",
+  "browser": true
  },
  "mount-snow": {
   "kind": "vail",
@@ -362,19 +1001,76 @@
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "mt-seymour": {
+  "kind": "rows",
+  "url": "https://mtseymour.ca/todays-conditions-hours",
+  "start": "Trail Map \\| Lifts",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*Run Status\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Today's conditions: each lift then its runs (Lodge Chair | Run Status | Closed). Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
  "nakiska": {
   "kind": "rcr",
   "url": "https://skinakiska.com/refresh/refresh.php",
   "page": "https://skinakiska.com/",
   "tz": -7
  },
+ "nauders": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/nauders/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.nauders.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "northstar": {
   "kind": "vail",
   "url": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "obergurgl": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/obergurgl_hochgurgl/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.obergurgl.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "obertauern": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/obertauern/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.obertauern.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "ofterschwang-gunzesried": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/ofterschwang/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://go-ofterschwang.de/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "okemo": {
   "kind": "vail",
   "url": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "ovindoli": {
+  "kind": "pattern",
+  "url": "https://ovindolimagnola.it/live.html",
+  "lifts": "Impianti aperti \\| (\\d+) \\| / \\| (\\d+)",
+  "trails": "Piste aperte \\| (\\d+) \\| / \\| (\\d+)",
+  "note": "Live page: Impianti aperti 0 / 12, Piste aperte 0 / 24. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "owls-head": {
+  "kind": "pattern",
+  "url": "https://owlshead.com/conditions-de-ski/",
+  "lifts": "Remont\\S+es m\\S+caniques ouvertes \\| (\\d+)/(\\d+)",
+  "trails": "Pistes ouvertes \\| (\\d+)/(\\d+) \\| Remont",
+  "note": "The conditions page: Remontées mécaniques ouvertes 0/6, Pistes ouvertes 0/50. Found by terrain-discover step 13, Dec 2026."
  },
  "palisades": {
   "ids": [
@@ -401,6 +1097,24 @@
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "petzen": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/petzen/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.petzen.net/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "piancavallo": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/piancavallo/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.piancavallodolomitifriulane.it/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "pine-knob-ski-and-snowboard-resort": {
   "kind": "rows",
   "url": "https://skipineknob.com/snow-report/",
@@ -408,9 +1122,118 @@
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "pitztal-glacier": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/pitztaler_gletscher/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.pitztaler-gletscher.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "pizol": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=47&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "page": "https://pizol.com/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
+ "planneralm": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/planneralm/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.planneralm.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "pleasant-mountain": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/pm/printablereports"
+ },
+ "pontedilegno-tonale": {
+  "kind": "jsoncounts",
+  "url": "https://www.pontedilegnotonale.com/api/live-overview/stats?pageId=1112",
+  "page": "https://www.pontedilegnotonale.com/en/",
+  "lifts_open": "impianti.openCount",
+  "lifts_total": "impianti.totalCount",
+  "trails_open": "piste.openCount",
+  "trails_total": "piste.totalCount",
+  "note": "The resort's live overview feed (impianti = lifts, piste = runs). Found by terrain-discover step 13, Dec 2026."
+ },
+ "portes-du-soleil": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/portes_du_soleil/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "max": 250,
+  "page": "https://www.portesdusoleil.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "powder-mountain": {
+  "kind": "json",
+  "url": "https://powdermountain.com/api/conditions",
+  "list": "status.sectorsData.*.lifts.*",
+  "status": "openingStatus",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
+ },
+ "rauris": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/rauris/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hochalmbahnen.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "red-mountain": {
+  "kind": "json",
+  "url": "https://api.redresort.com/report/full",
+  "list": "MountainReport.Lifts.*",
+  "name": "Name",
+  "status": "Status",
+  "updated": "MountainReport.DateTime",
+  "page": "https://www.redresort.com/report/",
+  "note": "The resort's own report API (its report page loads it). Status is empty before the season. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "riesneralm": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/riesneralm/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.riesneralm.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "saalbach": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "max": 120,
+  "page": "https://www.saalbach.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "saas-fee": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/saas_fee/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.saas-fee.ch/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "sappada": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/sappada/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.nevelandia.it/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "saskadena-six": {
   "kind": "rows",
@@ -419,17 +1242,81 @@
   "end": "(?<=\\| )Trails \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)"
  },
+ "schladming": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/schladming_dachstein/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "max": 120,
+  "page": "https://www.galsterberg.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "schweitzer": {
+  "kind": "mtnpowder",
+  "ids": [
+   168
+  ],
+  "note": "MtnPowder resort 168, the feed schweitzer.com's report loads, Dec 2026."
+ },
+ "serlesbahnen": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/serlesbahnen/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.stubai.at/skigebiete/serlesbahnen/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "seven-springs": {
   "kind": "vail",
   "url": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "showdown": {
+  "kind": "counts",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://www.showdownmontana.com/snow-report",
+  "note": "Drawn by script ('LIFTS OPEN 0 of 4'): read by browse.py in headless Chromium, Dec 2026.",
+  "style": 2
  },
  "sierra-at-tahoe": {
   "kind": "counts",
   "url": "https://sierraattahoe.com/weather-snow-report/"
  },
+ "sillian": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/sillian/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.hochpustertal-ski.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "silver-mountain": {
   "kind": "counts",
   "url": "https://silvermt.com/snow-report/"
+ },
+ "silvretta-montafon": {
+  "kind": "jsoncounts",
+  "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/en/navbar-live-info",
+  "page": "https://www.silvretta-montafon.at/en",
+  "lifts_open": "facility.value",
+  "lifts_total": "facility.maxValue",
+  "note": "The site's live info bar: cable cars and lifts open of all (runs are given in km, so not read). Found by terrain-discover step 13, Dec 2026."
+ },
+ "ski-arlberg": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/skiarlberg/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "max": 120,
+  "page": "https://www.skiarlberg.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "ski-martock": {
   "kind": "counts",
@@ -442,6 +1329,12 @@
   "row": "\\|\\s*([^|]+?\\s*\\|\\s*(?:Télésiège|Téléski|Tapis|Fil|Remontée)[^|]*?)\\s*\\|\\s*(Ouvert|Ouverte|Fermé|Fermée|En attente)(?=\\s*\\|)",
   "open": "ouverte?|en attente",
   "note": "French: Ouvert = open, Fermé = closed, En attente = on hold. Two lift tables (A to C and the carpets, then D)."
+ },
+ "ski-santa-fe": {
+  "kind": "json",
+  "url": "https://www.skisantafe.com/api/lifts?limit=100",
+  "list": "docs.*",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
  "snow-creek": {
   "kind": "vail",
@@ -461,11 +1354,46 @@
   ],
   "kind": "mtnpowder"
  },
+ "snowy-range": {
+  "kind": "rows",
+  "url": "https://snowyrangeski.com/",
+  "start": "LIFT REPORT",
+  "end": "Fun Facts",
+  "row": "\\|\\s*([^|:]+?):\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+  "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026."
+ },
+ "solden": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/soelden/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.soelden.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "solitude": {
   "ids": [
    65
   ],
   "kind": "mtnpowder"
+ },
+ "sonnenkopf": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/sonnenkopf/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.sonnenkopf.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "spitzingsee-tegernsee": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/spitzingsee/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.alpenbahnen-spitzingsee.de/de/skifahren-snowboarden.html",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "steamboat": {
   "ids": [
@@ -477,6 +1405,12 @@
   "kind": "vail",
   "url": "https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "stoneham": {
+  "kind": "rcr",
+  "url": "https://ski-stoneham.com/refresh/refresh.php",
+  "tz": -5,
+  "note": "Resorts of the Canadian Rockies' refresh script; Stoneham's day table (Remontées n / m). Found by terrain-discover step 13, Dec 2026."
+ },
  "stowe": {
   "kind": "vail",
   "url": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
@@ -487,6 +1421,33 @@
   ],
   "kind": "mtnpowder"
  },
+ "stubai-glacier": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/stubaier_gletscher/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.stubaier-gletscher.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "stuhleck-semmering": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/stuhleck/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.stuhleck.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "sudelfeld-bayrischzell": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/sudelfeld/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.sudelfeld.de/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "sugarbush": {
   "ids": [
    70
@@ -496,6 +1457,22 @@
  "sugarloaf": {
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/sl/printablereports"
+ },
+ "sulden": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/sulden/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.ortlerskiarena.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "summit-snoqualmie": {
+  "kind": "json",
+  "url": "https://summitatsnoqualmie.com/api/reportpal?resortName=ss&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "Boyne's reportpal feed (Summit West, Central, East, Alpental). Found by terrain-discover step 13, Dec 2026."
  },
  "sun-peaks": {
   "kind": "counts",
@@ -524,6 +1501,33 @@
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "taos": {
+  "kind": "jsoncounts",
+  "url": "https://www.skitaos.com/api/conditions?season=winter",
+  "page": "https://www.skitaos.com/lifts-trails",
+  "lifts_open": "liftsOpen",
+  "lifts_total": "liftsTotal",
+  "trails_open": "trailsOpen",
+  "trails_total": "trailsTotal",
+  "note": "The resort's own conditions feed, loaded by its lifts-trails page. Found by terrain-discover step 13, Dec 2026."
+ },
+ "tarvisio": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/tarvisio/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "tauplitz": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/tauplitz/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.dietauplitz.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "tenney": {
   "kind": "counts",
   "url": "https://skitenney.com/snow-report/"
@@ -531,6 +1535,13 @@
  "terry-peak": {
   "kind": "counts",
   "url": "https://terrypeak.com/snow-report"
+ },
+ "the-highlands": {
+  "kind": "json",
+  "url": "https://www.highlandsharborsprings.com/api/reportpal?resortName=th&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "updated": "liftsUpdated",
+  "note": "Boyne's reportpal feed, the one the resort's mountain report loads. Found by terrain-discover step 13, Dec 2026."
  },
  "timberline": {
   "kind": "rows",
@@ -552,9 +1563,64 @@
   "end": "TRAIL STATUS",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)\\b"
  },
+ "turracher-hohe": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/turracher_hoehe/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.turracherhoehe.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
  "vail": {
   "kind": "vail",
   "url": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "vent": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/vent/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.vent.at",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "verbier-4-vallees": {
+  "kind": "pattern",
+  "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=36&tab=web-wi",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "max": 90,
+  "page": "https://verbier4vallees.ch/",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. This page (Nendaz's) covers all of the 4 Vallées. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
+ },
+ "wachusett": {
+  "kind": "json",
+  "url": "https://axiom-api.wachusett.com/api/SnowReport/Status",
+  "page": "https://www.wachusett.com/",
+  "list": "Lifts.*",
+  "name": "Name",
+  "status": "Status.Open",
+  "open": "true",
+  "note": "The resort's own snow report feed, loaded by its site. Found by terrain-discover step 13, Dec 2026."
+ },
+ "weissee": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/weisssee_gletscherwelt/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.gletscherwelt-weissee.at/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "weissensee": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/weissensee/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.weissensee.com/de/Winter-World/Sun-Ski-World/Skigebiet-Weissensee",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "west-mountain": {
   "kind": "rows",
@@ -571,6 +1637,14 @@
   "kind": "vail",
   "url": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "whitewater": {
+  "kind": "json",
+  "url": "https://whitewatermountainresort.com/lifts-json/",
+  "list": "lifts.*",
+  "name": "@key",
+  "status": "key",
+  "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026. Keyed by lift (silver_king_lift)."
+ },
  "wild-mountain": {
   "kind": "counts",
   "url": "https://wildmountain.com/mountain-info/snow-report"
@@ -583,6 +1657,14 @@
   "kind": "vail",
   "url": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "winsport-canada-olympic-park": {
+  "kind": "rows",
+  "url": "https://www.winsport.ca/winsport-info/hill-report/",
+  "start": "Lifts \\| Status",
+  "end": "Other \\| Status",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Hill report: Lifts | Status | 88 Lift Express | Closed ... Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
  "winter-park": {
   "ids": [
    5
@@ -592,5 +1674,23 @@
  "winterplace": {
   "kind": "counts",
   "url": "https://winterplace.com/mountain/snow-report"
+ },
+ "zillertal-arena": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/zillertalarena/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.zillertalarena.com/",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "zoncolan": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/ravascletto_zoncolan/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.turismofvg.it/en/mountain365/ski-area-ravascletto-zoncolan",
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  }
 }

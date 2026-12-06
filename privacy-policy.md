@@ -1,6 +1,6 @@
 # Lapin privacy policy
 
-Last updated 3 December 2026.
+Last updated 6 December 2026.
 
 Lapin: Ski Pass & Resort Log ("Lapin") is made by Burrow Works LLC. Lapin keeps your ski days on your phone.
 No account is needed and there are no ads. Burrow Works does not sell your data and does not share it for anyone else's
@@ -30,16 +30,18 @@ Location is used for two things, each off until you choose it: Day check-ins and
 
 **Day check-ins** are off until you turn them on in Settings.
 
-- When the app is open, it asks the phone where it is, to see whether you're at a resort on your passes.
-- If you also allow location all the time, Android watches the area around nearby resorts on your passes. After about
-  90 minutes at one, the app shows a notification asking whether to log the day. Nothing is logged unless you tap Log it.
+- When the app is open, it asks the phone where it is, to see whether you're at a resort on your passes, and if so asks
+  whether to log the day. Nothing is logged unless you tap Log it.
+- Check-ins use your location only while the app is open. Lapin doesn't ask for location all the time.
 
 Check-ins don't store your location.
 
-**Recording a day** starts only when you tap Start recording or Record a day. From then until it stops, the app notes
-the phone's position every 2 seconds while you're moving and every 15 seconds while you're standing still, and shows a
-notification the whole time with Pause and Stop. It stops when you tap Stop, or by itself once you've been well away from
-the resort for 15 minutes. The track is kept on your phone. If you log the day, it's saved with the day; if you discard
+**Recording a day** starts only when you tap Start recording or Record a day, and needs precise location: approximate
+location can't tell one run from the next, so the app explains this and asks rather than record with it. From then
+until it stops, the app notes the phone's position every 2 seconds while you're moving, every 15 seconds while you're
+standing still and every 30 seconds once you're driving away, and shows a notification the whole time with Pause and
+Stop. It stops when you tap Stop, or by itself a few minutes into a drive away from the resort (or after 15 minutes well
+away from it). The track is kept on your phone. If you log the day, it's saved with the day; if you discard
 it, it's deleted.
 
 The app never sends your location anywhere. Your phone works out its position using Google Play services, under
@@ -67,7 +69,9 @@ carries only what's listed. As with any internet request, the service also sees 
 - **Burrow Works** (api.burrowworks.app), only if you sign in to a Burrow Works account: see the account section
   below. Nothing is sent to it while you're signed out.
 - **GitHub** (raw.githubusercontent.com): the list of resorts and pass rules, and the list of resort events and opening days, at most
-  once a day, so changes reach you without an app update. Nothing about you is sent with them. Also a resort's trail map (its runs and lifts), the
+  once a day, so changes reach you without an app update. Also the resorts' own reports of which lifts and runs are
+  open, at most every 15 minutes while a screen that shows them is open, and the write-ups of resorts in the app's
+  language. Nothing about you is sent with any of these. Also a resort's trail map (its runs and lifts), the
   first time you open its map, its page or a day there, then kept on the phone; and, over Wi-Fi, the trail maps of the
   resorts on your passes within 200 miles of home, so they work with no signal. Also a resort's 3D view, the first
   time you open it or play a day back on it, then kept on the phone. The requests carry only which resort; the
@@ -124,7 +128,8 @@ account, and without one everything works as described above.
 
 ## Backups
 
-- **Export visits** saves your logged days to a file in the place you choose. What happens to that file is up to you.
+- **Export visits** saves your logged days to a file in the place you choose, including the GPS tracks of days you
+  recorded or imported. What happens to that file is up to you.
 - If Android backup to your Google account is turned on, Android may include the app's data in that backup. You
   control this in Android's settings.
 
