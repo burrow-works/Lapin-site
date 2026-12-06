@@ -152,12 +152,6 @@
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
- "big-powderhorn": {
-  "kind": "counts",
-  "url": "https://bigpowderhorn.net/mountain-report/",
-  "what": "lifts",
-  "note": "'Lifts Open 0/9' under Current Conditions; the run list has no lifts. Found by the Dec 5-6 research run, Dec 2026."
- },
  "big-sky": {
   "kind": "json",
   "url": "https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true",
@@ -252,7 +246,7 @@
   "url": "https://buckhill.com/skiing-snowboarding/winter-trail-map/",
   "start": "\\| LIFTS \\| STATUS \\| NOTES",
   "row": "\\|\\s*\\d+\\s*-\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)\\s*\\|",
-  "note": "Numbered lift table under LIFTS | STATUS | NOTES ('5 - Redtail Ridge Rope Tow | OPEN'); found by the Dec 5-6 research run, Dec 2026."
+  "note": "Numbered lift table under LIFTS | STATUS | NOTES ('5 - Redtail Ridge Rope Tow | OPEN'); found by the Dec 5-6 research run, read by terrain-discover step 8 on 6 Dec 2026 (1 of 10 open), Dec 2026."
  },
  "buffalo-ski-club": {
   "kind": "rows",
@@ -324,13 +318,6 @@
   "start": "\\| LIFTS \\| STATUS \\| VERTICAL",
   "end": "\\| TRAILS \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET"
- },
- "copper": {
-  "kind": "json",
-  "url": "https://api.coppercolorado.com/api/v1/dor/drupal/lifts",
-  "list": "*",
-  "page": "https://www.coppercolorado.com/the-mountain/trail-lift-info/winter-trail-report/",
-  "note": "The resort's own JSON feed (POWDR-style DOR API), every lift with its status; found by the Dec 5-6 research run (headless browser on the lift report page), Dec 2026."
  },
  "corvatsch": {
   "kind": "json",
@@ -429,13 +416,6 @@
  "donner-ski-ranch": {
   "kind": "counts",
   "url": "https://www.donnerskiranch.com/liftstatus"
- },
- "eldora": {
-  "kind": "json",
-  "url": "https://api.eldora.com/api/v1/dor/drupal/lifts",
-  "list": "*",
-  "page": "https://www.eldora.com/the-mountain/current-conditions/trail-lift-status/",
-  "note": "The resort's own JSON feed (POWDR-style DOR API), every lift with its status; found by the Dec 5-6 research run (headless browser on the lift report page), Dec 2026."
  },
  "feldberg": {
   "kind": "json",
@@ -1006,21 +986,9 @@
   "kind": "vail",
   "url": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
- "mount-southington": {
-  "kind": "counts",
-  "url": "https://mountsouthington.com/trails-and-conditions",
-  "note": "'Trails Open: 0/14 Lifts Open: 0/8'; found by the Dec 5-6 research run, Dec 2026."
- },
  "mount-sunapee": {
   "kind": "vail",
   "url": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
- },
- "mt-bachelor": {
-  "kind": "json",
-  "url": "https://api.mtbachelor.com/api/v1/dor/drupal/lifts",
-  "list": "*",
-  "page": "https://www.mtbachelor.com/the-mountain/lift-trail-report/",
-  "note": "The resort's own JSON feed (POWDR-style DOR API), every lift with its status; found by the Dec 5-6 research run (headless browser on the lift report page), Dec 2026."
  },
  "mt-brighton": {
   "kind": "vail",
@@ -1331,13 +1299,6 @@
  "silver-mountain": {
   "kind": "counts",
   "url": "https://silvermt.com/snow-report/"
- },
- "silverstar": {
-  "kind": "json",
-  "url": "https://api.skisilverstar.com/api/v1/dor/drupal/lifts",
-  "list": "*",
-  "page": "https://www.skisilverstar.com/the-mountain/hours-of-operation/",
-  "note": "The resort's own JSON feed (POWDR-style DOR API), every lift with its status; found by the Dec 5-6 research run (headless browser on the lift report page), Dec 2026."
  },
  "silvretta-montafon": {
   "kind": "jsoncounts",
