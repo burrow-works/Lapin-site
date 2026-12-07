@@ -19,6 +19,9 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 7 | 148 | 95 | 243 | 177 |
 | + batch 8 (Buck Hill) | 149 | 95 | 244 | 178 |
 | + batch 9 (7 Dec: Epic, Indy+ and the Northeast) | 158 | 95 | 253 | 187 |
+| + batch 10 (7 Dec: Ikon and Indy in North America) | 177 | 95 | 272 | 206 |
+| + batch 11 (7 Dec: no-pass and Indy resorts in North America) | 187 | 95 | 282 | 209 |
+| + batch 12 (7 Dec: the readable ones kept from batch 11) | 197 | 95 | 292 | 212 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -174,12 +177,105 @@ Tests: `Robots` in `test_collect.py`.
 | Magic | Indy+ | snow report, "0 LIFTS" with no total; total = the 5 lifts listed (`open_lifts`) | none found | 0/5 |
 | Peek'n Peak | Indy+ | conditions report, "0 / 9 Open Lifts" (`pattern`) | none found | 0/9, 0/26 |
 
+### Batch 10: Ikon and Indy in North America (272), 7 Dec 2026
+
+Rounds 15-16 read robots.txt and the home page of every uncovered Ikon resort in the US and Canada and every
+uncovered Indy resort with six or more lifts (59 in all). The status, terms and feed addresses found on those pages
+were then fetched, both plainly and rendered. Every entry below was read live by step 8 (18/18), and Massanutten by
+step 12. None of these sites has terms against automated reading: most link no terms at all, and the terms of
+Mt Washington, Red Lodge, Spirit Mountain and Butternut don't mention it. Massanutten's terms bar robots "that could
+cause harm, disruption or damage"; an hourly read in lift hours does neither.
+
+| Resort | Pass | Source | Read (lifts, trails) |
+|---|---|---|---|
+| Caberfae | Ikon | snow report, "LIFTS OPEN – 0/5" (`pattern`) | 0/5, 0/27 |
+| Devil's Head | Ikon | snow report's lift table (`rows`) | 3/7 |
+| Giants Ridge | Ikon | mountain report, status icons Open.png / Closed.png (`rows`, raw) | 3/8 |
+| Butternut | Ikon | condition report's lift table (`rows`); still last season's update until it opens | 0/10 |
+| SilverStar | Ikon | the lift feed its status page loads (`json`) | 0/10 |
+| Big Powderhorn | Indy | mountain report (`pattern`) | 0/9, 0/47 |
+| Bottineau | Indy | conditions page (`pattern`) | 0/4, 0/8 |
+| Brundage | Indy | snow report, "Lifts Open 0 6" (`pattern`) | 0/6, 0/70 |
+| Castle Mountain | Indy | snow report (`counts`) | 0/7, 0/120 |
+| Crystal Mountain MI | Indy | mountain report (`counts`) | 0/8, 0/59 |
+| Lost Trail | Indy | snow report (`pattern`) | 0/5, 0/69 |
+| Mt Washington | Indy | conditions page (`pattern`) | 0/10, 0/97 |
+| Powder Ridge CT | Indy | trail report lift list, tubing lift left out (`rows`) | 0/4 |
+| Red Lodge | Indy | snow report (`counts`) | 3/7, 9/70 |
+| Snow King | Indy | conditions page (`counts`) | 0/8, 0/41 |
+| Spirit Mountain | Indy | snow report, "OPEN \| Spirit Express II" (`rows`) | 1/5 |
+| Tamarack | Indy | snow report open count; total = roster's 7 (`open_lifts`) | 0/7 |
+| Canaan Valley | Indy | trail report, lifts only (`counts`); still February's update until it opens | 0/6 |
+| Massanutten | Indy | conditions page, built by script (`counts`, browser) | 0/7 |
+
+### Batch 11: no-pass and Indy resorts in North America (282), 7 Dec 2026
+
+Rounds 17-18 read robots.txt, the home page, and then the status and terms pages of 52 uncovered North American
+resorts not tried before: mostly the bigger ones on no pass, plus a few Indy and Mountain Collective ones. All 52
+robots.txt files allow us. Every entry below was read live by step 8 (10/10). None of these sites has terms against
+automated reading: Mount St. Louis, Nashoba and the others with terms don't mention it, and the rest link none.
+
+| Resort | Pass | Source | Read (lifts, trails) |
+|---|---|---|---|
+| Mount St. Louis Moonstone | | status page, "0/12 Open Lifts", "0/37 Open Slopes" (`pattern`) | 0/12, 0/37 |
+| Ski Montcalm | | conditions page, "Remontées mécaniques 0 / 6" (`pattern`) | 0/6, 0/29 |
+| Mont Orford | | ski conditions page, "0 /5 Remontées" (chairlifts; magic carpets counted apart) (`pattern`) | 0/5, 0/43 |
+| Angel Fire | | trail and lift status page, "0 / 8 Lifts Open" (`pattern`) | 0/8, 0/96 |
+| Red River | | snow report, "Lifts Open 0 of 7" (`pattern`) | 0/7, 0/64 |
+| Kissing Bridge | | slope report, "Open Lifts 0 /9" (`pattern`) | 0/9, 0/39 |
+| Nashoba Valley | | snow report's lift table, name, type, status (`rows`) | 0/10 |
+| Powderhorn | Indy | conditions page's lift list, grouped by area (`rows`) | 0/5 |
+| Wintergreen | Indy | mountain report, Ragged's layout (`rows`) | 0/6 |
+| Montage | Indy | trails page's lift table (`rows`) | 0/8 |
+
+Also readable from a plain fetch, and kept for a later batch: Little Switzerland and Nordic Mountain ("0/9 | Lifts
+are open today"), Timber Ridge (Alpine Valley's layout), Diamond Peak (lifts mixed into the trail list), Rabbit Hill,
+Ski Sawmill and Swain (lift lists). Sugar Bowl, Mt Rose and Snow Trails show counts or lift lists only when rendered
+(browser entries; Sugar Bowl's terms address didn't answer, so its terms are unread). All ten were added in batch 12.
+
+### Batch 12: the readable ones kept from batch 11 (292), 7 Dec 2026
+
+The ten pages batch 11 found readable but kept back. Sugar Bowl, Mt Rose and Snow Trails turned out not to need a
+browser: the counts or lift icons are in the page's HTML as fetched (the script only refreshes them). Probe round 19
+read the terms not yet read: Snow Trails' and Timber Ridge's don't mention automated access; Sugar Bowl's footer link
+(`/Terms`) answers 404, and Mt Rose, Swain and Ski Sawmill link no terms. robots.txt allows all ten. Each was read
+live by step 8 (10/10).
+
+| Resort | Pass | Source | Read (lifts, trails) |
+|---|---|---|---|
+| Sugar Bowl | Mountain Collective | conditions page, "7 /11 Lifts Open" (`pattern`) | 7/11, 92/105 |
+| Mt Rose | | snow report, each lift's open.svg / closed.svg icon with its name as alt text (`rows`, raw) | 6/7 |
+| Diamond Peak | | mountain report, lifts listed among the runs as "name - type" (`rows`) | 3/6 |
+| Rabbit Hill | | conditions page's lift table, tubing carpet left out (`rows`) | 4/8 |
+| Little Switzerland | | snow report, "0/9 Lifts are open today" (`pattern`) | 0/9, 0/19 |
+| Nordic Mountain | | snow report, Little Switzerland's layout (`pattern`) | 0/7, 0/16 |
+| Timber Ridge | | snow report in Alpine Valley's layout, tubing left out (`rows`) | 0/9 |
+| Snow Trails | | snow report, "Lifts 0 of 11" (`pattern`) | 0/11, 0/21 |
+| Ski Sawmill | Indy | ski report's lift table (`rows`) | 0/4 |
+| Swain | Indy | trail report's lift table; still last season's report until it opens (`rows`) | 0/5 |
+
 ## Skipped
 
 | Resort | Why |
 |---|---|
+| Purgatory, Brian Head, Arizona Snowbowl (Mountain Capital Partners), Homewood | robots.txt allows us, but their terms forbid "any robot, spider or other automatic device, process or means to access the Sites for any purpose, including monitoring" (read 7 Dec 2026) |
+| Ski Apache | terms forbid "any systematic or automated data collection activities on or in relation to our website" |
+| Sommet Saint-Sauveur (Domaine des Pays-d'en-Haut) | terms forbid using the site to "spider, crawl, ou gratter"; the address in the roster now leads to the snow-tubing park |
+| Boreal (Powdr) | "3 /8 OPEN LIFTS" when rendered, but Powdr's terms forbid automated access (see Copper) |
+| Wolf Creek, Sugar Mountain | an open-lift count with no total ("10 LIFTS OPEN"; "NUMBER OF LIFTS OPEN 0"), and the roster's count doesn't match Wolf Creek's |
+| Ski Bradford, Bristol, Elk Mountain, Chicopee | the status page still shows last March's or April's report; look again once they open |
+| Whitefish, Mission Ridge, Mt Baker, Welch Village, Marmot Basin | the report is written prose ("Chairs 1, 2, and 3 are scheduled to spin"), no list or counts |
+| Bretton Woods, Beech, Mt Spokane, Cannonsburg, Campgaw, Kelly Canyon, Buena Vista | no status page found at the addresses tried (404, or a home page with no report); Bretton Woods' report is on Omni's site, which answers 403 |
+| Sunrise Park | the site's certificate doesn't verify |
+| Mt Hood Skibowl, Eagle Point | Skibowl's status page has weather only and fails in Chromium (HTTP/2 error); Eagle Point is closed for the 26/27 season |
 | Killington-Pico | robots.txt allows us (see batch 9), but its terms of use forbid it: users agree not to "collect information from the Services using an automated software tool" or "use automated means to access the Services" (killington.com/terms-of-use, read 7 Dec 2026) |
-| Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt refuses on the resorts' sites and on their `api.` hosts (read before the batch 9 robots fix; worth a fresh look, and Powdr's terms likely match Killington's) |
+| Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt allows us now, but Powdr's terms (Eldora's, as Killington's) forbid "automated means to access the Services". Their `api.<resort>/api/v1/dor/agent-friendly/snow-reports` holds only the written report, no lift counts |
+| Jiminy Peak, Norquay, Whitecap | terms forbid it: Jiminy "any robot, spider ... or other manual or automatic device or process to retrieve, index, 'data mine'"; Norquay "spider, crawl, or scrape"; Whitecap "any automated means to access this Site, unless specifically permitted" |
+| Blue Knob, Detroit Mountain, Ski Mont Blanc, Tyrol Basin | Cloudflare challenge or SiteGround captcha |
+| Mountain High | robots.txt disallows us |
+| Camelback, Blue Mountain PA, Revelstoke, Bear Valley, Big White, Camp Fortune, Hoodoo, Loveland, Mt Shasta, White Pass, Wisp, Shawnee, Andes Tower Hills, Granby Ranch, Mt Hood Meadows, Norway Mountain, Snowstar, Sunburst, Ski Big Bear, Hyland Hills, Sundown, Powder Ridge MN | no lift count or list in the page as fetched or rendered (script-loaded from an address not caught, or none published); look again in season |
+| Nubs Nob, Snow Valley, Paul Bunyan | page timed out or has an expired certificate |
+| Bear Creek, Spring Mountain | Bear Creek's report is from March with open counts only; Spring Mountain's lift list sits on a map that may not be kept current |
 | Mount Snow and ~17 other Vail resorts | already in the feed; Vail's own terrain API (`cache.snow.com/api/TerrainApi/GetTerrainStatus`) answers "There was a problem getting the terrain status report" and the page's feed is empty, so nothing to read until Vail fixes it |
 | Roundtop (Vail) | the Vail reader works, but its page's feed is still empty on 7 Dec (`"Lifts":[]`); left out so the empty-feed alert doesn't fire, add when it fills |
 | Mt Abram | its only lift list is on the bike park's trail status page |
