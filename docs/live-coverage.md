@@ -21,6 +21,7 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 9 (7 Dec: Epic, Indy+ and the Northeast) | 158 | 95 | 253 | 187 |
 | + batch 10 (7 Dec: Ikon and Indy in North America) | 177 | 95 | 272 | 206 |
 | + batch 11 (7 Dec: no-pass and Indy resorts in North America) | 187 | 95 | 282 | 209 |
+| + batch 12 (7 Dec: the readable ones kept from batch 11) | 197 | 95 | 292 | 212 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -230,7 +231,28 @@ automated reading: Mount St. Louis, Nashoba and the others with terms don't ment
 Also readable from a plain fetch, and kept for a later batch: Little Switzerland and Nordic Mountain ("0/9 | Lifts
 are open today"), Timber Ridge (Alpine Valley's layout), Diamond Peak (lifts mixed into the trail list), Rabbit Hill,
 Ski Sawmill and Swain (lift lists). Sugar Bowl, Mt Rose and Snow Trails show counts or lift lists only when rendered
-(browser entries; Sugar Bowl's terms address didn't answer, so its terms are unread).
+(browser entries; Sugar Bowl's terms address didn't answer, so its terms are unread). All ten were added in batch 12.
+
+### Batch 12: the readable ones kept from batch 11 (292), 7 Dec 2026
+
+The ten pages batch 11 found readable but kept back. Sugar Bowl, Mt Rose and Snow Trails turned out not to need a
+browser: the counts or lift icons are in the page's HTML as fetched (the script only refreshes them). Probe round 19
+read the terms not yet read: Snow Trails' and Timber Ridge's don't mention automated access; Sugar Bowl's footer link
+(`/Terms`) answers 404, and Mt Rose, Swain and Ski Sawmill link no terms. robots.txt allows all ten. Each was read
+live by step 8 (10/10).
+
+| Resort | Pass | Source | Read (lifts, trails) |
+|---|---|---|---|
+| Sugar Bowl | Mountain Collective | conditions page, "7 /11 Lifts Open" (`pattern`) | 7/11, 92/105 |
+| Mt Rose | | snow report, each lift's open.svg / closed.svg icon with its name as alt text (`rows`, raw) | 6/7 |
+| Diamond Peak | | mountain report, lifts listed among the runs as "name - type" (`rows`) | 3/6 |
+| Rabbit Hill | | conditions page's lift table, tubing carpet left out (`rows`) | 4/8 |
+| Little Switzerland | | snow report, "0/9 Lifts are open today" (`pattern`) | 0/9, 0/19 |
+| Nordic Mountain | | snow report, Little Switzerland's layout (`pattern`) | 0/7, 0/16 |
+| Timber Ridge | | snow report in Alpine Valley's layout, tubing left out (`rows`) | 0/9 |
+| Snow Trails | | snow report, "Lifts 0 of 11" (`pattern`) | 0/11, 0/21 |
+| Ski Sawmill | Indy | ski report's lift table (`rows`) | 0/4 |
+| Swain | Indy | trail report's lift table; still last season's report until it opens (`rows`) | 0/5 |
 
 ## Skipped
 
