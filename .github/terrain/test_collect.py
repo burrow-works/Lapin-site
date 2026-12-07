@@ -378,6 +378,22 @@ class Browser(unittest.TestCase):
         self.assertEqual(([0, 4], [0, 38]), (e["lifts"], e["trails"]))
 
 
+class Link(unittest.TestCase):
+    def test_page_is_the_link_not_the_feed(self):
+        feed = json.dumps({"lifts": [{"name": "A", "status": "open"}, {"name": "B", "status": "closed"}]})
+        got, allowed = collect.get, collect.allowed
+        collect.get, collect.allowed = (lambda u: feed), (lambda u: True)
+        try:
+            src = {"kind": "json", "url": "https://api.example.com/lifts", "list": "lifts.*"}
+            _, entry, _ = collect.run(("x", src))
+            self.assertEqual("https://api.example.com/lifts", entry["url"])
+            _, entry, _ = collect.run(("x", dict(src, page="https://example.com/lift-status")))
+            self.assertEqual("https://example.com/lift-status", entry["url"])
+            self.assertEqual([1, 2], entry["lifts"])
+        finally:
+            collect.get, collect.allowed = got, allowed
+
+
 class Robots(unittest.TestCase):
     def setUp(self):
         self.urlopen = collect.urllib.request.urlopen

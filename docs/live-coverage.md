@@ -304,6 +304,14 @@ live by step 8 (10/10).
 
 ## Notes
 
+- The link the app opens ("Show what's open") is each entry's `url` in status.json. For readers that fetch a data
+  feed (Intermaps, reportpal, resorts' own APIs) that was the feed's address: 95 resorts linked to raw JSON or a
+  refresh script. Since 7 Dec a source's `page` is the link whenever it has one (`collect.run`). Probe rounds 20-22
+  found the resort's own lift or snow report page for 66 of them; 28 link the resort's home page because no status
+  page was found (most build their menus in script or answer slowly): bergeralm, big-sky, brandnertal-brand-burserberg, braunwald, cari, damuls-mellau-faschina, diedamskopf, forni-di-sopra, grebenzen, kitzsteinhorn, klippitztorl, kreischberg, lachtal, lauchernalp, mayrhofen, nauders, obertauern, ofterschwang-gunzesried, piancavallo, riesneralm, saalbach, sappada, schladming, sulden, turracher-hohe, weissensee, zoncolan, and
+  Davos Klosters. Tarvisio still links its feed (its sites timed out). The Infosnow entries keep their Infosnow page,
+  a readable lift list; the resort's own site is under `site`.
+
 - `terrain-status` runs from 11:00 to 05:59 UTC (`7,37 0-5,11-23`), so it misses the European morning (07:00-11:00
   local) when the Alpine lifts open. The app keeps the day's most lifts seen open (`liftsPeak`), but a morning
   reading would be fresher; widening the hours (and the `lapin-cron` Worker's schedule) is Blake's call.

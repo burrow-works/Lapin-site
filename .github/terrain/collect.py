@@ -485,6 +485,11 @@ def run(item):
         entry = KINDS[src["kind"]](src)
         entry = {k: v for k, v in entry.items() if v is not None}
         entry["kind"] = src["kind"]
+        # Dec 2026: `url` is the link the app opens ("Show what's open"). A reader that fetches a data feed (Intermaps,
+        # reportpal, a resort's API) would otherwise publish the feed's address, so a source's `page`, the resort's
+        # own lift and trail status page, is the link whenever it has one.
+        if src.get("page"):
+            entry["url"] = src["page"]
         # The report's own time when it has one (Boyne's): a report last updated two days ago is two days old,
         # however recently it was read.
         entry["at"] = entry.pop("reported", None) or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
