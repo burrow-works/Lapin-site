@@ -4,7 +4,8 @@ written against real answers in a session that can't reach resort sites itself.
     python3 .github/terrain/discover13.py OUT_DIR
 
 Reads probe.json beside this file: {"urls": [{"id": .., "url": .., "browser": false}], "mtnpowder": [first, last]}.
-- Each url is fetched only where robots.txt allows LapinTerrainStatus (the same check as collect.py), saved as it came
+- Each url is fetched only where robots.txt allows LapinTerrainStatus (the same check as collect.py; a robots.txt
+  address itself is always fetched, to quote its rules), saved as it came
   (<n>.txt) with its status, final address and content type in index.json. "browser": true opens it in headless
   Chromium instead and saves the rendered text, the rendered HTML and up to six JSON answers the page's own scripts
   fetched (so a script-built page whose data comes from an address of its own can be read without a browser).
@@ -78,7 +79,8 @@ async def main(out):
         u = item["url"]
         entry = {"id": item.get("id"), "url": u}
         index.append(entry)
-        if not collect.allowed(u):
+        # robots.txt itself is always read (it's where the rules are), so a refusal can be quoted, not guessed.
+        if not u.endswith("/robots.txt") and not collect.allowed(u):
             entry["robots"] = "no"
         elif item.get("browser"):
             browse.append((u, n, entry))

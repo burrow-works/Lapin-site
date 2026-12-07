@@ -255,6 +255,11 @@
   "end": "Area \\(",
   "row": "\\|\\s*(?:Chair Lift|Conveyor|Handle Tow|T-Bar|Rope Tow|Surface Lift)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(open|closed|on hold)(?=\\s*\\|)"
  },
+ "burke": {
+  "kind": "counts",
+  "url": "https://www.skiburke.com/lift-trail-status",
+  "note": "The lift and trail status page: 'Lifts Open 0/5', 'Runs Open 0/56'. Dec 2026."
+ },
  "campo-felice": {
   "kind": "pattern",
   "url": "https://www.campofelice.it/ita/impianti.php",
@@ -680,6 +685,14 @@
   "page": "https://www.jaun.ch/",
   "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026."
  },
+ "jay-peak": {
+  "kind": "pattern",
+  "url": "https://digital.jaypeakresort.com/conditions/snow-report/snow-report/",
+  "lifts": "Open Lifts \\| (\\d+) / (\\d+)",
+  "trails": "Open Trails \\| (\\d+) / (\\d+)",
+  "page": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report",
+  "note": "The snow report jaypeakresort.com embeds: 'Open Trails | 4 / 82 | Open Lifts | 1 / 9'. robots.txt allows; found Dec 2026."
+ },
  "june": {
   "ids": [
    59
@@ -892,6 +905,13 @@
   "page": "https://www.funiviecampiglio.it/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "magic": {
+  "kind": "open_lifts",
+  "url": "https://www.magicmtn.com/snow-report",
+  "lifts_total": 5,
+  "pattern": "SEASON\\s+(\\d+)\\s+LIFTS\\b",
+  "note": "The report prints '3\" SEASON 0 LIFTS 0 TRAILS' with no total (an older widget above it still shows last season's '1/5 LIFTS', which the pattern skips); the total is the five lifts the page lists, as in the roster. Dec 2026."
+ },
  "malbun": {
   "kind": "json",
   "url": "https://winter.intermaps.com/malbun/data?lang=en",
@@ -1090,6 +1110,24 @@
   "kind": "vail",
   "url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "pats-peak": {
+  "kind": "json",
+  "url": "https://wp-api.patspeak.com/api/SnowReport/Status?v=0",
+  "page": "https://www.patspeak.com/the-mountain/mountain-info/snow-report/",
+  "list": "Lifts.*",
+  "name": "Name",
+  "status": "Status.Open",
+  "open": "true",
+  "trails": "Trails.*",
+  "note": "The resort's own snow report feed, loaded by its snow report page (the same layout as Wachusett's). The API host has no robots.txt; patspeak.com's allows us and it has no terms of use. Dec 2026."
+ },
+ "peek-n-peak": {
+  "kind": "pattern",
+  "url": "https://www.pknpk.com/conditions-report/",
+  "lifts": "(\\d+) \\| / \\| (\\d+) \\| Open \\| Lifts",
+  "trails": "(\\d+) \\| / \\| (\\d+) \\| Open \\| Trails",
+  "note": "The conditions report: '0 | / | 9 | Open | Lifts', '0 | / | 26 | Open | Trails'. robots.txt allows. Dec 2026."
+ },
  "perfect-north-slopes": {
   "kind": "rows",
   "url": "https://perfectnorth.com/snow-report/",
@@ -1179,6 +1217,14 @@
   "status": "openingStatus",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
+ "ragged": {
+  "kind": "rows",
+  "url": "https://www.raggedmountainresort.com/mountain-report-cams/",
+  "start": "\\| Lift Name \\| Occupancy \\| Status \\| Hours of Operation",
+  "end": "\\| Slopes \\|",
+  "row": "\\|\\s*(?![^|]*Uphill)([^|]+?)\\s*\\|\\s*\\d+\\s*\\|\\s*(open|closed|on hold|hold)(?=\\s*\\|)",
+  "note": "The mountain report lists each lift as name | seats | status | hours; the uphill route in the same table isn't a lift. Dec 2026."
+ },
  "rauris": {
   "kind": "json",
   "url": "https://winter.intermaps.com/rauris/data?lang=en",
@@ -1225,6 +1271,16 @@
   "trails": "slopes.*",
   "page": "https://www.saas-fee.ch/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "saddleback": {
+  "kind": "json",
+  "url": "https://saddlebackapi.netlify.app/.netlify/functions/getAll",
+  "list": "data.lifts.*",
+  "name": "name",
+  "status": "openingStatus",
+  "open": "OPEN",
+  "page": "https://www.saddlebackmaine.com/mountain-report/",
+  "note": "The feed saddlebackmaine.com's mountain report loads (Lumiplan statuses: OPEN, FORECAST, OUT_OF_PERIOD, CLOSED; only OPEN counts). No robots.txt on the host; Saddleback's terms cover lift products only. Dec 2026."
  },
  "sappada": {
   "kind": "json",
@@ -1528,6 +1584,13 @@
   "page": "https://www.dietauplitz.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "telluride": {
+  "kind": "pattern",
+  "url": "https://tellurideskiresort.com/snow-report/",
+  "lifts": "Lifts Status \\| (\\d+) \\| /(\\d+) \\| lifts open",
+  "trails": "Trail Status \\| (\\d+) \\| /(\\d+) \\| trails open",
+  "note": "The resort's snow report: 'Lifts Status | 1 | /17 | lifts open', 'Trail Status | 0 | /149 | trails open'. robots.txt allows (crawl-delay 10); no terms of use found. Dec 2026."
+ },
  "tenney": {
   "kind": "counts",
   "url": "https://skitenney.com/snow-report/"
@@ -1603,6 +1666,15 @@
   "status": "Status.Open",
   "open": "true",
   "note": "The resort's own snow report feed, loaded by its site. Found by terrain-discover step 13, Dec 2026."
+ },
+ "waterville-valley": {
+  "kind": "rows",
+  "url": "https://features.waterville.com/propsnow/",
+  "start": "Palmer's Way Park \\| \\w+ \\| Lifts|\\| Lifts(?= \\| [^|]+ \\| (?:Surface Lift|Conveyor|Double|Triple|Quad|[^|]*Lift) \\|)",
+  "end": "\\| LEGEND \\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?\\s*\\|\\s*(Open|Closed|On Hold|Wind Delay|Hold)(?=\\s*\\|)",
+  "page": "https://www.waterville.com/snow-report-maps",
+  "note": "The snow report waterville.com embeds lists each lift as name | type | status. robots.txt allows (crawl-delay 10); found Dec 2026."
  },
  "weissee": {
   "kind": "json",
