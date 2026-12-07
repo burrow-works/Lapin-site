@@ -61,6 +61,13 @@
   "page": "https://www.andermatt-sedrun-disentis.ch/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "angel-fire": {
+  "kind": "pattern",
+  "url": "https://www.angelfireresort.com/trail-and-lift-status/",
+  "lifts": "(\\d+) \\| / \\| (\\d+) \\| Lifts Open",
+  "trails": "(\\d+) \\| / \\| (\\d+) \\| Trails Open",
+  "note": "Trail and lift status page: '0 | / | 8 | Lifts Open', '0 | / | 96 | Trails Open'. robots.txt allows; no terms found. Dec 2026."
+ },
  "annaberg": {
   "kind": "json",
   "url": "https://winter.intermaps.com/annaberg/data?lang=en",
@@ -816,6 +823,13 @@
   "kind": "vail",
   "url": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "kissing-bridge": {
+  "kind": "pattern",
+  "url": "https://www.kissingbridge.com/on-the-slopes/slope-conditions",
+  "lifts": "Open Lifts \\| (\\d+) \\| /(\\d+)",
+  "trails": "Open Trails \\| (\\d+) \\| /(\\d+)",
+  "note": "Slope report, updated daily an hour before opening: 'Open Lifts | 0 | /9', 'Open Trails | 0 | /39'. robots.txt allows; no terms found. Dec 2026."
+ },
  "kitzbuhel": {
   "kind": "jsoncounts",
   "url": "https://www.kitzski.at/webapi/ski/livedata?client=https%3A%2F%2Fsgm.kitzski.at&lang=en&region=KitzSki&umbMessageType=4",
@@ -1048,6 +1062,13 @@
   "kind": "counts",
   "url": "https://skimonarch.com/conditions/"
  },
+ "mont-orford": {
+  "kind": "pattern",
+  "url": "https://montorford.com/fr-ca/hiver/conditions-ski/",
+  "lifts": "\\| (\\d+) \\| /(\\d+) \\| Remontées \\|",
+  "trails": "\\| (\\d+) \\| /(\\d+) \\| Pistes \\|",
+  "note": "Conditions page: '0 | /5 | Remontées' (chairlifts; the 2 magic carpets are counted apart), '0 | /43 | Pistes'. robots.txt allows; no terms found. Dec 2026."
+ },
  "mont-sainte-anne": {
   "kind": "rcr",
   "url": "https://mont-sainte-anne.com/refresh/refresh.php",
@@ -1060,6 +1081,14 @@
   "lifts": "T\\S+si\\S+ges \\| (\\d+)/(\\d+) \\| ouvert",
   "trails": "Pistes \\| (\\d+)/(\\d+) \\| ouvert",
   "note": "The conditions page: Télésièges 0/7 ouverts, Pistes 0/60 ouverts. Found by terrain-discover step 13, Dec 2026."
+ },
+ "montage-mountain": {
+  "kind": "rows",
+  "url": "https://www.montagemountainresorts.com/trails/",
+  "start": "\\| LIFT \\| STATUS \\|",
+  "end": "\\*Lift and Trail operating schedule",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "note": "Trails page's lift table, name | status. robots.txt allows; no terms found. Dec 2026."
  },
  "montana-snowbowl": {
   "kind": "rows",
@@ -1089,6 +1118,13 @@
  "mount-snow": {
   "kind": "vail",
   "url": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "mount-st-louis-moonstone": {
+  "kind": "pattern",
+  "url": "https://www.mountstlouis.com/status/",
+  "lifts": "(\\d+)/(\\d+) Open Lifts",
+  "trails": "(\\d+)/(\\d+) Open Slopes",
+  "note": "The status page: '0/12 Open Lifts' (both hills, day skiing), '0/37 Open Slopes'. robots.txt allows; terms of use have no automated-access clause. Dec 2026."
  },
  "mount-sunapee": {
   "kind": "vail",
@@ -1124,6 +1160,14 @@
   "url": "https://skinakiska.com/refresh/refresh.php",
   "page": "https://skinakiska.com/",
   "tz": -7
+ },
+ "nashoba-valley-ski-area": {
+  "kind": "rows",
+  "url": "https://skinashoba.com/snow_report/",
+  "start": "Lift Status \\| Lift Name \\| Type \\| Status",
+  "end": "Facebook \\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
+  "note": "Snow report's lift table, name | type | status. robots.txt allows; its terms have no automated-access clause. Dec 2026."
  },
  "nauders": {
   "kind": "json",
@@ -1316,6 +1360,14 @@
   "row": "\\|\\s*\\d+\\s*\\|\\s*((?![^|]*Tubing)[^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
   "note": "Trail report lists each lift (number | name | status); the tubing lift is left out. robots.txt allows; Dec 2026."
  },
+ "powderhorn": {
+  "kind": "rows",
+  "url": "https://www.powderhorn.com/conditions/",
+  "start": "\\| Lift Status \\|",
+  "end": "Runs & grooming \\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "note": "Conditions page's lift status, grouped by area ('West End | Wild West Express | Closed'); the area names have no status, so aren't counted. robots.txt allows; no terms found. Dec 2026."
+ },
  "ragged": {
   "kind": "rows",
   "url": "https://www.raggedmountainresort.com/mountain-report-cams/",
@@ -1347,6 +1399,13 @@
   "updated": "MountainReport.DateTime",
   "page": "https://www.redresort.com/report/",
   "note": "The resort's own report API (its report page loads it). Status is empty before the season. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "red-river-ski-area": {
+  "kind": "pattern",
+  "url": "https://www.redriverskiarea.com/winter/winter-mountain/snow-report/",
+  "lifts": "Lifts Open \\| (\\d+) \\| of \\| (\\d+)",
+  "trails": "Trails Open \\| (\\d+) \\| of \\| (\\d+)",
+  "note": "Snow report: 'Lifts Open | 0 | of | 7', 'Trails Open | 0 | of | 64'. robots.txt allows; no terms found. Dec 2026."
  },
  "riesneralm": {
   "kind": "json",
@@ -1490,6 +1549,13 @@
  "ski-martock": {
   "kind": "counts",
   "url": "https://www.martock.com/mountain/conditions/"
+ },
+ "ski-montcalm": {
+  "kind": "pattern",
+  "url": "https://skimontcalm.com/conditions-en-montagne/",
+  "lifts": "Remontées mécaniques \\| (\\d+) \\| / (\\d+)",
+  "trails": "\\| Pistes \\| (\\d+) \\| / (\\d+)",
+  "note": "Conditions page: 'Remontées mécaniques | 0 | / 6', 'Pistes | 0 | / 29'. robots.txt allows; no terms found. Dec 2026."
  },
  "ski-saint-bruno": {
   "kind": "rows",
@@ -1875,6 +1941,14 @@
    5
   ],
   "kind": "mtnpowder"
+ },
+ "wintergreen": {
+  "kind": "rows",
+  "url": "https://www.wintergreenresort.com/mountain-report-cams/",
+  "start": "\\| Lift Name \\| Occupancy \\| Status \\| Hours of Operation",
+  "end": "\\| Slopes \\|",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*\\d+\\s*\\|\\s*(open|closed|on hold|hold)(?=\\s*\\|)",
+  "note": "Mountain report, the same layout as Ragged's: name | seats | status | hours. robots.txt allows; no terms found. Dec 2026."
  },
  "winterplace": {
   "kind": "counts",
