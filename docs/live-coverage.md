@@ -20,6 +20,7 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 8 (Buck Hill) | 149 | 95 | 244 | 178 |
 | + batch 9 (7 Dec: Epic, Indy+ and the Northeast) | 158 | 95 | 253 | 187 |
 | + batch 10 (7 Dec: Ikon and Indy in North America) | 177 | 95 | 272 | 206 |
+| + batch 11 (7 Dec: no-pass and Indy resorts in North America) | 187 | 95 | 282 | 209 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -206,10 +207,45 @@ cause harm, disruption or damage"; an hourly read in lift hours does neither.
 | Canaan Valley | Indy | trail report, lifts only (`counts`); still February's update until it opens | 0/6 |
 | Massanutten | Indy | conditions page, built by script (`counts`, browser) | 0/7 |
 
+### Batch 11: no-pass and Indy resorts in North America (282), 7 Dec 2026
+
+Rounds 17-18 read robots.txt, the home page, and then the status and terms pages of 52 uncovered North American
+resorts not tried before: mostly the bigger ones on no pass, plus a few Indy and Mountain Collective ones. All 52
+robots.txt files allow us. Every entry below was read live by step 8 (10/10). None of these sites has terms against
+automated reading: Mount St. Louis, Nashoba and the others with terms don't mention it, and the rest link none.
+
+| Resort | Pass | Source | Read (lifts, trails) |
+|---|---|---|---|
+| Mount St. Louis Moonstone | | status page, "0/12 Open Lifts", "0/37 Open Slopes" (`pattern`) | 0/12, 0/37 |
+| Ski Montcalm | | conditions page, "Remontées mécaniques 0 / 6" (`pattern`) | 0/6, 0/29 |
+| Mont Orford | | ski conditions page, "0 /5 Remontées" (chairlifts; magic carpets counted apart) (`pattern`) | 0/5, 0/43 |
+| Angel Fire | | trail and lift status page, "0 / 8 Lifts Open" (`pattern`) | 0/8, 0/96 |
+| Red River | | snow report, "Lifts Open 0 of 7" (`pattern`) | 0/7, 0/64 |
+| Kissing Bridge | | slope report, "Open Lifts 0 /9" (`pattern`) | 0/9, 0/39 |
+| Nashoba Valley | | snow report's lift table, name, type, status (`rows`) | 0/10 |
+| Powderhorn | Indy | conditions page's lift list, grouped by area (`rows`) | 0/5 |
+| Wintergreen | Indy | mountain report, Ragged's layout (`rows`) | 0/6 |
+| Montage | Indy | trails page's lift table (`rows`) | 0/8 |
+
+Also readable from a plain fetch, and kept for a later batch: Little Switzerland and Nordic Mountain ("0/9 | Lifts
+are open today"), Timber Ridge (Alpine Valley's layout), Diamond Peak (lifts mixed into the trail list), Rabbit Hill,
+Ski Sawmill and Swain (lift lists). Sugar Bowl, Mt Rose and Snow Trails show counts or lift lists only when rendered
+(browser entries; Sugar Bowl's terms address didn't answer, so its terms are unread).
+
 ## Skipped
 
 | Resort | Why |
 |---|---|
+| Purgatory, Brian Head, Arizona Snowbowl (Mountain Capital Partners), Homewood | robots.txt allows us, but their terms forbid "any robot, spider or other automatic device, process or means to access the Sites for any purpose, including monitoring" (read 7 Dec 2026) |
+| Ski Apache | terms forbid "any systematic or automated data collection activities on or in relation to our website" |
+| Sommet Saint-Sauveur (Domaine des Pays-d'en-Haut) | terms forbid using the site to "spider, crawl, ou gratter"; the address in the roster now leads to the snow-tubing park |
+| Boreal (Powdr) | "3 /8 OPEN LIFTS" when rendered, but Powdr's terms forbid automated access (see Copper) |
+| Wolf Creek, Sugar Mountain | an open-lift count with no total ("10 LIFTS OPEN"; "NUMBER OF LIFTS OPEN 0"), and the roster's count doesn't match Wolf Creek's |
+| Ski Bradford, Bristol, Elk Mountain, Chicopee | the status page still shows last March's or April's report; look again once they open |
+| Whitefish, Mission Ridge, Mt Baker, Welch Village, Marmot Basin | the report is written prose ("Chairs 1, 2, and 3 are scheduled to spin"), no list or counts |
+| Bretton Woods, Beech, Mt Spokane, Cannonsburg, Campgaw, Kelly Canyon, Buena Vista | no status page found at the addresses tried (404, or a home page with no report); Bretton Woods' report is on Omni's site, which answers 403 |
+| Sunrise Park | the site's certificate doesn't verify |
+| Mt Hood Skibowl, Eagle Point | Skibowl's status page has weather only and fails in Chromium (HTTP/2 error); Eagle Point is closed for the 26/27 season |
 | Killington-Pico | robots.txt allows us (see batch 9), but its terms of use forbid it: users agree not to "collect information from the Services using an automated software tool" or "use automated means to access the Services" (killington.com/terms-of-use, read 7 Dec 2026) |
 | Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt allows us now, but Powdr's terms (Eldora's, as Killington's) forbid "automated means to access the Services". Their `api.<resort>/api/v1/dor/agent-friendly/snow-reports` holds only the written report, no lift counts |
 | Jiminy Peak, Norquay, Whitecap | terms forbid it: Jiminy "any robot, spider ... or other manual or automatic device or process to retrieve, index, 'data mine'"; Norquay "spider, crawl, or scrape"; Whitecap "any automated means to access this Site, unless specifically permitted" |
