@@ -19,6 +19,7 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 7 | 148 | 95 | 243 | 177 |
 | + batch 8 (Buck Hill) | 149 | 95 | 244 | 178 |
 | + batch 9 (7 Dec: Epic, Indy+ and the Northeast) | 158 | 95 | 253 | 187 |
+| + batch 10 (7 Dec: Ikon and Indy in North America) | 177 | 95 | 272 | 206 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -174,12 +175,49 @@ Tests: `Robots` in `test_collect.py`.
 | Magic | Indy+ | snow report, "0 LIFTS" with no total; total = the 5 lifts listed (`open_lifts`) | none found | 0/5 |
 | Peek'n Peak | Indy+ | conditions report, "0 / 9 Open Lifts" (`pattern`) | none found | 0/9, 0/26 |
 
+### Batch 10: Ikon and Indy in North America (272), 7 Dec 2026
+
+Rounds 15-16 read robots.txt and the home page of every uncovered Ikon resort in the US and Canada and every
+uncovered Indy resort with six or more lifts (59 in all). The status, terms and feed addresses found on those pages
+were then fetched, both plainly and rendered. Every entry below was read live by step 8 (18/18), and Massanutten by
+step 12. None of these sites has terms against automated reading: most link no terms at all, and the terms of
+Mt Washington, Red Lodge, Spirit Mountain and Butternut don't mention it. Massanutten's terms bar robots "that could
+cause harm, disruption or damage"; an hourly read in lift hours does neither.
+
+| Resort | Pass | Source | Read (lifts, trails) |
+|---|---|---|---|
+| Caberfae | Ikon | snow report, "LIFTS OPEN – 0/5" (`pattern`) | 0/5, 0/27 |
+| Devil's Head | Ikon | snow report's lift table (`rows`) | 3/7 |
+| Giants Ridge | Ikon | mountain report, status icons Open.png / Closed.png (`rows`, raw) | 3/8 |
+| Butternut | Ikon | condition report's lift table (`rows`); still last season's update until it opens | 0/10 |
+| SilverStar | Ikon | the lift feed its status page loads (`json`) | 0/10 |
+| Big Powderhorn | Indy | mountain report (`pattern`) | 0/9, 0/47 |
+| Bottineau | Indy | conditions page (`pattern`) | 0/4, 0/8 |
+| Brundage | Indy | snow report, "Lifts Open 0 6" (`pattern`) | 0/6, 0/70 |
+| Castle Mountain | Indy | snow report (`counts`) | 0/7, 0/120 |
+| Crystal Mountain MI | Indy | mountain report (`counts`) | 0/8, 0/59 |
+| Lost Trail | Indy | snow report (`pattern`) | 0/5, 0/69 |
+| Mt Washington | Indy | conditions page (`pattern`) | 0/10, 0/97 |
+| Powder Ridge CT | Indy | trail report lift list, tubing lift left out (`rows`) | 0/4 |
+| Red Lodge | Indy | snow report (`counts`) | 3/7, 9/70 |
+| Snow King | Indy | conditions page (`counts`) | 0/8, 0/41 |
+| Spirit Mountain | Indy | snow report, "OPEN \| Spirit Express II" (`rows`) | 1/5 |
+| Tamarack | Indy | snow report open count; total = roster's 7 (`open_lifts`) | 0/7 |
+| Canaan Valley | Indy | trail report, lifts only (`counts`); still February's update until it opens | 0/6 |
+| Massanutten | Indy | conditions page, built by script (`counts`, browser) | 0/7 |
+
 ## Skipped
 
 | Resort | Why |
 |---|---|
 | Killington-Pico | robots.txt allows us (see batch 9), but its terms of use forbid it: users agree not to "collect information from the Services using an automated software tool" or "use automated means to access the Services" (killington.com/terms-of-use, read 7 Dec 2026) |
-| Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt refuses on the resorts' sites and on their `api.` hosts (read before the batch 9 robots fix; worth a fresh look, and Powdr's terms likely match Killington's) |
+| Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt allows us now, but Powdr's terms (Eldora's, as Killington's) forbid "automated means to access the Services". Their `api.<resort>/api/v1/dor/agent-friendly/snow-reports` holds only the written report, no lift counts |
+| Jiminy Peak, Norquay, Whitecap | terms forbid it: Jiminy "any robot, spider ... or other manual or automatic device or process to retrieve, index, 'data mine'"; Norquay "spider, crawl, or scrape"; Whitecap "any automated means to access this Site, unless specifically permitted" |
+| Blue Knob, Detroit Mountain, Ski Mont Blanc, Tyrol Basin | Cloudflare challenge or SiteGround captcha |
+| Mountain High | robots.txt disallows us |
+| Camelback, Blue Mountain PA, Revelstoke, Bear Valley, Big White, Camp Fortune, Hoodoo, Loveland, Mt Shasta, White Pass, Wisp, Shawnee, Andes Tower Hills, Granby Ranch, Mt Hood Meadows, Norway Mountain, Snowstar, Sunburst, Ski Big Bear, Hyland Hills, Sundown, Powder Ridge MN | no lift count or list in the page as fetched or rendered (script-loaded from an address not caught, or none published); look again in season |
+| Nubs Nob, Snow Valley, Paul Bunyan | page timed out or has an expired certificate |
+| Bear Creek, Spring Mountain | Bear Creek's report is from March with open counts only; Spring Mountain's lift list sits on a map that may not be kept current |
 | Mount Snow and ~17 other Vail resorts | already in the feed; Vail's own terrain API (`cache.snow.com/api/TerrainApi/GetTerrainStatus`) answers "There was a problem getting the terrain status report" and the page's feed is empty, so nothing to read until Vail fixes it |
 | Roundtop (Vail) | the Vail reader works, but its page's feed is still empty on 7 Dec (`"Lifts":[]`); left out so the empty-feed alert doesn't fire, add when it fills |
 | Mt Abram | its only lift list is on the bike park's trail status page |
