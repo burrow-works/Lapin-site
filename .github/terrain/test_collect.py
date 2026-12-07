@@ -378,5 +378,42 @@ class Browser(unittest.TestCase):
         self.assertEqual(([0, 4], [0, 38]), (e["lifts"], e["trails"]))
 
 
+class Robots(unittest.TestCase):
+    def setUp(self):
+        self.urlopen = collect.urllib.request.urlopen
+        collect._robots.clear()
+
+    def tearDown(self):
+        collect.urllib.request.urlopen = self.urlopen
+        collect._robots.clear()
+
+    def answer(self, body=None, code=None):
+        import io
+        seen = []
+
+        def urlopen(req, timeout=None):
+            seen.append(req.get_header("User-agent"))
+            if code:
+                raise collect.urllib.error.HTTPError(req.full_url, code, "no", {}, io.BytesIO(b""))
+            return io.BytesIO(body.encode())
+        collect.urllib.request.urlopen = urlopen
+        return seen
+
+    def test_robots_read_as_lapin(self):
+        # Dec 2026: Killington's robots.txt allows us but answers Python's default User-Agent with 403.
+        seen = self.answer("User-agent: *\nDisallow: /dor/\n")
+        self.assertTrue(collect.allowed("https://killington.com/lifts-and-trails-status"))
+        self.assertFalse(collect.allowed("https://killington.com/dor/x"))
+        self.assertEqual([collect.UA], seen)                  # read once per host, as LapinTerrainStatus
+
+    def test_refusals(self):
+        self.answer(code=403)
+        self.assertFalse(collect.allowed("https://a.example/report"))
+        self.answer(code=404)
+        self.assertTrue(collect.allowed("https://b.example/report"))
+        self.answer("User-agent: *\nDisallow: /\n")
+        self.assertFalse(collect.allowed("https://c.example/report"))
+
+
 if __name__ == "__main__":
     unittest.main()

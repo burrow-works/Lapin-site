@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -47,9 +48,22 @@ def allowed(url):
     p = urllib.parse.urlsplit(url)
     host = f"{p.scheme}://{p.netloc}"
     if host not in _robots:
+        # Dec 2026: read robots.txt as LapinTerrainStatus, not with RobotFileParser.read(), which sends Python's
+        # default User-Agent: sites behind a firewall answer that with 403, which RobotFileParser takes as "disallow
+        # everything", so resorts whose robots.txt allows us (Killington, Smuggs, Bolton ...) read as refused. A 401
+        # or 403 to our own User-Agent still refuses everything; any other 4xx means no rules, as in RobotFileParser.
         rp = urllib.robotparser.RobotFileParser(host + "/robots.txt")
         try:
-            rp.read()
+            req = urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                rp.parse(r.read(500_000).decode("utf-8", "replace").splitlines())
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                rp.disallow_all = True
+            elif 400 <= e.code < 500:
+                rp.allow_all = True
+            else:
+                rp = None                # server error: treat as no rules, as before
         except Exception:
             rp = None                    # robots.txt unreachable (not refused): treat as no rules
         _robots[host] = rp
