@@ -1110,6 +1110,17 @@
   "kind": "vail",
   "url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "pats-peak": {
+  "kind": "json",
+  "url": "https://wp-api.patspeak.com/api/SnowReport/Status?v=0",
+  "page": "https://www.patspeak.com/the-mountain/mountain-info/snow-report/",
+  "list": "Lifts.*",
+  "name": "Name",
+  "status": "Status.Open",
+  "open": "true",
+  "trails": "Trails.*",
+  "note": "The resort's own snow report feed, loaded by its snow report page (the same layout as Wachusett's). The API host has no robots.txt; patspeak.com's allows us and it has no terms of use. Dec 2026."
+ },
  "peek-n-peak": {
   "kind": "pattern",
   "url": "https://www.pknpk.com/conditions-report/",
