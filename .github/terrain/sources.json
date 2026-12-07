@@ -152,6 +152,13 @@
   "kind": "vail",
   "url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "big-powderhorn": {
+  "kind": "pattern",
+  "url": "https://bigpowderhorn.net/mountain-report/",
+  "lifts": "(\\d+)/(\\d+) \\| Open Lifts",
+  "trails": "(\\d+)/(\\d+) \\| Open Trails",
+  "note": "Mountain report: '0/9 | Open Lifts | 0/47 | Open Trails'. robots.txt allows; Dec 2026."
+ },
  "big-sky": {
   "kind": "json",
   "url": "https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true",
@@ -186,6 +193,13 @@
  "boston-mills": {
   "kind": "vail",
   "url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "bottineau": {
+  "kind": "pattern",
+  "url": "https://skibwp.com/conditions/",
+  "lifts": "\\| Lifts \\| (\\d+) of (\\d+) open",
+  "trails": "\\| Runs \\| (\\d+) of (\\d+) open",
+  "note": "Conditions page: 'Lifts | 0 of 4 open', 'Runs | 0 of 8 open'. robots.txt allows; Dec 2026."
  },
  "boyne-mountain": {
   "kind": "boyne",
@@ -237,6 +251,13 @@
   "kind": "counts",
   "url": "https://bromley.com/snow-report"
  },
+ "brundage": {
+  "kind": "pattern",
+  "url": "https://brundage.com/on-the-mountain/snow-report/",
+  "lifts": "Lifts Open \\| (\\d+) \\| (\\d+)",
+  "trails": "Trails Open \\| (\\d+) \\| (\\d+)",
+  "note": "Snow report: 'Lifts Open | 0 | 6' (open, then total). robots.txt allows; Dec 2026."
+ },
  "bryce": {
   "kind": "counts",
   "url": "https://bryceresort.com/mountain-info/conditions"
@@ -260,12 +281,33 @@
   "url": "https://www.skiburke.com/lift-trail-status",
   "note": "The lift and trail status page: 'Lifts Open 0/5', 'Runs Open 0/56'. Dec 2026."
  },
+ "butternut": {
+  "kind": "rows",
+  "url": "https://skibutternut.com/the-mountain/trails-conditions/condition-report/",
+  "start": "\\| Lift Status \\| Lift Name \\| Status",
+  "end": "\\| (?:Trail|Terrain)",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Condition report's lift table: name | status. Its legal page has no clause on automated access. robots.txt allows; Dec 2026."
+ },
+ "caberfae": {
+  "kind": "pattern",
+  "url": "https://caberfaepeaks.com/snow-report/",
+  "lifts": "LIFTS OPEN\\s*[–-]\\s*(\\d+)/(\\d+)",
+  "trails": "SLOPES OPEN\\s*[–-]\\s*(\\d+)/(\\d+)",
+  "note": "Snow report: 'LIFTS OPEN – 0/5 | SLOPES OPEN – 0/27'. robots.txt allows; Dec 2026."
+ },
  "campo-felice": {
   "kind": "pattern",
   "url": "https://www.campofelice.it/ita/impianti.php",
   "lifts": "Impianti aperti : \\| (\\d+)/ (\\d+)",
   "trails": "Piste aperte : \\| (\\d+)/ (\\d+)",
   "note": "Lifts page: Impianti aperti 0/14, Piste aperte 0/24. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "canaan-valley": {
+  "kind": "counts",
+  "url": "https://www.canaanresort.com/trail-report",
+  "what": "lifts",
+  "note": "Trail report: 'Lifts Open: 0/6' (its trail count reads 0/0 before opening, so lifts only). robots.txt allows; Dec 2026."
  },
  "cannon": {
   "kind": "open_lifts",
@@ -285,6 +327,11 @@
  "cascade-mountain": {
   "kind": "counts",
   "url": "https://www.cascademountain.com/snow-report/"
+ },
+ "castle-mountain": {
+  "kind": "counts",
+  "url": "https://www.skicastle.ca/snowreport/",
+  "note": "Snow report: '0 of 7 Lifts open', '0 of 120 Trails open'. robots.txt allows; Dec 2026."
  },
  "cataloochee": {
   "kind": "rows",
@@ -345,6 +392,11 @@
   "kind": "vail",
   "url": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "crystal-mountain-mi": {
+  "kind": "counts",
+  "url": "https://www.crystalmountain.com/ski/cams-conditions/mountain-report",
+  "note": "Mountain report: 'Lifts Open 0 /8', 'Trails Open 0 /59'. robots.txt allows; Dec 2026."
+ },
  "crystal-mountain-wa": {
   "ids": [
    80
@@ -389,6 +441,14 @@
    49
   ],
   "kind": "mtnpowder"
+ },
+ "devils-head": {
+  "kind": "rows",
+  "url": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/snow-report/",
+  "start": "\\| Lift Status \\| Lift \\| Status \\| Lift \\| Status",
+  "end": "\\| Slope Status",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Snow report's lift table: name | status, two to a row ('Chair 0 | Open | Chair 1 | Open'). robots.txt allows; Dec 2026."
  },
  "diedamskopf": {
   "kind": "json",
@@ -489,6 +549,16 @@
   "trails": "slopes.*",
   "page": "https://www.gerlitzen.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "giants-ridge": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.giantsridge.com/mountain-report/",
+  "start": "Lift Status",
+  "end": "Amenities Status",
+  "row": "column-1\\\">\\s*([^<]+?)\\s*</td>\\s*<td class=\\\"column-2\\\">\\s*<img[^>]+/(Open|Closed|On-?Hold|Hold)\\.png",
+  "open": "open|on-?hold|hold",
+  "note": "Mountain report's lift table gives each status as an icon (Open.png / Closed.png). robots.txt allows; Dec 2026."
  },
  "glen-eden": {
   "kind": "rows",
@@ -888,6 +958,13 @@
   "page": "https://www.loser.at/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "lost-trail": {
+  "kind": "pattern",
+  "url": "https://losttrail.com/snow-report/",
+  "lifts": "Number of Lifts Open \\| (\\d+)/(\\d+)",
+  "trails": "Trails Open \\| (\\d+)/(\\d+)",
+  "note": "Snow report: 'Number of Lifts Open | 0/5', 'Trails Open | 0/69'. robots.txt allows; Dec 2026."
+ },
  "lutsen": {
   "kind": "counts",
   "url": "https://www.lutsen.com/mountain-info/mountain-report"
@@ -926,6 +1003,13 @@
    60
   ],
   "kind": "mtnpowder"
+ },
+ "massanutten": {
+  "kind": "counts",
+  "browser": true,
+  "url": "https://www.massresort.com/snow-sports/conditions-webcams/",
+  "what": "lifts",
+  "note": "Conditions page is built by script: '0 of 7 lifts open'. Its terms bar robots 'that could cause harm, disruption or damage'; an hourly read in lift hours does neither. robots.txt allows; Dec 2026."
  },
  "mayrhofen": {
   "kind": "json",
@@ -1027,6 +1111,13 @@
   "start": "Trail Map \\| Lifts",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*Run Status\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
   "note": "Today's conditions: each lift then its runs (Lodge Chair | Run Status | Closed). Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "mt-washington": {
+  "kind": "pattern",
+  "url": "https://www.mountwashington.ca/the-mountain/conditions-terrain/",
+  "lifts": "(\\d+) / (\\d+) \\| lifts open",
+  "trails": "(\\d+) / (\\d+) \\| runs open",
+  "note": "Conditions page: '0 / 10 | lifts open | 0 / 97 | runs open'. Its terms have no clause on automated access. robots.txt allows; Dec 2026."
  },
  "nakiska": {
   "kind": "rcr",
@@ -1217,6 +1308,14 @@
   "status": "openingStatus",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026."
  },
+ "powder-ridge-ct": {
+  "kind": "rows",
+  "url": "https://powderridgepark.com/trail-report/",
+  "start": "\\| Lifts \\| \\d+ of \\d+ open",
+  "end": "\\| Trails? \\|",
+  "row": "\\|\\s*\\d+\\s*\\|\\s*((?![^|]*Tubing)[^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Trail report lists each lift (number | name | status); the tubing lift is left out. robots.txt allows; Dec 2026."
+ },
  "ragged": {
   "kind": "rows",
   "url": "https://www.raggedmountainresort.com/mountain-report-cams/",
@@ -1233,6 +1332,11 @@
   "trails": "slopes.*",
   "page": "https://www.hochalmbahnen.at/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "red-lodge": {
+  "kind": "counts",
+  "url": "https://www.redlodgemountain.com/mountain/snow-report/",
+  "note": "Snow report: 'Lifts Open 3 /7', 'Runs Open 9 /70'. Its terms have no clause on automated access. robots.txt allows; Dec 2026."
  },
  "red-mountain": {
   "kind": "json",
@@ -1356,6 +1460,15 @@
   "kind": "counts",
   "url": "https://silvermt.com/snow-report/"
  },
+ "silverstar": {
+  "kind": "json",
+  "url": "https://api.skisilverstar.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.skisilverstar.com/the-mountain/weather-conditions/lift-trail-status/",
+  "note": "The lift feed SilverStar's lift and trail status page loads (status open / closed / on hold). robots.txt allows; Dec 2026."
+ },
  "silvretta-montafon": {
   "kind": "jsoncounts",
   "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/en/navbar-live-info",
@@ -1395,6 +1508,11 @@
  "snow-creek": {
   "kind": "vail",
   "url": "https://www.skisnowcreek.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "snow-king": {
+  "kind": "counts",
+  "url": "https://snowkingmountain.com/mountain/conditions/",
+  "note": "Conditions page: 'LIFTS | 0 / 8 | TRAILS | 0 / 41' (the rendered page is behind a bot check; the plain one isn't). robots.txt allows; Dec 2026."
  },
  "snowbasin": {
   "kind": "counts",
@@ -1441,6 +1559,14 @@
   "trails": "slopes.*",
   "page": "https://www.sonnenkopf.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "spirit-mountain": {
+  "kind": "rows",
+  "url": "https://spiritmt.com/winter/snow-report/",
+  "start": "\\| Lifts open",
+  "end": "\\| Trail Conditions",
+  "row": "\\|\\s*(?=(?:OPEN|CLOSED|ON HOLD)\\s*\\|\\s*([^|]+?)\\s*(?:\\||$))(OPEN|CLOSED|ON HOLD)",
+  "note": "Snow report lists each lift as status | name ('OPEN | Spirit Express II'). Its terms have no clause on automated access. robots.txt allows; Dec 2026."
  },
  "spitzingsee-tegernsee": {
   "kind": "json",
@@ -1556,6 +1682,13 @@
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
+ "tamarack": {
+  "kind": "open_lifts",
+  "url": "https://tamarackidaho.com/the-mountain/snow-report",
+  "lifts_total": 7,
+  "pattern": "Lifts Open\\s+(\\d+)",
+  "note": "Snow report prints 'Lifts Open | 0' with no total; the total is the roster's 7 lifts. robots.txt allows; Dec 2026."
  },
  "taos": {
   "kind": "jsoncounts",
