@@ -17,6 +17,8 @@ areas aren't counted): 705 in the US and Canada (288 of them on a pass) and 1,18
 | + batch 5 | 143 | 81 | 224 | 166 |
 | + batch 6 | 148 | 85 | 233 | 170 |
 | + batch 7 | 148 | 95 | 243 | 177 |
+| + batch 8 (Buck Hill) | 149 | 95 | 244 | 178 |
+| + batch 9 (7 Dec: Epic, Indy+ and the Northeast) | 158 | 95 | 253 | 187 |
 
 ## Batches (branch `claude/project-thread-13ts0k`, 5 Dec 2026)
 
@@ -147,13 +149,39 @@ tried; 29 hold a resort, and these match one roster resort with a count (`patter
 | Anzère | Magic Pass | 6/12, 7/35 |
 | Jaun | Magic Pass | 1/6, 1/18 |
 
+### Batch 9: Epic, Indy+ and the Northeast (253), 7 Dec 2026
+
+The uncovered resorts were ranked Epic and Indy+ first, Northeast first within them (Blake skis Killington and
+Stowe; Stowe was already live). Probe rounds 9-14 (`terrain-discover` step 13) read each site's robots.txt, its terms
+of use where it has one, and its status page; each entry was then read live by step 8 (8/8, then Pats Peak).
+
+**Robots fix.** `collect.allowed()` used `RobotFileParser.read()`, which fetches robots.txt with Python's default
+User-Agent. Sites behind a firewall answer that with 403, and `RobotFileParser` then treats the site as disallowing
+everything. So Killington, Telluride, Smuggs, Bolton, Saddleback, Pats Peak, Berkshire East, Ragged, Snow Ridge,
+Peek'n Peak and others read as "robots.txt refuses", although their robots.txt allows us. It now reads robots.txt as
+LapinTerrainStatus (as `watch_openings.py` already did). A 401/403 to our own User-Agent still refuses everything.
+Tests: `Robots` in `test_collect.py`.
+
+| Resort | Pass | Source | Terms | Read (lifts, trails) |
+|---|---|---|---|---|
+| Telluride | Epic | its snow report, "Lifts Status 1 /17 lifts open" (`pattern`) | none found | 1/17, 0/149 |
+| Jay Peak | Indy+ | the snow report frame on digital.jaypeakresort.com, "Open Lifts 1 / 9" (`pattern`) | none (privacy policy only) | 1/9, 4/82 |
+| Burke | Indy+ | lift and trail status page, "Lifts Open 0/5" (`counts`) | policies page: no automated-access clause | 0/5, 0/56 |
+| Saddleback | Indy+ | the Lumiplan-style feed its mountain report loads (`json`, only OPEN counts) | lift-product terms only | 0/6 |
+| Waterville Valley | Indy+ | the snow report frame on features.waterville.com, lift by lift (`rows`) | none found | 0/9 |
+| Pats Peak | Indy+ | its own snow report feed on wp-api.patspeak.com, as Wachusett's (`json`) | none found | 0/11, 0/30 |
+| Ragged | Indy+ | mountain report, lift by lift; the uphill route is left out (`rows`) | none found | 1/5 |
+| Magic | Indy+ | snow report, "0 LIFTS" with no total; total = the 5 lifts listed (`open_lifts`) | none found | 0/5 |
+| Peek'n Peak | Indy+ | conditions report, "0 / 9 Open Lifts" (`pattern`) | none found | 0/9, 0/26 |
+
 ## Skipped
 
 | Resort | Why |
 |---|---|
-| Killington-Pico, Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt refuses on the resorts' sites and on their `api.` hosts |
+| Killington-Pico | robots.txt allows us (see batch 9), but its terms of use forbid it: users agree not to "collect information from the Services using an automated software tool" or "use automated means to access the Services" (killington.com/terms-of-use, read 7 Dec 2026) |
+| Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt refuses on the resorts' sites and on their `api.` hosts (read before the batch 9 robots fix; worth a fresh look, and Powdr's terms likely match Killington's) |
 | Mount Snow and ~17 other Vail resorts | already in the feed; Vail's own terrain API (`cache.snow.com/api/TerrainApi/GetTerrainStatus`) answers "There was a problem getting the terrain status report" and the page's feed is empty, so nothing to read until Vail fixes it |
-| Roundtop, Laurel Mountain (Vail) | Roundtop's Vail page has the same empty feed; Laurel's has none |
+| Roundtop (Vail) | the Vail reader works, but its page's feed is still empty on 7 Dec (`"Lifts":[]`); left out so the empty-feed alert doesn't fire, add when it fills |
 | Mt Abram | its only lift list is on the bike park's trail status page |
 | Mountain Creek | the lift list shows status as icons only; not tried further |
 | Bottineau, Hunt Hollow, Holimont, Whaleback, Big Rock, Hockley Valley, Canaan Valley, Crystal Mountain MI, Buck Hill, Bromont, Marquette | rendered pages have hours or news but no lift status or counts |
@@ -165,7 +193,15 @@ tried; 29 hold a resort, and these match one roster resort with a count (`patter
 | Zell am See (Schmittenhöhe), SkiWelt, Hintertux, Spieljoch, St. Moritz (Corviglia), Hörnerbahn Bolsterlang, Salzkammergut areas | the Intermaps feed covers a larger group of areas than the roster's resort (Alpin Card, all of Engadin, Tux-Finkenberg ...), or most lifts read "unknown" |
 | Laax, Livigno, Bormio, Alta Badia, Val Gardena, Cortina, Val di Fassa, Andermatt, Crans-Montana, Adelboden, Gastein, Flachau, Zauchensee, Planai and ~25 more Alpine names | no Intermaps feed under any name tried (500) |
 | Les 3 Vallées, Paradiski, Espace Diamant, Le Grand Domaine, Les Sybelles (Lumiplan) | Lumiplan's public map feed address (from the `ski-resort-status` package) now answers every map with the same web-app page, no data |
-| Pats Peak, Boreal, Shawnee, SilverStar, Bolton Valley, Falls Creek | their status APIs (from Liftie) are on hosts whose robots.txt refuses us |
+| Boreal, Shawnee, SilverStar, Falls Creek | their status APIs (from Liftie) are on hosts whose robots.txt refused us (before the batch 9 robots fix; worth retrying) |
+| Whiteface, Gore, Belleayre (ORDA), Smugglers' Notch | Cloudflare's "Just a moment..." challenge answers our requests, robots.txt included (7 Dec 2026) |
+| Bolton Valley | its report frame (snow.boltonvalley.com) answers with a SiteGround captcha; the main site's robots.txt allows us |
+| McIntyre | Imunify360 bot protection: "Access denied ... IPs used for automation should be whitelisted" |
+| Berkshire East | its lift and trail status widget reads "Display Sync License Expired" |
+| Bousquet | the status table prints every state for every lift (styled on and off), and still shows spring conditions |
+| Catamount, Snow Ridge | no lift status before opening day ("The daily snow report starts on opening day"); look again once open |
+| Mohawk, Titus | conditions only as a downloadable report or a weekly chair schedule |
+| Laurel Mountain (Vail) | its lift and terrain status address now redirects to a conditions page with no feed |
 | Villars-Diablerets, Gstaad, Arosa, Belalp, Brigels, Crans-Montana, Ovronnaz, Toggenburg (Infosnow) | the page has no count, counts per sector only, or covers part of the roster's area (Arosa without Lenzerheide); Gstaad is read from Intermaps |
 | Perisher, Serfaus-Fiss-Ladis, Cervinia | the page has counts but no total (Perisher: "Open: 0, Closed: 45"), or a bare "33/38" with no label, or "0 di 0" lifts |
 | Tyrol Basin | Alpine Media widget reads, but still shows the 17 March report (2 of 6 open) while the hill says it hasn't opened; add when it's updated |
