@@ -431,5 +431,103 @@ class Robots(unittest.TestCase):
         self.assertFalse(collect.allowed("https://c.example/report"))
 
 
+class Runs(unittest.TestCase):
+    """Dec 2026 (Blake: King Pine showed 4 lifts open and 0 runs): run counts read beside a lifts-only reader."""
+    def setUp(self):
+        self.get, self.allowed = collect.get, collect.allowed
+        collect.allowed = lambda u: True
+
+    def tearDown(self):
+        collect.get, collect.allowed = self.get, self.allowed
+
+    def test_runs_from_the_same_feed(self):
+        feed = {"lifts": [{"name": "A", "status": "open"}, {"name": "B", "status": "closed"}],
+                "trails": [{"name": "Upper", "status": "open"}, {"name": "Lower", "status": "closed"},
+                           {"name": "Glade", "status": "closed"}]}
+        collect.get = lambda u: json.dumps(feed)
+        src = {"kind": "json", "url": "u", "list": "lifts.*", "runs": {"list": "trails.*"}}
+        _, entry, _ = collect.run(("x", src))
+        self.assertEqual(([1, 2], [1, 3], ["Upper"]), (entry["lifts"], entry["trails"], entry["openTrails"]))
+
+    def test_runs_from_another_feed(self):
+        pages = {"lifts": json.dumps({"lifts": [{"name": "A", "status": "open"}, {"name": "B", "status": "open"}]}),
+                 "runs": json.dumps({"trails": {"openCount": 7, "totalCount": 98}})}
+        collect.get = lambda u: pages[u]
+        src = {"kind": "json", "url": "lifts", "list": "lifts.*",
+               "runs": {"kind": "jsoncounts", "url": "runs", "trails_open": "trails.openCount",
+                        "trails_total": "trails.totalCount"}}
+        self.assertEqual([7, 98], collect.run(("x", src))[1]["trails"])
+
+    def test_a_page_is_fetched_once(self):
+        seen = []
+
+        def get(u):
+            seen.append(u)
+            return "<p>Lifts 2 of 6 open</p><p>Terrain | 14 / 76 | Trails Open</p>"
+        collect.get = get
+        collect._pages.cache = {}
+        try:
+            src = {"kind": "pattern", "url": "u", "lifts": r"Lifts (\d+) of (\d+)",
+                   "runs": {"trails": r"Terrain \| (\d+) / (\d+) \| Trails Open"}}
+            entry = collect.add_runs(collect.pattern(src), src)
+        finally:
+            collect._pages.cache = None
+        self.assertEqual(([2, 6], [14, 76]), (entry["lifts"], entry["trails"]))
+
+    def test_open_count_of_a_published_total(self):
+        # Nakiska: the refresh script sets runs open; the total is the snow report's own (79).
+        collect.get = lambda u: "document.getElementById('snowReportRunsOpen').innerHTML = \" 10\";"
+        src = {"kind": "pattern", "url": "u", "raw": True, "what": "trails",
+               "trails": r"snowReportRunsOpen'\)\.innerHTML\s*=\s*\"\s*(\d+)", "trails_total": 79}
+        self.assertEqual([10, 79], collect.pattern(src)["trails"])
+        collect.get = lambda u: "document.getElementById('snowReportRunsOpen').innerHTML = \" 90\";"
+        self.assertRaises(ValueError, collect.pattern, src)
+
+    def test_status_only_rows(self):
+        # Black Mountain NH prints each group's run names, then their statuses on their own.
+        collect.get = lambda u: ("<td>Beginner</td><td>Open</td><td>Closed</td><td>Open</td>"
+                                 "<td>Expert</td><td>Closed</td><td>PHYSICAL ADDRESS</td>")
+        out = collect.rows({"url": "u", "what": "trails", "start": r"\| Beginner \|", "end": r"\| PHYSICAL ADDRESS",
+                            "row": r"\|()\s*(Open|Closed)\s*(?=\||$)"})
+        self.assertEqual([2, 4], out["trails"])
+        self.assertFalse(out.get("openTrails"))
+
+    def test_bad_or_missing_runs_keep_the_lifts(self):
+        collect.get = lambda u: json.dumps({"lifts": [{"name": "A", "status": "open"}, {"name": "B", "status": "closed"}],
+                                             "trails": []})
+        src = {"kind": "json", "url": "u", "list": "lifts.*", "runs": {"list": "trails.*"}}
+        _, entry, err = collect.run(("x", src))
+        self.assertEqual(([1, 2], None, None), (entry["lifts"], entry.get("trails"), err))
+        collect.get = lambda u: "Lifts 2 of 6 open. 500 of 400 runs open"
+        src = {"kind": "pattern", "url": "u", "lifts": r"Lifts (\d+) of (\d+)",
+               "runs": {"trails": r"(\d+) of (\d+) runs"}}
+        self.assertNotIn("trails", collect.add_runs(collect.pattern(src), src))
+
+    def test_reader_runs_are_left_alone(self):
+        entry = {"lifts": [2, 6], "trails": [5, 40]}
+        self.assertEqual([5, 40], collect.add_runs(entry, {"kind": "json", "url": "u",
+                                                           "runs": {"list": "x.*"}})["trails"])
+
+
+class Doubt(unittest.TestCase):
+    NOON_EAST = dt.datetime(2026, 12, 8, 17, tzinfo=dt.timezone.utc)       # 12:00 at longitude -75
+
+    def test_lifts_with_no_runs(self):
+        self.assertEqual("4 of 5 lifts open but 0 of 40 runs",
+                         collect.doubt({"lifts": [4, 5], "trails": [0, 40]}, -70.8, self.NOON_EAST))
+
+    def test_runs_with_no_lifts_in_the_ski_day(self):
+        e = {"lifts": [0, 5], "trails": [12, 40]}
+        self.assertEqual("12 of 40 runs open but no lift has run today", collect.doubt(e, -75, self.NOON_EAST))
+        early = dt.datetime(2026, 12, 8, 13, tzinfo=dt.timezone.utc)        # 8 am: runs posted before the lifts
+        self.assertIsNone(collect.doubt(e, -75, early))
+        self.assertIsNone(collect.doubt(dict(e, liftsPeak=3), -75, self.NOON_EAST))   # they ran, now stopped
+
+    def test_readings_that_add_up(self):
+        for e in ({"lifts": [4, 5], "trails": [10, 40]}, {"lifts": [0, 5], "trails": [0, 40]},
+                  {"lifts": [3, 5]}, {"trails": [8, 40]}):
+            self.assertIsNone(collect.doubt(e, -75, self.NOON_EAST), e)
+
+
 if __name__ == "__main__":
     unittest.main()

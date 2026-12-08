@@ -214,7 +214,7 @@
    "kind": "rows",
    "start": "Trail & Lift Status \\| LIFTS \\|.*?\\| Beginner \\|",
    "end": "\\| PHYSICAL ADDRESS",
-   "row": "\\|()\\s*(Open|Closed)(?=\\s*\\|)",
+   "row": "\\|()\\s*(Open|Closed)\\s*(?=\\||$)",
    "note": "The conditions page prints each group's run names and then their statuses, so the statuses are counted (no names)."
   }
  },
