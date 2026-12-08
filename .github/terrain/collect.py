@@ -309,7 +309,8 @@ def json_list(src):
     "@key" takes the object key, for a feed keyed by lift: "silver_king_lift" reads "Silver King Lift"), and optionally `open` (default "open|on hold|on_hold|hold")
     and `updated`, the path to the feed's own time for its lifts, used as the reading's time. `max` (default 60) is the
     most lifts a reading may have, for the big linked Alpine areas (Ski Arlberg: 85). `trails`, a path to the runs
-    in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts."""
+    in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (see below) names
+    lifts that run for non-skiers too."""
     data = json.loads(get(src["url"]))
     found = []
     for key, it in walk(data, src["list"]):
@@ -329,12 +330,25 @@ def json_list(src):
     open_names = [n for n, st in found if is_open.fullmatch(st)]
     if runs_only:
         return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
-    out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
+    trails = None
     if src.get("trails"):
         runs = [str(pick(it, src.get("status", "status"))).strip() for _, it in walk(data, src["trails"])
                 if isinstance(it, dict) and pick(it, src.get("status", "status")) is not None]
         if runs:
-            out["trails"] = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
+            trails = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
+    # Dec 2026: `access`, a pattern for lifts that also carry walkers and sightseers all year (a cog railway, a
+    # funicular, a valley cable car: the Zugspitzbahn, Brauneck's gondola). Before the slopes open they run with every
+    # run closed, which read as "1 of 19 lifts open, 0 runs" and was held back. They count as open only while the feed
+    # has a run open (in a feed without runs: while another lift is open), so such a day reads as closed for skiing,
+    # which it is.
+    if src.get("access"):
+        acc = re.compile(src["access"], re.I)
+        others = [n for n in open_names if not acc.search(n)]
+        if (trails[0] == 0) if trails is not None else not others:
+            open_names = others
+    out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
+    if trails is not None:
+        out["trails"] = trails
     if src.get("updated"):
         got = walk(data, src["updated"])
         if got and got[0][1]:

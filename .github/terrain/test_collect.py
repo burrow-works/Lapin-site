@@ -305,6 +305,24 @@ class Json(unittest.TestCase):
         out = collect.json_list({"url": "u", "list": "lifts.*", "name": "popup.title", "max": 120, "trails": "slopes.*"})
         self.assertEqual(([50, 85], [1, 2]), (out["lifts"], out["trails"]))
 
+    def test_access_lifts_need_a_run_open(self):
+        lifts = [{"popup": {"title": "Bayerische Zugspitzbahn"}, "status": "open"},
+                 {"popup": {"title": "Hausberg"}, "status": "closed"}, {"popup": {"title": "Kreuzwankl"}, "status": "closed"}]
+        src = {"url": "u", "list": "lifts.*", "name": "popup.title", "trails": "slopes.*", "access": "Zugspitzbahn"}
+        collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "closed"}, {"status": "closed"}]})
+        out = collect.json_list(src)
+        self.assertEqual(([0, 3], [0, 2], []), (out["lifts"], out["trails"], out["openLifts"]))
+        collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "open"}, {"status": "closed"}]})
+        out = collect.json_list(src)
+        self.assertEqual(([1, 3], [1, 2]), (out["lifts"], out["trails"]))
+        lifts[1]["status"] = "open"
+        collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "closed"}, {"status": "closed"}]})
+        self.assertEqual([1, 3], collect.json_list(src)["lifts"])      # an ordinary lift still counts
+        collect.get = lambda url: json.dumps({"lifts": lifts})          # no runs in the feed: another lift decides
+        self.assertEqual([2, 3], collect.json_list(src)["lifts"])
+        lifts[1]["status"] = "closed"
+        self.assertEqual([0, 3], collect.json_list(src)["lifts"])
+
     def test_keyed_and_other_status_names(self):
         collect.get = lambda url: json.dumps({"lifts": {"silver_king_lift": {"key": "open"},
                                                         "summit_chair": {"key": "closed"}}})
