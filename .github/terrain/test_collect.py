@@ -323,6 +323,25 @@ class Json(unittest.TestCase):
         lifts[1]["status"] = "closed"
         self.assertEqual([0, 3], collect.json_list(src)["lifts"])
 
+    def test_access_on_a_row_list(self):
+        # Telluride, 8 Dec 2026 (opening day 11 Dec): its free town gondola and the Chondola run for foot passengers
+        # with every run closed. Read from the page's own lift table (status first), they count only once a run opens.
+        def tr(st, name):
+            return f'<tr><td><span class="tsr-report-app-icon-{st}"></span></td>\n<td>{name}</td><td>Village</td></tr>'
+        page = ("Trail Status <span>0</span> /149 trails open" + tr("open", "Free Gondola &#8211; Town to MV")
+                + tr("open", "Chondola") + tr("closed", "Village Express") + tr("hold", "Lift 7"))
+        collect.get = lambda url: page
+        src = {"kind": "rows", "url": "u", "raw": True, "start": "trails open", "order": "status,name",
+               "row": '<span class="tsr-report-app-icon-(\\w+)"></span></td>\\s*<td>([^<]+)</td>',
+               "access": "Gondola|Chondola"}
+        entry = collect.rows(src)
+        self.assertEqual([3, 4], entry["lifts"])                      # open and on hold, before access
+        entry["trails"] = [0, 149]
+        out = collect.skiing_lifts(entry, src)
+        self.assertEqual(([1, 4], ["Lift 7"]), (out["lifts"], out["openLifts"]))
+        entry = dict(collect.rows(src), trails=[3, 149])
+        self.assertEqual([3, 4], collect.skiing_lifts(entry, src)["lifts"])
+
     def test_where_keeps_one_kind(self):
         # SilverStar's trails feed mixes downhill runs with bike, Nordic and snowshoe trails.
         collect.get = lambda url: json.dumps([

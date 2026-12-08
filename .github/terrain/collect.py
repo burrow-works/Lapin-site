@@ -263,7 +263,8 @@ def rows(src):
     matching `open` (default "open|on hold|hold") counts as open. Total = the rows found, so no roster count is used.
     "raw": true matches the page's HTML instead of its text, for a page that gives a lift's status only as a class name
     (Le Relais: `<td>Téléski simple</td> <td><span class="element-status close">`). A name the row pattern takes across
-    two cells ("A | Télésiège triple", Saint-Bruno) is joined with a space."""
+    two cells ("A | Télésiège triple", Saint-Bruno) is joined with a space. "order": "status,name" for a row pattern
+    whose groups come the other way round (Telluride's table: the status icon, then the name)."""
     page = get(src["url"])
     text = page if src.get("raw") else boyne_text(page)
     s = re.search(src["start"], text, re.I)
@@ -273,8 +274,10 @@ def rows(src):
     seg = text[s.end(): s.end() + e.start()] if e else text[s.end():]
     if not seg.lstrip().startswith("|"):
         seg = " | " + seg          # the start pattern may have taken the first row's separator
-    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(n)).strip(), st.strip())
-             for n, st in re.findall(src["row"], seg, re.I | re.S)]
+    pairs = re.findall(src["row"], seg, re.I | re.S)
+    if src.get("order") == "status,name":     # a table with the status before the name (Telluride's status icons)
+        pairs = [(n, st) for st, n in pairs]
+    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(n)).strip(), st.strip()) for n, st in pairs]
     if len(found) < 2 or len(found) > (200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
