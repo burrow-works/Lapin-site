@@ -651,6 +651,33 @@ class Doubt(unittest.TestCase):
             self.assertIsNone(collect.doubt(e, -75, self.NOON_EAST), e)
 
 
+class State(unittest.TestCase):
+    """Dec 2026: open or closed only from the resort's own reading of its current ski day; otherwise unknown."""
+    NOON_EAST = dt.datetime(2026, 12, 8, 17, tzinfo=dt.timezone.utc)       # 12:00 at longitude -75
+    EARLY_EAST = dt.datetime(2026, 12, 9, 11, tzinfo=dt.timezone.utc)      # 6:00 the next morning
+
+    def test_open_and_closed_today(self):
+        self.assertEqual(("open", None), collect.state(
+            {"lifts": [3, 9], "trails": [10, 40], "at": "2026-12-08T16:30:00Z"}, -75, self.NOON_EAST))
+        self.assertEqual(("closed", None), collect.state(
+            {"lifts": [0, 9], "trails": [0, 40], "at": "2026-12-08T16:30:00Z"}, -75, self.NOON_EAST))
+        self.assertEqual(("open", None), collect.state(            # a page with runs only
+            {"trails": [5, 40], "at": "2026-12-08T16:30:00Z"}, -75, self.NOON_EAST))
+
+    def test_an_earlier_day_says_nothing_about_today(self):
+        # Last evening's "0 open" must not read as closed the next morning, nor yesterday's "open" as open.
+        for lifts in ([0, 9], [4, 9]):
+            st, why = collect.state({"lifts": lifts, "at": "2026-12-08T22:00:00Z"}, -75, self.EARLY_EAST)
+            self.assertEqual(("unknown", "last updated 2026-12-08, not yet today"), (st, why))
+
+    def test_entries_carry_their_state(self):
+        e = collect.with_state({"lifts": [0, 9], "at": "2026-12-08T22:00:00Z", "state": "closed"}, -75,
+                               self.EARLY_EAST)
+        self.assertEqual(("unknown", "last updated 2026-12-08, not yet today"), (e["state"], e["why"]))
+        e = collect.with_state(dict(e, at="2026-12-09T10:30:00Z"), -75, self.EARLY_EAST)
+        self.assertEqual(("closed", None), (e["state"], e.get("why")))
+
+
 class ReportTime(unittest.TestCase):
     def test_report_time(self):
         got = collect.get

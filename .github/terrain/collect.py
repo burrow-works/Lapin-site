@@ -613,6 +613,30 @@ def doubt(entry, lon, now):
     return None
 
 
+def state(entry, lon, now):
+    """Dec 2026 (Blake: "I don't want a resort to read not open tomorrow when really we just don't have data"): what
+    the reading says, for the app to show without inferring anything. "open": a reading from the resort's current ski
+    day with lifts (or, on a page without lifts, runs) open; many reports keep the day's statuses after the lifts stop,
+    so this is "open today", not "turning this minute". "closed": a reading from the current ski day with nothing
+    open, so the resort itself says so today. "unknown" (with why): anything else; a reading from an
+    earlier ski day says nothing about today, however it reads. Opening dates and hours never set it."""
+    at = dt.datetime.strptime(entry["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    if local_day(at, lon) < local_day(now, lon):
+        return "unknown", f"last updated {local_day(at, lon)}, not yet today"
+    lifts, trails = entry.get("lifts"), entry.get("trails")
+    turning = lifts[0] > 0 if lifts else bool(trails and trails[0] > 0)
+    return ("open" if turning else "closed"), None
+
+
+def with_state(entry, lon, now):
+    st, why = state(entry, lon, now)
+    out = dict(entry, state=st)
+    out.pop("why", None)
+    if why:
+        out["why"] = why
+    return out
+
+
 def local_day(now, lon):
     """The resort's ski day: local time from its longitude (an hour per 15 degrees), the day starting at 4 am."""
     return (now + dt.timedelta(hours=round(lon / 15) - 4)).date().isoformat()
@@ -706,7 +730,7 @@ def main(out_dir):
         except Exception:
             pass                         # none yet: those resorts read as failing until browse.py has run
     old_failing = old_file.get("failing", {})
-    failing, doubted = {}, {}
+    failing, doubted, unread = {}, {}, {}
     resorts, ok, failed = {}, 0, []
     now_dt = dt.datetime.now(dt.timezone.utc)
     with cf.ThreadPoolExecutor(6) as ex:
@@ -719,23 +743,30 @@ def main(out_dir):
                 mark(entry, prev, local_day(now_dt, lon))
                 why = doubt(entry, lon, now_dt)
                 if why:
-                    doubted[rid] = {"why": why, "reading": entry}
+                    doubted[rid] = {"why": why, "reading": entry, "state": "unknown"}
                     continue
-                resorts[rid] = entry; ok += 1
+                resorts[rid] = with_state(entry, lon, now_dt); ok += 1
             else:
                 failed.append(f"{rid} ({err})")
                 failing[rid] = failing_entry(old_failing.get(rid), err, now_dt)
+                lon = roster.get(rid, {}).get("lon", -75)
                 if keep(old.get(rid), now_dt):
-                    lon = roster.get(rid, {}).get("lon", -75)
                     why = doubt(old[rid], lon, now_dt)
                     if why:
-                        doubted[rid] = {"why": why, "reading": old[rid]}
+                        doubted[rid] = {"why": why, "reading": old[rid], "state": "unknown"}
                     else:
-                        resorts[rid] = old[rid]      # last good reading, with its own time
+                        resorts[rid] = with_state(old[rid], lon, now_dt)  # last good reading, with its own time
+                        continue
+                if rid not in doubted:
+                    # Dec 2026: a resort with a source but no reading to show says nothing about today.
+                    unread[rid] = {"state": "unknown", "why": f"no reading: {err}"}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "status.json"), "w") as f:
-        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts, "failing": failing, "doubted": doubted}, f,
+        # Every entry in resorts, doubted and unread has a `state` (open / closed / unknown, see state()); a roster
+        # resort in none of them has no source, so its state is unknown too.
+        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts, "failing": failing, "doubted": doubted,
+                   "unread": unread}, f,
                   ensure_ascii=False, separators=(",", ":"))
     print(f"{ok}/{len(sources)} read; kept {len(resorts) - ok} older entries")
     for line in failed:
