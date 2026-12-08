@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency:
   group: terrain-status
   cancel-in-progress: false
@@ -24,6 +25,19 @@ jobs:
           python-version: "3.12"
       - run: python3 -m unittest test_collect
         working-directory: .github/terrain
+      # Dec 2026: GitHub's own hourly schedule for terrain-browser ran about twice a day, outside most lift hours, so
+      # its pages went 36 hours without a reading. This run is started on time by lapin-cron, so the first run of each
+      # hour starts terrain-browser when a resort is in its lift hours (a workflow_dispatch from GITHUB_TOKEN does
+      # start a run). Its readings reach status.json on the next run, 30 minutes later.
+      - name: Start the browser readings (once an hour, when any are in their lift hours)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          m=$(date -u +%M)
+          if [ "$m" -ge 30 ]; then echo "second run of the hour: nothing to start"; exit 0; fi
+          n=$(python3 .github/terrain/browse.py --due)
+          echo "$n in their lift hours"
+          if [ "$n" != "0" ]; then gh workflow run terrain-browser.yml --ref main || echo "couldn't start terrain-browser"; fi
       - run: python3 .github/terrain/collect.py out
       - name: Publish to the terrain branch (one commit, replaced each run)
         run: |

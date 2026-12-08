@@ -262,7 +262,8 @@
   "name": "popup.title",
   "trails": "slopes.*",
   "page": "https://www.brauneck-bergbahn.de/de/lift-pistenstatus.html",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
+  "access": "Brauneck-Kabinenbahn"
  },
  "braunwald": {
   "kind": "json",
@@ -271,7 +272,8 @@
   "name": "popup.title",
   "trails": "slopes.*",
   "page": "https://www.braunwald.ch/",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while another lift is open (the feed gives no runs).",
+  "access": "Standseilbahn|Luftseilbahn Luchsingen"
  },
  "breckenridge": {
   "kind": "vail",
@@ -367,7 +369,16 @@
   "kind": "open_lifts",
   "url": "https://www.cannonmt.com/mountain-report",
   "lifts_total": 10,
-  "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026."
+  "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026. Runs: the page's own data lists each trail with its status (\"trailStatus\":[\"open\",\"groomed\"]), Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "raw": true,
+   "start": "TrailsFieldEntries",
+   "end": "</script>",
+   "row": "\"trailStatus\":\\[(?=[^\\]]*\\],\"title\":\"([^\"]+)\")([^\\]]*)\\]",
+   "open": ".*\"open\".*"
+  }
  },
  "cari": {
   "kind": "json",
@@ -608,7 +619,8 @@
   "name": "popup.title",
   "trails": "slopes.*",
   "page": "https://zugspitze.de/en/winter/skiarea/garmisch-classic",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
+  "access": "Zugspitzbahn|Kreuzeckbahn|Alpspitzbahn|Hausbergbahn"
  },
  "geikopf": {
   "kind": "json",
@@ -994,7 +1006,8 @@
   "name": "popup.title",
   "trails": "slopes.*",
   "page": "https://www.loetschental.ch/",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
+  "access": "Wiler-Lauchernalp"
  },
  "le-massif": {
   "kind": "counts",
@@ -1574,7 +1587,13 @@
   "status": "openingStatus",
   "open": "OPEN",
   "page": "https://www.saddlebackmaine.com/mountain-report/",
-  "note": "The feed saddlebackmaine.com's mountain report loads (Lumiplan statuses: OPEN, FORECAST, OUT_OF_PERIOD, CLOSED; only OPEN counts). No robots.txt on the host; Saddleback's terms cover lift products only. Dec 2026."
+  "note": "The feed saddlebackmaine.com's mountain report loads (Lumiplan statuses: OPEN, FORECAST, OUT_OF_PERIOD, CLOSED; only OPEN counts). No robots.txt on the host; Saddleback's terms cover lift products only. Dec 2026.",
+  "runs": {
+   "kind": "jsoncounts",
+   "what": "trails",
+   "trails_open": "data.trailStatus.openTrails",
+   "trails_total": "data.trailStatus.totalTrails"
+  }
  },
  "sappada": {
   "kind": "json",
@@ -1657,7 +1676,19 @@
   "name": "name",
   "status": "status",
   "page": "https://www.skisilverstar.com/the-mountain/weather-conditions/lift-trail-status/",
-  "note": "The lift feed SilverStar's lift and trail status page loads (status open / closed / on hold). robots.txt allows; Dec 2026."
+  "note": "The lift feed SilverStar's lift and trail status page loads (status open / closed / on hold). robots.txt allows; Dec 2026.",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.skisilverstar.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  }
  },
  "silvretta-montafon": {
   "kind": "jsoncounts",
@@ -2055,7 +2086,8 @@
   "name": "Name",
   "status": "Status.Open",
   "open": "true",
-  "note": "The resort's own snow report feed, loaded by its site. Found by terrain-discover step 13, Dec 2026."
+  "note": "The resort's own snow report feed, loaded by its site. Found by terrain-discover step 13, Dec 2026.",
+  "trails": "Trails.*"
  },
  "waterville-valley": {
   "kind": "rows",
@@ -2064,7 +2096,14 @@
   "end": "\\| LEGEND \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?\\s*\\|\\s*(Open|Closed|On Hold|Wind Delay|Hold)(?=\\s*\\|)",
   "page": "https://www.waterville.com/snow-report-maps",
-  "note": "The snow report waterville.com embeds lists each lift as name | type | status. robots.txt allows (crawl-delay 10); found Dec 2026."
+  "note": "The snow report waterville.com embeds lists each lift as name | type | status. robots.txt allows (crawl-delay 10); found Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "start": "\\| Easiest \\|",
+   "end": "\\| Terrain Park \\|",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  }
  },
  "weissee": {
   "kind": "json",
@@ -2082,7 +2121,8 @@
   "name": "popup.title",
   "trails": "slopes.*",
   "page": "https://www.weissensee.com/de/Winter-World/Sun-Ski-World/Skigebiet-Weissensee",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
+  "access": "Weissensee Bergbahn"
  },
  "west-mountain": {
   "kind": "rows",
@@ -2109,8 +2149,19 @@
   "page": "https://whitewatermountainresort.com/conditions/"
  },
  "wild-mountain": {
-  "kind": "counts",
-  "url": "https://wildmountain.com/mountain-info/snow-report"
+  "kind": "rows",
+  "url": "https://wildmountain.com/mountain-info/snow-report",
+  "start": "Trail Status \\| Lifts \\| Status \\| Notes",
+  "end": "\\| Easier \\| Status",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "start": "\\| Easier \\| Status \\| Notes",
+   "end": "\\| Terrain Parks \\| Status",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)"
+  },
+  "note": "Snow report's Lifts table and its run tables (Easier and on; terrain parks left out). The page's summary counts didn't read, Dec 2026."
  },
  "wildcat": {
   "kind": "vail",
