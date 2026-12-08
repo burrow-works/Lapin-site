@@ -523,10 +523,52 @@ class Doubt(unittest.TestCase):
         self.assertIsNone(collect.doubt(e, -75, early))
         self.assertIsNone(collect.doubt(dict(e, liftsPeak=3), -75, self.NOON_EAST))   # they ran, now stopped
 
+    def test_not_updated_today(self):
+        e = {"lifts": [3, 8], "trails": [20, 60], "at": "2026-12-07T21:00:00Z"}       # 4 pm yesterday in the East
+        self.assertEqual("last updated 2026-12-07, not yet today", collect.doubt(e, -75, self.NOON_EAST))
+        early = dt.datetime(2026, 12, 8, 13, tzinfo=dt.timezone.utc)        # 8 am: today's report may not be out
+        self.assertIsNone(collect.doubt(e, -75, early))
+        self.assertIsNone(collect.doubt(dict(e, at="2026-12-08T13:30:00Z"), -75, self.NOON_EAST))
+
     def test_readings_that_add_up(self):
         for e in ({"lifts": [4, 5], "trails": [10, 40]}, {"lifts": [0, 5], "trails": [0, 40]},
                   {"lifts": [3, 5]}, {"trails": [8, 40]}):
             self.assertIsNone(collect.doubt(e, -75, self.NOON_EAST), e)
+
+
+class KingPine(unittest.TestCase):
+    def test_report_time(self):
+        got = collect.get
+        collect.get = lambda u: ("<p>Updated:</p><p>08:15am, April 22, 2026</p><p>Trails Open</p><p>0</p><p>of</p>"
+                                 "<p>17</p><p>Trails</p><p>Lifts Open</p><p>0</p><p>of</p><p>6</p><p>Lifts</p>")
+        try:
+            src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))["king-pine"]
+            out = collect.pattern(src)
+        finally:
+            collect.get = got
+        self.assertEqual(([0, 6], [0, 17], "2026-04-22T13:15:00Z"), (out["lifts"], out["trails"], out["reported"]))
+
+
+class Check(unittest.TestCase):
+    def test_daily_list(self):
+        import check
+        now = dt.datetime(2026, 12, 8, 15, 15, tzinfo=dt.timezone.utc)      # 10:15 in the East, 8:15 in the West
+        roster = {"east": {"name": "East", "lon": -71}, "west": {"name": "West", "lon": -120},
+                  "pine": {"name": "Pine", "lon": -71}, "gone": {"name": "Gone", "lon": -71}}
+        status = {"doubted": {"east": {"why": "4 of 5 lifts open but 0 of 40 runs", "reading": {}},
+                              "west": {"why": "last updated 2026-12-07, not yet today", "reading": {}}},
+                  "resorts": {"pine": {"lifts": [2, 6]}, "ok": {"lifts": [2, 6], "trails": [5, 20]}},
+                  "failing": {"gone": {"since": "2026-12-07T00:00:00Z", "error": "ValueError: no counts"}}}
+        found = check.items(status, roster, now)
+        self.assertEqual(["east", "gone", "pine"], sorted(found))               # West: not 10 am there yet
+        body = check.report(found, "2026-12-08", now)
+        later = now + dt.timedelta(hours=3)
+        status["doubted"] = {"west": status["doubted"]["west"]}                 # East adds up now; West is due
+        merged = check.merge(check.items(status, roster, later), body, "2026-12-08")
+        self.assertEqual(["east", "gone", "pine", "west"], sorted(merged))       # the day's list keeps East
+        self.assertEqual(["gone", "pine", "west"], sorted(check.merge(check.items(status, roster, later), body,
+                                                                       "2026-12-09")))
+        self.assertEqual("", check.report({}, "2026-12-08", now))
 
 
 if __name__ == "__main__":

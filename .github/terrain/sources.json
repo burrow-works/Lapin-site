@@ -898,13 +898,14 @@
   "tz": -7
  },
  "king-pine": {
-  "kind": "json",
-  "url": "https://vicomap-cdn.resorts-interactive.com/api/details/821",
-  "list": "lifts.*",
-  "name": "name",
-  "status": "status",
+  "kind": "pattern",
+  "url": "https://conditions.kingpine.com/conditions/snow-report/",
+  "lifts": "Lifts Open \\| (\\d+) \\| of \\| (\\d+) \\| Lifts",
+  "trails": "Trails Open \\| (\\d+) \\| of \\| (\\d+) \\| Trails",
+  "updated": "Updated: \\| (\\d{1,2}:\\d{2}[ap]m), (\\w+ \\d{1,2}, \\d{4})",
+  "updated_format": "%I:%M%p %B %d, %Y",
   "page": "https://www.kingpine.com/the-mountain/snow-report/",
-  "note": "Resorts Interactive's (Vicomap) feed for King Pine's interactive trail map. A lift with no status (none given) isn't counted. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+  "note": "King Pine's own snow report (the frame on its snow report page), with its own update time. Dec 2026: Blake saw 4 lifts and 0 runs in the app while this page said 0 of 6; the Resorts Interactive (Vicomap) trail-map feed used before has no time and lists lifts this report no longer names, so it was dropped. On 8 Dec the report was still April's (closed for the season), so it is held back as not updated today until King Pine updates it. robots.txt allows."
  },
  "kirkwood": {
   "kind": "vail",

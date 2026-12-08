@@ -384,6 +384,13 @@ def pattern(src):
     need = src.get("what", "lifts")
     if need not in out:
         raise ValueError(f"no {'run' if need == 'trails' else 'lift'} count on the page")
+    # "updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
+    # the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
+    # 08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()).
+    m = re.search(src["updated"], text, re.I) if src.get("updated") else None
+    if m:
+        local = dt.datetime.strptime(" ".join(m.groups()), src["updated_format"])
+        out["reported"] = (local - dt.timedelta(hours=src.get("utc_offset", -5))).strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
 
 
@@ -528,13 +535,20 @@ DOUBT_HOURS = (10, 16)     # runs listed open before the lifts start (or after t
 
 def doubt(entry, lon, now):
     """Why a reading can't be trusted, or None. Lifts turning with every run closed; or, in the middle of the ski day
-    (local time from longitude), runs open with no lift turning and none having run today."""
+    (local time from longitude), runs open with no lift turning and none having run today; or, from 10 am local
+    (Blake: "10 am since lifts will be turning"), a reading from an earlier ski day: a report not updated today, or
+    a reader that has failed since yesterday, whose numbers would otherwise read as today's."""
+    hour = (now + dt.timedelta(hours=round(lon / 15))).hour
+    at = entry.get("at")
+    if at and hour >= DOUBT_HOURS[0]:
+        then = dt.datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        if local_day(then, lon) < local_day(now, lon):
+            return f"last updated {local_day(then, lon)}, not yet today"
     lifts, trails = entry.get("lifts"), entry.get("trails")
     if not lifts or not trails:
         return None
     if lifts[0] > 0 and trails[0] == 0:
         return f"{lifts[0]} of {lifts[1]} lifts open but 0 of {trails[1]} runs"
-    hour = (now + dt.timedelta(hours=round(lon / 15))).hour
     if trails[0] > 0 and lifts[0] == 0 and not entry.get("liftsPeak") and DOUBT_HOURS[0] <= hour < DOUBT_HOURS[1]:
         return f"{trails[0]} of {trails[1]} runs open but no lift has run today"
     return None
@@ -653,7 +667,12 @@ def main(out_dir):
                 failed.append(f"{rid} ({err})")
                 failing[rid] = failing_entry(old_failing.get(rid), err, now_dt)
                 if keep(old.get(rid), now_dt):
-                    resorts[rid] = old[rid]          # last good reading, with its own time
+                    lon = roster.get(rid, {}).get("lon", -75)
+                    why = doubt(old[rid], lon, now_dt)
+                    if why:
+                        doubted[rid] = {"why": why, "reading": old[rid]}
+                    else:
+                        resorts[rid] = old[rid]      # last good reading, with its own time
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "status.json"), "w") as f:
