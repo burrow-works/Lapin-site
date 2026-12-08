@@ -323,6 +323,25 @@ class Json(unittest.TestCase):
         lifts[1]["status"] = "closed"
         self.assertEqual([0, 3], collect.json_list(src)["lifts"])
 
+    def test_access_on_a_row_list(self):
+        # Telluride, 8 Dec 2026 (opening day 11 Dec): its free town gondola and the Chondola run for foot passengers
+        # with every run closed. Read from the page's own lift table (status first), they count only once a run opens.
+        def tr(st, name):
+            return f'<tr><td><span class="tsr-report-app-icon-{st}"></span></td>\n<td>{name}</td><td>Village</td></tr>'
+        page = ("Trail Status <span>0</span> /149 trails open" + tr("open", "Free Gondola &#8211; Town to MV")
+                + tr("open", "Chondola") + tr("closed", "Village Express") + tr("hold", "Lift 7"))
+        collect.get = lambda url: page
+        src = {"kind": "rows", "url": "u", "raw": True, "start": "trails open", "order": "status,name",
+               "row": '<span class="tsr-report-app-icon-(\\w+)"></span></td>\\s*<td>([^<]+)</td>',
+               "access": "Gondola|Chondola"}
+        entry = collect.rows(src)
+        self.assertEqual([3, 4], entry["lifts"])                      # open and on hold, before access
+        entry["trails"] = [0, 149]
+        out = collect.skiing_lifts(entry, src)
+        self.assertEqual(([1, 4], ["Lift 7"]), (out["lifts"], out["openLifts"]))
+        entry = dict(collect.rows(src), trails=[3, 149])
+        self.assertEqual([3, 4], collect.skiing_lifts(entry, src)["lifts"])
+
     def test_where_keeps_one_kind(self):
         # SilverStar's trails feed mixes downhill runs with bike, Nordic and snowshoe trails.
         collect.get = lambda url: json.dumps([
@@ -550,6 +569,54 @@ class Runs(unittest.TestCase):
         src = {"kind": "pattern", "url": "u", "lifts": r"Lifts (\d+) of (\d+)",
                "runs": {"trails": r"(\d+) of (\d+) runs"}}
         self.assertNotIn("trails", collect.add_runs(collect.pattern(src), src))
+
+    SOURCES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+
+    def test_race_lift_needs_a_run_open(self):
+        # Snowriver, Dec 8 2026: Brigantine (race days only) marked open, every public lift and run closed.
+        def lift(name, icon, hours=""):
+            return (f'<div class="node node--type-lift node--view-mode-row"><div class="lift"><div class="cell title"> '
+                    f'{name} {hours}</div> <div class="cell icon-cell status"> <div class="f-icon icon-{icon}" '
+                    f'title="x"></div> </div></div></div>')
+        page = ('<h2 class="h4 ">Lifts</h2>' + lift("Ascender", "closed", '<span class="t-micetype">(1:00pm-4:00pm)</span>')
+                + lift("Birgantine", "{b}") + lift("Voyageur Express", "{v}")
+                + "<p>Lifts Open 1 /10 Trails Primary {t} /53 Sidecountry 0 /19</p><p>Lifts 1 /10 Primary Trails {t} /53 "
+                "Sidecountry Trails 0 /19</p>")
+        src = self.SOURCES["snowriver"]
+        for b, v, t, want in (("open", "closed", 0, [0, 3]), ("open", "closed", 4, [1, 3]),
+                              ("closed", "on-hold", 0, [1, 3])):
+            collect.get = lambda u, b=b, v=v, t=t: page.replace("{b}", b).replace("{v}", v).replace("{t}", str(t))
+            _, entry, err = collect.run(("snowriver", src))
+            self.assertEqual((want, [t, 53]), (entry["lifts"], entry["trails"]), err)
+
+    def test_slope_tables(self):
+        # Flumserberg's open-facilities page (status classes) and Silvretta Montafon's live status (text).
+        row = ('<tr> <td> <div class="facility-table__number"> {n} </div> </td> <td> <span class="status"></span> </td>'
+               ' <td> {name} </td> <td> <div class="status status--{st} d-inline-flex"> </div> </td> </tr>')
+        collect.get = lambda u: ('<div id="facilities-slopes"><table>' + row.format(n="01", name="Spigapiste", st="success")
+                                 + row.format(n="01b", name="Prodalp-Schnabel", st="error")
+                                 + row.format(n="51", name="HäxäWäldli", st="info") + "</table>")
+        out = collect.rows(dict(self.SOURCES["flumserberg"]["runs"], kind="rows"))
+        self.assertEqual(([1, 3], ["Spigapiste"]), (out["trails"], out["openTrails"]))
+        collect.get = lambda u: ("<h2>Ski runs</h2><p>Hochjoch</p><p>Nova</p><p>Panorama map</p>"
+                                 "<div>1a</div><div>Difficulty</div><div>medium</div><div>Status</div><div>open</div>"
+                                 "<div>3 Black Scorpion</div><div>Difficulty</div><div>difficult</div><div>Status</div>"
+                                 "<div>closed</div><h2>Tobogganing &amp; hiking</h2><div>Nachtrodelbahn</div>"
+                                 "<div>Difficulty</div><div>easy</div><div>Status</div><div>open</div>")
+        out = collect.rows(dict(self.SOURCES["silvretta-montafon"]["runs"], kind="rows"))
+        self.assertEqual(([1, 2], ["1a"]), (out["trails"], out["openTrails"]))
+
+    def test_vail_hold_needs_a_run_open(self):
+        # Wildcat, Dec 8 2026: Tomcat on wind hold (Status 2) before any run opened, then closed for the day.
+        def page(trail_open):
+            feed = {"Lifts": [{"Name": "Tomcat", "Status": 2}, {"Name": "Bobcat", "Status": 0}],
+                    "GroomingAreas": [{"Trails": [{"Name": "Lynx", "IsOpen": trail_open},
+                                                  {"Name": "Polecat", "IsOpen": False}]}]}
+            return "FR.TerrainStatusFeed = " + json.dumps(feed) + ";"
+        collect.get = lambda u: page(False)
+        self.assertEqual(([0, 2], [0, 2]), (collect.vail({"url": "u"})["lifts"], collect.vail({"url": "u"})["trails"]))
+        collect.get = lambda u: page(True)
+        self.assertEqual(["Tomcat"], collect.vail({"url": "u"})["openLifts"])     # a hold mid-day still counts
 
     def test_reader_runs_are_left_alone(self):
         entry = {"lifts": [2, 6], "trails": [5, 40]}

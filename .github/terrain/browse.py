@@ -62,7 +62,7 @@ def read(src, page):
     fetch = collect.get
     collect.get = lambda url: page
     try:
-        entry = collect.add_runs(collect.KINDS[src["kind"]](src), src)
+        entry = collect.skiing_lifts(collect.add_runs(collect.KINDS[src["kind"]](src), src), src)
     finally:
         collect.get = fetch
     entry = {k: v for k, v in entry.items() if v is not None}
