@@ -1,0 +1,41 @@
+name: terrain-check
+# Dec 2026 (Blake: "Add the 10 AM check", "since lifts will be turning"): once lifts should be turning, list the
+# resorts in the lift and run feed whose reading needs a look, in one issue labelled terrain-check that is edited each
+# run and closed when the list is empty. Runs at 10 am in the Alps (09:15 UTC), the East (15:15) and the West
+# (18:15), November to April; each run adds the resorts past 10 am to the day's list (.github/terrain/check.py).
+# Holding doubtful readings back from the app is collect.py's job, on every run of terrain-status.
+on:
+  schedule:
+    - cron: "15 9,15,18 * 1-4,11,12 *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: terrain-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List what needs a look and open, edit or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sSf "https://raw.githubusercontent.com/${{ github.repository }}/terrain/status.json" -o status.json
+          open=$(gh issue list --label terrain-check --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then gh issue view "$open" --json body --jq .body > previous.md; fi
+          python3 .github/terrain/check.py status.json previous.md > check.md
+          cat check.md
+          if [ -s check.md ]; then
+            gh label create terrain-check --color fbca04 --description "Daily check of the lift and run feed" 2>/dev/null || true
+            if [ -n "$open" ]; then gh issue edit "$open" --body-file check.md
+            else gh issue create --title "Lift and run feed: daily check" --label terrain-check --body-file check.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Nothing to look at in today's check."
+          fi

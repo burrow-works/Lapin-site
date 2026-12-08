@@ -32,6 +32,16 @@ Corduroy), served by GitHub Pages from `main`.
   the app reads (Best bets uses the share of lifts turning). `browse.py`, run by `terrain-browser.yml` hourly, reads the
   pages built by script in headless Chromium, only in each resort's lift hours, and saves its readings on the
   `terrain-browser` branch; `collect.py` carries the last one. Both run on GitHub's free Actions time (public repo).
+- **Runs beside lifts (Dec 2026):** a resort whose reader gives lifts only can name a second reader for its runs in
+  its `runs` entry in `sources.json` (kind, url and that kind's options; kind and url default to the resort's). The
+  app shows "8 of 27 lifts · 57 of 140 runs" and lists the open runs by name where the feed names them.
+- **Readings held back (Dec 2026):** a reading that doesn't add up goes to `doubted` in `status.json` (with why)
+  instead of `resorts`, so the app shows no live status for it: lifts open with every run closed; runs open in the
+  middle of the ski day with no lift run today; or, from 10 am local, a report not updated today.
+- **Daily check:** `terrain-check.yml` runs `.github/terrain/check.py` at 10 am in the Alps, the East and the West and
+  keeps one issue (label `terrain-check`) listing what needs a look: readings held back, lifts open with no run count,
+  and readers failing on the last run. It is closed when the list is empty. `alert.py` (label `terrain-broken`) still
+  opens its own issue for readers failing two days or more.
 - **Before each season (late October):** GitHub turns off scheduled workflows in a public repo after 60 days with no
-  activity, and these stop pushing from May to October. Check under Actions that terrain-status and terrain-browser
-  are enabled (re-enable them if not), or start each once by hand.
+  activity, and these stop pushing from May to October. Check under Actions that terrain-status, terrain-browser and
+  terrain-check are enabled (re-enable them if not), or start each once by hand.

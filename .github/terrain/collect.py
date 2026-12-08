@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -36,12 +37,19 @@ BROWSER = "https://raw.githubusercontent.com/burrow-works/lapin-site/terrain-bro
 FORMAT = 1
 _robots = {}
 _browser = {}
+_pages = threading.local()      # Dec 2026: one resort's pages, so its run counts (`runs`) don't fetch a page twice
 
 
 def get(url):
+    cache = getattr(_pages, "cache", None)
+    if cache is not None and url in cache:
+        return cache[url]
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read(8_000_000).decode("utf-8", "replace")
+        page = r.read(8_000_000).decode("utf-8", "replace")
+    if cache is not None:
+        cache[url] = page
+    return page
 
 
 def allowed(url):
@@ -146,6 +154,8 @@ def counts(src):
     lifts, trails = read_counts(text, src.get("style"))   # "style": an index into STYLES, where another misreads
     if src.get("what") == "lifts":
         trails = None      # a page whose trail counts are per difficulty ("Easiest 0 of 8 trails open"): lifts only
+    if src.get("what") == "trails":
+        lifts = None       # read for its runs only (`runs`)
     if not lifts and not trails:
         raise ValueError("no counts on the page")
     out = dict(url=src["url"])
@@ -247,11 +257,14 @@ def rows(src):
     if len(found) < 2 or len(found) > (200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
-    open_names = [n for n, st in found if is_open.fullmatch(st)]
+    n_open = sum(1 for _, st in found if is_open.fullmatch(st))
+    # A row pattern whose name group is empty counts statuses only, for a page that prints its names in one block and
+    # their statuses in the next (Black Mountain's runs): the names aren't listed then.
+    open_names = [n for n, st in found if n and is_open.fullmatch(st)]
     # "what": "trails" for a page that lists runs, not lifts (West Mountain).
     if src.get("what") == "trails":
-        return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
-    return dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
+        return dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names)
+    return dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names)
 
 
 def walk(o, path):
@@ -309,10 +322,13 @@ def json_list(src):
         st = pick(it, src.get("status", "status"))
         if name is not None and st is not None:
             found.append((str(name).strip(), str(st).strip()))
-    if len(found) < 2 or len(found) > src.get("max", 60):
-        raise ValueError(f"{len(found)} lifts in the feed")
+    runs_only = src.get("what") == "trails"      # a feed read for its runs (`runs`)
+    if len(found) < 2 or len(found) > src.get("max", 400 if runs_only else 60):
+        raise ValueError(f"{len(found)} {'runs' if runs_only else 'lifts'} in the feed")
     is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
+    if runs_only:
+        return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
     out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
     if src.get("trails"):
         runs = [str(pick(it, src.get("status", "status"))).strip() for _, it in walk(data, src["trails"])
@@ -341,8 +357,9 @@ def json_counts(src):
         o, t = num(src.get(f"{what}_open")), num(src.get(f"{what}_total"))
         if o is not None and t and 0 < t <= (400 if what == "trails" else 60) and o <= t:
             out[what] = [o, t]
-    if "lifts" not in out:
-        raise ValueError("no lift counts in the feed")
+    need = src.get("what", "lifts")
+    if need not in out:
+        raise ValueError(f"no {'run' if need == 'trails' else 'lift'} counts in the feed")
     return out
 
 
@@ -350,15 +367,30 @@ def pattern(src):
     """Dec 2026: a page whose counts read in its own words ("Télésièges | 0/7 | ouverts", Mont Sutton; "Remontées
     mécaniques ouvertes | 0/6", Owl's Head). sources.json gives `lifts` and optionally `trails`, each a pattern with
     two groups (open, total), matched on the page's text with cells separated by " | " (as rows reads it). `max`
-    (default 60) is the most lifts a count may have (the 4 Vallées: 75)."""
-    text = boyne_text(get(src["url"]))
+    (default 60) is the most lifts a count may have (the 4 Vallées: 75). "raw": true matches the page as fetched (a
+    script that sets the numbers, Nakiska's refresh.php). A pattern with one group, the open count, takes its total
+    from `trails_total`, the resort's own published count, noted in the entry."""
+    page = get(src["url"])
+    text = page if src.get("raw") else boyne_text(page)
     out = dict(url=src["url"])
     for what in ("lifts", "trails"):
         m = re.search(src[what], text, re.I) if src.get(what) else None
-        if m and 0 < int(m.group(2)) <= (400 if what == "trails" else src.get("max", 60)) and int(m.group(1)) <= int(m.group(2)):
-            out[what] = [int(m.group(1)), int(m.group(2))]
-    if "lifts" not in out:
-        raise ValueError("no lift count on the page")
+        if not m:
+            continue
+        o = int(m.group(1))
+        t = int(m.group(2)) if m.re.groups >= 2 else int(src.get(f"{what}_total") or 0)
+        if 0 < t <= (400 if what == "trails" else src.get("max", 60)) and o <= t:
+            out[what] = [o, t]
+    need = src.get("what", "lifts")
+    if need not in out:
+        raise ValueError(f"no {'run' if need == 'trails' else 'lift'} count on the page")
+    # "updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
+    # the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
+    # 08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()).
+    m = re.search(src["updated"], text, re.I) if src.get("updated") else None
+    if m:
+        local = dt.datetime.strptime(" ".join(m.groups()), src["updated_format"])
+        out["reported"] = (local - dt.timedelta(hours=src.get("utc_offset", -5))).strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
 
 
@@ -469,6 +501,59 @@ KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne,
          "jsoncounts": json_counts, "pattern": pattern}
 
 
+def add_runs(entry, src):
+    """Dec 2026 (Blake: King Pine showed 4 lifts open and no runs): a resort whose reader gives lifts only can name a
+    second reader for its runs in `runs`, an entry of its own (kind, url, and that kind's options; kind and url default
+    to the resort's), read as runs ("what": "trails"). It reads the resort's own published runs: a list with statuses,
+    or "N of M runs open". Only real counts are added (0 < total <= 400, open <= total); when it can't read them the
+    lift reading still stands, without runs. A browser entry's runs come from the same rendered page."""
+    if not src.get("runs") or entry.get("trails"):
+        return entry
+    r = dict(src["runs"])
+    r.setdefault("kind", src["kind"])
+    r.setdefault("url", src["url"])
+    r["what"] = "trails"
+    try:
+        if r["url"] != src["url"] and not allowed(r["url"]):
+            return entry
+        got = KINDS[r["kind"]](r)
+    except Exception:
+        return entry
+    t = got.get("trails")
+    if t and 0 < t[1] <= 400 and 0 <= t[0] <= t[1]:
+        entry["trails"] = t
+        if got.get("openTrails"):
+            entry["openTrails"] = got["openTrails"]
+    return entry
+
+
+# Dec 2026: readings that contradict themselves. The resort's page is out of step with itself, so the app can't tell
+# which half is true: such a reading goes to `doubted` (with why) instead of `resorts`, and the app shows no live
+# status for that resort until the next reading adds up.
+DOUBT_HOURS = (10, 16)     # runs listed open before the lifts start (or after they stop) aren't a contradiction
+
+
+def doubt(entry, lon, now):
+    """Why a reading can't be trusted, or None. Lifts turning with every run closed; or, in the middle of the ski day
+    (local time from longitude), runs open with no lift turning and none having run today; or, from 10 am local
+    (Blake: "10 am since lifts will be turning"), a reading from an earlier ski day: a report not updated today, or
+    a reader that has failed since yesterday, whose numbers would otherwise read as today's."""
+    hour = (now + dt.timedelta(hours=round(lon / 15))).hour
+    at = entry.get("at")
+    if at and hour >= DOUBT_HOURS[0]:
+        then = dt.datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        if local_day(then, lon) < local_day(now, lon):
+            return f"last updated {local_day(then, lon)}, not yet today"
+    lifts, trails = entry.get("lifts"), entry.get("trails")
+    if not lifts or not trails:
+        return None
+    if lifts[0] > 0 and trails[0] == 0:
+        return f"{lifts[0]} of {lifts[1]} lifts open but 0 of {trails[1]} runs"
+    if trails[0] > 0 and lifts[0] == 0 and not entry.get("liftsPeak") and DOUBT_HOURS[0] <= hour < DOUBT_HOURS[1]:
+        return f"{trails[0]} of {trails[1]} runs open but no lift has run today"
+    return None
+
+
 def local_day(now, lon):
     """The resort's ski day: local time from its longitude (an hour per 15 degrees), the day starting at 4 am."""
     return (now + dt.timedelta(hours=round(lon / 15) - 4)).date().isoformat()
@@ -482,7 +567,8 @@ def run(item):
     try:
         if not allowed(url):
             return rid, None, "robots.txt disallows"
-        entry = KINDS[src["kind"]](src)
+        _pages.cache = {}
+        entry = add_runs(KINDS[src["kind"]](src), src)
         entry = {k: v for k, v in entry.items() if v is not None}
         entry["kind"] = src["kind"]
         # Dec 2026: `url` is the link the app opens ("Show what's open"). A reader that fetches a data feed (Intermaps,
@@ -496,6 +582,8 @@ def run(item):
         return rid, entry, None
     except Exception as e:
         return rid, None, f"{type(e).__name__}: {str(e)[:120]}"
+    finally:
+        _pages.cache = None
 
 
 def browser_reading(rid, now=None):
@@ -559,7 +647,7 @@ def main(out_dir):
         except Exception:
             pass                         # none yet: those resorts read as failing until browse.py has run
     old_failing = old_file.get("failing", {})
-    failing = {}
+    failing, doubted = {}, {}
     resorts, ok, failed = {}, 0, []
     now_dt = dt.datetime.now(dt.timezone.utc)
     with cf.ThreadPoolExecutor(6) as ex:
@@ -567,21 +655,34 @@ def main(out_dir):
             if entry:
                 # Lifts stop at closing time, so after hours "0 of 12 open" would hide that they ran: keep the most
                 # lifts seen open in the resort's ski day as liftsPeak (the app says "8 of 27 ran today").
-                mark(entry, old.get(rid, {}), local_day(now_dt, roster.get(rid, {}).get("lon", -75)))
+                lon = roster.get(rid, {}).get("lon", -75)
+                prev = old.get(rid) or (old_file.get("doubted") or {}).get(rid, {}).get("reading") or {}
+                mark(entry, prev, local_day(now_dt, lon))
+                why = doubt(entry, lon, now_dt)
+                if why:
+                    doubted[rid] = {"why": why, "reading": entry}
+                    continue
                 resorts[rid] = entry; ok += 1
             else:
                 failed.append(f"{rid} ({err})")
                 failing[rid] = failing_entry(old_failing.get(rid), err, now_dt)
                 if keep(old.get(rid), now_dt):
-                    resorts[rid] = old[rid]          # last good reading, with its own time
+                    lon = roster.get(rid, {}).get("lon", -75)
+                    why = doubt(old[rid], lon, now_dt)
+                    if why:
+                        doubted[rid] = {"why": why, "reading": old[rid]}
+                    else:
+                        resorts[rid] = old[rid]      # last good reading, with its own time
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "status.json"), "w") as f:
-        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts, "failing": failing}, f,
+        json.dump({"format": FORMAT, "asOf": now, "resorts": resorts, "failing": failing, "doubted": doubted}, f,
                   ensure_ascii=False, separators=(",", ":"))
     print(f"{ok}/{len(sources)} read; kept {len(resorts) - ok} older entries")
     for line in failed:
         print("  failed:", line)
+    for rid, d in sorted(doubted.items()):
+        print(f"  doubted: {rid} ({d['why']})")
     for rid in sorted(resorts):
         e = resorts[rid]
         print(f"  {rid}: lifts {e.get('lifts')} (peak {e.get('liftsPeak')}) trails {e.get('trails')} at {e['at']}")

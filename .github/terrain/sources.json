@@ -50,7 +50,12 @@
   "start": "LIFT STATUS REPORT AND HOURS",
   "end": "For updates on all trails",
   "row": "\\|\\s*([^|●\\d\\s][^|●]*?(?:\\s*\\|\\s*[^|●\\d\\s][^|●]*?)?)\\s*\\|\\s*●\\s*(?:\\|\\s*)?(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
-  "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026. A name may span two cells (GLACIER BOWL | EXPRESS)."
+  "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026. A name may span two cells (GLACIER BOWL | EXPRESS).",
+  "runs": {
+   "kind": "pattern",
+   "trails": "Terrain \\|(?: View Trail Map \\|)? (\\d+) / (\\d+) \\| Trails Open",
+   "note": "The mountain report's 'Terrain | 14 / 76 | Trails Open' (the same rendered page)."
+  }
  },
  "andermatt-sedrun": {
   "kind": "json",
@@ -104,7 +109,14 @@
   "list": "liftStatuses.*",
   "name": "liftName",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://www.aspensnowmass.com/four-mountains/snow-report"
+  "page": "https://www.aspensnowmass.com/four-mountains/snow-report",
+  "runs": {
+   "kind": "jsoncounts",
+   "url": "https://www.aspensnowmass.com/AspenSnowmass/SnowReport/Feed?mountain=AspenMountain",
+   "trails_open": "trails.openCount",
+   "trails_total": "trails.totalCount",
+   "note": "The snow report's own feed (trails open of all), which the four mountains' snow report page loads."
+  }
  },
  "aspen-snowmass": {
   "kind": "json",
@@ -112,7 +124,14 @@
   "list": "liftStatuses.*",
   "name": "liftName",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://www.aspensnowmass.com/four-mountains/snow-report"
+  "page": "https://www.aspensnowmass.com/four-mountains/snow-report",
+  "runs": {
+   "kind": "jsoncounts",
+   "url": "https://www.aspensnowmass.com/AspenSnowmass/SnowReport/Feed?mountain=Snowmass",
+   "trails_open": "trails.openCount",
+   "trails_total": "trails.totalCount",
+   "note": "The snow report's own feed (trails open of all), which the four mountains' snow report page loads."
+  }
  },
  "attitash": {
   "kind": "vail",
@@ -174,7 +193,12 @@
   "list": "facilities.areas.area.*.lifts.lift.*",
   "updated": "liftsUpdated",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://bigskyresort.com"
+  "page": "https://bigskyresort.com",
+  "runs": {
+   "kind": "json",
+   "list": "facilities.areas.area.*.trails.trail.*",
+   "note": "The runs in the same reportpal feed."
+  }
  },
  "bittersweet": {
   "kind": "rows",
@@ -185,7 +209,14 @@
  },
  "black-mountain-nh": {
   "kind": "counts",
-  "url": "https://www.blackmt.com/conditions"
+  "url": "https://www.blackmt.com/conditions",
+  "runs": {
+   "kind": "rows",
+   "start": "Trail & Lift Status \\| LIFTS \\|.*?\\| Beginner \\|",
+   "end": "\\| PHYSICAL ADDRESS",
+   "row": "\\|()\\s*(Open|Closed)\\s*(?=\\||$)",
+   "note": "The conditions page prints each group's run names and then their statuses, so the statuses are counted (no names)."
+  }
  },
  "blue-mountain-on": {
   "ids": [
@@ -256,7 +287,12 @@
   "list": "facilities.areas.area.*.lifts.lift.*",
   "updated": "liftsUpdated",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://www.brightonresort.com/conditions"
+  "page": "https://www.brightonresort.com/conditions",
+  "runs": {
+   "kind": "json",
+   "list": "facilities.areas.area.*.trails.trail.*",
+   "note": "The runs in the same reportpal feed."
+  }
  },
  "bromley": {
   "kind": "counts",
@@ -278,7 +314,14 @@
   "url": "https://buckhill.com/skiing-snowboarding/winter-trail-map/",
   "start": "\\| LIFTS \\| STATUS \\| NOTES",
   "row": "\\|\\s*\\d+\\s*-\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)\\s*\\|",
-  "note": "Numbered lift table under LIFTS | STATUS | NOTES ('5 - Redtail Ridge Rope Tow | OPEN'); found by the Dec 5-6 research run, read by terrain-discover step 8 on 6 Dec 2026 (1 of 10 open), Dec 2026."
+  "note": "Numbered lift table under LIFTS | STATUS | NOTES ('5 - Redtail Ridge Rope Tow | OPEN'); found by the Dec 5-6 research run, read by terrain-discover step 8 on 6 Dec 2026 (1 of 10 open), Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "start": "\\| TRAILS \\| STATUS \\| NOTES",
+   "end": "\\| PARKS \\| STATUS",
+   "row": "\\|\\s*\\d+\\s*-\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)\\s*\\|",
+   "note": "The same page's numbered trail table ('10 - Redtail Ridge | OPEN')."
+  }
  },
  "buffalo-ski-club": {
   "kind": "rows",
@@ -461,14 +504,29 @@
   "start": "\\| Lift Status \\| Lift \\| Status \\| Lift \\| Status",
   "end": "\\| Slope Status",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
-  "note": "Snow report's lift table: name | status, two to a row ('Chair 0 | Open | Chair 1 | Open'). robots.txt allows; Dec 2026."
+  "note": "Snow report's lift table: name | status, two to a row ('Chair 0 | Open | Chair 1 | Open'). robots.txt allows; Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "start": "\\| Slope Status \\| Slope \\| Status \\| Slope \\| Status",
+   "end": "\\| KEY",
+   "row": "\\|\\s*(?![^|]*(?:Snowshoe|XC Trail))([^|]+?)\\s*\\|\\s*(Open(?:/PM)?|Closed|On Hold)(?=\\s*\\|)",
+   "open": "open(?:/pm)?|on hold",
+   "note": "The snow report's slope table (the snowshoe / XC trail left out); OPEN/PM = open this afternoon."
+  }
  },
  "diamond-peak": {
   "kind": "rows",
   "url": "https://www.diamondpeak.com/the-mountain/mountain-report/",
   "start": "Lift & Trail Status",
   "row": "\\|\\s*(?!The Village)([^|]+? - (?:High-Speed Quad|Quad|Triple|Double|Surface|Carpet|Conveyor)[^|]*?)\\s*\\|\\s*(open|closed|on hold|hold)(?=\\s*\\|)",
-  "note": "Mountain report: lifts are listed among the runs as 'name - type | status' ('Lakeview Lift - Quad | open'); 'The Village - ...' rows are learning-area runs. robots.txt allows; its terms have no automated-access clause. Dec 2026."
+  "note": "Mountain report: lifts are listed among the runs as 'name - type | status' ('Lakeview Lift - Quad | open'); 'The Village - ...' rows are learning-area runs. robots.txt allows; its terms have no automated-access clause. Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "start": "Lift & Trail Status",
+   "row": "\\|\\s*(?!The Village)(?![^|]+ - (?:High-Speed Quad|Quad|Triple|Double|Surface|Carpet|Conveyor))([^|]+?)\\s*\\|\\s*(open|closed|groomed|on hold|hold)(?=\\s*\\|)",
+   "open": "open|groomed|on hold|hold",
+   "note": "The runs listed with the lifts (name | open, closed or groomed); 'The Village' learning-area runs left out, as for the lifts."
+  }
  },
  "diedamskopf": {
   "kind": "json",
@@ -578,7 +636,16 @@
   "end": "Amenities Status",
   "row": "column-1\\\">\\s*([^<]+?)\\s*</td>\\s*<td class=\\\"column-2\\\">\\s*<img[^>]+/(Open|Closed|On-?Hold|Hold)\\.png",
   "open": "open|on-?hold|hold",
-  "note": "Mountain report's lift table gives each status as an icon (Open.png / Closed.png). robots.txt allows; Dec 2026."
+  "note": "Mountain report's lift table gives each status as an icon (Open.png / Closed.png). robots.txt allows; Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "Alpine Runs</td>",
+   "end": ">Parks</td>|Current Trail Status",
+   "row": "column-1\\\">\\s*([^<]+?)\\s*</td>\\s*<td class=\\\"column-2\\\">(?:(?!</tr>).)*?</td>\\s*<td class=\\\"column-3\\\">\\s*<img[^>]+/(Open|Closed|On-?Hold|Hold)\\.png",
+   "open": "open|on-?hold|hold",
+   "note": "The mountain report's Alpine Runs table: each run's status is an icon (Open.png / Closed.png)."
+  }
  },
  "glen-eden": {
   "kind": "rows",
@@ -766,7 +833,13 @@
   "list": "lifts.*",
   "status": "openingStatus",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026. FORECAST = expected to open today, not open yet.",
-  "page": "https://www.jacksonhole.com/mountain-report"
+  "page": "https://www.jacksonhole.com/mountain-report",
+  "runs": {
+   "kind": "jsoncounts",
+   "trails_open": "trailStatus.openTrails",
+   "trails_total": "trailStatus.totalTrails",
+   "note": "The feed's own run counts (trailStatus: openTrails of totalTrails)."
+  }
  },
  "jaun": {
   "kind": "pattern",
@@ -1181,7 +1254,14 @@
   "kind": "rcr",
   "url": "https://skinakiska.com/refresh/refresh.php",
   "page": "https://skinakiska.com/",
-  "tz": -7
+  "tz": -7,
+  "runs": {
+   "kind": "pattern",
+   "raw": true,
+   "trails": "snowReportRunsOpen'\\)\\.innerHTML\\s*=\\s*\"\\s*(\\d+)",
+   "trails_total": 79,
+   "note": "Runs open from the same refresh script ('snowReportRunsOpen'), of the 79 runs the snow report prints beside it (RUNS 10 / 79 OPEN)."
+  }
  },
  "nashoba-valley-ski-area": {
   "kind": "rows",
@@ -1380,7 +1460,13 @@
   "list": "status.sectorsData.*.lifts.*",
   "status": "openingStatus",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://powdermountain.com/conditions"
+  "page": "https://powdermountain.com/conditions",
+  "runs": {
+   "kind": "json",
+   "list": "status.sectorsData.*.trails.*",
+   "status": "openingStatus",
+   "note": "The runs (and gates) in the same conditions feed."
+  }
  },
  "powder-ridge-ct": {
   "kind": "rows",
@@ -1404,7 +1490,14 @@
   "start": "\\| Lifts \\| Status",
   "end": "\\| Weather Policies \\|",
   "row": "\\|\\s*(?![^|]*Tubing)([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
-  "note": "Conditions page's lift table, name | status; the tubing carpet is left out. robots.txt allows; its terms have no automated-access clause. Dec 2026."
+  "note": "Conditions page's lift table, name | status; the tubing carpet is left out. robots.txt allows; its terms have no automated-access clause. Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "start": "\\| Runs \\| Status",
+   "end": "\\| Lifts \\| Status",
+   "row": "\\|\\s*(?:Easy|Intermediate|Difficult)[^|]*\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+   "note": "The conditions page's run table (difficulty | name | status)."
+  }
  },
  "ragged": {
   "kind": "rows",
@@ -1608,7 +1701,13 @@
   "url": "https://www.skisantafe.com/api/lifts?limit=100",
   "list": "docs.*",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://www.skisantafe.com/conditions/lift-trail-report"
+  "page": "https://www.skisantafe.com/conditions/lift-trail-report",
+  "runs": {
+   "kind": "json",
+   "url": "https://www.skisantafe.com/api/trails?limit=300",
+   "list": "docs.*",
+   "note": "The resort's own trail feed, beside its lift feed (same API)."
+  }
  },
  "ski-sawmill": {
   "kind": "rows",
@@ -1686,7 +1785,12 @@
   "start": "\\| Lifts open",
   "end": "\\| Trail Conditions",
   "row": "\\|\\s*(?=(?:OPEN|CLOSED|ON HOLD)\\s*\\|\\s*([^|]+?)\\s*(?:\\||$))(OPEN|CLOSED|ON HOLD)",
-  "note": "Snow report lists each lift as status | name ('OPEN | Spirit Express II'). Its terms have no clause on automated access. robots.txt allows; Dec 2026."
+  "note": "Snow report lists each lift as status | name ('OPEN | Spirit Express II'). Its terms have no clause on automated access. robots.txt allows; Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "(\\d+) Runs Open \\|.*?Mountain Statistics \\| Runs \\| (\\d+) \\|",
+   "note": "'3 Runs Open' in the trail conditions, of the 22 runs in the page's own mountain statistics."
+  }
  },
  "spitzingsee-tegernsee": {
   "kind": "json",
@@ -1903,7 +2007,14 @@
   "url": "https://trollhaugen.com/snow-report/",
   "start": "LIFT STATUS",
   "end": "TRAIL STATUS",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)\\b"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)\\b",
+  "runs": {
+   "kind": "rows",
+   "start": "TRAIL STATUS",
+   "end": "TUBING STATUS",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)\\b",
+   "note": "The snow report's trail list (name: | status), terrain parks and tubing left out."
+  }
  },
  "turracher-hohe": {
   "kind": "json",
