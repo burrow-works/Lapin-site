@@ -259,7 +259,8 @@ def rows(src):
     matching `open` (default "open|on hold|hold") counts as open. Total = the rows found, so no roster count is used.
     "raw": true matches the page's HTML instead of its text, for a page that gives a lift's status only as a class name
     (Le Relais: `<td>Téléski simple</td> <td><span class="element-status close">`). A name the row pattern takes across
-    two cells ("A | Télésiège triple", Saint-Bruno) is joined with a space."""
+    two cells ("A | Télésiège triple", Saint-Bruno) is joined with a space. "order": "status,name" for a row pattern
+    whose groups come the other way round (Telluride's table: the status icon, then the name)."""
     page = get(src["url"])
     text = page if src.get("raw") else boyne_text(page)
     s = re.search(src["start"], text, re.I)
@@ -269,8 +270,10 @@ def rows(src):
     seg = text[s.end(): s.end() + e.start()] if e else text[s.end():]
     if not seg.lstrip().startswith("|"):
         seg = " | " + seg          # the start pattern may have taken the first row's separator
-    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(n)).strip(), st.strip())
-             for n, st in re.findall(src["row"], seg, re.I | re.S)]
+    pairs = re.findall(src["row"], seg, re.I | re.S)
+    if src.get("order") == "status,name":     # a table with the status before the name (Telluride's status icons)
+        pairs = [(n, st) for st, n in pairs]
+    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(n)).strip(), st.strip()) for n, st in pairs]
     if len(found) < 2 or len(found) > (200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
@@ -326,8 +329,8 @@ def json_list(src):
     "@key" takes the object key, for a feed keyed by lift: "silver_king_lift" reads "Silver King Lift"), and optionally `open` (default "open|on hold|on_hold|hold")
     and `updated`, the path to the feed's own time for its lifts, used as the reading's time. `max` (default 60) is the
     most lifts a reading may have, for the big linked Alpine areas (Ski Arlberg: 85). `trails`, a path to the runs
-    in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (see below) names
-    lifts that run for non-skiers too. `where`, {key: value}, keeps only the items whose keys (dotted) have those
+    in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (apply_access)
+    names lifts that run for non-skiers too. `where`, {key: value}, keeps only the items whose keys (dotted) have those
     values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails)."""
     data = json.loads(get(src["url"]))
     found = []
@@ -355,16 +358,6 @@ def json_list(src):
                 if isinstance(it, dict) and pick(it, src.get("status", "status")) is not None]
         if runs:
             trails = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
-    # Dec 2026: `access`, a pattern for lifts that also carry walkers and sightseers all year (a cog railway, a
-    # funicular, a valley cable car: the Zugspitzbahn, Brauneck's gondola). Before the slopes open they run with every
-    # run closed, which read as "1 of 19 lifts open, 0 runs" and was held back. They count as open only while the feed
-    # has a run open (in a feed without runs: while another lift is open), so such a day reads as closed for skiing,
-    # which it is.
-    if src.get("access"):
-        acc = re.compile(src["access"], re.I)
-        others = [n for n in open_names if not acc.search(n)]
-        if (trails[0] == 0) if trails is not None else not others:
-            open_names = others
     out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
     if trails is not None:
         out["trails"] = trails
@@ -541,6 +534,25 @@ KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne,
          "jsoncounts": json_counts, "pattern": pattern}
 
 
+def apply_access(entry, src):
+    """Dec 2026: `access`, a pattern for lifts that also carry walkers and sightseers (a cog railway, a funicular, a
+    valley cable car: the Zugspitzbahn, Brauneck's gondola; Telluride's free town gondola and Chondola). Before the
+    slopes open they run with every run closed, which read as "1 of 19 lifts open, 0 runs" and was held back. They
+    count as open only while the reading has a run open (in a reading without runs: while another lift is open), so
+    such a day reads as closed for skiing, which it is. Any reader that names its open lifts can take it (applied after
+    `runs`)."""
+    if not src.get("access") or "openLifts" not in entry or not entry.get("lifts"):
+        return entry
+    acc = re.compile(src["access"], re.I)
+    names = entry["openLifts"]
+    others = [n for n in names if not acc.search(n)]
+    trails = entry.get("trails")
+    if (trails[0] == 0) if trails else not others:
+        entry["openLifts"] = others
+        entry["lifts"] = [len(others), entry["lifts"][1]]
+    return entry
+
+
 def add_runs(entry, src):
     """Dec 2026 (Blake: King Pine showed 4 lifts open and no runs): a resort whose reader gives lifts only can name a
     second reader for its runs in `runs`, an entry of its own (kind, url, and that kind's options; kind and url default
@@ -608,7 +620,7 @@ def run(item):
         if not allowed(url):
             return rid, None, "robots.txt disallows"
         _pages.cache = {}
-        entry = add_runs(KINDS[src["kind"]](src), src)
+        entry = apply_access(add_runs(KINDS[src["kind"]](src), src), src)
         entry = {k: v for k, v in entry.items() if v is not None}
         entry["kind"] = src["kind"]
         # Dec 2026: `url` is the link the app opens ("Show what's open"). A reader that fetches a data feed (Intermaps,

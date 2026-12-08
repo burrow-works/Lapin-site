@@ -308,20 +308,40 @@ class Json(unittest.TestCase):
     def test_access_lifts_need_a_run_open(self):
         lifts = [{"popup": {"title": "Bayerische Zugspitzbahn"}, "status": "open"},
                  {"popup": {"title": "Hausberg"}, "status": "closed"}, {"popup": {"title": "Kreuzwankl"}, "status": "closed"}]
+        read = lambda src: collect.apply_access(collect.json_list(src), src)  # noqa: E731
         src = {"url": "u", "list": "lifts.*", "name": "popup.title", "trails": "slopes.*", "access": "Zugspitzbahn"}
         collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "closed"}, {"status": "closed"}]})
-        out = collect.json_list(src)
+        out = read(src)
         self.assertEqual(([0, 3], [0, 2], []), (out["lifts"], out["trails"], out["openLifts"]))
         collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "open"}, {"status": "closed"}]})
-        out = collect.json_list(src)
+        out = read(src)
         self.assertEqual(([1, 3], [1, 2]), (out["lifts"], out["trails"]))
         lifts[1]["status"] = "open"
         collect.get = lambda url: json.dumps({"lifts": lifts, "slopes": [{"status": "closed"}, {"status": "closed"}]})
-        self.assertEqual([1, 3], collect.json_list(src)["lifts"])      # an ordinary lift still counts
+        self.assertEqual([1, 3], read(src)["lifts"])      # an ordinary lift still counts
         collect.get = lambda url: json.dumps({"lifts": lifts})          # no runs in the feed: another lift decides
-        self.assertEqual([2, 3], collect.json_list(src)["lifts"])
+        self.assertEqual([2, 3], read(src)["lifts"])
         lifts[1]["status"] = "closed"
-        self.assertEqual([0, 3], collect.json_list(src)["lifts"])
+        self.assertEqual([0, 3], read(src)["lifts"])
+
+    def test_access_on_a_row_list(self):
+        # Telluride, 8 Dec 2026 (opening day 11 Dec): its free town gondola and the Chondola run for foot passengers
+        # with every run closed. Read from the page's own lift table, they count only once a run opens.
+        def tr(st, name):
+            return f'<tr><td><span class="tsr-report-app-icon-{st}"></span></td>\n<td>{name}</td><td>Village</td></tr>'
+        page = ("Trail Status <span>0</span> /149 trails open" + tr("open", "Free Gondola &#8211; Town to MV")
+                + tr("open", "Chondola") + tr("closed", "Village Express") + tr("hold", "Lift 7"))
+        collect.get = lambda url: page
+        src = {"kind": "rows", "url": "u", "raw": True, "start": "trails open", "order": "status,name",
+               "row": '<span class="tsr-report-app-icon-(\\w+)"></span></td>\\s*<td>([^<]+)</td>',
+               "access": "Gondola|Chondola"}
+        entry = collect.rows(src)
+        self.assertEqual([3, 4], entry["lifts"])                      # open and on hold, before access
+        entry["trails"] = [0, 149]
+        self.assertEqual(([1, 4], ["Lift 7"]), (collect.apply_access(entry, src)["lifts"], entry["openLifts"]))
+        entry = collect.rows(src)
+        entry["trails"] = [3, 149]
+        self.assertEqual([3, 4], collect.apply_access(entry, src)["lifts"])
 
     def test_where_keeps_one_kind(self):
         # SilverStar's trails feed mixes downhill runs with bike, Nordic and snowshoe trails.

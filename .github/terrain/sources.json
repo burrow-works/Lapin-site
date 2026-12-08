@@ -568,8 +568,12 @@
   "note": "Drawn by script: read by browse.py in headless Chromium, Dec 2026."
  },
  "donner-ski-ranch": {
-  "kind": "counts",
-  "url": "https://www.donnerskiranch.com/liftstatus"
+  "kind": "rows",
+  "url": "https://www.donnerskiranch.com/liftstatus",
+  "start": "\\| Open Lifts \\|",
+  "end": "View the trail map",
+  "row": "\\|\\s*(?![\\s|]|Tubing)([^|:]+?):\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "note": "Lift status page. Dec 8 2026: it no longer prints counts (issue 10, failing since Dec 3); it lists 'Chair 1: Closed' ... 'Ski Moving Carpet: Closed' (seven lifts; the tubing hill left out)."
  },
  "feldberg": {
   "kind": "json",
@@ -1390,7 +1394,14 @@
   "url": "https://perfectnorth.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "what": "trails",
+   "start": "Trail Access \\| \\d+%",
+   "end": "Tubing Access|Terrain Park Access",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  },
+  "note": "Dec 8 2026: runs from the same report's Trail Access list (23 runs, each 'Name: | Closed'). The page still carried last season's closing text that day and gives no report date, so it can't be checked for staleness."
  },
  "petzen": {
   "kind": "json",
@@ -1990,11 +2001,19 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "telluride": {
-  "kind": "pattern",
+  "kind": "rows",
   "url": "https://tellurideskiresort.com/snow-report/",
-  "lifts": "Lifts Status \\| (\\d+) \\| /(\\d+) \\| lifts open",
-  "trails": "Trail Status \\| (\\d+) \\| /(\\d+) \\| trails open",
-  "note": "The resort's snow report: 'Lifts Status | 1 | /17 | lifts open', 'Trail Status | 0 | /149 | trails open'. robots.txt allows (crawl-delay 10); no terms of use found. Dec 2026."
+  "raw": true,
+  "start": "id=\"tsr-report-app-lift-table\"",
+  "end": "</table>",
+  "order": "status,name",
+  "row": "<span class=\"tsr-report-app-icon-(\\w+)\"></span></td>\\s*<td>([^<]+)</td>",
+  "access": "Free Gondola|Chondola",
+  "note": "The resort's snow report. Dec 8 2026: lifts from its lift table (a status icon, then the name), runs from 'Trail Status | 0 | /149 | trails open'. The free town gondola and the Chondola carry foot passengers before the slopes open (opening day 11 Dec 2026, with both turning and 0 of 149 runs), so they count only while a run is open (`access`). robots.txt allows (crawl-delay 10); no terms of use found.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "Trail Status \\| (\\d+) \\| /(\\d+) \\| trails open"
+  }
  },
  "tenney": {
   "kind": "counts",
