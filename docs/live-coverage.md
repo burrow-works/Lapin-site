@@ -126,7 +126,7 @@ roster resorts not yet read were tried (step 13); most are on sites whose robots
 | Alta Badia | Ikon | open lifts page, "Open lifts 41 / 54" (`pattern`) | 41/54 |
 | Red Mountain | Ikon | the resort's own report API (`json`, with the report's time) | 0/9 (opens 12 Dec) |
 | Hotham | Epic | lifts and terrain page, "Open Lifts 0/14" (`pattern`) | 0/14, 0/105 runs |
-| King Pine | Indy | Resorts Interactive's (Vicomap) map feed (`json`) | 4/5 |
+| King Pine | Indy | Resorts Interactive's (Vicomap) map feed (`json`) | 4/5 (removed 8 Dec: see Skipped) |
 | Bogus Basin | | trails page, "0 of 10 lifts are open" (`pattern`) | 0/10, 0/93 runs |
 | WinSport (Canada Olympic Park) | | hill report's lift list (`rows`) | 0/2 |
 | Mt Seymour | | today's conditions, each lift's "Run Status" (`rows`) | 0/4 |
@@ -268,6 +268,7 @@ live by step 8 (10/10).
 | Bretton Woods, Beech, Mt Spokane, Cannonsburg, Campgaw, Kelly Canyon, Buena Vista | no status page found at the addresses tried (404, or a home page with no report); Bretton Woods' report is on Omni's site, which answers 403 |
 | Sunrise Park | the site's certificate doesn't verify |
 | Mt Hood Skibowl, Eagle Point | Skibowl's status page has weather only and fails in Chromium (HTTP/2 error); Eagle Point is closed for the 26/27 season |
+| King Pine (removed 8 Dec 2026) | the Vicomap map feed's lift statuses don't follow the day: it read 4 of 5 lifts open in every run from 6 to 8 Dec, overnight included (04:07 UTC, 11 pm local), while all 42 of its trails read closed. The resort's own report (the frame at conditions.kingpine.com/conditions/snow-report/) answers with a SiteGround captcha ("Checking the site connection security"), as Bolton's does |
 | Killington-Pico | robots.txt allows us (see batch 9), but its terms of use forbid it: users agree not to "collect information from the Services using an automated software tool" or "use automated means to access the Services" (killington.com/terms-of-use, read 7 Dec 2026) |
 | Copper, Mt Bachelor, Eldora, Snowbird (Powdr) | robots.txt allows us now, but Powdr's terms (Eldora's, as Killington's) forbid "automated means to access the Services". Their `api.<resort>/api/v1/dor/agent-friendly/snow-reports` holds only the written report, no lift counts |
 | Jiminy Peak, Norquay, Whitecap | terms forbid it: Jiminy "any robot, spider ... or other manual or automatic device or process to retrieve, index, 'data mine'"; Norquay "spider, crawl, or scrape"; Whitecap "any automated means to access this Site, unless specifically permitted" |

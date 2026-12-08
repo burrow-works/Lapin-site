@@ -536,13 +536,19 @@ class Doubt(unittest.TestCase):
             self.assertIsNone(collect.doubt(e, -75, self.NOON_EAST), e)
 
 
-class KingPine(unittest.TestCase):
+class ReportTime(unittest.TestCase):
     def test_report_time(self):
         got = collect.get
         collect.get = lambda u: ("<p>Updated:</p><p>08:15am, April 22, 2026</p><p>Trails Open</p><p>0</p><p>of</p>"
                                  "<p>17</p><p>Trails</p><p>Lifts Open</p><p>0</p><p>of</p><p>6</p><p>Lifts</p>")
         try:
-            src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))["king-pine"]
+            # King Pine's report as it was in Dec 2026 (the resort itself was dropped from sources.json: its report
+            # page answers automated reads with a captcha at times), kept here to test "updated".
+            src = {"kind": "pattern", "url": "https://conditions.kingpine.com/conditions/snow-report/",
+                   "lifts": r"Lifts Open \| (\d+) \| of \| (\d+) \| Lifts",
+                   "trails": r"Trails Open \| (\d+) \| of \| (\d+) \| Trails",
+                   "updated": r"Updated: \| (\d{1,2}:\d{2}[ap]m), (\w+ \d{1,2}, \d{4})",
+                   "updated_format": "%I:%M%p %B %d, %Y"}
             out = collect.pattern(src)
         finally:
             collect.get = got
