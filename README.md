@@ -38,6 +38,9 @@ Corduroy), served by GitHub Pages from `main`.
 - **Readings held back (Dec 2026):** a reading that doesn't add up goes to `doubted` in `status.json` (with why)
   instead of `resorts`, so the app shows no live status for it: lifts open with every run closed; runs open in the
   middle of the ski day with no lift run today; or, from 10 am local, a report not updated today.
+- **Lifts that don't mean skiing (Dec 2026):** a lift named in a source's `access` (a valley lift that carries
+  walkers, a race-day-only lift) counts as open only while a run is open, whatever the reader; in Vail's feed a lift
+  on hold counts only while a run is open (a wind hold before opening reads as closed).
 - **Daily check:** `terrain-check.yml` runs `.github/terrain/check.py` at 10 am in the Alps, the East and the West and
   keeps one issue (label `terrain-check`) listing what needs a look: readings held back, lifts open with no run count,
   and readers failing on the last run. It is closed when the list is empty. `alert.py` (label `terrain-broken`) still

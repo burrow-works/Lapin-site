@@ -90,9 +90,13 @@ def vail(src):
     lifts = feed.get("Lifts") or []
     if not lifts:
         raise ValueError("feed lists no lifts yet")                     # a page not set up for the season
-    open_lifts = [l["Name"] for l in lifts if l.get("Status") in (1, 2)]
     trails = [t for a in feed.get("GroomingAreas") or [] for t in a.get("Trails") or []]
     open_trails = [t["Name"] for t in trails if t.get("IsOpen")]
+    # Dec 2026 (Wildcat, Dec 8: "Tomcat Triple is on Wind Hold", then "closed for the day due to high winds"): a lift
+    # on hold counts as open only while a run is open. Before any run opens, a hold means nothing is turning yet, and
+    # "1 of 5 lifts, 0 of 48 runs" was held back as a reading that doesn't add up.
+    held = (1, 2) if open_trails or not trails else (1,)
+    open_lifts = [l["Name"] for l in lifts if l.get("Status") in held]
     return dict(lifts=[len(open_lifts), len(lifts)], trails=[len(open_trails), len(trails)],
                 openLifts=open_lifts, openTrails=open_trails, url=src["url"])
 
@@ -360,19 +364,31 @@ def json_list(src):
     # run closed, which read as "1 of 19 lifts open, 0 runs" and was held back. They count as open only while the feed
     # has a run open (in a feed without runs: while another lift is open), so such a day reads as closed for skiing,
     # which it is.
-    if src.get("access"):
-        acc = re.compile(src["access"], re.I)
-        others = [n for n in open_names if not acc.search(n)]
-        if (trails[0] == 0) if trails is not None else not others:
-            open_names = others
     out = dict(url=src["url"], lifts=[len(open_names), len(found)], openLifts=open_names)
     if trails is not None:
         out["trails"] = trails
+    out = skiing_lifts(out, src)
     if src.get("updated"):
         got = walk(data, src["updated"])
         if got and got[0][1]:
             out["reported"] = iso_utc(got[0][1]).strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
+
+
+def skiing_lifts(entry, src):
+    """`access` (see json_list): lifts that run for others than the public skier (walkers, sightseers, a race team)
+    count as open only while a run is open (in a reading without runs: while another lift is open). Applied after
+    the runs are added (`runs`), so it works for any reader that names its open lifts; applying it twice changes
+    nothing."""
+    names = entry.get("openLifts")
+    if not src.get("access") or not names or not entry.get("lifts"):
+        return entry
+    acc = re.compile(src["access"], re.I)
+    others = [n for n in names if not acc.search(n)]
+    trails = entry.get("trails")
+    if (trails[0] == 0) if trails else not others:
+        entry = dict(entry, openLifts=others, lifts=[len(others), entry["lifts"][1]])
+    return entry
 
 
 def json_counts(src):
@@ -608,7 +624,7 @@ def run(item):
         if not allowed(url):
             return rid, None, "robots.txt disallows"
         _pages.cache = {}
-        entry = add_runs(KINDS[src["kind"]](src), src)
+        entry = skiing_lifts(add_runs(KINDS[src["kind"]](src), src), src)
         entry = {k: v for k, v in entry.items() if v is not None}
         entry["kind"] = src["kind"]
         # Dec 2026: `url` is the link the app opens ("Show what's open"). A reader that fetches a data feed (Intermaps,

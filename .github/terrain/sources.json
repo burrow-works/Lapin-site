@@ -591,8 +591,18 @@
   "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=37&tab=web-wi",
   "lifts": "Lifts \\((\\d+) from (\\d+) installations",
   "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
-  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026.",
-  "site": "https://www.flumserberg.ch/"
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026. Runs: the resort's own open-facilities page lists each slope with a status (status--success open, --error closed, --info in preparation); Infosnow gives slopes in km only. Dec 2026.",
+  "site": "https://www.flumserberg.ch/",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "url": "https://www.flumserberg.ch/en/information/Open-facilities/Winter",
+   "raw": true,
+   "start": "id=\"facilities-slopes\"",
+   "end": "</table>",
+   "row": "facility-table__number\">\\s*[^<]*</div>\\s*</td>\\s*<td>.*?</td>\\s*<td>\\s*([^<]+?)\\s*</td>\\s*<td>\\s*<div class=\"status status--([a-z-]+)",
+   "open": "success"
+  }
  },
  "forni-di-sopra": {
   "kind": "json",
@@ -1390,7 +1400,15 @@
   "url": "https://perfectnorth.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "start": "Trail Access \\| \\d+%",
+   "end": "Tubing Access|Terrain Park Access",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  },
+  "note": "Snow report's Lift Access list (name: status); runs from its Trail Access list (tubing left out). Dec 8 2026: the last run's TimeoutError was one slow fetch; the page reads."
  },
  "petzen": {
   "kind": "json",
@@ -1444,8 +1462,13 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "pleasant-mountain": {
-  "kind": "boyne",
-  "url": "https://globalconditionsfeed.azurewebsites.net/pm/printablereports"
+  "kind": "json",
+  "url": "https://www.pleasantmountain.com/api/reportpal?resortName=pm&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "trails": "facilities.areas.area.*.trails.trail.*",
+  "updated": "liftsUpdated",
+  "page": "https://www.pleasantmountain.com/mountain-report",
+  "note": "Boyne's reportpal feed, the one pleasantmountain.com's mountain report loads (as The Highlands'); its lifts (Summit Express, Pine Quad, Sunnyside Triple ...) match the trail map. Dec 8 2026: it replaces the printable report globalconditionsfeed.azurewebsites.net/pm/printablereports, which listed The Highlands' lifts (Heather Express, Camelot 6 ...) and had stopped at Nov 25, while this feed was updated that day. robots.txt allows."
  },
  "pontedilegno-tonale": {
   "kind": "jsoncounts",
@@ -1696,7 +1719,15 @@
   "page": "https://www.silvretta-montafon.at/en",
   "lifts_open": "facility.value",
   "lifts_total": "facility.maxValue",
-  "note": "The site's live info bar: cable cars and lifts open of all (runs are given in km, so not read). Found by terrain-discover step 13, Dec 2026."
+  "note": "The site's live info bar: cable cars and lifts open of all (it gives runs in km). Found by terrain-discover step 13, Dec 2026. Runs: the resort's own live status page lists each ski run with its status (open / closed), Hochjoch and Nova. Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "url": "https://www.silvretta-montafon.at/en/info-service/lift-info",
+   "start": "Ski runs \\| Hochjoch \\| Nova",
+   "end": "\\| Tobogganing & hiking \\|",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*Difficulty\\s*\\|\\s*[^|]+?\\s*\\|\\s*Status\\s*\\|\\s*(open|closed|[^|]+?)(?=\\s*\\||\\s*$)"
+  }
  },
  "ski-arlberg": {
   "kind": "json",
@@ -1769,8 +1800,19 @@
   "url": "https://www.snowbasin.com/the-mountain/mountain-report"
  },
  "snowriver": {
-  "kind": "counts",
-  "url": "https://www.snowriver.com/mountain-info/mountain-report"
+  "kind": "rows",
+  "url": "https://www.snowriver.com/mountain-info/mountain-report",
+  "raw": true,
+  "start": "<h2[^>]*>Lifts</h2>",
+  "row": "node--type-lift\\b.*?class=\"cell title\">\\s*([^<]+?)\\s*(?:<span[^>]*>[^<]*</span>\\s*)?</div>\\s*<div class=\"cell icon-cell status\">\\s*<div class=\"f-icon icon-([a-z-]+)\"",
+  "open": "open|on-hold",
+  "access": "Brigantine|Birgantine",
+  "runs": {
+   "kind": "counts",
+   "what": "trails",
+   "style": 3
+  },
+  "note": "The mountain report lists each lift with a status icon (icon-open, icon-closed, icon-on-hold); runs are its own count of primary trails (\"Primary Trails 0 /53\"; sidecountry and parks left out). Dec 8 2026: Brigantine Double runs only on race days (the resort's hours page; its area opens Dec 18), so it counts (`access`) only while a run is open: it read 1 of 10 lifts with every run closed."
  },
  "snowshoe": {
   "ids": [
