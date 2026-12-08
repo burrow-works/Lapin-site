@@ -214,6 +214,23 @@ def boyne_lift_list(page):
     return [sum(1 for n in names if re.search(r"open|check|day|night", n) and "clos" not in n), len(rows)]
 
 
+def boyne_trail_list(page):
+    """Dec 2026: the same reports list the runs after the lifts, one heading per area (Sugarloaf: "Double Runner",
+    "SuperQuad", ...), each run with the same open or closed icon, and the terrain parks last. Count every area's
+    list from the end of the lift list to the terrain parks: (open, total), or None. Sugarloaf's "OPEN TRAILS | 5"
+    has no total; its lists give 5 of 176."""
+    i = page.find("Lift Schedule</h3>")
+    if i < 0:
+        return None
+    i = page.find("</ul>", i)
+    end = page.find("Terrain Parks</h3>", i)
+    rows = re.findall(r"<li>\s*<img[^>]+src=\"([^\"]+)\"", page[i:end if end > 0 else None])
+    if len(rows) < 5 or len(rows) > 400:
+        return None
+    names = [os.path.basename(r).lower() for r in rows]
+    return [sum(1 for n in names if re.search(r"open|check|day|night", n) and "clos" not in n), len(rows)]
+
+
 def open_lifts(src):
     """A report that prints only how many lifts are open ("0 OPEN LIFTS", Cannon): the total is the resort's lift
     count from sources.json ("lifts_total", taken from the roster's own count and noted there)."""
@@ -310,11 +327,13 @@ def json_list(src):
     and `updated`, the path to the feed's own time for its lifts, used as the reading's time. `max` (default 60) is the
     most lifts a reading may have, for the big linked Alpine areas (Ski Arlberg: 85). `trails`, a path to the runs
     in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (see below) names
-    lifts that run for non-skiers too."""
+    lifts that run for non-skiers too. `where`, {key: value}, keeps only the items whose keys (dotted) have those
+    values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails)."""
     data = json.loads(get(src["url"]))
     found = []
+    where = src.get("where") or {}
     for key, it in walk(data, src["list"]):
-        if not isinstance(it, dict):
+        if not isinstance(it, dict) or any(pick(it, k) != v for k, v in where.items()):
             continue
         if src.get("name") == "@key":
             name = str(key).replace("_", " ").title() if key is not None else None
@@ -420,7 +439,12 @@ def alta(src):
     if len(lifts) < 3:
         raise ValueError(f"{len(lifts)} lifts in the page data")
     open_names = [n for n, o in lifts if o]
-    return dict(url=src["url"], lifts=[len(open_names), len(lifts)], openLifts=open_names)
+    out = dict(url=src["url"], lifts=[len(open_names), len(lifts)], openLifts=open_names)
+    # The same data's "operations" gives the runs as counts: "runs":{"open":98,"total":118}.
+    m = re.search(r'"operations":\{"lifts":\{[^}]*\},"runs":\{"open":(\d+),"total":(\d+)\}', page)
+    if m and 0 < int(m[2]) <= 400 and int(m[1]) <= int(m[2]):
+        out["trails"] = [int(m[1]), int(m[2])]
+    return out
 
 
 def boyne(src):
@@ -428,6 +452,8 @@ def boyne(src):
     lifts, trails, at = boyne_read(boyne_text(page))
     if not lifts:
         lifts = boyne_lift_list(page)
+    if not trails:
+        trails = boyne_trail_list(page)
     if not lifts and not trails:
         raise ValueError("no counts in the report")
     out = dict(url=src.get("page") or src["url"])

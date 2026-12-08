@@ -323,6 +323,36 @@ class Json(unittest.TestCase):
         lifts[1]["status"] = "closed"
         self.assertEqual([0, 3], collect.json_list(src)["lifts"])
 
+    def test_where_keeps_one_kind(self):
+        # SilverStar's trails feed mixes downhill runs with bike, Nordic and snowshoe trails.
+        collect.get = lambda url: json.dumps([
+            {"name": "Alder", "type": "alpine_trail", "include": True, "status": "open"},
+            {"name": "Bluebird", "type": "alpine_trail", "include": True, "status": "closed"},
+            {"name": "Hidden", "type": "alpine_trail", "include": False, "status": "open"},
+            {"name": "Fat bike", "type": "fat_bike_trail", "include": True, "status": "open"}])
+        out = collect.json_list({"url": "u", "list": "*", "what": "trails",
+                                 "where": {"type": "alpine_trail", "include": True}})
+        self.assertEqual(([1, 2], ["Alder"]), (out["trails"], out["openTrails"]))
+
+    def test_boyne_run_lists(self):
+        def li(icon):
+            return f'<li><img src="/images/faxreport/sl/icon-{icon}.png" /> x</li>'
+        page = ("<h3>Lift Schedule</h3><ul>" + li("open") + li("closed") + "</ul>"
+                "<h3>Base Area</h3><ul>" + li("open") + li("closed") * 3 + "</ul>"
+                "<h3>Summit</h3><ul>" + li("open") + li("closed") * 4 + "</ul>"
+                "<h3>Terrain Parks</h3><ul>" + li("open") * 3 + "</ul>")
+        self.assertEqual([2, 9], collect.boyne_trail_list(page))     # the parks left out
+        collect.get = lambda url: page
+        out = collect.boyne({"url": "u"})
+        self.assertEqual(([1, 2], [2, 9]), (out["lifts"], out["trails"]))
+
+    def test_alta_runs(self):
+        collect.get = lambda url: ('<script>{"liftStatus":{"lifts":[{"name":"Collins","open":true},'
+                                   '{"name":"Wildcat","open":false},{"name":"Supreme","open":true}]},'
+                                   '"operations":{"lifts":{"open":2,"total":3},"runs":{"open":98,"total":118}}}</script>')
+        out = collect.alta({"url": "u"})
+        self.assertEqual(([2, 3], [98, 118]), (out["lifts"], out["trails"]))
+
     def test_keyed_and_other_status_names(self):
         collect.get = lambda url: json.dumps({"lifts": {"silver_king_lift": {"key": "open"},
                                                         "summit_chair": {"key": "closed"}}})
