@@ -4697,6 +4697,17 @@
   ],
   "kind": "mtnpowder"
  },
+ "winterberg": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.skiliftkarussell.de/ski/live-info/lift-und-pisteninfo",
+  "start": "<tr class=\"npt3intermaps-lift-table__resort\"",
+  "end": "<tr class=\"npt3intermaps-lift-table__resort\"",
+  "row": "data-status=\"(status-\\w+)\"[\\s\\S]*?<strong>([^<]+)</strong>",
+  "order": "status,name",
+  "open": "status-yes",
+  "note": "Skiliftkarussell Winterberg own lift and piste info page, its first group (Winterberg; Neuastenberg, Altastenberg, Sahnehang and Ruhrquelle follow): each lift data-status status-yes (Lift in Betrieb) or status-no (Lift nicht in Betrieb). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "wintergreen": {
   "kind": "rows",
   "url": "https://www.wintergreenresort.com/mountain-report-cams/",
