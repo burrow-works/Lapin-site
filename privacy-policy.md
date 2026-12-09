@@ -2,7 +2,7 @@
 
 Last updated 6 December 2026.
 
-Lapin: Ski Pass & Resort Log ("Lapin") is made by Burrow Works LLC. Lapin keeps your ski days on your phone.
+Lapin: Ski Pass & Day Tracker ("Lapin") is made by Burrow Works LLC. Lapin keeps your ski days on your phone.
 No account is needed and there are no ads. Burrow Works does not sell your data and does not share it for anyone else's
 purposes. What the app collects and sends is described below; if that changes, this policy is updated first.
 
