@@ -1833,6 +1833,13 @@
   "page": "https://www.hunter.co.jp/winter/",
   "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 93, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
+ "idre-himmelfjall": {
+  "kind": "pattern",
+  "url": "https://www.idrehimmelfjall.se/liftar-backar-pistkarta",
+  "lifts": "Liftar \\| (\\d+)/(\\d+)",
+  "trails": "Pister \\| (\\d+)/(\\d+)",
+  "note": "Idre Himmelfjäll own lifts and slopes page (Idre - 9 december 2026 | Liftar 0/12, Pister 0/31, each lift Öppen or Stängd). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "innsbruck-region": {
   "kind": "json",
   "url": "https://winter.intermaps.com/innsbruck/data?lang=en",
@@ -2364,6 +2371,13 @@
   "updated": "Updated: \\w+ (\\w+ \\d+, \\d{4}) (\\d+:\\d+ [AP]M)",
   "updated_format": "%B %d, %Y %I:%M %p",
   "note": "The conditions page prints Lifts Open Today as a number; the total is the five lifts the same page lists (Single, Sunnyside, Birdland, Practice Slope, Callie's Corner). Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
+ },
+ "madesimo": {
+  "kind": "pattern",
+  "url": "https://www.skiareavalchiavenna.it/piste-ski/",
+  "lifts": "N\\. impianti aperti \\| (\\d+)/(\\d+)",
+  "trails": "Piste aperte \\| (\\d+)/(\\d+)",
+  "note": "Skiarea Valchiavenna (Madesimo) own slopes page (N. impianti aperti 7/11, Piste aperte 14/37). Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "madonna-di-campiglio": {
   "kind": "json",
@@ -3060,6 +3074,17 @@
    "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
   },
   "note": "Snow report's Lift Access list (name: status); runs from its Trail Access list (tubing left out). Dec 8 2026: the last run's TimeoutError was one slow fetch; the page reads."
+ },
+ "perisher": {
+  "kind": "rows",
+  "raw": true,
+  "max": 60,
+  "url": "https://www.perisher.com.au/reports-cams/reports/lift-report",
+  "start": "lift_key_image",
+  "row": "class=\"lift_image\" border=\"0\" alt=\"([^\"]+)\"[^>]*></td><td[^>]*>([^<]+)</td>",
+  "order": "status,name",
+  "open": "open|busy",
+  "note": "Perisher own lift report page: each lift with its status image (alt Open, Closed, Busy, On Hold, On Standby; Open: 0 | Closed: 45 above the list). Busy counts as open (running, with a queue). Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "petzen": {
   "kind": "json",
