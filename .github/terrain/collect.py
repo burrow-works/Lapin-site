@@ -289,7 +289,9 @@ def rows(src):
     pairs = re.findall(src["row"], seg, re.I | re.S)
     if src.get("order") == "status,name":     # a table with the status before the name (Telluride's status icons)
         pairs = [(n, st) for st, n in pairs]
-    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(n)).strip(), st.strip()) for n, st in pairs]
+    # A name with markup inside ("Pejo Fonti -<br />Tarlenta", Pejo's raw table) loses the tags.
+    found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", n))).strip(), st.strip())
+             for n, st in pairs]
     if len(found) < 2 or len(found) > src.get("max", 200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)

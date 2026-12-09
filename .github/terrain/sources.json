@@ -1795,6 +1795,15 @@
   "open": "(?:open|on hold|hold).*",
   "note": "The lift report the snow report page shows in a frame."
  },
+ "monte-bondone": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.funiviecampiglio.it/impianti-piste/impianti-mb.php",
+  "start": "Lifts \\| Impianti di risalita",
+  "row": "class=\"Testi\">([^<]+)</td>\\s*<td[^>]*><img src=.img-situaz/([a-z]+)\\.gif",
+  "open": "aperta",
+  "note": "Trento Funivie's lift status table for Monte Bondone, served from the Funivie Campiglio site that Liftie reads: each lift has aperta.gif (open) or chiusa.gif (closed). Found by the terrain-discover round 1 of Liftie's resort list, Dec 2026."
+ },
  "mount-ashland": {
   "kind": "rows",
   "url": "https://www.mtashland.com/mountain-report/",
@@ -2103,6 +2112,16 @@
   "lifts": "(\\d+) \\| / \\| (\\d+) \\| Open \\| Lifts",
   "trails": "(\\d+) \\| / \\| (\\d+) \\| Open \\| Trails",
   "note": "The conditions report: '0 | / | 9 | Open | Lifts', '0 | / | 26 | Open | Trails'. robots.txt allows. Dec 2026."
+ },
+ "pejo": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.skipejo.it/en/lifts-and-slopes/lifts/",
+  "start": "<table class=\"installations\">",
+  "end": "</table>",
+  "row": "<td class=\"align-left\">([\\s\\S]*?)</td>\\s*<td>\\s*<i class=\"fas fa-([a-z-]+)\"",
+  "open": "check-square",
+  "note": "The lifts page: each lift has a check-square (open) or times (closed) icon in its Open/closed column. Found by the terrain-discover round 1 of Liftie's resort list, Dec 2026."
  },
  "perfect-north-slopes": {
   "kind": "rows",
