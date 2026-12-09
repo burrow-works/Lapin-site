@@ -371,6 +371,18 @@
    "note": "The runs in the same reportpal feed."
   }
  },
+ "big-white": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.bigwhite.com/mountain-conditions/lift-status-hours",
+  "start": "Last Updated:",
+  "row": "<div class=\"small-12 columns \\w+_icon\">\\s*<strong[^>]*>([^<]+)</strong>[^<]*<br/>\\s*<i>([^<]+)</i>",
+  "open": "open",
+  "updated": "Last Updated:[^0-9]{0,200}?([A-Z][a-z]+ \\d+)(?:st|nd|rd|th), (\\d{4} \\d+:\\d\\d [AP]M)",
+  "updated_format": "%B %d %Y %I:%M %p",
+  "utc_offset": -7,
+  "note": "Big White own lift status and hours page: each lift Open, On Standby or Closed (Open (5) | Closed (8) | Standby (1)), Last Updated: December 9th, 2026 10:28 AM MST. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "bittersweet": {
   "kind": "rows",
   "url": "https://skibittersweet.com/snow-report/",
@@ -1106,6 +1118,26 @@
   "max": 120,
   "page": "https://www.espacediamant.com",
   "note": "Lumiplan's snow bulletin for the station (espace-diamant), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
+ "falls-creek": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.skifalls.com.au/discover-falls-creek/conditions/terrain-lift-status",
+  "start": "<th>Lift</th>",
+  "end": "</tbody>",
+  "row": "<i class='fal fa-([\\w-]+) circle'></i></td><td>([^<]+)</td>",
+  "order": "status,name",
+  "open": "check",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "url": "https://www.skifalls.com.au/discover-falls-creek/conditions/terrain-lift-status",
+   "start": "<th>Run</th>",
+   "row": "<tr>\\s*<td>([^<]+)</td>(?:(?!</tr>)[\\s\\S])*<i class='fal fa-([\\w-]+) circle'></i>\\s*</td>\\s*</tr>",
+   "open": "check",
+   "what": "trails"
+  },
+  "note": "Falls Creek own terrain and lift status page: each lift and run with a status icon, which the page key names (fa-check Open, fa-times Closed, fa-power-off Standby, fa-minus On Hold); a run row has a hidden icon cell and a shown one, the shown one (last) is read. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "feldberg": {
   "kind": "json",
@@ -3356,6 +3388,28 @@
   "trails": "slopes.*",
   "page": "https://www.rofanseilbahn.at/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
+ },
+ "rosshutte": {
+  "kind": "rows",
+  "url": "https://www.seefeld.com/en/rosshuette-ski-area-status.html",
+  "start": "Status \\| Lift \\| Rate points",
+  "end": "Last updated on",
+  "row": "\\| (Open|Closed|[^|]{1,20}) \\| ([^|]+) \\| (?:\\d+ \\| )?\\d+ m \\| \\d+ m(?= \\|)",
+  "order": "status,name",
+  "open": "open",
+  "updated": "Last updated on (\\d\\d/\\d\\d/\\d{4}), (\\d\\d:\\d\\d)",
+  "updated_format": "%d/%m/%Y %H:%M",
+  "utc_offset": 1,
+  "runs": {
+   "kind": "rows",
+   "url": "https://www.seefeld.com/en/rosshuette-ski-area-status.html",
+   "start": "Status \\| Piste \\| Type \\| Length",
+   "row": "\\| (Open|Closed|[^|]{1,20}) \\| ([^|]+) \\| (?:Easy|Medium|Difficult|[^|]{1,20}) \\| \\d+ m(?= \\|)",
+   "order": "status,name",
+   "open": "open",
+   "what": "trails"
+  },
+  "note": "Seefeld own open lifts and pistes page (Rosshütte and Gschwandtkopf): each lift and piste Open or Closed, Last updated on 09/12/2026, 19:13. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "rsta": {
   "kind": "json",
