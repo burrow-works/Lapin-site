@@ -177,6 +177,23 @@
   "page": "https://www.appi.co.jp/ski/",
   "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 20, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
+ "aprica": {
+  "kind": "rows",
+  "url": "https://www.apricaonline.com/it/situazione-neve-e-piste",
+  "start": "Impianti \\| Skilifts \\| Tipologia impianto",
+  "row": "\\| ([^|]+) \\| (?:Cabinovia|Seggiovia|Skilift|Sciovia|Funivia|Tappeto)[^|]* \\| ([^|]+?)(?= \\|)",
+  "open": "aperta|aperto",
+  "runs": {
+   "kind": "rows",
+   "url": "https://www.apricaonline.com/it/situazione-neve-e-piste",
+   "start": "Piste di discesa \\| Downhill slopes \\| Codice \\| Km",
+   "end": "Impianti \\| Skilifts",
+   "row": "\\| [A-Z]\\d? \\| ([^|]+) \\| \\d+\\.\\d+ \\| ([^|]+?)(?= \\|)",
+   "open": "aperta|aperto",
+   "what": "trails"
+  },
+  "note": "Aprica own snow and slopes page (apricaonline.com): each slope and lift Aperta or Chiusa. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "arapahoe-basin": {
   "ids": [
    93
@@ -448,6 +465,23 @@
    }
   },
   "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
+ },
+ "bormio-ski": {
+  "kind": "rows",
+  "url": "https://www.bormioski.eu/info-impianti-e-piste/",
+  "start": "StatoTipo \\| Nome impianto",
+  "row": "\\| (Aperto|Chiuso|[^|]{1,30}) \\| ([^|]+) \\| (?:Cabinovia|Funivia|Seggiovia[^|]*|Sciovia|Skilift|Tappeto[^|]*|Telemix|Ovovia) \\|",
+  "order": "status,name",
+  "open": "aperto",
+  "runs": {
+   "kind": "rows",
+   "url": "https://www.bormioski.eu/info-impianti-e-piste/",
+   "start": "StatoTipo \\| Nome impianto",
+   "row": "\\| ([^|]+) \\| (?:Blu|Rossa|Nera|Verde) \\| (Aperto|Chiuso|[^|]{1,30}) \\|",
+   "open": "aperto",
+   "what": "trails"
+  },
+  "note": "Bormio own lifts and slopes page (bormioski.eu), Bormio and San Colombano: each lift and slope Aperto or Chiuso. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "boston-mills": {
   "kind": "vail",
@@ -738,6 +772,17 @@
   "start": "S = SCHEDULED",
   "end": "LEARN MORE",
   "row": "\\|\\s*((?:Chair \\w+|\\w+ Carpet)):\\s*\\|\\s*(OPEN|CLOSED|SCHEDULED)\\b"
+ },
+ "civetta": {
+  "kind": "pattern",
+  "url": "https://skicivetta.com/it/live/impianti-e-piste",
+  "lifts": "Impianti aperti \\| (\\d+)/(\\d+)",
+  "trails": "Piste aperte \\| (\\d+)/(\\d+)",
+  "updated": "Ultimo aggiornamento: \\| (\\d+ \\w+ \\d{4}) alle ore (\\d\\d:\\d\\d)",
+  "updated_format": "%d %B %Y %H:%M",
+  "updated_lang": "it",
+  "utc_offset": 1,
+  "note": "Ski Civetta own live lifts and slopes page (Il Civetta, oggi: Impianti aperti 15/22, Piste aperte 18/47, Ultimo aggiornamento 6 dicembre 2026 alle ore 06:59). Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "coffee-mill": {
   "kind": "rows",
@@ -1435,6 +1480,27 @@
   "trails": "_source.slopes.list.*",
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 71, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "grossarl-dorfgastein": {
+  "kind": "rows",
+  "url": "https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html",
+  "start": "Lifte Großarl",
+  "row": "\\| (Geöffnet|Geschlossen) \\| ([^|]+) \\| \\d\\d:\\d\\d - \\d\\d:\\d\\d \\| \\d+ m(?= \\|)",
+  "order": "status,name",
+  "open": "geöffnet",
+  "updated": "Zuletzt aktualisiert am (\\d\\d\\.\\d\\d\\.\\d{4}), (\\d\\d:\\d\\d) Uhr",
+  "updated_format": "%d.%m.%Y %H:%M",
+  "utc_offset": 1,
+  "runs": {
+   "kind": "rows",
+   "url": "https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html",
+   "start": "Lifte Großarl",
+   "row": "\\| (Geöffnet|Geschlossen) \\| ([^|]+) \\| [^|]{1,20} \\| \\d+ m \\| \\d+ m(?= \\|)",
+   "order": "status,name",
+   "open": "geöffnet",
+   "what": "trails"
+  },
+  "note": "Großarltal own lift and slope status page, Großarl and Dorfgastein: each lift and slope Geöffnet or Geschlossen (two lifts are both called Kreuzkogel), Zuletzt aktualisiert am 09.12.2026, 20:00 Uhr. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "grouse": {
   "kind": "rows",
@@ -2999,6 +3065,16 @@
   "page": "https://www.piancavallodolomitifriulane.it/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "pila": {
+  "kind": "pattern",
+  "url": "https://pila.it/tempo-reale/apertura-piste-impianti/",
+  "lifts": "Impianti aperti \\| (\\d+) / (\\d+)",
+  "trails": "Piste aperte \\| (\\d+) / (\\d+)",
+  "updated": "Ultimo aggiornamento: \\| (\\d\\d-\\d\\d-\\d{4} \\d\\d:\\d\\d)",
+  "updated_format": "%d-%m-%Y %H:%M",
+  "utc_offset": 1,
+  "note": "Pila own live openings page (Impianti aperti 11 / 15, Piste aperte 18 / 38, Ultimo aggiornamento 09-12-2026 08:00). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "pine-knob-ski-and-snowboard-resort": {
   "kind": "rows",
   "url": "https://skipineknob.com/snow-report/",
@@ -3645,6 +3721,13 @@
   "lifts": "Lifts Open \\| : (\\d+)/(\\d+)",
   "trails": "Open Terrain \\| : (\\d+) of (\\d+) trails",
   "note": "Ski Ward own conditions page (Open Terrain: 0 of 9 trails, Lifts Open: 0/5). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
+ "skimore-oslo": {
+  "kind": "pattern",
+  "url": "https://www.skimore.no/oslo/status",
+  "lifts": "I drift nå \\| Heiser \\| (\\d+) \\| av (\\d+) \\| åpne",
+  "trails": "Løyper \\| (\\d+) \\| av (\\d+) \\| åpne",
+  "note": "Skimore Oslo own status page (I drift nå: Heiser 3 av 8 åpne, Løyper 6 av 21 åpne; each lift and run Åpen or Stengt). Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "skiwelt": {
   "kind": "json",
@@ -4418,6 +4501,43 @@
  "whistler": {
   "kind": "vail",
   "url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "whitecap-mountains": {
+  "kind": "rows",
+  "url": "https://whitecapresort.com/winter/snow-report",
+  "start": "Lifts \\| Status \\| Notes",
+  "end": "Easier \\| Status",
+  "row": "\\| ([^|]+) \\| (OPEN|CLOSED)(?= \\|)",
+  "open": "open",
+  "runs": {
+   "kind": "rows",
+   "url": "https://whitecapresort.com/winter/snow-report",
+   "start": "Easier \\| Status \\| Notes",
+   "row": "\\| ([^|]+) \\| (OPEN|CLOSED)(?= \\|)",
+   "open": "open",
+   "what": "trails"
+  },
+  "note": "Whitecap Mountains own snow report page: each chair and trail OPEN or CLOSED. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
+ "whitefish": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://skiwhitefish.com/snowreport/",
+  "start": "<div class=\"wmr-lift-section",
+  "row": "wmr-accordion-header\"><span>([^<]+)</span>(?:(?!wmr-accordion-header)[\\s\\S])*?wmr-lift-status-img\" alt=\"([^\"]+)\"",
+  "open": "open",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "url": "https://skiwhitefish.com/snowreport/",
+   "start": "<div class=\"wmr-lift-section",
+   "row": "wmr-run-name\">([^<]+)</p>(?:(?!wmr-run-name)[\\s\\S])*?wmr-status-img\" alt=\"([^\"]+)\"",
+   "open": "open",
+   "dedupe": true,
+   "what": "trails",
+   "max": 300
+  },
+  "note": "Whitefish Mountain Resort own snow report page: each lift with its status icon (alt Open or Closed) and, under it, each run it serves with its own (a run under two lifts counts once). Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "whitetail": {
   "kind": "vail",

@@ -174,6 +174,23 @@ class RowsReportTime(unittest.TestCase):
         self.assertEqual(got["reported"], "2026-12-09T06:08:00Z")
 
 
+class ReportTimeInItalian(unittest.TestCase):
+    def test_month_name_in_italian(self):
+        src = {"updated": r"Ultimo aggiornamento: \| (\d+ \w+ \d{4}) alle ore (\d\d:\d\d)",
+               "updated_format": "%d %B %Y %H:%M", "updated_lang": "it", "utc_offset": 1}
+        got = collect.with_report_time({}, src, "Ultimo aggiornamento: | 6 dicembre 2026 alle ore 06:59 |")
+        self.assertEqual(got["reported"], "2026-12-06T05:59:00Z")
+
+
+class RowsDedupe(unittest.TestCase):
+    def test_a_lift_in_two_tabs_counts_once(self):
+        page = "Lifts | A | open | B | closed | Lifts | A | open | C | open"
+        src = {"kind": "rows", "url": "u", "start": "^", "row": r"\| ([A-C]) \| (open|closed)", "open": "open"}
+        collect.get = lambda url: page
+        self.assertEqual(collect.rows(src)["lifts"], [3, 4])
+        self.assertEqual(collect.rows(dict(src, dedupe=True))["lifts"], [2, 3])
+
+
 class Also(unittest.TestCase):
     def setUp(self):
         self.get, self.allowed = collect.get, collect.allowed

@@ -486,11 +486,26 @@ def pattern(src):
     return with_report_time(out, src, text)
 
 
+_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+       "December"]
+# `updated_lang`: month names on a report written in another language, in the year's order.
+MONTH_NAMES = {lang: dict(zip(names.split(), _EN)) for lang, names in {
+    "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+    "de": "januar februar märz april mai juni juli august september oktober november dezember",
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
+}.items()}
+
+
 def with_report_time(out, src, text):
     """`updated` / `updated_format` / `utc_offset` (see pattern) on any page reader: the report's own time."""
     m = re.search(src["updated"], text, re.I) if src.get("updated") else None
     if m:
-        local = dt.datetime.strptime(" ".join(m.groups()), src["updated_format"])
+        stamp = " ".join(m.groups())
+        if src.get("updated_lang"):     # "6 dicembre 2026" (Civetta): the month's name in English for strptime's %B
+            names = MONTH_NAMES[src["updated_lang"]]
+            stamp = re.sub(r"[^\W\d_]+", lambda w: names.get(w.group(0).lower(), w.group(0)), stamp)
+        local = dt.datetime.strptime(stamp, src["updated_format"])
         out["reported"] = (local - dt.timedelta(hours=src.get("utc_offset", -5))).strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
 
