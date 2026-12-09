@@ -1,0 +1,1879 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  
+        <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WHLDCRS');</script>
+<!-- End Google Tag Manager -->      <!-- Google Tag Manager Hoshino -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MDGZBP');</script>
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WB2GMMS');</script>
+<!-- End Google Tag Manager -->      <!-- Global site tag (gtag.js) - Google Ads: 576236925 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-576236925"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-576236925');
+</script>      <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PYZBFY9167"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PYZBFY9167');
+</script>      <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17692144685"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'AW-17692144685');
+</script>      <!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '136506003672499');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=136506003672499&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->      <!-- Facebook custum event Code -->
+<script>
+function fbqSearchKeyword() {
+  var locationSearch = window.location.search;
+  var utmSource = locationSearch.match(/[?&]utm_source=([^&#]*)/);
+  var utmMedium = locationSearch.match(/[?&]utm_medium=([^&#]*)/);
+  var utmCampaign = locationSearch.match(/[?&]utm_campaign=([^&#]*)/);
+  var trackingFields = {
+    utm_source: utmSource && utmSource[1],
+    utm_medium: utmMedium && utmMedium[1],
+    utm_campaign: utmCampaign && utmCampaign[1],
+  };
+
+  if (!utmSource || !utmSource[1]) {
+    trackingFields.utm_source = 'organic';
+  }
+
+  var referrer = document.referrer;
+  if (referrer) {
+    var link = document.createElement('a');
+    link.setAttribute('href', referrer);
+    var pattern = new RegExp('[\\?&](?:q|query)=([^&#]*)');
+    var query = link.search.match(pattern);
+    if (query && query.length > 0) {
+      var keyword = query[1].replace(/\+/gi, "%20");
+    }
+    if (keyword) {
+      trackingFields.hostname = link.hostname;
+      trackingFields.keyword = decodeURIComponent(keyword);
+    } else {
+      trackingFields.hostname = link.hostname;
+      trackingFields.keyword = null;
+    }
+  } else {
+    trackingFields.hostname = null;
+    trackingFields.keyword = null;
+  }
+
+  if (document.referrer.indexOf(location.protocol + "//" + location.host) !== 0)
+    fbq('trackCustom', 'referrerSource', trackingFields);
+
+}
+fbqSearchKeyword();</script>
+<!-- End Facebook custum event Code -->  <!--言語セクタ　サブドメイン化-->
+
+<script>
+window.languageSettings = {
+    baseDomain: 'nekoma.co.jp',
+    requestUri: '/',
+    protocol: 'https',
+    currentLanguage: 'ja'
+};
+</script>
+  <!--言語セクタ　サブドメイン化　ここまで-->
+  <script>
+          // リダイレクトコード
+          if (window.location.hostname === 'en.nekoma.co.jp') {
+              const currentPath = window.location.pathname;
+              if (currentPath === '/feature/welcome/') {
+                  window.location.href = '/englp/'; // R=302相当
+              }
+          }
+  </script>
+  
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta http-equiv="Content-Style-Type" content="text/css"/>
+  <meta http-equiv="Content-Script-Type" content="text/javascript"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="shortcut icon" href="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/favicon.ico?timestamp=1796604094">
+
+  <title>星野リゾート　ネコマ マウンテン | Hoshino Resorts NEKOMA Mountain</title>
+  <meta name="description" content="星野リゾート　ネコマ マウンテンの公式サイトです。アルツ磐梯と猫魔スキー場の2つのスキー場が連結し、猫魔ヶ岳の南北にまたがる広大なフィールド。冬は12月上旬～5月上旬までのロングシーズン営業予定。">
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta property="og:title" content="星野リゾート　ネコマ マウンテン | Hoshino Resorts NEKOMA Mountain">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="星野リゾート　ネコマ マウンテンの公式サイトです。アルツ磐梯と猫魔スキー場の2つのスキー場が連結し、猫魔ヶ岳の南北にまたがる広大なフィールド。冬は12月上旬～5月上旬までのロングシーズン営業予定。">
+  <meta property="og:url" content="https://www.nekoma.co.jp">
+  <meta property="og:image" content="https://www.nekoma.co.jp/wp-content/uploads/2026/08/ce5e816646a3fe26688728b5313e7f47.png">
+  <meta property="og:site_name" content="星野リゾート　ネコマ マウンテン | Hoshino Resorts NEKOMA Mountain">
+
+      <link rel="canonical" href="https://www.nekoma.co.jp">
+  
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700&family=Gravitas+One&display=swap" rel="stylesheet">
+  <!-- end google fonts -->
+
+  <meta name='robots' content='max-image-preview:large' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='icp_style-css' href='https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/css/plugins/icp_style.css?ver=7.1.5' media='all' />
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='lib_css-css' href='https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/css/lib.css?timestamp=1796604094&#038;ver=7.1.5' media='all' />
+<link rel='stylesheet' id='common_css-css' href='https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/css/common.css?timestamp=1796604094&#038;ver=7.1.5' media='all' />
+<link rel='stylesheet' id='template_css-css' href='https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/css/top.css?timestamp=1796604094&#038;ver=7.1.5' media='all' />
+<style id="uagb-style-conditional-extension">@media (min-width: 1025px){body .uag-hide-desktop.uagb-google-map__wrap,body .uag-hide-desktop{display:none !important}}@media (min-width: 768px) and (max-width: 1024px){body .uag-hide-tab.uagb-google-map__wrap,body .uag-hide-tab{display:none !important}}@media (max-width: 767px){body .uag-hide-mob.uagb-google-map__wrap,body .uag-hide-mob{display:none !important}}</style><style id="uagb-style-frontend-1">.uag-blocks-common-selector{z-index:var(--z-index-desktop) !important}@media(max-width: 976px){.uag-blocks-common-selector{z-index:var(--z-index-tablet) !important}}@media(max-width: 767px){.uag-blocks-common-selector{z-index:var(--z-index-mobile) !important}}</style><link rel="icon" href="https://www.nekoma.co.jp/wp-content/uploads/2026/06/nekoma-fabi.png" sizes="32x32" />
+<link rel="icon" href="https://www.nekoma.co.jp/wp-content/uploads/2026/06/nekoma-fabi.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.nekoma.co.jp/wp-content/uploads/2026/06/nekoma-fabi.png" />
+<meta name="msapplication-TileImage" content="https://www.nekoma.co.jp/wp-content/uploads/2026/06/nekoma-fabi.png" />
+</head>
+
+<body class="home blog wp-theme-bandaisan gt-no-cache">
+          <!-- Google Tag Manager hoshino(noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDGZBP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB2GMMS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHLDCRS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->      <!-- Global site tag (gtag.js) - Google Ads: 855034692 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-855034692"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-855034692');
+</script>      <!-- Yahoo Code for your Target List 
+<script type="text/javascript">
+/* <![CDATA[ */
+var yahoo_ss_retargeting_id = 1001031371;
+var yahoo_sstag_custom_params = window.yahoo_sstag_params;
+var yahoo_ss_retargeting = true;
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion.js">
+</script>
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="https://b97.yahoo.co.jp/pagead/conversion/1001031371/?guid=ON&script=0&disvt=false"/>
+</div>
+</noscript>
+
+Yahoo Code for your Target List 
+<script type="text/javascript" language="javascript">
+/* <![CDATA[ */
+var yahoo_retargeting_id = 'J7YT9618OY';
+var yahoo_retargeting_label = '';
+var yahoo_retargeting_page_type = '';
+var yahoo_retargeting_items = [{item_id: '', category_id: '', price: '', quantity: ''}];
+/* ]]> */
+</script>
+<script type="text/javascript" language="javascript" src="https://b92.yahoo.co.jp/js/s_retargeting.js"></script>-->    <svg display="none" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+  <!-- blank アイコン -->
+  <symbol id="blank" viewBox="0 0 13.33 13.33">
+    <path d="M1.38,4.137H9.194v7.814H1.38ZM4.137,1.379h7.814V9.193H10.573V2.758H4.137ZM2.758,0V2.758H0V13.33H10.573V10.572H13.33V0Z"/>
+  </symbol>
+  <!-- blank アイコン END -->
+
+  <!-- cart アイコン -->
+  <symbol id="cart" viewBox="0 0 15.807 14.933">
+    <path d="M12.666,11.208H5.444l-.291-1.163h8.693l1.96-7.588H3.256L2.642,0H0V1.079H1.8L4.383,11.413a1.861,1.861,0,1,0,2.705,1.658,1.838,1.838,0,0,0-.179-.784h4.072a1.838,1.838,0,0,0-.179.784,1.863,1.863,0,0,0,3.726,0,1.877,1.877,0,0,0-1.863-1.863m0,2.646a.784.784,0,1,1,.784-.783.784.784,0,0,1-.784.783M4.884,8.966,3.526,3.535H14.413l-1.4,5.431Zm.341,4.888a.784.784,0,1,1,.783-.783.784.784,0,0,1-.783.783"/>
+  </symbol>
+  <!-- cart アイコン END -->
+
+  <!-- sinlge arrow アイコン -->
+  <symbol id="single_arrow" viewBox="0 0 6.363 9.902">
+    <g transform="translate(-263.085 -1116.55)">
+      <path d="M17193.086,10190.106l3.533-3.535-3.533-3.535,1.412-1.416,4.951,4.951-4.951,4.951Z" transform="translate(-16930 -9065.07)"/>
+    </g>
+  </symbol>
+  <!-- sinlge arrow アイコン END -->
+
+  <!-- double arrow アイコン -->
+  <symbol id="double_arrow" viewBox="0 0 18.012 11.787">
+    <g transform="translate(-982.731 -369.657)">
+      <g transform="translate(990.513 369.657)">
+        <g><path d="M-4,8H.32l5.911,5.893H1.911Z" transform="translate(4 -8)"/></g>
+        <g transform="translate(0 5.893)"><path d="M-4,13.893H.319L6.23,8H1.911Z" transform="translate(4 -8)"/></g>
+      </g>
+      <g transform="translate(982.731 369.657)">
+        <path d="M-4,8H.32l5.911,5.893H1.911Z" transform="translate(4 -8)"/>
+        <path d="M-4,13.893H.319L6.23,8H1.911Z" transform="translate(4 -2.107)"/>
+      </g>
+    </g>
+  </symbol>
+  <!-- double arrow アイコン END -->
+
+  <!-- TOP pc -->
+  <symbol id="page_top_pc" viewBox="0 0 44.75 108.566">
+    <title>TOP</title>
+    <path d="M9.857,35.762V8.831H0V.488H29.186V8.831H19.233V35.762Zm39.52.488a17.317,17.317,0,0,1-8.955-2.232,15.077,15.077,0,0,1-5.854-6.282A20.721,20.721,0,0,1,32.5,18.2a20.706,20.706,0,0,1,2.1-9.6,15.4,15.4,0,0,1,5.9-6.343A17.042,17.042,0,0,1,49.377,0,16.866,16.866,0,0,1,58.2,2.256,15.37,15.37,0,0,1,64.066,8.6a20.805,20.805,0,0,1,2.092,9.6A20.841,20.841,0,0,1,64.1,27.724a15.006,15.006,0,0,1-5.83,6.294A17.155,17.155,0,0,1,49.377,36.25Zm0-7.611a6.1,6.1,0,0,0,3.426-.988,6.447,6.447,0,0,0,2.356-3.244,17.56,17.56,0,0,0,.853-6.062,18.889,18.889,0,0,0-.853-6.282A6.823,6.823,0,0,0,52.8,8.66a6.119,6.119,0,0,0-6.852,0,6.887,6.887,0,0,0-2.368,3.4,18.646,18.646,0,0,0-.865,6.282,17.335,17.335,0,0,0,.865,6.062,6.508,6.508,0,0,0,2.368,3.244A6.1,6.1,0,0,0,49.377,28.639Zm23.306,7.123V.488H86.435a16.717,16.717,0,0,1,6.936,1.39A11.412,11.412,0,0,1,98.263,5.94a11.349,11.349,0,0,1,1.8,6.5,11.344,11.344,0,0,1-1.515,5.989,9.926,9.926,0,0,1-4.3,3.842,15.111,15.111,0,0,1-6.611,1.342h-5.6V35.762Zm9.256-19.223h5.409A3.667,3.667,0,0,0,90.306,15.1a4.862,4.862,0,0,0,1.178-3.147A4.306,4.306,0,0,0,90.2,8.819a3.927,3.927,0,0,0-2.849-1.305H81.939Z" transform="translate(44.25 8) rotate(90)" stroke="#000" stroke-width="1"/>
+    <path d="M9.857,35.762V8.831H0V.488H29.186V8.831H19.233V35.762Zm39.52.488a17.317,17.317,0,0,1-8.955-2.232,15.077,15.077,0,0,1-5.854-6.282A20.721,20.721,0,0,1,32.5,18.2a20.706,20.706,0,0,1,2.1-9.6,15.4,15.4,0,0,1,5.9-6.343A17.042,17.042,0,0,1,49.377,0,16.866,16.866,0,0,1,58.2,2.256,15.37,15.37,0,0,1,64.066,8.6a20.805,20.805,0,0,1,2.092,9.6A20.841,20.841,0,0,1,64.1,27.724a15.006,15.006,0,0,1-5.83,6.294A17.155,17.155,0,0,1,49.377,36.25Zm0-7.611a6.1,6.1,0,0,0,3.426-.988,6.447,6.447,0,0,0,2.356-3.244,17.56,17.56,0,0,0,.853-6.062,18.889,18.889,0,0,0-.853-6.282A6.823,6.823,0,0,0,52.8,8.66a6.119,6.119,0,0,0-6.852,0,6.887,6.887,0,0,0-2.368,3.4,18.646,18.646,0,0,0-.865,6.282,17.335,17.335,0,0,0,.865,6.062,6.508,6.508,0,0,0,2.368,3.244A6.1,6.1,0,0,0,49.377,28.639Zm23.306,7.123V.488H86.435a16.717,16.717,0,0,1,6.936,1.39A11.412,11.412,0,0,1,98.263,5.94a11.349,11.349,0,0,1,1.8,6.5,11.344,11.344,0,0,1-1.515,5.989,9.926,9.926,0,0,1-4.3,3.842,15.111,15.111,0,0,1-6.611,1.342h-5.6V35.762Zm9.256-19.223h5.409A3.667,3.667,0,0,0,90.306,15.1a4.862,4.862,0,0,0,1.178-3.147A4.306,4.306,0,0,0,90.2,8.819a3.927,3.927,0,0,0-2.849-1.305H81.939Z" transform="translate(40.25 4) rotate(90)" stroke="#000" stroke-width="1"/>
+    <path d="M9.857,35.762V8.831H0V.488H29.186V8.831H19.233V35.762Zm39.52.488a17.317,17.317,0,0,1-8.955-2.232,15.077,15.077,0,0,1-5.854-6.282A20.721,20.721,0,0,1,32.5,18.2a20.706,20.706,0,0,1,2.1-9.6,15.4,15.4,0,0,1,5.9-6.343A17.042,17.042,0,0,1,49.377,0,16.866,16.866,0,0,1,58.2,2.256,15.37,15.37,0,0,1,64.066,8.6a20.805,20.805,0,0,1,2.092,9.6A20.841,20.841,0,0,1,64.1,27.724a15.006,15.006,0,0,1-5.83,6.294A17.155,17.155,0,0,1,49.377,36.25Zm0-7.611a6.1,6.1,0,0,0,3.426-.988,6.447,6.447,0,0,0,2.356-3.244,17.56,17.56,0,0,0,.853-6.062,18.889,18.889,0,0,0-.853-6.282A6.823,6.823,0,0,0,52.8,8.66a6.119,6.119,0,0,0-6.852,0,6.887,6.887,0,0,0-2.368,3.4,18.646,18.646,0,0,0-.865,6.282,17.335,17.335,0,0,0,.865,6.062,6.508,6.508,0,0,0,2.368,3.244A6.1,6.1,0,0,0,49.377,28.639Zm23.306,7.123V.488H86.435a16.717,16.717,0,0,1,6.936,1.39A11.412,11.412,0,0,1,98.263,5.94a11.349,11.349,0,0,1,1.8,6.5,11.344,11.344,0,0,1-1.515,5.989,9.926,9.926,0,0,1-4.3,3.842,15.111,15.111,0,0,1-6.611,1.342h-5.6V35.762Zm9.256-19.223h5.409A3.667,3.667,0,0,0,90.306,15.1a4.862,4.862,0,0,0,1.178-3.147A4.306,4.306,0,0,0,90.2,8.819a3.927,3.927,0,0,0-2.849-1.305H81.939Z" transform="translate(36.25) rotate(90)" fill="#000"/>
+  </symbol>
+  <!-- TOP pc END -->
+
+  <!-- TOP pc -->
+  <symbol id="page_top_sp" viewBox="0 0 111.382 43.386">
+    <title>TOP</title>
+    <g transform="translate(-137.467 -6942.727)">
+      <path d="M10.5,38.1V9.409H0V.52H31.1V9.409h-10.6V38.1Zm42.109.52a18.451,18.451,0,0,1-9.542-2.378,16.064,16.064,0,0,1-6.237-6.693,22.079,22.079,0,0,1-2.2-10.163A22.062,22.062,0,0,1,36.87,9.162,16.408,16.408,0,0,1,43.159,2.4,18.158,18.158,0,0,1,52.611,0a17.971,17.971,0,0,1,9.4,2.4,16.376,16.376,0,0,1,6.25,6.758A22.168,22.168,0,0,1,70.491,19.39,22.206,22.206,0,0,1,68.3,29.54a15.989,15.989,0,0,1-6.212,6.706A18.278,18.278,0,0,1,52.611,38.624Zm0-8.11a6.494,6.494,0,0,0,3.65-1.053,6.869,6.869,0,0,0,2.51-3.457,18.71,18.71,0,0,0,.909-6.459,20.126,20.126,0,0,0-.909-6.693,7.27,7.27,0,0,0-2.51-3.626,6.52,6.52,0,0,0-7.3,0,7.338,7.338,0,0,0-2.523,3.626,19.868,19.868,0,0,0-.922,6.693,18.471,18.471,0,0,0,.922,6.459,6.934,6.934,0,0,0,2.523,3.457A6.494,6.494,0,0,0,52.611,30.515ZM77.444,38.1V.52H92.1A17.812,17.812,0,0,1,99.486,2,12.159,12.159,0,0,1,104.7,6.329a12.092,12.092,0,0,1,1.921,6.927,12.087,12.087,0,0,1-1.614,6.381,10.576,10.576,0,0,1-4.585,4.094,16.1,16.1,0,0,1-7.044,1.43H87.409V38.1Zm9.862-20.482H93.07a3.907,3.907,0,0,0,3.151-1.534,5.181,5.181,0,0,0,1.255-3.353,4.588,4.588,0,0,0-1.37-3.34A4.184,4.184,0,0,0,93.07,8.006H87.306Z" transform="translate(141.729 6946.989)" stroke="#000" stroke-width="1"/>
+      <path d="M10.5,38.1V9.409H0V.52H31.1V9.409h-10.6V38.1Zm42.109.52a18.451,18.451,0,0,1-9.542-2.378,16.064,16.064,0,0,1-6.237-6.693,22.079,22.079,0,0,1-2.2-10.163A22.062,22.062,0,0,1,36.87,9.162,16.408,16.408,0,0,1,43.159,2.4,18.158,18.158,0,0,1,52.611,0a17.971,17.971,0,0,1,9.4,2.4,16.376,16.376,0,0,1,6.25,6.758A22.168,22.168,0,0,1,70.491,19.39,22.206,22.206,0,0,1,68.3,29.54a15.989,15.989,0,0,1-6.212,6.706A18.278,18.278,0,0,1,52.611,38.624Zm0-8.11a6.494,6.494,0,0,0,3.65-1.053,6.869,6.869,0,0,0,2.51-3.457,18.71,18.71,0,0,0,.909-6.459,20.126,20.126,0,0,0-.909-6.693,7.27,7.27,0,0,0-2.51-3.626,6.52,6.52,0,0,0-7.3,0,7.338,7.338,0,0,0-2.523,3.626,19.868,19.868,0,0,0-.922,6.693,18.471,18.471,0,0,0,.922,6.459,6.934,6.934,0,0,0,2.523,3.457A6.494,6.494,0,0,0,52.611,30.515ZM77.444,38.1V.52H92.1A17.812,17.812,0,0,1,99.486,2,12.159,12.159,0,0,1,104.7,6.329a12.092,12.092,0,0,1,1.921,6.927,12.087,12.087,0,0,1-1.614,6.381,10.576,10.576,0,0,1-4.585,4.094,16.1,16.1,0,0,1-7.044,1.43H87.409V38.1Zm9.862-20.482H93.07a3.907,3.907,0,0,0,3.151-1.534,5.181,5.181,0,0,0,1.255-3.353,4.588,4.588,0,0,0-1.37-3.34A4.184,4.184,0,0,0,93.07,8.006H87.306Z" transform="translate(139.598 6944.857)" stroke="#000" stroke-width="1"/>
+      <path d="M10.5,38.1V9.409H0V.52H31.1V9.409h-10.6V38.1Zm42.109.52a18.451,18.451,0,0,1-9.542-2.378,16.064,16.064,0,0,1-6.237-6.693,22.079,22.079,0,0,1-2.2-10.163A22.062,22.062,0,0,1,36.87,9.162,16.408,16.408,0,0,1,43.159,2.4,18.158,18.158,0,0,1,52.611,0a17.971,17.971,0,0,1,9.4,2.4,16.376,16.376,0,0,1,6.25,6.758A22.168,22.168,0,0,1,70.491,19.39,22.206,22.206,0,0,1,68.3,29.54a15.989,15.989,0,0,1-6.212,6.706A18.278,18.278,0,0,1,52.611,38.624Zm0-8.11a6.494,6.494,0,0,0,3.65-1.053,6.869,6.869,0,0,0,2.51-3.457,18.71,18.71,0,0,0,.909-6.459,20.126,20.126,0,0,0-.909-6.693,7.27,7.27,0,0,0-2.51-3.626,6.52,6.52,0,0,0-7.3,0,7.338,7.338,0,0,0-2.523,3.626,19.868,19.868,0,0,0-.922,6.693,18.471,18.471,0,0,0,.922,6.459,6.934,6.934,0,0,0,2.523,3.457A6.494,6.494,0,0,0,52.611,30.515ZM77.444,38.1V.52H92.1A17.812,17.812,0,0,1,99.486,2,12.159,12.159,0,0,1,104.7,6.329a12.092,12.092,0,0,1,1.921,6.927,12.087,12.087,0,0,1-1.614,6.381,10.576,10.576,0,0,1-4.585,4.094,16.1,16.1,0,0,1-7.044,1.43H87.409V38.1Zm9.862-20.482H93.07a3.907,3.907,0,0,0,3.151-1.534,5.181,5.181,0,0,0,1.255-3.353,4.588,4.588,0,0,0-1.37-3.34A4.184,4.184,0,0,0,93.07,8.006H87.306Z" transform="translate(137.467 6942.727)" fill="#000"/>
+    </g>
+  </symbol>
+  <!-- TOP pc END -->
+
+  <!-- arrow large -->
+  <symbol id="arrow_large" viewBox="0 0 47.873 35.743">
+    <g transform="translate(1.5 1.5)">
+      <path d="M20.474,0,32.363,11.974H5v9.57H31.593l-11.119,11.2H33.129L49.246,16.394l-.024-.023.024-.024L33.129,0Z" transform="translate(-5 0)" stroke="#000" stroke-width="3"/>
+    </g>
+  </symbol>
+  <!-- arrow large END -->
+
+  <!-- question アイコン -->
+  <symbol id="question" viewBox="0 0 11.67 11.67">
+    <path d="M7.835,13.67A5.835,5.835,0,1,1,13.67,7.835,5.835,5.835,0,0,1,7.835,13.67Zm0-1.167A4.668,4.668,0,1,0,3.167,7.835,4.668,4.668,0,0,0,7.835,12.5ZM7.251,9.585H8.418v1.167H7.251Zm1.167-.96V9H7.251V8.127a.583.583,0,0,1,.583-.583A.875.875,0,1,0,6.977,6.5L5.832,6.267A2.043,2.043,0,1,1,8.418,8.625Z" transform="translate(-2 -2)"/>
+  </symbol>
+  <!-- question アイコン END -->
+
+  <!-- Facebook アイコン -->
+  <symbol id="facebook" viewBox="0 0 8.3 18.8">
+    <path d="M1.8,3.6v2.6H0v3.2h1.8v9.4h3.7V9.4H8c0,0,0.2-1.5,0.3-3.2H5.5V4.1c0-0.3,0.4-0.8,0.8-0.8h2V0H5.6C1.7,0,1.8,3.2,1.8,3.6z" />
+  </symbol>
+  <!-- Facebook アイコン END -->
+
+  <!-- Facebook アイコン -->
+  <symbol id="facebook_mask" viewBox="0 0 300 300">
+    <path d="M283.000,-0.000 C283.000,-0.000 17.000,-0.000 17.000,-0.000 C7.853,-0.000 -0.000,7.854 -0.000,17.000 C-0.000,17.000 -0.000,283.000 -0.000,283.000 C-0.000,292.144 7.853,300.000 17.000,300.000 C17.000,300.000 161.000,300.000 161.000,300.000 C161.000,300.000 161.000,183.000 161.000,183.000 C161.000,183.000 121.000,183.000 121.000,183.000 C121.000,183.000 121.000,139.000 121.000,139.000 C121.000,139.000 161.000,139.000 161.000,139.000 C161.000,139.000 161.000,105.000 161.000,105.000 C161.000,66.251 183.432,45.000 218.000,45.000 C234.558,45.000 249.852,46.449 254.000,47.000 C254.000,47.000 254.000,88.000 254.000,88.000 C254.000,88.000 229.000,88.000 229.000,88.000 C210.201,88.000 207.000,96.891 207.000,110.000 C207.000,110.000 207.000,139.000 207.000,139.000 C207.000,139.000 252.000,139.000 252.000,139.000 C252.000,139.000 246.000,183.000 246.000,183.000 C246.000,183.000 207.000,183.000 207.000,183.000 C207.000,183.000 207.000,300.000 207.000,300.000 C207.000,300.000 283.000,300.000 283.000,300.000 C292.144,300.000 300.000,292.144 300.000,283.000 C300.000,283.000 300.000,17.000 300.000,17.000 C300.000,7.854 292.144,-0.000 283.000,-0.000 Z" />
+  </symbol>
+  <!-- Facebook アイコン END -->
+
+  <!-- Instagram アイコン -->
+  <symbol id="instagram" viewBox="0 0 236 236">
+    <path d="m167 236h-98c-38 0-69-31-69-69v-98c0-38 31-69 69-69h98c38 0 69 31 69 69v98c0 38-31 69-69 69zm-98-214c-25.9 0-47 21.1-47 47v98c0 25.9 21.1 47 47 47h98c25.9 0 47-21.1 47-47v-98c0-25.9-21.1-47-47-47h-98z" />
+    <circle cy="55.1" cx="181.1" r="14.7" />
+    <path d="m118 179c-33.6 0-61-27.4-61-61s27.4-61 61-61 61 27.4 61 61-27.4 61-61 61zm0-100c-21.5 0-39 17.5-39 39s17.5 39 39 39 39-17.5 39-39-17.5-39-39-39z" />
+  </symbol>
+  <!-- Instagram アイコン END -->
+
+  <!-- LINE default ver アイコン -->
+  <symbol id="line" viewBox="0 0 315 300">
+    <path d="M280.344,206.351 C280.344,206.351 280.354,206.351 280.354,206.351 C247.419,244.375 173.764,290.686 157.006,297.764 C140.251,304.844 142.724,293.258 143.409,289.286 C143.809,286.909 145.648,275.795 145.648,275.795 C146.179,271.773 146.725,265.543 145.139,261.573 C143.374,257.197 136.418,254.902 131.307,253.804 C55.860,243.805 0.004,190.897 0.004,127.748 C0.004,57.307 70.443,-0.006 157.006,-0.006 C243.579,-0.006 314.004,57.307 314.004,127.748 C314.004,155.946 303.108,181.342 280.344,206.351 ZM95.547,153.146 C95.547,153.146 72.581,153.146 72.581,153.146 C72.581,153.146 72.581,98.841 72.581,98.841 C72.581,94.296 68.894,90.583 64.352,90.583 C59.819,90.583 56.127,94.296 56.127,98.841 C56.127,98.841 56.127,161.398 56.127,161.398 C56.127,165.960 59.819,169.660 64.352,169.660 C64.352,169.660 95.547,169.660 95.547,169.660 C100.092,169.660 103.777,165.960 103.777,161.398 C103.777,156.851 100.092,153.146 95.547,153.146 ZM127.810,98.841 C127.810,94.296 124.120,90.583 119.583,90.583 C115.046,90.583 111.356,94.296 111.356,98.841 C111.356,98.841 111.356,161.398 111.356,161.398 C111.356,165.960 115.046,169.660 119.583,169.660 C124.120,169.660 127.810,165.960 127.810,161.398 C127.810,161.398 127.810,98.841 127.810,98.841 ZM202.908,98.841 C202.908,94.296 199.219,90.583 194.676,90.583 C190.137,90.583 186.442,94.296 186.442,98.841 C186.442,98.841 186.442,137.559 186.442,137.559 C186.442,137.559 154.466,93.894 154.466,93.894 C152.926,91.818 150.460,90.583 147.892,90.583 C147.007,90.583 146.127,90.730 145.282,91.010 C141.916,92.142 139.650,95.287 139.650,98.841 C139.650,98.841 139.650,161.398 139.650,161.398 C139.650,165.960 143.345,169.660 147.885,169.660 C152.427,169.660 156.114,165.960 156.114,161.398 C156.114,161.398 156.114,122.705 156.114,122.705 C156.114,122.705 188.090,166.354 188.090,166.354 C189.637,168.431 192.094,169.660 194.667,169.660 C195.546,169.660 196.434,169.521 197.279,169.236 C200.650,168.114 202.908,164.966 202.908,161.398 C202.908,161.398 202.908,98.841 202.908,98.841 ZM253.385,138.381 C257.927,138.381 261.617,134.674 261.617,130.129 C261.617,125.569 257.927,121.872 253.385,121.872 C253.385,121.872 230.426,121.872 230.426,121.872 C230.426,121.872 230.426,107.103 230.426,107.103 C230.426,107.103 253.385,107.103 253.385,107.103 C257.927,107.103 261.617,103.398 261.617,98.841 C261.617,94.296 257.927,90.583 253.385,90.583 C253.385,90.583 222.187,90.583 222.187,90.583 C217.650,90.583 213.955,94.296 213.955,98.841 C213.955,98.850 213.955,98.858 213.955,98.878 C213.955,98.878 213.955,130.109 213.955,130.109 C213.955,130.114 213.955,130.129 213.955,130.129 C213.955,130.139 213.955,130.139 213.955,130.149 C213.955,130.149 213.955,161.398 213.955,161.398 C213.955,165.960 217.655,169.660 222.187,169.660 C222.187,169.660 253.385,169.660 253.385,169.660 C257.915,169.660 261.617,165.960 261.617,161.398 C261.617,156.851 257.915,153.146 253.385,153.146 C253.385,153.146 230.426,153.146 230.426,153.146 C230.426,153.146 230.426,138.381 230.426,138.381 C230.426,138.381 253.385,138.381 253.385,138.381 Z" />
+  </symbol>
+  <!-- LINE default ver アイコン END -->
+
+  <!-- LINE mask ver アイコン -->
+  <symbol id="line_mask" viewBox="0 0 120 120">
+    <g>
+      <path d="M94,0H26C11.6,0,0,11.6,0,26v68c0,14.4,11.6,26,26,26h68c14.4,0,26-11.6,26-26V26C120,11.6,108.4,0,94,0z M94,76.6				C84.9,87.2,64.4,100,59.7,102c-4.7,1.9-4-1.3-3.8-2.4c0.1-0.6,0.6-3.7,0.6-3.7c0.2-1.2,0.3-2.9-0.1-4C56,90.6,54,90,52.6,89.7				c-21-2.8-36.5-17.5-36.5-35c0-19.6,19.6-35.5,43.7-35.5c24.1,0,43.7,15.9,43.7,35.5C103.5,62.5,100.5,69.6,94,76.6z" />
+    </g>
+    <g>
+      <path d="M50.9,45.3h-3.1c-0.5,0-0.9,0.4-0.9,0.8v19c0,0.5,0.4,0.8,0.9,0.8h3.1c0.5,0,0.9-0.4,0.9-0.8v-19				C51.8,45.7,51.4,45.3,50.9,45.3" />
+      <path d="M72,45.3h-3c-0.5,0-0.9,0.4-0.9,0.8v11.3l-8.7-11.8c0,0,0-0.1-0.1-0.1l0,0c0,0,0,0-0.1-0.1l0,0l0,0l0,0l0,0l0,0l0,0l0,0				l0,0l0,0c0,0,0,0-0.1,0l0,0l0,0l0,0l0,0l0,0l0,0H56c-0.5,0-0.9,0.4-0.9,0.8v19c0,0.5,0.4,0.8,0.9,0.8h3.1c0.5,0,0.9-0.4,0.9-0.8				V53.9l8.7,11.8c0.1,0.1,0.1,0.2,0.2,0.2l0,0c0,0,0,0,0.1,0l0,0l0,0l0,0l0,0c0,0,0,0,0.1,0l0,0c0.1,0,0.1,0,0.2,0H72				c0.5,0,0.9-0.4,0.9-0.8v-19C72.9,45.7,72.5,45.3,72,45.3" />
+      <path d="M43.5,61.2h-8.3V46.1c0-0.5-0.4-0.9-0.9-0.9h-3.1c-0.5,0-0.9,0.4-0.9,0.9v19l0,0c0,0.2,0.1,0.4,0.2,0.6l0,0l0,0				c0.2,0.1,0.4,0.2,0.6,0.2l0,0h12.2c0.5,0,0.8-0.4,0.8-0.9v-3.1C44.4,61.6,44,61.2,43.5,61.2" />
+      <path d="M88.9,50c0.5,0,0.8-0.4,0.8-0.9V46c0-0.5-0.4-0.9-0.8-0.9H76.7l0,0c-0.2,0-0.4,0.1-0.6,0.2l0,0l0,0				c-0.1,0.2-0.2,0.4-0.2,0.6l0,0v19l0,0c0,0.2,0.1,0.4,0.2,0.6l0,0l0,0c0.2,0.1,0.4,0.2,0.6,0.2l0,0h12.2c0.5,0,0.8-0.4,0.8-0.9				v-3.1c0-0.5-0.4-0.9-0.8-0.9h-8.3V58h8.3c0.5,0,0.8-0.4,0.8-0.9V54c0-0.5-0.4-0.9-0.8-0.9h-8.3V50H88.9z" />
+    </g>
+  </symbol>
+  <!-- LINE mask ver アイコン END -->
+
+  <!-- Pinterest default ver アイコン -->
+  <symbol id="pinterest" viewBox="0 0 98.6 99.6">
+    <path d="M51.9,0C24.7,0,11,19.5,11,35.8c0,9.8,3.7,18.6,11.7,21.9c1.3,0.5,2.5,0,2.9-1.4c0.3-1,0.9-3.5,1.2-4.6      c0.4-1.4,0.2-1.9-0.8-3.2c-2.3-2.7-3.8-6.2-3.8-11.2C22.2,22.7,33,9.8,50.3,9.8c15.4,0,23.8,9.4,23.8,21.9      c0,16.5-7.3,30.4-18.1,30.4c-6,0-10.5-5-9-11C48.7,43.9,52,36,52,30.8c0-4.7-2.5-8.6-7.7-8.6c-6.1,0-11,6.3-11,14.8      c0,5.4,1.8,9.1,1.8,9.1s-6.3,26.5-7.4,31.2c-2.2,9.3-0.3,20.6-0.2,21.8c0.1,0.7,1,0.8,1.4,0.3c0.6-0.7,7.9-9.7,10.3-18.7      c0.7-2.5,4-15.7,4-15.7c2,3.8,7.8,7.1,14,7.1c18.4,0,30.9-16.8,30.9-39.2C88.1,15.8,73.8,0,51.9,0z" />
+  </symbol>
+  <!-- Pinterest default ver アイコン END -->
+
+  <!-- Pinterest mask ver アイコン -->
+  <symbol id="pinterest_mask" viewBox="0 0 274.4 274.4">
+    <path d="M137.2,0C61.4,0,0,61.4,0,137.2c0,56.2,33.8,104.4,82.1,125.7c-0.4-9.6-0.1-21.1,2.4-31.5		c2.6-11.1,17.7-74.8,17.7-74.8s-4.4-8.8-4.4-21.7c0-20.3,11.8-35.5,26.5-35.5c12.5,0,18.5,9.4,18.5,20.6c0,12.5-8,31.3-12.1,48.7		c-3.4,14.6,7.3,26.4,21.7,26.4c26,0,43.5-33.4,43.5-72.9c0-30.1-20.3-52.6-57.1-52.6c-41.6,0-67.5,31-67.5,65.7		c0,12,3.5,20.4,9,26.9c2.5,3,2.9,4.2,2,7.6c-0.7,2.5-2.2,8.6-2.8,11c-0.9,3.5-3.7,4.7-6.9,3.4c-19.2-7.8-28.1-28.8-28.1-52.4		c0-39,32.9-85.7,98.1-85.7c52.4,0,86.9,37.9,86.9,78.6c0,53.8-29.9,94-74,94c-14.8,0-28.7-8-33.5-17.1c0,0-8,31.6-9.7,37.7		c-2.9,10.6-8.6,21.1-13.8,29.4c12.3,3.6,25.4,5.6,38.9,5.6c75.8,0,137.2-61.4,137.2-137.2C274.4,61.4,213,0,137.2,0z" />
+  </symbol>
+  <!-- Pinterest mask ver アイコン END -->
+
+  <!-- Twitter アイコン -->
+  <symbol id="twitter" viewBox="0 0 27 25">
+    <g>
+      <path d="M27,4.2c-1,0.4-2.1,0.7-3.2,0.9c1.1-0.7,2-1.8,2.4-3.1c-1.1,0.6-2.3,1.1-3.5,1.3c-1-1.1-2.5-1.8-4-1.8    		c-3.1,0-5.5,2.5-5.5,5.6c0,0.4,0,0.9,0.1,1.3C8.7,8.1,4.6,5.9,1.9,2.6C1.4,3.4,1.1,4.4,1.1,5.4c0,1.9,1,3.6,2.5,4.6  		c-0.9,0-1.8-0.3-2.5-0.7c0,0,0,0,0,0.1c0,2.7,1.9,4.9,4.4,5.4c-0.5,0.1-1,0.2-1.5,0.2c-0.4,0-0.7,0-1-0.1c0.7,2.2,2.8,3.8,5.2,3.9    		c-1.9,1.5-4.3,2.4-6.9,2.4c-0.4,0-0.9,0-1.3-0.1c2.5,1.6,5.4,2.5,8.5,2.5c10.2,0,15.8-8.5,15.8-15.8c0-0.2,0-0.5,0-0.7    		C25.3,6.3,26.3,5.3,27,4.2z" />
+    </g>
+  </symbol>
+  <!-- Twitter アイコン END -->
+
+  <!-- YouTube default ver アイコン -->
+  <symbol id="youtube" viewBox="0 0 176 124">
+    <path d="M172.3,19.4c-2-7.6-8-13.6-15.6-15.7C143,0,88,0,88,0S33,0,19.2,3.7c-7.6,2-13.5,8-15.6,15.7C0,33.2,0,62,0,62		s0,28.8,3.7,42.6c2,7.6,8,13.6,15.6,15.7C33,124,88,124,88,124s55,0,68.8-3.7c7.6-2,13.5-8,15.6-15.7C176,90.8,176,62,176,62		S176,33.2,172.3,19.4z M70,88.2V35.8L116,62L70,88.2z" />
+  </symbol>
+  <!-- YouTube default ver アイコン END -->
+
+  <!-- YouTube text ver アイコン -->
+  <symbol id="youtube_text" viewBox="0 0 380.9 85">
+    <g>
+      <g>
+        <path d="M118.9,13.3c-1.4-5.2-5.5-9.3-10.7-10.7C98.7,0,60.7,0,60.7,0s-38,0-47.5,2.5C8.1,3.9,3.9,8.1,2.5,13.3			C0,22.8,0,42.5,0,42.5s0,19.8,2.5,29.2C3.9,76.9,8,81,13.2,82.4C22.8,85,60.7,85,60.7,85s38,0,47.5-2.5		c5.2-1.4,9.3-5.5,10.7-10.7c2.5-9.5,2.5-29.2,2.5-29.2S121.5,22.8,118.9,13.3z M48.6,60.7V24.3l31.6,18.2L48.6,60.7z" />
+      </g>
+      <g>
+        <path d="M176.3,77.4c-2.4-1.6-4.1-4.1-5.1-7.6c-1-3.4-1.5-8-1.5-13.6v-7.7c0-5.7,0.6-10.3,1.7-13.8c1.2-3.5,3-6,5.4-7.6			c2.5-1.6,5.7-2.4,9.7-2.4c3.9,0,7.1,0.8,9.5,2.4s4.1,4.2,5.2,7.6c1.1,3.4,1.7,8,1.7,13.8v7.7c0,5.7-0.5,10.2-1.6,13.7			c-1.1,3.4-2.8,6-5.2,7.6s-5.7,2.4-9.8,2.4C182.1,79.8,178.7,79,176.3,77.4z M189.8,69c0.7-1.7,1-4.6,1-8.5V43.9			c0-3.8-0.3-6.6-1-8.4c-0.7-1.8-1.8-2.6-3.5-2.6c-1.6,0-2.8,0.9-3.4,2.6c-0.7,1.8-1,4.6-1,8.4v16.6c0,3.9,0.3,6.8,1,8.5			c0.6,1.7,1.8,2.6,3.5,2.6C188,71.6,189.1,70.8,189.8,69z" />
+        <path d="M360.9,56.3V59c0,3.4,0.1,6,0.3,7.7c0.2,1.7,0.6,3,1.3,3.7c0.6,0.8,1.6,1.2,3,1.2c1.8,0,3-0.7,3.7-2.1s1-3.7,1.1-7			l10.3,0.6c0.1,0.5,0.1,1.1,0.1,1.9c0,4.9-1.3,8.6-4,11s-6.5,3.6-11.4,3.6c-5.9,0-10-1.9-12.4-5.6s-3.6-9.4-3.6-17.2v-9.3			c0-8,1.2-13.8,3.7-17.5s6.7-5.5,12.6-5.5c4.1,0,7.3,0.8,9.5,2.3s3.7,3.9,4.6,7c0.9,3.2,1.3,7.6,1.3,13.2v9.1h-20.1V56.3z			 M362.4,33.9c-0.6,0.8-1,2-1.2,3.7s-0.3,4.3-0.3,7.8v3.8h8.8v-3.8c0-3.4-0.1-6-0.3-7.8c-0.2-1.8-0.7-3-1.3-3.7			c-0.6-0.7-1.6-1.1-2.8-1.1C363.9,32.8,363,33.1,362.4,33.9z" />
+        <path d="M147.1,55.3L133.5,6h11.9l4.8,22.3c1.2,5.5,2.1,10.2,2.7,14.1h0.3c0.4-2.8,1.3-7.4,2.7-14l5-22.4h11.9L159,55.3v23.6			h-11.8L147.1,55.3L147.1,55.3z" />
+        <path d="M241.6,25.7V79h-9.4l-1-6.5h-0.3c-2.5,4.9-6.4,7.4-11.5,7.4c-3.5,0-6.1-1.2-7.8-3.5s-2.5-5.9-2.5-10.9V25.7h12v39.1			c0,2.4,0.3,4.1,0.8,5.1s1.4,1.5,2.6,1.5c1,0,2-0.3,3-1c1-0.6,1.7-1.4,2.1-2.4V25.7H241.6z" />
+        <path d="M303.1,25.7V79h-9.4l-1-6.5h-0.3c-2.5,4.9-6.4,7.4-11.5,7.4c-3.5,0-6.1-1.2-7.8-3.5c-1.7-2.3-2.5-5.9-2.5-10.9V25.7h12			v39.1c0,2.4,0.3,4.1,0.8,5.1s1.4,1.5,2.6,1.5c1,0,2-0.3,3-1c1-0.6,1.7-1.4,2.1-2.4V25.7H303.1z" />
+        <path d="M274.2,15.7h-11.9v63.2h-11.7V15.7h-11.9V6h35.5V15.7z" />
+        <path d="M342.8,34.2c-0.7-3.4-1.9-5.8-3.5-7.3s-3.9-2.3-6.7-2.3c-2.2,0-4.3,0.6-6.2,1.9c-1.9,1.2-3.4,2.9-4.4,4.9h-0.1V3.3h-11.6			v75.6h9.9l1.2-5h0.3c0.9,1.8,2.3,3.2,4.2,4.3c1.9,1,3.9,1.6,6.2,1.6c4.1,0,7-1.9,8.9-5.6s2.9-9.6,2.9-17.5v-8.4			C343.8,42.2,343.5,37.5,342.8,34.2z M331.8,55.9c0,3.9-0.2,6.9-0.5,9.1s-0.9,3.8-1.6,4.7c-0.8,0.9-1.8,1.4-3,1.4			c-1,0-1.9-0.2-2.7-0.7c-0.8-0.5-1.5-1.2-2-2.1V38.1c0.4-1.4,1.1-2.6,2.1-3.6c1-0.9,2.1-1.4,3.2-1.4c1.2,0,2.2,0.5,2.8,1.4			c0.7,1,1.1,2.6,1.4,4.8c0.3,2.3,0.4,5.5,0.4,9.6L331.8,55.9L331.8,55.9z" />
+      </g>
+    </g>
+  </symbol>
+  <!-- YouTube text ver アイコン END -->
+
+</svg>  
+<header class="header js-header">
+  <div class="headerLogo js-headerLogo"><a href="/" class="headerLogo_link">
+    <div class="headerLogo-default">
+      <img class="c-content-inline-jp dn-portrait" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/logo_jp_small.png?timestamp=1796604094" alt="星野リゾート ネコマ マウンテン">
+      <img class="c-content-inline-jp dn-landscape" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/logo_jp_large.png?timestamp=1796604094" alt="星野リゾート ネコマ マウンテン">
+      <img class="c-content-inline-en dn-portrait" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/logo_en_small.png?timestamp=1796604094" alt="Hoshino Resorts NEKOMA MOUNTAIN">
+      <img class="c-content-inline-en dn-landscape" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/logo_en_large.png?timestamp=1796604094" alt="Hoshino Resorts NEKOMA MOUNTAIN">
+    </div>
+        <h1 class="headerLogo-large dn-portrait">
+      <img class="c-content-inline-jp headerLogo_large" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/logo_jp_large.png?timestamp=1796604094" alt="星野リゾート ネコマ マウンテン">
+      <img class="c-content-inline-en headerLogo_large" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/logo_en_large.png?timestamp=1796604094" alt="Hoshino Resorts NEKOMA MOUNTAIN">
+    </h1>
+  </a></div>
+  <!-- サイドバー -->
+  <div class="headerBar js-headerBar">
+          <ul class="headerBar_menu">
+                  <li class="headerBar_button is_visible_pc is_visible_sp"><a href="/liftguide/" class="headerBar_buttonLink" target="">
+            <div class="headerBar_buttonImg"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/08/sidebar_lift.png" alt="コース"/></div>
+            <p class="headerBar_buttonText">コース</p>
+          </a></li>
+                  <li class="headerBar_button is_visible_pc is_visible_sp"><a href="/access/" class="headerBar_buttonLink" target="">
+            <div class="headerBar_buttonImg"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194313/sidebar_access.png" alt="アクセス"/></div>
+            <p class="headerBar_buttonText">アクセス</p>
+          </a></li>
+                  <li class="headerBar_button is_visible_pc is_visible_sp"><a href="/price/" class="headerBar_buttonLink" target="">
+            <div class="headerBar_buttonImg"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194314/sidebar_ticket.png" alt="チケット"/></div>
+            <p class="headerBar_buttonText">チケット</p>
+          </a></li>
+                  <li class="headerBar_button is_visible_pc is_visible_sp"><a href="/recruit/" class="headerBar_buttonLink" target="">
+            <div class="headerBar_buttonImg"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/09/saiyo_icon_90_90.png" alt="採用情報"/></div>
+            <p class="headerBar_buttonText">採用情報</p>
+          </a></li>
+              </ul>
+        <div class="headerMenu_button js-headerMenu_button">
+      <div class="headerMenu_buttonBar_wrapper">
+        <div class="headerMenu_buttonBar"><img class="dn-portrait" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/header_bar_pc.svg?timestamp=1796604094" alt=""><img class="dn-landscape" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/header_bar_sp.svg?timestamp=1796604094" alt=""></div>
+        <div class="headerMenu_buttonBar"><img class="dn-portrait" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/header_bar_pc.svg?timestamp=1796604094" alt=""><img class="dn-landscape" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/header_bar_sp.svg?timestamp=1796604094" alt=""></div>
+        <div class="headerMenu_buttonBar"><img class="dn-portrait" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/header_bar_pc.svg?timestamp=1796604094" alt=""><img class="dn-landscape" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/header_bar_sp.svg?timestamp=1796604094" alt=""></div>
+      </div>
+      <p class="headerMenu_buttonText"><span>メニュー</span><span>閉じる</span></p>
+    </div>
+  </div>
+  <!-- /サイドバー -->
+
+  <!-- ハンバーガーメニュー -->
+  <div class="headerMenu"><div class="headerMenu_inner">
+    <!-- ナビゲーション -->
+          <ul class="c-menuNav">
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">コース＆リフト</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/feature/26-27season/" class="c-menuSub_nodeLink" target="">
+                      26-27シーズンTOPICS                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/welcome/" class="c-menuSub_nodeLink" target="">
+                      ネコマ マウンテンへようこそ                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/liftguide/" class="c-menuSub_nodeLink" target="">
+                      コース＆リフト                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/snowpark/" class="c-menuSub_nodeLink" target="">
+                      スノーパーク                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/program/" class="c-menuSub_nodeLink" target="">
+                      特別エリア・雪遊び                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/treerun/" class="c-menuSub_nodeLink" target="">
+                      ツリーラン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/safety/" class="c-menuSub_nodeLink" target="_blank">
+                      スキー場を安全にご利用いただくために                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/nightski/" class="c-menuSub_nodeLink" target="">
+                      ナイター営業                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">チケット</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/price/" class="c-menuSub_nodeLink" target="">
+                      リフト券                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/seasonpass2627/" class="c-menuSub_nodeLink" target="">
+                      シーズン券                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/seasonpassbenefit-26-27/" class="c-menuSub_nodeLink" target="">
+                      シーズン券特典（2026-27）                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://hoshinoresorts.com/jp/sp/seasonpass-yutai/" class="c-menuSub_nodeLink" target="_blank">
+                      シーズン券の宿泊優待特典                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/ikon-pass/" class="c-menuSub_nodeLink" target="">
+                      IKON PASS                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/cashless/" class="c-menuSub_nodeLink" target="">
+                      各施設の決済について                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">レッスン</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/academy/" class="c-menuSub_nodeLink" target="">
+                      アカデミー                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/special-program/" class="c-menuSub_nodeLink" target="">
+                      特別レッスン                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">施設情報</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/facility/" class="c-menuSub_nodeLink" target="">
+                      施設ガイド                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/rental/" class="c-menuSub_nodeLink" target="">
+                      レンタル                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/shop/" class="c-menuSub_nodeLink" target="">
+                      ショップ                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/shop/#trc" class="c-menuSub_nodeLink" target="">
+                      BURTON TEST RIDE CENTER                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/shop/#shop_vectorglide" class="c-menuSub_nodeLink" target="">
+                      VECTOR GLIDE DEMO CENTER                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/food/" class="c-menuSub_nodeLink" target="">
+                      レストラン・カフェ                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">アクセス・周辺情報</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/access/" class="c-menuSub_nodeLink" target="">
+                      アクセス                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://japan-crc.com/hoshino_campingcar/" class="c-menuSub_nodeLink" target="_blank">
+                      キャンピングカーレンタルプラン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/mycarstay/" class="c-menuSub_nodeLink" target="">
+                      マイカー車中泊プラン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/accomondation/" class="c-menuSub_nodeLink" target="">
+                      周辺の宿泊施設                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/restaurant/" class="c-menuSub_nodeLink" target="">
+                      周辺のお食事                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/hotspring/" class="c-menuSub_nodeLink" target="">
+                      周辺の温泉                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">その他</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/event/" class="c-menuSub_nodeLink" target="">
+                      イベント                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/" class="c-menuSub_nodeLink" target="">
+                      特集                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://discoveraizu.jp/" class="c-menuSub_nodeLink" target="_blank">
+                      DISCOVER AIZU                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://hoshinoresorts.com/ja/hotels/nekoma/sp/tohokudeeptrail/" class="c-menuSub_nodeLink" target="_blank">
+                      蔵王×会津磐梯                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/hiroto-ogiwara/" class="c-menuSub_nodeLink" target="">
+                      荻原大翔 × ネコマ  マウンテン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/recruit/" class="c-menuSub_nodeLink" target="">
+                      採用情報                    </a></li>
+                                  </ul>
+                          </li>
+          
+              </ul>
+        <!-- /ナビゲーション -->
+
+    <div class="headerMenu_row">
+      <!-- 関連サイト -->
+                    <div class="headerMenu_related js-accordion dn-landscape">
+          <p class="headerMenu_relatedTitle js-accordionHead">関連サイト</p>
+                      <ul class="headerMenu_relatedList js-accordionBody">
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/"
+                     data-en-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/"
+                     data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bunklodgenekoma/"
+                     data-zh-cn-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/"
+                     data-th-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/">
+                    BunkLodge NEKOMA by 星野リゾート                  </a>
+                </li>
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/hotels/bandai/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/ja/hotels/bandai/"
+                     data-en-url="https://hoshinoresorts.com/en/hotels/bandai/"
+                     data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bandai/"
+                     data-zh-cn-url="https://hoshinoresorts.com/zh_cn/hotels/bandai/"
+                     data-th-url="https://hoshinoresorts.com/en/hotels/bandai/">
+                    磐梯山温泉ホテル by 星野リゾート                  </a>
+                </li>
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/sp/mellowwoodgolf/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/ja/sp/mellowwoodgolf/"
+                     data-en-url=""
+                     data-zh-tw-url=""
+                     data-zh-cn-url=""
+                     data-th-url="">
+                    星野リゾート メローウッドゴルフクラブ                  </a>
+                </li>
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/jp/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/jp/"
+                     data-en-url="https://hoshinoresorts.com/en/"
+                     data-zh-tw-url="https://hoshinoresorts.com/ch/"
+                     data-zh-cn-url="https://hoshinoresorts.com/zh/"
+                     data-th-url="https://hoshinoresorts.com/en/">
+                    星野リゾート                  </a>
+                </li>
+                          </ul>
+                  </div>
+            <!-- /関連サイト -->
+
+      <!-- 役立つ情報 -->
+                    <div class="c-usefulInfo headerMenu_usefulInfo">
+          <p class="c-usefulInfo_title headerMenu_usefulInfo_title">Find us on</p>
+                      <ul class="c-usefulInfo_list">
+                              <li class="c-usefulInfo_listNode">
+                  <a href="https://www.instagram.com/nekoma.mountain/" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                    data-jp-url="https://www.instagram.com/nekoma.mountain/"
+                    data-en-url="https://www.instagram.com/nekoma.mountain.en"
+                    data-zh-tw-url="https://www.instagram.com/nekoma.mountain.en"
+                    data-zh-cn-url="https://www.instagram.com/nekoma.mountain.en"
+                    data-th-url="">
+                    <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194315/sns_insta.png" alt="" loading="lazy"></div>
+                  </a>
+                </li>
+                              <li class="c-usefulInfo_listNode">
+                  <a href="https://twitter.com/nekoma_mountain" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                    data-jp-url="https://twitter.com/nekoma_mountain"
+                    data-en-url=""
+                    data-zh-tw-url=""
+                    data-zh-cn-url=""
+                    data-th-url="">
+                    <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/08/x-logo.png" alt="" loading="lazy"></div>
+                  </a>
+                </li>
+                              <li class="c-usefulInfo_listNode">
+                  <a href="https://www.facebook.com/nekoma.mountain/" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                    data-jp-url="https://www.facebook.com/nekoma.mountain/"
+                    data-en-url=""
+                    data-zh-tw-url=""
+                    data-zh-cn-url=""
+                    data-th-url="">
+                    <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194314/sns_fb.png" alt="" loading="lazy"></div>
+                  </a>
+                </li>
+                              <li class="c-usefulInfo_listNode">
+                  <a href="https://www.youtube.com/@nekoma.mountain" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                    data-jp-url="https://www.youtube.com/@nekoma.mountain"
+                    data-en-url=""
+                    data-zh-tw-url=""
+                    data-zh-cn-url=""
+                    data-th-url="">
+                    <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2024/03/youtube.jpg" alt="" loading="lazy"></div>
+                  </a>
+                </li>
+                          </ul>
+                  </div>
+            <!-- /役立つ情報 -->
+
+      <!-- ボタンリンク -->
+                    <ul class="headerMenu_buttonlist">
+                      <li class="c-button"><a class="c-buttonLink js-button-link" 
+                 href="https://hoshinoresorts.com/ja/hotels/bandai/" 
+                 target="_blank"
+                 data-jp-url="https://hoshinoresorts.com/ja/hotels/bandai/"
+                 data-en-url="https://hoshinoresorts.com/en/hotels/bandai/ "
+                 data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bandai/"
+                 data-zh-cn-url="https://hoshinoresorts.com/zh_cn/hotels/bandai/"
+                 data-th-url="https://hoshinoresorts.com/en/hotels/bandai/ ">
+                <p class="c-buttonText">磐梯山温泉ホテル</p>
+                <div class="c-buttonSvg"></div>
+              </a></li>
+                      <li class="c-button"><a class="c-buttonLink js-button-link" 
+                 href="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/" 
+                 target="_blank"
+                 data-jp-url="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/"
+                 data-en-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/ "
+                 data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bunklodgenekoma/ "
+                 data-zh-cn-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/ "
+                 data-th-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/ ">
+                <p class="c-buttonText">BunkLodge NEKOMA</p>
+                <div class="c-buttonSvg"></div>
+              </a></li>
+                  </ul>
+            <!-- /ボタンリンク -->
+    </div>
+
+    <div class="headerMenu_row">
+      <!-- 関連サイト -->
+                    <div class="headerMenu_related js-accordion dn-portrait">
+          <p class="headerMenu_relatedTitle js-accordionHead">関連サイト</p>
+                      <ul class="headerMenu_relatedList js-accordionBody">
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/"
+                     data-en-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/"
+                     data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bunklodgenekoma/"
+                     data-zh-cn-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/"
+                     data-th-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/">
+                    BunkLodge NEKOMA by 星野リゾート                    <svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/hotels/bandai/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/ja/hotels/bandai/"
+                     data-en-url="https://hoshinoresorts.com/en/hotels/bandai/"
+                     data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bandai/"
+                     data-zh-cn-url="https://hoshinoresorts.com/zh_cn/hotels/bandai/"
+                     data-th-url="https://hoshinoresorts.com/en/hotels/bandai/">
+                    磐梯山温泉ホテル by 星野リゾート                    <svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/sp/mellowwoodgolf/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/ja/sp/mellowwoodgolf/"
+                     data-en-url=""
+                     data-zh-tw-url=""
+                     data-zh-cn-url=""
+                     data-th-url="">
+                    星野リゾート メローウッドゴルフクラブ                    <svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                              <li class="headerMenu_relatedList_node">
+                  <a href="https://hoshinoresorts.com/jp/"
+                     class="headerMenu_relatedList_nodeLink js-related-site-link"
+                     target="_blank"
+                     data-jp-url="https://hoshinoresorts.com/jp/"
+                     data-en-url="https://hoshinoresorts.com/en/"
+                     data-zh-tw-url="https://hoshinoresorts.com/ch/"
+                     data-zh-cn-url="https://hoshinoresorts.com/zh/"
+                     data-th-url="https://hoshinoresorts.com/en/">
+                    星野リゾート                    <svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                          </ul>
+                  </div>
+            <!-- /関連サイト -->
+
+      <!-- その他リンク PC -->
+              <ul class="headerMenu_otherlist">
+                      <li class="headerMenu_otherlist_node"><a href="/recruit/" class="headerMenu_otherlist_nodeLink" target="">採用情報<svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg></a></li>
+                      <li class="headerMenu_otherlist_node"><a href="/qa/" class="headerMenu_otherlist_nodeLink" target="">よくある質問<svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg></a></li>
+                      <li class="headerMenu_otherlist_node"><a href="/contact/" class="headerMenu_otherlist_nodeLink" target="">お問い合わせ<svg class="headerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg></a></li>
+                  </ul>
+            <!-- その他リンク PC -->
+    </div>
+
+  </div></div>
+  <!-- /ハンバーガーメニュー -->
+</header>
+
+
+<!-- 追従ボタン -->
+                                        <div class="fixedMenu js-fixedMenu">
+      <div class="fixedBtn js-fixedBtn">
+        <p class="fixedBtn_text">
+          <svg class="fixedBtn_textSvg dn-landscape"><use xlink:href="#cart"></svg>
+          <span class="c-content-inline-jp">予約・購入<span class="dn-portrait">は</span><br><span class="dn-portrait">こちら</span></span>
+          <span class="c-content-inline-en notranslate">BOOK/BUY<br>NOW</span>
+        </p>
+        <div class="fixedBtn_close"></div>
+      </div>
+      <ul class="fixedMenu_list">
+                              <li class="fixedMenu_node"><a href="https://www.nekoma.co.jp/price/" class="fixedMenu_nodeLink" target="">
+              <div class="fixedMenu_nodeImg"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194313/fixed_button_lift_new.png" alt="チケット"></div>
+              <p class="fixedMenu_nodeText">チケット</p>
+            </a></li>
+                                                          <li class="fixedMenu_node"><a href="accomondation/" class="fixedMenu_nodeLink" target="">
+              <div class="fixedMenu_nodeImg"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194312/fixed_button_hotel.png" alt="ホテル"></div>
+              <p class="fixedMenu_nodeText">ホテル</p>
+            </a></li>
+                                                            </ul>
+    </div>
+  <!-- 追従ボタン end -->
+<div class="langSelect js-accordion js-accordionActive js-gtranslateBox">
+  <div class="langSelect_head js-accordionHead">Language</div>
+  <div class="langSelect_opts js-langSelect_opts js-accordionBody">
+    </div>
+</div>
+      <div class="popup_container">
+            <div class="popup js-popup"
+      data-update="2026-11-27-11-32-22"
+      data-allowed-langs="en">
+      <div class="popupBox">
+        <div class="popupClose js-popupClose notranslate"></div>
+                  <a href="/englp/"
+            target="_self"
+            >
+                                <div class="popupImage notranslate"><img src="https://www.nekoma.co.jp/wp-content/uploads/2026/01/popup-1.jpg" alt=""></div>
+                                <div class="popupText">
+              <p class="popupText_inner">First Visit Guide</p>
+            </div>
+                              </a>
+              </div>
+    </div>
+  </div>
+  
+  <div class="wrapper"><!-- .wrapeer -->
+    <main class="main"><!-- .contents -->
+
+<div class="content"><!-- content -->
+<!-- MV -->
+<section class="sectionMv">
+      <div class="mvSlide js-mvSlider">
+          <div class="mvSlide_node">
+                <div class="mvSlide_banner">
+                      <p class="mvSlide_banner_text">
+                              <span class="c-content-inline-jp"><span class="mvSlide_banner_textNode">初滑りにも！早割リフト券販売中！</span><br></span>
+                <span class="c-content-inline-en"><span class="mvSlide_banner_textNode">Early Bird Tickets</span><br><span class="mvSlide_banner_textNode">On Sale Now!</span><br></span>
+                          </p>
+                                <div class="c-button mvSlide_banner_button"><a class="c-buttonLink" href="/liftguide/" target="">
+              <p class="c-buttonText">運行コースはこちら</p>
+              <div class="c-buttonSvg"></div>
+            </a></div>
+                  </div>
+        <div class="mvSlide_content">
+                      <video class="js-mvVideo dn-portrait" src="https://www.nekoma.co.jp/wp-content/uploads/2026/07/NEKOMA_PC.mp4" type="video/mp4" muted playsinline loop poster="https://www.nekoma.co.jp/wp-content/uploads/2026/11/d1fcdfdb3ea9ee416e45126f94a12a42.png"></video>
+                                <video class="js-mvVideo dn-landscape" src="https://www.nekoma.co.jp/wp-content/uploads/2026/07/NEKOMA_FIX.mp4" type="video/mp4" muted playsinline loop poster="https://www.nekoma.co.jp/wp-content/uploads/2026/07/7b88df2886910c1a28b97fa5529cfa0e.jpg"></video>
+                  </div>
+      </div>
+      </div>
+  <!-- mvSlide -->
+        <!-- お知らせ -->
+    <div class="mvNews js-mvNews">
+      <div class="mvNews_inner">
+        <p class="mvNews_date js-mvNews_toggle">2026.12.6</p>
+        <p class="mvNews_head js-mvNews_toggle">時給1,600円の職種あり！冬季スタッフ募集中</p>
+        <p class="mvNews_link js-mvNews_toggle">
+          もっと見る          <svg class="mvNews_linkSvg">
+            <use xlink:href="#double_arrow"></use>
+          </svg>
+        </p>
+        <div class="mvNews_contentBg js-mvNews_toggle"></div>
+        <div class="mvNews_content">
+          <div class="mvNews_contentClose js-mvNews_toggle"></div>
+          <div class="mvNews_contentInner">
+            【採用情報】<br />
+今シーズン、一緒にネコマ マウンテンを盛り上げていただけるスタッフを大募集中！<br />
+リフト・パトロール・ディガーは時給1,600円～！！<br />
+<font color="#0054A6"><a href="/recruit/">採用情報はこちら</a></font>          </div>
+        </div>
+      </div>
+    </div>
+    <!-- お知らせ END -->
+  </section>
+<!-- MV end -->
+
+<!-- パネル -->
+<section class="sectionWeather">
+  <div class="weatherInner">
+    <div class="weatherHeader">
+      <p class="weatherHeader_date">2026/12/10(木)</p>
+      <p class="weatherHeader_update"><span>最終更新：12/09 17:13</span></p>
+    </div>
+    <div class="weatherContent">
+      <div class="weatherArea">
+
+                  <div class="weatherArea_node is_close">
+            <p class="weatherArea_title">
+              <span class="c-content-inline-jp">南エリア（旧アルツ磐梯）</span>
+              <span class="c-content-inline-en notranslate">South Area</span>
+              <span class="weatherArea_status">CLOSE</span>
+            </p>
+                        <p class="weatherArea_status_sub">
+              南エリアでシーズン券引換を行っています。(10時～14時)            </p>
+                                    </div><!-- weatherArea_node -->
+                  <div class="weatherArea_node ">
+            <p class="weatherArea_title">
+              <span class="c-content-inline-jp">北エリア（旧猫魔）</span>
+              <span class="c-content-inline-en notranslate">North Area</span>
+              <span class="weatherArea_status">OPEN</span>
+            </p>
+                                                    <div class="weatherArea_nodeContent">
+                <div class="weatherArea_forecast">
+                  <div class="weatherArea_forecastMain">
+                                          <div class="weatherArea_forecastIcon follow-sometime">
+                        <div class="weatherIcon weatherIcon-1 follow-sometime"><img src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/top/panel_cloud.svg?timestamp=1796604094" alt="くもり"></div>
+                                                  <div class="weatherIcon weatherIcon-2"><img src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/top/panel_snow.svg?timestamp=1796604094" alt="雪"></div>
+                                              </div>
+                                        <div class="weatherArea_forecastText">
+                                              <p class="weatherArea_forecastText_weather">
+                                                      くもりのち時々雪                                                  </p>
+                                            <p class="weatherArea_forecastText_degree">1℃/4℃</p>
+                    </div>
+                  </div>
+                                    <p class="weatherArea_forecastSnow">
+                    濡雪 / 軟雪                  </p>
+                </div>
+                <div class="weatherArea_repeater">
+                                      <dl class="weatherArea_repeaterNode">
+                      <dt class="weatherArea_repeaterTitle">積雪（山頂）</dt>
+                      <dd class="weatherArea_repeaterData"></dd>
+                    </dl>
+                                      <dl class="weatherArea_repeaterNode">
+                      <dt class="weatherArea_repeaterTitle">積雪（山麓）</dt>
+                      <dd class="weatherArea_repeaterData">25cm</dd>
+                    </dl>
+                                  </div>
+              </div><!-- weatherArea_nodeContent -->
+                      </div><!-- weatherArea_node -->
+                          <div class="weatherArea_link"><a href="https://weathernews.jp/ski/spot/33632/" class="weatherArea_linkInner c-textlink" target="_blank">今後の天気予報を見る</a></div>
+              </div><!-- weatherArea -->
+      <div class="weatherLift">
+        <div class="weatherLift_inner">
+          <p class="weatherLift_title">リフト運行時間</p>
+          <dl class="weatherLift_status">
+            <dt class="weatherLift_statusText"></dt>
+            <dt class="weatherLift_statusHour">8:30～15:30</dt>
+          </dl>
+          <p class="weatherLift_lead"></p>
+          <ul class="weatherLift_infoWrapper">
+            <li class="weatherLift_info">
+              <div class="weatherLift_infoIcon"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/10/6a5a2d7163292ee42e794ae76c8194e8.png" alt=""></div>
+              <p class="weatherLift_infoText">リフト</p>
+              <p class="weatherLift_infoNumber notranslate" >2</p>
+            </li>
+            <li class="weatherLift_info">
+              <div class="weatherLift_infoIcon"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/10/60aec0829d30f65cb273acd8d757f3f4.png" alt=""></div>
+              <p class="weatherLift_infoText">コース</p>
+              <p class="weatherLift_infoNumber notranslate">4</p>
+            </li>
+            <li class="weatherLift_info">
+              <div class="weatherLift_infoIcon"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/10/4b256ce0b3e78a6fd67dabee7a32a5e5.png" alt=""></div>
+              <p class="weatherLift_infoText">パークアイテム</p>
+              <p class="weatherLift_infoNumber notranslate">2</p>
+            </li>
+          </ul>
+        </div><!-- weatherLift_inner -->
+                  <div class="weatherLift_link"><a href="/liftguide/" class="weatherLift_linkInner c-textlink" target="">ゲレンデ詳細情報</a></div>
+              </div><!-- weatherLift -->
+    </div><!-- weatherContent -->
+  </div>
+</section>
+<!-- パネル end -->
+
+<!-- マップ -->
+<section class="sectionMap">
+  <p class="mapSubtitle c-title_bar">マウンテンマップ</p>
+  <h2 class="mapTitle notranslate">MOUNTAIN MAP</h2>
+  <div class="mapImage">
+    <div class="mapImage_inner js-scrollBox"><div class="mapImage_innerScroll js-scrollContent">
+      <img class="c-content-inline-jp" src="https://www.nekoma.co.jp/wp-content/uploads/2026/09/jp_mountain_map_v4.jpg" alt="">
+      <img class="c-content-inline-en" src="https://www.nekoma.co.jp/wp-content/uploads/2026/09/en_mountain_map_v4.jpg" alt="">
+    </div></div>
+    <div class="mapImage_guide js-mapImage_guide dn-landscape"><div class="mapImage_guide_inner">
+      <div class="mapImage_guide_image"><img src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/top/scroll_guide.svg?timestamp=1796604094" alt="スクロール"></div>
+      <p class="mapImage_guide_text">左右にスクロールしてご覧いただけます</p>
+    </div></div>
+    <div class="mapScrollbar">
+      <div class="mapScrollbar_inner"><div class="mapScrollbar_thumb js-scrollBar_thumb"></div></div>
+    </div>
+  </div>
+  <div class="mapInner">
+
+    <!-- ボタンリンク -->
+          <ul class="mapLink">
+                  <li class="c-button mapLink_node"><a class="c-buttonLink" href="/feature/welcome/" target="">
+            <p class="c-buttonText">ネコマ マウンテンについて</p>
+            <div class="c-buttonSvg"></div>
+          </a></li>
+                  <li class="c-button mapLink_node"><a class="c-buttonLink" href="/liftguide/" target="">
+            <p class="c-buttonText">リフト＆コースガイド</p>
+            <div class="c-buttonSvg"></div>
+          </a></li>
+              </ul>
+        <!-- ボタンリンク END -->
+
+    <!-- 毎日のコメント -->
+    <div class="c-mapTextbox">
+  <div class="c-mapTextbox_inner c-textScroll" data-simplebar data-simplebar-auto-hide="false"><i><b>＜北エリア営業中！＞</b></i><br />
+リフト2本4コースで営業します<br />
+雪が薄く、規制箇所もありますので気を付けて滑走してください。<br />
+<br />
+【営業予定】<br />
+リフト：デビルキャットチェア・フォレストキャットチェア<br />
+コース：デビル1・2・3、フォレスト３<br />
+パーク：ジブ　2アイテム　（10:00～15:00）<br />
+リゾートセンター：8:00〜<br />
+<br />
+<i><b>＜南エリアオープン延期のお知らせ＞</b></i><br />
+12/12(土)に予定しておりました南エリアのオープンですが、積雪不足および今後の予報を踏まえ、12/18(金)までクローズとさせていただきます。楽しみにお待ちいただいた皆様、大変申し訳ございません。 12/19(土)以降のオープンについては、状況を見ながら随時ご案内いたします。</div>
+</div>
+    <!-- 毎日のコメント END -->
+  </div><!-- mapInner -->
+
+      <p class="mapCatch">南北に広がる広大なフィールドで、<br class="dn-landscape">豊富な遊びのバリエーションをとことん楽しむ。</p>
+  
+      <div class="mapBriefinfo">
+              <dl class="mapBriefinfo_node">
+          <dt class="mapBriefinfo_nodeTitle">リフト数</dt>
+          <dd class="mapBriefinfo_nodeData notranslate">13</dd>
+        </dl>
+              <dl class="mapBriefinfo_node">
+          <dt class="mapBriefinfo_nodeTitle">コース数</dt>
+          <dd class="mapBriefinfo_nodeData notranslate">33</dd>
+        </dl>
+              <dl class="mapBriefinfo_node">
+          <dt class="mapBriefinfo_nodeTitle">ゲレンデ面積</dt>
+          <dd class="mapBriefinfo_nodeData notranslate">189ha</dd>
+        </dl>
+          </div>
+  
+</section><!-- sectionMap -->
+<!-- /マップ -->
+
+  <!-- こちらはお探しですか？ -->
+    <div class="c-commonBanner c-bg_texture c-bg_mask-top  c-bg_mask-bottom"><div class="c-commonBanner_inner">
+    <p class="c-commonBanner_title c-sectionTitle-3"><span class="c-commonBanner_titleInner c-sectionTitle-3_inner">こちらをお探しですか？</span></p>
+              <div class="c-commonBanner_arrowWrapper c-sliderArrow_wrapper">
+          <div class="c-sliderArrow c-sliderArrow-left js-commonBanner_arrow-left"><svg><use xlink:href="#arrow_large"></svg></div>
+          <div class="c-sliderArrow c-sliderArrow-right js-commonBanner_arrow-right"><svg><use xlink:href="#arrow_large"></svg></div>
+        </div>
+      
+      <div class="c-commonBanner_list is-slick js-commonBanenr js-bannerScrollBox">
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/feature/treerun/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2026/02/tree1.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">Tree Run</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/feature/welcome/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/08/top_foundpage_welcome.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">ABOUT US</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/rental/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/08/nekoma_lental_find.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">レンタル</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/snowpark/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/25120253/top_foundpage_park.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">スノーパーク</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/program/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/02/top_foundpage_activity.png" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">アクティビティ</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/family/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/01/top_foundpage_family.png" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">ファミリー</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/academy/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/25115910/top_foundpage_academy.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">スノーアカデミー</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/shop/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2024/02/top_foundpage_shop.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">SHOP</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/food/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/01/top_foundpage_restaurant.png" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">レストラン</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/seasonpass2627/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/10/seasonpass_find.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">シーズン券</p>
+            </a>
+          </div>
+                  <div class="c-commonBanner_listNode js-bannerScrollBox_node">
+            <a href="/recruit/" class="c-commonBanner_listNode_link" target="">
+              <div class="c-commonBanner_listNode_img"><div class="commonBanner_listNode_imgInner"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/09/top_foundpage_recruit.jpg" alt=""></div></div>
+              <p class="c-commonBanner_listNode_text">採用情報</p>
+            </a>
+          </div>
+              </div>
+
+      <div class="c-bannerScrollbar">
+        <div class="c-bannerScrollbar_inner"><div class="c-bannerScrollbar_thumb js-bannerScrollBar_thumb"></div></div>
+      </div>
+
+    
+  </div></div>
+  <div class="c-bannerSticker">
+    <img class="dn-portrait" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/sticker_1_pc.png?timestamp=1796604094" alt="FUN RIDE NEKOMA" loading="lazy">
+    <img class="dn-landscape" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/sticker_1_sp.png?timestamp=1796604094" alt="FUN RIDE NEKOMA" loading="lazy">
+  </div>
+  <!-- こちらはお探しですか？ END -->
+
+
+<!-- Instagram -->
+
+<div class="c-insta c-bg_texture c-bg_mask-top  c-bg_mask-bottom">
+  <div class="c-instaInner">
+          <!-- TOPページ -->
+      <p class="c-instaTitle c-sectionTitle-3"><span class="c-instaTitle_inner c-sectionTitle-3_inner">ハッシュタグをつけて投稿しよう！</span></p>
+      <div class="c-instaHead">
+        <div class="c-instaHash">
+          <p class="c-instaHash_text notranslate">#ネコママウンテン</p>
+          <p class="c-instaHash_text notranslate">#nekomamountain</p>
+        </div>
+        <div class="c-instaHead_link">
+          <a href="https://www.instagram.com/nekoma.mountain/" class="c-instaHead_linkInner" target="_blank">
+            スキー場アカウントはこちら
+            <svg class="c-instaHead_linkSvg"><use xlink:href="#double_arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+      <div class="c-instaSlider js-ticker" data-pause="true" data-ratio="1">
+        <div class="c-instaSlider_groupImg js-tickerInner">
+          <ul class="c-instaSlider_innerSlider js-tickerItem  js-instaOwnPosts">
+          </ul>
+        </div>
+      </div>
+      <div class="c-instaSlider js-ticker" data-pause="true" data-ratio="1">
+        <div class="c-instaSlider_groupImg js-tickerInner">
+          <ul class="c-instaSlider_innerSlider js-tickerItem">
+            <li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DWOk7bnCVhO/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/17881859877479285.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">福島遠征DAY1🏔️強風🌬️寒ー😨でもみんなで楽しく滑って金メダリスト🥇キラくんも見れたー♪幸せ😊軽く流してるだけで格が違うわー✨3連休の中日なのに人少なっ！
+#ネコママウンテン#福島#snowboard</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DVdldm4kikT/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18304613218104820/18258032215292153.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">子どもと一緒にスキー＆雪遊び❄️
+
+福島・磐梯山にある
+星野リゾート　ネコマ マウンテンへ⛷️
+
+国内最大級のビッグゲレンデで
+キッズスクールもあり、初めてのスキー・スノボでも安心。
+
+レンタル用品もサイズ豊富で
+ウェア・ブーツ・ボードまで揃うので
+手ぶらでも楽しめます。
+
+＼しかもBUTON／
+
+スキーだけじゃなくって
+無料で遊べる「赤べこ広場」もあり
+雪遊びデビューにもぴったり🐮
+
+赤べこそりや雪遊びgoodsも無料で借りられるよ
+
+滑ったあとは
+ゲレンデグルメも楽しみのひとつ。
+
+クレープやハンバーガーなど
+見た目も味も素敵💓なお店がありました🍔
+
+徒歩0分の位置にある
+磐梯山温泉ホテル での滞在でより快適に✨
+
+ホテルは次の投稿で☺︎
+
+PR
+📍ネコマ マウンテン
+nekoma.mountain 
+
+#ネコママウンテン #nekomaMountain #hoshinoresorts
+#福島子連れ旅 #子連れスキー</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DVXwxXDEYcb/" target="_blank"><video src="/wp-content/uploads/icp_post_image/18304613218104820/18043172258741198.mp4" autoplay muted playsinline loop loading="lazy"></video><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">comment ‘WIN’ for the link to the discover.aizu giveaway to win your own winter trip to Japan! 🤞🏼☃️🇯🇵⛷️♨️🍜 
+
+Yes, you could be living it up in Japan’s unique winter destination most people have never heard of but get in quick because entries close on the 10th of March! 
+
+We spent a week exploring the best experiences, eats and stays of this underrated snow paradise and to be honest, i’m already plotting my return because there is so much more to see in 📍Aizu, Fukushima 
+
+- Love, Dana 🍩 
+your unofficial unique travel expert and terrible skier 
+____
+discover.aizu nekoma.mountain.en hoshinoresorts.official #aizu #aizuski #nekomamountain #japanwinter #japansnow *presstrip</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DVLTU7aEtX5/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/18085565506952404.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">星野リゾート ネコママウンテン｜雪のウェディングフォト。
+
+nekoma.mountain ⛰️
+
+真っ白な雪景色の中で、
+視線を独占した赤の袴とゴールドの色打掛。
+
+雪の白 × 赤 × ゴールド。 
+遠くからでも一瞬で目を奪う、
+誰にも埋もれない存在感。
+
+ネコママウンテンの広大な雪景色の中で、
+完全に“主役”だったおふたり。
+
+最高に美しく、
+最高にかっこいい
+
+忘れられない1日を
+ありがとうございました！
+
+#ウェディングフォト
+#ネコママウンテン 
+#星野リゾートネコママウンテン 
+#和装前撮り
+#福島ウェディングフォト</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DVI36iojwne/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/18102591316891828.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">ネコマで遊び尽くした３日間🏂
+
+普段は地べた這いずり回ってるけど珍しく飛びまくりました🏂笑
+
+みんなでキッカートレインしたりパウダー（笑）ツリーランしたり、久々にスノーボードを満喫した気がする😁
+
+特に一緒に飛びながらキッカーの追い撮りをしてもらったのは初めてでめっちゃ緊張したけど嬉しかったです🤣笑
+🎥 takashi67nagayama さん、ありがとうございました🙇‍♂️
+
+あんな風にキッカーの追い撮りできるフィルマーになりたいな✨
+7,8mでビビり散らかしてるようじゃ道のりは長いけど…😮‍💨笑
+
+滑ってくれたみなさんありがとうございました🙌
+
+最近色んな人と色んな滑り方をするのが楽しい🏂
+スノボ熱が再燃しかけてるかも…🔥
+
+#スノボ
+#ネコママウンテン
+#グラトラーからの卒業…？
+#レジャーボーダー 
+#パウダーは何処へ…笑</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DVDtqZAk-1r/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/17858057139611260.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">90’s★RETRO SKI GIRLS TRIP⛷️❄️
+
+磐梯山温泉ホテル by 星野リゾートの人気プラン
+【90's★レトロスキー旅】で女子旅に行ってきた🫶！
+
+スキー場は、星野リゾート　ネコマ マウンテン⛰️🐈‍⬛
+実はまだ行ったことのないゲレンデだったから
+すごく楽しみにしてたんだ🥰
+nekoma.mountain 
+
+このプランでは、
+カラフルPOPな90’sスキーウェアがレンタルできるの！⛷️
+みんなでワイワイウェア選んで、
+ヘアターバンやサングラスなどの小物もお借りして
+いつもとちょっぴり違う装いで滑るのがこんなに楽しいなんて！♡♡
+なかなか全身90’sに慣れることないから、全身全力でカラフルで挑みました💪笑
+
+1日目はせっかくなので
+10年ぶり？くらいにスキーにも挑戦🎿
+滑ってる姿が90年代さながらすぎて最高😂
+
+スキー後のホテル時間も大充実✨
+今回は特別に会津モダンスイートでのステイで
+お部屋ではスナックパラダイスや
+プラン内に含まれているデジカメで撮った激エモ写真を現像して、交換日記を書いたりして大盛り上がり😂♡
+もちろん温泉にも入って最高にリフレッシュできたなぁ🧖‍♀️
+
+あと今回、なんと言ってもグルメも最高で！
+ホテル内のレストランkisse・kisseでのブュッフェや
+ゲレンデ内のThe Rider'sの本格バーガー
+yamacafeのクレープ、会津めぐロードでのお抹茶など
+ずっと美味しい楽しい、な旅でした🤤
+
+スキーやスノボしたい！
+けどいつもより特別な体験もしたい！
+そんな時にめっちゃおすすめしたい90’s★レトロスキー旅✨
+私もまた遊びに行きたい🥺
+ぜひチェックしてみて〜！
+
+📍宿泊ホテル: 磐梯山温泉ホテル by 星野リゾート
+🏔️スキー場: 星野リゾート　ネコマ マウンテン
+🎿プラン名: 90’s★レトロスキー旅
+～～～～～～～～～～～～～～～
+プランに含まれるもの
+・２段ベッドルーム専用プラン
+※この投稿の写真のお部屋とは仕様が異なります。
+・レトロウェアレンタル（レンタル代は無料）
+・スナックパラダイス（お菓子セット 1組1つ／人数分のドリンク）
+・カードゲーム
+・デジカメレンタル（1組1台）
+・写真のシール印刷（人数分＋交換日記用）
+・交換日記
+～～～～～～～～～～～～～～～
+
+#PR #星野リゾート #磐梯山温泉ホテル #ネコママウンテン#hoshinoresorts</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUpPbt3j4yJ/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/18328339882172151.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">・
+ネコママウンテンスキー場🏔️🐕に
+行ってきました。
+・
+🆕ドッグランが出来てました。
+広々としてて
+❄️雪の中を走れて
+テンション上がってました🐻🎉
+・
+・
+そして
+大好きなお姉ちゃん達に
+囲まれて
+🚌🏔️スキー場に着いてもずっと
+楽しかった💘ね
+・
+・
+ありがとうございました😊
+・
+#犬とスキー場 #雪遊び大好き犬 #ネコママウンテン #福島 #海も山も好き</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUomF25j9mQ/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/17843442309690598.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">スノーボード女子旅 in 磐梯山温泉ホテル by 星野リゾート👭✨
+
+2月頭に行われた女性限定のジブ大会Uninvitedに参加中、こちらのホテルに滞在させていただきました🌟
+
+おいしすぎるお食事に、広くて快適なお部屋、あたたかい温泉♨️ 
+そしてなによりスキーin スキーoutできる、ネコママウンテン併設という利便性が最高でした🥹
+
+いつもより寒くなかなかハードな3日間でしたが、思い切り楽しめたのは、ホテルで毎日エネルギーチャージできたから⚡️
+
+私は昨年に引き続き2回目の滞在ですが、本当に過ごしやすくて、落ち着いて仕事できるスペースもあって、改めてその素敵さと快適さ実感しました💞
+
+もうネコママウンテンに滑りに行く時はマスト！というくらいおすすめのホテルです🏃‍♂️‍➡️
+
+写真で魅力が少しでも伝わりますように✨
+
+#ネコママウンテン #pr
+#磐梯山温泉ホテル #星野リゾート #hoshinoresorts
+
+🧢 haewear haewear_jap sobue_industry_sportsdivision</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUiZYJykjdZ/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/17958567243049961.webp"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">February 2026.
+"FUKUSHIMA 7"
+
+雪バカライダー達への
+Fast & first な Entry をありがとう!!!!
+
+ホテル＆スキー場
+【磐梯山温泉ホテル by 星野リゾート】
+【星野リゾート　ネコマ マウンテン】
+nekoma.mountain
+
+宿泊者にはゲレンデ一番乗りからの!!!
+ファーストライド優待あり!!!!!!
+
+初体験の一番乗り^^
+ぱうぱう＆クリーンなバーンを独占優越感と共にスーパーView👀ライディング♪
+
+#星野リゾート　#磐梯山温泉ホテル　#ネコママウンテン　#hoshinoresorts #PR</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUez6VpiTP9/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18304613218104820/18180597811372657.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">2026/2.3
+#ネコママウンテン
+#nekomamountain
+#スノーボード
+#snowboard
+#親子</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUcwR2YiZ-D/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18304613218104820/18092442878318902.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">2026/2.3
+#ネコママウンテン
+#nekomamountain
+#スノーボード
+#snowboard
+#福島</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUZZ8WMESlW/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/18110406409583147.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">We pulled up to Hoshino Resorts Nekoma Mountain for the__uninvited JAPAN 🇯🇵🗣️ practice is happening right now and riders drop Saturday Feb 7th JST time! susiefloros asked jess.kimura to break down the event ⏭️ scroll through to watch and read 🔎
+
+“Honestly, I’m most excited to see the look on people’s faces when they realize how high the level is here. Brands, reps—you’re about to get smacked. Japanese riders are ready to be elevated, locally and on the international stage.”
+
+Stay tuned for more! And if you’re in Japan — community ride day happening on Sun Feb 8th! 
+
+YETI - YETI
+YETI JAPAN - YETI.JPN
+THE NORTH FACE - THENORTHFACE_SNOW
+THE NORTH FACE JAPAN - THENORTHFACEJP
+UNION BINDING CO - UNIONBINDINGCO
+CAPITA - CAPITASUPERCORP
+SUN BUM - SUNBUM
+NEKOMA MOUNTAIN RESORT - NEKOMA.MOUNTAIN #ネコママウンテン #nekomamountain #nekomamountainfest2026
+SLUSH MAGAZINE - SLUSHTHEMAGAZINE</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DUBzPIOE00m/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/18089594909103979.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">先週の福島trip
+天元台、猪苗代、ネコマ
+ネコママウンテンが滑りきれない広さで
+また行きたい😆
+
+#残骸パウ
+
+2026.1.21-23 #福島県
+#天元台 #猪苗代 #ネコママウンテン</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DTrOqJKkhXC/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18304613218104820/17987220149767816.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">Bunny hop ~~ 🐰🥕
+
+#nekomamountain
+#ovyothailand
+#japanmase
+#vightthailand</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DTUOPMQEY9_/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/18354817864162650"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">スキー日和。雪景色が素晴らしい👍
+
+#スキー
+#スキー場
+#ネコママウンテン
+#裏磐梯
+#雪景色</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DTILmVwk75t/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18000759439836207/17846211876664549.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">1月2日は天気サイコー☀️しかも冷えててサラサラスノー❄️霧氷チェアから徒歩でピーク1へアプローチ🦶ここも昔はリフトあったんだよなーって思い出しながら🚠景色とプライベートゲレンデ気分を満喫したよ🏂
+#snowboarding #スノーボード #ネコママウンテン #snowboard #nekomamountain</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li><li class="c-instaSlider_groupImg-item"><a class="c-instaSlider_link" href="https://www.instagram.com/p/DSDEoN2iZhm/" target="_blank"><img src="/wp-content/uploads/icp_post_image/18304613218104820/17898012966204052.jpg"  loading="lazy"></img><div class="c-instaSlider_hover"><p class="c-instaSlider_user"></p><p class="c-instaSlider_caption">✨🔥 女子スノーボード革命、ついに日本へ！ 🔥✨
+
+世界最高峰のストリートスタイルイベント「THE UNINVITED」が、2026年2月にネコマ マウンテンで日本初開催！
+ジェンダーギャップへの挑戦から生まれた、女性ライダー主役の“革命的”コンペティションが福島に上陸します。
+トップ選手から若手まで約50名が集結し、創造性あふれる特設コースで熱戦を展開。
+
+DMKコメント：
+女性シーンを押し上げてきた歴史的イベントの日本上陸は、国内ライダーにとっても新たな飛躍のチャンスです。
+
+👉 詳しくはプロフィールのリンク、または以下の記事をチェック！
+https://dmksnowboard.com/the-uninvited-makes-its-japanese-debut-at-nekomama-mountain/
+
+#DMKニュース #dmksnowboard #スノーボードニュース
+#THEUNINVITED #UninvitedJapanOpen #NekomaMountain #ジェスキムラ #ストリートスタイル #スノーボードイベント #福島スノーボード #女性ライダー #雪山好きな人と繋がりたい</p><div class="c-instaSlider_viewmore">VIEW MORE<svg class="c-instaSlider_viewmoreSvg"><use xlink:href="#double_arrow"></use></svg></div></div></a></li>          </ul>
+        </div>
+      </div>
+      <div class="c-button c-insta_button"><a class="c-buttonLink" href="https://www.instagram.com/explore/tags/ネコママウンテン/" target="_blank">
+        <p class="c-buttonText">もっと見る</p>
+        <div class="c-buttonSvg"></div>
+      </a></div>
+      </div>
+</div>
+<!-- /Instagram -->
+
+  <!-- 特集 -->
+      <section class="sectionFeature">
+      <div class="featureSticker featureSticker_1 dn-portrait"><img src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/feature_sticker_1.png?timestamp=1796604094" alt="FUN RIDE NEKOMA" loading="lazy"></div>
+      <div class="featureSticker featureSticker_2 dn-landscape"><img src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/feature_sticker_2.png?timestamp=1796604094" alt="FUN RIDE NEKOMA" loading="lazy"></div>
+      <div class="featureSticker featureSticker_3 dn-landscape"><img src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/images/common/feature_sticker_3.png?timestamp=1796604094" alt="FUN RIDE NEKOMA" loading="lazy"></div>
+      <div class="sectionFeature_inner">
+        <p class="mapSubtitle c-title_bar">スペシャルコンテンツ</p>
+        <h2 class="mapTitle">SPECIAL CONTENTS</h2>
+        <ul class="c-featureList">
+                                  <li class="c-featureList_node">
+              <a href="https://www.nekoma.co.jp/feature/bunklodge/"  data-jp-url="" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2026/11/9702b502b5ce7fd7e22ae9736bb34662.jpg" alt="雪を愛する人のための拠点　BunkLodge"></p>
+                <p class="c-featureList_title">雪を愛する人のための拠点　BunkLodge                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="https://www.nekoma.co.jp/feature/26-27season/"  data-jp-url="" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2026/08/6K3A8431-2.jpg" alt="26-27シーズンTOPICS"></p>
+                <p class="c-featureList_title">26-27シーズンTOPICS                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="https://www.nekoma.co.jp/feature/treerun/"  data-jp-url="" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/08/feature_mv_treerun_sp.jpg" alt="TREE RUN"></p>
+                <p class="c-featureList_title">TREE RUN                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="https://www.nekoma.co.jp/feature/family/"  data-jp-url="" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/08/feature_mv_family_sp.jpg" alt="家族で楽しむネコマ マウンテン"></p>
+                <p class="c-featureList_title">家族で楽しむネコマ マウンテン                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="https://www.nekoma.co.jp/feature/ikon-pass/"  data-jp-url="" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/10/feature_mv_ikon_sp.jpg" alt="We join IKON PASS"></p>
+                <p class="c-featureList_title">We join IKON PASS                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="https://hoshinoresorts.com/ja/hotels/nekoma/sp/tohokudeeptrail/"  data-jp-url="https://hoshinoresorts.com/ja/hotels/nekoma/sp/tohokudeeptrail/" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2026/07/TDT_key_pc.jpg" alt="会津磐梯×蔵王　TOHOKU DEEP TRAIL"></p>
+                <p class="c-featureList_title">会津磐梯×蔵王　TOHOKU DEEP TRAIL                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="https://www.nekoma.co.jp/feature/nightski/"  data-jp-url="" data-en-url="">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/11/a33827ca614226d1c4ef2d4fdc4904dc.png" alt="ナイター営業"></p>
+                <p class="c-featureList_title">ナイター営業                                  </p>
+              </a>
+            </li>
+                                  <li class="c-featureList_node">
+              <a href="/hiroto-ogiwara/"  data-jp-url="/hiroto-ogiwara/" data-en-url="/hiroto-ogiwara/">
+                <p class="c-featureList_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2025/10/ogp_hiroto.jpg" alt="荻原大翔 × ネコママウンテン"></p>
+                <p class="c-featureList_title">荻原大翔 × ネコママウンテン                                  </p>
+              </a>
+            </li>
+                  </ul>
+        <div class="c-button feature_button"><a class="c-buttonLink" href="https://www.nekoma.co.jp/feature/">
+          <p class="c-buttonText">もっと見る</p>
+          <div class="c-buttonSvg"></div>
+        </a></div>
+      </div>
+    </section>
+    <!-- /特集 -->
+
+</div> <!-- /content -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SkiResort",
+  "name": "星野リゾート ネコマ マウンテン | Hoshino Resorts NEKOMA Mountain",
+  "alternateName": "NEKOMA Mountain",
+  "description": "星野リゾート　ネコマ マウンテンの公式サイトです。アルツ磐梯と猫魔スキー場の2つのスキー場が連結し、猫魔ヶ岳の南北にまたがる広大なフィールド。冬は12月上旬～5月上旬までのロングシーズン営業予定。 [English: Hoshino Resorts NEKOMA MOUNTAIN is one of Japan's largest snow resorts with 33 courses, formed by the connection of Alts Bandai and Nekoma Ski Resort, spanning across both the north and south sides of Mt. Nekomagatake.]",
+  "url": "https://www.nekoma.co.jp/",
+  "image":"https://www.nekoma.co.jp/wp-content/uploads/2026/08/ce5e816646a3fe26688728b5313e7f47.png",
+  "potentialAction": [
+  {
+    "@type": "ViewAction",
+    "name": "English Site",
+    "target": "https://en.nekoma.co.jp/englp/"
+  },
+  {
+    "@type": "ViewAction",
+    "name": "繁體中文網頁",
+    "target": "https://zh-tw.nekoma.co.jp/"
+  },
+  {
+    "@type": "ViewAction",
+    "name": "简体中文网页",
+    "target": "https://zh-cn.nekoma.co.jp/"
+  },
+  {
+    "@type": "ViewAction",
+    "name": "ภาษาไทย",
+    "target": "https://th.nekoma.co.jp/"
+  }
+],
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "福島県 (Fukushima)",
+    "addressLocality": "耶麻郡磐梯町 (Bandai, Yama District)",
+    "streetAddress": "大字更科字清水平6838-68 (6838-68 aza Shimizudaira oaza Sarashina)",
+    "postalCode": "969-3396",
+    "addressCountry": "JP"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "37.5859",
+    "longitude": "140.0319"
+  },
+  "containsPlace": [
+    {
+      "@type": "Place",
+      "name": "北エリア - North Area (Formerly Nekoma Ski Resort)",
+      "geo": { "@type": "GeoCoordinates", "latitude": "37.6272", "longitude": "140.0363" }
+    },
+    {
+      "@type": "Place",
+      "name": "南エリア - South Area (Formerly Alts Bandai)",
+      "geo": { "@type": "GeoCoordinates", "latitude": "37.5859", "longitude": "140.0319" }
+    }
+  ]
+}
+</script>
+<!-- サイドバーのテンプレート ->
+
+      <!-- end .main --></main>
+    <!-- end .wrapeer --></div>
+
+  
+<div class="pagetop_wrapper">
+  <a href="#" id="js-pagetop" class="pagetop js-pointer anchorLink">
+    <svg class="pagetopArrow"><use xlink:href="#arrow_large"></svg>
+    <svg class="pagetopText dn-portrait"><use xlink:href="#page_top_pc"></svg>
+    <svg class="pagetopText dn-landscape"><use xlink:href="#page_top_sp"></svg>
+  </a>
+</div>
+<footer class="footer js-footer">
+    <div class="footerUpper"><div class="footerUpper_inner">
+    <!-- 役立つ情報 -->
+              <div class="c-usefulInfo">
+        <p class="c-usefulInfo_title">Find us on</p>
+                  <ul class="c-usefulInfo_list">
+                          <li class="c-usefulInfo_listNode">
+                <a href="https://www.instagram.com/nekoma.mountain/" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                data-jp-url="https://www.instagram.com/nekoma.mountain/"
+                data-en-url="https://www.instagram.com/nekoma.mountain.en"
+                data-zh-tw-url="https://www.instagram.com/nekoma.mountain.en"
+                data-zh-cn-url="https://www.instagram.com/nekoma.mountain.en"
+                data-th-url="">
+                <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194315/sns_insta.png" alt="" loading="lazy"></div>
+                </a>
+              </li>
+                          <li class="c-usefulInfo_listNode">
+                <a href="https://twitter.com/nekoma_mountain" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                data-jp-url="https://twitter.com/nekoma_mountain"
+                data-en-url=""
+                data-zh-tw-url=""
+                data-zh-cn-url=""
+                data-th-url="">
+                <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/08/x-logo.png" alt="" loading="lazy"></div>
+                </a>
+              </li>
+                          <li class="c-usefulInfo_listNode">
+                <a href="https://www.facebook.com/nekoma.mountain/" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                data-jp-url="https://www.facebook.com/nekoma.mountain/"
+                data-en-url=""
+                data-zh-tw-url=""
+                data-zh-cn-url=""
+                data-th-url="">
+                <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2023/07/20194314/sns_fb.png" alt="" loading="lazy"></div>
+                </a>
+              </li>
+                          <li class="c-usefulInfo_listNode">
+                <a href="https://www.youtube.com/@nekoma.mountain" class="c-usefulInfo_listLink js-useful-info-link" target="_blank"
+                data-jp-url="https://www.youtube.com/@nekoma.mountain"
+                data-en-url=""
+                data-zh-tw-url=""
+                data-zh-cn-url=""
+                data-th-url="">
+                <div class="c-usefulInfo_listNode_img"><img src="https://www.nekoma.co.jp/wp-content/uploads/2024/03/youtube.jpg" alt="" loading="lazy"></div>
+                </a>
+              </li>
+                      </ul>
+              </div>
+        <!-- /役立つ情報 -->
+  </div></div>
+    <div class="footerMain"><div class="footerMain_inner">
+    <!-- ナビゲーション -->
+          <ul class="c-menuNav">
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">コース＆リフト</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/feature/26-27season/" class="c-menuSub_nodeLink" target="">
+                      26-27シーズンTOPICS                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/welcome/" class="c-menuSub_nodeLink" target="">
+                      ネコマ マウンテンへようこそ                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/liftguide/" class="c-menuSub_nodeLink" target="">
+                      コース＆リフト                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/snowpark/" class="c-menuSub_nodeLink" target="">
+                      スノーパーク                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/program/" class="c-menuSub_nodeLink" target="">
+                      特別エリア・雪遊び                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/treerun/" class="c-menuSub_nodeLink" target="">
+                      ツリーラン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/safety/" class="c-menuSub_nodeLink" target="_blank">
+                      スキー場を安全にご利用いただくために                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/nightski/" class="c-menuSub_nodeLink" target="">
+                      ナイター営業                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">チケット</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/price/" class="c-menuSub_nodeLink" target="">
+                      リフト券                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/seasonpass2627/" class="c-menuSub_nodeLink" target="">
+                      シーズン券                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/seasonpassbenefit-26-27/" class="c-menuSub_nodeLink" target="">
+                      シーズン券特典（2026-27）                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://hoshinoresorts.com/jp/sp/seasonpass-yutai/" class="c-menuSub_nodeLink" target="_blank">
+                      シーズン券の宿泊優待特典                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/ikon-pass/" class="c-menuSub_nodeLink" target="">
+                      IKON PASS                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/cashless/" class="c-menuSub_nodeLink" target="">
+                      各施設の決済について                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">レッスン</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/academy/" class="c-menuSub_nodeLink" target="">
+                      アカデミー                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/special-program/" class="c-menuSub_nodeLink" target="">
+                      特別レッスン                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">施設情報</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/facility/" class="c-menuSub_nodeLink" target="">
+                      施設ガイド                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/rental/" class="c-menuSub_nodeLink" target="">
+                      レンタル                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/shop/" class="c-menuSub_nodeLink" target="">
+                      ショップ                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/shop/#trc" class="c-menuSub_nodeLink" target="">
+                      BURTON TEST RIDE CENTER                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/shop/#shop_vectorglide" class="c-menuSub_nodeLink" target="">
+                      VECTOR GLIDE DEMO CENTER                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/food/" class="c-menuSub_nodeLink" target="">
+                      レストラン・カフェ                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">アクセス・周辺情報</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/access/" class="c-menuSub_nodeLink" target="">
+                      アクセス                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://japan-crc.com/hoshino_campingcar/" class="c-menuSub_nodeLink" target="_blank">
+                      キャンピングカーレンタルプラン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/mycarstay/" class="c-menuSub_nodeLink" target="">
+                      マイカー車中泊プラン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/accomondation/" class="c-menuSub_nodeLink" target="">
+                      周辺の宿泊施設                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/restaurant/" class="c-menuSub_nodeLink" target="">
+                      周辺のお食事                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/hotspring/" class="c-menuSub_nodeLink" target="">
+                      周辺の温泉                    </a></li>
+                                  </ul>
+                          </li>
+          
+        
+          
+                      <!-- アコーディオン形式 -->
+            <li class="c-menuNav_node js-accordion">
+              <p class="c-menuNav_nodeTitle js-accordionHead">その他</p>
+                              <ul class="c-menuSub js-accordionBody">
+                                      <li class="c-menuSub_node"><a href="/event/" class="c-menuSub_nodeLink" target="">
+                      イベント                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/feature/" class="c-menuSub_nodeLink" target="">
+                      特集                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://discoveraizu.jp/" class="c-menuSub_nodeLink" target="_blank">
+                      DISCOVER AIZU                    </a></li>
+                                      <li class="c-menuSub_node"><a href="https://hoshinoresorts.com/ja/hotels/nekoma/sp/tohokudeeptrail/" class="c-menuSub_nodeLink" target="_blank">
+                      蔵王×会津磐梯                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/hiroto-ogiwara/" class="c-menuSub_nodeLink" target="">
+                      荻原大翔 × ネコマ  マウンテン                    </a></li>
+                                      <li class="c-menuSub_node"><a href="/recruit/" class="c-menuSub_nodeLink" target="">
+                      採用情報                    </a></li>
+                                  </ul>
+                          </li>
+          
+              </ul>
+        <!-- ナビゲーション -->
+
+    <div class="footerRow">
+      <!-- 関連サイト -->
+                      <div class="footer_related js-accordion">
+            <p class="footer_relatedTitle js-accordionHead">関連サイト</p>
+                          <ul class="footer_relatedList js-accordionBody">
+                                <li class="footer_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/" class="footer_relatedList_nodeLink js-related-site-link" target="_blank"
+                    data-jp-url="https://hoshinoresorts.com/ja/hotels/bunklodgenekoma/" data-en-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/" data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bunklodgenekoma/" data-zh-cn-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/" data-th-url="https://hoshinoresorts.com/en/hotels/bunklodgenekoma/">
+                    BunkLodge NEKOMA by 星野リゾート <svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                              <li class="footer_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/hotels/bandai/" class="footer_relatedList_nodeLink js-related-site-link" target="_blank"
+                    data-jp-url="https://hoshinoresorts.com/ja/hotels/bandai/" data-en-url="https://hoshinoresorts.com/en/hotels/bandai/" data-zh-tw-url="https://hoshinoresorts.com/zh_tw/hotels/bandai/" data-zh-cn-url="https://hoshinoresorts.com/zh_cn/hotels/bandai/" data-th-url="https://hoshinoresorts.com/en/hotels/bandai/">
+                    磐梯山温泉ホテル by 星野リゾート <svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                              <li class="footer_relatedList_node">
+                  <a href="https://hoshinoresorts.com/ja/sp/mellowwoodgolf/" class="footer_relatedList_nodeLink js-related-site-link" target="_blank"
+                    data-jp-url="https://hoshinoresorts.com/ja/sp/mellowwoodgolf/" data-en-url="" data-zh-tw-url="" data-zh-cn-url="" data-th-url="">
+                    星野リゾート メローウッドゴルフクラブ <svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                              <li class="footer_relatedList_node">
+                  <a href="https://hoshinoresorts.com/jp/" class="footer_relatedList_nodeLink js-related-site-link" target="_blank"
+                    data-jp-url="https://hoshinoresorts.com/jp/" data-en-url="https://hoshinoresorts.com/en/" data-zh-tw-url="https://hoshinoresorts.com/ch/" data-zh-cn-url="https://hoshinoresorts.com/zh/" data-th-url="https://hoshinoresorts.com/en/">
+                    星野リゾート <svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg>
+                  </a>
+                </li>
+                          </ul>
+                  </div>
+            <!-- /関連サイト -->
+
+              <ul class="footerOther">
+                      <li class="footerOther_node"><a href="/recruit/" class="footerOther_nodeLink" target="">採用情報<svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg></a></li>
+                      <li class="footerOther_node"><a href="/qa/" class="footerOther_nodeLink" target="">よくある質問<svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg></a></li>
+                      <li class="footerOther_node"><a href="/contact/" class="footerOther_nodeLink" target="">お問い合わせ<svg class="footerLink_svg dn-portrait"><use xlink:href="#single_arrow"></svg></a></li>
+                  </ul>
+          </div>
+
+    <div class="footerLogo dn-landscape"><a href="/" class="footerLogo_inner">
+      <div class="footerLogo_image"></div>
+      <div class="footerLogo_text notranslate">NEKOMA MOUNTAIN</div>
+    </a></div>
+    <div class="inaccuracies is_visible_pc"><p></p></div>
+      <div class="footerMain_bottom">
+            <ul class="footerMain_document">
+                              <li class="footerMain_documentNode"><a href="https://www.hoshinoresorts.com/privacy/" class="footerMain_documentNode_link" target="_blank">プライバシーポリシー</a></li>
+                                        <li class="footerMain_documentNode"><a href="https://www.nekoma.co.jp/wp-content/uploads/2026/05/1ed04bb26ef7a3b2cc5d3bcacaaff4f4.pdf" class="footerMain_documentNode_link" target="_blank">索道安全報告書（令和7年度版）</a></li>
+                                        <li class="footerMain_documentNode"><a href="https://www.nekoma.co.jp/wp-content/uploads/2023/07/nekomamountain_transportation-agreement.pdf" class="footerMain_documentNode_link" target="_blank">索道事業運送約款</a></li>
+                                        <li class="footerMain_documentNode"><a href="https://www.nekoma.co.jp/wp-content/uploads/2023/07/nekomamountain_agreement.pdf" class="footerMain_documentNode_link" target="_blank">ネコマ マウンテン利用約款</a></li>
+                        </ul>
+            <div class="inaccuracies is_visible_sp"><p></p></div>
+      <p class="footerMain_copy notranslate">© Hoshino Resorts Nekoma Mountain Snow Park & Resort. </p>
+    </div>
+
+  </div></div><!-- footerMain -->
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const host = window.location.hostname;
+    const subdomain = host.split('.')[0];
+
+    // 1. 翻訳注意文の制御
+    const targetDiv = document.querySelector('.inaccuracies');
+    if (targetDiv) {
+        const targetP = targetDiv.querySelector('p');
+        const translations = {
+            'en': 'This website is translated using Google Translate. Please note that some translations may not be completely accurate.',
+            'zh-tw': '本網站使用 Google 翻譯工具，部分內容可能會有翻譯不準確的情形，敬請見諒。',
+            'zh-cn': '本网站使用谷歌翻译工具，部分内容可能会有不准确之处，敬请谅解。',
+            'th': 'เว็บไซต์นี้ใช้ Google Translate ในการแปล ซึ่งอาจทำให้ข้อมูลบางส่วนไม่ถูกต้องทั้งหมด ต้องขออภัยในความไม่สะดวก',
+        };
+
+        if (translations[subdomain]) {
+            targetP.textContent = translations[subdomain];
+        } else {
+            targetDiv.style.display = 'none';
+        }
+    }
+
+    // 2. リンクの動的書き換え（関連サイト & 特集リスト）
+    // GTranslateの反映待ちとしてsetTimeoutを維持
+    setTimeout(function() {
+        const isTranslatedDomain = !['www', 'admin', 'staging'].some(term => host.includes(term));
+
+        if (isTranslatedDomain) {
+            // A. 関連サイトリンクの書き換え
+            const relatedLinks = document.querySelectorAll('.js-related-site-link');
+            relatedLinks.forEach(function(link) {
+                // data-{subdomain}-url 属性からURLを取得 (例: data-en-url)
+                const targetUrl = link.getAttribute('data-' + subdomain + '-url');
+                if (targetUrl && targetUrl.trim() !== '') {
+                    link.setAttribute('href', targetUrl);
+                }
+                link.classList.add('notranslate');
+            });
+            //  B. 役立つ情報リンクの書き換え
+        const usefulLinks = document.querySelectorAll('.js-useful-info-link');
+        usefulLinks.forEach(function(link) {
+            const targetUrl = link.getAttribute('data-' + subdomain + '-url');
+            if (targetUrl && targetUrl.trim() !== '') {
+                link.setAttribute('href', targetUrl);
+            }
+            link.classList.add('notranslate');
+        });
+        // ボタンリンクの書き換え
+            const buttonLinks = document.querySelectorAll('.js-button-link');
+            buttonLinks.forEach(function(link) {
+                const targetUrl = link.getAttribute('data-' + subdomain + '-url');
+                if (targetUrl && targetUrl.trim() !== '') {
+                    link.setAttribute('href', targetUrl);
+                }
+            });
+
+            // C. 特集リストなどの既存書き換えロジック
+            const featureLinks = document.querySelectorAll('.c-featureList_node a');
+            featureLinks.forEach(function(link) {
+                const enUrl = link.getAttribute('data-en-url');
+                const jpUrl = link.getAttribute('data-jp-url');
+                if (subdomain === 'en' && enUrl && enUrl.trim() !== '') {
+                    link.setAttribute('href', enUrl);
+                } else if (jpUrl && jpUrl.trim() !== '') {
+                    link.setAttribute('href', jpUrl);
+                }
+                link.classList.add('notranslate');
+            });
+        }
+    }, 2000);
+});
+</script>
+</footer>
+/  <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/bandaisan/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+        <span class="pp-hide-empty-menu-config" data-hide-parent-div="0" hidden></span>
+        <script id="lib_js-js" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/js/lib.js?timestamp=1796604094&#038;ver=7.1.5"></script>
+<script id="common_js-js" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/js/common.js?timestamp=1796604094&#038;ver=7.1.5"></script>
+<script id="template_js-js" src="https://www.nekoma.co.jp/wp-content/themes/bandaisan/assets/js/top.js?timestamp=1796604094&#038;ver=7.1.5"></script>
+<script id="presspermit-front-js" src="https://www.nekoma.co.jp/wp-content/plugins/press-permit-core/common/js/frontend.js?ver=5.0.3"></script>
+
+  <script>
+    if ( BANDAISAN && BANDAISAN.pageScript == undefined )
+      BANDAISAN.common.init();
+  </script>
+
+
+  <script>
+  if ( /lang=/.test(window.location.href) ) {
+    sessionStorage.setItem('gt_autoswitch', 1);
+
+    var regex = new RegExp("[?&]lang(=([^&#]*)|&|#|$)"),
+        results = regex.exec(window.location.href);
+
+    if ( results && results[2] ) {
+      var lang = decodeURIComponent(results[2].replace(/\+/g, " "));
+
+      document.cookie = "googtrans=/ja/"+ lang +";path=/";
+    }
+  }
+
+  if (!window.gt_translate_script) {
+    window.gt_translate_script = document.createElement('script');
+    gt_translate_script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit2';
+    document.body.appendChild(gt_translate_script);
+  }
+</script>  </body>
+</html>

@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html data-inn-i18n="de" data-inn-i18n-source="de" lang="de">
+<head>
+<meta charset="UTF-8"><script id="inn-cb-head">(function (h, w) {
+function set(on) { h.classList.toggle('inn-cb-layer', !!on); }
+function on(n, f) { w.addEventListener(n, f); }
+on('UC_UI_VIEW_CHANGED', function (e) { var v = e.detail && e.detail.view; set(v === 'FIRST_LAYER' || v === 'SECOND_LAYER'); });
+on('UC_UI_CMP_EVENT', function (e) { var t = e.detail && e.detail.type; if (t === 'CMP_SHOWN') set(1); else if (t === 'ACCEPT_ALL' || t === 'DENY_ALL' || t === 'SAVE') set(0); });
+on('UC_UI_INITIALIZED', function () { w.innCbUcInit = 1; });
+on('consent:view', function (e) { set(e.detail && e.detail.open); });
+on('inn-consent:view', function (e) { set(e.detail && e.detail.open); });   // veraltet (consent-bundle 1.x)
+on('CookiebotOnDialogDisplay', function () { set(1); });
+on('CookiebotOnAccept', function () { set(0); });
+on('CookiebotOnDecline', function () { set(0); });
+on('ccm19WidgetOpened', function () { set(1); });
+on('ccm19WidgetClosed', function () { set(0); });
+})(document.documentElement, window);</script><script data-consent-keep>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});</script><link rel="stylesheet" id="consent-css" href="/_consent/style?v=tnofpr"><script type="application/json" id="consent-config">{"v":"2b37d140c2","cookie":"cookie_consent","tage":365,"log":"/_consent/log","kategorien":["marketing","externe_medien"],"services":{"gtm":{"name":"Google Tag Manager","kat":"marketing","anbieter":"Google Ireland Limited","adresse":"Gordon House, Barrow Street, Dublin 4, Irland (Muttergesellschaft: Google LLC, USA)","zweck":"Verwaltung und Auslieferung von Mess- und Marketing-Skripten über einen Container. Der Tag Manager selbst setzt keine Cookies; welche weiteren Dienste geladen werden, richtet sich nach der Konfiguration des Containers.","cookies":"Der Tag Manager setzt selbst keine Cookies. Die über ihn geladenen Dienste können eigene Cookies setzen.","dauer":"abhängig von den über den Container geladenen Diensten","drittland":true,"grundlage":"Daten können an Google LLC in die USA übermittelt werden. Grundlage lt. Anbieter: EU-US Data Privacy Framework (Angemessenheitsbeschluss) bzw. Standardvertragsklauseln.","datenschutz":"https://policies.google.com/privacy","cm":true,"loeschen":[]},"lightwidget":{"name":"LightWidget (Instagram-Beiträge)","kat":"externe_medien","anbieter":"LightWidget, betrieben von Black Sail Division","adresse":"Mołczyn 17, Leszna Górna, 43-445 Dzięgielów, Polen","zweck":"Anzeige unserer Instagram-Beiträge auf der Startseite. Beim Laden werden Ihre IP-Adresse, Browser- und Geräteangaben, Datum, Uhrzeit und die aufrufende Seite an LightWidget übermittelt und dort zum Schutz vor Missbrauch protokolliert.","cookies":"LightWidget setzt im Widget nach eigenen Angaben keine Cookies.","dauer":"Protokolldaten laut Anbieter bis zu 30 Tage","drittland":false,"grundlage":"Anbieter mit Sitz in der EU (Polen), Hosting bei Hetzner Online; für einzelne Zusatzdienste nutzt der Anbieter Cloudflare und Amazon Web Services.","datenschutz":"https://lightwidget.com/privacy","cm":false,"loeschen":[]},"google_translate":{"name":"Google Übersetzer","kat":"externe_medien","anbieter":"Google Ireland Limited","adresse":"Gordon House, Barrow Street, Dublin 4, Irland (Muttergesellschaft Google LLC, USA)","zweck":"Übersetzung der Seiteninhalte in eine andere Sprache. Der Dienst lädt erst, wenn Sie oben auf der Seite eine andere Sprache wählen; dabei werden Ihre IP-Adresse und die Inhalte der Seite an Google übermittelt.","cookies":"Cookie „googtrans“ der eigenen Domain (gewählte Sprache); Google kann beim Laden eigene Cookies setzen.","dauer":"googtrans bis zum Ende der Sitzung","drittland":true,"grundlage":"Daten können an Google LLC in die USA übermittelt werden. Grundlage lt. Anbieter EU-US Data Privacy Framework (Angemessenheitsbeschluss) bzw. Standardvertragsklauseln.","datenschutz":"https://policies.google.com/privacy","cm":false,"loeschen":["googtrans"]}},"q":{"gtm":"7c7d4e13","lightwidget":"10590671","google_translate":"0dda9854"},"texte":{"headline":"Ihre Privatsphäre, Ihre Wahl","intro":"Wir setzen auf dieser Website Dienste ein, die Cookies oder ähnliche Technologien nutzen, z. B. für Statistik, Werbung oder eingebettete Inhalte. Technisch notwendige Funktionen sind immer aktiv. Alle anderen Dienste starten erst, wenn Sie zustimmen. Ihre Wahl können Sie jederzeit ändern.","acceptAll":"Alle akzeptieren","rejectAll":"Nur notwendige","settings":"Einstellungen","save":"Auswahl speichern","close":"Schließen","settingsTitle":"Einstellungen zur Einwilligung","settingsIntro":"Hier legen Sie fest, welche Kategorien von Diensten Sie zulassen. Nichts ist vorausgewählt. Die Einwilligung ist freiwillig und kann jederzeit mit Wirkung für die Zukunft widerrufen werden.","imprint":"Impressum","privacy":"Datenschutzerklärung","links":"Rechtliche Hinweise","always":"Immer aktiv","details":"Dienste anzeigen","detailsHide":"Dienste ausblenden","provider":"Anbieter","purpose":"Zweck","cookies":"Cookies und Speicherdauer","thirdCountry":"Drittlandübermittlung","yes":"Ja","no":"Nein","unclear":"Nicht abschließend geklärt – bitte beim Anbieter erfragen","policy":"Datenschutzerklärung des Anbieters","newWindow":"(öffnet in neuem Fenster)","cat_notwendig":"Notwendig","cat_notwendig_text":"Diese Funktionen sind für den Betrieb der Website erforderlich (z. B. Speicherung Ihrer Auswahl, Sicherheit, Formulare). Sie benötigen keine Einwilligung.","cat_statistik":"Statistik","cat_statistik_text":"Hilft uns zu verstehen, wie die Website genutzt wird, damit wir sie verbessern können.","cat_marketing":"Marketing","cat_marketing_text":"Dient der Messung und Steuerung von Werbung und der Ansprache mit passenden Angeboten.","cat_externe_medien":"Externe Medien","cat_externe_medien_text":"Eingebettete Inhalte von Drittanbietern, z. B. Videos, Karten oder Buchungstools. Dabei wird u. a. Ihre IP-Adresse an den Anbieter übermittelt.","consentCookie":"Speichert Ihre Entscheidung in diesem Banner (Cookie „cookie_consent“ der eigenen Domain, 12 Monate). Weitere technisch notwendige Cookies (z. B. für Sitzung oder Formularschutz) sind abhängig von den genutzten Funktionen.","dialogLabel":"Einwilligung zu Cookies und Diensten"},"impressum":{"url":"/impressum","title":"Impressum"},"datenschutz":{"url":"/datenschutz","title":"Datenschutzbestimmungen"},"pos":"ul","sprache":"de"}</script><script defer id="consent-js" src="/_consent/script?v=tnofpr"></script>
+<title>Skigebiet Gschwandtkopf Seefeld – Gschwandtkopf Lifte</title>
+<base href="https://skigebiet-seefeld.at/">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="index,follow">
+<meta name="description" content="Familien- und Einsteigerskigebiet in Seefeld in Tirol: 9 Lifte, 5 Pistenkilometer, Sonnenalm an der Piste und Appartements direkt an der Talstation.">
+<meta name="generator" content="Contao Open Source CMS">
+<link rel="canonical" href="https://skigebiet-seefeld.at/winter">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, shrink-to-fit=no">
+<link rel="stylesheet" href="/assets/css/inn-gsu.css,gschwandtkopf.css,inn-consent.css,inn-ergaenzungen.c...-abc4d5ef.css">				<meta property="og:title" content="Skigebiet Gschwandtkopf Seefeld"><meta property="og:type" content="website"><meta property="og:image" content="https://skigebiet-seefeld.at/assets/images/n/gschwandtkopf-lifte-startseite-winter-liftinformation-asxadxrfkccev3z.jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:description" content="Familien- und Einsteigerskigebiet in Seefeld in Tirol: 9 Lifte, 5 Pistenkilometer, Sonnenalm an der Piste und Appartements direkt an der Talstation."><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="de_DE"><meta property="og:url" content="https://skigebiet-seefeld.at/winter"><script async type="text/plain" data-src="https://www.googletagmanager.com/gtm.js?id=GTM-WJLDMDP5" data-consent="gtm"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date())</script>
+<link rel="icon" href="/files/theme/images/favicon.png" sizes="256x256">
+<link rel="icon" href="/files/theme/images/favicon.ico" sizes="256x256">
+<link rel="apple-touch-icon" href="/files/theme/images/apple-touch-icon.png">
+<style>:root{--clr-theme:var(--clr-blue);--switch-position:flex-start;--translate-knob:translateX(0.75rem)}</style>
+<meta name="theme-color" content="var(--clr-theme)">
+<meta property="og:site_name" content="Happy Gschwandtkopf Lifte">
+  <script type="application/json" id="inn-i18n-alternates">{"de":"https://skigebiet-seefeld.at/winter","en":"https://skigebiet-seefeld.at/en/winter"}</script>
+<style id="inn-cb-style">html{--inn-cb-size:52px;--inn-cb-seite-basis:calc(20px + env(safe-area-inset-left, 0px));--inn-cb-seite-basis-g:calc(20px + env(safe-area-inset-right, 0px));--inn-cb-unten-basis:calc(20px + env(safe-area-inset-bottom, 0px));--inn-cb-bg:var(--clr-theme);--inn-cb-fg:#ffffff;--inn-cb-rand:#ffffff}@media (max-width:767px){html{--inn-cb-size:46px;--inn-cb-seite-basis:calc(16px + env(safe-area-inset-left, 0px));--inn-cb-seite-basis-g:calc(16px + env(safe-area-inset-right, 0px));--inn-cb-unten-basis:calc(16px + env(safe-area-inset-bottom, 0px))}}html{--inn-cb-unten:var(--inn-cb-unten-leiste,var(--inn-cb-unten-basis));--inn-cb-seite:var(--inn-cb-seite-leiste,var(--inn-cb-seite-basis));--inn-cb-seite-g:var(--inn-cb-seite-leiste-g,var(--inn-cb-seite-basis-g))}.inn-cb-btn{position:fixed;left:var(--inn-cb-seite);bottom:var(--inn-cb-unten);z-index:999;display:none;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:var(--inn-cb-size);height:var(--inn-cb-size);min-width:44px;min-height:44px;margin:0;padding:0;border:2px solid var(--inn-cb-rand);border-radius:50%;background:var(--inn-cb-bg);color:var(--inn-cb-fg);box-shadow:0 0 12px rgba(0,0,0,.4);font:inherit;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color .2s ease}html.inn-cb-ready .inn-cb-btn{display:flex}.inn-cb-btn svg{display:block;flex:none;width:calc((var(--inn-cb-size) - 4px) * .56);height:calc((var(--inn-cb-size) - 4px) * .56)}.inn-cb-btn:hover{background:var(--inn-cb-hover,color-mix(in srgb,var(--inn-cb-bg) 86%,#000))}.inn-cb-btn:focus-visible{outline:3px solid var(--inn-cb-fokus,var(--inn-cb-bg));outline-offset:3px}html.inn-cb-layer .inn-cb-btn{visibility:hidden}@media (prefers-reduced-motion:reduce){.inn-cb-btn{transition:none}}@media print{html.inn-cb-ready .inn-cb-btn{display:none}}body.navOpen .inn-cb-btn{visibility:hidden}</style></head>
+<body id="top" class="winter">
+<a class="inn-skip" href="/winter#inhalt">Zum Inhalt springen</a>
+<div id="headerScrolled" class="intersectionobserver" style="top:0"></div>
+<div class="wrapper">
+<header>
+<div class="inside">
+<a class="logobox" href="/" aria-label="Zur Startseite">
+<img src="/files/theme/images/Gschwandtkopf_Lifte_Logo.svg" alt="Gschwandtkopf Lifte Logo" width="166" height="67">
+</a>
+<div class="gsu notranslate ce_rsce_gsu" translate="no" role="group" aria-label="Sprache / Language" data-inn-gt="de" data-consent="google_translate" data-inn-gt-keep="Happy Gschwandtkopf Lifte|Gschwandtkopf Lifte|Gschwandtkopf|Sonnenalm|Seefeld in Tirol|Schneider GmbH &amp; Co. KG|Tirol Snow Card|Tirol Regio Card">
+<button type="button" class="gsu__btn" lang="de" data-inn-gt-lang="de" aria-pressed="true" aria-label="DE – Deutsch">DE</button>
+<button type="button" class="gsu__btn" lang="en" data-inn-gt-lang="en" aria-pressed="false" aria-label="EN – English">EN</button>
+</div>
+<a href="/sommer/" class="season-switch">
+<span class="active">Winter</span>
+<span class="switch"></span>
+<span>Sommer</span>
+</a>
+<div class="small content-hyperlink">
+<a href="https://bookingengine.casablanca.at/de/a_6100_gschw/homepage" target="_blank" rel="noreferrer noopener">Appartement buchen</a>            </div>
+<!-- indexer::stop -->
+<button class="burger" aria-haspopup="menu" aria-expanded="false" aria-label="Mobile Navigation öffnen">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<!-- indexer::continue -->
+</div>
+</header>
+<div class="container">
+<main id="inhalt" tabindex="-1">
+<section class="aufmacher aufmStart">
+<div class="content">
+<p class="eyebrow">Seefeld in Tirol</p>
+<h1>Skigebiet Gschwandtkopf</h1>
+<p class="subline">Lifte, Pisten & Appartements direkt am Lift in Seefeld in Tirol, ab 11. Dezember geöffnet!</p>
+<div class="dashboard">
+<div>
+<span class="label">Gschwandtkopf Lifte</span>
+<span class="status closed">Geschlossen</span>
+</div>
+<div>
+<span class="label">Sonnenalm</span>
+<span class="status closed">
+Geschlossen		</span>
+</div>
+<div>
+<span class="label">Wetter</span>
+<div class="wetter">
+<span class="wetter__wert">
+<span class="wetter__icon" style="--icon: url('/files/theme/images/wetter/13n.png')" aria-hidden="true"></span>
+Schnee				</span>
+<span class="wetter__wert">
+<span class="wetter__icon" style="--icon: url('/files/theme/images/wetter/thermometer.svg')" aria-hidden="true"></span>
+0&nbsp;°C
+</span>
+</div>
+</div>
+<div class="webcam">
+<span class="label">Live-Webcam</span>
+<a class="button simple" href="https://www.bergfex.at/seefeld-gschwandtkopf/webcams/c25770/" target="_blank" rel="noopener" aria-label="Live-Webcam ansehen (öffnet in neuem Tab)">
+Ansehen
+</a>
+</div>
+<div class="fruehbucher-badge content-image">
+<figure>
+<a target="_blank" href="https://www.seefeld.com/de/frueh-buchen-echt-sparen.html" rel="noreferrer noopener">                                            <picture>
+<source srcset="/assets/images/w/stoerer_skipassfruehbuecher-p521gyym2w7436v.webp" type="image/webp" width="436" height="494">
+<img src="/assets/images/r/stoerer_skipassfruehbuecher-9y51w7ar2gsarp7.png" alt="Früh buchen – echt sparen: 25 % Ermäßigung auf die Happy Ski Card ab zwei Tagen" width="436" height="494" loading="lazy">
+</picture>
+</a>
+</figure>
+</div>
+</div>
+</div>
+<div class="video" aria-hidden="true">
+<video autoplay muted loop playsinline poster="/files/inhalte/winter/startseite/gschwandtkopf-lifte-startseite-winter-hero-poster.webp">
+<source src="/files/inhalte/winter/startseite/gschwandtkopf-lifte-startseite-winter-hero-mobil.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)">
+<source src="/files/inhalte/winter/startseite/gschwandtkopf-lifte-startseite-winter-hero.mp4" type="video/mp4">
+</video>
+</div>
+<button type="button" class="aufmacher__pause" aria-pressed="false" data-text-pause="Hintergrundvideo anhalten" data-text-play="Hintergrundvideo abspielen" aria-label="Hintergrundvideo anhalten">
+<svg class="aufmacher__icon-pause" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+<svg class="aufmacher__icon-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg>
+</button>
+<script>(function(){var knopf=document.currentScript.previousElementSibling;var video=knopf&&knopf.parentNode.querySelector('.video video');if(!video){return}
+var gemerkt=null;try{gemerkt=sessionStorage.getItem('inn-video')}catch(e){}
+function setze(pausiert){knopf.setAttribute('aria-pressed',pausiert?'true':'false');knopf.setAttribute('aria-label',knopf.getAttribute(pausiert?'data-text-play':'data-text-pause'));knopf.classList.toggle('is-paused',pausiert)}
+if(gemerkt==='pause'||(gemerkt!=='play'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){video.removeAttribute('autoplay');video.pause();setze(!0)}
+knopf.addEventListener('click',function(){var anhalten=!video.paused;if(anhalten){video.pause()}else{var p=video.play();if(p&&p.catch){p.catch(function(){})}}
+setze(anhalten);try{sessionStorage.setItem('inn-video',anhalten?'pause':'play')}catch(e){}})}())</script>
+</section>
+<section class="text-bild-teaserblock">
+<h2>Happy Gschwandtkopf Lifte</h2>
+<p class="subline">Pistenspaß direkt vor der Haustür - Skivergnügen für die ganze Familie</p>
+<div class="content">
+<ul class="features">
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="16.147" height="18.299" viewBox="0 0 16.147 18.299">
+<g transform="translate(-30.115 0)">
+<g transform="translate(30.115 0)">
+<path d="M44.538.281A2.983,2.983,0,0,0,40.3,2.743a1.776,1.776,0,0,0-.98.069,46.24,46.24,0,0,0-3.792,2.924l-1.722-.8.252-.541a.6.6,0,1,0-1.082-.5l-.252.541-.541-.252a.6.6,0,1,0-.5,1.082l.541.252-.252.541a.6.6,0,1,0,1.082.5l.252-.541,1.178.549a1.776,1.776,0,0,0-.128,2.36l2.629,3.32-.792,1.7-5.227-2.438a.6.6,0,0,0-.5,1.082c9.607,4.48,6.911,3.211,11.791,5.541l0,0a1.792,1.792,0,0,0,2.379-.866.6.6,0,0,0-1.082-.5.6.6,0,0,1-.791.29l-3.329-1.589,1.261-2.7,0,0a1.774,1.774,0,0,0-.219-1.863L39.056,9.1l.318-.254L42.5,10.3a1.79,1.79,0,1,0,1.513-3.245l-1.485-.692-.2-.553A2.984,2.984,0,0,0,44.538.281Zm-5,11.352a.587.587,0,0,1,.073.617l-1.261,2.7-1.082-.5.948-2.033a.6.6,0,0,0-.073-.622L35.286,8.178a.588.588,0,0,1,.107-.829c.027-.021.132-.1.291-.224l2.483,1.158-.32.256a.6.6,0,0,0-.095.837Zm3.964-3.493a.6.6,0,0,1,.289.793h0A.6.6,0,0,1,43,9.22L40.84,8.212a.626.626,0,0,1-.316-.343l-.13-.356a.6.6,0,0,0-.932-.263l-.255.2L36.74,6.3c.916-.732,2.688-2.163,3.025-2.377a.607.607,0,0,1,.737.371l.987,2.712a.6.6,0,0,0,.309.337Zm1.392-4.4h0a1.79,1.79,0,1,1-.866-2.379A1.789,1.789,0,0,1,44.9,3.741Z" transform="translate(-30.115 0)"/>
+</g>
+</g>
+</svg>
+<span>5 Pistenkilometer</span>					</li>
+<li>
+<svg width="100%" height="100%" viewBox="0 0 69 54" version="1.1" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.072,9.87l-0.782,-0l-0,2.93l0.534,-0c2.344,-0 4.272,1.928 4.272,4.272l-0,2.135c0,1.168 -0.96,2.131 -2.128,2.134l-6.932,-0c-3.804,0.004 -6.932,3.132 -6.936,6.936l0,13.336c0.008,5.263 4.337,9.592 9.6,9.6l8,-0c0.878,-0 1.6,-0.722 1.6,-1.6l-0,-0.532l-8.539,-0c-4.681,-0.005 -8.532,-3.856 -8.537,-8.537l-0,-13.871c-0,-0.584 0.481,-1.065 1.065,-1.065c2.926,0.003 5.333,2.41 5.335,5.336l0,9.068c-0.024,2.47 0.312,2.67 2.668,2.67l6.4,-0c2.048,0.003 3.732,1.687 3.735,3.735l0,3.2c-0.003,2.048 -1.687,3.732 -3.735,3.735l-8,-0c-6.436,-0.007 -11.73,-5.301 -11.738,-11.737l-0,-13.335c0.005,-3.983 2.63,-7.52 6.441,-8.678c-0.025,-0.129 -0.038,-0.26 -0.039,-0.392l-0,-2.133c0.002,-2.341 1.927,-4.267 4.268,-4.269l0.532,-0l0,-2.935l-0.78,-0c-0.381,0.001 -0.735,-0.203 -0.925,-0.533l-1.059,-1.833l-29.095,4.224c-0.051,0.008 -0.102,0.012 -0.154,0.012c-0.034,0.003 -0.068,0.005 -0.102,0.005c-0.585,-0 -1.067,-0.482 -1.067,-1.067c0,-0.567 0.452,-1.04 1.018,-1.066l28.481,-4.137c0.014,-0.144 0.057,-0.284 0.127,-0.411l1.851,-3.201c0.19,-0.33 0.544,-0.533 0.925,-0.532l3.694,-0c0.381,-0.001 0.735,0.202 0.925,0.532l1.343,2.327l28.811,-4.181c0.051,-0.007 0.102,-0.011 0.153,-0.011c0.585,-0 1.067,0.482 1.067,1.067c0,0.528 -0.392,0.98 -0.914,1.056l-28.7,4.166l-1.755,3.047c-0.191,0.331 -0.546,0.535 -0.928,0.533Zm-0.636,37.402l7.189,-0.001l0.782,0.001l0,-1.383c0,-0.863 -0.71,-1.574 -1.574,-1.575l-6.634,-0c-1.101,-0.03 -2.194,-0.196 -3.254,-0.495c-0.695,-0.328 -1.179,-0.987 -1.284,-1.749l0,-11.414c0,-1.959 -1.221,-3.546 -2.721,-3.546l-0,14.048l-0.001,0.529c0.011,0.712 0.189,1.411 0.52,2.041c0.522,1.159 1.407,2.118 2.521,2.73c1.4,0.621 2.927,0.901 4.456,0.814Zm-0.975,-1.983l0.057,-0.017l0.003,0.022l-0.06,-0.005Zm-1.469,-37.553l2.463,0l1.229,-2.136l-1.227,-2.133l-2.465,0l-1.231,2.133l1.231,2.136Zm2.707,6.977l-2.967,-0c-1.137,-0 -2.072,0.936 -2.072,2.072l-0,2.734l7.112,0l0,-2.733c0,-1.137 -0.936,-2.073 -2.073,-2.073Z"/>
+</svg>
+<span>9 Lifte</span>					</li>
+<li>
+<span>Auf ca 1.500 Meter</span>					</li>
+</ul>
+<p>Zentrumsnah, vielseitig und wie gemacht für gemeinsame Wintertage: Am Gschwandtkopf finden Familien beste Voraussetzungen für entspannten Pistenspaß. Vom Förderband über Schlepplifte bis hin zum Sessellift bietet das Skigebiet passende Möglichkeiten für unterschiedliche Altersgruppen und Könnerstufen. Skischule und Skiverleih liegen direkt am Lift – so kann der Skitag ganz unkompliziert beginnen.</p>
+<p>Ob gemeinsame Familienzeit auf der Piste oder genussvolle Abfahrten in entspannter Atmosphäre: Hier findet jeder den passenden Skitag. Bei einer gemütlichen Einkehr können Sie eine Pause genießen und die Kinder auf der Piste im Blick behalten.</p>
+<div class="teasers">
+<a class="teaser" href="/lifte-pisten">
+<span>Informationen zum Lift</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="/lifte-pisten">
+<span>Tarife</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="/appartements-2">
+<span>Appartements</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="https://skigebiet-seefeld.at/kontakt-2#anfahrt">
+<span>Anfahrt</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+</div>
+</div>
+<figure>
+<picture>
+<source srcset="/assets/images/1/gschwandtkopf-lifte-startseite-winter-liftinformation-jc140b2fjcp6b7q.webp 1190w, /assets/images/2/gschwandtkopf-lifte-startseite-winter-liftinformation-zmfbej9bfe8gk7v.webp 2380w" sizes="50vw" media="(min-width: 1000px)" type="image/webp" width="1190" height="670">
+<source srcset="/assets/images/r/gschwandtkopf-lifte-startseite-winter-liftinformation-dktk4t07kez33yp.jpeg 1190w, /assets/images/j/gschwandtkopf-lifte-startseite-winter-liftinformation-cdrdvpmqt9p3vj3.jpeg 2380w" sizes="50vw" media="(min-width: 1000px)" width="1190" height="670">
+<source srcset="/assets/images/5/gschwandtkopf-lifte-startseite-winter-liftinformation-2mr6xb6368y3sqp.webp 550w, /assets/images/n/gschwandtkopf-lifte-startseite-winter-liftinformation-qjnggnvwsf9gkfr.webp 1100w" sizes="88vw" type="image/webp" width="550" height="745">
+<source srcset="/assets/images/1/gschwandtkopf-lifte-startseite-winter-liftinformation-2aav4tm8p2md7yd.jpeg 550w, /assets/images/p/gschwandtkopf-lifte-startseite-winter-liftinformation-5bhnp3b7cck80yq.jpeg 1100w" sizes="88vw" width="550" height="745">
+<source srcset="/assets/images/e/gschwandtkopf-lifte-startseite-winter-liftinformation-v6n99792a7fxa43.webp" type="image/webp" width="2772" height="2954">
+<img src="/assets/images/1/gschwandtkopf-lifte-startseite-winter-liftinformation-wtyxcvqsrp0d7an.jpeg" width="2772" height="2954" alt="Snowboarder fährt im Pulverschnee, im Hintergrund der Sessellift" loading="lazy">
+</picture>
+<div class="overlay">
+Skigebiet Gschwandtkopf
+<img src="/files/inhalte/pisten/piste-winter.svg" alt="">
+</div>
+</figure>
+</section>
+<section class="scroller" data-direction="left" data-speed="slow">
+<ul class="scroller__inner">
+<li class="entry">
+<span><svg width="100%" height="100%" viewBox="0 0 69 54" version="1.1" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.072,9.87l-0.782,-0l-0,2.93l0.534,-0c2.344,-0 4.272,1.928 4.272,4.272l-0,2.135c0,1.168 -0.96,2.131 -2.128,2.134l-6.932,-0c-3.804,0.004 -6.932,3.132 -6.936,6.936l0,13.336c0.008,5.263 4.337,9.592 9.6,9.6l8,-0c0.878,-0 1.6,-0.722 1.6,-1.6l-0,-0.532l-8.539,-0c-4.681,-0.005 -8.532,-3.856 -8.537,-8.537l-0,-13.871c-0,-0.584 0.481,-1.065 1.065,-1.065c2.926,0.003 5.333,2.41 5.335,5.336l0,9.068c-0.024,2.47 0.312,2.67 2.668,2.67l6.4,-0c2.048,0.003 3.732,1.687 3.735,3.735l0,3.2c-0.003,2.048 -1.687,3.732 -3.735,3.735l-8,-0c-6.436,-0.007 -11.73,-5.301 -11.738,-11.737l-0,-13.335c0.005,-3.983 2.63,-7.52 6.441,-8.678c-0.025,-0.129 -0.038,-0.26 -0.039,-0.392l-0,-2.133c0.002,-2.341 1.927,-4.267 4.268,-4.269l0.532,-0l0,-2.935l-0.78,-0c-0.381,0.001 -0.735,-0.203 -0.925,-0.533l-1.059,-1.833l-29.095,4.224c-0.051,0.008 -0.102,0.012 -0.154,0.012c-0.034,0.003 -0.068,0.005 -0.102,0.005c-0.585,-0 -1.067,-0.482 -1.067,-1.067c0,-0.567 0.452,-1.04 1.018,-1.066l28.481,-4.137c0.014,-0.144 0.057,-0.284 0.127,-0.411l1.851,-3.201c0.19,-0.33 0.544,-0.533 0.925,-0.532l3.694,-0c0.381,-0.001 0.735,0.202 0.925,0.532l1.343,2.327l28.811,-4.181c0.051,-0.007 0.102,-0.011 0.153,-0.011c0.585,-0 1.067,0.482 1.067,1.067c0,0.528 -0.392,0.98 -0.914,1.056l-28.7,4.166l-1.755,3.047c-0.191,0.331 -0.546,0.535 -0.928,0.533Zm-0.636,37.402l7.189,-0.001l0.782,0.001l0,-1.383c0,-0.863 -0.71,-1.574 -1.574,-1.575l-6.634,-0c-1.101,-0.03 -2.194,-0.196 -3.254,-0.495c-0.695,-0.328 -1.179,-0.987 -1.284,-1.749l0,-11.414c0,-1.959 -1.221,-3.546 -2.721,-3.546l-0,14.048l-0.001,0.529c0.011,0.712 0.189,1.411 0.52,2.041c0.522,1.159 1.407,2.118 2.521,2.73c1.4,0.621 2.927,0.901 4.456,0.814Zm-0.975,-1.983l0.057,-0.017l0.003,0.022l-0.06,-0.005Zm-1.469,-37.553l2.463,0l1.229,-2.136l-1.227,-2.133l-2.465,0l-1.231,2.133l1.231,2.136Zm2.707,6.977l-2.967,-0c-1.137,-0 -2.072,0.936 -2.072,2.072l-0,2.734l7.112,0l0,-2.733c0,-1.137 -0.936,-2.073 -2.073,-2.073Z"/>
+</svg>
+</span>
+<span>Seefeld in Tirol</span>
+</li>
+<li class="entry">
+<span><svg xmlns="http://www.w3.org/2000/svg" width="21.588" height="12.318" viewBox="0 0 21.588 12.318">
+<path d="M21.456,63.988l-8.249-11a.659.659,0,0,0-1.055,0l-3.42,4.56L7.374,55.738a.659.659,0,0,0-1.055,0L.132,63.988A.659.659,0,0,0,.66,65.042H20.929a.659.659,0,0,0,.527-1.055ZM1.978,63.724l4.868-6.491L8.2,59.043a.659.659,0,0,0,1.055,0l3.42-4.56,6.931,9.241Z" transform="translate(0 -52.725)"/>
+</svg>
+</span>
+<span>Skigebiet</span>
+</li>
+<li class="entry">
+<span><svg xmlns="http://www.w3.org/2000/svg" width="16.147" height="18.299" viewBox="0 0 16.147 18.299">
+<g transform="translate(-30.115 0)">
+<g transform="translate(30.115 0)">
+<path d="M44.538.281A2.983,2.983,0,0,0,40.3,2.743a1.776,1.776,0,0,0-.98.069,46.24,46.24,0,0,0-3.792,2.924l-1.722-.8.252-.541a.6.6,0,1,0-1.082-.5l-.252.541-.541-.252a.6.6,0,1,0-.5,1.082l.541.252-.252.541a.6.6,0,1,0,1.082.5l.252-.541,1.178.549a1.776,1.776,0,0,0-.128,2.36l2.629,3.32-.792,1.7-5.227-2.438a.6.6,0,0,0-.5,1.082c9.607,4.48,6.911,3.211,11.791,5.541l0,0a1.792,1.792,0,0,0,2.379-.866.6.6,0,0,0-1.082-.5.6.6,0,0,1-.791.29l-3.329-1.589,1.261-2.7,0,0a1.774,1.774,0,0,0-.219-1.863L39.056,9.1l.318-.254L42.5,10.3a1.79,1.79,0,1,0,1.513-3.245l-1.485-.692-.2-.553A2.984,2.984,0,0,0,44.538.281Zm-5,11.352a.587.587,0,0,1,.073.617l-1.261,2.7-1.082-.5.948-2.033a.6.6,0,0,0-.073-.622L35.286,8.178a.588.588,0,0,1,.107-.829c.027-.021.132-.1.291-.224l2.483,1.158-.32.256a.6.6,0,0,0-.095.837Zm3.964-3.493a.6.6,0,0,1,.289.793h0A.6.6,0,0,1,43,9.22L40.84,8.212a.626.626,0,0,1-.316-.343l-.13-.356a.6.6,0,0,0-.932-.263l-.255.2L36.74,6.3c.916-.732,2.688-2.163,3.025-2.377a.607.607,0,0,1,.737.371l.987,2.712a.6.6,0,0,0,.309.337Zm1.392-4.4h0a1.79,1.79,0,1,1-.866-2.379A1.789,1.789,0,0,1,44.9,3.741Z" transform="translate(-30.115 0)"/>
+</g>
+</g>
+</svg>
+</span>
+<span>Happy Gschwandtkopf Lifte</span>
+</li>
+</ul>
+</section>
+<script>const scrollers=document.querySelectorAll('.scroller');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){addAnimation()}
+function addAnimation(){scrollers.forEach((scroller)=>{scroller.setAttribute('data-animated',!0);const scrollerInner=scroller.querySelector('.scroller__inner');const scrollerContent=Array.from(scrollerInner.children);for(let i=0;i<10;i++){scrollerContent.forEach((item)=>{const duplicatedItem=item.cloneNode(!0);duplicatedItem.setAttribute('aria-hidden',!0);scrollerInner.appendChild(duplicatedItem)})}})}</script>
+<div class="content-text">
+<h2>Die Sonnenalm</h2>
+<p class="subline">Genuss mit Aussicht</p>
+</div>
+<section class="breites-bild-mit-features">
+<div class="image">    <picture>
+<source srcset="/assets/images/8/gschwandtkopf-lifte-startseite-winter-sonnenalm-ts27hh3acyaj48h.webp 1x, /assets/images/m/gschwandtkopf-lifte-startseite-winter-sonnenalm-1d7fvwppqwn7qsx.webp 2x" media="(max-width: 599px)" type="image/webp" width="540" height="410">
+<source srcset="/assets/images/b/gschwandtkopf-lifte-startseite-winter-sonnenalm-g0rmyh31c1f9w9q.jpeg 1x, /assets/images/6/gschwandtkopf-lifte-startseite-winter-sonnenalm-t39qxyvpahannzy.jpeg 2x" media="(max-width: 599px)" width="540" height="410">
+<source srcset="/assets/images/m/gschwandtkopf-lifte-startseite-winter-sonnenalm-bedqc5700k3abw1.webp 1x, /assets/images/4/gschwandtkopf-lifte-startseite-winter-sonnenalm-tqtt4g2gk4f7dg8.webp 2x" media="(min-width: 600px)" type="image/webp" width="1300" height="324">
+<source srcset="/assets/images/2/gschwandtkopf-lifte-startseite-winter-sonnenalm-1v7pj39kdmsrdzz.jpeg 1x, /assets/images/x/gschwandtkopf-lifte-startseite-winter-sonnenalm-85t5vgxqzw0ks3e.jpeg 2x" media="(min-width: 600px)" width="1300" height="324">
+<source srcset="/assets/images/0/gschwandtkopf-lifte-startseite-winter-sonnenalm-3p43h4ta9dhj587.webp" type="image/webp" width="2882" height="5120">
+<img src="/assets/images/7/gschwandtkopf-lifte-startseite-winter-sonnenalm-3h9a16agbt3bvva.jpeg" width="2882" height="5120" alt="Zwei Gäste in Winterkleidung essen auf der sonnigen Holzterrasse der Sonnenalm" loading="lazy">
+</picture>
+</div>
+<ul class="features">
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="22.246" height="22.246" viewBox="0 0 22.246 22.246">
+<g transform="translate(5.532 5.532)">
+<g>
+<path d="M84.734,76.848A5.61,5.61,0,0,0,80.791,75.2a5.488,5.488,0,0,0-3.943,1.648,5.591,5.591,0,0,0,3.943,9.534,5.488,5.488,0,0,0,3.943-1.648,5.61,5.61,0,0,0,1.648-3.943A5.488,5.488,0,0,0,84.734,76.848Zm-1.059,6.827a4.121,4.121,0,1,1,1.177-2.884A4.07,4.07,0,0,1,83.675,83.675Z" transform="translate(-75.2 -75.2)"/>
+</g>
+</g>
+<g transform="translate(18.45 10.358)">
+<g>
+<path d="M253.831,140.8h-2.266a.765.765,0,1,0,0,1.53h2.266a.765.765,0,0,0,0-1.53Z" transform="translate(-250.8 -140.8)"/>
+</g>
+</g>
+<g transform="translate(10.358 18.45)">
+<g>
+<path d="M141.565,250.8a.779.779,0,0,0-.765.765v2.266a.765.765,0,1,0,1.53,0v-2.266A.779.779,0,0,0,141.565,250.8Z" transform="translate(-140.8 -250.8)"/>
+</g>
+</g>
+<g transform="translate(16.081 16.081)">
+<g>
+<path d="M221.5,220.439l-1.618-1.618a.749.749,0,0,0-1.059,1.059l1.618,1.618a.749.749,0,1,0,1.059-1.059Z" transform="translate(-218.6 -218.6)"/>
+</g>
+</g>
+<g transform="translate(10.358)">
+<g>
+<path d="M141.565,0a.779.779,0,0,0-.765.765V3.031a.765.765,0,1,0,1.53,0V.765A.779.779,0,0,0,141.565,0Z" transform="translate(-140.8)"/>
+</g>
+</g>
+<g transform="translate(16.111 3.046)">
+<g>
+<path d="M221.9,41.621a.746.746,0,0,0-1.059,0l-1.618,1.618A.749.749,0,1,0,220.28,44.3L221.9,42.68A.746.746,0,0,0,221.9,41.621Z" transform="translate(-219 -41.4)"/>
+</g>
+</g>
+<g transform="translate(0 10.358)">
+<g>
+<path d="M3.031,140.8H.765a.779.779,0,0,0-.765.765.76.76,0,0,0,.765.765H3.031a.765.765,0,1,0,0-1.53Z" transform="translate(0 -140.8)"/>
+</g>
+</g>
+<g transform="translate(3.016 16.081)">
+<g>
+<path d="M43.9,218.821a.746.746,0,0,0-1.059,0l-1.618,1.618A.749.749,0,1,0,42.28,221.5L43.9,219.88A.746.746,0,0,0,43.9,218.821Z" transform="translate(-41 -218.6)"/>
+</g>
+</g>
+<g transform="translate(3.016 3.046)">
+<g>
+<path d="M43.9,43.239,42.28,41.621a.749.749,0,0,0-1.059,1.059L42.839,44.3A.749.749,0,1,0,43.9,43.239Z" transform="translate(-41 -41.4)"/>
+</g>
+</g>
+</svg>
+<span>Sonnenterrasse</span>				</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 15.6 21.1">
+<path class="st0" d="M4.57,21.1h-1.8c-.51,0-.92-.41-.92-.92,0-.01,0-.02,0-.03l.4-10.8C.88,8.78,0,7.44,0,5.96,0,3.53,1.43,0,3.67,0s3.67,3.53,3.67,5.96c0,1.48-.88,2.82-2.25,3.39l.4,10.8c.02.51-.38.93-.88.95-.01,0-.02,0-.03,0h0ZM3.67.92C2.25.92.92,3.76.92,5.96c0,1.21.78,2.28,1.94,2.63.2.06.33.25.32.45l-.41,11.13h1.8l-.41-11.13c0-.21.13-.39.32-.45,1.16-.35,1.94-1.42,1.94-2.63C6.42,3.76,5.09.92,3.67.92h0Z"/>
+<path class="st0" d="M13.28,21.1h-1.8c-.51,0-.92-.41-.92-.92,0-.01,0-.02,0-.03l.4-10.84c-.32-.16-.6-.36-.85-.61-.61-.6-.94-1.42-.94-2.27,0-.32.01-.63.04-.96l.42-4.59c.02-.25.24-.44.49-.43.25.02.44.24.43.49,0,0,0,.01,0,.02l-.42,4.59c-.03.3-.04.58-.04.88,0,.61.24,1.19.67,1.62.23.24.52.42.83.53.19.07.31.25.31.45l-.41,11.16h1.8l-.41-11.16c0-.2.12-.38.31-.45.31-.11.59-.29.83-.53.43-.43.68-1.01.67-1.62,0-.29-.01-.58-.04-.88l-.42-4.59c-.02-.25.17-.47.43-.49.24-.02.46.16.49.41l.42,4.58c.03.32.04.64.04.96,0,.85-.34,1.67-.94,2.27-.25.25-.54.46-.85.61l.4,10.84c.02.51-.38.93-.88.95-.01,0-.02,0-.03,0h0Z"/>
+<path class="st0" d="M13.3,5.96c-.25,0-.45-.2-.46-.45l-.12-4.59c0-.25.2-.46.45-.47.25-.01.46.18.47.43,0,0,0,.01,0,.02l.12,4.59c0,.25-.19.46-.45.47,0,0,0,0,0,0h-.01Z"/>
+<path class="st0" d="M11.47,5.96h-.01c-.25,0-.45-.21-.45-.47l.11-4.59c0-.25.21-.45.45-.45,0,0,0,0,.01,0,.25,0,.45.22.45.47l-.11,4.59c0,.25-.21.45-.46.45h0Z"/>
+</svg>																<span>Traditionelle Küche</span>				</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="21.588" height="12.318" viewBox="0 0 21.588 12.318">
+<path d="M21.456,63.988l-8.249-11a.659.659,0,0,0-1.055,0l-3.42,4.56L7.374,55.738a.659.659,0,0,0-1.055,0L.132,63.988A.659.659,0,0,0,.66,65.042H20.929a.659.659,0,0,0,.527-1.055ZM1.978,63.724l4.868-6.491L8.2,59.043a.659.659,0,0,0,1.055,0l3.42-4.56,6.931,9.241Z" transform="translate(0 -52.725)"/>
+</svg>
+<span>Panoramablick</span>				</li>
+</ul>
+</section>
+<div class="content-text">
+<h3>Pause mit Ausblick</h3>
+<p>Direkt an der Piste lädt die Sonnenalm zur genussvollen Pause ein. Auf circa 1.500 Metern erwarten Sie traditionelle Tiroler Küche, eine gemütliche Stube und eine große Sonnenterrasse mit herrlichem Blick über das Seefelder Hochplateau und ins Inntal.</p>
+<p>An sonnigen Wintertagen heißt es dann: Skischuhe lockern, in einem unserer Liegestühle Platz nehmen und bei blauem Himmel die Wintersonne genießen. Ob zum Aufwärmen zwischendurch, zum Mittagessen oder zum gemütlichen Ausklang eines gelungenen Skitages – eine Einkehr auf der Sonnenalm gehört zu einem Wintertag am Gschwandtkopf einfach dazu.</p>
+<p>&nbsp;</p>
+<div class="greenbox">
+<h3 class="h4">Öffnungszeiten</h3>
+<table role="presentation">
+<tbody>
+<tr>
+<td>
+<p><strong>Wintersaison</strong></p>
+<p>Geöffnet ab 11. Dezember 2026<br>bis 21. März 2027</p>
+<p>Täglich von 09:00–16:00 Uhr</p>
+</td>
+<td>
+<p><strong>Sommersaison</strong></p>
+<p>Anfang Juni bis Mitte Oktober<br>(Bei Schlechtwetter geschlossen)</p>
+<p>Täglich von 10:00–16:00 Uhr</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="button" href="/sonnenalm-2">Mehr zur Sonnenalm</a> <a class="button" href="/feste-feiern-2">Feiern auf der Sonnenalm</a></p>
+</div>
+<section class="bildtrenner">
+<div class="desktop">
+<picture>
+<source srcset="/assets/images/a/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-r7pq3c15838257r.webp 1920w, /assets/images/f/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-ktehz2cswejrnsd.webp 960w, /assets/images/a/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-mafcwr1qz5w7apw.webp 1440w, /assets/images/8/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-53dk1jcvadke4v3.webp 2560w" sizes="100vw" type="image/webp" width="1920" height="804">
+<img src="/assets/images/7/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-99wm6fvnfgwer65.png" srcset="/assets/images/7/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-99wm6fvnfgwer65.png 1920w, /assets/images/t/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-vpxzgvm0ctc6htn.png 960w, /assets/images/0/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-1qg4zg1cpxhpwwk.png 1440w, /assets/images/e/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis-kekftp5jhash714.png 2560w" sizes="100vw" width="1920" height="804" alt loading="lazy">
+</picture>
+</div>
+<div class="mobile">
+<picture>
+<source srcset="/assets/images/0/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis_mobil-g6draer3j9ngbam.webp 529w, /assets/images/g/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis_mobil-5abzb6vnzs6q254.webp 400w" sizes="100vw" type="image/webp" width="529" height="804">
+<img src="/assets/images/j/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis_mobil-yp0f2tf94n1bznf.png" srcset="/assets/images/j/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis_mobil-yp0f2tf94n1bznf.png 529w, /assets/images/8/gschwandtkopf-lifte-startseite-winter-trenner-wintererlebnis_mobil-4at2v1y22pw3hgp.png 400w" sizes="100vw" width="529" height="804" alt loading="lazy">
+</picture>
+</div>
+<div class="caption">
+<p>Dein <em>Wintererlebnis</em> wartet</p>		</div>
+</section>
+<section class="text-bild-teaserblock">
+<h2>Appartements</h2>
+<p class="subline">Direkt am Gschwandtkopf</p>
+<div class="content">
+<ul class="features">
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="15.065" height="15.065" viewBox="0 0 15.065 15.065">
+<path d="M12.859,9.739A7.5,7.5,0,0,0,10,7.944a4.355,4.355,0,1,0-4.928,0A7.545,7.545,0,0,0,0,15.065H1.177a6.356,6.356,0,1,1,12.711,0h1.177A7.484,7.484,0,0,0,12.859,9.739ZM7.533,7.533a3.178,3.178,0,1,1,3.178-3.178A3.181,3.181,0,0,1,7.533,7.533Z"/>
+</svg>
+<span>2-6 Personen</span>					</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 22.22 11.79">
+<path class="st0" d="M21,4.46l-1.73-.79-1.54-2.46c-.47-.75-1.3-1.21-2.18-1.21h-6.66c-.8,0-1.57.38-2.06,1.01l-1.99,2.61-3.32.9C.63,4.77,0,5.6,0,6.54v1.28c0,1.15.92,2.09,2.07,2.1h.2c.4,1.34,1.8,2.14,3.17,1.79.89-.23,1.59-.91,1.85-1.79h7.39c.33,1.13,1.38,1.87,2.51,1.87.22,0,.44-.03.66-.08.89-.23,1.59-.91,1.85-1.79h.45c1.15-.01,2.07-.95,2.07-2.1v-1.46c0-.81-.47-1.56-1.21-1.9ZM20.15,8.78h-.37c-.1-.65-.43-1.24-.95-1.65-.55-.44-1.23-.64-1.93-.56-1.19.13-2.13,1.03-2.3,2.21h-7.23c-.1-.65-.43-1.24-.95-1.65-.55-.44-1.23-.64-1.92-.56-1.19.13-2.13,1.03-2.3,2.21h-.12c-.52,0-.94-.44-.93-.96v-1.28c0-.43.28-.8.69-.92l3.51-.96c.12-.03.23-.11.3-.2l2.1-2.75c.28-.36.7-.57,1.16-.57h6.66c.49,0,.96.26,1.22.68l1.63,2.6c.06.1.14.17.25.22l1.88.86c.34.16.55.5.55.87v1.47c0,.52-.41.95-.93.96ZM4.78,7.68c.82,0,1.48.67,1.48,1.48s-.67,1.48-1.48,1.48-1.48-.67-1.48-1.48.67-1.48,1.48-1.48ZM17.19,7.68c.82,0,1.48.67,1.48,1.48s-.66,1.48-1.48,1.48-1.48-.67-1.48-1.48.67-1.48,1.48-1.48Z"/>
+</svg>																			<span>Parkplatz</span>					</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="23.699" height="23.698" viewBox="0 0 23.699 23.698">
+<g transform="translate(0 -0.01)">
+<g transform="translate(0 0.01)">
+<g transform="translate(0 0)">
+<path d="M1.2,15.372l-.689.6a2.025,2.025,0,0,0,.152,2.835,2.209,2.209,0,0,0,1.546.656,1.831,1.831,0,0,0,1.3-.528l.583-.672c1.761-2.028,3.425-3.944,5.31-5.825l.232-.233v.256a.4.4,0,0,0,.79,0V11.416l1.7-1.705c2.164-2.16,4.735-4.395,6.8-6.191l.021-.02A2.024,2.024,0,0,0,18.8.665,2.025,2.025,0,0,0,15.945.536c-1.8,2.065-4.031,4.636-6.192,6.8l-1.706,1.7H7a.4.4,0,1,0,0,.79h.255l-.233.233C5.14,11.947,3.224,13.61,1.2,15.372Zm2.3,2.375-.563.651a1.236,1.236,0,0,1-1.716-.148,1.236,1.236,0,0,1-.171-1.7l.667-.582C3.192,14.685,4.61,13.451,6,12.145a1.419,1.419,0,0,0,1.32,1.312c-1.307,1.394-2.542,2.813-3.826,4.29Zm5.381-5.9L7.8,12.57a.651.651,0,0,1-.9-.9l.722-1.082.593-.593,1.262,1.262Zm3.379-3.74-.711,1.067L10.288,7.918l1.067-.711a.651.651,0,0,1,.9.9h0Zm-1.27,1.627-.956.957L8.77,9.433l.958-.956ZM16.52,1.076a1.008,1.008,0,0,1,.724-.283,1.435,1.435,0,0,1,1,.431,1.24,1.24,0,0,1,.158,1.71c-1.589,1.383-3.473,3.023-5.248,4.694a1.429,1.429,0,0,0-1.312-1.312c1.673-1.779,3.316-3.665,4.685-5.24Z" transform="translate(0 -0.01)"/>
+<path d="M110.542,95.128a2.121,2.121,0,0,0-3.005-2.964c-1.8,2.065-4.031,4.635-6.192,6.8l-1.7,1.7H98.594a.4.4,0,1,0,0,.79h.256l-.234.233c-1.88,1.884-3.794,3.548-5.824,5.309l-.692.6a2.024,2.024,0,0,0,.152,2.835,2.208,2.208,0,0,0,1.546.656,1.831,1.831,0,0,0,1.306-.527l.581-.669c1.762-2.029,3.426-3.945,5.311-5.827l.232-.233v.255a.4.4,0,1,0,.79,0v-1.046l1.7-1.705c2.164-2.16,4.735-4.4,6.8-6.193Zm-8.919,7.193-1.259-1.26.957-.956,1.26,1.259Zm2.228-2.583-.711,1.067-1.258-1.258,1.067-.711a.651.651,0,0,1,.9.9Zm-8.762,9.642-.561.647a1.344,1.344,0,0,1-1.888-1.848l.672-.583c1.478-1.283,2.895-2.517,4.287-3.822a1.419,1.419,0,0,0,1.32,1.311C97.61,106.479,96.374,107.9,95.09,109.379Zm5.384-5.9-1.082.722a.651.651,0,0,1-.9-.9l.721-1.081.6-.595,1.262,1.262Zm9.519-8.914c-1.589,1.383-3.473,3.023-5.249,4.694a1.43,1.43,0,0,0-1.312-1.312c1.674-1.778,3.315-3.664,4.684-5.239a1.01,1.01,0,0,1,.722-.283,1.433,1.433,0,0,1,.995.431A1.241,1.241,0,0,1,109.992,94.561Z" transform="translate(-87.351 -87.395)"/>
+</g>
+</g>
+</g>
+</svg>
+<span>Skidepot</span>					</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="22.246" height="22.246" viewBox="0 0 22.246 22.246">
+<g transform="translate(5.532 5.532)">
+<g>
+<path d="M84.734,76.848A5.61,5.61,0,0,0,80.791,75.2a5.488,5.488,0,0,0-3.943,1.648,5.591,5.591,0,0,0,3.943,9.534,5.488,5.488,0,0,0,3.943-1.648,5.61,5.61,0,0,0,1.648-3.943A5.488,5.488,0,0,0,84.734,76.848Zm-1.059,6.827a4.121,4.121,0,1,1,1.177-2.884A4.07,4.07,0,0,1,83.675,83.675Z" transform="translate(-75.2 -75.2)"/>
+</g>
+</g>
+<g transform="translate(18.45 10.358)">
+<g>
+<path d="M253.831,140.8h-2.266a.765.765,0,1,0,0,1.53h2.266a.765.765,0,0,0,0-1.53Z" transform="translate(-250.8 -140.8)"/>
+</g>
+</g>
+<g transform="translate(10.358 18.45)">
+<g>
+<path d="M141.565,250.8a.779.779,0,0,0-.765.765v2.266a.765.765,0,1,0,1.53,0v-2.266A.779.779,0,0,0,141.565,250.8Z" transform="translate(-140.8 -250.8)"/>
+</g>
+</g>
+<g transform="translate(16.081 16.081)">
+<g>
+<path d="M221.5,220.439l-1.618-1.618a.749.749,0,0,0-1.059,1.059l1.618,1.618a.749.749,0,1,0,1.059-1.059Z" transform="translate(-218.6 -218.6)"/>
+</g>
+</g>
+<g transform="translate(10.358)">
+<g>
+<path d="M141.565,0a.779.779,0,0,0-.765.765V3.031a.765.765,0,1,0,1.53,0V.765A.779.779,0,0,0,141.565,0Z" transform="translate(-140.8)"/>
+</g>
+</g>
+<g transform="translate(16.111 3.046)">
+<g>
+<path d="M221.9,41.621a.746.746,0,0,0-1.059,0l-1.618,1.618A.749.749,0,1,0,220.28,44.3L221.9,42.68A.746.746,0,0,0,221.9,41.621Z" transform="translate(-219 -41.4)"/>
+</g>
+</g>
+<g transform="translate(0 10.358)">
+<g>
+<path d="M3.031,140.8H.765a.779.779,0,0,0-.765.765.76.76,0,0,0,.765.765H3.031a.765.765,0,1,0,0-1.53Z" transform="translate(0 -140.8)"/>
+</g>
+</g>
+<g transform="translate(3.016 16.081)">
+<g>
+<path d="M43.9,218.821a.746.746,0,0,0-1.059,0l-1.618,1.618A.749.749,0,1,0,42.28,221.5L43.9,219.88A.746.746,0,0,0,43.9,218.821Z" transform="translate(-41 -218.6)"/>
+</g>
+</g>
+<g transform="translate(3.016 3.046)">
+<g>
+<path d="M43.9,43.239,42.28,41.621a.749.749,0,0,0-1.059,1.059L42.839,44.3A.749.749,0,1,0,43.9,43.239Z" transform="translate(-41 -41.4)"/>
+</g>
+</g>
+</svg>
+<span>Balkon</span>					</li>
+</ul>
+<p>Die Appartements am Happy Gschwandtkopf liegen direkt an der Talstation in Seefeld in Tirol. Von der Unterkunft zur Piste sind es wenige Schritte — kein Skibus, kein Transfer. Skiverleih und Skischule befinden sich im Haus.</p>
+<p>Zur Auswahl stehen kompakte Studios für zwei Personen sowie geräumige Familien-Appartements für bis zu sechs Personen.</p>
+<ul>
+<li><strong>Direkt am Lift</strong><br>30 Sekunden bis zur Talstation – kein Transfer nötig</li>
+<li><strong>Skiverleih im Haus</strong><br>Schimeier verleiht Ausrüstung direkt im Erdgeschoss</li>
+<li><strong>Skischule im Haus</strong><br>Skischule Sport Aktiv bietet Kurse für alle Level an</li>
+</ul>
+<div class="teasers">
+<a class="teaser" href="/appartements-2">
+<span>Zu den Appartements</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="https://bookingengine.casablanca.at/de/a_6100_gschw/homepage" target="_blank" rel="noopener">
+<span>Direkt buchen</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+</div>
+</div>
+<figure>
+<picture>
+<source srcset="/assets/images/b/gschwandtkopf-lifte-startseite-winter-appartements-2-q5w14z4g9tt6jmd.webp 1190w, /assets/images/q/gschwandtkopf-lifte-startseite-winter-appartements-2-2jsynk40fess63e.webp 2380w" sizes="50vw" media="(min-width: 1000px)" type="image/webp" width="1190" height="670">
+<source srcset="/assets/images/d/gschwandtkopf-lifte-startseite-winter-appartements-2-tvah87bp1rrvb6g.jpg 1190w, /assets/images/c/gschwandtkopf-lifte-startseite-winter-appartements-2-b5gpvqg1drrcfr7.jpg 2380w" sizes="50vw" media="(min-width: 1000px)" width="1190" height="670">
+<source srcset="/assets/images/p/gschwandtkopf-lifte-startseite-winter-appartements-2-62pag9jz21jfnd3.webp 550w, /assets/images/5/gschwandtkopf-lifte-startseite-winter-appartements-2-a5gfscjerdvck4v.webp 1100w" sizes="88vw" type="image/webp" width="550" height="745">
+<source srcset="/assets/images/n/gschwandtkopf-lifte-startseite-winter-appartements-2-yr0kcc54427myt8.jpg 550w, /assets/images/9/gschwandtkopf-lifte-startseite-winter-appartements-2-aynxb5hk1fc12gq.jpg 1100w" sizes="88vw" width="550" height="745">
+<source srcset="/assets/images/7/gschwandtkopf-lifte-startseite-winter-appartements-2-6xnneed7f3qw9r0.webp" type="image/webp" width="3516" height="1978">
+<img src="/assets/images/y/gschwandtkopf-lifte-startseite-winter-appartements-2-70mttjyetty375s.jpg" width="3516" height="1978" alt="Beleuchtetes Appartementhaus mit Skischule Schimeier und Shop am Abend" loading="lazy">
+</picture>
+<div class="overlay">
+Zimmer ab
+<strong>110&nbsp;€ pro Nacht</strong>
+</div>
+</figure>
+</section>
+<!-- indexer::stop -->
+<div class="mod_eventlist rsce_slider block">
+<div class="intro">
+<div class="content-text">
+<h2>Events</h2>
+<p class="subline">Rund um den Gschwandtkopf</p>
+<p>Ob gemütlich oder lebhaft − über die Saison verteilt ist am Gschwandtkopf immer etwas geboten.</p>
+</div>
+</div>
+<div class="swiper-layout-block">
+<div class="swiper-container swiper dreisw_31">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/q/gitarrist-in-alpenhuette-mit-rot-tw7prcpr63dd81p.webp 1x, /assets/images/w/gitarrist-in-alpenhuette-mit-rot-es4h754qr5sbm3a.webp 1.975x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/d/gitarrist-in-alpenhuette-mit-rot-y23qckj05aktmwq.png 1x, /assets/images/a/gitarrist-in-alpenhuette-mit-rot-0d81kwq64sec8je.png 1.975x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/9/gitarrist-in-alpenhuette-mit-rot-7p8yph9sk2dsqbe.webp 1x, /assets/images/t/gitarrist-in-alpenhuette-mit-rot-10bb4y07chwa8tk.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/3/gitarrist-in-alpenhuette-mit-rot-t7969jfy1qa5gt1.png 1x, /assets/images/x/gitarrist-in-alpenhuette-mit-rot-wpp32z8bv7bj34p.png 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/f/gitarrist-in-alpenhuette-mit-rot-w8sf2tkw8ay7av3.webp" type="image/webp" width="1086" height="1448">
+<img src="/assets/images/f/gitarrist-in-alpenhuette-mit-rot-57hrswyq1dssh25.png" width="1086" height="1448" alt loading="lazy">
+</picture>
+</figure>
+<div class="content">
+<time datetime="2026-12-20T12:00:00+01:00">20.12.2026 | 12:00 Uhr</time>
+<h3 class="h4">Adventsingen</h3>
+<p>Adventsingen auf der Sonnenalm <br>Am 20. Dezember 2026 ab 12 Uhr laden wir euch herzlich zum Adventsingen mit Toni und Romed auf der Sonnenalm am Gschwandtkopf ein.</p>
+<p>Genießt mit uns einen gemütlichen Nachmittag voller weihnachtlicher Klänge und stimmt euch auf die bevorstehenden Feiertage ein.</p>
+<p>Das Adventsingen findet bei jedem Wetter statt – je nach Witterung drinnen oder draußen.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/d/benni-neu-ee4hcy71m7rkd0v.webp 1x, /assets/images/0/benni-neu-fyxasg3jdrcd3xp.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/benni-neu-gxwpvhwqac3jrtw.jpg 1x, /assets/images/v/benni-neu-8cg0q21tzkcnpvf.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/t/benni-neu-yp9a815hf39kn1m.webp 1x, /assets/images/e/benni-neu-gqd183t6gvqd4g3.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/h/benni-neu-5evh9vpg25ewsy6.jpg 1x, /assets/images/0/benni-neu-edk7dw56wmgw2r1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/7/benni-neu-7a38h8r150dnwv5.webp" type="image/webp" width="1200" height="1600">
+<img src="/assets/images/x/benni-neu-nk8qzdf3y5z2996.jpg" width="1200" height="1600" alt loading="lazy">
+</picture>
+<span class="tag">
+Benjamin Keplinger
+</span>
+</figure>
+<div class="content">
+<time datetime="2026-12-27T12:00:00+01:00">27.12.2026 | 12:00 Uhr</time>
+<h3 class="h4">Live Musik Benjamin Kepling</h3>
+<p>Live-Musik auf der Sonnenalm!<br>Am Sonntag, den 27. Dezember 2026, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!</p>
+<p>Ab 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.</p>
+<p>Also schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!</p>
+<p>Die Veranstaltung findet nur bei schönem Wetter statt.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/m/dj-m4c2r1d4mb7z5xx.webp 1x, /assets/images/g/dj-f2vkggrc37gsenc.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/c/dj-54x61gqegt8zwbx.jpg 1x, /assets/images/s/dj-avwhe3dha2ys8yg.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/p/dj-tap3jms2mq0pc8r.webp 1x, /assets/images/r/dj-vvbvybtr6mq9hgj.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/6/dj-w20pvyp4qm3brxm.jpg 1x, /assets/images/r/dj-bzsqnggyf05f9n8.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/2/dj-pyrgyjrs763rww9.webp" type="image/webp" width="1920" height="2880">
+<img src="/assets/images/k/dj-qmzd68rdykzxw9f.jpg" width="1920" height="2880" alt loading="lazy">
+</picture>
+</figure>
+<div class="content">
+<time datetime="2026-12-27T12:00:00+01:00">27.12.2026 | 12:00 Uhr</time>
+<h3 class="h4">DJ Duo</h3>
+<p>Sonnige Beats auf der Sonnenalm</p>
+<p>Am 27. Dezember ab 12 Uhr sorgen S!mon &amp; Aitch mit entspannter Lounge- und House-Musik für die passende Stimmung auf der Sonnenalm am Gschwandtkopf.</p>
+<p>Genießt die Wintersonne, lasst den Blick über die Berge schweifen und verbringt einen gemütlichen Nachmittag mit feinen Beats im Hintergrund.</p>
+<p>Findet nur bei schönem Wetter statt.</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/d/benni-neu-ee4hcy71m7rkd0v.webp 1x, /assets/images/0/benni-neu-fyxasg3jdrcd3xp.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/benni-neu-gxwpvhwqac3jrtw.jpg 1x, /assets/images/v/benni-neu-8cg0q21tzkcnpvf.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/t/benni-neu-yp9a815hf39kn1m.webp 1x, /assets/images/e/benni-neu-gqd183t6gvqd4g3.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/h/benni-neu-5evh9vpg25ewsy6.jpg 1x, /assets/images/0/benni-neu-edk7dw56wmgw2r1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/7/benni-neu-7a38h8r150dnwv5.webp" type="image/webp" width="1200" height="1600">
+<img src="/assets/images/x/benni-neu-nk8qzdf3y5z2996.jpg" width="1200" height="1600" alt loading="lazy">
+</picture>
+<span class="tag">
+Benjamin Keplinger
+</span>
+</figure>
+<div class="content">
+<time datetime="2027-01-03T12:00:00+01:00">03.01.2027 | 12:00 Uhr</time>
+<h3 class="h4">Live Musik Benjamin Kepling</h3>
+<p>Live-Musik auf der Sonnenalm!<br>Am Sonntag, den 03. Jänner 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!</p>
+<p>Ab 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.</p>
+<p>Also schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!</p>
+<p>Die Veranstaltung findet nur bei schönem Wetter statt.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/d/benni-neu-ee4hcy71m7rkd0v.webp 1x, /assets/images/0/benni-neu-fyxasg3jdrcd3xp.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/benni-neu-gxwpvhwqac3jrtw.jpg 1x, /assets/images/v/benni-neu-8cg0q21tzkcnpvf.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/t/benni-neu-yp9a815hf39kn1m.webp 1x, /assets/images/e/benni-neu-gqd183t6gvqd4g3.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/h/benni-neu-5evh9vpg25ewsy6.jpg 1x, /assets/images/0/benni-neu-edk7dw56wmgw2r1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/7/benni-neu-7a38h8r150dnwv5.webp" type="image/webp" width="1200" height="1600">
+<img src="/assets/images/x/benni-neu-nk8qzdf3y5z2996.jpg" width="1200" height="1600" alt loading="lazy">
+</picture>
+<span class="tag">
+Benjamin Keplinger
+</span>
+</figure>
+<div class="content">
+<time datetime="2027-01-24T12:00:00+01:00">24.01.2027 | 12:00 Uhr</time>
+<h3 class="h4">Live Musik Benjamin Kepling</h3>
+<p>Live-Musik auf der Sonnenalm!<br>Am Sonntag, den 24. Jänner 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!</p>
+<p>Ab 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.</p>
+<p>Also schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!</p>
+<p>Die Veranstaltung findet nur bei schönem Wetter statt.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/d/benni-neu-ee4hcy71m7rkd0v.webp 1x, /assets/images/0/benni-neu-fyxasg3jdrcd3xp.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/benni-neu-gxwpvhwqac3jrtw.jpg 1x, /assets/images/v/benni-neu-8cg0q21tzkcnpvf.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/t/benni-neu-yp9a815hf39kn1m.webp 1x, /assets/images/e/benni-neu-gqd183t6gvqd4g3.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/h/benni-neu-5evh9vpg25ewsy6.jpg 1x, /assets/images/0/benni-neu-edk7dw56wmgw2r1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/7/benni-neu-7a38h8r150dnwv5.webp" type="image/webp" width="1200" height="1600">
+<img src="/assets/images/x/benni-neu-nk8qzdf3y5z2996.jpg" width="1200" height="1600" alt loading="lazy">
+</picture>
+<span class="tag">
+Benjamin Keplinger
+</span>
+</figure>
+<div class="content">
+<time datetime="2027-02-08T12:00:00+01:00">08.02.2027 | 12:00 Uhr</time>
+<h3 class="h4">Live Musik Benjamin Kepling</h3>
+<p>Live-Musik auf der Sonnenalm!<br>Am Sonntag, den 08. Feber 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!</p>
+<p>Ab 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.</p>
+<p>Also schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!</p>
+<p>Die Veranstaltung findet nur bei schönem Wetter statt.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/d/benni-neu-ee4hcy71m7rkd0v.webp 1x, /assets/images/0/benni-neu-fyxasg3jdrcd3xp.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/benni-neu-gxwpvhwqac3jrtw.jpg 1x, /assets/images/v/benni-neu-8cg0q21tzkcnpvf.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/t/benni-neu-yp9a815hf39kn1m.webp 1x, /assets/images/e/benni-neu-gqd183t6gvqd4g3.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/h/benni-neu-5evh9vpg25ewsy6.jpg 1x, /assets/images/0/benni-neu-edk7dw56wmgw2r1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/7/benni-neu-7a38h8r150dnwv5.webp" type="image/webp" width="1200" height="1600">
+<img src="/assets/images/x/benni-neu-nk8qzdf3y5z2996.jpg" width="1200" height="1600" alt loading="lazy">
+</picture>
+<span class="tag">
+Benjamin Keplinger
+</span>
+</figure>
+<div class="content">
+<time datetime="2027-02-14T12:00:00+01:00">14.02.2027 | 12:00 Uhr</time>
+<h3 class="h4">Live Musik Benjamin Kepling</h3>
+<p>Live-Musik auf der Sonnenalm!<br>Am Sonntag, den 14. Feber 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!</p>
+<p>Ab 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.</p>
+<p>Also schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!</p>
+<p>Die Veranstaltung findet nur bei schönem Wetter statt.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div><div class="swiper-slide">
+<div class="inner">
+<figure class="image_container float_above">
+<picture>
+<source srcset="/assets/images/d/benni-neu-ee4hcy71m7rkd0v.webp 1x, /assets/images/0/benni-neu-fyxasg3jdrcd3xp.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/benni-neu-gxwpvhwqac3jrtw.jpg 1x, /assets/images/v/benni-neu-8cg0q21tzkcnpvf.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/t/benni-neu-yp9a815hf39kn1m.webp 1x, /assets/images/e/benni-neu-gqd183t6gvqd4g3.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/h/benni-neu-5evh9vpg25ewsy6.jpg 1x, /assets/images/0/benni-neu-edk7dw56wmgw2r1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/7/benni-neu-7a38h8r150dnwv5.webp" type="image/webp" width="1200" height="1600">
+<img src="/assets/images/x/benni-neu-nk8qzdf3y5z2996.jpg" width="1200" height="1600" alt loading="lazy">
+</picture>
+<span class="tag">
+Benjamin Keplinger
+</span>
+</figure>
+<div class="content">
+<time datetime="2027-03-07T12:00:00+01:00">07.03.2027 | 12:00 Uhr</time>
+<h3 class="h4">Live Musik Benjamin Kepling</h3>
+<p>Live-Musik auf der Sonnenalm!<br>Am Sonntag, den 07. März 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!</p>
+<p>Ab 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.</p>
+<p>Also schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!</p>
+<p>Die Veranstaltung findet nur bei schönem Wetter statt.</p>
+<p>Wir freuen uns auf euch!</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-nav">
+<div class="swiper-button-prev butprev31"></div>
+<div class="swiper-button-next butnext31"></div>
+</div>
+<script>document.addEventListener("DOMContentLoaded",function(){let speed=0;if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){speed=500}
+const swiper_31=new Swiper('.dreisw_31',{loop:!0,autoplay:{delay:5000,},speed:speed,slidesPerView:1,breakpoints:{600:{slidesPerView:1.4,},},navigation:{nextEl:'.butnext31',prevEl:'.butprev31',},})})</script>
+</div>
+</div>
+<!-- indexer::continue -->
+<section class="instagram-header">
+<h2>Einblicke</h2>
+<p class="subline">Momente vom Gschwandtkopf</p>
+<ul class="features">
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="16.338" height="15.657" viewBox="0 0 16.338 15.657">
+<path d="M3.657,16.149a.87.87,0,0,1-.846-1.062l1.051-4.63L.3,7.331A.869.869,0,0,1,.79,5.812l4.716-.428L7.371,1.02a.868.868,0,0,1,1.6,0l1.865,4.364,4.716.428a.869.869,0,0,1,.494,1.52l-3.565,3.125,1.051,4.63a.868.868,0,0,1-1.292.938l-4.067-2.43L4.1,16.026A.87.87,0,0,1,3.657,16.149Zm4.512-3.6a.87.87,0,0,1,.445.123l3.838,2.3-.992-4.37a.868.868,0,0,1,.275-.846L15.1,6.8l-4.453-.4a.867.867,0,0,1-.722-.526L8.169,1.75,6.409,5.868a.865.865,0,0,1-.719.524l-4.454.4L4.6,9.749a.867.867,0,0,1,.275.847l-.991,4.37L7.724,12.67A.87.87,0,0,1,8.169,12.547ZM5.47,5.468h0Zm5.4,0h0Zm0,0" transform="translate(0 -0.492)"/>
+</svg>
+Aktuelles
+</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="17.605" height="18.026" viewBox="0 0 17.605 18.026">
+<g transform="translate(-1.488 -1.237)">
+<path d="M2.237,20.882A.628.628,0,1,1,2,19.649s6.12-1.222,10.477-8.095a.628.628,0,0,1,1.061.673C8.85,19.615,2.237,20.882,2.237,20.882Z" transform="translate(0 -1.63)" fill-rule="evenodd"/>
+<path d="M9.146,8.669a.628.628,0,0,1-1.12.569A20.378,20.378,0,0,1,7.018,6.911.628.628,0,0,1,8.2,6.486a18.912,18.912,0,0,0,.945,2.182Z" transform="translate(-0.893 -0.786)" fill-rule="evenodd"/>
+<path d="M19.12,3.731a17.44,17.44,0,0,1,.312,6.187,9.966,9.966,0,0,1-3.254,6.35c-2.15,1.837-5.607,3.009-11.123,2.485a.629.629,0,0,1-.567-.58S4,11.32,8.865,6.891C10.938,5,13.985,3.539,18.474,3.264a.628.628,0,0,1,.646.467Zm-1.1.827A13.644,13.644,0,0,0,9.71,7.819c-3.644,3.319-3.979,8.137-3.983,9.73,4.724.358,7.741-.619,9.634-2.236a8.725,8.725,0,0,0,2.826-5.572,16.189,16.189,0,0,0-.171-5.184Z" transform="translate(-0.485 -0.329)" fill-rule="evenodd"/>
+<path d="M11.343,5.268a.628.628,0,1,1-.988.775A10.6,10.6,0,0,0,5.1,2.626,12.729,12.729,0,0,0,4.227,5.7a6.569,6.569,0,0,0,1.883,6.1.628.628,0,0,1-.841.933A7.8,7.8,0,0,1,2.985,5.518,13.715,13.715,0,0,1,4.2,1.576a.626.626,0,0,1,.732-.314,12.094,12.094,0,0,1,6.412,4.005Z" transform="translate(-0.225)" fill-rule="evenodd"/>
+</g>
+</svg>
+Outdoor
+</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="24.4" height="15.552" viewBox="0 0 24.4 15.552">
+<g transform="translate(0 -92.835)">
+<g transform="translate(0 92.835)">
+<g transform="translate(0 0)">
+<path d="M24.245,100.136c-.218-.3-5.412-7.3-12.045-7.3s-11.827,7-12.045,7.3a.805.805,0,0,0,0,.949c.218.3,5.412,7.3,12.045,7.3s11.827-7,12.045-7.3A.8.8,0,0,0,24.245,100.136ZM12.2,106.778c-4.886,0-9.118-4.648-10.371-6.168C3.08,99.089,7.3,94.444,12.2,94.444s9.118,4.647,10.371,6.168C21.32,102.132,17.1,106.778,12.2,106.778Z" transform="translate(0 -92.835)"/>
+</g>
+</g>
+<g transform="translate(7.374 95.784)">
+<g transform="translate(0 0)">
+<path d="M159.548,154.725a4.826,4.826,0,1,0,4.826,4.826A4.832,4.832,0,0,0,159.548,154.725Zm0,8.044a3.218,3.218,0,1,1,3.218-3.218A3.221,3.221,0,0,1,159.548,162.769Z" transform="translate(-154.722 -154.725)"/>
+</g>
+</g>
+</g>
+</svg>
+Insights
+</li>
+<li class="instagram">
+<a class="insta-handle button simple" href="https://www.instagram.com/gschwandtkopf/" target="_blank">
+Folge @gschwandtkopf auf Instagram				</a>
+</li>
+</ul>
+</section>    <!-- LightWidget WIDGET --><script type="text/plain" data-src="https://cdn.lightwidget.com/widgets/lightwidget.js" data-consent="lightwidget"></script><div class="consent-ph" data-consent-ph="lightwidget" role="group" aria-labelledby="consent-ph-1-t"><div class="consent-ph__box"><p class="consent-ph__title" id="consent-ph-1-t">Inhalt von LightWidget (Instagram-Beiträge) laden</p><p class="consent-ph__text">Mit dem Laden werden Daten, u. a. Ihre IP-Adresse, an LightWidget, betrieben von Black Sail Division übermittelt. <a href="https://lightwidget.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung des Anbieters<span class="consent-sr"> LightWidget, betrieben von Black Sail Division (öffnet in neuem Fenster)</span></a></p><div class="consent-ph__actions"><button type="button" class="consent-btn" data-consent-load><span class="consent__btn-label">Laden</span><span class="consent-sr">: LightWidget (Instagram-Beiträge)</span></button><label class="consent-ph__always" for="consent-ph-1-c"><input type="checkbox" id="consent-ph-1-c" data-consent-always> <span>Immer erlauben<span class="consent-sr">: LightWidget (Instagram-Beiträge)</span></span></label></div></div></div><iframe title="Instagram-Beiträge der Gschwandtkopf Lifte" scrolling="no" allowtransparency="true" class="lightwidget-widget" data-src="https://cdn.lightwidget.com/widgets/733a596f41b9520498f9a9d5cb16fdd1.html" data-consent="lightwidget" hidden></iframe>
+<section class="abenteuer-teaser">
+<div class="inside">
+<ul class="features">
+<li>Bereit für ein neues Abenteuer?</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25.34 26.62">
+<path class="st0" d="M25.09,9.09c-.55-1-1.81-1.36-2.81-.8l-2.31,1.28-2.07-3.17.6-.1c1.72-.3,2.88-1.95,2.58-3.67-.15-.83-.61-1.56-1.3-2.05-.69-.49-1.54-.67-2.37-.53s-1.56.61-2.05,1.3c-.49.69-.67,1.54-.53,2.37.02.09.04.18.06.27l.13.5h-6.47c-.75,0-1.45.41-1.81,1.07l-2.1,3.82c-.31.49-.4,1.04-.28,1.58s.45,1,.91,1.29c.96.61,2.24.32,2.85-.65.04-.07.08-.14.12-.21l1.53-2.77h2.2l-4.33,7.56H2.07c-1.14,0-2.07.93-2.07,2.06s.93,2.06,2.07,2.06h6.76c.73,0,1.41-.39,1.78-1.01l.96-1.62,2.41,1.9-1.69,4.21c-.42,1.06.09,2.26,1.15,2.69.51.21,1.07.2,1.58-.02.51-.22.9-.62,1.11-1.13l2.27-5.65c.34-.86.08-1.82-.64-2.39l-3.06-2.41,1.8-3.08,1.08,1.65c.59.9,1.79,1.2,2.73.68l3.99-2.22c1-.55,1.36-1.81.8-2.81ZM17.95.81c1.3,0,2.36,1.06,2.37,2.37h0c0,1.31-1.06,2.37-2.37,2.37s-2.37-1.06-2.37-2.37,1.06-2.37,2.37-2.37ZM23.89,11.2l-3.99,2.22c-.57.32-1.3.14-1.66-.41l-1.44-2.2c-.12-.19-.37-.24-.55-.12-.05.03-.1.08-.13.14l-2.31,3.94c-.1.17-.06.4.1.52l3.34,2.64c.44.35.6.93.39,1.45l-2.27,5.65c-.12.31-.36.56-.67.69-.16.07-.33.1-.49.1-.16,0-.32-.03-.47-.09-.64-.26-.96-.99-.7-1.64l1.81-4.5c.07-.17.02-.36-.12-.47l-3.01-2.38c-.17-.14-.43-.11-.56.06l-1.23,2.07c-.23.38-.64.62-1.08.62H2.07c-.32,0-.64-.11-.89-.34-.25-.23-.39-.54-.4-.88-.02-.69.52-1.28,1.22-1.3h5.88c.13-.03.28-.08.35-.2l4.79-8.36c.11-.19.05-.44-.15-.55-.06-.04-.12-.06-.2-.05h-3.14c-.15,0-.28.08-.35.21l-1.63,2.96c-.39.7-1.43.84-1.99.28-.24-.24-.37-.55-.37-.89,0-.21.05-.42.16-.6l2.1-3.82c.22-.4.64-.65,1.1-.65h7.04l.12.12c.27.27.59.49.94.65l.11.05,2.76,4.22c.12.18.35.23.53.13l2.64-1.47c.61-.34,1.37-.12,1.71.49.33.61.11,1.38-.49,1.71Z"/>
+</svg>
+</li>
+<li>Ja!</li>
+<li>
+<svg width="100%" height="100%" viewBox="0 0 23 18" version="1.1" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.119,5.328l-11.43,11.565l-0.002,0.002c-1.172,1.165 -3.093,1.165 -4.266,-0.001l-1.772,-1.772l-3.723,-3.674c-0.591,-0.569 -0.926,-1.355 -0.926,-2.176c-0,-1.656 1.363,-3.018 3.018,-3.018c0.82,-0 1.606,0.334 2.174,0.924l3.356,3.315l9.301,-9.386l0.001,-0.002c1.172,-1.165 3.093,-1.165 4.265,-0.001c0.566,0.558 0.885,1.32 0.885,2.114c0,0.793 -0.318,1.553 -0.881,2.11Zm-0.723,-0.724c0.372,-0.366 0.581,-0.865 0.581,-1.386c-0,-0.521 -0.21,-1.021 -0.582,-1.387c-0.775,-0.77 -2.047,-0.771 -2.823,-0.001l-10.017,10.109l-4.091,-4.042l-0.004,-0.005c-0.377,-0.393 -0.898,-0.615 -1.442,-0.615c-1.094,-0 -1.995,0.9 -1.995,1.995c0,0.544 0.223,1.065 0.618,1.444l3.729,3.68l1.331,1.331l0.442,0.442c0.776,0.771 2.046,0.771 2.822,0.001l11.429,-11.564l0.002,-0.002Z" style="fill:white;"/>
+</svg>
+</li>
+</ul>
+<div class="progress"></div>
+<a class="button inverted" href="https://bookingengine.casablanca.at/de/a_6100_gschw/homepage" target="_blank" rel="noopener">
+Unterkunft buchen
+</a>
+</div>
+</section>
+<div class="cols-2 content-element-group">
+<section class="activity-info">
+<h2>Skiverleih & -service</h2>
+<p class="subline">Snowboard-Ski-Service</p>
+<div class="box">
+<figure>
+<picture>
+<source srcset="/assets/images/4/gschwandtkopf-lifte-startseite-winter-skiverleih-7q5twdzbk4x3qg5.webp 1x, /assets/images/1/gschwandtkopf-lifte-startseite-winter-skiverleih-a1brj6ahpmm4kxn.webp 2x" media="(min-width: 1000px)" type="image/webp" width="635" height="461">
+<source srcset="/assets/images/v/gschwandtkopf-lifte-startseite-winter-skiverleih-tx4jzzf965vjs47.jpg 1x, /assets/images/4/gschwandtkopf-lifte-startseite-winter-skiverleih-sbpxkrehwh5peg7.jpg 2x" media="(min-width: 1000px)" width="635" height="461">
+<source srcset="/assets/images/8/gschwandtkopf-lifte-startseite-winter-skiverleih-8xwy77ps8x3jb4n.webp 1x, /assets/images/n/gschwandtkopf-lifte-startseite-winter-skiverleih-29nks8r26zykdgz.webp 2x" type="image/webp" width="550" height="260">
+<source srcset="/assets/images/y/gschwandtkopf-lifte-startseite-winter-skiverleih-cxb0yb4ywphkq42.jpg 1x, /assets/images/w/gschwandtkopf-lifte-startseite-winter-skiverleih-ap4br5y3dt7tcj0.jpg 2x" width="550" height="260">
+<source srcset="/assets/images/h/gschwandtkopf-lifte-startseite-winter-skiverleih-tvft73nh2ggacp7.webp" type="image/webp" width="5000" height="2812">
+<img src="/assets/images/j/gschwandtkopf-lifte-startseite-winter-skiverleih-an7r1s3crqw06rx.jpg" width="5000" height="2812" alt="Verkaufsraum des Skiverleihs mit Theken, Helmen und Skischuhen" loading="lazy">
+</picture>
+</figure>
+<div class="content">
+<h3 class="h4">SCHIMEIER – Exzellenter Wintersportservice auf höchstem Niveau</h3>
+<p>SCHIMEIER steht für Ski- und Snowboardverleih mit persönlicher Beratung und hochwertigem Material. Im Shop gibt es das passende Zubehör, und beim Bootfitting passen wir Skischuhe individuell an. Unser Skiservice mit der Wintersteiger Jupiter bringt Ski und Boards in Bestform. Im Skidepot ist die Ausrüstung sicher verwahrt, und die Skischuhe sind jeden Morgen warm und trocken.</p>
+<div class="greenbox">
+<h3 class="h4">Kontakt</h3>
+<div class="cols">
+<p><strong>SCHIMEIER Skiverleih &amp; -shop<br></strong>Am Gschwandtkopf 702, 6100 Seefeld in Tirol</p>
+<p>Telefon: +43 5212 4152</p>
+<p>Web: www.schimeier.at</p>
+<p>Mail: info@schimeier.at</p>					</div>
+</div>
+</div>
+</div>
+</section>
+<section class="activity-info">
+<h2>Skischule</h2>
+<p class="subline">Von Anfänger bis Profi</p>
+<div class="box">
+<figure>
+<picture>
+<source srcset="/assets/images/r/skilehrer26-fa5j9p7k1vscaw0.webp 1x, /assets/images/v/skilehrer26-0xz71d1k4yd6psc.webp 2x" media="(min-width: 1000px)" type="image/webp" width="635" height="461">
+<source srcset="/assets/images/9/skilehrer26-qsjjdncnb6fpzqw.jpg 1x, /assets/images/y/skilehrer26-qca097n06pxr27y.jpg 2x" media="(min-width: 1000px)" width="635" height="461">
+<source srcset="/assets/images/7/skilehrer26-q9y2y9415z6x5kv.webp 1x, /assets/images/5/skilehrer26-pca2psap9gskm0d.webp 2x" type="image/webp" width="550" height="260">
+<source srcset="/assets/images/a/skilehrer26-a10x99xpeqjtn81.jpg 1x, /assets/images/e/skilehrer26-j7kfnm6dh0nw61w.jpg 2x" width="550" height="260">
+<source srcset="/assets/images/t/skilehrer26-3hhxd8szrbvmhad.webp" type="image/webp" width="4000" height="2667">
+<img src="/assets/images/y/skilehrer26-40m5c4pqgd1f4w4.jpg" width="4000" height="2667" alt="Skilehrerinnen und Skilehrer in roten Jacken auf der Piste vor verschneiten Bergen" loading="lazy">
+</picture>
+</figure>
+<div class="content">
+<h3 class="h4">Skischule Sport Aktiv – Direkt am Gschwandtkopf</h3>
+<p>Mitten im Skigebiet und direkt bei uns im Haus befindet sich die Skischule Sport Aktiv. Dank der idealen Lage können Sie ganz unkompliziert und ohne lange Wege in Ihren Skitag starten.</p>
+<p>Ob erste Schwünge im Schnee oder die Verbesserung der eigenen Skitechnik – hier stehen Spaß am Wintersport, persönliche Betreuung und individuelle Lernerfolge im Mittelpunkt. Beste Voraussetzungen für einen gelungenen Skitag am Gschwandtkopf.</p>
+<div class="greenbox">
+<h3 class="h4">Kontakt</h3>
+<div class="cols">
+<p><strong>Skischule Sport Aktiv – Direkt am Gschwandtkopf<br></strong>Am Gschwandtkopf 702, 6100 Seefeld in Tirol</p>
+<p>Telefon: +43 5212 99870</p>
+<p>Web: www.skisportaktiv.at</p>
+<p>Mail: office@skisportaktiv.at</p>					</div>
+</div>
+</div>
+</div>
+</section>
+<section class="activity-info">
+<h2>Skischule</h2>
+<p class="subline">Von Anfänger bis Profi</p>
+<div class="box">
+<figure>
+<picture>
+<source srcset="/assets/images/6/gschwandtkopf-lifte-startseite-winter-skischule-zs7hke46n9xm2pr.webp 1x, /assets/images/4/gschwandtkopf-lifte-startseite-winter-skischule-v7h861083qejchp.webp 2x" media="(min-width: 1000px)" type="image/webp" width="635" height="461">
+<source srcset="/assets/images/v/gschwandtkopf-lifte-startseite-winter-skischule-1yw3n3zhzm77c74.jpg 1x, /assets/images/2/gschwandtkopf-lifte-startseite-winter-skischule-mwr8yw7363s19pw.jpg 2x" media="(min-width: 1000px)" width="635" height="461">
+<source srcset="/assets/images/3/gschwandtkopf-lifte-startseite-winter-skischule-8svf0yvvj25wx9c.webp 1x, /assets/images/n/gschwandtkopf-lifte-startseite-winter-skischule-knw7yevv6pnn5s2.webp 2x" type="image/webp" width="550" height="260">
+<source srcset="/assets/images/s/gschwandtkopf-lifte-startseite-winter-skischule-earnjawppjmjs2b.jpg 1x, /assets/images/f/gschwandtkopf-lifte-startseite-winter-skischule-0kmnchv0y3bc61h.jpg 2x" width="550" height="260">
+<source srcset="/assets/images/r/gschwandtkopf-lifte-startseite-winter-skischule-jekbzrq5xd8rac2.webp" type="image/webp" width="3318" height="2519">
+<img src="/assets/images/g/gschwandtkopf-lifte-startseite-winter-skischule-p5drxegsz4g172a.jpg" width="3318" height="2519" alt="Skilehrer in roten Anzügen jubeln mit erhobenen Ski und Snowboard" loading="lazy">
+</picture>
+</figure>
+<div class="content">
+<h3 class="h4">Skischule Mösern - Seefeld <br><br></h3>
+<p>Ob Kinder, Erwachsene oder Familien – bei uns lernst du Skifahren persönlich, sicher und mit viel Freude. Direkt am Gschwandtkopf in Seefeld bieten wir Kinderkurse, Privatunterricht, Snowboard- und Langlaufunterricht.</p>
+<p>Klein, familiär und persönlich.</p>
+<div class="greenbox">
+<h3 class="h4">Kontakt</h3>
+<div class="cols">
+<p><strong>Skischule &amp; Skiverleih Mösern-Seefeld<br></strong>Möserer Dorfstraße 28, 6100 Seefeld in Tirol</p>
+<p>Telefon: +43 5212 4736</p>
+<p>Web: www.skischule-moesern.com</p>
+<p>Mail: office@skischule-moesern.com</p>					</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="rsce_slider">
+<div class="intro">
+<h2>Aktivitäten</h2>
+<p class="subline">Rund um den Gschwandtkopf</p>
+<p>Seefeld bietet eine Palette aus verschiedenen Aktivitäten auch abseits der Piste</p>
+</div>
+<div class="swiper-layout-block">
+<div class="swiper-container swiper dreisw_9152">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="inner">
+<figure>
+<picture>
+<source srcset="/assets/images/j/langlaufen-in-seefeld-langlaeufe-2r1xh6qs51bhxvw.webp 1x, /assets/images/x/langlaufen-in-seefeld-langlaeufe-xhy9b9czffe2trw.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/t/langlaufen-in-seefeld-langlaeufe-ynqm210ykshc8be.jpg 1x, /assets/images/2/langlaufen-in-seefeld-langlaeufe-gzy0z9z57ha7dn9.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/m/langlaufen-in-seefeld-langlaeufe-55a15aqdv4dp2ma.webp 1x, /assets/images/x/langlaufen-in-seefeld-langlaeufe-0fyasyaxf7mycmh.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/0/langlaufen-in-seefeld-langlaeufe-2ksj6wqzw1j3gxa.jpg 1x, /assets/images/9/langlaufen-in-seefeld-langlaeufe-hwj4pnypppbb48k.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/g/langlaufen-in-seefeld-langlaeufe-0g0basqachj0v02.webp" type="image/webp" width="4000" height="2995">
+<img src="/assets/images/7/langlaufen-in-seefeld-langlaeufe-5br1jqrj61yyv3m.jpg" width="4000" height="2995" alt loading="lazy">
+</picture>
+<span class="tag">Wintersport</span>
+</figure>
+<div class="content">
+<h3 class="h4">Langlaufen</h3>
+<p>Seefeld gehört zu den bekanntesten Langlaufregionen der Alpen – zweimal Olympia, einmal Nordische Ski-WM. Hunderte Loipenkilometer über das Hochplateau, klassisch oder Skating, von flach für Einsteiger bis anspruchsvoll. Wer Winter aktiv statt am Lift erleben will, ist hier richtig.</p>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="inner">
+<figure>
+<picture>
+<source srcset="/assets/images/d/winterwandern-mit-hund-im-wildmo-6z19m5g2jm4x6sp.webp 1x, /assets/images/7/winterwandern-mit-hund-im-wildmo-z8gr1j12h38d6mw.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/e/winterwandern-mit-hund-im-wildmo-314s07yv670ad0b.jpg 1x, /assets/images/a/winterwandern-mit-hund-im-wildmo-3hdb7ae9kcxymrd.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/d/winterwandern-mit-hund-im-wildmo-awc400chqtkd2ts.webp 1x, /assets/images/4/winterwandern-mit-hund-im-wildmo-pd3qzvzc7wyvbts.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/r/winterwandern-mit-hund-im-wildmo-f5a5zv0myz7z9za.jpg 1x, /assets/images/j/winterwandern-mit-hund-im-wildmo-1d2z8e410fhr6qa.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/8/winterwandern-mit-hund-im-wildmo-z007225jsxt2a9s.webp" type="image/webp" width="4000" height="2970">
+<img src="/assets/images/4/winterwandern-mit-hund-im-wildmo-0e9h2y0dcr69wdh.jpg" width="4000" height="2970" alt loading="lazy">
+</picture>
+<span class="tag">Zu Fuß</span>
+</figure>
+<div class="content">
+<h3 class="h4">Winterwandern</h3>
+<p>Geräumte Wege über das verschneite Plateau, vorbei an stillen Wäldern und mit Blick auf Karwendel und Wetterstein. Kein Können nötig, nur warme Schuhe – Winter im eigenen Tempo. Perfekt für ruhige Tage abseits der Piste.</p>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="inner">
+<figure>
+<picture>
+<source srcset="/assets/images/5/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-dr31nbrtrqdxzvg.webp 1x, /assets/images/p/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-ray62pfx7c1fy3a.webp 1.785x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/v/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-f9jcps2bhk1cbwg.jpeg 1x, /assets/images/h/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-xvfn0zcme55fvbq.jpeg 1.785x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/4/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-cp1bt2whk5jts8v.webp 1x, /assets/images/v/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-6c6da37ap7qw25n.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/a/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-pqmq8s41f547bg0.jpeg 1x, /assets/images/y/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-qdrqy4203emz2bw.jpeg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/1/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-vhge88cty271gt2.webp" type="image/webp" width="887" height="985">
+<img src="/assets/images/z/gschwandtkopf-lifte-startseite-winter-aktivitaeten-skifahren-jeasd26zm0tfh95.jpeg" width="887" height="985" alt="Skifahrer im weißen Anzug fährt im Gegenlicht über die Piste" loading="lazy">
+</picture>
+<span class="tag">Wintersport</span>
+</figure>
+<div class="content">
+<h3 class="h4">Skifahren</h3>
+<p>Überschaubare, familienfreundliche Pisten direkt vor der Tür – kurze Wege, kein Gedränge, schneller Spaß. Ideal für Familien und alle, die den großen Skizirkus nicht brauchen. Abwechslung bieten mehrere kleine Skigebiete rund um die Hochebene.</p>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="inner">
+<figure>
+<picture>
+<source srcset="/assets/images/1/schneeschuhwanderung-3-6nxyxt9pkm1v7cq.webp 1x, /assets/images/h/schneeschuhwanderung-3-s4rkks5ezdae2qa.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/c/schneeschuhwanderung-3-va6t1tqgwpr69xe.jpg 1x, /assets/images/g/schneeschuhwanderung-3-rw5es9743yt3yam.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/n/schneeschuhwanderung-3-emzrx06mt3y5q34.webp 1x, /assets/images/2/schneeschuhwanderung-3-zmwgpbgreqvqgqe.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/t/schneeschuhwanderung-3-d60dgty4za93000.jpg 1x, /assets/images/0/schneeschuhwanderung-3-jkceeq056vmspq1.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/h/schneeschuhwanderung-3-4k9m1r7j3ny9cnz.webp" type="image/webp" width="4000" height="2667">
+<img src="/assets/images/0/schneeschuhwanderung-3-ne75807sjn5786b.jpg" width="4000" height="2667" alt loading="lazy">
+</picture>
+<span class="tag">Zu Fuß</span>
+</figure>
+<div class="content">
+<h3 class="h4">Schneeschuhwandern</h3>
+<p>Raus aus den gespurten Wegen, rein in den unberührten Schnee. Mit Schneeschuhen erreichst du stille Winkel, die sonst niemand sieht – ruhig, naturnah, entschleunigend. Für Einsteiger ebenso wie für Geübte.</p>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="inner">
+<figure>
+<picture>
+<source srcset="/assets/images/f/eislaufen-vor-dem-seekirchl-1-se-5vxahbpgfqh12s8.webp 1x, /assets/images/s/eislaufen-vor-dem-seekirchl-1-se-n1sm3ghr3tpvt9v.webp 2x" media="(max-width: 1299px)" type="image/webp" width="550" height="289">
+<source srcset="/assets/images/0/eislaufen-vor-dem-seekirchl-1-se-zpcfnmpw2f53rkw.jpg 1x, /assets/images/m/eislaufen-vor-dem-seekirchl-1-se-4wk6p0txr70h13a.jpg 2x" media="(max-width: 1299px)" width="550" height="289">
+<source srcset="/assets/images/3/eislaufen-vor-dem-seekirchl-1-se-w05wnad8bmryj55.webp 1x, /assets/images/8/eislaufen-vor-dem-seekirchl-1-se-fn158p3gx5w5qmr.webp 2x" media="(min-width: 1300px)" type="image/webp" width="420" height="420">
+<source srcset="/assets/images/g/eislaufen-vor-dem-seekirchl-1-se-xwg8dj5jhcj1afm.jpg 1x, /assets/images/4/eislaufen-vor-dem-seekirchl-1-se-fbw58dxqjfhxp73.jpg 2x" media="(min-width: 1300px)" width="420" height="420">
+<source srcset="/assets/images/t/eislaufen-vor-dem-seekirchl-1-se-y4vcxxzvk9m4kqx.webp" type="image/webp" width="4000" height="2667">
+<img src="/assets/images/w/eislaufen-vor-dem-seekirchl-1-se-b8y6995bh4ywt79.jpg" width="4000" height="2667" alt loading="lazy">
+</picture>
+<span class="tag">Wintersport</span>
+</figure>
+<div class="content">
+<h3 class="h4">Eislaufen</h3>
+<p>Runden drehen unter freiem Himmel, mit Bergkulisse rundum. Der Kunsteisplatz im Ortszentrum macht Eislaufen zum winterlichen Dauerprogramm – für Familien, Paare und alle dazwischen. Schlittschuhe an und los.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-nav">
+<div class="swiper-button-prev butprev9152"></div>
+<div class="swiper-button-next butnext9152"></div>
+</div>
+<script>document.addEventListener("DOMContentLoaded",function(){let speed=0;if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){speed=500}
+const swiper_9152=new Swiper('.dreisw_9152',{loop:!0,autoplay:{delay:5000,},speed:speed,slidesPerView:1,breakpoints:{600:{slidesPerView:1.4,},},navigation:{nextEl:'.butnext9152',prevEl:'.butprev9152',},})})</script>
+</div>
+</section>
+</main>
+</div>
+<footer>
+<section class="footer-image">
+<picture>
+<source srcset="/assets/images/g/gschwandtkopf-lifte-winter-footer-508655nbwt79k8f.webp 540w, /assets/images/7/gschwandtkopf-lifte-winter-footer-rej3eexe33ve0g4.webp 1080w" sizes="100vw" media="(max-width: 599px)" type="image/webp" width="540" height="840">
+<source srcset="/assets/images/r/gschwandtkopf-lifte-winter-footer-v8dqkeg9s285ack.png 540w, /assets/images/h/gschwandtkopf-lifte-winter-footer-edt1ts47r5j8wyh.png 1080w" sizes="100vw" media="(max-width: 599px)" width="540" height="840">
+<source srcset="/assets/images/6/gschwandtkopf-lifte-winter-footer-argw2049ds4typ2.webp 1400w, /assets/images/v/gschwandtkopf-lifte-winter-footer-7srqh6envvz8ddh.webp 2800w" sizes="100vw" media="(min-width: 600px)" type="image/webp" width="1400" height="397">
+<source srcset="/assets/images/p/gschwandtkopf-lifte-winter-footer-8kygm4wp1h48mjq.png 1400w, /assets/images/b/gschwandtkopf-lifte-winter-footer-e1r65jzgvee77jf.png 2800w" sizes="100vw" media="(min-width: 600px)" width="1400" height="397">
+<source srcset="/assets/images/5/gschwandtkopf-lifte-winter-footer-y1191bvmjwedjnt.webp" type="image/webp" width="5272" height="2962">
+<img src="/assets/images/9/gschwandtkopf-lifte-winter-footer-mqeyex7gfe4pztw.png" width="5272" height="2962" alt="Verschneites Seefeld mit Skipiste am Gschwandtkopf aus der Luft" loading="lazy">
+</picture>
+<div class="inside">
+<div class="firma">Schneider GmbH & Co. KG</div>
+<a class="button location" href="https://www.google.de/maps/dir//Gschwandtkopf+702,+6100+Seefeld+in+Tirol,+Österreich" target="_blank">Gschwandtkopf 702, 6100 Seefeld in Tirol</a>
+<a class="button mail" href="mailto:info@gschwandtkopf.com">info@gschwandtkopf.com</a>
+<a class="button phone" href="tel:004352122490">+43 5212 2490</a>
+</div>
+</section>
+<div class="top content-element-group">
+<div class="logo content-image">
+<figure>
+<a href="/">                                                                                    <img src="/assets/images/y/Gschwandtkopf_Lifte_Logo-grazvgpxbzgnfpd.svg" alt="Gschwandtkopf Lifte – zur Startseite" title="Zur Startseite" width="510" height="206" loading="lazy">
+</a>
+</figure>
+</div>
+<div class="content-text">
+<h2>Skigebiet</h2>
+<ul>
+<li><a href="/lifte-pisten">Pistenplan</a></li>
+<li><a href="/lifte-pisten">Lifte &amp; Bahnen</a></li>
+<li><a href="/lifte-pisten#tarife">Tarife</a></li>
+<li>Webcam</li>
+<li><a href="/sonnenalm-2">Sonnenalm</a></li>
+</ul>
+</div>
+<div class="content-text">
+<h2>Appartements</h2>
+<ul>
+<li><a href="/appartements-2">Übersicht</a></li>
+<li><a href="https://bookingengine.casablanca.at/de/a_6100_gschw/homepage" target="_blank" rel="noopener">Buchen</a></li>
+</ul>
+</div>
+<div class="content-text">
+<h2>Allgemeines</h2>
+<ul>
+<li><a href="/kontakt-2#anfahrt">Anfahrt</a></li>
+<li><a href="/faqs">FAQ</a></li>
+<li><a href="/kontakt-2">Kontaktformular</a></li>
+<li><a href="/feste-feiern-2">Feste feiern</a></li>
+</ul>
+</div>
+<div class="content-text">
+<h2>Soziale Medien</h2>
+<ul>
+<li><a href="https://www.instagram.com/gschwandtkopf/">Instagram</a></li>
+<li><a href="https://www.facebook.com/Gschwandtkopf">Facebook</a></li>
+</ul>
+</div>
+</div>
+<section class="bottom">
+<!-- indexer::stop -->
+<nav class="mod_navigation block" aria-label="Rechtliches Navigation">
+<a href="/winter#skipNavigation30" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li><a href="/impressum">Impressum</a></li>
+<li><a href="/datenschutz">Datenschutzbestimmungen</a></li>
+<li><a href="/barrierefreiheit">Barrierefreiheitserklärung</a></li>
+<li><a href="#cookie-einstellungen" class="consent-link" data-consent-open aria-haspopup="dialog" hidden>Cookie-Einstellungen</a></li>
+</ul>
+<span id="skipNavigation30" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<span>2026&nbsp;&copy; <a href="https://www.ik2d.de">IK2D Werbeagentur</a></span>
+</section>
+</footer>
+</div>
+<div class="clickCover"></div>
+<div id="mobile-navigation">
+<div class="scrollContainer">
+<!-- indexer::stop -->
+<nav class="mod_navigation block">
+<h4>Ein Berg – drei Bereiche</h4>
+<a href="/winter#skipNavigation36" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li>
+<a href="/lifte-pisten">Lifte &amp; Pisten</a></li>
+<li>
+<a href="/appartements-2">Appartements</a></li>
+<li>
+<a href="/sonnenalm-2">Sonnenalm</a></li>
+</ul>
+<span id="skipNavigation36" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<!-- indexer::stop -->
+<nav class="mod_navigation block">
+<h4>Betreiber</h4>
+<a href="/winter#skipNavigation33" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li>
+<a href="/ueber-uns">Über uns</a></li>
+<li>
+<a href="/karriere">Karriere</a></li>
+</ul>
+<span id="skipNavigation33" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<!-- indexer::stop -->
+<nav class="mod_navigation block">
+<h4>Allgemeines</h4>
+<a href="/winter#skipNavigation35" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li>
+<a href="/feste-feiern-2">Feste feiern</a></li>
+<li>
+<a href="/faqs">FAQs</a></li>
+<li>
+<a href="/kontakt-2">Kontakt</a></li>
+<li>
+<a href="https://skigebiet-seefeld.at/kontakt-2#anfahrt">Anfahrt</a></li>
+</ul>
+<span id="skipNavigation35" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<div class="dashboard">
+<div>
+<span class="label">Gschwandtkopf Lifte</span>
+<span class="status closed">Geschlossen</span>
+</div>
+<div>
+<span class="label">Sonnenalm</span>
+<span class="status closed">
+Geschlossen		</span>
+</div>
+<div>
+<span class="label">Wetter</span>
+<div class="wetter">
+<span class="wetter__wert">
+<span class="wetter__icon" style="--icon: url('/files/theme/images/wetter/13n.png')" aria-hidden="true"></span>
+Schnee				</span>
+<span class="wetter__wert">
+<span class="wetter__icon" style="--icon: url('/files/theme/images/wetter/thermometer.svg')" aria-hidden="true"></span>
+0&nbsp;°C
+</span>
+</div>
+</div>
+<div class="webcam">
+<span class="label">Live-Webcam</span>
+<a class="button simple" href="https://www.bergfex.at/seefeld-gschwandtkopf/webcams/c25770/" target="_blank" rel="noopener" aria-label="Live-Webcam ansehen (öffnet in neuem Tab)">
+Ansehen
+</a>
+</div>
+<div class="fruehbucher-badge content-image">
+<figure>
+<a target="_blank" href="https://www.seefeld.com/de/frueh-buchen-echt-sparen.html" rel="noreferrer noopener">                                            <picture>
+<source srcset="/assets/images/w/stoerer_skipassfruehbuecher-p521gyym2w7436v.webp" type="image/webp" width="436" height="494">
+<img src="/assets/images/r/stoerer_skipassfruehbuecher-9y51w7ar2gsarp7.png" alt="Früh buchen – echt sparen: 25 % Ermäßigung auf die Happy Ski Card ab zwei Tagen" width="436" height="494" loading="lazy">
+</picture>
+</a>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<script src="/files/theme/js/inn-gtranslate.js" defer></script><script src="/files/theme/js/main.js?v=6171e2de"></script><script src="/files/theme/js/swiper-bundle.min.js?v=5b1d5bbd"></script>
+<script src="https://cdn.barrigo.de/widget.js?key=PRJ-MX7ELXRM-0RCB5"></script>
+<script>BarrigoWidget.init({"language":"de","serialNo":"PRJ-MX7ELXRM-0RCB5"})</script>
+<script type="application/ld+json">
+{
+    "@context": "https:\/\/schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage"
+        },
+        {
+            "@id": "#\/schema\/image\/81336338-d69f-11f1-b0d2-dbe69606650e",
+            "@type": "ImageObject",
+            "contentUrl": "\/assets\/images\/r\/stoerer_skipassfruehbuecher-9y51w7ar2gsarp7.png"
+        },
+        {
+            "@id": "#\/schema\/events\/6",
+            "@type": "Event",
+            "description": "Adventsingen auf der Sonnenalm Am 20. Dezember 2026 ab 12 Uhr laden wir euch herzlich zum Adventsingen mit Toni und Romed auf der Sonnenalm am Gschwandtkopf ein.\nGenießt mit uns einen gemütlichen Nachmittag voller weihnachtlicher Klänge und stimmt euch auf die bevorstehenden Feiertage ein.\nDas Adventsingen findet bei jedem Wetter statt – je nach Witterung drinnen oder draußen.\nWir freuen uns auf euch!",
+            "endDate": "2026-12-20T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/4a4a6fa4-ef1f-11f1-b694-b139a6f4df61",
+                "@type": "ImageObject",
+                "contentUrl": "\/assets\/images\/f\/gitarrist-in-alpenhuette-mit-rot-57hrswyq1dssh25.png",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/f\/gitarrist-in-alpenhuette-mit-rot-57hrswyq1dssh25.png"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Sonnenalm"
+            },
+            "name": "Adventsingen",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2026-12-20T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/5",
+            "@type": "Event",
+            "description": "Live-Musik auf der Sonnenalm!Am Sonntag, den 27. Dezember 2026, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!\nAb 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.\nAlso schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!\nDie Veranstaltung findet nur bei schönem Wetter statt.\nWir freuen uns auf euch!",
+            "endDate": "2026-12-27T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/1f46746c-ef1d-11f1-aa24-7b9ab60305d2",
+                "@type": "ImageObject",
+                "caption": "Benjamin Keplinger",
+                "contentUrl": "\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "Live Musik Benjamin Kepling",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2026-12-27T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/13",
+            "@type": "Event",
+            "description": "Sonnige Beats auf der Sonnenalm\nAm 27. Dezember ab 12 Uhr sorgen S!mon &amp; Aitch mit entspannter Lounge- und House-Musik für die passende Stimmung auf der Sonnenalm am Gschwandtkopf.\nGenießt die Wintersonne, lasst den Blick über die Berge schweifen und verbringt einen gemütlichen Nachmittag mit feinen Beats im Hintergrund.\nFindet nur bei schönem Wetter statt.",
+            "endDate": "2026-12-27T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/0f2ecc3e-ef20-11f1-b562-b74948b92f74",
+                "@type": "ImageObject",
+                "contentUrl": "\/assets\/images\/k\/dj-qmzd68rdykzxw9f.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/k\/dj-qmzd68rdykzxw9f.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "DJ Duo",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2026-12-27T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/7",
+            "@type": "Event",
+            "description": "Live-Musik auf der Sonnenalm!Am Sonntag, den 03. Jänner 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!\nAb 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.\nAlso schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!\nDie Veranstaltung findet nur bei schönem Wetter statt.\nWir freuen uns auf euch!",
+            "endDate": "2027-01-03T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/1f46746c-ef1d-11f1-aa24-7b9ab60305d2",
+                "@type": "ImageObject",
+                "caption": "Benjamin Keplinger",
+                "contentUrl": "\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "Live Musik Benjamin Kepling",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2027-01-03T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/8",
+            "@type": "Event",
+            "description": "Live-Musik auf der Sonnenalm!Am Sonntag, den 24. Jänner 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!\nAb 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.\nAlso schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!\nDie Veranstaltung findet nur bei schönem Wetter statt.\nWir freuen uns auf euch!",
+            "endDate": "2027-01-24T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/1f46746c-ef1d-11f1-aa24-7b9ab60305d2",
+                "@type": "ImageObject",
+                "caption": "Benjamin Keplinger",
+                "contentUrl": "\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "Live Musik Benjamin Kepling",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2027-01-24T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/9",
+            "@type": "Event",
+            "description": "Live-Musik auf der Sonnenalm!Am Sonntag, den 08. Feber 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!\nAb 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.\nAlso schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!\nDie Veranstaltung findet nur bei schönem Wetter statt.\nWir freuen uns auf euch!",
+            "endDate": "2027-02-08T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/1f46746c-ef1d-11f1-aa24-7b9ab60305d2",
+                "@type": "ImageObject",
+                "caption": "Benjamin Keplinger",
+                "contentUrl": "\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "Live Musik Benjamin Kepling",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2027-02-08T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/10",
+            "@type": "Event",
+            "description": "Live-Musik auf der Sonnenalm!Am Sonntag, den 14. Feber 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!\nAb 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.\nAlso schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!\nDie Veranstaltung findet nur bei schönem Wetter statt.\nWir freuen uns auf euch!",
+            "endDate": "2027-02-14T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/1f46746c-ef1d-11f1-aa24-7b9ab60305d2",
+                "@type": "ImageObject",
+                "caption": "Benjamin Keplinger",
+                "contentUrl": "\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "Live Musik Benjamin Kepling",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2027-02-14T12:00:00+01:00"
+        },
+        {
+            "@id": "#\/schema\/events\/11",
+            "@type": "Event",
+            "description": "Live-Musik auf der Sonnenalm!Am Sonntag, den 07. März 2027, ist es wieder so weit – Benjamin Keplinger bringt Stimmung auf den Berg!\nAb 12:00 Uhr heißt es: Wintersonne genießen, die traumhafte Aussicht feiern und dabei feinste Live-Musik hören.\nAlso schnappt euch eure Freunde, kommt vorbei und verbringt einen stimmungsvollen Tag bei uns auf der Sonnenalm!\nDie Veranstaltung findet nur bei schönem Wetter statt.\nWir freuen uns auf euch!",
+            "endDate": "2027-03-07T12:00:00+01:00",
+            "eventAttendanceMode": "https:\/\/schema.org\/OfflineEventAttendanceMode",
+            "eventStatus": "https:\/\/schema.org\/EventScheduled",
+            "image": {
+                "@id": "#\/schema\/image\/1f46746c-ef1d-11f1-aa24-7b9ab60305d2",
+                "@type": "ImageObject",
+                "caption": "Benjamin Keplinger",
+                "contentUrl": "\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg",
+                "url": "https:\/\/skigebiet-seefeld.at\/assets\/images\/x\/benni-neu-nk8qzdf3y5z2996.jpg"
+            },
+            "location": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AT",
+                    "addressLocality": "Seefeld in Tirol",
+                    "addressRegion": "Tirol",
+                    "postalCode": "6100",
+                    "streetAddress": "Gschwandtkopf 702"
+                },
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "name": "Live Musik Benjamin Kepling",
+            "organizer": {
+                "@type": "Organization",
+                "name": "Happy Gschwandtkopf Lifte",
+                "url": "https:\/\/skigebiet-seefeld.at\/"
+            },
+            "startDate": "2027-03-07T12:00:00+01:00"
+        },
+        {
+            "@id": "https:\/\/skigebiet-seefeld.at\/sommer#betrieb",
+            "@type": "SportsActivityLocation",
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "AT",
+                "addressLocality": "Seefeld in Tirol",
+                "addressRegion": "Tirol",
+                "postalCode": "6100",
+                "streetAddress": "Gschwandtkopf 702"
+            },
+            "alternateName": "Gschwandtkopf Lifte",
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "availableLanguage": [
+                        "de"
+                    ],
+                    "contactType": "Rezeption Appartementhaus",
+                    "email": "info@gschwandtkopf.com",
+                    "telephone": "+4352122490"
+                }
+            ],
+            "description": "Familiengeführtes Familien- und Einsteigerskigebiet am Gschwandtkopf in Seefeld in Tirol mit Vierersessellift, Appartementhaus direkt an der Talstation und der Sonnenalm an der Bergstation – im Winter Skifahren, im Sommer Wandern, Biken und Feiern.",
+            "email": "info@gschwandtkopf.com",
+            "foundingDate": "1961",
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 47.3247757,
+                "longitude": 11.1797476
+            },
+            "hasMap": "https:\/\/www.openstreetmap.org\/?mlat=47.3247757&mlon=11.1797476#map=19\/47.3247757\/11.1797476",
+            "image": [
+                "https:\/\/skigebiet-seefeld.at\/files\/inhalte\/winter\/startseite\/gschwandtkopf-lifte-startseite-winter-liftinformation.JPEG",
+                "https:\/\/skigebiet-seefeld.at\/files\/inhalte\/sommer\/startseite\/gschwandtkopf-lifte-startseite-sommer-lifte.jpg",
+                "https:\/\/skigebiet-seefeld.at\/files\/inhalte\/sommer\/startseite\/gschwandtkopf-lifte-startseite-sommer-sonnenalm.jpeg"
+            ],
+            "legalName": "Schneider GmbH & Co. KG",
+            "logo": "https:\/\/skigebiet-seefeld.at\/files\/theme\/images\/Gschwandtkopf_Lifte_Logo.svg",
+            "name": "Happy Gschwandtkopf Lifte",
+            "sameAs": [
+                "https:\/\/www.facebook.com\/Gschwandtkopf",
+                "https:\/\/www.instagram.com\/gschwandtkopf\/"
+            ],
+            "telephone": "+4352122490",
+            "url": "https:\/\/skigebiet-seefeld.at\/sommer"
+        },
+        {
+            "@id": "https:\/\/skigebiet-seefeld.at\/sommer#website",
+            "@type": "WebSite",
+            "inLanguage": "de",
+            "name": "Happy Gschwandtkopf Lifte",
+            "publisher": {
+                "@id": "https:\/\/skigebiet-seefeld.at\/sommer#betrieb",
+                "@type": "SportsActivityLocation",
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "url": "https:\/\/skigebiet-seefeld.at\/sommer"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "item": "https:\/\/skigebiet-seefeld.at\/sommer",
+                    "name": "Sommer",
+                    "position": 1
+                },
+                {
+                    "@type": "ListItem",
+                    "item": "https:\/\/skigebiet-seefeld.at\/winter",
+                    "name": "Winter",
+                    "position": 2
+                }
+            ]
+        }
+    ]
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https:\/\/schema.contao.org",
+    "@graph": [
+        {
+            "@type": "Page",
+            "fePreview": false,
+            "groups": [],
+            "memberGroups": [],
+            "noSearch": false,
+            "pageId": 603,
+            "protected": false,
+            "searchIndexer": "",
+            "title": "Skigebiet Gschwandtkopf Seefeld"
+        }
+    ]
+}
+</script><script id="inn-cb-script">(function (c) {
+var d = document, h = d.documentElement, w = window;
+if (h.classList.contains('inn-cb-init')) return;
+h.classList.add('inn-cb-init');
+function ucRoot(id) { var e = d.getElementById(id); return e && e.shadowRoot; }
+var ucV3 = null;
+var A = {
+usercentrics: {
+api: function () {
+var u = w.UC_UI, v = w.__ucCmp;
+if (u && typeof u.showSecondLayer === 'function') {
+if (typeof u.isInitialized === 'function' && !u.isInitialized()) return null;
+return { open: function () { u.showSecondLayer(); } };
+}
+if (v && typeof v.showSecondLayer === 'function') {
+if (!w.innCbUcInit && ucV3 !== true) {
+if (ucV3 === null && typeof v.isInitialized === 'function') {
+ucV3 = false;
+try {
+Promise.resolve(v.isInitialized()).then(function (ok) { if (ok) { ucV3 = true; bereit(); } else ucV3 = null; }, function () { ucV3 = null; });
+} catch (e) { ucV3 = null; }
+}
+return null;
+}
+return { open: function () { v.showSecondLayer(); } };
+}
+return null;
+},
+hide: function () {
+['usercentrics-root', 'usercentrics-cmp-ui'].forEach(function (id) {
+var root = ucRoot(id);
+if (!root) return;
+if (!root.getElementById('inn-cb-hide')) {
+var st = d.createElement('style');
+st.id = 'inn-cb-hide';
+st.textContent = '[data-testid="uc-privacy-button"][data-testid],#uc-privacy-button,div.privacyButton{display:none}';
+root.appendChild(st);
+}
+if (!root.innCbMo && typeof w.MutationObserver === 'function') {
+root.innCbMo = new w.MutationObserver(verstecken);
+root.innCbMo.observe(root, { childList: true });
+}
+});
+},
+offen: function () {
+var r = ucRoot('usercentrics-cmp-ui');
+if (!r || w.UC_UI) return null;
+var el = r.querySelector('.cmp-wrapper');
+return !!el && el.getBoundingClientRect().height > 0;
+},
+ev: ['UC_UI_INITIALIZED', 'UC_UI_VIEW_CHANGED', 'UC_UI_CMP_EVENT']
+},
+innconsent: {
+api: function () {
+var c = (w.siteConsent || w.innConsent);
+return c && typeof c.open === 'function' ? { open: function () { c.open(); } } : null;
+},
+offen: function () {
+var c = (w.siteConsent || w.innConsent);
+return c && typeof c.isOpen === 'function' ? !!c.isOpen() : null;
+},
+ev: ['consent:ready', 'consent:view', 'inn-consent:ready', 'inn-consent:view']
+},
+cookiebot: {
+api: function () {
+var b = w.Cookiebot;
+return b && typeof b.renew === 'function' ? { open: function () { b.renew(); } } : null;
+},
+offen: function () {
+var el = d.getElementById('CybotCookiebotDialog');
+if (!el) return null;
+var cs = getComputedStyle(el);
+return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getBoundingClientRect().height > 0;
+},
+ev: ['CookiebotOnLoad', 'CookiebotOnDialogInit', 'CookiebotOnConsentReady']
+},
+ccm19: {
+api: function () {
+var m = w.CCM;
+return m && typeof m.openWidget === 'function' ? { open: function () { m.openWidget(); } } : null;
+},
+offen: function () {
+if (!d.querySelector('.ccm-root')) return null;
+return !!d.querySelector('.ccm-root .ccm-modal.ccm-show');
+},
+ev: ['ccm19WidgetLoaded', 'ccm19WidgetClosed']
+}
+};
+var btn = null, aktiv = null;
+function finden() {
+for (var i = 0; i < c.tools.length; i++) {
+var a = A[c.tools[i]], api = a && a.api();
+if (api) return { a: a, api: api };
+}
+return null;
+}
+function verstecken() {
+if (c.originalAus && aktiv && aktiv.a.hide) aktiv.a.hide();
+}
+function bereit() {
+if (btn) { verstecken(); return true; }
+aktiv = finden();
+if (!aktiv || !d.body) return false;
+btn = d.createElement('button');
+btn.type = 'button';
+btn.className = 'inn-cb-btn' + (c.text ? ' inn-cb-btn--text' : '');
+btn.setAttribute('aria-label', c.label);
+btn.setAttribute('aria-haspopup', 'dialog');
+btn.title = c.label;
+btn.innerHTML = c.icon + (c.text ? '<span class="inn-cb-text"></span>' : '');
+if (c.text) btn.lastChild.textContent = c.text;
+btn.addEventListener('click', function () {
+var api = aktiv.a.api() || aktiv.api;
+vonUns = true;
+try { api.open(); } catch (e) { vonUns = false; }
+});
+d.body.appendChild(btn);
+verstecken();
+h.classList.add('inn-cb-ready');
+leiste();
+zustand();
+return true;
+}
+var vonUns = false, warLayer = h.classList.contains('inn-cb-layer'), abweichung = 0;
+function zustand() {
+if (typeof w.MutationObserver === 'function') {
+new w.MutationObserver(function () {
+var jetzt = h.classList.contains('inn-cb-layer');
+if (jetzt === warLayer) return;
+warLayer = jetzt;
+if (!jetzt && vonUns) {
+vonUns = false;
+w.setTimeout(function () {
+var f = d.activeElement;
+if (btn && (!f || f === d.body || f === h || (f.id && /usercentrics|ccm|Cybot/i.test(f.id)))) btn.focus({ preventScroll: true });
+}, 60);
+}
+}).observe(h, { attributes: true, attributeFilter: ['class'] });
+if (d.body) new w.MutationObserver(verstecken).observe(d.body, { childList: true });
+}
+if (aktiv.a.offen) {
+w.setInterval(function () {
+var o = null;
+try { o = aktiv.a.offen(); } catch (e) { /* Tool-DOM unerwartet: nichts korrigieren */ }
+if (o === null || o === h.classList.contains('inn-cb-layer')) { abweichung = 0; return; }
+if (++abweichung >= 2) { abweichung = 0; h.classList.toggle('inn-cb-layer', o); }
+}, 600);
+}
+}
+var bar = null, ro = null, mo = null, raf = 0;
+function setze(n, v) { if (v === null) h.style.removeProperty(n); else h.style.setProperty(n, v); }
+function messen() {
+raf = 0;
+var el = null, ok = false;
+try { el = d.querySelector(c.leiste.sel); } catch (e) { return; }
+if (el && el !== bar) {
+if (ro) { if (bar) ro.unobserve(bar); ro.observe(el); }
+if (mo) { mo.disconnect(); mo.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); }
+}
+bar = el;
+if (el) {
+var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0) {
+var b = parseFloat(cs.bottom);
+var oben = cs.position === 'fixed' && !isNaN(b) ? b + r.height : w.innerHeight - r.top;
+ok = true;
+setze('--inn-cb-unten-leiste', (oben + c.leiste.abstand) + 'px');
+if (c.leiste.buendig) {
+var W = h.clientWidth, links = r.left, rechts = W - r.right;
+setze('--inn-cb-seite-leiste', (c.rechts ? rechts : links) + 'px');
+setze('--inn-cb-seite-leiste-g', (c.rechts ? links : rechts) + 'px');
+}
+}
+}
+if (!ok) {
+setze('--inn-cb-unten-leiste', null);
+setze('--inn-cb-seite-leiste', null);
+setze('--inn-cb-seite-leiste-g', null);
+}
+}
+function leiste() {
+if (!c.leiste || raf) return;
+raf = w.requestAnimationFrame(messen);
+}
+if (c.leiste) {
+if (typeof w.ResizeObserver === 'function') ro = new w.ResizeObserver(leiste);
+if (typeof w.MutationObserver === 'function') mo = new w.MutationObserver(leiste);
+['transitionend', 'transitioncancel'].forEach(function (n) {
+d.addEventListener(n, function (e) { if (bar && e.target === bar) leiste(); }, true);
+});
+w.addEventListener('resize', leiste);
+w.addEventListener('orientationchange', leiste);
+w.addEventListener('load', leiste);
+if (typeof w.MutationObserver === 'function') {
+new w.MutationObserver(leiste).observe(h, { attributes: true, attributeFilter: ['class'] });
+if (d.body) new w.MutationObserver(leiste).observe(d.body, { childList: true });
+}
+leiste();
+}
+c.tools.forEach(function (t) {
+(A[t] ? A[t].ev : []).forEach(function (n) { w.addEventListener(n, bereit); });
+});
+if (!bereit()) {
+var n = 0, timer = w.setInterval(function () { if (bereit() || ++n > 80) w.clearInterval(timer); }, 250);
+}
+})({"tools":["innconsent"],"label":"Datenschutz-Einstellungen","text":"","icon":"\u003Csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"\u003E\u003Cpath d=\"M12 2.75 19.25 5.5v5.75c0 4.6-3.05 8.45-7.25 9.95-4.2-1.5-7.25-5.35-7.25-9.95V5.5Z\"/\u003E\u003Cpath d=\"m8.75 12.25 2.25 2.25 4.25-4.5\"/\u003E\u003C/svg\u003E","originalAus":true,"rechts":false,"leiste":null});</script></body>
+</html>

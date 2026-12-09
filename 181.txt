@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="utf-8">
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Accueil - moleson.ch : une montagne de loisirs</title>
+<link data-rocket-prefetch href="https://fonts.googleapis.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://www.googletagmanager.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://tracker.metricool.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://universe-static.elfsightcdn.com" rel="dns-prefetch">
+<link data-rocket-preload as="style" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&#038;ver=1&#038;display=swap" rel="preload">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&#038;ver=1&#038;display=swap" media="print" onload="this.media=&#039;all&#039;" rel="stylesheet">
+<noscript data-wpr-hosted-gf-parameters=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&#038;ver=1&#038;display=swap"></noscript>
+    <link rel="icon" type="image/svg+xml" href="https://www.moleson.ch/wp-content/themes/ergopix/images/favicon.svg">
+	<link rel="icon" type="image/png" href="https://www.moleson.ch/wp-content/themes/ergopix/images/favicon.png">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<meta name="description" content="Moléson, au cœur de la Gruyère : vivez des expériences uniques été comme hiver entre ski, randonnées, panoramas et restaurants d’altitude." />
+	<link rel="canonical" href="https://www.moleson.ch/" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Accueil - moleson.ch : une montagne de loisirs" />
+	<meta property="og:description" content="Moléson, au cœur de la Gruyère : vivez des expériences uniques été comme hiver entre ski, randonnées, panoramas et restaurants d’altitude." />
+	<meta property="og:url" content="https://www.moleson.ch/" />
+	<meta property="og:site_name" content="moleson.ch : une montagne de loisirs" />
+	<meta property="article:publisher" content="https://www.facebook.com/moleson.official" />
+	<meta property="article:modified_time" content="2026-11-30T10:26:01+00:00" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.moleson.ch\/","url":"https:\/\/www.moleson.ch\/","name":"Accueil - moleson.ch : une montagne de loisirs","isPartOf":{"@id":"https:\/\/www.moleson.ch\/#website"},"about":{"@id":"https:\/\/www.moleson.ch\/#organization"},"datePublished":"2010-05-12T07:26:45+00:00","dateModified":"2026-11-30T10:26:01+00:00","description":"Moléson, au cœur de la Gruyère : vivez des expériences uniques été comme hiver entre ski, randonnées, panoramas et restaurants d’altitude.","breadcrumb":{"@id":"https:\/\/www.moleson.ch\/#breadcrumb"},"inLanguage":"fr-FR","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.moleson.ch\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.moleson.ch\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https:\/\/www.moleson.ch\/#website","url":"https:\/\/www.moleson.ch\/","name":"moleson.ch : une montagne de loisirs","description":"","publisher":{"@id":"https:\/\/www.moleson.ch\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.moleson.ch\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"fr-FR"},{"@type":"Organization","@id":"https:\/\/www.moleson.ch\/#organization","name":"moleson.ch : une montagne de loisirs","url":"https:\/\/www.moleson.ch\/","logo":{"@type":"ImageObject","inLanguage":"fr-FR","@id":"https:\/\/www.moleson.ch\/#\/schema\/logo\/image\/","url":"https:\/\/www.moleson.ch\/wp-content\/uploads\/2022\/12\/logo.svg","contentUrl":"https:\/\/www.moleson.ch\/wp-content\/uploads\/2022\/12\/logo.svg","width":479,"height":48,"caption":"moleson.ch : une montagne de loisirs"},"image":{"@id":"https:\/\/www.moleson.ch\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/moleson.official","https:\/\/www.instagram.com\/moleson_official\/","https:\/\/www.tiktok.com\/@moleson_official","https:\/\/www.linkedin.com\/company\/moleson"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.moleson.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.moleson.ch%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.moleson.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.moleson.ch%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link data-minify="1" rel='stylesheet' id='cookie-law-info-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-public.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='cookie-law-info-gdpr-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-gdpr.css?ver=1796378646' media='all' />
+<link rel='stylesheet' id='bootstrap-css' href='https://www.moleson.ch/wp-content/plugins/ergopix/css/bootstrap/bootstrap.min.css?ver=1' media='all' />
+<link data-minify="1" rel='stylesheet' id='mmenu-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/ergopix/css/mmenu.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='gallery-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/ergopix/css/gallery.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='fresco-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/ergopix/css/fresco.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='fresco-override-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/ergopix/css/fresco-override.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='fontawesome-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/ergopix/css/all.min.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='sbttb-fonts-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/smooth-back-to-top-button/assets/css/sbttb-fonts.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='sbttb-style-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/smooth-back-to-top-button/assets/css/smooth-back-to-top-button.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='woocommerce-layout-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='woocommerce-smallscreen-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=1796378646' media='only screen and (max-width: 768px)' />
+<link data-minify="1" rel='stylesheet' id='woocommerce-general-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=1796378646' media='all' />
+<style id="woocommerce-inline-inline-css">
+.woocommerce form .form-row .required { visibility: visible; }
+/*# sourceURL=woocommerce-inline-inline-css */
+</style>
+<link rel='stylesheet' id='wpml-legacy-dropdown-click-0-css' href='https://www.moleson.ch/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-dropdown-click/style.min.css?ver=530000' media='all' />
+<style id="wpml-legacy-dropdown-click-0-inline-css">
+.wpml-ls-statics-shortcode_actions, .wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu, .wpml-ls-statics-shortcode_actions a {border-color:#cdcdcd;}.wpml-ls-statics-shortcode_actions a, .wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu a, .wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu a:link, .wpml-ls-statics-shortcode_actions li:not(.wpml-ls-current-language) .wpml-ls-link, .wpml-ls-statics-shortcode_actions li:not(.wpml-ls-current-language) .wpml-ls-link:link {color:#444444;background-color:#ffffff;}.wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu a:hover,.wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu a:focus, .wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu a:link:hover, .wpml-ls-statics-shortcode_actions .wpml-ls-sub-menu a:link:focus {color:#000000;background-color:#eeeeee;}.wpml-ls-statics-shortcode_actions .wpml-ls-current-language > a {color:#444444;background-color:#ffffff;}.wpml-ls-statics-shortcode_actions .wpml-ls-current-language:hover>a, .wpml-ls-statics-shortcode_actions .wpml-ls-current-language>a:focus {color:#000000;background-color:#eeeeee;}
+/*# sourceURL=wpml-legacy-dropdown-click-0-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='mc4wp-form-basic-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/mailchimp-for-wp/assets/css/form-basic.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='cryptx-styles-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/cryptx/css/cryptx.css?ver=1796378646' media='all' />
+<link rel='preload' as='font' type='font/woff2' crossorigin='anonymous' id='tinvwl-webfont-font-css' href='https://www.moleson.ch/wp-content/plugins/ti-woocommerce-wishlist/assets/fonts/tinvwl-webfont.woff2?ver=xu2uyi' media='all' />
+<link data-minify="1" rel='stylesheet' id='tinvwl-webfont-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/ti-woocommerce-wishlist/assets/css/webfont.min.css?ver=1796378646' media='all' />
+<link rel='stylesheet' id='tinvwl-css' href='https://www.moleson.ch/wp-content/plugins/ti-woocommerce-wishlist/assets/css/public.min.css?ver=2.14.2' media='all' />
+
+<link data-minify="1" rel='stylesheet' id='searchbar-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/themes/ergopix/css/searchbar.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='slick-theme-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/themes/ergopix/css/slick-theme.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='slick-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/themes/ergopix/css/slick.css?ver=1796378646' media='all' />
+<link data-minify="1" rel='stylesheet' id='style-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/themes/ergopix/style.css?ver=1796378646' media='all' />
+
+
+<script id="cookie-law-info-js-extra">
+var Cli_Data = {"nn_cookie_ids":["_icl_visitor_lang_js","_gcl_au","_ga","_gid","_gat_gtag_UA_3652847_1","wpml_browser_redirect_test","test_cookie","_fbp","fr","IDE","season","cookielawinfo-checkbox-advertisement"],"cookielist":[],"non_necessary_cookies":{"fonctionnel":["_icl_visitor_lang_js","wpml_browser_redirect_test"],"analytiques":["_gcl_au","_ga","_gid","_gat_gtag_UA_3652847_1"],"publicite":["test_cookie","_fbp","fr","IDE"],"autres":["season"]},"ccpaEnabled":"","ccpaRegionBased":"","ccpaBarEnabled":"","strictlyEnabled":["necessary","obligatoire"],"ccpaType":"gdpr","js_blocking":"1","custom_integration":"","triggerDomRefresh":"","secure_cookies":"","is_scan":""};
+var cli_cookiebar_settings = {"animate_speed_hide":"500","animate_speed_show":"500","background":"#FFF","border":"#b1a6a6c2","border_on":"","button_1_button_colour":"#61a229","button_1_button_hover":"#4e8221","button_1_link_colour":"#fff","button_1_as_button":"1","button_1_new_win":"","button_2_button_colour":"#333","button_2_button_hover":"#292929","button_2_link_colour":"#444","button_2_as_button":"","button_2_hidebar":"","button_3_button_colour":"#dedfe0","button_3_button_hover":"#b2b2b3","button_3_link_colour":"#333333","button_3_as_button":"1","button_3_new_win":"","button_4_button_colour":"#dedfe0","button_4_button_hover":"#b2b2b3","button_4_link_colour":"#333333","button_4_as_button":"1","button_7_button_colour":"#61a229","button_7_button_hover":"#4e8221","button_7_link_colour":"#fff","button_7_as_button":"1","button_7_new_win":"","font_family":"inherit","header_fix":"","notify_animate_hide":"1","notify_animate_show":"","notify_div_id":"#cookie-law-info-bar","notify_position_horizontal":"right","notify_position_vertical":"bottom","scroll_close":"","scroll_close_reload":"","accept_close_reload":"","reject_close_reload":"","showagain_tab":"","showagain_background":"#fff","showagain_border":"#000","showagain_div_id":"#cookie-law-info-again","showagain_x_position":"100px","text":"#333333","show_once_yn":"","show_once":"10000","logging_on":"","as_popup":"","popup_overlay":"1","bar_heading_text":"","cookie_bar_as":"banner","popup_showagain_position":"bottom-right","widget_position":"left"};
+var log_object = {"ajax_url":"https://www.moleson.ch/wp-admin/admin-ajax.php"};
+//# sourceURL=cookie-law-info-js-extra
+</script>
+
+
+<script id="wc-add-to-cart-js-extra">
+var wc_add_to_cart_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_view_cart":"Voir le panier","cart_url":"https://www.moleson.ch/panier/","is_cart":"","cart_redirect_after_add":"no"};
+//# sourceURL=wc-add-to-cart-js-extra
+</script>
+
+
+<script id="woocommerce-js-extra">
+var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_password_show":"Afficher le mot de passe","i18n_password_hide":"Masquer le mot de passe"};
+//# sourceURL=woocommerce-js-extra
+</script>
+
+
+<script id="cryptx-js-js-extra">
+var cryptxConfig = {"iterations":"10000","keyLength":"32","ivLength":"16","saltLength":"16","cipher":"aes-256-gcm"};
+//# sourceURL=cryptx-js-js-extra
+</script>
+
+<link rel="https://api.w.org/" href="https://www.moleson.ch/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.moleson.ch/wp-json/wp/v2/pages/16" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.moleson.ch/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.4" />
+<meta name="generator" content="WooCommerce 11.3.0" />
+<link rel='shortlink' href='https://www.moleson.ch/' />
+<meta name="generator" content="WPML ver:5.3.0 stt:1,4,3;" />
+<!-- Global site tag (gtag.js) - Google Ads: 754602790 -->
+<script type="text/plain" data-cli-class="cli-blocker-script"  data-cli-script-type="analytiques" data-cli-block="true"  data-cli-element-position="head" async src="https://www.googletagmanager.com/gtag/js?id=AW-754348705"></script>
+<script type="text/plain" data-cli-class="cli-blocker-script"  data-cli-script-type="analytiques" data-cli-block="true"  data-cli-element-position="head">
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-754348705');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script type="text/plain" data-cli-class="cli-blocker-script"  data-cli-script-type="analytiques" data-cli-block="true"  data-cli-element-position="head" async src="https://www.googletagmanager.com/gtag/js?id=G-QXQ1ZCPW5T"></script>
+<script type="text/plain" data-cli-class="cli-blocker-script"  data-cli-script-type="analytiques" data-cli-block="true"  data-cli-element-position="head">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QXQ1ZCPW5T');
+</script>
+<!-- Meta Pixel Code -->
+<script type="text/plain" data-cli-class="cli-blocker-script"  data-cli-script-type="publicite" data-cli-block="true"  data-cli-element-position="head">
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '443952240198161');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src=https://www.facebook.com/tr?id=443952240198161&ev=PageView&noscript=1
+/></noscript>
+<!-- End Meta Pixel Code -->
+            <style type="text/css">
+                .smooth-back-to-top-button {
+                    bottom: 50px;
+                    height: 46px;
+                    width: 46px;
+                    border-radius: 46px;
+                    background-color: #ff0000;
+                    box-shadow: inset 0 0 0 2px #ff0000;
+                }
+
+                .smooth-back-to-top-button.btn-left-side {
+                    left: 50px;
+                }
+
+                .smooth-back-to-top-button.btn-right-side {
+                    right: 50px;
+                }
+
+				.smooth-back-to-top-button.btn-center {
+					inset-inline: 0;
+					margin-inline: auto;
+				}
+
+                .smooth-back-to-top-button::after {
+                    height: 100%;
+                    color: #ffffff;
+                    font-size: 24px;
+                    content: '\e90c';
+                    line-height: normal;
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .smooth-back-to-top-button:hover::after {
+                    color: #000000;
+                }
+
+                .smooth-back-to-top-button svg.progress-circle path,
+                .smooth-back-to-top-button svg.progress-circle rect {
+                    stroke: #000000;
+                    stroke-width: 2px;
+                    z-index: 5;
+                }
+
+                
+                                @media only screen and (min-width: 768px) and (max-width: 991px) {
+                    .smooth-back-to-top-button {
+                        display: none;
+                    }
+                }
+                
+                                @media only screen and (max-width: 767px) {
+                    .smooth-back-to-top-button {
+                        display: none;
+                    }
+                }
+                
+                
+            </style>
+
+				<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
+		
+<link data-minify="1" rel='stylesheet' id='gform_basic-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/gravityforms/assets/css/dist/basic.min.css?ver=1796378646' media='all' />
+<link rel='stylesheet' id='gform_theme_components-css' href='https://www.moleson.ch/wp-content/plugins/gravityforms/assets/css/dist/theme-components.min.css?ver=3.2.2' media='all' />
+<link rel='stylesheet' id='gform_theme-css' href='https://www.moleson.ch/wp-content/plugins/gravityforms/assets/css/dist/theme.min.css?ver=3.2.2' media='all' />
+<link data-minify="1" rel='stylesheet' id='cookie-law-info-table-css' href='https://www.moleson.ch/wp-content/cache/min/1/wp-content/plugins/cookie-law-info/legacy/public/css/cookie-law-info-table.css?ver=1796378646' media='all' />
+
+<meta name="generator" content="WP Rocket 3.24.3" data-wpr-features="wpr_minify_concatenate_js wpr_preconnect_external_domains wpr_image_dimensions wpr_minify_css wpr_preload_links wpr_desktop wpr_insights" /></head>
+<body class="home wp-singular page-template-default page page-id-16 wp-theme-ergopix theme-ergopix woocommerce-no-js tinvwl-theme-style">
+	<div class="overlay-menu position-fixed w-100 h-100" id="overlay-menu"></div>
+	<div class="wrapper">
+		<div class="fixed-top">
+			<header>
+				<div class="container container-xxl">
+					<div class="row gx-0 align-items-center">
+						<div class="col-8 col-md-auto">
+							<a class="logo d-block lh-1" href="https://www.moleson.ch">
+								<img width="475" height="48" src="https://www.moleson.ch/wp-content/themes/ergopix/images/logo-w.svg" alt="moleson.ch : une montagne de loisirs" />
+							</a>
+						</div>
+						<div class="col-4 col-md">
+							<div class="row justify-content-end align-items-start g-0">
+								<div class="col-auto pe-1">
+									<a class="btn-search btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-center cursor-pointer d-md-none" data-target="#mySearchBar" data-searchbar="SearchBar">
+										<i class="fa-solid fa-magnifying-glass"></i>
+									</a>
+									<div class="search-desktop-wrap d-none d-md-block">
+										<form role="search" method="get" action="https://www.moleson.ch">
+											<input id="search" type="text" value="" name="s">
+											<input id="search_submit" value="&#xf002;" type="submit">
+										</form>
+									</div>
+								</div>
+								<div class="col-auto pe-1 d-none d-lg-block">									<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative" href="https://www.infosnow.ch/~apgmontagne/?tab=web2&xid=244&saison=1&lang=fr" target="_blank">
+										<img width="22" height="22" class="position-absolute" style="top:9px;left:9px;" src="https://www.moleson.ch/wp-content/themes/ergopix/images/tele.svg" alt="Ouverture du Téléphérique" />
+									</a>
+								</div>
+								<div class="col-auto pe-1 d-none d-lg-block">									<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative" href="https://www.meteosuisse.admin.ch/previsions-locales/moleson-sur-gruyeres/1663.html" target="_blank">
+										<i class="fa-solid fa-cloud-drizzle"></i>									</a>
+								</div>
+								<div class="col-auto pe-1 d-none d-lg-block">
+									<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative btn-webcam" href="https://www.moleson.ch/webcams/">
+										<i class="fa-solid fa-video small position-relative" style="top:-1px;"></i>
+									</a>
+								</div>
+								<div class="col-auto pe-1 d-none d-sm-block">
+									
+<div role="navigation" aria-label="Sélecteur de langue" class="wpml-ls-statics-shortcode_actions wpml-ls wpml-ls-legacy-dropdown-click js-wpml-ls-legacy-dropdown-click" id="lang_sel_click">
+	<ul>
+
+		<li class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-fr wpml-ls-current-language wpml-ls-first-item wpml-ls-item-legacy-dropdown-click">
+
+									<a href="#" hreflang="fr-FR" lang="fr-FR" class="js-wpml-ls-item-toggle wpml-ls-item-toggle lang_sel_sel icl-fr" aria-current="page" aria-expanded="false" aria-controls="wpml-ls-submenu-click-lang_sel_click" aria-haspopup="true" aria-label="Fr – Sélecteur de langue, cliquez pour ouvrir puis Tab pour naviguer" tabindex="0" role="button" title="Passer à : Fr">
+				<span class="wpml-ls-native icl_lang_sel_native">Fr</span></a>
+
+			<ul id="wpml-ls-submenu-click-lang_sel_click" class="js-wpml-ls-sub-menu wpml-ls-sub-menu">
+				
+					<li class="icl-de wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-de">
+						<a href="https://www.moleson.ch/de/" hreflang="de-DE" lang="de-DE" class="wpml-ls-link" aria-label="Passer à : De" title="Passer à : De">
+							<span class="wpml-ls-native icl_lang_sel_native">De</span></a>
+					</li>
+
+				
+					<li class="icl-en wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-en wpml-ls-last-item">
+						<a href="https://www.moleson.ch/en/" hreflang="en-US" lang="en-US" class="wpml-ls-link" aria-label="Passer à : En" title="Passer à : En">
+							<span class="wpml-ls-native icl_lang_sel_native">En</span></a>
+					</li>
+
+							</ul>
+
+		</li>
+
+	</ul>
+</div>
+								</div>
+								<div class="col-auto lh-1">
+									<a class="hamburger btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold d-none d-lg-inline-block cursor-pointer" id="btn-menu">
+										<span class="top-bar"></span>
+										<span class="middle-bar"></span>
+										<span class="bottom-bar"></span>
+									</a>
+									<a class="hamburger btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold d-lg-none cursor-pointer" href="#menu-mobile">
+										<span class="top-bar"></span>
+										<span class="middle-bar"></span>
+										<span class="bottom-bar"></span>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</header>			<div id="menu-desktop" class="menu-desktop d-none d-lg-block fw-medium close">
+				<div class="container container-xxl">
+					<div class="row gx-0">
+						<div class="col-lg-8 offset-lg-4">
+							<div class="bg-menu">
+								<div class="d-flex align-items-start">
+					  				<div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+						  				<button class="nav-link lh-1 active" id="v-pills-infos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-infos" type="button" role="tab" aria-controls="v-pills-infos" aria-selected="true">Infos pratiques</button>
+										<button class="nav-link lh-1" id="v-pills-activites-tab" data-bs-toggle="pill" data-bs-target="#v-pills-activites" type="button" role="tab" aria-controls="v-pills-activites" aria-selected="false">Activités</button>
+										<button class="nav-link lh-1" id="v-pills-restos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-restos" type="button" role="tab" aria-controls="v-pills-restos" aria-selected="false">Restos</button>
+										<button class="nav-link lh-1" id="v-pills-events-tab" data-bs-toggle="pill" data-bs-target="#v-pills-events" type="button" role="tab" aria-controls="v-pills-events" aria-selected="false">Events</button>
+										<button class="nav-link lh-1" id="v-pills-sejour-tab" data-bs-toggle="pill" data-bs-target="#v-pills-sejour" type="button" role="tab" aria-controls="v-pills-sejour" aria-selected="false">Séjours</button>
+					  				</div>
+					  				<div class="tab-content" id="v-pills-tabContent">
+										<div class="tab-pane show active py-3 px-4" id="v-pills-infos" role="tabpanel" aria-labelledby="v-pills-infos-tab" tabindex="0">
+											<ul class="list-unstyled">														<li class="lh-1"><a href="https://www.moleson.ch/webcams/" target="">Webcams</a></li>														<li class="lh-1"><a href="https://www.infosnow.ch/~apgmontagne/?tab=web2&xid=244&saison=1&lang=fr" target="_blank">Bulletin d'ouverture</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/acces/" target="">Accès</a></li>														<div class="accordion accordion-flush" id="accordion-info-4">
+															<div class="accordion-item">
+																<div class="accordion-header" id="flush-headingOne">
+																	<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">Remontées mécaniques<i class="fa-solid fa-angle-up"></i></button>
+																</div>
+																<div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordion-info-4">
+																	<div class="ps-3">
+																		<ul class="list-unstyled">																				<li class="lh-1"><a href="https://www.moleson.ch/horaires/" target="">Horaires</a></li>																				<li class="lh-1"><a href="https://www.moleson.ch/tarifs/" target="">Tarifs</a></li>																				<li class="lh-1"><a href="https://www.moleson.ch/funi-tele" target="">Funiculaire & téléphérique</a></li>																				<li class="lh-1"><a href="https://www.moleson.ch/telesiege/" target="">Télésiège</a></li>																		</ul>
+																	</div>
+																</div>
+															</div>
+														</div>														<li class="lh-1"><a href="https://www.moleson.ch/zt-joux/" target="">Zone de tranquillité "Le Devin"</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/passe-moleson/" target="">Passe-Moléson</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/magicpass/" target="">Magic Pass</a></li>														<li class="lh-1"><a href="https://shop.e-guma.ch/moleson/fr/bons-cadeaux" target="">Shop</a></li>											</ul>
+										</div>
+										<div class="tab-pane py-3 px-4" id="v-pills-activites" role="tabpanel" aria-labelledby="v-pills-activites-tab" tabindex="0">
+											<div class="accordion accordion-flush" id="accordionFlushExample">
+												<div class="accordion-item">
+													<div class="accordion-header" id="flush-headingOne">
+														<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">Été<i class="fa-solid fa-angle-up"></i></button>
+													</div>
+													<div id="flush-collapseOne" class="accordion-collapse collapse " aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+														<div class="ps-3">
+															<ul class="list-unstyled">																		<li class="lh-1"><a href="https://www.moleson.ch/summer/" target="">Toutes les activités d’été</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/funi-tele/" target="">Funiculaire & téléphérique</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/rando/" target="">Randonnées</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/bike/" target="">Bike Park</a></li>																		<li class="lh-1"><a href="https://centre-touristique-gruyeres-moleson-vudalla-sa.booqableshop.com/" target="_blank">Location VTT</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/fabrication/" target="">Fabrication du fromage</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/via-ferrata/" target="">Via Ferrata</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/bob-luge/" target="">Bob-luge</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/devalkart/" target="">Dévalkart</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/minigolf/" target="">Minigolf</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/chateaux-gonflables/" target="">Châteaux gonflables</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/place-de-jeux/" target="">Place de jeux</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/groupes/" target="">Groupes</a></li>																		<li class="lh-1"><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Région</a></li>															</ul>
+														</div>
+													</div>
+												</div>
+												<div class="accordion-item">
+													<div class="accordion-header" id="flush-headingTwo">
+														<button class="accordion-button " type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">Hiver<i class="fa-solid fa-angle-up"></i></button>
+													</div>
+													<div id="flush-collapseTwo" class="accordion-collapse collapse show" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+														<div class="ps-3">
+															<ul class="list-unstyled">																		<li class="lh-1"><a href="https://www.moleson.ch/winter/" target="">Toutes les activités d'hiver</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/wp-content/uploads/2025/11/Map-Moleson-2025-Hiver.pdf" target="_blank">Plan des pistes hiver</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/ski/" target="">Ski/Snowboard</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/" target="">École de ski - à venir </a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/luge/" target="">Luge</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/freestyle/" target="">Freestyle</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/ski-de-randonnee/" target="">Ski de randonnée</a></li>																		<li class="lh-1"><a href="https://www.moleson.ch/groupes/" target="">Groupes</a></li>																		<li class="lh-1"><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Région</a></li>															</ul>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tab-pane py-3 px-4" id="v-pills-restos" role="tabpanel" aria-labelledby="v-pills-restos-tab" tabindex="0">
+											<ul class="list-unstyled">														<li class="lh-1"><a href="https://www.moleson.ch/tous-les-restaurants" target="">Tous les restaurants</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/som" target="">Le Sommet</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/plan-francey/" target="">Plan-Francey</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/pac" target="">La Pierre à Catillon</a></li>														<li class="lh-1"><a href="https://www.moleson.ch/from" target="">La Fromagerie d'alpage</a></li>														<li class="lh-1"><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Les autres restaurants de la région</a></li>											</ul>
+										</div>
+										<div class="tab-pane py-3 px-4" id="v-pills-events" role="tabpanel" aria-labelledby="v-pills-events-tab" tabindex="0">
+											<div class="accordion accordion-flush" id="accordion-event-9">
+												<div class="accordion-item">
+													<div class="accordion-header" id="flush-headingOne">
+														<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">Agenda<i class="fa-solid fa-angle-up"></i></button>
+													</div>
+													<div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordion-event-9">
+														<div class="ps-3">
+															<ul class="list-unstyled">																	<li class="lh-1"><a href="https://www.moleson.ch/brunch/">Brunch du Moléson</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/raclette/">Soirées raclette aux 100 façons</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/noel/">Apéro de Noël</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/fetes/">Brunch du Moléson – Spécial fêtes</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/reveillon/">Nouvel an à Plan-Francey</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/sortie-raquettes-vudallaz-epagny/">Sortie raquettes</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/rando-nocturne-chalamala/">Randonnées nocturnes</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/carnaval/">Skiez déguisés, skiez sans payer !</a></li>																	<li class="lh-1"><a href="https://www.moleson.ch/bisou/">1 bisou = ski gratuit !</a></li>															</ul>
+														</div>
+													</div>
+												</div>
+											</div>
+											<ul class="list-unstyled">													<li class="lh-1"><a href="https://www.moleson.ch/agenda/" target="">Tous les events</a></li>													<li class="lh-1"><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Events dans la région</a></li>											</ul>
+										</div>
+										<div class="tab-pane py-3 px-4" id="v-pills-sejour" role="tabpanel" aria-labelledby="v-pills-sejour-tab" tabindex="0">
+											<ul class="list-unstyled">													<li class="lh-1"><a href="https://www.moleson.ch/tous-les-hebergements/" target="">Tous les hébergements</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/plan-francey/" target="">Restaurant-hôtel de Plan-Francey</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/pac/" target="">Auberge de la Pierre à Catillon</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/appartements/" target="">Appartements à louer</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/chalets/" target="">Chalets à louer</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/a-vendre/" target="">À vendre</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/hebergements-de-groupes/" target="">Hébergements de groupe</a></li>													<li class="lh-1"><a href="https://www.moleson.ch/espace-proprietaires/" target="">Espace propriétaires</a></li>													<li class="lh-1"><a href="https://fribourg.ch/fr/la-gruyere/hotels/?r=3070" target="_blank">Les hôtels de la région</a></li>											</ul>
+										</div>
+					  				</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>	<div class="video-wrapper">
+		<video preload playsinline autoplay muted loop>
+			<source src="https://www.moleson.ch/wp-content/uploads/2026/11/2026-VIDEO-BACKGROUND-WEB-HIVER.mp4" type="video/mp4" />
+	  	</video>
+		<div class="menu-overlay position-absolute h-100 w-100 top-0"></div>
+		<div class="hero-overlay position-absolute h-100 w-100 top-0"></div>
+		<div class="hero-title position-absolute w-100">
+			<div class="container container-xxl">
+				<div class="row align-items-end">						<div class="col-xxl-8">							<h1 class="display-1 fw-bold lh-1 mb-0">Bienvenue							</h1>
+						</div>				</div>
+				<div class="line-title"></div>
+			</div>
+		</div>
+	</div>	<div class="container-content position-relative mb-5">
+		<div class="container-xxl mb-5">
+			<div class="row">
+				<div class="col-xl-4">					<div class="position-relative mb-3">							<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/webcams/" target="_self">							<div class="position-relative"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2022/11/800x800-800x800.png" class="img-fluid d-md-none d-xl-block" alt="" decoding="async" fetchpriority="high" srcset="https://www.moleson.ch/wp-content/uploads/2022/11/800x800.png 800w, https://www.moleson.ch/wp-content/uploads/2022/11/800x800-150x150.png 150w, https://www.moleson.ch/wp-content/uploads/2022/11/800x800-768x768.png 768w, https://www.moleson.ch/wp-content/uploads/2022/11/800x800-767x767.png 767w, https://www.moleson.ch/wp-content/uploads/2022/11/800x800-300x300.png 300w, https://www.moleson.ch/wp-content/uploads/2022/11/800x800-600x600.png 600w, https://www.moleson.ch/wp-content/uploads/2022/11/800x800-100x100.png 100w" sizes="(max-width: 800px) 100vw, 800px" /><img width="1164" height="564" src="https://www.moleson.ch/wp-content/uploads/2022/11/1164x564-1164x564.png" class="img-fluid d-none d-md-block d-xl-none" alt="" decoding="async" srcset="https://www.moleson.ch/wp-content/uploads/2022/11/1164x564.png 1164w, https://www.moleson.ch/wp-content/uploads/2022/11/1164x564-800x388.png 800w, https://www.moleson.ch/wp-content/uploads/2022/11/1164x564-768x372.png 768w, https://www.moleson.ch/wp-content/uploads/2022/11/1164x564-600x291.png 600w" sizes="(max-width: 1164px) 100vw, 1164px" />								<div class="position-absolute w-100 h-100 top-0 webcam-home" style="background-image: url('https://www.moleson.ch/import/moleson_00003.jpg?r=1643566900')">
+								</div>
+							</div>						<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+						<div class="position-absolute top-0 w-100 p-3 small-content">						</div>
+						<div class="position-absolute bottom-0 w-100 p-3">								<h2 class="mb-0 h3 text-white">Webcams</h2>								<p class="mb-0 mt-1 text-white limit-p lh-sm">L'humeur du Moléson en temps réel</p>						</div>							</a>					</div>
+				</div>
+				<div class="col-xl-8">					<div class="position-relative">							<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/horaires/" target="_self"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-800x800.jpg" class="img-fluid d-md-none" alt="" decoding="async" srcset="https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-800x800.jpg 800w, https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-150x150.jpg 150w, https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-767x767.jpg 767w, https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-300x300.jpg 300w, https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-100x100.jpg 100w" sizes="(max-width: 800px) 100vw, 800px" /><img width="1164" height="564" src="https://www.moleson.ch/wp-content/uploads/2026/11/2026_Telepherique_0010_R_V1_cr_Moleson-1164x564.jpg" class="img-fluid d-none d-md-block" alt="" decoding="async" loading="lazy" />						<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+						<div class="position-absolute top-0 w-100 p-3 small-content">						</div>
+						<div class="position-absolute bottom-0 w-100 p-3">								<h2 class="mb-0 h3 text-white">Ouvert tous les week-ends</h2>								<p class="mb-0 mt-1 text-white limit-p limit-pr lh-sm">Consultez les horaires de nos remontées mécaniques</p>						</div>							</a>					</div>
+				</div>
+			</div>
+		</div>
+		<section class="mb-5 bloc-formulaire_de_reservation">
+			<div class="container">
+				<h2 class="mb-4 text-center">Réservez votre chalet/appartement</h2>
+				<div class="border-0 bloc-sidebar-contenu small-content">
+					<div class="the-content">
+						
+
+                <div class='gf_browser_unknown gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_33' ><div id='gf_33' class='gform_anchor' tabindex='-1'></div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_33' id='gform_33'  action='/#gf_33' data-formid='33' novalidate>					<div style="display: none !important;" class="akismet-fields-container gf_invisible" data-prefix="ak_">
+						<label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label>
+						<input type="hidden" id="ak_js_1" name="ak_js" value="183" />
+						
+
+					</div>
+                        <div class='gform-body gform_body'><div id='gform_fields_33' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><div id="field_33_5" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_33_5' class='gfield_label gform-field-label' for='input_33_5'><span class='gform-field-label__text'>LinkedIn</span></label><div class='ginput_container'><input name='input_5' id='input_33_5' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_33_5'>Ce champ n’est utilisé qu’à des fins de validation et devrait rester inchangé.</div></div><div id="field_33_1" class="gfield gfield--type-date gfield--input-type-date gfield--input-type-datepicker gfield--datepicker-default-icon gfield--width-quarter gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible" data-group-id="9b7da86e" data-field-span="3"><label id='gfield_label_33_1' class='gfield_label gform-field-label' for='input_33_1'><span class='gform-field-label__text'>Date d&#039;arrivée</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Nécessaire)</span></span></label><div class='ginput_container ginput_container_date'>
+					<input
+					placeholder='Date d&#039;arrivée'
+					id='input_33_1'
+					class='datepicker gform-datepicker dmy_dot datepicker_with_icon gdatepicker_with_icon'
+					type='text'
+					name='input_1'
+					value=''
+					 
+					aria-invalid="false" 
+					aria-required="true"
+					 
+					
+					data-mask="99.99.9999"
+					/>
+				<kbd id='keyboardHint_input_33_1' hidden class='down'></kbd>
+				<button type='button' id='datepicker_toggle_input_33_1' class='gform-datepicker-toggle gform-datepicker-toggle--default accCalendar aria-date-picker gform-button gform-theme-button gform-theme-button--simple gform-theme-button--simple-in-ctrl' aria-expanded='false' aria-controls='input_33_1' aria-label='Date d'arrivée: Choose date on calendar' >
+							<span class="gform-calendar-icon gform-datepicker-toggle-icon gform-datepicker-toggle-icon--default dashicons dashicons-calendar-alt" aria-hidden="true"></span>
+						</button>
+			</div></div><div id="field_33_3" class="gfield gfield--type-date gfield--input-type-date gfield--input-type-datepicker gfield--datepicker-default-icon gfield--width-quarter gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible" data-group-id="9b7da86e" data-field-span="3"><label id='gfield_label_33_3' class='gfield_label gform-field-label' for='input_33_3'><span class='gform-field-label__text'>Date de départ</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Nécessaire)</span></span></label><div class='ginput_container ginput_container_date'>
+					<input
+					placeholder='Date de départ'
+					id='input_33_3'
+					class='datepicker gform-datepicker dmy_dot datepicker_with_icon gdatepicker_with_icon'
+					type='text'
+					name='input_3'
+					value=''
+					 
+					aria-invalid="false" 
+					aria-required="true"
+					 
+					
+					data-mask="99.99.9999"
+					/>
+				<kbd id='keyboardHint_input_33_3' hidden class='down'></kbd>
+				<button type='button' id='datepicker_toggle_input_33_3' class='gform-datepicker-toggle gform-datepicker-toggle--default accCalendar aria-date-picker gform-button gform-theme-button gform-theme-button--simple gform-theme-button--simple-in-ctrl' aria-expanded='false' aria-controls='input_33_3' aria-label='Date de départ: Choose date on calendar' >
+							<span class="gform-calendar-icon gform-datepicker-toggle-icon gform-datepicker-toggle-icon--default dashicons dashicons-calendar-alt" aria-hidden="true"></span>
+						</button>
+			</div></div><div id="field_33_4" class="gfield gfield--type-number gfield--input-type-number gfield--width-quarter gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible" data-group-id="9b7da86e" data-field-span="3"><label id='gfield_label_33_4' class='gfield_label gform-field-label' for='input_33_4'><span class='gform-field-label__text'>Nb de personnes</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Nécessaire)</span></span></label><div class='ginput_container ginput_container_number'><input name='input_4' id='input_33_4' type='number' step='any' min='1'  value='' class='large'    placeholder='Nb de personnes' aria-required="true" aria-invalid="false" aria-describedby="gfield_instruction_33_4" /><div class='gfield_description instruction ' id='gfield_instruction_33_4'>Veuillez saisir un nombre supérieur ou égal à <strong>1</strong>.</div></div></div><div id="field_submit_33" class="gfield gfield--type-submit gfield--width-quarter field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible" data-field-class="gform_editor_submit_container" data-field-position="inline"><button type='submit' id='gform_submit_button_33' class='gform-button gform-button--white  button btn btn-light d-block d-md-inline-block' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' >Recherche</button></div></div></div>
+        <div class='gform-footer gform_footer top_label'>  <input type='hidden' name='gform_ajax' value='form_id=33&amp;title=&amp;description=&amp;tabindex=0&amp;theme=gravity-theme&amp;hash=f22d62a4c274253b9d144e647c56dea6' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_33' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_33' id='gform_theme_33' value='gravity-theme' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_33' id='gform_style_settings_33' value='' />
+            <input type='hidden' class='gform_hidden' name='is_submit_33' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='33' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='CHF' value='f4t6qpA54dIpKHdUtYWeP4hPnUoOEAsFkvbzXrRwTpmaVyUt7J9XcIJvJIaMvDUEegd8nHQ7Cow2Nm6IdZKiRxb31UF2EZXMDgJLg23OiMQd7g8=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_33' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjg5YWI5ZjI1ZTU3YTQwYWFlZTI0MWQzMzY3ZjI1NjFiXCIsXCJkM2ZkYTkyMGE4ZmIwZWYxNzJhMGEyYWI5YjgyZjk3YVwiLFwiOWM4YmUwNmY4ZTc1YzFlZGQ1YTllNzhmMDgyYmY5YzJcIl0sXCJnZm9ybV90aGVtZVwiOlwiNTM1YjI5MmI4NjhiNDUzMjgxMTdjN2RmNTgwNThiMGRcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCI5MTQ1NTcxZmVhOTFjZmUwOTU3YzgyNWE2ODA3ZWZiOFwiLFwiZm9ybV9pZFwiOlwiODJmZDE1ZjE3YmE2ZjI4ZDY3M2U5ZmY4MjJmZTQyZjlcIixcInVybFwiOlwiYjY0Yjg2YzdjZWYzMmE0YjI2MjI1YmNkNTAzMjg5NDRcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiMDRjMjUwOTU3MmFhODE0YjY4MDE2NmRhZmRiNmM3MmFcIn0iLCJhMDkwYmRmNTJjMjI5MTM5ODY3ZjE2MzM3ZjEwZWE1ZSIsMTc5Njg0NTcwM10=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_33' id='gform_target_page_number_33' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_33' id='gform_source_page_number_33' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_33' id='gform_ajax_frame_33' title='Cette iframe contient la logique nécessaire pour manipuler Gravity Forms avec Ajax.'></iframe>
+		                
+					</div>
+				</div>
+			<div>
+		</section>
+		<div class="container mb-5">				<h2 class="mb-4 text-center">L'actu du Moléson</h2>				<div class="row justify-content-center">						<div class="col-md-6 col-lg-4">
+							<div class="position-relative mb-4">									<a class="link-img overflow-hidden d-block" href="https://www.infosnow.ch/~apgmontagne/?tab=web2&xid=244&saison=1&lang=fr" target="_blank"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2023/10/panorama_hiver_2-800x800.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/10/panorama_hiver_2-800x800.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/10/panorama_hiver_2-150x150.jpg 150w, https://www.moleson.ch/wp-content/uploads/2023/10/panorama_hiver_2-767x767.jpg 767w, https://www.moleson.ch/wp-content/uploads/2023/10/panorama_hiver_2-300x300.jpg 300w, https://www.moleson.ch/wp-content/uploads/2023/10/panorama_hiver_2-100x100.jpg 100w" sizes="auto, (max-width: 800px) 100vw, 800px" />								<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+								<div class="position-absolute top-0 w-100 p-3 small-content">										<p class="mb-0 text-white text-uppercase">Bulletin d'ouverture</p>								</div>
+								<div class="position-absolute bottom-0 w-100 p-3">										<h2 class="mb-0 h6 text-white">Les ouvertures en direct</h2>								</div>									</a>							</div>
+						</div>						<div class="col-md-6 col-lg-4">
+							<div class="position-relative mb-4">									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/rando/" target="_self"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2022/11/Rando_TourMol_01-800x800.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2022/11/Rando_TourMol_01-800x800.jpg 800w, https://www.moleson.ch/wp-content/uploads/2022/11/Rando_TourMol_01-150x150.jpg 150w, https://www.moleson.ch/wp-content/uploads/2022/11/Rando_TourMol_01-767x767.jpg 767w, https://www.moleson.ch/wp-content/uploads/2022/11/Rando_TourMol_01-300x300.jpg 300w, https://www.moleson.ch/wp-content/uploads/2022/11/Rando_TourMol_01-100x100.jpg 100w" sizes="auto, (max-width: 800px) 100vw, 800px" />								<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+								<div class="position-absolute top-0 w-100 p-3 small-content">										<p class="mb-0 text-white text-uppercase">Randonnées</p>								</div>
+								<div class="position-absolute bottom-0 w-100 p-3">										<h2 class="mb-0 h6 text-white">Explorez nos sentiers</h2>								</div>									</a>							</div>
+						</div>						<div class="col-md-6 col-lg-4">
+							<div class="position-relative mb-4">									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/bob-luge/" target="_self"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01.jpg 800w, https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01-150x150.jpg 150w, https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01-768x768.jpg 768w, https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01-767x767.jpg 767w, https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01-300x300.jpg 300w, https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01-600x600.jpg 600w, https://www.moleson.ch/wp-content/uploads/2022/08/BobLuge_01-100x100.jpg 100w" sizes="auto, (max-width: 800px) 100vw, 800px" />								<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+								<div class="position-absolute top-0 w-100 p-3 small-content">										<p class="mb-0 text-white text-uppercase">Bob-luge</p>								</div>
+								<div class="position-absolute bottom-0 w-100 p-3">										<h2 class="mb-0 h6 text-white">Prêts pour la descente ?</h2>								</div>									</a>							</div>
+						</div>						<div class="col-md-6 col-lg-4">
+							<div class="position-relative mb-4">									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/som" target="_self"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2026/01/SOM_hiver-1-800x800.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2026/01/SOM_hiver-1-800x800.jpg 800w, https://www.moleson.ch/wp-content/uploads/2026/01/SOM_hiver-1-150x150.jpg 150w, https://www.moleson.ch/wp-content/uploads/2026/01/SOM_hiver-1-767x767.jpg 767w, https://www.moleson.ch/wp-content/uploads/2026/01/SOM_hiver-1-300x300.jpg 300w, https://www.moleson.ch/wp-content/uploads/2026/01/SOM_hiver-1-100x100.jpg 100w" sizes="auto, (max-width: 800px) 100vw, 800px" />								<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+								<div class="position-absolute top-0 w-100 p-3 small-content">										<p class="mb-0 text-white text-uppercase">Restaurant</p>								</div>
+								<div class="position-absolute bottom-0 w-100 p-3">										<h2 class="mb-0 h6 text-white">Une pause au sommet</h2>								</div>									</a>							</div>
+						</div>						<div class="col-md-6 col-lg-4">
+							<div class="position-relative mb-4">									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/pac" target="_self"><img width="800" height="800" src="https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02-150x150.jpg 150w, https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02-768x768.jpg 768w, https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02-767x767.jpg 767w, https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02-300x300.jpg 300w, https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02-600x600.jpg 600w, https://www.moleson.ch/wp-content/uploads/2023/11/PAC_02-100x100.jpg 100w" sizes="auto, (max-width: 800px) 100vw, 800px" />								<div class="home-overlay position-absolute top-0 w-100 h-100"></div>
+								<div class="position-absolute top-0 w-100 p-3 small-content">										<p class="mb-0 text-white text-uppercase">Restaurant </p>								</div>
+								<div class="position-absolute bottom-0 w-100 p-3">										<h2 class="mb-0 h6 text-white">Une pause au village</h2>								</div>									</a>							</div>
+						</div>				</div>		</div>
+		<section class="home-rs">
+			<div class="container mb-5 pb-5">
+				<div class="row">
+					<div class="col ms-xl-auto me-xl-auto text-center">
+						<img width="1000" height="462" class="mb-3 ms-auto me-auto" src="https://www.moleson.ch/wp-content/themes/ergopix/images/social-1.svg" alt="moleson.ch : une montagne de loisirs" />
+						<h2 class="text-center mb-4">Retrouvez-nous sur les réseaux sociaux</h2>
+						
+						<div class="elfsight-app-e38875df-9f51-43ba-8f36-5748838e33af" data-elfsight-app-lazy></div>
+						<div class="row small-content justify-content-center mb-3 mt-4">
+							<div class="col-auto">
+								<span class="maxbutton-1-container mb-container">
+									<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" href="https://www.facebook.com/moleson.official" target="_blank"><span class="mb-text">Facebook</span></a>
+								</span>
+							</div>
+							<div class="col-auto">
+								<span class="maxbutton-1-container mb-container">
+									<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" href="https://www.instagram.com/moleson_official/" target="_blank"><span class="mb-text">Instagram</span></a>
+								</span>
+							</div>
+							<div class="col-auto">
+								<span class="maxbutton-1-container mb-container">
+									<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" href="https://www.tiktok.com/@moleson_official" target="_blank"><span class="mb-text">TikTok</span></a>
+								</span>
+							</div>
+							<div class="col-auto">
+								<span class="maxbutton-1-container mb-container">
+									<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" href="https://www.linkedin.com/company/moleson" target="_blank"><span class="mb-text">LinkedIn</span></a>
+								</span>
+							</div>
+						</div>
+						<img width="1000" height="209" class="ms-auto me-auto" src="https://www.moleson.ch/wp-content/themes/ergopix/images/social-2.svg" alt="moleson.ch : une montagne de loisirs" />
+					</div>
+				</div>
+			</div>
+		</section>
+		<div class="calendar">
+			<div class="container mb-5">
+				<div class="text-center">
+					<h2>Les événements à Moléson</h2>
+					<div class="small-content mb-4 btn-agenda">
+						<span class="maxbutton-1-container mb-container">
+							<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" href="https://www.moleson.ch/agenda/"><span class="mb-text">Voir l'agenda</span></a>
+						</span>
+					</div>
+				</div>
+				<div class="row small-content">						<div class="mb-4 col-md-6 col-lg-4">
+							<div class="background-box h-100">
+								<div class="position-relative">
+									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/sortie-raquettes-vudallaz-epagny/"><img width="800" height="450" src="https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-800x450.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-800x450.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-1320x743.jpg 1320w, https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-768x432.jpg 768w, https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-1536x864.jpg 1536w, https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-600x338.jpg 600w, https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01-400x225.jpg 400w, https://www.moleson.ch/wp-content/uploads/2023/01/Raquettes_01.jpg 1920w" sizes="auto, (max-width: 800px) 100vw, 800px" />										<div class="sidebar-overlay position-absolute top-0 w-100 h-100"></div>
+										<div class="position-absolute bottom-0 p-3">
+											<p class="mb-0 text-white-60">3 dates disponibles</p>
+											<h2 class="mb-0 text-white">Sortie raquettes</h2>
+										</div>
+									</a>
+								</div>
+								<div class="the-content p-3">
+									<p>Par le Ski-Club Vudallaz-Epagny</p>
+									<span class="maxbutton-1-container mb-container lh-1 d-block mt-3">
+										<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" rel="noopener" href="https://www.moleson.ch/sortie-raquettes-vudallaz-epagny/">
+											<span class="mb-text">Plus d'infos</span>
+										</a>
+									</span>
+								</div>
+							</div>
+						</div>						<div class="mb-4 col-md-6 col-lg-4">
+							<div class="background-box h-100">
+								<div class="position-relative">
+									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/fetes/"><img width="800" height="450" src="https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-800x450.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-800x450.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-1320x743.jpg 1320w, https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-768x432.jpg 768w, https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-1536x864.jpg 1536w, https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-600x338.jpg 600w, https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages-400x225.jpg 400w, https://www.moleson.ch/wp-content/uploads/2023/12/brunch_3etages.jpg 1920w" sizes="auto, (max-width: 800px) 100vw, 800px" />										<div class="sidebar-overlay position-absolute top-0 w-100 h-100"></div>
+										<div class="position-absolute bottom-0 p-3">
+											<p class="mb-0 text-white-60">Du 26 décembre au 3 janvier</p>
+											<h2 class="mb-0 text-white">Brunch du Moléson – Spécial fêtes</h2>
+										</div>
+									</a>
+								</div>
+								<div class="the-content p-3">
+									<p>Des fêtes gourmandes à la montagne !</p>
+									<span class="maxbutton-1-container mb-container lh-1 d-block mt-3">
+										<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" rel="noopener" href="https://www.moleson.ch/fetes/">
+											<span class="mb-text">Plus d'infos</span>
+										</a>
+									</span>
+								</div>
+							</div>
+						</div>						<div class="mb-4 col-md-6 col-lg-4">
+							<div class="background-box h-100">
+								<div class="position-relative">
+									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/brunch/"><img width="800" height="450" src="https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-800x450.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-800x450.jpg 800w, https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-1320x743.jpg 1320w, https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-768x432.jpg 768w, https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-1536x864.jpg 1536w, https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-600x338.jpg 600w, https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30-400x225.jpg 400w, https://www.moleson.ch/wp-content/uploads/2022/12/PlanFrancey_30.jpg 1920w" sizes="auto, (max-width: 800px) 100vw, 800px" />										<div class="sidebar-overlay position-absolute top-0 w-100 h-100"></div>
+										<div class="position-absolute bottom-0 p-3">
+											<p class="mb-0 text-white-60">Tous les samedis et dimanches</p>
+											<h2 class="mb-0 text-white">Brunch du Moléson</h2>
+										</div>
+									</a>
+								</div>
+								<div class="the-content p-3">
+									<p>Quand la neige rime avec gourmandise !</p>
+									<span class="maxbutton-1-container mb-container lh-1 d-block mt-3">
+										<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" rel="noopener" href="https://www.moleson.ch/brunch/">
+											<span class="mb-text">Plus d'infos</span>
+										</a>
+									</span>
+								</div>
+							</div>
+						</div>						<div class="mb-4 col-md-6 col-lg-4">
+							<div class="background-box h-100">
+								<div class="position-relative">
+									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/raclette/"><img width="800" height="450" src="https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-800x450.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-800x450.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-1320x743.jpg 1320w, https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-768x432.jpg 768w, https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-1536x864.jpg 1536w, https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-600x338.jpg 600w, https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1-400x225.jpg 400w, https://www.moleson.ch/wp-content/uploads/2023/01/Raclette_02-1.jpg 1920w" sizes="auto, (max-width: 800px) 100vw, 800px" />										<div class="sidebar-overlay position-absolute top-0 w-100 h-100"></div>
+										<div class="position-absolute bottom-0 p-3">
+											<p class="mb-0 text-white-60">Tous les samedis soir</p>
+											<h2 class="mb-0 text-white">Soirées raclette aux 100 façons</h2>
+										</div>
+									</a>
+								</div>
+								<div class="the-content p-3">
+									<p>Une soirée à faire fondre de plaisir !</p>
+									<span class="maxbutton-1-container mb-container lh-1 d-block mt-3">
+										<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" rel="noopener" href="https://www.moleson.ch/raclette/">
+											<span class="mb-text">Plus d'infos</span>
+										</a>
+									</span>
+								</div>
+							</div>
+						</div>						<div class="mb-4 col-md-6 col-lg-4">
+							<div class="background-box h-100">
+								<div class="position-relative">
+									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/carnaval/"><img width="800" height="450" src="https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-800x450.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-800x450.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-1320x743.jpg 1320w, https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-768x432.jpg 768w, https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-1536x864.jpg 1536w, https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-600x338.jpg 600w, https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2-400x225.jpg 400w, https://www.moleson.ch/wp-content/uploads/2023/02/SKi-deguise2.jpg 1920w" sizes="auto, (max-width: 800px) 100vw, 800px" />										<div class="sidebar-overlay position-absolute top-0 w-100 h-100"></div>
+										<div class="position-absolute bottom-0 p-3">
+											<p class="mb-0 text-white-60">Du 6 au 8 février</p>
+											<h2 class="mb-0 text-white">Skiez déguisés, skiez sans payer !</h2>
+										</div>
+									</a>
+								</div>
+								<div class="the-content p-3">
+									<p>Une simple moustache ne suffit pas...</p>
+									<span class="maxbutton-1-container mb-container lh-1 d-block mt-3">
+										<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" rel="noopener" href="https://www.moleson.ch/carnaval/">
+											<span class="mb-text">Plus d'infos</span>
+										</a>
+									</span>
+								</div>
+							</div>
+						</div>						<div class="mb-4 col-md-6 col-lg-4">
+							<div class="background-box h-100">
+								<div class="position-relative">
+									<a class="link-img overflow-hidden d-block" href="https://www.moleson.ch/bisou/"><img width="800" height="450" src="https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-800x450.jpg" class="img-fluid" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-800x450.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-1320x743.jpg 1320w, https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-768x432.jpg 768w, https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-1536x864.jpg 1536w, https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-600x338.jpg 600w, https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou-400x225.jpg 400w, https://www.moleson.ch/wp-content/uploads/2023/02/saint-valentin_bisou.jpg 1920w" sizes="auto, (max-width: 800px) 100vw, 800px" />										<div class="sidebar-overlay position-absolute top-0 w-100 h-100"></div>
+										<div class="position-absolute bottom-0 p-3">
+											<p class="mb-0 text-white-60">Le dimanche 14 février</p>
+											<h2 class="mb-0 text-white">1 bisou = ski gratuit !</h2>
+										</div>
+									</a>
+								</div>
+								<div class="the-content p-3">
+									<p>Plus romantique qu’un bouquet de roses !</p>
+									<span class="maxbutton-1-container mb-container lh-1 d-block mt-3">
+										<a class="maxbutton-1 maxbutton maxbutton-bouton-simple" rel="noopener" href="https://www.moleson.ch/bisou/">
+											<span class="mb-text">Plus d'infos</span>
+										</a>
+									</span>
+								</div>
+							</div>
+						</div>				</div>
+			</div>
+		</div>				<section class="mb-4 mb-lg-5 bloc-cta-main">
+					<div class="container">
+						<div class="row align-items-center gx-lg-5">
+							<div class="col-lg-8 d-none d-lg-block order-lg-2">
+								<div class="h-100 position-relative">
+									<a class="media-right h-100" style="background-image:url('https://www.moleson.ch/wp-content/uploads/2023/04/Panorama_37.jpg')" target="" href="https://www.moleson.ch/shop/"></a>
+								</div>
+							</div>
+							<div class="d-lg-none mb-3"><img width="800" height="600" src="https://www.moleson.ch/wp-content/uploads/2023/04/Panorama_37-800x600.jpg" class="img-fluid card-img-top" alt="" decoding="async" loading="lazy" srcset="https://www.moleson.ch/wp-content/uploads/2023/04/Panorama_37-800x600.jpg 800w, https://www.moleson.ch/wp-content/uploads/2023/04/Panorama_37-400x300.jpg 400w" sizes="auto, (max-width: 800px) 100vw, 800px" />							</div>
+							<div class="col-lg-4 order-lg-1">
+								<div class="ps-3 pe-3 ps-lg-0 pe-lg-0">										<h4 class="card-title">Offrir un bon pour du bonheur !</h4>										<p class="card-text small text-white-60">Un bon gourmand, un bon pour s'en mettre plein les mirettes, un bon pour faire les foufous... Il y en a pour tous les goûts !</p>										<span class="maxbutton-1-container mb-container"><a class="maxbutton-1 maxbutton maxbutton-bouton-simple" target="" rel="noopener" href="https://www.moleson.ch/shop/"><span class="mb-text">Voir toutes les offres</span></a></span>								</div>
+							</div>
+						</div>
+					</div>
+				</section>	</div>		</div><!-- .wrapper -->
+		<div class="background-box border-top border-2 border-light pt-2 pt-md-3 pb-2 pb-md-3">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-lg-4 col-xl-6">
+						<h4 class="mb-0">Restez informé avec notre newsletter!</h4>
+					</div>
+					<div class="col-lg-8 col-xl-6">
+						<!-- Mailchimp for WordPress v4.15.0 - https://wordpress.org/plugins/mailchimp-for-wp/ --><form id="mc4wp-form-1" class="mc4wp-form mc4wp-form-292950 mc4wp-form-basic" method="post" data-id="292950" data-name="moleson.ch" ><div class="mc4wp-form-fields"><div class="row align-items-center"> 
+  <div class="col-md mb-2 mb-md-0">
+    <input type="email" name="EMAIL" required="" placeholder="Adresse e-mail">
+  </div>
+  <div class="col-md-auto">
+  	<input type="submit" value="S'inscrire maintenant" class="btn btn-light d-block d-md-inline-block">
+  </div>
+</div></div><label style="display: none !important;">Laissez ce champ vide si vous êtes humain : <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1" autocomplete="off" /></label><input type="hidden" name="_mc4wp_timestamp" value="1796845703" /><input type="hidden" name="_mc4wp_form_id" value="292950" /><input type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-1" /><div class="mc4wp-response"></div></form><!-- / Mailchimp for WordPress Plugin -->					</div>
+				</div>
+			</div>
+		</div>
+		<footer class="background-box border-top border-2 border-light pt-4 pt-md-5 pb-5 pb-lg-0">
+			<div class="container">
+				<div class="row pb-md-4 d-none d-md-block">
+					<div class="col-md-3">
+						<a class="logo" href="https://www.moleson.ch">
+							<img width="475" height="48" src="https://www.moleson.ch/wp-content/themes/ergopix/images/logo-w.svg" alt="moleson.ch : une montagne de loisirs" />
+						</a>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-12 col-lg-3">
+						<p class="mb-0">Contact</p>
+						<div class="small-content mb-3 mb-md-0 d-none d-lg-block">
+							<p class="mb-0 text-white-60 lh-sm">moleson.ch<br/>Place de l'Aigle 6<br/>1663 Moléson-sur-Gruyères<br/>Suisse<br/>
+							<br/><a class="text-white-60 text-decoration-none" href="tel:+41269218500">+41 26 921 85 00</a>
+							<br/><a class="text-white-60 text-decoration-none" href="javascript:secureDecryptAndNavigate('gROrjr8sN9jRQVdQohh8odZiFktYrVGCewY9DAY+OV1FKBXEOaFpmwrgVaAZo/LmDRtPprDwl/xjlY9h+ptyIzlx06AXXA==', '8c7c6f1bdeac97aca1237bb7da96bd69ae3232787359fae4fb0184cd89f91c6d')">&#105;n&#102;&#111;&#64;&#109;ol&#101;s&#111;n&#46;&#99;&#104;</a>							</p>
+						</div>
+						<div class="row d-lg-none mb-4">
+							<div class="col-6">
+								<div class="small-content mb-3 mb-md-0">
+									<p class="mb-0 text-white-60 lh-sm">moleson.ch<br/>Place de l'Aigle 6<br/>1663 Moléson<br/>Suisse
+									</p>
+								</div>
+							</div>
+							<div class="col-6">
+								<div class="small-content mb-3 mb-md-0">
+									<p class="mb-0 text-white-60 lh-sm">T <a class="text-white-60 text-decoration-none" href="tel:+41269218500">+41 26 921 85 00</a>
+									<br/>E <a class="text-white-60 text-decoration-none" href="javascript:secureDecryptAndNavigate('MIZ3OLMb5FA33sLUFb/ijH1QgVHxnKQAcpyUPd8YfqBP04m8ezSaXMkSvFmmUnbQ5uWPEZFpsjO6qMyfUWf37blYStKVZw==', '8c7c6f1bdeac97aca1237bb7da96bd69ae3232787359fae4fb0184cd89f91c6d')">in&#102;&#111;&#64;m&#111;&#108;&#101;s&#111;&#110;&#46;&#99;&#104;</a>									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-3 d-none d-lg-block">								<div class="mb-3">
+									<a class="text-decoration-none footer-link position-relative" href="https://shop.e-guma.ch/moleson/fr/bons-cadeaux" target="">
+										<span class="d-block"><p class="mb-0 text-white">Shop</p></span>
+										<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Commandez vos bons !</p></span>
+									</a>
+								</div>								<div class="mb-3">
+									<a class="text-decoration-none footer-link position-relative" href="https://www.magicpass.ch/fr/" target="_blank">
+										<span class="d-block"><p class="mb-0 text-white">Magic Pass</p></span>
+										<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">La liberté été-hiver !</p></span>
+									</a>
+								</div>					</div>
+					<div class="col-lg-3 d-none d-lg-block">								<div class="mb-3">
+									<a class="text-decoration-none footer-link position-relative" href="https://www.moleson.ch/histoire/" target="">
+										<span class="d-block"><p class="mb-0 text-white">Histoire</p></span>
+										<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Le Moléson, qui suis-je ?</p></span>
+									</a>
+								</div>								<div class="mb-3">
+									<a class="text-decoration-none footer-link position-relative" href="https://fribourg.ch/fr/la-gruyere/" target="_blank">
+										<span class="d-block"><p class="mb-0 text-white">Région</p></span>
+										<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">La Gruyère, un pays de cœur </p></span>
+									</a>
+								</div>					</div>
+					<div class="col-lg-3 d-none d-lg-block">								<div class="mb-3">
+									<a class="text-decoration-none footer-link position-relative" href="https://www.moleson.ch/contact/" target="">
+										<span class="d-block"><p class="mb-0 text-white">Contact</p></span>
+										<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Une question, un renseignement ?</p></span>
+									</a>
+								</div>								<div class="mb-3">
+									<a class="text-decoration-none footer-link position-relative" href="https://www.moleson.ch/emploi/" target="">
+										<span class="d-block"><p class="mb-0 text-white">Emploi</p></span>
+										<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Envie de rejoindre notre team ?</p></span>
+									</a>
+								</div>						<div class="mt-4">
+							<a class="btn btn-light rounded-circle social-link" href="https://www.facebook.com/moleson.official" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+							<a class="btn btn-light rounded-circle social-link" href="https://www.instagram.com/moleson_official/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+							<a class="btn btn-light rounded-circle social-link" href="https://www.tiktok.com/@moleson_official" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+							<a class="btn btn-light rounded-circle social-link" href="https://www.linkedin.com/company/moleson" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+						</div>
+					</div>	
+					<div class="col-6 d-lg-none">							<div class="mb-3">
+								<a class="text-decoration-none footer-link position-relative" href="https://shop.e-guma.ch/moleson/fr/bons-cadeaux" target="">
+									<span class="d-block"><p class="mb-0 text-white">Shop</p></span>
+									<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Commandez vos bons !</p></span>
+								</a>
+							</div>							<div class="mb-3">
+								<a class="text-decoration-none footer-link position-relative" href="https://www.magicpass.ch/fr/" target="_blank">
+									<span class="d-block"><p class="mb-0 text-white">Magic Pass</p></span>
+									<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">La liberté été-hiver !</p></span>
+								</a>
+							</div>							<div class="mb-3">
+								<a class="text-decoration-none footer-link position-relative" href="https://www.moleson.ch/histoire/" target="">
+									<span class="d-block"><p class="mb-0 text-white">Histoire</p></span>
+									<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Le Moléson, qui suis-je ?</p></span>
+								</a>
+							</div>					</div>
+					<div class="col-6 d-lg-none">							<div class="mb-3">
+								<a class="text-decoration-none footer-link position-relative" href="https://fribourg.ch/fr/la-gruyere/" target="_blank">
+									<span class="d-block"><p class="mb-0 text-white">Région</p></span>
+									<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">La Gruyère, un pays de cœur </p></span>
+								</a>
+							</div>							<div class="mb-3">
+								<a class="text-decoration-none footer-link position-relative" href="https://www.moleson.ch/contact/" target="">
+									<span class="d-block"><p class="mb-0 text-white">Contact</p></span>
+									<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Une question, un renseignement ?</p></span>
+								</a>
+							</div>							<div class="mb-3">
+								<a class="text-decoration-none footer-link position-relative" href="https://www.moleson.ch/emploi/" target="">
+									<span class="d-block"><p class="mb-0 text-white">Emploi</p></span>
+									<span class="d-block small-content"><p class="mb-0 text-white-60 lh-sm">Envie de rejoindre notre team ?</p></span>
+								</a>
+							</div>					</div>
+					<div class="col-12 d-lg-none">
+						<div class="mt-3">
+							<a class="btn btn-light rounded-circle social-link" href="https://www.facebook.com/moleson.official" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+							<a class="btn btn-light rounded-circle social-link" href="https://www.instagram.com/moleson_official/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+							<a class="btn btn-light rounded-circle social-link" href="https://www.tiktok.com/@moleson_official" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+							<a class="btn btn-light rounded-circle social-link" href="https://www.linkedin.com/company/moleson" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="border-top border-2 border-light mt-4 py-3">
+				<div class="container">
+					<div class="row">
+						<div class="col-sm-6 small-content">
+							<p class="mb-0 text-white-60">© Copyright 2026 moleson.ch</p>
+						</div>
+						<div class="col-sm-6 small-content text-sm-end">
+							<p class="mb-0 text-white-60">Webdesign: <a class="text-white-60 text-decoration-none" href="https://www.ergopix.com" target="_blank">Ergopix</a></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<div class="d-lg-none mobile-infos">
+			<div class="fixed-bottom bg-dark w-100 pt-2 pb-2 border-top border-2 border-light">
+				<div class="ps-2 pe-2">
+					<div class="row justify-content-center align-items-start gx-3">
+						<div class="col-auto">							<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative" href="https://www.infosnow.ch/~apgmontagne/?tab=web2&xid=244&saison=1&lang=fr" target="_blank">
+								<img width="22" height="22" class="position-absolute" style="top:9px;left:9px;" src="https://www.moleson.ch/wp-content/themes/ergopix/images/tele.svg" alt="Ouverture du Téléphérique" />
+							</a>
+						</div>
+						<div class="col-auto">							<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative" href=" https://www.meteosuisse.admin.ch/previsions-locales/moleson-sur-gruyeres/1663.html" target="_blank">
+								<i class="fa-solid fa-cloud-drizzle"></i>							</a>
+						</div>
+						<div class="col-auto">
+							
+<div role="navigation" aria-label="Sélecteur de langue (code court)" class="wpml-ls-statics-shortcode_actions wpml-ls wpml-ls-legacy-dropdown-click js-wpml-ls-legacy-dropdown-click" id="lang_sel_click">
+	<ul>
+
+		<li class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-fr wpml-ls-current-language wpml-ls-first-item wpml-ls-item-legacy-dropdown-click">
+
+									<a href="#" hreflang="fr-FR" lang="fr-FR" class="js-wpml-ls-item-toggle wpml-ls-item-toggle lang_sel_sel icl-fr" aria-current="page" aria-expanded="false" aria-controls="wpml-ls-submenu-click-lang_sel_click-2" aria-haspopup="true" aria-label="Fr – Sélecteur de langue, cliquez pour ouvrir puis Tab pour naviguer" tabindex="0" role="button" title="Passer à : Fr">
+				<span class="wpml-ls-native icl_lang_sel_native">Fr</span></a>
+
+			<ul id="wpml-ls-submenu-click-lang_sel_click-2" class="js-wpml-ls-sub-menu wpml-ls-sub-menu">
+				
+					<li class="icl-de wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-de">
+						<a href="https://www.moleson.ch/de/" hreflang="de-DE" lang="de-DE" class="wpml-ls-link" aria-label="Passer à : De" title="Passer à : De">
+							<span class="wpml-ls-native icl_lang_sel_native">De</span></a>
+					</li>
+
+				
+					<li class="icl-en wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-en wpml-ls-last-item">
+						<a href="https://www.moleson.ch/en/" hreflang="en-US" lang="en-US" class="wpml-ls-link" aria-label="Passer à : En" title="Passer à : En">
+							<span class="wpml-ls-native icl_lang_sel_native">En</span></a>
+					</li>
+
+							</ul>
+
+		</li>
+
+	</ul>
+</div>
+						</div>
+						<div class="col-auto">
+							<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative btn-webcam" href="https://www.moleson.ch/webcams/">
+								<i class="fa-solid fa-video small position-relative" style="top:-1px;"></i>
+							</a>
+						</div>
+						<div class="col-auto">
+							<a class="btn-header text-uppercase text-decoration-none d-inline-block text-white fw-bold text-uppercase position-relative btn-webcam" href="https://goo.gl/maps/qLzV2PyksQuwsnyA9" target="_blank">
+								<i class="fa-solid fa-location-dot small position-relative" style="top:-1px;"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="mySearchBar" class="searchbar">
+		    <div class="search-table">
+			    <div class="search-table-cell">
+					<form role="search" method="get" class="searchbar__form" action="https://www.moleson.ch">
+				    	<input class="searchbar__field" type="text" value="" name="s" />
+						<button class="searchbar__button" type="submit"><i class="far fa-search"></i></button>
+					</form>
+		    	</div>
+		    </div>
+		</div>		<nav id="menu-mobile">
+			<ul>
+				<li>
+					<a href="#">Infos pratiques</a>
+					<ul>								<li class="lh-1">
+									<a href="https://www.moleson.ch/webcams/" target="">Webcams</a>
+								</li>								<li class="lh-1">
+									<a href="https://www.infosnow.ch/~apgmontagne/?tab=web2&xid=244&saison=1&lang=fr" target="_blank">Bulletin d'ouverture</a>
+								</li>								<li class="lh-1">
+									<a href="https://www.moleson.ch/acces/" target="">Accès</a>
+								</li>								<li class="lh-1">
+									<a href="#">Remontées mécaniques</a>
+									<ul>											<li class="lh-1">
+												<a href="https://www.moleson.ch/horaires/" target="">Horaires</a>
+											</li>											<li class="lh-1">
+												<a href="https://www.moleson.ch/tarifs/" target="">Tarifs</a>
+											</li>											<li class="lh-1">
+												<a href="https://www.moleson.ch/funi-tele" target="">Funiculaire & téléphérique</a>
+											</li>											<li class="lh-1">
+												<a href="https://www.moleson.ch/telesiege/" target="">Télésiège</a>
+											</li>									</ul>
+								</li>								<li class="lh-1">
+									<a href="https://www.moleson.ch/zt-joux/" target="">Zone de tranquillité "Le Devin"</a>
+								</li>								<li class="lh-1">
+									<a href="https://www.moleson.ch/passe-moleson/" target="">Passe-Moléson</a>
+								</li>								<li class="lh-1">
+									<a href="https://www.moleson.ch/magicpass/" target="">Magic Pass</a>
+								</li>								<li class="lh-1">
+									<a href="https://shop.e-guma.ch/moleson/fr/bons-cadeaux" target="">Shop</a>
+								</li>					</ul>
+				</li>
+				<li>
+					<a href="#">Activités</a>
+					<ul>
+						<li>
+							<a href="#">Été</a>
+							<ul>										<li><a href="https://www.moleson.ch/summer/" target="">Toutes les activités d’été</a></li>										<li><a href="https://www.moleson.ch/funi-tele/" target="">Funiculaire & téléphérique</a></li>										<li><a href="https://www.moleson.ch/rando/" target="">Randonnées</a></li>										<li><a href="https://www.moleson.ch/bike/" target="">Bike Park</a></li>										<li><a href="https://centre-touristique-gruyeres-moleson-vudalla-sa.booqableshop.com/" target="_blank">Location VTT</a></li>										<li><a href="https://www.moleson.ch/fabrication/" target="">Fabrication du fromage</a></li>										<li><a href="https://www.moleson.ch/via-ferrata/" target="">Via Ferrata</a></li>										<li><a href="https://www.moleson.ch/bob-luge/" target="">Bob-luge</a></li>										<li><a href="https://www.moleson.ch/devalkart/" target="">Dévalkart</a></li>										<li><a href="https://www.moleson.ch/minigolf/" target="">Minigolf</a></li>										<li><a href="https://www.moleson.ch/chateaux-gonflables/" target="">Châteaux gonflables</a></li>										<li><a href="https://www.moleson.ch/place-de-jeux/" target="">Place de jeux</a></li>										<li><a href="https://www.moleson.ch/groupes/" target="">Groupes</a></li>										<li><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Région</a></li>							</ul>
+						</li>
+						<li>
+							<a href="#">Hiver</a>
+							<ul>										<li><a href="https://www.moleson.ch/winter/" target="">Toutes les activités d'hiver</a></li>										<li><a href="https://www.moleson.ch/wp-content/uploads/2025/11/Map-Moleson-2025-Hiver.pdf" target="_blank">Plan des pistes hiver</a></li>										<li><a href="https://www.moleson.ch/ski/" target="">Ski/Snowboard</a></li>										<li><a href="https://www.moleson.ch/" target="">École de ski - à venir </a></li>										<li><a href="https://www.moleson.ch/luge/" target="">Luge</a></li>										<li><a href="https://www.moleson.ch/freestyle/" target="">Freestyle</a></li>										<li><a href="https://www.moleson.ch/ski-de-randonnee/" target="">Ski de randonnée</a></li>										<li><a href="https://www.moleson.ch/groupes/" target="">Groupes</a></li>										<li><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Région</a></li>							</ul>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<a href="#">Events</a>
+					<ul>
+						<li>
+							<a href="#">Agenda</a>
+							<ul>									<li class="lh-1"><a href="https://www.moleson.ch/brunch/">Brunch du Moléson</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/raclette/">Soirées raclette aux 100 façons</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/noel/">Apéro de Noël</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/fetes/">Brunch du Moléson – Spécial fêtes</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/reveillon/">Nouvel an à Plan-Francey</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/sortie-raquettes-vudallaz-epagny/">Sortie raquettes</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/rando-nocturne-chalamala/">Randonnées nocturnes</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/carnaval/">Skiez déguisés, skiez sans payer !</a></li>									<li class="lh-1"><a href="https://www.moleson.ch/bisou/">1 bisou = ski gratuit !</a></li>							</ul>
+						</li>							<li><a href="https://www.moleson.ch/agenda/" target="">Tous les events</a></li>							<li><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Events dans la région</a></li> 
+					</ul>
+				</li>
+				<li>
+					<a href="#">Restos</a>
+					<ul>							<li><a href="https://www.moleson.ch/tous-les-restaurants" target="">Tous les restaurants</a></li>							<li><a href="https://www.moleson.ch/som" target="">Le Sommet</a></li>							<li><a href="https://www.moleson.ch/plan-francey/" target="">Plan-Francey</a></li>							<li><a href="https://www.moleson.ch/pac" target="">La Pierre à Catillon</a></li>							<li><a href="https://www.moleson.ch/from" target="">La Fromagerie d'alpage</a></li>							<li><a href="https://fribourg.ch/fr/la-gruyere/" target="_blank">Les autres restaurants de la région</a></li> 
+					</ul>
+				</li>
+				<li>
+					<a href="#">Séjours</a>
+					<ul>							<li><a href="https://www.moleson.ch/tous-les-hebergements/" target="">Tous les hébergements</a></li>							<li><a href="https://www.moleson.ch/plan-francey/" target="">Restaurant-hôtel de Plan-Francey</a></li>							<li><a href="https://www.moleson.ch/pac/" target="">Auberge de la Pierre à Catillon</a></li>							<li><a href="https://www.moleson.ch/appartements/" target="">Appartements à louer</a></li>							<li><a href="https://www.moleson.ch/chalets/" target="">Chalets à louer</a></li>							<li><a href="https://www.moleson.ch/a-vendre/" target="">À vendre</a></li>							<li><a href="https://www.moleson.ch/hebergements-de-groupes/" target="">Hébergements de groupe</a></li>							<li><a href="https://www.moleson.ch/espace-proprietaires/" target="">Espace propriétaires</a></li>							<li><a href="https://fribourg.ch/fr/la-gruyere/hotels/?r=3070" target="_blank">Les hôtels de la région</a></li> 
+					</ul>
+				</li>
+		     </ul>
+		</nav>	 
+	    <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ergopix/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<!--googleoff: all--><div id="cookie-law-info-bar" data-nosnippet="true"><span><div class="cli-bar-container cli-style-v2"><div class="cli-bar-message">Nous utilisons des cookies sur notre site Web pour vous offrir l'expérience la plus pertinente en mémorisant vos préférences et vos visites répétées. En cliquant sur "Accepter tout", vous consentez à l'utilisation de TOUS les cookies. Toutefois, vous pouvez visiter "Paramètres des cookies" pour fournir un consentement contrôlé.</div><div class="cli-bar-btn_container"><a role="button" tabindex="0" class="medium cli-plugin-button cli-plugin-main-button cli_settings_button" style="margin:0px 5px 0px 0px">Paramètres des cookies</a><a id="wt-cli-accept-all-btn" tabindex="0" role="button" data-cli_action="accept_all" class="wt-cli-element medium cli-plugin-button wt-cli-accept-all-btn cookie_action_close_header cli_action_button">Accepter tout</a></div></div></span></div><div id="cookie-law-info-again" style="display:none" data-nosnippet="true"><span id="cookie_hdr_showagain">Manage consent</span></div><div class="cli-modal" data-nosnippet="true" id="cliSettingsPopup" tabindex="-1" role="dialog" aria-labelledby="cliSettingsPopup" aria-hidden="true">
+  <div class="cli-modal-dialog" role="document">
+	<div class="cli-modal-content cli-bar-popup">
+		  <button type="button" class="cli-modal-close" id="cliModalClose">
+			<svg class="" viewBox="0 0 24 24"><path d="M19 6.41l-1.41-1.41-5.59 5.59-5.59-5.59-1.41 1.41 5.59 5.59-5.59 5.59 1.41 1.41 5.59-5.59 5.59 5.59 1.41-1.41-5.59-5.59z"></path><path d="M0 0h24v24h-24z" fill="none"></path></svg>
+			<span class="wt-cli-sr-only">Fermer</span>
+		  </button>
+		  <div class="cli-modal-body">
+			<div class="cli-container-fluid cli-tab-container">
+	<div class="cli-row">
+		<div class="cli-col-12 cli-align-items-stretch cli-px-0">
+			<div class="cli-privacy-overview">
+				<h4>Aperçu de la politique de confidentialité</h4>				<div class="cli-privacy-content">
+					<div class="cli-privacy-content-text">Ce site web utilise des cookies pour améliorer votre expérience lorsque vous naviguez sur le site. Parmi ceux-ci, les cookies qui sont catégorisés comme nécessaires sont stockés sur votre navigateur car ils sont essentiels pour le fonctionnement des fonctionnalités de base du site web. Nous utilisons également des cookies tiers qui nous aident à analyser et à comprendre comment vous utilisez ce site web. Ces cookies ne seront stockés dans votre navigateur qu'avec votre consentement. Vous avez également la possibilité de refuser ces cookies. Mais la désactivation de certains de ces cookies peut affecter votre expérience de navigation.</div>
+				</div>
+				<a class="cli-privacy-readmore" aria-label="Afficher plus" tabindex="0" role="button" data-readmore-text="Afficher plus" data-readless-text="Afficher moins"></a>			</div>
+		</div>
+		<div class="cli-col-12 cli-align-items-stretch cli-px-0 cli-tab-section-container">
+												<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a role="button" tabindex="0" class="cli-nav-link cli-settings-mobile" data-target="fonctionnel" data-toggle="cli-toggle-tab">
+								Fonctionnel							</a>
+																						<div class="cli-switch">
+									<input type="checkbox" id="wt-cli-checkbox-fonctionnel" class="cli-user-preference-checkbox" data-id="checkbox-fonctionnel" />
+									<label for="wt-cli-checkbox-fonctionnel" class="cli-slider" data-cli-enable="Activé" data-cli-disable="Désactivé"><span class="wt-cli-sr-only">Fonctionnel</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="fonctionnel">
+								<div class="wt-cli-cookie-description">
+									Les cookies fonctionnels permettent d'exécuter certaines fonctionnalités comme le partage du contenu du site web sur des plateformes de médias sociaux, la collecte de commentaires et d'autres fonctionnalités de tiers.
+<table class="cookielawinfo-row-cat-table cookielawinfo-winter"><thead><tr><th class="cookielawinfo-column-1">Cookie</th><th class="cookielawinfo-column-3">Durée</th><th class="cookielawinfo-column-4">Description</th></tr></thead><tbody><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">_icl_visitor_lang_js</td><td class="cookielawinfo-column-3">1 jour</td><td class="cookielawinfo-column-4">Ce cookie est stocké par le plugin WordPress WPML. L'objectif de ce cookie est de stocker la langue redirigée.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">wpml_browser_redirect_test</td><td class="cookielawinfo-column-3">Session</td><td class="cookielawinfo-column-4">Ce cookie est défini par le plugin WordPress WPML et est utilisé pour tester si les cookies sont activés sur le navigateur.</td></tr></tbody></table>								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a role="button" tabindex="0" class="cli-nav-link cli-settings-mobile" data-target="performance" data-toggle="cli-toggle-tab">
+								Performance							</a>
+																						<div class="cli-switch">
+									<input type="checkbox" id="wt-cli-checkbox-performance" class="cli-user-preference-checkbox" data-id="checkbox-performance" />
+									<label for="wt-cli-checkbox-performance" class="cli-slider" data-cli-enable="Activé" data-cli-disable="Désactivé"><span class="wt-cli-sr-only">Performance</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="performance">
+								<div class="wt-cli-cookie-description">
+									Les cookies de performance sont utilisés pour comprendre et analyser les indices de performance clés du site web, ce qui permet d'offrir une meilleure expérience utilisateur aux visiteurs.
+								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a role="button" tabindex="0" class="cli-nav-link cli-settings-mobile" data-target="analytiques" data-toggle="cli-toggle-tab">
+								Analytiques							</a>
+																						<div class="cli-switch">
+									<input type="checkbox" id="wt-cli-checkbox-analytiques" class="cli-user-preference-checkbox" data-id="checkbox-analytiques" />
+									<label for="wt-cli-checkbox-analytiques" class="cli-slider" data-cli-enable="Activé" data-cli-disable="Désactivé"><span class="wt-cli-sr-only">Analytiques</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="analytiques">
+								<div class="wt-cli-cookie-description">
+									Les cookies analytiques sont utilisés pour comprendre comment les visiteurs interagissent avec le site web. Ces cookies permettent de fournir des informations sur les mesures du nombre de visiteurs, le taux de rebond, la source de trafic, etc.
+<table class="cookielawinfo-row-cat-table cookielawinfo-winter"><thead><tr><th class="cookielawinfo-column-1">Cookie</th><th class="cookielawinfo-column-3">Durée</th><th class="cookielawinfo-column-4">Description</th></tr></thead><tbody><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">_ga</td><td class="cookielawinfo-column-3">2 ans</td><td class="cookielawinfo-column-4">Le cookie _ga, installé par Google Analytics, calcule les données relatives aux visiteurs, aux sessions et aux campagnes et assure également le suivi de l'utilisation du site pour le rapport d'analyse du site. Le cookie stocke les informations de manière anonyme et attribue un numéro généré de manière aléatoire pour reconnaître les visiteurs uniques.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">_gat_gtag_UA_3652847_1</td><td class="cookielawinfo-column-3">1 minute</td><td class="cookielawinfo-column-4">Défini par Google pour distinguer les utilisateurs.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">_gcl_au</td><td class="cookielawinfo-column-3">3 mois</td><td class="cookielawinfo-column-4">Fourni par Google Tag Manager pour expérimenter l'efficacité publicitaire des sites web utilisant leurs services.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">_gid</td><td class="cookielawinfo-column-3">1 jour</td><td class="cookielawinfo-column-4">Installé par Google Analytics, le cookie _gid stocke des informations sur la façon dont les visiteurs utilisent un site Web, tout en créant un rapport analytique des performances du site. Parmi les données collectées figurent le nombre de visiteurs, leur provenance et les pages qu'ils visitent de manière anonyme.</td></tr></tbody></table>								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a role="button" tabindex="0" class="cli-nav-link cli-settings-mobile" data-target="publicite" data-toggle="cli-toggle-tab">
+								Publicité							</a>
+																						<div class="cli-switch">
+									<input type="checkbox" id="wt-cli-checkbox-publicite" class="cli-user-preference-checkbox" data-id="checkbox-publicite" />
+									<label for="wt-cli-checkbox-publicite" class="cli-slider" data-cli-enable="Activé" data-cli-disable="Désactivé"><span class="wt-cli-sr-only">Publicité</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="publicite">
+								<div class="wt-cli-cookie-description">
+									Les cookies publicitaires sont utilisés pour fournir aux visiteurs des annonces et des campagnes de marketing pertinentes. Ces cookies suivent les visiteurs sur les sites web et collectent des informations pour fournir des annonces personnalisées.
+<table class="cookielawinfo-row-cat-table cookielawinfo-winter"><thead><tr><th class="cookielawinfo-column-1">Cookie</th><th class="cookielawinfo-column-3">Durée</th><th class="cookielawinfo-column-4">Description</th></tr></thead><tbody><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">_fbp</td><td class="cookielawinfo-column-3">3 mois</td><td class="cookielawinfo-column-4">Ce cookie est défini par Facebook pour afficher des publicités, soit sur Facebook, soit sur une plateforme numérique alimentée par la publicité Facebook, après avoir visité le site web.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">fr</td><td class="cookielawinfo-column-3">3 mois</td><td class="cookielawinfo-column-4">Facebook définit ce cookie pour montrer des publicités pertinentes aux utilisateurs en suivant le comportement des utilisateurs sur le web, sur les sites qui ont un pixel Facebook ou un plugin social Facebook.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">IDE</td><td class="cookielawinfo-column-3">1 an et 24 jours</td><td class="cookielawinfo-column-4">Les cookies Google DoubleClick IDE sont utilisés pour stocker des informations sur la façon dont l'utilisateur utilise le site web afin de lui présenter des annonces pertinentes et en fonction de son profil.</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">test_cookie</td><td class="cookielawinfo-column-3">15 minutes</td><td class="cookielawinfo-column-4">Le test_cookie est défini par doubleclick.net et est utilisé pour déterminer si le navigateur de l'utilisateur accepte les cookies.</td></tr></tbody></table>								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a role="button" tabindex="0" class="cli-nav-link cli-settings-mobile" data-target="autres" data-toggle="cli-toggle-tab">
+								Autres							</a>
+																						<div class="cli-switch">
+									<input type="checkbox" id="wt-cli-checkbox-autres" class="cli-user-preference-checkbox" data-id="checkbox-autres" />
+									<label for="wt-cli-checkbox-autres" class="cli-slider" data-cli-enable="Activé" data-cli-disable="Désactivé"><span class="wt-cli-sr-only">Autres</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="autres">
+								<div class="wt-cli-cookie-description">
+									Les autres cookies non catégorisés sont ceux qui sont en cours d'analyse et qui n'ont pas encore été classés dans une catégorie.
+<table class="cookielawinfo-row-cat-table cookielawinfo-winter"><thead><tr><th class="cookielawinfo-column-1">Cookie</th><th class="cookielawinfo-column-3">Durée</th><th class="cookielawinfo-column-4">Description</th></tr></thead><tbody><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">season</td><td class="cookielawinfo-column-3">Session</td><td class="cookielawinfo-column-4">Le cookie season est utilisé pour déterminer la saison (été/hiver) à afficher lors du chargement du site.</td></tr></tbody></table>								</div>
+							</div>
+						</div>
+					</div>
+																	<div class="cli-tab-section">
+						<div class="cli-tab-header">
+							<a role="button" tabindex="0" class="cli-nav-link cli-settings-mobile" data-target="necessaire" data-toggle="cli-toggle-tab">
+								Nécessaire							</a>
+																						<div class="cli-switch">
+									<input type="checkbox" id="wt-cli-checkbox-necessaire" class="cli-user-preference-checkbox" data-id="checkbox-necessaire" />
+									<label for="wt-cli-checkbox-necessaire" class="cli-slider" data-cli-enable="Activé" data-cli-disable="Désactivé"><span class="wt-cli-sr-only">Nécessaire</span></label>
+								</div>
+													</div>
+						<div class="cli-tab-content">
+							<div class="cli-tab-pane cli-fade" data-id="necessaire">
+								<div class="wt-cli-cookie-description">
+									Les cookies nécessaires sont absolument indispensables au bon fonctionnement du site web. Ces cookies assurent les fonctionnalités de base et les caractéristiques de sécurité du site web, de manière anonyme.
+<table class="cookielawinfo-row-cat-table cookielawinfo-winter"><thead><tr><th class="cookielawinfo-column-1">Cookie</th><th class="cookielawinfo-column-3">Durée</th><th class="cookielawinfo-column-4">Description</th></tr></thead><tbody><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">cookielawinfo-checkbox-advertisement</td><td class="cookielawinfo-column-3">1 an</td><td class="cookielawinfo-column-4">Le cookie est défini par le consentement aux cookies GDPR pour enregistrer le consentement de l'utilisateur pour les cookies de la catégorie "Publicité".</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">cookielawinfo-checkbox-analytics</td><td class="cookielawinfo-column-3">11 mois</td><td class="cookielawinfo-column-4">Ce cookie est défini par le plugin de consentement aux cookies GDPR. Le cookie est utilisé pour stocker le consentement de l'utilisateur pour les cookies de la catégorie "Analytiques".</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">cookielawinfo-checkbox-functional</td><td class="cookielawinfo-column-3">11 mois</td><td class="cookielawinfo-column-4">Le cookie est défini par le consentement aux cookies GDPR pour enregistrer le consentement de l'utilisateur pour les cookies de la catégorie "Fonctionnel".</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">cookielawinfo-checkbox-necessary</td><td class="cookielawinfo-column-3">11 mois</td><td class="cookielawinfo-column-4">Ce cookie est défini par le plugin de consentement aux cookies GDPR. Il est utilisé pour stocker le consentement de l'utilisateur pour les cookies de la catégorie "Nécessaire".</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">cookielawinfo-checkbox-others</td><td class="cookielawinfo-column-3">11 mois</td><td class="cookielawinfo-column-4">Ce cookie est défini par le plugin de consentement aux cookies GDPR. Ce cookie est utilisé pour stocker le consentement de l'utilisateur pour les cookies de la catégorie "Autres".</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">cookielawinfo-checkbox-performance</td><td class="cookielawinfo-column-3">11 mois</td><td class="cookielawinfo-column-4">Ce cookie est défini par le plugin de consentement aux cookies GDPR. Ce cookie est utilisé pour stocker le consentement de l'utilisateur pour les cookies de la catégorie "Performance".</td></tr><tr class="cookielawinfo-row"><td class="cookielawinfo-column-1">viewed_cookie_policy</td><td class="cookielawinfo-column-3">11 mois</td><td class="cookielawinfo-column-4">Ce cookie est défini par le plugin GDPR Cookie Consent et est utilisé pour stocker si l'utilisateur a consenti ou non à l'utilisation de cookies. Il ne stocke pas de données personnelles.</td></tr></tbody></table>								</div>
+							</div>
+						</div>
+					</div>
+										</div>
+	</div>
+</div>
+		  </div>
+		  <div class="cli-modal-footer">
+			<div class="wt-cli-element cli-container-fluid cli-tab-container">
+				<div class="cli-row">
+					<div class="cli-col-12 cli-align-items-stretch cli-px-0">
+						<div class="cli-tab-footer wt-cli-privacy-overview-actions">
+						
+															<a id="wt-cli-privacy-save-btn" role="button" tabindex="0" data-cli-action="accept" class="wt-cli-privacy-btn cli_setting_save_button wt-cli-privacy-accept-btn cli-btn">Enregistrer &amp; accepter</a>
+													</div>
+												<div class="wt-cli-ckyes-footer-section">
+							<div class="wt-cli-ckyes-brand-logo">Propulsé par <a href="https://www.cookieyes.com/"><img width="300" height="60" src="https://www.moleson.ch/wp-content/plugins/cookie-law-info/legacy/public/images/logo-cookieyes.svg" alt="CookieYes Logo"></a></div>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+  </div>
+</div>
+<div class="cli-modal-backdrop cli-fade cli-settings-overlay"></div>
+<div class="cli-modal-backdrop cli-fade cli-popupbar-overlay"></div>
+<!--googleon: all-->
+            <div class="smooth-back-to-top-button btn-right-side" role="button" tabindex="0" aria-label="Back to top">
+				                    <svg class="progress-circle" width="100%" height="100%" viewBox="-1 -1 102 102" aria-hidden="true">
+													<path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+						                    </svg>
+				            </div>
+
+			
+            
+
+			
+
+
+
+
+
+
+
+<script id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/webcams/|/en/webcams/|/de/webcams/|/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/validation-de-la-commande/??(.*)|/panier/?|/mon-compte/??(.*)|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://www.moleson.ch","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script id="wc-cart-fragments-js-extra">
+var wc_cart_fragments_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","cart_hash_key":"wc_cart_hash_d5064465ccf0c6bf74fdd3df3c3f74ed-fr","fragment_name":"wc_fragments_d5064465ccf0c6bf74fdd3df3c3f74ed-fr","request_timeout":"5000"};
+//# sourceURL=wc-cart-fragments-js-extra
+</script>
+
+<script id="tinvwl-js-extra">
+var tinvwl_add_to_wishlist = {"text_create":"Cr\u00e9er un nouveau","text_already_in":"Product already in Wishlist","simple_flow":"1","hide_zero_counter":"1","i18n_make_a_selection_text":"S\u00e9lectionnez certaines options avant d\u2019ajouter ce produit \u00e0 votre liste des favoris.","tinvwl_break_submit":"Aucun article ou action n\u2019a \u00e9t\u00e9 s\u00e9lectionn\u00e9.","tinvwl_clipboard":"Copi\u00e9\u00a0!","allow_parent_variable":"","data_cookies":"1","block_ajax_wishlists_data":"","update_wishlists_data":"","hash_key":"ti_wishlist_data_d5064465ccf0c6bf74fdd3df3c3f74ed","nonce":"","nonce_url":"/?wc-ajax=tinvwl_request_nonce","i18n_ajax_error":"Unable to update wishlist. Please try again.","i18n_modal_title":"Wishlist","i18n_modal_close":"Fermer","rest_root":"https://www.moleson.ch/wp-json/","plugin_url":"https://www.moleson.ch/wp-content/plugins/ti-woocommerce-wishlist/","wc_ajax_url":"/?wc-ajax=tinvwl","stats":"","popup_timer":"6000","wpml_default":"fr","wpml":"fr"};
+//# sourceURL=tinvwl-js-extra
+</script>
+
+
+
+
+<script id="cart-widget-js-extra">
+var actions = {"current_language":"fr","force_reset":"0"};
+//# sourceURL=cart-widget-js-extra
+</script>
+
+
+<script id="wc-order-attribution-js-extra">
+var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":false,"ajaxurl":"https://www.moleson.ch/wp-admin/admin-ajax.php","prefix":"wc_order_attribution_","allowTracking":true},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
+//# sourceURL=wc-order-attribution-js-extra
+</script>
+
+<script id="wp-dom-ready-js" src="https://www.moleson.ch/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-hooks-js" src="https://www.moleson.ch/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://www.moleson.ch/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+
+<script id="wp-a11y-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", {"translation-revision-date":"2026-11-03 07:39:14+0000","generator":"GlotPress\/4.1.0","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n > 1;","lang":"fr"},"Notifications":["Notifications"]}},"comment":{"reference":"wp-includes\/js\/dist\/a11y.js"}} );
+//# sourceURL=wp-a11y-js-translations
+</script>
+<script id="wp-a11y-js" src="https://www.moleson.ch/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"D\u00e9sactiv\u00e9","markedTxt":"S\u00e9lectionn\u00e9","prevTxt":"Pr\u00e9c\u00e9dent","nextTxt":"Suivant","monthTxt":"Mois","yearTxt":"Ann\u00e9e","months":["Janvier","F\u00e9vrier","Mars","Avril","Mai","Juin","Juillet","Ao\u00fbt","Septembre","Octobre","Novembre","D\u00e9cembre"],"days":[{"s":"S","l":"Dimanche"},{"s":"M","l":"Lundi"},{"s":"T","l":"Mardi"},{"s":"W","l":"Mercredi"},{"s":"T","l":"Jeudi"},{"s":"F","l":"Vendredi"},{"s":"S","l":"Samedi"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"Ce type de fichier n\u2019est pas autoris\u00e9. Seuls les formats suivants sont autoris\u00e9s\u00a0:","file_uploaded":"Fichier t\u00e9l\u00e9vers\u00e9","delete_file":"Supprimer ce fichier","in_progress":"en cours","file_exceeds_limit":"Le fichier d\u00e9passe la taille autoris\u00e9e.","illegal_extension":"Ce type de fichier n\u2019est pas autoris\u00e9.","max_reached":"Nombre de fichiers maximal atteint","unknown_error":"Une erreur s\u2019est produite lors de la sauvegarde du fichier sur le serveur","currently_uploading":"Veuillez attendre la fin du t\u00e9l\u00e9versement","cancel":"Annuler","cancel_upload":"Annuler ce t\u00e9l\u00e9versement","cancelled":"Annul\u00e9","error":"Erreur","message":"Message"},"vars":{"images_url":"https://www.moleson.ch/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"Franc suisse","symbol_left":"CHF","symbol_right":"","symbol_padding":" ","thousand_separator":"'","decimal_separator":".","decimals":2,"symbol_old":"Fr.","code":"CHF"},"base_url":"https://www.moleson.ch/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"e8b60d3dbc6f9a3e80a5f7d0737b7527","countries":{"AF":"Afghanistan","AX":"\u00celes \u00c5land","AL":"Albanie","DZ":"Alg\u00e9rie","AS":"Samoa am\u00e9ricaines","AD":"Andorre","AO":"Angola","AI":"Anguilla","AQ":"Antarctique","AG":"Antigua-et-Barbuda","AR":"Argentine","AM":"Arm\u00e9nie","AW":"Aruba","AU":"Australie","AT":"Autriche","AZ":"Azerba\u00efdjan","BS":"Bahamas","BH":"Bahre\u00efn","BD":"Bangladesh","BB":"La Barbade","BY":"Belarus","BE":"Belgique","BZ":"Belize","BJ":"B\u00e9nin","BM":"Bermudes","BT":"Bhoutan","BO":"Bolivie","BQ":"Bonaire, Saint-Eustache et Saba","BA":"Bosnie-Herz\u00e9govine","BW":"Botswana","BV":"\u00cele Bouvet","BR":"Br\u00e9sil","IO":"Territoire britannique de l\u2019oc\u00e9an Indien","BN":"Brunei Darussalam","BG":"Bulgarie","BF":"Burkina Faso","BI":"Burundi","CV":"Cap-Vert","KH":"Cambodge","CM":"Cameroun","CA":"Canada","KY":"\u00celes Cayman","CF":"R\u00e9publique centrafricaine","TD":"Tchad","CL":"Chili","CN":"Chine","CX":"\u00cele Christmas","CC":"\u00celes Cocos","CO":"Colombie","KM":"Comores","CD":"R\u00e9publique d\u00e9mocratique du Congo","CG":"Congo","CK":"\u00celes Cook","CR":"Costa Rica","CI":"C\u00f4te d\u2019Ivoire","HR":"Croatie","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Chypre","CZ":"R\u00e9publique Tch\u00e8que","DK":"Danemark","DJ":"Djibouti","DM":"Dominique","DO":"R\u00e9publique Dominicaine","EC":"\u00c9quateur","EG":"\u00c9gypte","SV":"Salvador","GQ":"Guin\u00e9e \u00e9quatoriale","ER":"\u00c9rythr\u00e9e","EE":"Estonie","SZ":"Eswatini","ET":"\u00c9thiopie","FK":"\u00celes Falkland","FO":"\u00celes F\u00e9ro\u00e9","FJ":"Fidji","FI":"Finlande","FR":"France","GF":"Guyane","PF":"Polyn\u00e9sie fran\u00e7aise","TF":"Terres Australes Fran\u00e7aises","GA":"Gabon","GM":"Gambie","GE":"G\u00e9orgie","DE":"Allemagne","GH":"Ghana","GI":"Gibraltar","GR":"Gr\u00e8ce","GL":"Groenland","GD":"Grenade","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernesey","GN":"Guin\u00e9e","GW":"Guin\u00e9e-Bissau","GY":"Guyane","HT":"Ha\u00efti","HM":"\u00celes Heard et McDonald","VA":"Saint-Si\u00e8ge","HN":"Honduras","HK":"Hong Kong","HU":"Hongrie","IS":"Islande","IN":"Inde","ID":"Indon\u00e9sie","IR":"Iran","IQ":"Irak","IE":"Irlande","IM":"\u00cele de Man","IL":"Isra\u00ebl","IT":"Italie","JM":"Jama\u00efque","JP":"Japon","JE":"Jersey","JO":"Jordanie","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Cor\u00e9e (R\u00e9publique populaire d\u00e9mocratique de)","KR":"Cor\u00e9e (R\u00e9publique de)","KW":"Kowe\u00eft","KG":"Kirghizistan","LA":"R\u00e9publique d\u00e9mocratique populaire du Laos","LV":"Lettonie","LB":"Liban","LS":"Lesotho","LR":"Liberia","LY":"Libye","LI":"Liechtenstein","LT":"Lituanie","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaisie","MV":"Maldives","ML":"Mali","MT":"Malte","MH":"\u00celes Marshall","MQ":"Martinique","MR":"Mauritanie","MU":"\u00cele Maurice","YT":"Mayotte","MX":"Mexique","FM":"Micron\u00e9sie","MD":"Moldavie","MC":"Monaco","MN":"Mongolie","ME":"Mont\u00e9n\u00e9gro","MS":"Montserrat","MA":"Maroc","MZ":"Mozambique","MM":"Myanmar","NA":"Namibie","NR":"Nauru","NP":"N\u00e9pal","NL":"Pays-Bas","NC":"Nouvelle-Cal\u00e9donie","NZ":"Nouvelle-Z\u00e9lande","NI":"Nicaragua","NE":"Niger","NG":"Nig\u00e9ria","NU":"Niu\u00e9","NF":"\u00cele Norfolk","MK":"Mac\u00e9doine du Nord","MP":"\u00celes Mariannes du Nord","NO":"Norv\u00e8ge","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"\u00c9tat palestinien","PA":"Panama","PG":"Papouasie-Nouvelle-Guin\u00e9e","PY":"Paraguay","PE":"P\u00e9rou","PH":"Philippines","PN":"\u00celes Pitcairn","PL":"Pologne","PT":"Portugal","PR":"Porto Rico","QA":"Qatar","RE":"La R\u00e9union","RO":"Roumanie","RU":"F\u00e9d\u00e9ration Russe","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Sainte-H\u00e9l\u00e8ne, Ascension et Tristan da Cunha","KN":"Saint-Christophe-et-Nevis","LC":"Sainte-Lucie","MF":"Saint Martin","PM":"Saint Pierre et Miquelon","VC":"Saint-Vincent-et-les Grenadines","WS":"Samoa","SM":"Saint-Marin","ST":"Sao Tom\u00e9 et Principe","SA":"Arabie Saoudite","SN":"S\u00e9n\u00e9gal","RS":"Serbie","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapour","SX":"Sint Maarten","SK":"Slovaquie","SI":"Slov\u00e9nie","SB":"\u00celes Salomon","SO":"Somalie","ZA":"Afrique du Sud","GS":"G\u00e9orgie du Sud et \u00celes Sandwich du Sud","SS":"Soudan du Sud","ES":"Espagne","LK":"Sri Lanka","SD":"Soudan","SR":"Suriname","SJ":"\u00celes de Svalbard et Jan Mayen","SE":"Su\u00e8de","CH":"Suisse","SY":"R\u00e9publique arabe syrienne","TW":"Ta\u00efwan","TJ":"Tadjikistan","TZ":"Tanzanie (R\u00e9publique-Unie de)","TH":"Tha\u00eflande","TL":"Timor oriental","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinit\u00e9 et Tobago","TN":"Tunisie","TR":"Turquie","TM":"Turkm\u00e9nistan","TC":"\u00celes Turques et Ca\u00efques","TV":"Tuvalu","UG":"Ouganda","UA":"Ukraine","AE":"\u00c9mirats arabes unis","GB":"Royaume-Uni","US":"\u00c9tats-Unis","UY":"Uruguay","UM":"\u00celes mineures am\u00e9ricaines","UZ":"Ouzb\u00e9kistan","VU":"Vanuatu","VE":"Venezuela","VN":"Vietnam","VG":"\u00celes Vierges britanniques","VI":"\u00celes Vierges am\u00e9ricaines","WF":"Wallis et Futuna","EH":"Sahara occidental","YE":"Y\u00e9men","ZM":"Zambie","ZW":"Zimbabwe"},"strings":{"newRowAdded":"Nouvelle ligne ajout\u00e9e.","rowRemoved":"Rang\u00e9e supprim\u00e9e","formSaved":"Le formulaire a \u00e9t\u00e9 enregistr\u00e9. Le contenu contient le lien pour retourner et terminer le formulaire."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+
+
+
+
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"e8b60d3dbc6f9a3e80a5f7d0737b7527"},"ajax":{"ajaxurl":"https://www.moleson.ch/wp-admin/admin-ajax.php","ajax_submission_nonce":"099989d4b1","i18n":{"step_announcement":"\u00c9tape %1$s de %2$s, %3$s","unknown_error":"Une erreur inconnue s\u2018est produite lors du traitement de votre demande. Veuillez r\u00e9essayer.","error_403":"La demande a \u00e9t\u00e9 bloqu\u00e9e (erreur 403) pour des raisons de s\u00e9curit\u00e9 inconnues. Retirez tout texte de type code (scripts ou requ\u00eates DB) et r\u00e9essayez."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"https://www.moleson.ch/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"ab101a7ea5"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+
+
+		
+
+		
+	<script>var rocket_beacon_data = {"ajax_url":"https:\/\/www.moleson.ch\/wp-admin\/admin-ajax.php","nonce":"b9a49a9f08","url":"https:\/\/www.moleson.ch","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":false,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script data-name="wpr-wpr-beacon" src='https://www.moleson.ch/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js' async></script><script src="https://www.moleson.ch/wp-content/cache/min/1/7d64bf2e894ea637c4d3e3da67107f48.js" data-minify="1"></script><script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_33').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_33');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_33').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_33').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_33').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_33').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_33').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_33').val();jQuery(document).trigger('gform_page_loaded', [33, current_page]);window['gf_submitting_33'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_33').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_33').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [33]);if(window.gform && gform.pagination && gform.pagination.removePageQueryArg){gform.pagination.removePageQueryArg(33);}window['gf_submitting_33'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_33').text());}else{jQuery('#gform_33').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "33", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_33" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_33";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_33" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 33, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script><script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 33) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script></body>
+</html>
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1796845704 -->

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="utf-8">
+    <title>Cookie-Information</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <link rel="dns-prefetch" href="https://cookies.bakehouse.at">
+    <link rel="dns-prefetch" href="https://resource.bakehouse.at">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="preload" as="script" href="https://resource.bakehouse.at/widget/cookiepopup/cuki-pu.js">
+
+    <style>
+        body {
+            overflow: hidden;
+            margin: 0px;
+            height: 100vh;
+            height: 100svh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        noscript {
+            display: grid;
+            place-items: center;
+            height: 100%;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body class="bh-femode">
+    <noscript>
+        <strong lang="en">
+            We're sorry, but Cookie-Popup does not work properly without JavaScript enabled.<br>
+            Please enable it to continue.
+        </strong>
+    </noscript>
+    <div id="bhCookiePopupConfig" data-config="{&quot;enabled&quot;:true,&quot;color&quot;:&quot;#0f5090&quot;,&quot;lighthousePassthrough&quot;:false,&quot;optOutTracking&quot;:false,&quot;categorySelection&quot;:true,&quot;token&quot;:&quot;y3NOCF19bCGiWH3rPCMP&quot;,&quot;imprintLink&quot;:false,&quot;gdprLink&quot;:false,&quot;agbLink&quot;:false}" ></div>
+    <div id="bhCookiePopup"></div>
+    <script>
+        if (navigator.language || navigator.userLanguage) {
+            document.documentElement.lang = navigator.language || navigator.userLanguage;
+        }
+    </script>
+    <script src="https://resource.bakehouse.at/widget/cookiepopup/cuki-pu.js"></script>
+</body>
+
+</html>

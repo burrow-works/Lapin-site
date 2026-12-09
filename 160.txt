@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="fr_FR"><head>
+        <title>Accueil - Bugnenets &#45; Savagnières</title>
+        <script type="text/javascript" src="https://www.chasseral-snow.ch/lib/jquery/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="https://www.chasseral-snow.ch/lib/jquery/js/jquery-ui-1.10.4.custom.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/lib/jquery/css/smoothness/jquery-ui-1.10.4.custom.min.css"/>
+<script type="text/javascript" src="https://www.chasseral-snow.ch/lib/jquery/js/jquery.mjs.nestedSortable.js"></script>
+<script type="text/javascript" src="https://www.chasseral-snow.ch/lib/jquery/js/jquery.json-2.4.min.js"></script>
+<script type="text/javascript" src="https://www.chasseral-snow.ch/lib/jquery/js/jquery-migrate-1.2.1.min.js"></script>
+
+        
+<base href="https://www.chasseral-snow.ch/" />
+<meta name="Generator" content="CMS Made Simple - Copyright (C) 2004-2018. All rights reserved." />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content= "width=device-width, initial-scale=1.0"> 
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
+        <link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_3c1c68efde6e816192b812db088f73ea.css" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_4f0adcf049feae5007c4104eba7716e1.css" media="screen and (max-width:900px)" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_9fdd02315366751822ad9403465068f8.css" media="screen and (min-width:901px)" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_1026b359d6f60c32253cd1aec8815209.css" media="screen and (max-width:483px)" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_42804d4571510f54adbb43133a4544ae.css" media="screen and (min-width:900px)" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_1e799ec6c533f33b748ae7ccd6c62ef0.css" media="screen and (min-width:484px)" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_8010fc0916688152a662d4ed40a1329f.css" media="screen and (max-width:950px)" />
+<link rel="stylesheet" type="text/css" href="https://www.chasseral-snow.ch/tmp/cache/stylesheet_combined_1b36ec5fb6ccf515bd3e53fcead21a94.css" media="screen and (max-width:1110px) and (min-width:901px)" />
+
+<script src="https://www.chasseral-snow.ch/uploads/lightbox2-2.11.1/dist/js/lightbox.min.js"></script>
+        <script>
+            lightbox.option({
+                albumLabel : "Image %1 sur %2",
+                disableScrolling : true,
+                fadeDuration : 250,
+                imageFadeDuration : 0,
+                wrapAround:true
+            });
+        </script>
+    <!-- Gallery/Baniere -->
+	<link rel="stylesheet" href="https://www.chasseral-snow.ch/modules/Gallery/templates/css/Baniere.css" type="text/css" media="screen" />
+	<!--script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script-->
+<script type="text/javascript" src="https://www.chasseral-snow.ch/modules/Gallery/templates/cycle/jquery.cycle.lite.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function() {
+
+
+	/*$('#slides').cycle({ 
+		delay:  2000, 
+		speed: 480,
+		before: onBefore
+	});*/
+
+$( window ).resize(function() {
+var offset = ($("#slides img").width()-$("#slides").width())/2*-1;
+$("#slides img").css("left",offset);
+});
+
+$( window ).load(function() {
+var offset = ($("#slides img").width()-$("#slides").width())/2*-1;
+$("#slides img").css("left",offset);
+});
+
+$('#slides').cycle({ 
+  fx: 'custom', 
+  cssBefore: { top: 480}, 
+  animIn:  { top: 0}, 
+  animOut: { top: -480} 
+}); 
+
+	function onBefore() {
+		$('#caption').html(this.alt);
+	};
+});
+</script>
+	</head><body>
+
+        <header>
+          <div id="headerCenter">
+            <div id="NavBar">
+                <div id="logo">
+                    <a href="#">
+                        <img src="./uploads/images/design_2019/logo_inv.png">
+                    </a>
+                </div>
+                <input type="checkbox" id="chk_dropdown">
+                <label for="chk_dropdown" id="lbl_dropdown">
+                    <div id="icone">
+                        <span class="dropbtn">
+                            
+
+
+
+
+    
+                                                                
+    <div id="meteo">
+        <div id="col_left">
+            <div id="heure">
+                Météo à
+                01:00
+            </div>
+            <div id="temps">
+								<img src="./uploads/images/design_2019/icone_meteo/Null.png">
+				            </div>
+			<div id="temperature">
+				°
+			</div>
+        </div>
+        <div id="col_right">
+            <div id="date">
+							mercredi 09 décembre 2026 
+			            </div>
+            <div id="pistes">
+                <b>État des pistes: </b>
+                
+            </div>
+            <div id="neige">
+                <b>Enneigement: </b>
+                
+            </div>
+			<div id="texte">
+                
+            </div>
+        </div>
+    </div>
+
+                            <p>LIVE&nbsp;</p>
+                            <div id="fleche_live">
+                                <img src="./uploads/images/design_2019/fleche_live.png">
+                            </div>
+                        </span>
+                    </div>
+                </label>
+                <div class="dropdown-content">
+                    
+    <div id="webcam">
+                    <a photo="webcam" href="https://www.chasseral-snow.ch/index.php?page=webcam">
+                <img src="https://www.chasseral-snow.ch/photo/camera.jpg" id="cam">
+            </a>
+            </div>
+
+                    
+
+    
+                                                                
+    <div id="meteo">
+        <div id="col_left">
+            <div id="heure">
+                Météo à
+                01:00
+            </div>
+            <div id="temps">
+								<img src="./uploads/images/design_2019/icone_meteo/Null.png">
+				            </div>
+			<div id="temperature">
+				°
+			</div>
+        </div>
+        <div id="col_right">
+            <div id="date">
+							mercredi 09 décembre 2026 
+			            </div>
+            <div id="pistes">
+                <b>État des pistes: </b>
+                
+            </div>
+            <div id="neige">
+                <b>Enneigement: </b>
+                
+            </div>
+			<div id="texte">
+                
+            </div>
+        </div>
+    </div>
+
+                    
+
+<div id="installations">
+    <div id="img_tele">
+        <b class="titre">Installations</b>
+        <img src="./uploads/images/design_2019/tsb.png" width="50" height="50">
+    </div>
+    <div id="teleskis">
+        <table>
+            <tr>
+                                                        </tr>
+                        <tr>
+                            <td>
+                                                                    <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                Sava 1
+                            </td>
+                                                        <td>
+                                                                                                <td>
+                                                                                                            <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                    Sava 2
+                            </td>
+                                                                                </tr>
+                        <tr>
+                            <td>
+                                                                    <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                Plan-Marmet
+                            </td>
+                                                        <td>
+                                                                                                <td>
+                                                                                                            <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                    Petit-Marmet
+                            </td>
+                                                                                </tr>
+                        <tr>
+                            <td>
+                                                                    <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                Les Pointes
+                            </td>
+                                                        <td>
+                                                                                                <td>
+                                                                                                            <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                    Chasseral
+                            </td>
+                                                                                </tr>
+                        <tr>
+                            <td>
+                                                                    <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                Le Rumont
+                            </td>
+                                                        <td>
+                                                                                                <td>
+                                                                                                            <img src="./uploads/images/design_2019/red.png" class="ico_tele">
+                                                                    Le Fornel
+                            </td>
+                                        
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+                </div>
+
+                <div id="center">
+                    <div id="burger_switch">
+                        <label for="burger_btn">
+                            <div id="burger_ico"  href="javascript:void(0)" onclick="openMenu()">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="titre">Bugnenets &#45; Savagnières</div>
+                    <nav id="menu">
+                        
+
+
+
+
+<ul><li class="sectionheader activeparent"><input type="checkbox" class="sous_menu" id="menu_30"><label for="menu_30"><span class="sectionHeader_text">La station</span><img src="uploads/images/design_2019/fleche_menu_mobile.png" class="fleche_menu_mobile"></label>
+
+
+
+
+<ul><li  class="currentpage"><span class="border-b_menu"><a class="currentpage" href="https://www.chasseral-snow.ch/">Accueil<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=plan-des-pistes">Plan des pistes<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=transports-publiques">Accès<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=webcam">Webcams<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=etat-des-installations">Etat des installations<div id="petiteBordure"></div></a></span></li></ul></li><li class="sectionheader"><input type="checkbox" class="sous_menu" id="menu_2"><label for="menu_2"><span class="sectionHeader_text">Services</span><img src="uploads/images/design_2019/fleche_menu_mobile.png" class="fleche_menu_mobile"></label>
+
+
+
+
+<ul><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=restauration">Restauration<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=ecole-suisse-des-sports-de-neige">Ecoles suisses de ski<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=location-matériel">Location matériel<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=météos">Météo et enneigement<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=parking">Parkings payants<div id="petiteBordure"></div></a></span></li></ul></li><li class="sectionheader"><input type="checkbox" class="sous_menu" id="menu_4"><label for="menu_4"><span class="sectionHeader_text">Abonnements</span><img src="uploads/images/design_2019/fleche_menu_mobile.png" class="fleche_menu_mobile"></label>
+
+
+
+
+<ul><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=acquisition-dabonnements">Online shop<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=deux-sortes-de-support">Cartes électroniques<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=magic-pass">Magic Pass<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=conditions-générales">Conditions générales<div id="petiteBordure"></div></a></span></li></ul></li><li class="sectionheader"><input type="checkbox" class="sous_menu" id="menu_5"><label for="menu_5"><span class="sectionHeader_text">Partenariats</span><img src="uploads/images/design_2019/fleche_menu_mobile.png" class="fleche_menu_mobile"></label>
+
+
+
+
+<ul><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=Ski-chasseral">Ski Chasseral<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=maison-chasseral-les-savagnières">Maison Chasseral Les Savagnières<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=tourisme-dans-larc-jurassien">Tourisme dans l&#39;Arc-jurassien<div id="petiteBordure"></div></a></span></li></ul></li><li class="sectionheader"><input type="checkbox" class="sous_menu" id="menu_3"><label for="menu_3"><span class="sectionHeader_text">Sécurité</span><img src="uploads/images/design_2019/fleche_menu_mobile.png" class="fleche_menu_mobile"></label>
+
+
+
+
+<ul><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=sécurité-2">Les règles pour tous (FIS)<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=damage-de-nuit">Randonneurs la nuit<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=randonneurs-en-journée">Randonneurs en journée<div id="petiteBordure"></div></a></span></li><li ><span class="border-b_menu"><a class="menu_a" href="https://www.chasseral-snow.ch/index.php?page=bulletin-davalanches">Bulletin d&#39;avalanches<div id="petiteBordure"></div></a></span></li></ul></li></ul>
+                    </nav>
+                </div>
+            </div>
+         </div>
+        </header>
+        <div id="banner">
+            
+<div id="slides">
+			<img src="https://www.chasseral-snow.ch/uploads/images/GalleryThumbs/117-8.png" alt="Banniere1.png" />
+				<img src="https://www.chasseral-snow.ch/uploads/images/GalleryThumbs/119-8.png" alt="Banniere3.png" />
+				<img src="https://www.chasseral-snow.ch/uploads/images/GalleryThumbs/120-8.png" alt="Banniere4.png" />
+	
+</div>
+<div id="caption">&nbsp;</div>
+        </div>
+
+        <section id="content">
+
+            <h1 id="accueil">Accueil</h1>
+            <p style="text-align: center;"><!-- Installations is not a plugin module -->
+</p>
+<div id="news_accueil"><!-- Start News Display Template -->
+
+
+<div class="clear_news"></div>
+<!-- End News Display Template --></div>
+<p id="video"><video controls="controls" width="90%" height="90%">
+<source src="uploads/Video/VideoBS.mp4" type="video/mp4" play="auto" /></video></p>
+<p>&nbsp;</p>
+<p>Bulletin d'enneigement: T&eacute;l. 032 / 853.12.42</p>        </section>
+        <script>
+            $(function(){
+                $('#burger_ico').click(function(){
+                    $(this).toggleClass('open');
+                    $("#menu").toggleClass('open');
+                    if($("#menu").hasClass("open")){
+                        $("menu").css("transition: all .3s ease;");
+                        $("menu").css("transform-origin:top");
+                        $("menu").css("transform:scaleY(0);");
+                    }else{
+                        $("menu").css("transform:scaleY(1);");
+                        $("menu").css("transform:scaleY(1);");
+                    }
+                });
+            });
+            var $isMenuOpened = false;
+            function openMenu() {
+                if($isMenuOpened){
+                    document.getElementById("menu").style.height ="0px";
+                    document.getElementById("menu").style.paddingTop ="0px"
+                    $isMenuOpened = false;
+                }else{
+                    document.getElementById("menu").style.height = "10000%"; 
+                    document.getElementById("menu").style.paddingTop ="200px";
+                    $isMenuOpened = true;
+                }
+
+            }
+        </script>
+        <footer>
+            <div class="adresse">
+                <p>
+                    <a class="btn" href="https://goo.gl/maps/bYDXZ51KkSmtfnVT8" target="blank">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </a><br>
+                    Case postale 252, 2610 Saint-Imier</p>
+            </div>
+
+            <div class="contact">
+                <p>
+                    <a class="btn" href="tel:032 941 21 80" target="blank">
+                        <i class="fas fa-phone"></i>
+                    </a><br>
+                    +41 32 941 21 80 </p>
+            </div>
+
+            <div class="social_network">
+                <a class="btn" href="https://www.facebook.com/BugnenetsSavagnieres/" target="blank">
+                    <i class="fab fa-facebook-f"></i> 
+                </a>
+                <a class="btn" href="https://www.youtube.com/channel/UCFpRUHBXngbzfB8FgRH2vlw" target="blank">
+                    <i class="fab fa-youtube"></i> 
+                </a>
+                <a class="btn" href="https://www.instagram.com/lesbugnenetssavagnieres/" target="blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a class="btn" href="mailto:info@chasseral-snow.ch">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+
+            <div class="droits">
+            <div class="copyright">
+                Copyright © 2026 Bugnenets-Savagnières SA
+            </div>
+            <div class="soutien">Soutien technique : <a href="http://www.ceff.ch/ceff-industrie/">CEFF Industrie</a></div>
+            </div>
+        </footer>
+        <script>
+            
+            /// Fonction pour tester si écran tactile
+            $(function(){
+                function is_touch_device() {  
+                    try {  
+                        document.createEvent("TouchEvent");  
+                        return true;  
+                    } catch (e) {  
+                        return false;
+                    }
+                }
+            /// Ouverture/fermeture live : desktop
+                var dropdown_content = $(".dropdown-content");
+                var windowWidth = 0;
+                if ((windowWidth = $(window).width()) > 900){
+                    dropdown_content.css("height","0px");
+                    dropdown_content.css("width","0px");
+                    dropdown_content.css("right",(windowWidth-parseInt($("#headerCenter").css("width"),10))/2);
+                    dropdown_content.css("opacity",0);
+                    dropdown_content.css("display","none");
+                    if("Accueil" == "Accueil"){
+                        openLivePC();
+                        setTimeout(
+                            function() {
+                                closeLivePC();
+                            }, 4000);
+                    }
+
+                }
+                $("#icone, .dropdown_content").hover(
+                    function(){
+                        if(!is_touch_device()){
+                            openLivePC();
+                        }
+                    },function(){
+
+                    });
+                $("#menu").hover(
+                    function(){
+                        if(!is_touch_device()){
+                            closeLivePC();
+                        }
+                    }
+                );
+
+                $(window).click(function(){
+                    if(!is_touch_device()){
+                        closeLivePC();
+                    }
+                });
+
+                /// Ouverture/fermeture live : mobile
+                $("#chk_dropdown").click(function(){
+                    if((windowWidth = $(window).width()) <= 900){
+                        if($("#chk_dropdown").is(":checked")){
+                            openLiveMobile();
+                        }else{
+                            closeLiveMobile();
+                        }
+                    }
+                    /// Sur tablette TACTILE plus grande que 900px
+                    if(is_touch_device()){
+                        if($("#chk_dropdown").is(":checked")){
+                            openLivePC();
+                            $("#icone").css("background-color","#EEE").css("border","1px dotted #DDD");
+                        }else{
+                            closeLivePC();
+                            $("#icone").css("background-color","").css("border","");
+                        }
+                    }
+                });
+                function openLivePC(){
+                    if ((windowWidth = $(window).width()) > 900){
+                        if(!dropdown_content.hasClass("open_dropdown")){
+                            dropdown_content.addClass("open_dropdown");
+                            $("#icone .dropbtn #fleche_live img").css("transform", "rotate3d(1,0,0,180deg)");
+                            dropdown_content.css("display","block");
+                            dropdown_content.animate({height: "260px", width: "1000px", right: (windowWidth-parseInt($("#headerCenter").css("width"),10))/2, opacity:1},{duration:600});
+                        }
+                    }
+                }
+                function closeLivePC(){
+                    if ((windowWidth = $(window).width()) > 900){
+                        if(dropdown_content.hasClass("open_dropdown")){
+                            dropdown_content.removeClass("open_dropdown");
+                            $("#icone .dropbtn #fleche_live img").css("transform", "rotate3d(1,0,0,0deg)");
+                            dropdown_content.animate({height: "0px", width: "0px", right: (windowWidth-parseInt($("#headerCenter").css("width"),10))/2, opacity:0},{duration:600, complete:
+                                function(){
+                                    dropdown_content.css("display","none");
+                                }
+                            });
+                        }
+                    }
+                }
+                function openLiveMobile(){
+                    $("#icone .dropbtn #fleche_live img").css("transform", "rotate3d(1,0,0,180deg)");
+                    dropdown_content.css("display","block");
+                    dropdown_content.animate({opacity:1},{duration:600});
+                }
+                function closeLiveMobile(){
+                    $("#icone .dropbtn #fleche_live img").css("transform", "rotate3d(1,0,0,0deg)");
+                    dropdown_content.animate({opacity:0},{duration:600, complete:
+                        function(){
+                            dropdown_content.css("display","none");
+                        }
+                    });
+                }
+            });
+            
+        </script>
+    </body>
+
+</html>

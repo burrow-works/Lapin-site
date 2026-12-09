@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <script>
+      (function () {
+        var redirects = {
+          '/lessons':           '/#ski-school',
+          '/lessons/':          '/#ski-school',
+          '/rentals':           '/equipment-rentals',
+          '/rentals/':          '/equipment-rentals',
+          '/dine':              '/#dine',
+          '/dine/':             '/#dine',
+          '/live-cams':         '/live-cam',
+          '/live-cams/':        '/live-cam',
+          '/live-feeds':        '/#webcam',
+          '/live-feeds/':       '/#webcam',
+          '/zipline':           '/#zipline',
+          '/zipline/':          '/#zipline',
+          '/schools':           '/#schools',
+          '/schools/':          '/#schools',
+          '/slopes-of-hope':    '/#slopes-of-hope',
+          '/slopes-of-hope/':   '/#slopes-of-hope',
+          '/visit-us/contact':  '/#contact',
+          '/visit-us/contact/': '/#contact',
+          '/visit-us':          '/#contact',
+          '/visit-us/':         '/#contact'
+        };
+        var p = window.location.pathname;
+        var target = redirects[p] || redirects[p.replace(/\/$/, '') + '/'];
+        if (target) {
+          window.__kcLegacyRedirect = true;
+          var destination = new URL(target, window.location.origin);
+          destination.search = window.location.search;
+          if (!destination.hash) destination.hash = window.location.hash;
+          window.location.replace(destination.pathname + destination.search + destination.hash);
+        }
+      })();
+    </script>
+    <script id="kc-gtm-bootstrap">/* Installed inline before the app/router or any remote container can execute. */
+(function () {
+  "use strict";
+  // Re-evaluating the inline bootstrap must not stack navigation wrappers.
+  if (window.__kcGtmBootstrapInstalled) return;
+  window.__kcGtmBootstrapInstalled = true;
+  var enabled = true;
+  var hosts = ["kellycanyonresort.com", "www.kellycanyonresort.com"];
+  // Fail closed: new routes must be reviewed before becoming tag-eligible.
+  var publicPaths = [
+    "/", "/season-passes", "/equipment-rentals", "/corporate", "/safety",
+    "/privacy-policy", "/sms-terms", "/terms-and-conditions", "/domes",
+    "/domes/booking", "/events", "/events/planning", "/live-cam"
+  ];
+
+  function eligible(url) {
+    var path;
+    try {
+      path = decodeURIComponent(url.pathname).toLowerCase().replace(/\/+$/, "") || "/";
+    } catch (_) {
+      return false;
+    }
+    if (publicPaths.indexOf(path) === -1) return false;
+    // Credentials must never be sent to a remote script, even on a public path.
+    var sensitive = false;
+    url.searchParams.forEach(function (_, key) {
+      if (/^(pw|password|token|access_token|admin_password|credential|authorization)$/i.test(key)) sensitive = true;
+    });
+    return !sensitive;
+  }
+
+  var initialUrl = new URL(window.location.href);
+  var initialEligible = eligible(initialUrl);
+  function crossesBoundary(url) {
+    return url.origin === initialUrl.origin && eligible(url) !== initialEligible;
+  }
+
+  // Catch native anchors before React/Wouter. Modified/new-tab clicks already
+  // create fresh documents and retain normal browser behavior.
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    var anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!anchor || anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target !== "_self")) return;
+    var url = new URL(anchor.href, window.location.href);
+    if (!crossesBoundary(url)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(url.href);
+  }, true);
+
+  // Intercept imperative router visits BEFORE history or the sensitive URL
+  // changes. A post-render effect/reload is too late for third-party observers.
+  ["pushState", "replaceState"].forEach(function (method) {
+    var original = window.history[method];
+    window.history[method] = function (state, unused, destination) {
+      if (destination != null) {
+        var url = new URL(destination, window.location.href);
+        if (crossesBoundary(url)) {
+          if (method === "replaceState") window.location.replace(url.href);
+          else window.location.assign(url.href);
+          return;
+        }
+      }
+      return original.apply(this, arguments);
+    };
+  });
+
+  // Legacy redirects must not initialize the departing document. No noscript
+  // iframe: static hosting cannot enforce these same host/route restrictions.
+  if (!enabled || window.__kcLegacyRedirect || !initialEligible ||
+      initialUrl.protocol !== "https:" || initialUrl.port ||
+      hosts.indexOf(initialUrl.hostname) === -1) return;
+
+  // A fresh document does not clear same-tab sessionStorage. Do not let tags
+  // access an existing admin login when staff return to the public website.
+  // Check presence only; never read, copy, log or delete the credential value.
+  try {
+    if (Object.prototype.hasOwnProperty.call(window.sessionStorage, "kc_admin_pw")) return;
+  } catch (_) {
+    // If storage access is denied, we cannot establish credential isolation.
+    return;
+  }
+
+  // Defense in depth for older documents without our no-referrer policy:
+  // do not expose an excluded same-site referrer to a remote container.
+  if (document.referrer) {
+    try {
+      var referrer = new URL(document.referrer);
+      if (hosts.indexOf(referrer.hostname) !== -1 && !eligible(referrer)) return;
+    } catch (_) { return; }
+  }
+  if (window.__kcGtmStarted) return;
+  window.__kcGtmStarted = true;
+
+  // Google's canonical bootstrap: preserve the queue, then push startup before
+  // inserting the async container. No gtag/config, custom events, or form data.
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l !== "dataLayer" ? "&l=" + l : "";
+    j.async = true;
+    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, "script", "dataLayer", "GTM-PRLM43RF");
+})();
+</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <!-- kc-share:start -->
+    <title data-kc-share>Skiing &amp; Mountain Adventures | Kelly Canyon Resort</title>
+    <meta data-kc-share name="description" content="Explore Kelly Canyon Resort in Ririe, Idaho, for skiing, snowboarding, night skiing, and summer mountain activities. Plan your visit and explore the resort.">
+    <link data-kc-share rel="canonical" href="https://kellycanyonresort.com/">
+    <meta data-kc-share property="og:type" content="website">
+    <meta data-kc-share property="og:url" content="https://kellycanyonresort.com/">
+    <meta data-kc-share property="og:title" content="Skiing &amp; Mountain Adventures | Kelly Canyon Resort">
+    <meta data-kc-share property="og:description" content="Explore Kelly Canyon Resort in Ririe, Idaho, for skiing, snowboarding, night skiing, and summer mountain activities. Plan your visit and explore the resort.">
+    <meta data-kc-share property="og:image" content="https://kellycanyonresort.com/share/resort-v1.jpg">
+    <meta data-kc-share property="og:image:type" content="image/jpeg">
+    <meta data-kc-share property="og:image:width" content="1200">
+    <meta data-kc-share property="og:image:height" content="630">
+    <meta data-kc-share property="og:image:alt" content="A freshly groomed run between snow-covered evergreens at Kelly Canyon Resort">
+    <meta data-kc-share name="twitter:card" content="summary_large_image">
+    <meta data-kc-share name="twitter:title" content="Skiing &amp; Mountain Adventures | Kelly Canyon Resort">
+    <meta data-kc-share name="twitter:description" content="Explore Kelly Canyon Resort in Ririe, Idaho, for skiing, snowboarding, night skiing, and summer mountain activities. Plan your visit and explore the resort.">
+    <meta data-kc-share name="twitter:image" content="https://kellycanyonresort.com/share/resort-v1.jpg">
+    <meta data-kc-share name="twitter:image:alt" content="A freshly groomed run between snow-covered evergreens at Kelly Canyon Resort">
+    <script data-kc-share type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Ski Swap & Season Pass Pickup",
+        "startDate": "2026-12-05",
+        "description": "Trade in your old gear, score deals on used equipment, and pick up your season pass on Opening Day.",
+        "url": "https://kellycanyonresort.com/#events",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Christmas Series Lessons",
+        "startDate": "2026-12-20",
+        "description": "Holiday lesson series for all ages and abilities. Book your spot and give the gift of skiing this Christmas.",
+        "url": "https://book.singenuity.com/426/catalog/activities",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "January Series Lessons",
+        "startDate": "2027-01-05",
+        "description": "Multi-week lesson series designed to build real skills over the course of January. All levels welcome.",
+        "url": "https://book.singenuity.com/426/catalog/activities",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Pond Skim",
+        "startDate": "2027-03-27",
+        "description": "Spring's biggest day on the mountain. Skim across the pond, show off your costume, and celebrate the season.",
+        "url": "https://kellycanyonresort.com/#events",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Domes Available",
+        "startDate": "2026-06-15",
+        "description": "Our signature glamping domes open for the season. Book your night under the stars on the mountain.",
+        "url": "https://kellycanyonresort.com/dome-rentals/",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Rokman Games",
+        "startDate": "2026-07-09",
+        "endDate": "2026-07-13",
+        "description": "Five days of outdoor competition, fun, and community on the mountain. Athletes and spectators welcome.",
+        "url": "https://kellycanyonresort.com/#events",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "KC Wild Race",
+        "startDate": "2026-09-12",
+        "description": "Kelly Canyon's signature mountain race through stunning terrain. Register early — spots fill fast.",
+        "url": "https://kellycanyonresort.com/#events",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Kelly Canyon Resort",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "5488 Kelly Canyon Rd",
+            "addressLocality": "Ririe",
+            "addressRegion": "ID",
+            "postalCode": "83443",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kelly Canyon Resort",
+          "url": "https://kellycanyonresort.com"
+        }
+      }
+    ]
+    </script>
+    <script data-kc-share type="application/ld+json">{"@context":"https://schema.org","@type":"SkiResort","name":"Kelly Canyon Resort","url":"https://kellycanyonresort.com","telephone":"+1-208-538-6251","address":{"@type":"PostalAddress","streetAddress":"5488 Kelly Canyon Rd","addressLocality":"Ririe","addressRegion":"ID","postalCode":"83443","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":43.6185,"longitude":-111.7318},"openingHours":["Fr-Su 09:00-21:00","Mo-Th 09:00-21:00"],"sameAs":["https://www.instagram.com/kellycanyonresort","https://www.facebook.com/kellycanyonresort"],"image":"https://kellycanyonresort.com/share/resort-v1.jpg"}</script>
+    <!-- kc-share:end -->
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
+    <link rel="preload" href="/hero.mp4" as="video" type="video/mp4" />
+    <link rel="preload" href="/hero-winter.mp4" as="video" type="video/mp4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    
+    
+    <script type="module" crossorigin src="/assets/index-kkT9WFr0.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DJTecMkF.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  <script src="https://i.replit.com/script.js" async="" data-website-id="940a7e93-eccf-47e5-9cb5-4d07dfe1657b"></script></body>
+</html>

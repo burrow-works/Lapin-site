@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Willkommen | Bergbahnen Meiringen Hasliberg AG</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <meta name="generator" content="www.artasio.com" />
+    <meta name="description" content="Die Bergbahnen Meiringen-Hasliberg erschliessen ein Ausflugs- und Schneesportgebiet im Berner Oberland zwischen 600 und 2500 m.ü.M. Über eine halbe Million Personen lassen sich von uns jährlich an die Sonne transportieren.">
+    <meta name="keywords" content="" />
+    <meta name="copyright" content="All Rights Reserved. Content and Images: www.meiringen-hasliberg.ch / artasio.com">
+    <meta name="revisit-after" content="7 days">
+    <meta name="robots" content="all" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="https://use.typekit.net/goq3vxg.css">
+    <link rel="stylesheet" type="text/css" href="/css/fonts.css?v=3.0" media="all">
+    <link rel="stylesheet" type="text/css" href="/css/screen-layout.min.css?v=2.0" media="all" />
+    <link rel="stylesheet" type="text/css" href="/css/eintraege/eintraege.css" media="all">
+    <link rel="stylesheet" type="text/css" href="/css/eintraege/themes/bmh.css" media="all">
+    <link rel="stylesheet" type="text/css" href="/css/gallery/responsiveslides/responsiveslides.css" media="all">
+    <link rel="stylesheet" type="text/css" href="/css/gallery/responsiveslides/themes/themes.css" media="all">
+    <link href="/daten/logo/logo.ico" rel="shortcut icon">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5CTB2CGB');</script>
+<!-- End Google Tag Manager -->
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-4488787-15']);
+  _gaq.push(['_trackPageview']);
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+<script>
+ (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+ m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+ })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ ga('create', 'UA-65905677-1', 'auto');
+ ga('send', 'pageview');
+</script>
+<!-- End Google -->
+
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        if (typeof jQuery == 'undefined') {
+            document.write('<script src="/scripts/jquery/jquery-3.7.1.min.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript" src="/scripts/gallery/responsiveslides.min.js"></script>
+    <script type="text/javascript" src="/scripts/touchSwipe/jquery.touchSwipe.min.js"></script>
+    <script type="text/javascript" src="/scripts/fullscreen/jquery.backstretch.v2.04.min.js"></script>
+    <script type="text/javascript" src="/scripts/ellipsity/ellipsity.v2.min.js"></script>
+    <script>
+        //var mobile_nav_is_visible;
+        var	is_resized = true;
+
+        var content_cols_2_with 	= [];
+        var content_cols_3_with 	= [];
+        var content_cols_4_with 	= [];
+        var content_cols_5_with 	= [];
+
+        var start_page		= true;
+        var welcome_page 	= true;
+
+
+        $(document).ready(function() {
+
+            infoNav();
+
+            $("#xl-gallery-next").click(function(){
+                $("#xl-gallery").backstretch("next");
+            });
+
+            $("#xl-gallery-prev").click(function(){
+                $("#xl-gallery").backstretch("prev");
+            });
+
+            $("#close-xl-gallery").click(function() {
+                close_xl_gallery();
+            });
+
+            /* Accordion */
+            $('.accordion-toggle-btn').on('click', function () {
+                const $btn = $(this);
+                const $content = $btn.next('.accordion-content');
+                const $plusIcon = $btn.find('.icon-plus');
+                const $minusIcon = $btn.find('.icon-minus');
+
+                const isOpen = $content.height() > 0;
+
+                if (isOpen) {
+                    $content.css('height', $content.prop('scrollHeight') + 'px');
+                    $content[0].offsetHeight;
+                    $content.css('height', '0');
+                    $plusIcon.addClass('visible');
+                    $minusIcon.removeClass('visible');
+                } else {
+                    const fullHeight = $content.prop('scrollHeight') + 'px';
+                    $content.css('height', fullHeight);
+                    $plusIcon.removeClass('visible');
+                    $minusIcon.addClass('visible');
+
+                    setTimeout(() => {
+                        $content.css('height', 'auto');
+                    }, 400);
+                }
+            });
+
+                            $(window).scroll(function(){
+                    animateLiveNav();
+                });
+            
+            $(window).resize(function() {
+                infoNav();
+                                    animateLiveNav();
+                            });
+
+            /* PopUp */
+            $('.modal').css('display','block');
+            $('.close,.modal').click(function(){
+                $('.modal').css('display','none');
+            });
+        });
+
+        /* Show or remove Header Nav Items */
+        function infoNav(){
+            $element = "";
+            $('.wrap-nav-top a, .wrap-nav-top span').each(function() {
+                $(this).hide();
+
+                if ( $(this).hasClass("showDesktop") || $(this).hasClass("showMobile")) {
+
+                    if( $('#mobile-indicator').is(':visible') === false){
+                        if ( $(this).hasClass("showDesktop") ) {
+                            $(this).show();
+                            $element = $(this);
+                        }
+                    }else{
+                        if ( $(this).hasClass("showMobile") ) {
+                            $(this).show();
+                            $element = $(this);
+                        }
+                    }
+                }
+            });
+
+            if( $element.get(0).tagName == 'SPAN' && $element.hasClass("nav-top-selected") != true ) {
+                $element.hide();
+            }
+        }
+
+        /* Anchor Links */
+        $(document).ready(function(){
+            $(window).on("load",function(){
+                $(window).on('hashchange load', adjustAnchor(""));
+            });
+        });
+
+        /* Header Live Modul */
+        function animateLiveNav(){
+
+            const h = ($('.bar-header').height() * 2) + 20;
+            $("body").toggleClass("down", ($(window).scrollTop() > h));
+
+            $(".wrap-header-live-module").toggleClass("visible", ($(window).scrollTop() > h));
+
+            if( $('#mobile-indicator').is(':visible') === true){
+
+                $(".wrap-nav-top").toggleClass("hidden", ($(window).scrollTop() > h));
+            }else{
+                $(".wrap-nav-top").removeClass("hidden");
+            }
+        }
+
+        function adjustAnchor(el){
+
+            if( el != "" ){
+                anchor = $('#'+el);
+            }else{
+                anchor = $(':target');
+            }
+
+            fixedElementHeight = 50;
+
+            if( anchor.parent().closest('div').attr('class') == "content-padding" ){
+                if( parseInt( anchor.closest('div[class^="content-extra-margin"]').css('padding-top'), 10 ) > 0 ){
+                    fixedElementHeight += parseInt( anchor.closest('div[class^="content-extra-margin"]').css('padding-top'), 10 );
+                }
+            }
+
+            if(anchor.length > 0){
+                hide_nav(0);
+                setTimeout(
+                    function() {
+                        window.scrollTo(0, anchor.offset().top - fixedElementHeight);
+                    }, 200);
+            }
+        }
+        /* End Anchor Links */
+
+        function open_xl_gallery(i, images, el, galleryId, lang) {
+            $html = $('html');
+            var scrollPosition = [
+                self.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
+            ];
+            $html.data('scroll-position', scrollPosition);
+            gallery_el = el;
+            var image = new Image();
+            $(images).each(function(){
+                image.src = this;
+            });
+            image.onload = function () {
+                $(".loader").hide();
+            }
+            if( images.length < 2 ){
+                $("#xl-gallery-prev").hide();
+                $("#xl-gallery-next").hide();
+            }else{
+                $("#xl-gallery-prev").show();
+                $("#xl-gallery-next").show();
+            }
+            $("#xl-gallery").backstretch(images, {fade: 750, duration: 8000});
+            $("#xl-gallery").backstretch("show", i);
+            $("#xl-gallery").css({'display': 'block'});
+            $('.wrap-body, #highlights-welcome, #wrap-navigation, #wrap-footer, .wrap-live-module').css({'display': 'none'});
+            $('html, body').css({'overflow': 'hidden'});
+        }
+
+        function getFilename(url){
+            url = url.split('/').pop().replace(/\#(.*?)$/, '').replace(/\?(.*?)$/, '');
+            url = url.split('.');
+            return {filename: (url[0] || ''), ext: (url[1] || '')}
+        }
+
+        function close_xl_gallery() {
+            var scrollPosition = $html.data('scroll-position');
+            $('html, body').css({'overflow': ''});
+            $('.wrap-body, #highlights-welcome, #wrap-footer').css({'display': 'block'});
+            $('.wrap-live-module').css({'display': ''});
+            $("#xl-gallery").css({'display': 'none'});
+            gallery_el = "";
+            $(".loader").show();
+            $("#xl-gallery").backstretch("destroy");
+            highlights_welcome_height();
+            setContentBox(function () {
+            });
+            $('html, body').animate({
+                scrollTop: scrollPosition[0]
+            }, 0);
+        }
+    </script>
+    <script>
+        //Prepare highlight gallery
+        var highlights	 				= ["https://meiringen-hasliberg.ch/cmsfiles/posts/images/maegisalp_©_beat_kehrli_start.jpg","https://meiringen-hasliberg.ch/cmsfiles/posts/images/2015_nachtski_hasliberg_bydavidbirri_3_start.jpg","https://meiringen-hasliberg.ch/cmsfiles/posts/images/meiringen_planplatten_davidbirri_start.jpg","https://meiringen-hasliberg.ch/cmsfiles/posts/images/_b198837_by.davidbirri_start.jpg","https://meiringen-hasliberg.ch/cmsfiles/posts/images/tower_naht_start.jpg"];
+        var highlights_links 		    = ["//meiringen-hasliberg.ch/431/durchgehender-vorsaisonbetrieb-12-18-dezember-2026","//meiringen-hasliberg.ch/183/nachtangebote","//meiringen-hasliberg.ch/386/vollmond-dinner-alpen-tower","//meiringen-hasliberg.ch/97/silvester-2026","//meiringen-hasliberg.ch/422/neujahrs-dinner-alpen-tower"];
+        var gallery_el                  = "";
+
+        // Funktion zum Setzen der Titel/Subtitel aus verstecktem DOM
+        function setSlideText(index) {
+            var mainTitle = $('#highlights-weglot-translations .wg-title[data-index="' + index + '"]').html();
+            var subTitle = $('#highlights-weglot-translations .wg-subtitle[data-index="' + index + '"]').html();
+
+            $('div.highlight-main-title').html(mainTitle);
+            $('div.highlight-sub-title').html(subTitle);
+        }
+
+        $(document).ready(function() {
+            $("#highlights-welcome-next").click(function(){
+                $("#highlights-welcome").backstretch("next");
+            });
+
+            $("#highlights-welcome-prev").click(function(){
+                $("#highlights-welcome").backstretch("prev");
+            });
+
+            //Load highlight gallery
+            if($('#highlights-welcome-placeholder').length){
+            $("#highlights-welcome").backstretch(highlights, {fade: 750, duration: 12000});
+                if( highlights.length > 1 ) {
+                    $("#highlights-welcome-next").fadeIn(750);
+                }
+                if(highlights_links[0] != ""){
+                    $(".wrap-highlights-title").wrap('<a href="'+highlights_links[0]+'" class="highlights-link"></a>');
+                }
+
+                setSlideText(0); // Erster Titel/Subtitel setzen
+
+                        }
+            $(window).on("backstretch.before", function(e, instance, index) {
+                $('.highlight-main-title, .highlight-sub-title').addClass("fadeOut");
+                $(".highlights-link").replaceWith(function() { return this.innerHTML; });
+
+                window.setTimeout(function() {
+                    if (highlights_links[index] != "") {
+                        $(".wrap-highlights-title").wrap('<a href="' + highlights_links[index] + '" class="highlights-link"></a>');
+                    }
+
+                    setSlideText(index);
+                    $('.highlight-main-title, .highlight-sub-title').removeClass("fadeOut");
+
+                }, 500);
+
+                if(  gallery_el != "" ){
+                    t = getFilename(instance.images[index]);
+                    u = instance.images[index].replace(t.filename+'.'+t.ext,'');
+                    f = t.filename;
+                    f = f.replace('_gall','');
+                    p = (u  + f + "_print." + t.ext);
+                    $("#download-xl-gallery").attr('href', p);
+                }
+            });
+        });
+    </script> 
+    <script type="text/javascript" src="/scripts/common.v4.js?v=1.0"></script>
+<link rel="alternate" hreflang="de" href="https://meiringen-hasliberg.ch">
+<link rel="alternate" hreflang="en" href="https://en.meiringen-hasliberg.ch">
+<link rel="alternate" hreflang="fr" href="https://fr.meiringen-hasliberg.ch">
+<link rel="alternate" hreflang="nl" href="https://nl.meiringen-hasliberg.ch">
+<script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></script>
+<script>
+    Weglot.initialize({
+        api_key: 'wg_2c32cf81ee9bb139b5695cbf546a9d6e4'
+    });
+</script>
+</head>
+<body >
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CTB2CGB"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Gallery -->
+    <div id="xl-gallery">
+        <div class="loader">Loading...</div>
+        <a href="https://meiringen-hasliberg.ch/">
+            <img class="haslital-logo" src="https://meiringen-hasliberg.ch//daten/logo/haslital_logo.svg"  alt="haslital-logo" border="0">
+        </a>
+        <div class="bg-flow-top"></div>
+        <div class="bg-flow-bottom"></div>
+        <img id="xl-gallery-prev" src="https://meiringen-hasliberg.ch/daten/elemente/prev_highlights_1.png" width="50" height="50" alt="prev" border="0">
+        <img id="xl-gallery-next" src="https://meiringen-hasliberg.ch/daten/elemente/next_highlights_1.png" width="50" height="50" alt="next" border="0">
+        <img id="close-xl-gallery" src="https://meiringen-hasliberg.ch/daten/elemente/close.png" width="50" height="50" alt="close" border="0">
+        <a id="download-xl-gallery" href="#" target="_blank">
+            <div style="position: absolute; display: block; left: 10px; bottom: 10px; margin: 0; padding: 0; width: 50px; height: 40px; background-image: url('/daten/elemente/printresolution.png');"></div>
+        </a>
+    </div>
+<!-- //Gallery -->
+<!-- Navigation -->
+    <div class="wrap-navigation" id="wrap-navigation">
+        <!-- Live Module -->
+                <div id="navigation-outer" class="down">
+            <div class="wrap-main-nav">
+                <div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://meiringen-hasliberg.ch/winter"><div class="left-nav-level1 1_31 ">Winter</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_31" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-container"><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/winter/skifahren"><div class="left-nav-level2-bgcolor 2_31_311 ">Skifahren</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/winter/schlitteln"><div class="left-nav-level2-bgcolor 2_31_330 ">Schlitteln</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/winter/winterwandern"><div class="left-nav-level2-bgcolor 2_31_349 ">Winterwandern</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/winter/schneeschuhlaufen"><div class="left-nav-level2-bgcolor 2_31_315 ">Schneeschuhlaufen</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/winter/langlauf"><div class="left-nav-level2-bgcolor 2_31_331  nav-gap">Langlauf</div></a>
+				</div></div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://meiringen-hasliberg.ch/sommer"><div class="left-nav-level1 1_32 ">Sommer</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_32" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-container"><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/sommer/muggestutz"><div class="left-nav-level2-bgcolor 2_32_323 ">Muggestutz</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/sommer/kugelweg"><div class="left-nav-level2-bgcolor 2_32_325 ">Kugelweg</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel"  href="https://meiringen-hasliberg.ch/Detail/explor-games"><div class="left-nav-level2-bgcolor 2_32_324 ">Explor Games</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/sommer/chruz-und-quer-challenge"><div class="left-nav-level2-bgcolor 2_32_329 ">Chr&uuml;z und Quer Challenge</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/sommer/wanderwege"><div class="left-nav-level2-bgcolor 2_32_326 ">Wanderwege</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/sommer/weitere-aktivitaten"><div class="left-nav-level2-bgcolor 2_32_322 ">Weitere Aktivit&auml;ten</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/sommer/fruhstuck-und-brunch"><div class="left-nav-level2-bgcolor 2_32_327 ">Fr&uuml;hst&uuml;ck und Brunch</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel"  href="https://meiringen-hasliberg.ch/108/mutterkuhe"><div class="left-nav-level2-bgcolor 2_32_351  nav-gap">Mutterk&uuml;he</div></a>
+				</div></div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://meiringen-hasliberg.ch/familien"><div class="left-nav-level1 1_33 ">Familien</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_33" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-container"><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/muggestutz"><div class="left-nav-level2-bgcolor 2_33_332 ">Muggestutz</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/kugelweg"><div class="left-nav-level2-bgcolor 2_33_333 ">Kugelweg</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/explor-games"><div class="left-nav-level2-bgcolor 2_33_334 ">Explor Games</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/chruz-und-quer-challenge"><div class="left-nav-level2-bgcolor 2_33_335 ">Chr&uuml;z und Quer Challenge</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/weitere-aktivitaten-sommer"><div class="left-nav-level2-bgcolor 2_33_336 ">Weitere Aktivit&auml;ten Sommer</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/skischule"><div class="left-nav-level2-bgcolor 2_33_337 ">Skischule</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/skihasliland"><div class="left-nav-level2-bgcolor 2_33_338 ">Skih&auml;sliland</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/balis-park"><div class="left-nav-level2-bgcolor 2_33_339 ">Balis Park</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/familien/schlitteln"><div class="left-nav-level2-bgcolor 2_33_340  nav-gap">Schlitteln</div></a>
+				</div></div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://meiringen-hasliberg.ch/gruppen"><div class="left-nav-level1 1_34 ">Gruppen</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_34" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-container"><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/gruppen/sommer-angebote"><div class="left-nav-level2-bgcolor 2_34_341 ">Sommer Angebote</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/gruppen/winter-angebote"><div class="left-nav-level2-bgcolor 2_34_342 ">Winter Angebote</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/gruppen/heiraten-auf-magisalp"><div class="left-nav-level2-bgcolor 2_34_348  nav-gap">Heiraten auf M&auml;gisalp</div></a>
+				</div></div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://meiringen-hasliberg.ch/events"><div class="left-nav-level1 1_35 ">Events</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://meiringen-hasliberg.ch/hotellerie-amp-gastronomie"><div class="left-nav-level1 1_36 ">Hotellerie & Gastronomie</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_36" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-container"><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/hotellerie-amp-gastronomie/hotels"><div class="left-nav-level2-bgcolor 2_36_344 ">Hotels</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/hotellerie-amp-gastronomie/restaurants"><div class="left-nav-level2-bgcolor 2_36_345 ">Restaurants</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/hotellerie-amp-gastronomie/bars"><div class="left-nav-level2-bgcolor 2_36_346 ">Bars</div></a><span>&nbsp; |&nbsp;&nbsp;</span>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://meiringen-hasliberg.ch/hotellerie-amp-gastronomie/shops"><div class="left-nav-level2-bgcolor 2_36_347  nav-gap">Shops</div></a>
+				</div></div></div>            </div>
+            <div class="wrap-info-nav">
+                <a class="info-nav" href="https://meiringen-hasliberg.ch/Infos/magic-pass">Magic Pass</a><a class="info-nav showDesktop" href="https://meiringen-hasliberg.ch/Infos/informationen">Informationen</a><a class="info-nav" href="https://meiringen-hasliberg.ch/Infos/anreise">Anreise</a><a class="info-nav showDesktop" href="https://meiringen-hasliberg.ch/Infos/betriebszeiten">Betriebszeiten</a><a class="info-nav showDesktop" href="https://meiringen-hasliberg.ch/Infos/tarife">Tarife</a><a class="info-nav showDesktop showMobile" target="_blank" href="https://shop.e-guma.ch/bergbahnen-meiringen-hasliberg/de/tickets">Ticket kaufen</a><a class="info-nav showDesktop" target="_blank" href="https://shop.e-guma.ch/bergbahnen-meiringen-hasliberg/de/gutscheine">Gutscheine</a><a class="info-nav showDesktop" target="_blank" href="https://shop.e-guma.ch/bergbahnen-meiringen-hasliberg/de/produkte">Souvenirs</a><a class="info-nav showDesktop" href="https://meiringen-hasliberg.ch/Infos/zimmer-buchen">Zimmer buchen</a><a class="info-nav"  href="https://meiringen-hasliberg.ch/Unternehmen/offene-stellen">Offene Stellen</a>            </div>
+        </div>
+        <!-- //Live Module -->
+    </div>
+<!-- //Navigation -->
+<!-- Header -->
+    <div class="bar-header">
+        <a href="https://meiringen-hasliberg.ch" style="text-decoration: none"><img id="haslital-icon" src="https://meiringen-hasliberg.ch/daten/icons/haslital.svg" alt="Haslital" border="0"></a>
+        <div class="wrap-nav-top">
+            <a class="nav-top" href="https://meiringen-hasliberg.ch/Infos/magic-pass">Magic Pass</a><span class="nav-top">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop" href="https://meiringen-hasliberg.ch/Infos/informationen">Informationen</a><span class="nav-top showDesktop">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top" href="https://meiringen-hasliberg.ch/Infos/anreise">Anreise</a><span class="nav-top">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop" href="https://meiringen-hasliberg.ch/Infos/betriebszeiten">Betriebszeiten</a><span class="nav-top showDesktop">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop" href="https://meiringen-hasliberg.ch/Infos/tarife">Tarife</a><span class="nav-top showDesktop">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop showMobile" target="_blank" href="https://shop.e-guma.ch/bergbahnen-meiringen-hasliberg/de/tickets">Ticket kaufen</a><span class="nav-top showDesktop showMobile">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop" target="_blank" href="https://shop.e-guma.ch/bergbahnen-meiringen-hasliberg/de/gutscheine">Gutscheine</a><span class="nav-top showDesktop">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop" target="_blank" href="https://shop.e-guma.ch/bergbahnen-meiringen-hasliberg/de/produkte">Souvenirs</a><span class="nav-top showDesktop">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top showDesktop" href="https://meiringen-hasliberg.ch/Infos/zimmer-buchen">Zimmer buchen</a><span class="nav-top showDesktop">&nbsp; |&nbsp;&nbsp;</span><a class="nav-top"  href="https://meiringen-hasliberg.ch/Unternehmen/offene-stellen">Offene Stellen</a>        </div>
+        <div class="wrap-header-live-module">
+            <div class="wrap-live-module-item">
+                <a href="https://meiringen-hasliberg.ch/Infos/heute-offen"><img class="live-module-item-icon" src="https://meiringen-hasliberg.ch/daten/live/icons/bahn.svg" alt="Bahn" border="0"></a>
+            </div>
+            <div class="wrap-live-module-item">
+                <a href="https://meiringen-hasliberg.ch/Infos/meteo"><img class="live-module-item-icon" src="https://meiringen-hasliberg.ch/daten/live/icons/meteo.svg" alt="Meteo" border="0"></a>
+            </div>
+            <div class="wrap-live-module-item">
+                <a href="https://meiringen-hasliberg.ch/Infos/webcam"><img class="live-module-item-icon" src="https://meiringen-hasliberg.ch/daten/live/icons/webcam.svg" alt="Webcam" border="0"></a>
+            </div>
+        </div>
+        <div id="nav-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+<!-- //Header -->
+            <!-- Highlights -->
+        <div id="highlights-welcome">
+                            <div class="bg-flow-top"></div>
+                                    <div id="highlights-weglot-translations">
+                                                    <div data-index="0" class="wg-title">Durchgehender Vorsaisonbetrieb 12. - 18. Dezember 2026</div>
+                            <div data-index="0" class="wg-subtitle"></div>
+                                                    <div data-index="1" class="wg-title">Nachtangebote</div>
+                            <div data-index="1" class="wg-subtitle"></div>
+                                                    <div data-index="2" class="wg-title">Vollmond Dinner Alpen tower</div>
+                            <div data-index="2" class="wg-subtitle"></div>
+                                                    <div data-index="3" class="wg-title">Silvester 2026</div>
+                            <div data-index="3" class="wg-subtitle"></div>
+                                                    <div data-index="4" class="wg-title">Neujahrs-Dinner Alpen tower</div>
+                            <div data-index="4" class="wg-subtitle"></div>
+                                            </div>
+                                <div class="wrap-highlights-title">
+                    <div class="highlight-main-title shadow"></div>
+                    <div class="highlight-sub-title shadow"></div>
+                </div>
+                <div id="highlights-welcome-next"><div class="highlight-next-arrow shadow">&gt;</div></div>
+                <div class="bg-flow-bottom"></div>
+                <div class="highlights-welcome-footer">
+                    <a href="#"><div class="wrap-bmh-highlights-log"><img class="bmh-highlights-logo" src="daten/logo/bmh_logo.svg" alt="Meiringen-Hasliberg Logo" border="0"></div></a>
+                </div>
+                    </div>
+        <!-- //Highlights -->
+        <!-- Live Module -->
+    <div class="wrap-live-module">
+        <div class="wrap-live-module-item">
+            <a href="https://meiringen-hasliberg.ch/Infos/heute-offen"><img class="live-module-item-icon img-shadow" src="https://meiringen-hasliberg.ch/daten/live/icons/bahn.svg" alt="Bahn" border="0"><span class="live-module-item-icon-title shadow" >Heute offen</span></a>
+        </div>
+        <div class="wrap-live-module-item">
+            <a href="https://meiringen-hasliberg.ch/Infos/meteo"><img class="live-module-item-icon img-shadow" src="https://meiringen-hasliberg.ch/daten/live/icons/meteo.svg" alt="Meteo" border="0"><span class="live-module-item-icon-title shadow" >&nbsp;Meteo</span></a>
+        </div>
+        <div class="wrap-live-module-item">
+            <a href="https://meiringen-hasliberg.ch/Infos/webcam"><img class="live-module-item-icon img-shadow" src="https://meiringen-hasliberg.ch/daten/live/icons/webcam.svg" alt="Webcam" border="0"><span class="live-module-item-icon-title shadow" >&nbsp;Webcam</span></a>
+        </div>
+    </div>
+    <!-- //Live Module -->
+<!-- Content start -->
+    <div class="wrap-body">
+        <div id="content" class="content highlights">
+                            <div id="highlights-welcome-placeholder"></div>
+                        <div class="content-col-bgcolor" style="background:#ffffff;">
+                                <div class="wrap-content">
+                                    <div class="content-extra-margin" style="padding-bottom:30px!important;"><div class="wrap-content-cols-1"><div style="width:100%;" class="col-content-1"><div class="content-padding"><H1 class="title"><div style="display: inline-block;">Winterspass</div></H1><br /></div></div></div></div></div></div><div class="" style="position:relative;background:#ffffff;">        <style>
+            .kachel-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+            .kachel-container a {
+                text-decoration: none;
+            }
+            .kachel {
+                position: relative;
+                box-sizing: border-box;
+                display: block;
+                aspect-ratio: 4 / 3;
+                overflow: hidden;
+            }
+            .kachel-inner {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                transition: all 0.3s ease;
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            .kachel-inner:hover {
+                transform: scale(1.05)
+            }
+            .kachel-event-datum {
+                position: absolute;
+                top: 0;
+                right: 0;
+                padding: 7px 20px;
+                color: #ffffff;
+                font-weight: 500;
+                line-height: 22px;
+                text-align: right;
+                box-sizing: border-box;
+                width: auto;
+                max-width: 100%;
+                background-color: #000000;
+            }
+            .kachel-titel {
+                position: absolute;
+                display: block!important;
+                width: 100%;
+                top: 55%;
+                left: 50%;
+                transform: translate(-50%, 0);
+                margin: 0;
+                padding: 0 20px;
+                font-size: 32px!important;
+                line-height: 36px!important;
+                font-weight: 500!important;
+                color: #ffffff!important;
+                text-align: center;
+                box-sizing: border-box;
+            }
+            .kachel-sisag-status-icon {
+                position: absolute;
+                width: 50px;
+                height: auto;
+                left: 50%;
+                margin-left: -25px;
+                top: -75px;
+            }
+
+            /* Smartphones ----------- */
+            @media only screen and (max-width: 768px) {
+                .kachel-container {
+                    grid-template-columns: 1fr;
+                }
+                .kachel {
+                    aspect-ratio: 100 / 57;
+                }
+            }
+            /* Tablets, iPads (portrait) ----------- */
+            @media only screen and (min-width: 769px),only screen and (min-width: 769px) and (max-width: 1280px) and (orientation: portrait){
+                .kachel-container {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+            }
+            /* Tablets, iPads (landscape) ----------- */
+            @media only screen and (min-width: 1024px),only screen and (min-width: 1020px) and (max-width: 1280px) and (orientation: landscape){
+                .kachel-container {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+            /* Desktops and large screens ----------- */
+            @media only screen and (min-width: 1280px) {
+                .kachel-container {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+        </style>
+            <div class="content-col-bgcolor">
+            <div class="wrap-content">
+                <div class="content-extra-margin">
+                    <div class="wrap-content-cols-1">
+                        <div style="width:100%;" class="col-content-1">
+                            <div class="content-padding" style="box-sizing: border-box;">
+                                <div class="kachel-container">
+                                                                            <a href="//meiringen-hasliberg.ch/68/freeriding" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/jump_reto_lucek_bmh_start.jpg')"></div>
+                                                                                                <h1 class="title kachel-titel shadow">Freeriding</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/69/skihasliland-bidmi" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/2601_28-3037_by.davidbirri_start.jpg')"></div>
+                                                                                                <h1 class="title kachel-titel shadow">Skih&auml;sliland Bidmi</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/73/langlaufloipe-bidmi" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/bidmi_aerial_bydavidbirri_start.jpg')"></div>
+                                                                                                <h1 class="title kachel-titel shadow">Langlaufloipe Bidmi</h1>
+                                            </div>
+                                        </a>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><div class="content-col-bgcolor" style="background:#ffffff;">
+                                <div class="wrap-content">
+                                    <div class="content-extra-margin" style="padding-top:30px!important;padding-bottom:30px!important;"><div class="wrap-content-cols-1"><div style="width:100%;" class="col-content-1"><div class="content-padding"><H1 class="title"><div style="display: inline-block;">N&auml;chste Events</div></H1><br /></div></div></div></div></div></div><div class=""  style="padding-bottom:30px!important;position:relative;background:#ffffff;">        <div class="content-col-bgcolor">
+            <div class="wrap-content">
+                <div class="content-extra-margin">
+                    <div class="wrap-content-cols-1">
+                        <div style="width:100%;" class="col-content-1">
+                            <div class="content-padding" style="box-sizing: border-box;">
+                                <div class="kachel-container">
+                                                                            <a href="//meiringen-hasliberg.ch/431/durchgehender-vorsaisonbetrieb-12-18-dezember-2026" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/maegisalp_©_beat_kehrli_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">12. - 18. Dezember 2026</div>                                                <h1 class="title kachel-titel shadow">Durchgehender Vorsaisonbetrieb 12. - 18. Dezember 2026</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="https://skirennzentrum.ch/" target="_blank">
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/2a_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 19. Dezember 2026</div>                                                <h1 class="title kachel-titel shadow">Skirennzentrum Open </h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/312/quot-pat-solo-ql-quot-rock-mundart-rock-im-haxachessel" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/pat_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 26. Dezember 2026</div>                                                <h1 class="title kachel-titel shadow">"P&auml;t-Solo (QL)" Rock, Mundart-Rock im H&auml;x&auml;chessel</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/95/altjahrswoche-und-ubersitz" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/gosimg10yt04ae032080808080000012017rgy_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Mittwoch, 30. Dezember 2026</div>                                                <h1 class="title kachel-titel shadow">Altjahrswoche und Ubersitz</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/93/nachtskifahren-und-nachtschlitteln" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/2015_nachtski_hasliberg_bydavidbirri_3_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Silvester + jeden Freitag vom 1. Jan. - 5. M&auml;rz 2027</div>                                                <h1 class="title kachel-titel shadow">Nachtskifahren und Nachtschlitteln</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/97/silvester-2026" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/_b198837_by.davidbirri_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Donnerstag, 31. Dezember 2026</div>                                                <h1 class="title kachel-titel shadow">Silvester 2026</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/385/dj-ref-jd-party-kuhstallbar-magisalp" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/kuhstall bar_by.davidbirri_web_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Freitag, 1. Januar + 5. M&auml;rz 2027</div>                                                <h1 class="title kachel-titel shadow">DJ REF JD Party Kuhstallbar M&auml;gisalp</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/422/neujahrs-dinner-alpen-tower" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/tower_naht_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Freitag, 1. Januar 2027</div>                                                <h1 class="title kachel-titel shadow">Neujahrs-Dinner Alpen tower</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="https://www.migros-ski-day.ch/events/" target="_blank">
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/migros_ski_day_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 9. und Sonntag, 10. Januar 2027</div>                                                <h1 class="title kachel-titel shadow">Migros Ski Day</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/386/vollmond-dinner-alpen-tower" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/meiringen_planplatten_davidbirri_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Freitag, 22. Januar 2027</div>                                                <h1 class="title kachel-titel shadow">Vollmond Dinner Alpen tower</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/429/skitest-pollux-sport-mit-van-deer-und-molitor" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/van deer_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 23. + Sonntag, 24. Januar 2027</div>                                                <h1 class="title kachel-titel shadow">Skitest Pollux Sport mit Van Deer und Molitor</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="https://skischule-hasliberg.ch/cmsfiles/winterspielfest_a5_2027_web.pdf" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/2601_31-2907_by.davidbirri_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 30. und Sonntag, 31. Januar 2027</div>                                                <h1 class="title kachel-titel shadow">Winterspielfest Bidmi</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/98/quot-kandlbauer-quot-rockt-den-hasliberg" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/kandlbauer_spez_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 6. Februar 2027</div>                                                <h1 class="title kachel-titel shadow">"Kandlbauer" rockt den Hasliberg</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/376/quot-harry-s-quot-apres-ski-party-im-haxachessel-mit-dj-kohli-amp-dj-schnaggi" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/après-ski_party_2027_banner_v4_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Freitag, 19. Februar 2027</div>                                                <h1 class="title kachel-titel shadow">"Harry's" Apr&egrave;s-Ski-Party im H&auml;x&auml;chessel mit DJ K&ouml;hli & DJ Schn&auml;ggi</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/387/vollmond-dinner-alpen-tower" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/meiringen_planplatten_davidbirri_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Freitag, 19. Februar 2027</div>                                                <h1 class="title kachel-titel shadow">Vollmond Dinner Alpen tower</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="https://www.atomic.com/de-ch/pages/ski-test-events?nav=ski-test-events" target="_blank">
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/stand skitest grindelwald_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 20.+ Sonntag, 21. Februar 2027</div>                                                <h1 class="title kachel-titel shadow">Skitest Atomic </h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/316/quot-oldschool-underdogs-quot-rocken-den-haxachessel-am-hasliberg" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/oldschool_underdogs_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 27. Februar 2027</div>                                                <h1 class="title kachel-titel shadow"> "Oldschool-Underdogs" rocken den H&auml;x&auml;chessel am Hasliberg</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/315/heuschnaps-nagel-trophy" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/events_website_nageltrophy_2026_start.png')"></div>
+                                                <div class="kachel-event-datum">Freitag, 5. M&auml;rz 2027</div>                                                <h1 class="title kachel-titel shadow">Heuschnaps Nagel Trophy</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/390/winter-fruhstucksbuffet-alpen-tower" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/_b199206_by.davidbirri_winter_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Jeden Sonntag vom 7. bis 21. M&auml;rz 2027</div>                                                <h1 class="title kachel-titel shadow">Winter-Fr&uuml;hst&uuml;cksbuffet Alpen tower</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="https://bau-skirennen.ch/" target="_blank">
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/pci_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Freitag, 12. und Samstag, 13. M&auml;rz 2027</div>                                                <h1 class="title kachel-titel shadow">PCI Bau-Skirennen</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/99/quot-the-rubbernecks-quot-rocken-den-haxachessel-am-hasliberg" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/rubbernecks_start.jpeg')"></div>
+                                                <div class="kachel-event-datum">Samstag, 20. M&auml;rz 2027</div>                                                <h1 class="title kachel-titel shadow">"The Rubbernecks" rocken den H&auml;x&auml;chessel am Hasliberg</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/53/sonntags-brunch-kaserstatt" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/2208-7153_by.davidbirri_ret_v1_by.davidbirri_start.jpg')"></div>
+                                                <div class="kachel-event-datum">Jeden Sonntag vom 23. Mai bis 24. Oktober 2027</div>                                                <h1 class="title kachel-titel shadow">Sonntags-Brunch K&auml;serstatt</h1>
+                                            </div>
+                                        </a>
+                                                                            <a href="//meiringen-hasliberg.ch/192/fruhstucksbuffet-alpen-tower" >
+                                            <div class="kachel">
+                                                <div class="kachel-inner" style="background-image: url('cmsfiles/posts/images/2608_04-4540_by.davidbirri_start.jpg')"></div>
+                                                <div class="kachel-event-datum">T&auml;glich vom 10. Juli bis 24. Oktober 2027</div>                                                <h1 class="title kachel-titel shadow">Fr&uuml;hst&uuml;cksbuffet Alpen tower</h1>
+                                            </div>
+                                        </a>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><div class="content-col-bgcolor" style="background:#ffffff;">
+                                <div class="wrap-content">
+                                    <div class="content-extra-margin"><div class="wrap-content-cols-1"><div style="width:100%;" class="col-content-1"><div class="content-padding"> <div><p>Die Bergbahnen Meiringen-Hasliberg erschliessen ein Ausflugs- und Schneesportgebiet im Berner Oberland zwischen 600 und 2500 m.&uuml;.M. &Uuml;ber eine halbe Million Personen lassen sich von uns j&auml;hrlich an die Sonne transportieren. Die Ferienregion Haslital liegt mitten in der Schweiz zwischen Interlaken und Luzern im &ouml;stlichen Berner Oberland. Das Tal liegt eingebettet zwischen den P&auml;ssen Br&uuml;nig, Grosse Scheidegg, Susten und Grimsel. Familienfreundlichkeit, &nbsp;vielf&auml;ltige Freizeit- und Sportm&ouml;glichkeiten, aber auch das Bewusstsein f&uuml;r Tradition und kulturelle Eigenheiten, sind die Merkmale einer eindr&uuml;cklichen Ferienregion im Herzen der Schweiz.</p></div><div class="spacing-small"></div></div></div></div></div></div></div>        </div>
+        <!-- Footer -->
+        <div class="wrap-footer" id="wrap-footer">
+            <div class="content-col-bgcolor">
+                <div class="wrap-content">
+                    <div class="content-extra-margin footer-content">
+                        <div class="wrap-content-cols-1">
+                            <div class="col-content-1" style="width: 100%;">
+                                <div class="content-padding">
+                                    <h3 class="title">Bergbahnen Meiringen-Hasliberg AG</h3>
+                                    <div class="wrap-bmh-nav">
+                                        <a class="nav-service" href="https://meiringen-hasliberg.ch/Unternehmen/uber-uns">&Uuml;ber uns</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" href="https://meiringen-hasliberg.ch/Unternehmen/offene-stellen">Offene Stellen</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" href="https://meiringen-hasliberg.ch/Unternehmen/partner-amp-links">Partner & Links</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" href="https://meiringen-hasliberg.ch/Unternehmen/kontakt">Kontakt</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" href="https://meiringen-hasliberg.ch/Unternehmen/medien">Medien</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" href="https://meiringen-hasliberg.ch/Unternehmen/barrierefreiheit">Barrierefreiheit</a>                                    </div>
+                                    <h3 class="contact">Kontakt</h3>
+                                    <div class="wrap-contact">
+                                        Bergbahnen Meiringen-Hasliberg AG<br>
+                                        Twing 365L<br>
+                                        CH-6084 Hasliberg Wasserwendi<br>
+                                        <a class="contact" href="tel:+41335505050">+41 33 550 50 50</a><br>
+                                        <a class="contact" href="javascript:linkTo_UnCryptMailto('nbjmup;jogpAnfjsjohfo.ibtmjcfsh/di')">info@meiringen-hasliberg.ch</a><br>
+                                    </div>
+                                    <a href="https://meiringen-hasliberg.ch/Infos/anreise"><img class="road-map" src="https://meiringen-hasliberg.ch/daten/karten/karte_hasliberg.svg"  alt="Strassenkarte" border="0"></a>
+                                    <h3 class="newsletter">Newsletter</h3>
+                                    <div>
+                                        Nichts verpassen >> <a href="https://meiringen-hasliberg.ch/unternehmen/newsletter" class="newsletter">Newsletter abonnieren!</a>
+                                    </div>
+                                    <a href="https://meiringen-hasliberg.ch/"><img class="haslital-logo" src="https://meiringen-hasliberg.ch/daten/logo/haslital_logo.svg"  alt="Haslital" border="0"></a>
+                                    <div class="wrap-bmh-service-nav">
+                                        <a class="nav-service" href="https://meiringen-hasliberg.ch/Service/sitemap">Sitemap</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" target="_blank" href="https://meiringen-hasliberg.ch/cmsfiles/posts/documents/agb_deutsch.pdf">AGB</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" target="_blank" href="https://meiringen-hasliberg.ch/cmsfiles/datenschutzerklaerung_d.pdf">Datenschutz</a><span>&nbsp; |&nbsp;&nbsp;</span><a class="nav-service" href="https://meiringen-hasliberg.ch/Service/impressum">Impressum</a>                                    </div>
+                                    <div class="wrap-social-media">
+                                        <a href="https://www.tripadvisor.de/Tourism-g1190221-Hasliberg_Canton_of_Bern-Vacations.html" target="_blank"><img class="socialmedia-btn tripadvisor" src="https://meiringen-hasliberg.ch/daten/socialmedia/tripadvisor.svg" alt="tripadvisor" border="0"></a>
+                                        <a href="https://www.instagram.com/bergbahnen_meiringen_hasliberg" target="_blank"><img class="socialmedia-btn" src="https://meiringen-hasliberg.ch/daten/socialmedia/instagram.svg" alt="instagram" border="0"></a>
+                                        <a href="https://www.facebook.com/meiringenhasliberg" target="_blank"><img class="socialmedia-btn" src="https://meiringen-hasliberg.ch/daten/socialmedia/facebook.svg" alt="facebook" border="0"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- //Footer -->
+    </div>
+    <div id="mobile-indicator"></div>
+<!-- Content end -->
+    <!-- Start of LiveChat (www.livechatinc.com) code -->
+    <script type="text/javascript">
+        window.__lc = window.__lc || {};
+        window.__lc.license = 7951721;
+        (function() {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+<!-- End of LiveChat code -->
+</body>
+</html>
