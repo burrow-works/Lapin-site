@@ -165,6 +165,14 @@
   "start": "\\|",
   "row": "\\|\\s*([^|]*?(?:Lift|conveyor))\\s*\\|\\s*(open|closed)(?=\\s*\\|)"
  },
+ "beech-mountain-resort": {
+  "kind": "rows",
+  "url": "https://www.beechmountainresort.com/mountain/winter-trail-map/",
+  "start": "SKI LIFTS \\| Lift \\| Status \\|",
+  "end": "\\| TRAILS \\|",
+  "row": "\\| ([^|]+?) \\| (OPEN|CLOSED|ON HOLD|HOLD)(?= \\||\\s*$)",
+  "note": "The winter trail map page's Ski Lifts table (the tubing carpet is one of its ten). Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
+ },
  "bergeralm": {
   "kind": "json",
   "url": "https://winter.intermaps.com/bergeralm/data?lang=en",
@@ -651,6 +659,14 @@
   "row": "\\|\\s*(?![\\s|]|Tubing)([^|:]+?):\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
   "note": "Lift status page. Dec 8 2026: it no longer prints counts (issue 10, failing since Dec 3); it lists 'Chair 1: Closed' ... 'Ski Moving Carpet: Closed' (seven lifts; the tubing hill left out)."
  },
+ "eaglecrest": {
+  "kind": "rows",
+  "url": "https://skieaglecrest.com/conditions/",
+  "start": "CHAIRLIFT \\| STATUS \\|",
+  "end": "\\| Hours of Operation",
+  "row": "\\| ([^|]+?) \\| (Open|Closed|On Hold|Hold)(?= \\||\\s*$)",
+  "note": "The conditions page's Chairlift Status table. Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
+ },
  "eldora": {
   "kind": "json",
   "url": "https://api.eldora.com/api/v1/dor/drupal/lifts",
@@ -677,6 +693,15 @@
    }
   },
   "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
+ },
+ "elk-mountain-ski-resort": {
+  "kind": "pattern",
+  "url": "https://www.elkskier.com/conditions/",
+  "lifts": "Total lifts open \\| (\\d+) of (\\d+)",
+  "trails": "Total trails open \\| (\\d+) of (\\d+)",
+  "updated": "Updated (\\w+ \\d+, \\d{4}) (\\d+:\\d+ [ap]m)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "note": "The conditions report's totals with its own Updated time (still last March on 9 Dec, so read as old until it is updated). Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
  },
  "feldberg": {
   "kind": "json",
@@ -1264,6 +1289,15 @@
   "kind": "vail",
   "url": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "mad-river-glen": {
+  "kind": "pattern",
+  "url": "https://www.madriverglen.com/conditions/",
+  "lifts": "Lifts Open Today: \\| (\\d+) \\|",
+  "lifts_total": 5,
+  "updated": "Updated: \\w+ (\\w+ \\d+, \\d{4}) (\\d+:\\d+ [AP]M)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "note": "The conditions page prints Lifts Open Today as a number; the total is the five lifts the same page lists (Single, Sunnyside, Birdland, Practice Slope, Callie's Corner). Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
+ },
  "madonna-di-campiglio": {
   "kind": "json",
   "url": "https://winter.intermaps.com/skiarea_campiglio_dolomiti_di_brenta/data?lang=en",
@@ -1538,6 +1572,20 @@
   "kind": "counts",
   "url": "https://nordicvalley.ski/snow-report",
   "note": "The Mountain Capital Partners snow report template (\"N | of M | Trails Open | N | of M | Lifts Open\"). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "norquay": {
+  "kind": "rows",
+  "url": "https://banffnorquay.com/conditions/",
+  "start": "Lift and Run Status",
+  "end": "\\| More to Explore",
+  "row": "\\| ([^|]+?) \\| (Open|Closed|On Hold)(?= \\| Run Name)",
+  "runs": {
+   "kind": "pattern",
+   "url": "https://banffnorquay.com/conditions/",
+   "what": "trails",
+   "trails": "Runs Open: \\| (\\d+) of \\| (\\d+)"
+  },
+  "note": "The conditions page's Lift and Run Status: each lift with its status above its runs, and Runs Open: N of M. Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
  },
  "northstar": {
   "kind": "vail",
