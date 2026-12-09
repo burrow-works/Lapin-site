@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+	<meta charset="UTF-8" />
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<link rel="alternate" href="https://www.vallenevado.com/es/sunset-snowcat/" hreflang="es" />
+<link rel="alternate" href="https://www.vallenevado.com/en/sunset-snowcat/" hreflang="en" />
+<link rel="alternate" href="https://www.vallenevado.com/pt/sunset-snowcat/" hreflang="pt" />
+
+	<!-- This site is optimized with the Yoast SEO plugin v27.5 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<link rel="canonical" href="https://www.vallenevado.com/es/sunset-snowcat/" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:locale:alternate" content="en_US" />
+	<meta property="og:locale:alternate" content="pt_BR" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Sunset Snowcat - Valle Nevado" />
+	<meta property="og:url" content="https://www.vallenevado.com/es/sunset-snowcat/" />
+	<meta property="og:site_name" content="Valle Nevado" />
+	<meta property="article:publisher" content="https://www.facebook.com/vallenevadoskiresort" />
+	<meta property="article:modified_time" content="2026-11-18T17:55:28+00:00" />
+	<meta property="og:image" content="https://vallenevado.qa.cron.cl/wp-content/uploads/2026/08/SNOWCAT_foto11-scaled-1.webp" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@valle_nevado" />
+	<meta name="twitter:label1" content="Tiempo estimado de lectura" />
+	<meta name="twitter:data1" content="5 minutos" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/","url":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/","name":"Sunset Snowcat - Valle Nevado","isPartOf":{"@id":"https:\/\/www.vallenevado.com\/es\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/#primaryimage"},"image":{"@id":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/#primaryimage"},"thumbnailUrl":"https:\/\/www.vallenevado.com\/wp-content\/uploads\/2026\/08\/SNOWCAT_foto11-scaled-1.webp","datePublished":"2026-08-21T21:20:04+00:00","dateModified":"2026-11-18T17:55:28+00:00","breadcrumb":{"@id":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/#breadcrumb"},"inLanguage":"es-CL","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/"]}]},{"@type":"ImageObject","inLanguage":"es-CL","@id":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/#primaryimage","url":"https:\/\/www.vallenevado.com\/wp-content\/uploads\/2026\/08\/SNOWCAT_foto11-scaled-1.webp","contentUrl":"https:\/\/www.vallenevado.com\/wp-content\/uploads\/2026\/08\/SNOWCAT_foto11-scaled-1.webp"},{"@type":"BreadcrumbList","@id":"https:\/\/www.vallenevado.com\/es\/sunset-snowcat\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.vallenevado.com\/es\/"},{"@type":"ListItem","position":2,"name":"Sunset Snowcat"}]},{"@type":"WebSite","@id":"https:\/\/www.vallenevado.com\/es\/#website","url":"https:\/\/www.vallenevado.com\/es\/","name":"Valle Nevado","description":"El Mejor Resort de Ski y Snowboard de Chile","publisher":{"@id":"https:\/\/www.vallenevado.com\/es\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.vallenevado.com\/es\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"es-CL"},{"@type":"Organization","@id":"https:\/\/www.vallenevado.com\/es\/#organization","name":"Valle Nevado","url":"https:\/\/www.vallenevado.com\/es\/","logo":{"@type":"ImageObject","inLanguage":"es-CL","@id":"https:\/\/www.vallenevado.com\/es\/#\/schema\/logo\/image\/","url":"https:\/\/www.vallenevado.com\/wp-content\/uploads\/2024\/05\/Valle.png","contentUrl":"https:\/\/www.vallenevado.com\/wp-content\/uploads\/2024\/05\/Valle.png","width":1473,"height":679,"caption":"Valle Nevado"},"image":{"@id":"https:\/\/www.vallenevado.com\/es\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/vallenevadoskiresort","https:\/\/x.com\/valle_nevado"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<title>Sunset Snowcat - Valle Nevado</title>
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="Valle Nevado &raquo; Feed" href="https://www.vallenevado.com/es/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Valle Nevado &raquo; Feed de comentarios" href="https://www.vallenevado.com/es/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.vallenevado.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.vallenevado.com%2Fes%2Fsunset-snowcat%2F&#038;lang=es" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.vallenevado.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.vallenevado.com%2Fes%2Fsunset-snowcat%2F&#038;format=xml&#038;lang=es" />
+		<script>var dmSelectors='.dark';</script>
+		<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/darkmode/dist/darkmode.min.js"></script>
+		<style id='wp-img-auto-sizes-contain-inline-css'>
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='CCnorm-css' href='https://www.vallenevado.com/wp-content/plugins/cwicly/assets/css/base.css?ver=1.4.4' media='all' />
+<link rel='stylesheet' id='CC-css' href='https://www.vallenevado.com/wp-content/plugins/cwicly/build/style-index.css?ver=1.4.4' media='all' />
+<style id='cc-global-inline-css'>
+.is-root-container p{margin:0;}body{font-family: -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";}.cc-nav[breakpoint="lg"] .cc-nav-wrapper{position:fixed;top:0;min-height:100vh;max-height:100vh;background-color:#fff;visibility:hidden;max-width:100%;width:var(--cc-nav-m-width,400px);z-index:100;padding-top:var(--wp-admin--admin-bar--height,0);transition-duration:var(--cc-nav-modal-animation, .4s);overflow-y:auto;overflow-x:hidden}.cc-nav[breakpoint="lg"] .cc-nav-toggle{display:block}@supports (height: 100dvh){.cc-nav[breakpoint="lg"] .cc-nav-wrapper{min-height:100dvh;max-height:100dvh}}@media screen and (max-width: 992px){.cc-nav[breakpoint="md"] .cc-nav-wrapper{position:fixed;top:0;min-height:100vh;max-height:100vh;background-color:#fff;visibility:hidden;max-width:100%;width:var(--cc-nav-m-width,400px);z-index:100;padding-top:var(--wp-admin--admin-bar--height,0);transition-duration:var(--cc-nav-modal-animation, .4s);overflow-y:auto;overflow-x:hidden}.cc-nav[breakpoint="md"] .cc-nav-toggle{display:block}@supports (height: 100dvh){.cc-nav[breakpoint="md"] .cc-nav-wrapper{min-height:100dvh;max-height:100dvh}}}@media screen and (max-width: 576px){.cc-nav[breakpoint="sm"] .cc-nav-wrapper{position:fixed;top:0;min-height:100vh;max-height:100vh;background-color:#fff;visibility:hidden;max-width:100%;width:var(--cc-nav-m-width,400px);z-index:100;padding-top:var(--wp-admin--admin-bar--height,0);transition-duration:var(--cc-nav-modal-animation, .4s);overflow-y:auto;overflow-x:hidden}.cc-nav[breakpoint="sm"] .cc-nav-toggle{display:block}@supports (height: 100dvh){.cc-nav[breakpoint="sm"] .cc-nav-wrapper{min-height:100dvh;max-height:100dvh}}}.cc-btn{display:inline-flex}.cc-cntr{display:flex;flex-direction:column}:root, .light {--cc-color-1:#3175de;--cc-color-1-hsl:216deg 72% 53%;--cc-color-2:#ffd166;--cc-color-2-hsl:42deg 100% 70%;--cc-color-3:#3e3e3e;--cc-color-3-hsl:0deg 0% 24%;--cc-color-4:#073b4c;--cc-color-4-hsl:195deg 83% 16%;--color-cfk92:#0d3e69;--color-cfk92-hsl:208deg 78% 23%;--color-6tq26:#0d3e69;--color-6tq26-hsl:208deg 78% 23%;--color-us7a4:#ffffff;--color-us7a4-hsl:0deg 0% 100%;--color-5bdzz:#ffffff;--color-5bdzz-hsl:0deg 0% 100%;--color-vqxbw:#656565;--color-vqxbw-hsl:0deg 0% 40%;--color-8dg8f:#505050;--color-8dg8f-hsl:0deg 0% 31%;--color-ybxpd:#101517;--color-ybxpd-hsl:197deg 18% 8%;--color-np-main:#000000;--color-np-main-hsl:0deg 0% 0%;--color-np-red:#b62123;--color-np-red-hsl:359deg 69% 42%;--color-np-greenfluor:#c5ff00;--color-np-greenfluor-hsl:74deg 100% 50%;--color-np-electricblue:#011dea;--color-np-electricblue-hsl:233deg 99% 46%;--color-np-navyblue:#000064;--color-np-navyblue-hsl:240deg 100% 20%;--color-sfemy:#fffdfd;--color-sfemy-hsl:0deg 100% 100%;--color-ugeba:#ffff6d;--color-ugeba-hsl:60deg 100% 71%;.has-cc-iuv-4-b-color{color:#3175de;}.has-cc-iuv-4-b-background-color{background-color:#3175de;}.has-cc-9-vn-81-color{color:#ffd166;}.has-cc-9-vn-81-background-color{background-color:#ffd166;}.has-cc-xlp-43-color{color:#3e3e3e;}.has-cc-xlp-43-background-color{background-color:#3e3e3e;}.has-cc-chep-3-color{color:#073b4c;}.has-cc-chep-3-background-color{background-color:#073b4c;}.has-cc-cfk-92-color{color:#0d3e69;}.has-cc-cfk-92-background-color{background-color:#0d3e69;}.has-cc-6-tq-26-color{color:#0d3e69;}.has-cc-6-tq-26-background-color{background-color:#0d3e69;}.has-cc-us-7-a-4-color{color:#ffffff;}.has-cc-us-7-a-4-background-color{background-color:#ffffff;}.has-cc-5-bdzz-color{color:#ffffff;}.has-cc-5-bdzz-background-color{background-color:#ffffff;}.has-cc-vqxbw-color{color:#656565;}.has-cc-vqxbw-background-color{background-color:#656565;}.has-cc-8-dg-8-f-color{color:#505050;}.has-cc-8-dg-8-f-background-color{background-color:#505050;}.has-cc-ybxpd-color{color:#101517;}.has-cc-ybxpd-background-color{background-color:#101517;}.has-cc-l-7-di-9-color{color:#000000;}.has-cc-l-7-di-9-background-color{background-color:#000000;}.has-cc-dfo-2-p-color{color:#b62123;}.has-cc-dfo-2-p-background-color{background-color:#b62123;}.has-cc-8-wgn-9-color{color:#c5ff00;}.has-cc-8-wgn-9-background-color{background-color:#c5ff00;}.has-cc-mbage-color{color:#011dea;}.has-cc-mbage-background-color{background-color:#011dea;}.has-cc-u-7-ubd-color{color:#000064;}.has-cc-u-7-ubd-background-color{background-color:#000064;}.has-cc-sfemy-color{color:#fffdfd;}.has-cc-sfemy-background-color{background-color:#fffdfd;}.has-cc-ugeba-color{color:#ffff6d;}.has-cc-ugeba-background-color{background-color:#ffff6d;}}body{font-family:Argesta;font-size:1 rem;}a{color:var(--cc-color-1);}h1{font-family:N27;font-weight:800;font-size:40px;text-transform:uppercase;}h2{font-family:N27;font-weight:500;font-size:1.74em;}h3{font-family:N27;font-weight:500;font-size:1.17em;margin-bottom:1rem;}h4{font-family:N27;font-weight:500;font-size:1.5rem;text-transform:uppercase;}h5{color:#5a5a5a;font-family:N27;font-weight:600;font-size:1.3rem;}h6{font-family:N27;font-weight:500;font-size:0.67em;}.cc-cntr{margin-right:auto;margin-left:auto;position:relative;max-width:90rem;width:90%;}.cc-sct{padding-top:4rem;padding-bottom:4rem;width:100%;} .cc-block-typo-font-1{font-weight:700;font-size:20px;} .cc-block-typo-font-2{font-size:16px;} .cc-block-typo-font-1{font-weight:700;font-size:20px;} .cc-block-typo-font-2{font-size:16px;}
+/*# sourceURL=cc-global-inline-css */
+</style>
+<link rel='stylesheet' id='cc-global-stylesheets-css' href='https://www.vallenevado.com/wp-content/uploads/cwicly/cc-global-stylesheets.css?ver=1796818283' media='all' />
+<link rel='stylesheet' id='cc-global-classes-css' href='https://www.vallenevado.com/wp-content/uploads/cwicly/cc-global-classes.css?ver=1796818283' media='all' />
+<link rel='stylesheet' id='cc-cwicly_index-css' href='https://www.vallenevado.com/wp-content/uploads/cwicly/css/cc-tp-cwicly_index.css?ver=1790351125' media='all' />
+<style id='cc-cf-N27-inline-css'>
+@font-face  {font-family:'N27';font-display:swap;font-style:normal;font-weight:100;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-Thin.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:normal;font-weight:200;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-ExtraLight.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:normal;font-weight:300;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-Light.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:normal;font-weight:400;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-Regular.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:normal;font-weight:500;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-Medium.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:normal;font-weight:700;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-Bold.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:italic;font-weight:400;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-MediumItalic.woff2) format('woff2')}@font-face  {font-family:'N27';font-display:swap;font-style:italic;font-weight:400;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/N27/N27-RegularItalic.woff2) format('woff2')}
+/*# sourceURL=cc-cf-N27-inline-css */
+</style>
+<link rel='stylesheet' id='cc-cwicly_header-css' href='https://www.vallenevado.com/wp-content/uploads/cwicly/css/cc-tp-cwicly_header.css?ver=1795617017' media='all' />
+<style id='wp-block-spacer-inline-css'>
+.wp-block-spacer{clear:both}
+/*# sourceURL=https://www.vallenevado.com/wp-includes/blocks/spacer/style.min.css */
+</style>
+<link rel='stylesheet' id='cc-gallery-css' href='https://www.vallenevado.com/wp-content/plugins/cwicly/assets/css/gallery.css?ver=1.4.4' media='all' />
+<style id='wp-block-paragraph-inline-css'>
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://www.vallenevado.com/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id='cc-cf-NeoForma-Sans-inline-css'>
+@font-face  {font-family:'NeoForma-Sans';font-display:swap;font-style:normal;font-weight:400;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/NeoForma-Sans/NeoForma-Sans.woff2) format('woff2')}
+/*# sourceURL=cc-cf-NeoForma-Sans-inline-css */
+</style>
+<link rel='stylesheet' id='cc-modal-css' href='https://www.vallenevado.com/wp-content/plugins/cwicly/assets/css/modal.min.css?ver=1.4.4' media='all' />
+<link rel='stylesheet' id='gravity_forms_theme_reset-css' href='https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css?ver=2.10.2' media='all' />
+<link rel='stylesheet' id='gravity_forms_theme_foundation-css' href='https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css?ver=2.10.2' media='all' />
+<link rel='stylesheet' id='gravity_forms_theme_framework-css' href='https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css?ver=2.10.2' media='all' />
+<link rel='stylesheet' id='gravity_forms_orbital_theme-css' href='https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css?ver=2.10.2' media='all' />
+<link rel='stylesheet' id='cc-cwicly_footer-css' href='https://www.vallenevado.com/wp-content/uploads/cwicly/css/cc-tp-cwicly_footer.css?ver=1794404481' media='all' />
+<style id='wp-block-library-inline-css'>
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}.has-text-align-center{text-align:center}.has-text-align-left{text-align:left}.has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<link rel='stylesheet' id='cc-post-44336-css' href='https://www.vallenevado.com/wp-content/uploads/cwicly/css/cc-post-44336.css?ver=1795024528' media='all' />
+<style id='cc-cf-Argesta-inline-css'>
+@font-face  {font-family:'Argesta';font-display:swap;font-style:normal;font-weight:400;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/Argesta/ArgestaDisplay-Regular.woff2) format('woff2')}@font-face  {font-family:'Argesta';font-display:swap;font-style:italic;font-weight:400;src:url(https://www.vallenevado.com/wp-content/uploads/cwicly/local-fonts/custom/Argesta/ArgestaDisplay-RegularItalic.woff2) format('woff2')}
+/*# sourceURL=cc-cf-Argesta-inline-css */
+</style>
+<link rel='stylesheet' id='cwicly-css' href='https://www.vallenevado.com/wp-content/themes/cwicly/style.css?ver=1.0' media='all' />
+<script type="module" src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/floating-core.min.js?ver=1.4.4"></script><script type="module" src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/floating-dom.min.js?ver=1.4.4"></script><script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/nav/dist/main.min.js?ver=1.4.4" id="cc-nav-js"></script>
+<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/cc-modal.min.js?ver=1.4.4" id="cc-modal-js"></script>
+<script src="https://www.vallenevado.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="https://www.vallenevado.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<script defer='defer' src="https://www.vallenevado.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=2.10.2" id="gform_json-js"></script>
+<script id="gform_gravityforms-js-extra">
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://www.vallenevado.com/wp-content/plugins/gravityforms","number_formats":[],"spinnerUrl":"https://www.vallenevado.com/wp-content/plugins/gravityforms/images/spinner.svg","version_hash":"fc32227ed95b4b480aae891f000440eb","strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+var gform_i18n = {"datepicker":{"days":{"monday":"Mo","tuesday":"Tu","wednesday":"We","thursday":"Th","friday":"Fr","saturday":"Sa","sunday":"Su"},"months":{"january":"January","february":"February","march":"March","april":"April","may":"May","june":"June","july":"July","august":"August","september":"September","october":"October","november":"November","december":"December"},"firstDay":1,"iconText":"Select date"}};
+var gf_legacy_multi = {"11":""};
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://www.vallenevado.com/wp-content/plugins/gravityforms/images"}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script defer='defer' src="https://www.vallenevado.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=2.10.2" id="gform_gravityforms-js"></script>
+<script defer='defer' src="https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=3f278756f0a3032bed328ff6a9f6c01d" id="gform_gravityforms_utils-js"></script>
+<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/popper.js?ver=1.4.4" id="cc-popper-js"></script>
+
+<!-- Fragmento de código de la etiqueta de Google (gtag.js) agregada por Site Kit -->
+<!-- Fragmento de código de Google Analytics agregado por Site Kit -->
+<script src="https://www.googletagmanager.com/gtag/js?id=GT-TBBG68Q" id="google_gtagjs-js" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["www.vallenevado.com"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-TBBG68Q");
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://www.vallenevado.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.vallenevado.com/wp-json/wp/v2/pages/44336" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.vallenevado.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.9" />
+<link rel='shortlink' href='https://www.vallenevado.com/?p=44336' />
+<!--<script src="https://unpkg.com/@rive-app/canvas@1.0.98"></script>-->
+<script src="https://unpkg.com/@rive-app/canvas@2.10.3"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const riveCanvas = document.getElementById('rive-canvas');
+      new rive.Rive({
+        src: '/wp-content/assets/live_button.riv',
+        canvas: riveCanvas,
+        autoplay: true,
+        fit: rive.Fit.contain,
+      });
+    });
+  </script> <script>
+  document.addEventListener('DOMContentLoaded', function () {
+  const modal  = document.querySelector('#modal-video-tickets'); 
+  if (!modal) return;
+  const iframe = modal.querySelector('iframe');  
+  if (!iframe) return;
+    
+  let originalSrc = iframe.getAttribute('src');
+    
+  const observer = new MutationObserver(function () {
+    console.log("cambio");
+    if (!modal.classList.contains('active')) {
+      iframe.setAttribute('src', originalSrc);
+    }
+  });
+
+  observer.observe(modal, { attributes: true, attributeFilter: ['class','aria-hidden'] });
+});
+  
+document.addEventListener('DOMContentLoaded', function () {
+
+  if (window.innerWidth > 768) return;
+
+  document.querySelectorAll('table').forEach(function (table) {
+
+	table.classList.remove('has-fixed-layout');
+    
+    const thead = table.querySelector('thead');
+    const tbody = table.querySelector('tbody');
+
+    if (!thead || !tbody) return;
+
+    const headers = Array.from(thead.querySelectorAll('th'));
+
+    if (!headers.length) return;
+
+    const originalRows = Array.from(tbody.querySelectorAll(':scope > tr'));
+    const previousValues = [];
+    const fragment = document.createDocumentFragment();
+
+    originalRows.forEach(function (row, rowIndex) {
+
+      // Separador entre registros
+      if (rowIndex > 0) {
+
+        const separator = document.createElement('tr');
+
+        separator.innerHTML = `
+          <td colspan="100"
+              style="
+                height:20px;
+                padding:0;
+                border-left:1px solid transparent;
+				border-right:1px solid transparent;
+                background:transparent;
+              ">
+          </td>
+        `;
+
+        fragment.appendChild(separator);
+      }
+
+      Array.from(row.children).forEach(function (cell, index) {
+
+        const header = headers[index];
+
+        if (!header) return;
+
+        const text = cell.textContent.trim();
+
+        // Si está vacío, usar el valor de la fila anterior
+        if (text !== '') {
+          previousValues[index] = cell.innerHTML;
+        } else if (previousValues[index] !== undefined) {
+          cell.innerHTML = previousValues[index];
+        }
+
+        // TH
+        const trHeader = document.createElement('tr');
+        const thClone = header.cloneNode(true);
+
+        trHeader.appendChild(thClone);
+
+        // TD
+        const trCell = document.createElement('tr');
+
+        // Mantiene estilos, clases, data attributes y contenido
+        trCell.appendChild(cell);
+
+        fragment.appendChild(trHeader);
+        fragment.appendChild(trCell);
+
+      });
+
+    });
+
+    tbody.innerHTML = '';
+    tbody.appendChild(fragment);
+
+    // Eliminar encabezado original
+    thead.remove();
+
+  });
+
+});
+  
+document.addEventListener('click', function (e) {
+
+    const button = e.target.closest(
+        'a[data-modal][data-modalid^="pase-modal"]'
+    );
+
+    if (!button) {
+        return;
+    }
+
+    const modalId = button.getAttribute('data-modalid');
+  
+    setTimeout(function () {
+
+        // Buscar solamente el modal correspondiente
+        const modal = document.getElementById(modalId);
+
+        if (!modal) {
+            return;
+        }
+
+        // Llevar el modal al inicio
+        modal.scrollTop = 0;
+
+        // Llevar al inicio cualquier contenedor interno con scroll
+        modal.querySelectorAll('*').forEach(function (el) {
+
+            const style = window.getComputedStyle(el);
+
+            if (
+                (style.overflowY === 'auto' ||
+                 style.overflowY === 'scroll') &&
+                el.scrollHeight > el.clientHeight
+            ) {
+                el.scrollTop = 0;
+                console.log("TEST 222"+modalId);
+
+            }
+
+        });
+
+    }, 500);
+
+});
+</script> <style>
+  /* Fuerza estilos sobre el bloque de galería */
+.wp-block-gallery,
+.cc-block-gallery,
+.wp-block-gallery .blocks-gallery-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 1rem !important; /* separación entre imágenes */
+  justify-content: center;
+}
+
+/* Cada imagen dentro de la galería */
+.wp-block-gallery .blocks-gallery-item,
+.wp-block-gallery figure {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 calc(33.333% - 1rem);
+  max-width: calc(33.333% - 1rem);
+}
+
+/* Imagen dentro del figure */
+.wp-block-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* Efecto hover */
+.wp-block-gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Opcional: versión responsive */
+@media (max-width: 1024px) {
+  .wp-block-gallery .blocks-gallery-item {
+    flex: 1 1 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .wp-block-gallery .blocks-gallery-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+  
+  .image-desktop {
+    display:block;
+  }
+  .image-mobile {
+    display:none !important;
+  }
+  
+@media screen and (max-width: 768px) {
+  .columns-ca1ef7a {
+    display: block !important;
+  }
+  .image-desktop {
+    display:none !important;
+  }
+  .image-mobile {
+    display:block !important;
+  }
+}
+  
+  .aligncenter {
+    text-align:center;
+  }
+
+  
+  [data-modalid="pase-modal"] {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-behavior: auto !important;
+    overflow-anchor: none !important;
+}
+  
+</style><meta name="generator" content="Site Kit by Google 1.179.0" /><!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N33WQ3C');</script>
+<!-- End Google Tag Manager -->
+<script id="cc-global-interactions" type="application/json">
+[]</script>
+<style id="css-code-1504"> /* 1. Contenedor Principal */ .widget-asistente { display: block; width: 130px; height: 146px; position: fixed; bottom: 20px; right: 50px; z-index: 9999; background-color: transparent; font-family: Arial, sans-serif; text-decoration: none; cursor: pointer; } /* 2. Círculo del avatar */ .circulo { width: 75px; height: 75px; background-color: #fff; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); overflow: hidden; opacity: 0; /* Ajuste de tiempo: Duración 0.4s, empieza de inmediato */ animation: fadeIn 0.4s ease-in-out forwards; } .circulo img { width: 100%; height: 100%; object-fit: cover; } /* 3. Globo de chat */ .globo { width: 120px; height: 55px; background-color: #ffffff; border-radius: 12px; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15); position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; opacity: 0; /* Ajuste de tiempo: Duración 0.4s, espera 0.5s */ animation: fadeIn 0.4s ease-in-out forwards; animation-delay: 0.5s; } /* Triángulo (la colita del globo de chat) */ .globo::after { content: ''; position: absolute; bottom: -8px; left: 35%; border-width: 9px 7px 0; border-style: solid; border-color: #ffffff transparent transparent transparent; display: block; width: 0; } /* 4. Texto dentro del globo */ .texto { font-size: 11px; color: #000000; text-align: center; line-height: 1.3; opacity: 0; /* Ajuste de tiempo: Duración 0.4s, espera 0.7s */ animation: fadeIn 0.4s ease-in-out forwards; animation-delay: 0.7s; } .texto strong { font-size: 12px; } /* --- Keyframes Originales --- */ @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } } /* --- Versión Mobile --- */ @media (max-width: 480px) { .widget-asistente { bottom: 10px; right: 10px; transform: scale(0.85); transform-origin: bottom right; } }</style>
+<style id="css-code-7249">@media (min-aspect-ratio: 16 / 9) { .video-background iframe { height: 56.25vw !important; }}</style>
+<style id="custom-css-gallery-c9e8958">@charset "UTF-8";.cc-gallery{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:repeat(2,auto) !important;gap:16px !important;width:100% !important;margin:0 !important;padding:0 !important}.cc-gallery .cc-gallery-card{position:relative !important;display:block !important;width:100% !important;min-width:0 !important;margin:0 !important;padding:0 !important;overflow:hidden !important}.cc-gallery .cc-gallery-card:nth-child(1),.cc-gallery .cc-gallery-card:nth-child(2){aspect-ratio:1 !important}.cc-gallery .cc-gallery-card:nth-child(3){grid-column:1/-1 !important;aspect-ratio:2.3 !important}.cc-gallery .cc-gallery-card>div,.cc-gallery .cc-gallery-lightbox{width:100% !important;height:100% !important;position:relative !important;overflow:hidden !important}.cc-gallery .cc-gallery-card img{display:block !important;width:100% !important;height:100% !important;-o-object-fit:cover !important;object-fit:cover !important;-o-object-position:center !important;object-position:center !important;transition:transform 0.4s ease !important}.cc-gallery .cc-gallery-card:hover img{transform:scale(1.03)}@media (max-width:768px){.cc-gallery{gap:12px !important}.cc-gallery .cc-gallery-card:nth-child(1),.cc-gallery .cc-gallery-card:nth-child(2){aspect-ratio:1 !important}.cc-gallery .cc-gallery-card:nth-child(3){aspect-ratio:2 !important}}@media (max-width:600px){.cc-gallery{grid-template-columns:1fr !important;grid-template-rows:auto !important;gap:12px !important}.cc-gallery .cc-gallery-card:nth-child(1),.cc-gallery .cc-gallery-card:nth-child(2),.cc-gallery .cc-gallery-card:nth-child(3){grid-column:auto !important;aspect-ratio:1.3333333333 !important}}</style>
+<style id="custom-css-button-c9f80e2">.button-ce83345{float:right}</style>
+<link rel="icon" href="https://www.vallenevado.com/wp-content/uploads/2024/01/cropped-6-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.vallenevado.com/wp-content/uploads/2024/01/cropped-6-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.vallenevado.com/wp-content/uploads/2024/01/cropped-6-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.vallenevado.com/wp-content/uploads/2024/01/cropped-6-270x270.png" />
+</head>
+
+<body class="wp-singular page-template-default page page-id-44336 wp-embed-responsive wp-theme-cwicly">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N33WQ3C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wp-site-blocks">
+<nav class="main-navigation cc-sct">
+<div class="cc-cntr">
+<div class="navigation-row">
+<a class="main-logo " href="https://www.vallenevado.com">
+<img fetchpriority="high" decoding="async" class="main-logo-new cc-img" src="http://vallenevado.cron.cl/wp-content/uploads/2024/01/1.png" srcset="https://www.vallenevado.com/wp-content/uploads/2024/01/1.png 5760w, https://www.vallenevado.com/wp-content/uploads/2024/01/1-300x169.png 300w, https://www.vallenevado.com/wp-content/uploads/2024/01/1-1024x576.png 1024w, https://www.vallenevado.com/wp-content/uploads/2024/01/1-768x432.png 768w, https://www.vallenevado.com/wp-content/uploads/2024/01/1-1536x864.png 1536w, https://www.vallenevado.com/wp-content/uploads/2024/01/1-2048x1152.png 2048w" sizes="(max-width: 5760px) 100vw, 5760px" width="5760" height="3240" alt=""/>
+</a>
+
+
+
+<nav id="nav-c1f638f" class="main-nav cc-nav" is-nav="true" placement="fullwidth" action="click" modal="offcanvas" animation="fade" breakpoint="md" d-placement="right"><div class="cc-nav-wrapper"><div class="cc-nav-header"><div class="cc-nav-header-logo"><div class="cc-nav-header-logo--img"><img decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2023/11/valle-nevado-favicon.png" srcset="https://www.vallenevado.com/wp-content/uploads/2023/11/valle-nevado-favicon.png 512w, https://www.vallenevado.com/wp-content/uploads/2023/11/valle-nevado-favicon-300x300.png 300w, https://www.vallenevado.com/wp-content/uploads/2023/11/valle-nevado-favicon-150x150.png 150w" alt="" width="512" height="512" sizes="(max-width: 512px) 100vw, 512px"/></div><button class="cc-nav-back cc-nav-toggle--back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M20 27c-0 0-0.001 0-0.001 0-0.276 0-0.525-0.112-0.706-0.293l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707s0.112-0.526 0.293-0.707l10-10c0.181-0.181 0.431-0.293 0.707-0.293 0.552 0 1 0.448 1 1 0 0.276-0.112 0.526-0.293 0.707l-9.293 9.293 9.293 9.293c0.181 0.181 0.293 0.431 0.293 0.707 0 0.552-0.448 1-1 1 0 0 0 0 0 0v0z"></path></svg><span>Atrás</span></button><button class="cc-nav-back cc-nav-toggle--back--sub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M20 27c-0 0-0.001 0-0.001 0-0.276 0-0.525-0.112-0.706-0.293l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707s0.112-0.526 0.293-0.707l10-10c0.181-0.181 0.431-0.293 0.707-0.293 0.552 0 1 0.448 1 1 0 0.276-0.112 0.526-0.293 0.707l-9.293 9.293 9.293 9.293c0.181 0.181 0.293 0.431 0.293 0.707 0 0.552-0.448 1-1 1 0 0 0 0 0 0v0z"></path></svg><span>Atrás</span></button></div><button class="cc-nav-toggle--close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M26.061 23.939c0.272 0.272 0.44 0.648 0.44 1.063 0 0.83-0.673 1.503-1.503 1.503-0.415 0-0.791-0.168-1.063-0.44l-7.936-7.939-7.939 7.936c-0.272 0.272-0.648 0.44-1.063 0.44-0.83 0-1.503-0.673-1.503-1.503 0-0.415 0.168-0.791 0.44-1.063l7.939-7.936-7.936-7.939c-0.272-0.272-0.44-0.648-0.44-1.063 0-0.83 0.673-1.503 1.503-1.503 0.415 0 0.791 0.168 1.062 0.44l7.936 7.939 7.939-7.94c0.272-0.272 0.648-0.44 1.063-0.44 0.83 0 1.503 0.673 1.503 1.503 0 0.415-0.168 0.791-0.44 1.062l-7.939 7.94z"></path></svg></button></div><div class="cc-nav-content">
+<ul class="main-nav__items cc-nav-items">
+<li class="main-nav__lamontana cc-nav-dropdown"><button class="cc-nav-item cc-nav-dropdown__button" aria-expanded="false" aria-haspopup="true" is-trigger="true"><div class="cc-nav-dropdown__button--title">Montaña</div><div class="cc-nav-dropdown__button--icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="cc-nav-dropdown__button--icon--full"><path d="M26.707 12.707l-10 10c-0.181 0.181-0.431 0.293-0.707 0.293s-0.527-0.112-0.707-0.293v0l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707 0-0.553 0.448-1.001 1.001-1.001 0.276 0 0.526 0.112 0.708 0.293l9.292 9.294 9.293-9.294c0.181-0.181 0.431-0.293 0.707-0.293 0.553 0 1.001 0.448 1.001 1.001 0 0.276-0.112 0.526-0.293 0.707v0z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="cc-nav-dropdown__button--icon--modal"><path d="M12 27c0 0 0 0 0 0-0.552 0-1-0.448-1-1 0-0.276 0.112-0.526 0.293-0.707l9.293-9.293-9.293-9.293c-0.181-0.181-0.293-0.431-0.293-0.707 0-0.552 0.448-1 1-1 0.276 0 0.526 0.112 0.707 0.293l10 10c0.181 0.181 0.293 0.431 0.293 0.707s-0.112 0.526-0.293 0.707l-10 10c-0.18 0.181-0.43 0.293-0.706 0.293-0 0-0.001 0-0.001 0h0z"></path></svg></div></button><div class="cc-nav-dropdown__content" style="position:absolute" aria-hidden="true" menu-title="Montaña"><div class="cc-nav-dropdown__content--wrapper"><div class="cc-nav__section-header"><h2 class="cc-nav__section-title">Montaña</h2></div><div class="cc-nav__sublevels"></div><div class="cc-nav__section"><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Ski</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/ski/tickets-y-cuponeras/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Tickets y Cuponeras</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/ski-days/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Ski Days</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/pases-de-temporada/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Pases de Temporada</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/beneficios-y-promociones/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Beneficios y Promociones</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Mapas</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/mapas/invierno/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Invierno</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/mapas/servicios/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Servicios</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Info del resort</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/reporte-de-montana/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Reporte de Montaña</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/como-llegar/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Cómo llegar</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/normas-del-buen-esquiador/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Normas del Buen Esquiador</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Servicios de invierno</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/servicios-invierno/restaurantes-de-pista/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Restaurantes</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/servicios-invierno/escuela-de-ski-y-snowboard/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Escuela de Ski &amp; Snowboard</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/servicio/heliski/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Heliski</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/sunset-snowcat/" aria-current="page" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Snowcat</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/servicio/arriendo-de-ski/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Rental</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/servicio/tiendas/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Tiendas</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/spa/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Fitness &amp; Spa</span></span></a></li></ul></div></div><div class="cc-nav__sublevels"></div><div class="cc-nav__section cc-nav__section--footer"><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">VALLE NEVADO TODO EL AÑO</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/actividades-de-verano/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Actividades de Verano</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Eventos</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/actividades-y-eventos/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Conoce nuestras actividades</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Acuerdos Internacionales</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/power-pass/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Power Pass</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/ikon-pass/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Ikon Pass</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/mountain-collective/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Mountain Collective</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/les-3-vallees/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Les 3 Vallées</span></span></a></li></ul></div></div><svg class="cc-nav-dropdown-caret" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path stroke="none" d="M0,0 H16 L12,6 Q8,12 4,6 Z"></path></svg></div></div></li>
+
+
+
+<li class="navdropdown-cea5765 cc-nav-dropdown"><button class="cc-nav-item cc-nav-dropdown__button" aria-expanded="false" aria-haspopup="true" is-trigger="true"><div class="cc-nav-dropdown__button--title">Hospedaje</div><div class="cc-nav-dropdown__button--icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="cc-nav-dropdown__button--icon--full"><path d="M26.707 12.707l-10 10c-0.181 0.181-0.431 0.293-0.707 0.293s-0.527-0.112-0.707-0.293v0l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707 0-0.553 0.448-1.001 1.001-1.001 0.276 0 0.526 0.112 0.708 0.293l9.292 9.294 9.293-9.294c0.181-0.181 0.431-0.293 0.707-0.293 0.553 0 1.001 0.448 1.001 1.001 0 0.276-0.112 0.526-0.293 0.707v0z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="cc-nav-dropdown__button--icon--modal"><path d="M12 27c0 0 0 0 0 0-0.552 0-1-0.448-1-1 0-0.276 0.112-0.526 0.293-0.707l9.293-9.293-9.293-9.293c-0.181-0.181-0.293-0.431-0.293-0.707 0-0.552 0.448-1 1-1 0.276 0 0.526 0.112 0.707 0.293l10 10c0.181 0.181 0.293 0.431 0.293 0.707s-0.112 0.526-0.293 0.707l-10 10c-0.18 0.181-0.43 0.293-0.706 0.293-0 0-0.001 0-0.001 0h0z"></path></svg></div></button><div class="cc-nav-dropdown__content" style="position:absolute" aria-hidden="true" menu-title="Hospedaje"><div class="cc-nav-dropdown__content--wrapper"><div class="cc-nav__section-header"><h2 class="cc-nav__section-title">Hospedaje</h2></div><div class="cc-nav__sublevels"></div><div class="cc-nav__section"><div class="cc-nav__submenu"><a href="https://www.vallenevado.com/es/hospedaje/hoteles/" class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Hoteles</span></a><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/aconcagua-ski-residences/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Aconcagua Ski Residences</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/hotel/hotel-valle-nevado/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Hotel Valle Nevado</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/hotel/hotel-puerta-del-sol-2/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Hotel Puerta del Sol</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/hotel/hotel-tres-puntas/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Hotel Tres Puntas</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/hospedaje/promociones-hoteleras-latam/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Promociones Hoteleras</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/hospedaje/check-in-online/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Check-In Online</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><a href="https://www.vallenevado.com/es/servicio/restaurantes/" class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Restaurantes</span></a><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/la-fourchette/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">La Fourchette</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/monte-bianco-ristorante/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Monte Bianco</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/restaurant-sur/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Restaurant Sur</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/mirador-del-plomo/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Mirador del Plomo</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><a href="https://www.vallenevado.com/es/bares/" class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Bares</span></a><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/bar-valle-nevado/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Bar Valle Nevado</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/bar-puerta-del-sol/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Bar Puerta del Sol / Zuki Nikkei</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/restaurant/bar-tres-puntas/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Pub Tres Puntas</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Servicios Adicionales</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/servicio/servicios-adicionales/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Spa &amp; otros</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevadorent.com" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Arriendo de departamentos/Hom</span></span></a></li></ul></div></div><svg class="cc-nav-dropdown-caret" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path stroke="none" d="M0,0 H16 L12,6 Q8,12 4,6 Z"></path></svg></div></div></li>
+
+
+
+<li class="navdropdown-cb51e49 cc-nav-dropdown"><button class="cc-nav-item cc-nav-dropdown__button" aria-expanded="false" aria-haspopup="true" is-trigger="true"><div class="cc-nav-dropdown__button--title">Descubre Más</div><div class="cc-nav-dropdown__button--icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="cc-nav-dropdown__button--icon--full"><path d="M26.707 12.707l-10 10c-0.181 0.181-0.431 0.293-0.707 0.293s-0.527-0.112-0.707-0.293v0l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707 0-0.553 0.448-1.001 1.001-1.001 0.276 0 0.526 0.112 0.708 0.293l9.292 9.294 9.293-9.294c0.181-0.181 0.431-0.293 0.707-0.293 0.553 0 1.001 0.448 1.001 1.001 0 0.276-0.112 0.526-0.293 0.707v0z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="cc-nav-dropdown__button--icon--modal"><path d="M12 27c0 0 0 0 0 0-0.552 0-1-0.448-1-1 0-0.276 0.112-0.526 0.293-0.707l9.293-9.293-9.293-9.293c-0.181-0.181-0.293-0.431-0.293-0.707 0-0.552 0.448-1 1-1 0.276 0 0.526 0.112 0.707 0.293l10 10c0.181 0.181 0.293 0.431 0.293 0.707s-0.112 0.526-0.293 0.707l-10 10c-0.18 0.181-0.43 0.293-0.706 0.293-0 0-0.001 0-0.001 0h0z"></path></svg></div></button><div class="cc-nav-dropdown__content" style="position:absolute" aria-hidden="true" menu-title="Descubre Más"><div class="cc-nav-dropdown__content--wrapper"><div class="cc-nav__section-header"><h2 class="cc-nav__section-title">Descubre Más</h2></div><div class="cc-nav__sublevels"></div><div class="cc-nav__section"><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Más de Valle Nevado</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/acerca-de-valle-nevado/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Acerca de Valle Nevado</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/proyecto-gondola/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Proyecto Góndola</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Pioneros</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/pioneros/beneficios/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Beneficios</span></span></a></li><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/pioneros/actualiza-tus-datos/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Actualiza tus datos</span></span></a></li></ul></div><div class="cc-nav__submenu-divider"></div><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">Eventos</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="https://www.vallenevado.com/es/eventos/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Eventos</span></span></a></li></ul></div></div><svg class="cc-nav-dropdown-caret" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path stroke="none" d="M0,0 H16 L12,6 Q8,12 4,6 Z"></path></svg></div></div></li>
+</ul>
+</div></div><a href="#" class="cc-nav-backdrop" aria-hidden="true" tabindex="-1"></a><button class="cc-nav-toggle" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28.5 16c0 0.828-0.672 1.5-1.5 1.5v0h-22c-0.828 0-1.5-0.672-1.5-1.5s0.672-1.5 1.5-1.5v0h22c0.828 0 1.5 0.672 1.5 1.5v0zM5 9.5h22c0.828 0 1.5-0.672 1.5-1.5s-0.672-1.5-1.5-1.5v0h-22c-0.828 0-1.5 0.672-1.5 1.5s0.672 1.5 1.5 1.5v0zM27 22.5h-22c-0.828 0-1.5 0.672-1.5 1.5s0.672 1.5 1.5 1.5v0h22c0.828 0 1.5-0.672 1.5-1.5s-0.672-1.5-1.5-1.5v0z"></path></svg></button></nav>
+
+
+
+<div class="navigation__info">
+<a class="header__weather " href="https://www.vallenevado.com/es/reporte-de-montana/">
+<p class="paragraph-c280d35">9°C/48.2°F</p>
+</a>
+
+
+
+<a class="header__slopes " href="https://www.vallenevado.com/es/pistas/">
+<img decoding="async" class="image-c283b44 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2024/05/PISTAS.png" srcset="https://www.vallenevado.com/wp-content/uploads/2024/05/PISTAS.png 1520w, https://www.vallenevado.com/wp-content/uploads/2024/05/PISTAS-298x300.png 298w, https://www.vallenevado.com/wp-content/uploads/2024/05/PISTAS-1019x1024.png 1019w, https://www.vallenevado.com/wp-content/uploads/2024/05/PISTAS-150x150.png 150w, https://www.vallenevado.com/wp-content/uploads/2024/05/PISTAS-768x772.png 768w" sizes="(max-width: 1520px) 100vw, 1520px" width="1520" height="1528" alt=""/>
+</a>
+
+
+
+<a id="cam-icon-container" class="header__cam " href="https://www.vallenevado.com/es/camaras/">
+<canvas id="rive-canvas" class="div-c39f562"></canvas>
+</a>
+
+
+
+<nav id="nav-cbfbe4b" class="nav-cc3b81d cc-nav" is-nav="true" placement="bottom" action="click" modal="offcanvas" animation="fade"><div class="cc-nav-wrapper"><div class="cc-nav-header"><div class="cc-nav-header-logo"><div class="cc-nav-header-logo--img"><img decoding="async" class="cc-img" src="" alt=""/></div><button class="cc-nav-back cc-nav-toggle--back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M20 27c-0 0-0.001 0-0.001 0-0.276 0-0.525-0.112-0.706-0.293l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707s0.112-0.526 0.293-0.707l10-10c0.181-0.181 0.431-0.293 0.707-0.293 0.552 0 1 0.448 1 1 0 0.276-0.112 0.526-0.293 0.707l-9.293 9.293 9.293 9.293c0.181 0.181 0.293 0.431 0.293 0.707 0 0.552-0.448 1-1 1 0 0 0 0 0 0v0z"></path></svg><span>Back</span></button><button class="cc-nav-back cc-nav-toggle--back--sub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M20 27c-0 0-0.001 0-0.001 0-0.276 0-0.525-0.112-0.706-0.293l-10-10c-0.181-0.181-0.293-0.431-0.293-0.707s0.112-0.526 0.293-0.707l10-10c0.181-0.181 0.431-0.293 0.707-0.293 0.552 0 1 0.448 1 1 0 0.276-0.112 0.526-0.293 0.707l-9.293 9.293 9.293 9.293c0.181 0.181 0.293 0.431 0.293 0.707 0 0.552-0.448 1-1 1 0 0 0 0 0 0v0z"></path></svg><span>Back</span></button></div><button class="cc-nav-toggle--close cc-hamburger" disabled aria-hidden="true"></button></div><div class="cc-nav-content">
+<ul class="cc-nav-items">
+<li class="navdropdown-c56eae0 cc-nav-dropdown"><button class="cc-nav-item cc-nav-dropdown__button" aria-expanded="false" aria-haspopup="true" is-trigger="true"><div class="cc-nav-dropdown__button--title">ES</div></button><div class="cc-nav-dropdown__content" style="position:absolute" aria-hidden="true" menu-title="ES"><div class="cc-nav-dropdown__content--wrapper"><div class="cc-nav__section-header"><h2 class="cc-nav__section-title">ES</h2></div><div class="cc-nav__sublevels"></div><div class="cc-nav__section"><div class="cc-nav__submenu"><span class="cc-nav__submenu-header"><span class="cc-nav__submenu-header--title">​</span></span><ul class="cc-nav__submenu-list"><li class="cc-nav__submenu-item"><a href="/es/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Español</span></span></a></li><li class="cc-nav__submenu-item"><a href="/en/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">English</span></span></a></li><li class="cc-nav__submenu-item"><a href="/pt/" class="cc-nav__submenu-item--link"><span class="cc-nav__submenu-item--label-container"><span class="cc-nav__submenu-item--label">Português</span></span></a></li></ul></div></div><svg class="cc-nav-dropdown-caret" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path stroke="none" d="M0,0 H16 L12,6 Q8,12 4,6 Z"></path></svg></div></div></li>
+</ul>
+</div></div><a href="#" class="cc-nav-backdrop" aria-hidden="true" tabindex="-1"></a><div class="cc-nav-toggle cc-hamburger cc-hamburger-tilt" type="button" aria-label="Toggle Menu" tabindex="0"><div class="line"></div><div class="line"></div><div class="line"></div></div></nav>
+
+
+
+<a id="navigation__buy-ticket" class="button-c51d0fd btn-fild cc-btn " href="https://store.vallenevado.com/" rel="noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M27.767 7.359c-0.185-0.22-0.46-0.359-0.767-0.359-0 0-0 0-0 0h-20.165l-0.611-3.357c-0.175-0.94-0.989-1.642-1.968-1.643h-2.256c-0.552 0-1 0.448-1 1s0.448 1 1 1v0h2.25l3.195 17.536c0.101 0.544 0.336 1.022 0.67 1.413l-0.003-0.004c-0.684 0.64-1.111 1.549-1.111 2.558 0 1.933 1.567 3.5 3.5 3.5s3.5-1.567 3.5-3.5c0-0.546-0.125-1.063-0.348-1.524l0.009 0.021h5.677c-0.214 0.437-0.339 0.952-0.339 1.495 0 0.002 0 0.003 0 0.005v-0c0 1.933 1.567 3.5 3.5 3.5s3.5-1.567 3.5-3.5c0-1.933-1.567-3.5-3.5-3.5v0h-12.104c-0.489-0-0.896-0.351-0.983-0.815l-0.001-0.006-0.396-2.179h14.5c1.467-0 2.688-1.054 2.948-2.445l0.003-0.019 1.52-8.357c0.010-0.053 0.015-0.113 0.015-0.175 0-0.246-0.089-0.472-0.237-0.646l0.001 0.001zM12 25.5c0 0.828-0.672 1.5-1.5 1.5s-1.5-0.672-1.5-1.5c0-0.828 0.672-1.5 1.5-1.5v0c0.828 0 1.5 0.672 1.5 1.5v0zM24 25.5c0 0.828-0.672 1.5-1.5 1.5s-1.5-0.672-1.5-1.5c0-0.828 0.672-1.5 1.5-1.5v0c0.828 0 1.5 0.672 1.5 1.5v0zM24.5 16.179c-0.088 0.47-0.495 0.821-0.984 0.821-0.001 0-0.003 0-0.004 0h-14.86l-1.454-8h18.602z"></path></svg>Tickets</a>
+</div>
+</div>
+</div>
+</nav>
+
+
+  <a href="https://wa.me/56961083191?text=Hola%20Vanesa!" target="_blank" rel="noopener noreferrer" class="widget-asistente">
+    <div class="globo">
+      <div class="texto">
+        Hola! Soy Vanesa,<br>
+        <strong>¿Te puedo ayudar?</strong>
+      </div>
+    </div>
+    <div class="circulo">
+      <img decoding="async" src="https://www.vallenevado.com/wp-content/uploads/2026/07/pop.png" alt="Avatar Vanesa">
+    </div>
+  </a>
+
+
+<div>
+<section class="section-c811861 cc-sct"><div id="section-c0d4254-player-wrapper" class="cc-background-video"></div><div class="video-background-container"><div class="video-background"><iframe src="https://www.youtube-nocookie.com/embed/jSoPzNFxu1s?controls=0&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;autoplay=1&amp;loop=1&amp;mute=1&amp;playlist=jSoPzNFxu1s" frameborder="0" allowfullscreen></iframe></div></div><div class="cc-overlay-video-background"></div>
+<div class="div-cd0cd97">
+<p class="paragraph-cceb913">SERVICIO DISPONIBLE PARA LA TEMPORADA 2027</p>
+</div>
+
+
+
+<div class="container-c2b0e8d cc-cntr">
+<div>
+<h2 class="heading-c7895b2">Valle Nevado <br>SnowCat </h2>
+</div>
+</div>
+</section>
+
+
+
+
+
+<section class="cc-sct">
+<div class="cc-cntr">
+<h2 class="heading-c326fc8">SUNSET SNOWCAT</h2>
+
+
+
+<div style="height:30px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p class="paragraph-cb53c9a">Asciende a una cima exclusiva para disfrutar de un cóctel de inspiración chilena y una puesta de sol espectacular sobre Los Andes. Acceso exclusivo, cupo limitado, experiencia reservada.</p>
+
+
+
+<div style="height:43px" aria-hidden="true" class="wp-block-spacer"></div>
+</div>
+
+
+
+<div class="container-c9c4fa2 cc-cntr">
+<img decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/SNOWCAT_foto11-scaled-1.webp" srcset="" sizes="" width="" height="" alt=""/>
+</div>
+
+
+
+<div class="container-cd17add cc-cntr">
+<img loading="lazy" decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/SNOWCAT_foto13-scaled-1.jpg" srcset="https://www.vallenevado.com/wp-content/uploads/2024/01/DSC07666-2.webp 2000w, https://www.vallenevado.com/wp-content/uploads/2024/01/DSC07666-2-300x169.webp 300w, https://www.vallenevado.com/wp-content/uploads/2024/01/DSC07666-2-1024x577.webp 1024w, https://www.vallenevado.com/wp-content/uploads/2024/01/DSC07666-2-768x432.webp 768w, https://www.vallenevado.com/wp-content/uploads/2024/01/DSC07666-2-1536x865.webp 1536w" sizes="auto, (max-width: 2000px) 100vw, 2000px" width="2000" height="1126" alt=""/>
+
+
+
+<div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
+</div>
+
+
+
+<div class="cc-cntr">
+<div class="gallery-c940fdd cc-grid" data-ccgallery=""><div class="cc-gallery"><figure style="position:relative" class="cc-gallery-card gallery-1" data-ccgalleryname="gallery-1"><div style="overflow:hidden;height:100%;width:100%;position:relative"><div class="cc-gallery-lightbox"><img loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" src="https://www.vallenevado.com/wp-content/uploads/2026/08/scat_1gal.webp" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/scat_1gal.webp 1536w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_1gal-300x200.webp 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_1gal-1024x683.webp 1024w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_1gal-768x512.webp 768w" sizes="auto, (max-width: 1536px) 100vw, 1536px" alt="" width="1536" height="1024"/><figcaption></figcaption></div></div></figure><figure style="position:relative" class="cc-gallery-card gallery-1" data-ccgalleryname="gallery-1"><div style="overflow:hidden;height:100%;width:100%;position:relative"><div class="cc-gallery-lightbox"><img loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" src="https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-scaled.webp" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-scaled.webp 2560w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-300x169.webp 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-1024x576.webp 1024w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-768x432.webp 768w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-1536x865.webp 1536w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_2gal-2048x1153.webp 2048w" sizes="auto, (max-width: 2560px) 100vw, 2560px" alt="" width="2560" height="1441"/><figcaption></figcaption></div></div></figure><figure style="position:relative" class="cc-gallery-card gallery-1" data-ccgalleryname="gallery-1"><div style="overflow:hidden;height:100%;width:100%;position:relative"><div class="cc-gallery-lightbox"><img loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" src="https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-scaled.webp" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-scaled.webp 2560w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-300x169.webp 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-1024x576.webp 1024w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-768x432.webp 768w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-1536x865.webp 1536w, https://www.vallenevado.com/wp-content/uploads/2026/08/scat_3gal-2048x1153.webp 2048w" sizes="auto, (max-width: 2560px) 100vw, 2560px" alt="" width="2560" height="1441"/><figcaption></figcaption></div></div></figure></div></div>
+</div>
+</section>
+
+
+
+<div id="sunset">
+<section class="cc-sct">
+<div class="cc-cntr">
+<h4>LA EXPERIENCIA</h4>
+
+
+
+<h2 class="heading-c1b0f10">UN ATARDECER A LA<br>ALTURA DE LOS ANDES</h2>
+
+
+
+<div style="height:42px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p>El recorrido comienza en la Plataforma Hotelera, desde donde los pasajeros ascenderán en Snowcat hasta la cima Ancla.<br><br>Al llegar, podrán disfrutar una selección gastronómica y bebidas mientras contemplan la puesta de sol sobre la cordillera.<br><br>Finalizada la actividad, el Snowcat realizará el traslado de regreso al sector de hoteles.</p>
+
+
+
+<div style="height:42px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<div id="tablist-c55324d" class="tablist-c176763" role="tablist" aria-orientation="horizontal" dir="ltr" data-cc-tabs="tickets-tab-contents2">
+<button id="tab-c470f4e" class="tab-cf4154e cc-tab-active" type="button" role="tab" tabindex="-1" aria-selected="false">
+<h2>CIMA ancla</h2>
+</button>
+
+
+
+<button id="tab-c3e94bc" class="tab-c756927 cc-tab-hidden" type="button" role="tab" tabindex="-1" aria-selected="false">
+<h2>CIMA ANCLA</h2>
+</button>
+</div>
+
+
+
+<div id="tickets-tab-contents2" class="tabcontents-c3a0791">
+<div id="tabcontent-cf19c41" class="cc-tab-content-active cc-tbc" role="tabpanel">
+<div class="div-c4b723d">
+<p class="paragraph-cb77068"><br>Asciende hasta la cima Ancla y disfruta el atardecer con vistas privilegiadas hacia el centro de ski y las montañas que rodean Valle Nevado.<br><br><strong>Salida:</strong> Desde Plataforma Hotelera.<br><strong>Horario estimado de salida:</strong> entre 17:30 y 18:00 hrs.<br><strong>Horario estimado de regreso:</strong> entre 19:00 y 19:30 hrs.<br><strong>Capacidad máxima:</strong> 10 pasajeros.<br><strong>Degustación gastronómica</strong><br><br><strong>Valor:</strong> <br>1 a 6 personas: CL$199.550 por persona.</p>
+
+
+
+<p>7 a 10 personas: CL$161.500 por persona.<br><br>Cat Sunset se debe contratar con 24 horas de anticipación. Las salidas son con un mínimo de 4 pasajeros. <br></p>
+</div>
+</div>
+
+
+
+<div id="tabcontent-c2eb108" class="cc-tab-content-hidden cc-tbc" role="tabpanel">
+<div class="div-cd01164">
+<p><br>Recorre la montaña hasta llegar a la cima de Ancla, un entorno privilegiado para disfrutar una experiencia gastronómica en altura y contemplar la puesta de sol sobre los Andes.<br><br><strong>Salida:</strong> Desde Plataforma Hotelera.<br><strong>Horario de salida:</strong> 17:30 horas.<br><strong>Regreso estimado: </strong>entre las 19:00 y las 19:30 horas.<br><strong>Capacidad máxima:</strong> 12 pasajeros, mínimo 4.<br><strong>Valor: </strong></p>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<div class="cc-cntr">
+<div style="height:42px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p>La disponibilidad de cada alternativa estará sujeta a las condiciones meteorológicas, el estado de las rutas y la evaluación operacional del equipo de montaña.<br><br>Experiencia exclusiva para peatones, sin equipo de ski o snowboard. El descenso se realiza únicamente en Snowcat.</p>
+
+
+
+<div>
+<div class="div-cb8e9b2">
+<div class="div-ce62ce5">
+<div class="div-c8150ba">
+<div class="div-c3dea11">
+<img loading="lazy" decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/traslado.png" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/traslado.png 500w, https://www.vallenevado.com/wp-content/uploads/2026/08/traslado-300x300.png 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/traslado-150x150.png 150w" sizes="auto, (max-width: 500px) 100vw, 500px" width="500" height="500" alt=""/>
+</div>
+</div>
+
+
+
+<h3 class="heading-c814df4"><strong><strong>Traslado de ida y<br>regreso en Snowcat</strong></strong></h3>
+</div>
+
+
+
+<div class="div-ccf9ad8">
+<div class="div-c2cf1ec">
+<div class="div-c4ad1e2">
+<img loading="lazy" decoding="async" class="image-c42c13c cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/charla.png" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/charla.png 500w, https://www.vallenevado.com/wp-content/uploads/2026/08/charla-300x300.png 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/charla-150x150.png 150w" sizes="auto, (max-width: 500px) 100vw, 500px" width="500" height="500" alt=""/>
+</div>
+</div>
+
+
+
+<h3 class="heading-cec1796"><strong>Acceso a la cima<br>seleccionada</strong></h3>
+</div>
+
+
+
+<div class="div-cf18085">
+<div class="div-cefbec7">
+<div class="div-c6c2c3a">
+<img loading="lazy" decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/almuerzo.png" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/almuerzo.png 500w, https://www.vallenevado.com/wp-content/uploads/2026/08/almuerzo-300x300.png 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/almuerzo-150x150.png 150w" sizes="auto, (max-width: 500px) 100vw, 500px" width="500" height="500" alt=""/>
+</div>
+</div>
+
+
+
+<h3 class="heading-c1a36e9"><strong>Selección gastronómica</strong></h3>
+</div>
+</div>
+
+
+
+<div class="div-c2bc916">
+<div class="div-c015914">
+<div class="div-c150738">
+<div class="div-c65dd86">
+<div class="div-c28cba5">
+<img loading="lazy" decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/hidratacion.png" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/hidratacion.png 500w, https://www.vallenevado.com/wp-content/uploads/2026/08/hidratacion-300x300.png 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/hidratacion-150x150.png 150w" sizes="auto, (max-width: 500px) 100vw, 500px" width="500" height="500" alt=""/>
+</div>
+</div>
+
+
+
+<h3 class="heading-c724fb6"><strong>Bebidas e hidratación</strong></h3>
+</div>
+
+
+
+<div class="div-cf33105">
+<div class="div-cd9ddc6">
+<div class="div-c1bfc71">
+<img loading="lazy" decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/acompanamiento.png" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/acompanamiento.png 500w, https://www.vallenevado.com/wp-content/uploads/2026/08/acompanamiento-300x300.png 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/acompanamiento-150x150.png 150w" sizes="auto, (max-width: 500px) 100vw, 500px" width="500" height="500" alt=""/>
+</div>
+</div>
+
+
+
+<h3 class="heading-ced54f7"><strong>Acompañamiento del<br>equipo de Valle Nevado.</strong></h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+<section class="cc-sct">
+<div class="cc-cntr">
+<img loading="lazy" decoding="async" class="cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-scaled.webp" srcset="https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-scaled.webp 2560w, https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-300x169.webp 300w, https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-1024x576.webp 1024w, https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-768x432.webp 768w, https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-1536x864.webp 1536w, https://www.vallenevado.com/wp-content/uploads/2026/08/IMG_1924-2048x1152.webp 2048w" sizes="auto, (max-width: 2560px) 100vw, 2560px" width="2560" height="1440" alt=""/>
+</div>
+
+
+
+<div class="cc-cntr">
+<div style="height:35px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<h2>CONSIDERACIONES IMPORTANTES</h2>
+
+
+
+<div style="height:25px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p>La actividad está sujeta a las condiciones meteorológicas, la visibilidad, el estado de las rutas y la disponibilidad operacional.<br><br>Por razones de seguridad, el destino podrá modificarse antes de la salida. Si las condiciones no permiten acceder a la alternativa seleccionada, el equipo de Valle Nevado informará las opciones disponibles.<br><br>Se recomienda asistir con ropa de abrigo, guantes, gorro y calzado adecuado para la nieve.<br><br></p>
+</div>
+</section>
+</div>
+
+
+
+<div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<div id="modal-mapa" class="cc-mdl modal-modal-c5d7eac cc-modal-fade-in" data-classid="true" data-preventpagescroll="true" data-closeoverlay="true" data-every="true"><a href="#" class="cc-mdl-close" aria-hidden="true"></a><div class="cc-mdl-container"><div class="modal-c5d7eac cc-modaler">
+<a>
+<a class="button-ce83345 cc-btn" data-modalclose="" data-modalid="modal-mapa" href=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 28"><path d="M20.281 20.656c0 0.391-0.156 0.781-0.438 1.062l-2.125 2.125c-0.281 0.281-0.672 0.438-1.062 0.438s-0.781-0.156-1.062-0.438l-4.594-4.594-4.594 4.594c-0.281 0.281-0.672 0.438-1.062 0.438s-0.781-0.156-1.062-0.438l-2.125-2.125c-0.281-0.281-0.438-0.672-0.438-1.062s0.156-0.781 0.438-1.062l4.594-4.594-4.594-4.594c-0.281-0.281-0.438-0.672-0.438-1.062s0.156-0.781 0.438-1.062l2.125-2.125c0.281-0.281 0.672-0.438 1.062-0.438s0.781 0.156 1.062 0.438l4.594 4.594 4.594-4.594c0.281-0.281 0.672-0.438 1.062-0.438s0.781 0.156 1.062 0.438l2.125 2.125c0.281 0.281 0.438 0.672 0.438 1.062s-0.156 0.781-0.438 1.062l-4.594 4.594 4.594 4.594c0.281 0.281 0.438 0.672 0.438 1.062z"></path></svg></a>
+
+
+
+<div>
+<img decoding="async" class="image-c91a67d cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/08/ZOOM_MAPA.jpg" srcset="" sizes="" width="" height="" alt="" data-interaction="{&quot;dbclick&quot;:[],&quot;scrollinview&quot;:[],&quot;urlHash&quot;:[],&quot;urlHashTar&quot;:[]}"/>
+</div>
+</a>
+</div></div></div>
+
+
+
+<section class="section-c20b330 cc-sct">
+<div class="container-c0c716e cc-cntr">
+<a class="button-c71e02b btn-fild cc-btn " href="/cdn-cgi/l/email-protection#afc7cac3c6dcc4c6efd9cec3c3cac1cad9cecbc081ccc0c294ccc6c8c3cadcc6cedcefd9cec3c3cac1cad9cecbc081ccc0c294cec2ceddcec1c8dac1c6ccefd9cec3c3cac1cad9cecbc081ccc0c2" rel="noopener" target="_blank" data-interaction="{&quot;click&quot;:[{&quot;action&quot;:&quot;&quot;,&quot;class&quot;:&quot;&quot;,&quot;targets&quot;:[],&quot;conditions&quot;:[]}],&quot;dbclick&quot;:[],&quot;scrollinview&quot;:[]}">RESERVA AQUÍ</a>
+
+
+
+<div>
+<p><strong>La reserva, contratación y pago del Cat Sunset, se debe realizar en la caja de la Escuela VN ubicada en Plataforma Hotelera.</strong></p>
+</div>
+</div>
+</section>
+</div>
+
+
+
+<footer class="main-footer cc-sct">
+<div class="cc-cntr">
+<div class="div-c55b347">
+<div class="columns-c3419b4">
+<div class="column-ca48a57 cc-clmn">
+<p class="paragraph-c7055e9">Recibe información y promociones de<br>Valle Nevado</p>
+
+
+
+<p class="paragraph-ce4c239">Descubre nuestra selección de experiencias únicas para vivir durante todo el año en Valle Nevado.</p>
+
+
+
+<div class="containnewsletter">
+                <div class='gf_browser_unknown gform_wrapper gform-theme gform-theme--foundation gform-theme--framework gform-theme--orbital' data-form-theme='orbital' data-form-index='0' id='gform_wrapper_11' ><style>#gform_wrapper_11[data-form-index="0"].gform-theme,[data-parent-form="11_0"]{--gf-color-primary: #011dea;--gf-color-primary-rgb: 1, 29, 234;--gf-color-primary-contrast: #fff;--gf-color-primary-contrast-rgb: 255, 255, 255;--gf-color-primary-darker: #0000B8;--gf-color-primary-lighter: #334FFF;--gf-color-secondary: #fff;--gf-color-secondary-rgb: 255, 255, 255;--gf-color-secondary-contrast: #112337;--gf-color-secondary-contrast-rgb: 17, 35, 55;--gf-color-secondary-darker: #F5F5F5;--gf-color-secondary-lighter: #FFFFFF;--gf-color-out-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-out-ctrl-light-rgb: 17, 35, 55;--gf-color-out-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-out-ctrl-light-lighter: #F5F5F5;--gf-color-out-ctrl-dark: #585e6a;--gf-color-out-ctrl-dark-rgb: 88, 94, 106;--gf-color-out-ctrl-dark-darker: #112337;--gf-color-out-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-color-in-ctrl: #fff;--gf-color-in-ctrl-rgb: 255, 255, 255;--gf-color-in-ctrl-contrast: #112337;--gf-color-in-ctrl-contrast-rgb: 17, 35, 55;--gf-color-in-ctrl-darker: #F5F5F5;--gf-color-in-ctrl-lighter: #FFFFFF;--gf-color-in-ctrl-primary: #011dea;--gf-color-in-ctrl-primary-rgb: 1, 29, 234;--gf-color-in-ctrl-primary-contrast: #fff;--gf-color-in-ctrl-primary-contrast-rgb: 255, 255, 255;--gf-color-in-ctrl-primary-darker: #0000B8;--gf-color-in-ctrl-primary-lighter: #334FFF;--gf-color-in-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-in-ctrl-light-rgb: 17, 35, 55;--gf-color-in-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-in-ctrl-light-lighter: #F5F5F5;--gf-color-in-ctrl-dark: #585e6a;--gf-color-in-ctrl-dark-rgb: 88, 94, 106;--gf-color-in-ctrl-dark-darker: #112337;--gf-color-in-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-radius: -2px;--gf-font-size-secondary: 14px;--gf-font-size-tertiary: 13px;--gf-icon-ctrl-number: url("data:image/svg+xml,%3Csvg width='8' height='14' viewBox='0 0 8 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 0C4.26522 5.96046e-08 4.51957 0.105357 4.70711 0.292893L7.70711 3.29289C8.09763 3.68342 8.09763 4.31658 7.70711 4.70711C7.31658 5.09763 6.68342 5.09763 6.29289 4.70711L4 2.41421L1.70711 4.70711C1.31658 5.09763 0.683417 5.09763 0.292893 4.70711C-0.0976311 4.31658 -0.097631 3.68342 0.292893 3.29289L3.29289 0.292893C3.48043 0.105357 3.73478 0 4 0ZM0.292893 9.29289C0.683417 8.90237 1.31658 8.90237 1.70711 9.29289L4 11.5858L6.29289 9.29289C6.68342 8.90237 7.31658 8.90237 7.70711 9.29289C8.09763 9.68342 8.09763 10.3166 7.70711 10.7071L4.70711 13.7071C4.31658 14.0976 3.68342 14.0976 3.29289 13.7071L0.292893 10.7071C-0.0976311 10.3166 -0.0976311 9.68342 0.292893 9.29289Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-select: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.292893 0.292893C0.683417 -0.097631 1.31658 -0.097631 1.70711 0.292893L5 3.58579L8.29289 0.292893C8.68342 -0.0976311 9.31658 -0.0976311 9.70711 0.292893C10.0976 0.683417 10.0976 1.31658 9.70711 1.70711L5.70711 5.70711C5.31658 6.09763 4.68342 6.09763 4.29289 5.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683418 0.292893 0.292893Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-search: url("data:image/svg+xml,%3Csvg width='640' height='640' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M256 128c-70.692 0-128 57.308-128 128 0 70.691 57.308 128 128 128 70.691 0 128-57.309 128-128 0-70.692-57.309-128-128-128zM64 256c0-106.039 85.961-192 192-192s192 85.961 192 192c0 41.466-13.146 79.863-35.498 111.248l154.125 154.125c12.496 12.496 12.496 32.758 0 45.254s-32.758 12.496-45.254 0L367.248 412.502C335.862 434.854 297.467 448 256 448c-106.039 0-192-85.962-192-192z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-label-space-y-secondary: var(--gf-label-space-y-md-secondary);--gf-ctrl-border-color: #686e77;--gf-ctrl-size: var(--gf-ctrl-size-md);--gf-ctrl-label-color-primary: #112337;--gf-ctrl-label-color-secondary: #112337;--gf-ctrl-choice-size: var(--gf-ctrl-choice-size-md);--gf-ctrl-checkbox-check-size: var(--gf-ctrl-checkbox-check-size-md);--gf-ctrl-radio-check-size: var(--gf-ctrl-radio-check-size-md);--gf-ctrl-btn-font-size: var(--gf-ctrl-btn-font-size-md);--gf-ctrl-btn-padding-x: var(--gf-ctrl-btn-padding-x-md);--gf-ctrl-btn-size: var(--gf-ctrl-btn-size-md);--gf-ctrl-btn-border-color-secondary: #686e77;--gf-ctrl-file-btn-bg-color-hover: #EBEBEB;--gf-field-img-choice-size: var(--gf-field-img-choice-size-md);--gf-field-img-choice-card-space: var(--gf-field-img-choice-card-space-md);--gf-field-img-choice-check-ind-size: var(--gf-field-img-choice-check-ind-size-md);--gf-field-img-choice-check-ind-icon-size: var(--gf-field-img-choice-check-ind-icon-size-md);--gf-field-pg-steps-number-color: rgba(17, 35, 55, 0.8);}</style><form method='post' enctype='multipart/form-data'  id='gform_11'  action='/es/sunset-snowcat/' data-formid='11' novalidate><div class='gf_invisible ginput_recaptchav3'  data-tabindex='0'><input id="input_e063e825db0f64eb236e394039b5b5ae" class="gfield_recaptcha_response" type="hidden" name="input_e063e825db0f64eb236e394039b5b5ae" value=""/></div>
+                        <div class='gform-body gform_body'><div id='gform_fields_11' class='gform_fields top_label form_sublabel_above description_below validation_below'><div id="field_11_2" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_above gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_2' id='input_11_2' type='hidden' class='gform_hidden'  aria-invalid="false" value='https://app-3QNIIGIVK8.marketingautomation.services/webforms/receivePostback/MzawMDE3sbAwAgA/' /></div></div><div id="field_11_3" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_above gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_3' id='input_11_3' type='hidden' class='gform_hidden'  aria-invalid="false" value='010cd804-683d-41b6-ba3b-e1cbfcbdabd1' /></div></div><div id="field_11_4" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_above gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_4' id='input_11_4' type='hidden' class='gform_hidden'  aria-invalid="false" value='Español' /></div></div><div id="field_11_5" class="gfield gfield--type-text gfield--input-type-text gfield--width-half field_sublabel_above gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_11_5'>Nombre</label><div class='ginput_container ginput_container_text'><input name='input_5' id='input_11_5' type='text' value='' class='large'    placeholder='Nombre'  aria-invalid="false"   /></div></div><div id="field_11_6" class="gfield gfield--type-text gfield--input-type-text gfield--width-half field_sublabel_above gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_11_6'>Apellido</label><div class='ginput_container ginput_container_text'><input name='input_6' id='input_11_6' type='text' value='' class='large'    placeholder='Apellido'  aria-invalid="false"   /></div></div><div id="field_11_1" class="gfield gfield--type-email gfield--input-type-email gfield--width-half gfield_contains_required field_sublabel_above gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_11_1'>Email<span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_1' id='input_11_1' type='email' value='' class='large'   placeholder='email@email.com' aria-required="true" aria-invalid="false"  />
+                        </div></div><div id="field_11_7" class="gfield gfield--type-select gfield--input-type-select gfield--width-half gfield_contains_required field_sublabel_above gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_11_7'>País<span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_select'><select name='input_7' id='input_11_7' class='large gfield_select'    aria-required="true" aria-invalid="false" ><option value='AF' >Afganistán</option><option value='AL' >Albania</option><option value='DE' >Alemania</option><option value='AD' >Andorra</option><option value='AO' >Angola</option><option value='AG' >Antigua y Barbuda</option><option value='SA' >Arabia Saudita</option><option value='DZ' >Argelia</option><option value='AR' >Argentina</option><option value='AM' >Armenia</option><option value='AU' >Australia</option><option value='AT' >Austria</option><option value='AZ' >Azerbaiyán</option><option value='BS' >Bahamas</option><option value='BD' >Bangladés</option><option value='BB' >Barbados</option><option value='BH' >Baréin</option><option value='BE' >Bélgica</option><option value='BZ' >Belice</option><option value='BJ' >Benín</option><option value='BY' >Bielorrusia</option><option value='MM' >Birmania</option><option value='BO' >Bolivia</option><option value='BA' >Bosnia y Herzegovina</option><option value='BW' >Botsuana</option><option value='BR' >Brasil</option><option value='BN' >Brunéi</option><option value='BG' >Bulgaria</option><option value='BF' >Burkina Faso</option><option value='BI' >Burundi</option><option value='BT' >Bután</option><option value='CV' >Cabo Verde</option><option value='KH' >Camboya</option><option value='CM' >Camerún</option><option value='CA' >Canadá</option><option value='QA' >Catar</option><option value='TD' >Chad</option><option value='CL' selected='selected'>Chile</option><option value='CN' >China</option><option value='CY' >Chipre</option><option value='VA' >Ciudad del Vaticano</option><option value='CO' >Colombia</option><option value='KM' >Comoras</option><option value='KP' >Corea del Norte</option><option value='KR' >Corea del Sur</option><option value='CI' >Costa de Marfil</option><option value='CR' >Costa Rica</option><option value='HR' >Croacia</option><option value='CU' >Cuba</option><option value='DK' >Dinamarca</option><option value='DM' >Dominica</option><option value='EC' >Ecuador</option><option value='EG' >Egipto</option><option value='SV' >El Salvador</option><option value='AE' >Emiratos Árabes Unidos</option><option value='ER' >Eritrea</option><option value='SK' >Eslovaquia</option><option value='SI' >Eslovenia</option><option value='ES' >España</option><option value='US' >Estados Unidos</option><option value='EE' >Estonia</option><option value='SZ' >Esuatini</option><option value='ET' >Etiopía</option><option value='PH' >Filipinas</option><option value='FI' >Finlandia</option><option value='FJ' >Fiyi</option><option value='FR' >Francia</option><option value='GA' >Gabón</option><option value='GM' >Gambia</option><option value='GE' >Georgia</option><option value='GH' >Ghana</option><option value='GD' >Granada</option><option value='GR' >Grecia</option><option value='GT' >Guatemala</option><option value='GN' >Guinea</option><option value='GW' >Guinea-Bisáu</option><option value='GQ' >Guinea Ecuatorial</option><option value='GY' >Guyana</option><option value='HT' >Haití</option><option value='HN' >Honduras</option><option value='HU' >Hungría</option><option value='IN' >India</option><option value='ID' >Indonesia</option><option value='IQ' >Irak</option><option value='IR' >Irán</option><option value='IE' >Irlanda</option><option value='IS' >Islandia</option><option value='MH' >Islas Marshall</option><option value='SB' >Islas Salomón</option><option value='IL' >Israel</option><option value='IT' >Italia</option><option value='JM' >Jamaica</option><option value='JP' >Japón</option><option value='JO' >Jordania</option><option value='KZ' >Kazajistán</option><option value='KE' >Kenia</option><option value='KG' >Kirguistán</option><option value='KI' >Kiribati</option><option value='KW' >Kuwait</option><option value='LA' >Laos</option><option value='LS' >Lesoto</option><option value='LV' >Letonia</option><option value='LB' >Líbano</option><option value='LR' >Liberia</option><option value='LY' >Libia</option><option value='LI' >Liechtenstein</option><option value='LT' >Lituania</option><option value='LU' >Luxemburgo</option><option value='MG' >Madagascar</option><option value='MY' >Malasia</option><option value='MW' >Malaui</option><option value='MV' >Maldivas</option><option value='ML' >Malí</option><option value='MT' >Malta</option><option value='MA' >Marruecos</option><option value='MU' >Mauricio</option><option value='MR' >Mauritania</option><option value='MX' >México</option><option value='FM' >Micronesia</option><option value='MD' >Moldavia</option><option value='MC' >Mónaco</option><option value='MN' >Mongolia</option><option value='ME' >Montenegro</option><option value='MZ' >Mozambique</option><option value='NA' >Namibia</option><option value='NR' >Nauru</option><option value='NP' >Nepal</option><option value='NI' >Nicaragua</option><option value='NE' >Níger</option><option value='NG' >Nigeria</option><option value='NO' >Noruega</option><option value='NZ' >Nueva Zelanda</option><option value='OM' >Omán</option><option value='NL' >Países Bajos</option><option value='PK' >Pakistán</option><option value='PW' >Palaos</option><option value='PA' >Panamá</option><option value='PG' >Papúa Nueva Guinea</option><option value='PY' >Paraguay</option><option value='PE' >Perú</option><option value='PL' >Polonia</option><option value='PT' >Portugal</option><option value='GB' >Reino Unido</option><option value='CF' >República Centroafricana</option><option value='CZ' >República Checa</option><option value='CG' >República del Congo</option><option value='CD' >República Democrática del Congo</option><option value='DO' >República Dominicana</option><option value='RW' >Ruanda</option><option value='RO' >Rumanía</option><option value='RU' >Rusia</option><option value='WS' >Samoa</option><option value='KN' >San Cristóbal y Nieves</option><option value='SM' >San Marino</option><option value='VC' >San Vicente y las Granadinas</option><option value='LC' >Santa Lucía</option><option value='ST' >Santo Tomé y Príncipe</option><option value='SN' >Senegal</option><option value='RS' >Serbia</option><option value='SC' >Seychelles</option><option value='SL' >Sierra Leona</option><option value='SG' >Singapur</option><option value='SY' >Siria</option><option value='SO' >Somalia</option><option value='LK' >Sri Lanka</option><option value='SZ' >Suazilandia</option><option value='ZA' >Sudáfrica</option><option value='SD' >Sudán</option><option value='SS' >Sudán del Sur</option><option value='SE' >Suecia</option><option value='CH' >Suiza</option><option value='SR' >Surinam</option><option value='TH' >Tailandia</option><option value='TZ' >Tanzania</option><option value='TJ' >Tayikistán</option><option value='TL' >Timor Oriental</option><option value='TG' >Togo</option><option value='TO' >Tonga</option><option value='TT' >Trinidad y Tobago</option><option value='TN' >Túnez</option><option value='TM' >Turkmenistán</option><option value='TR' >Turquía</option><option value='TV' >Tuvalu</option><option value='UA' >Ucrania</option><option value='UG' >Uganda</option><option value='UY' >Uruguay</option><option value='UZ' >Uzbekistán</option><option value='VU' >Vanuatu</option><option value='VE' >Venezuela</option><option value='VN' >Vietnam</option><option value='YE' >Yemen</option><option value='DJ' >Yibuti</option><option value='ZM' >Zambia</option><option value='ZW' >Zimbabue</option></select></div></div><fieldset id="field_11_8" class="gfield gfield--type-checkbox gfield--type-choice gfield--input-type-checkbox gfield--width-full classpolitics gfield_contains_required field_sublabel_above gfield--has-description field_description_above field_validation_below gfield_visibility_visible"  ><legend class='gfield_label gform-field-label gfield_label_before_complex' >POLÍTICA DE PRIVACIDAD<span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></legend><div class='gfield_description' id='gfield_description_11_8'>Sus datos personales serán utilizados por Valle Nevado para enviarle información, promociones y novedades relacionadas con sus servicios. Estos no serán compartidos con terceros con fines comerciales sin su autorización previa. Asimismo, podrá solicitar en cualquier momento la modificación, actualización o eliminación de sus datos personales.</div><div class='ginput_container ginput_container_checkbox'><div class='gfield_checkbox ' id='input_11_8'><div class='gchoice gchoice_11_8_1'>
+								<input class='gfield-choice-input' name='input_8.1' type='checkbox'  value='He leído y acepto la política de privacidad de datos personales.&lt;a href=&quot;/es/legal/&quot; target=&quot;blank&quot;&gt;Ver política completa&lt;/a&gt;'  id='choice_11_8_1'   aria-describedby="gfield_description_11_8"/>
+								<label for='choice_11_8_1' id='label_11_8_1' class='gform-field-label gform-field-label--type-inline'>He leído y acepto la política de privacidad de datos personales.<a href="/es/legal/" target="blank">Ver política completa</a></label>
+							</div></div></div></fieldset></div></div>
+        <div class='gform-footer gform_footer top_label'> <input type='submit' id='gform_submit_button_11' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' value='Suscribirse'  /> 
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_11' value='postback' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_11' id='gform_theme_11' value='orbital' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_11' id='gform_style_settings_11' value='{&quot;inputBorderRadius&quot;:&quot;-2&quot;,&quot;inputPrimaryColor&quot;:&quot;#011dea&quot;,&quot;buttonPrimaryBackgroundColor&quot;:&quot;#011dea&quot;}' />
+            <input type='hidden' class='gform_hidden' name='is_submit_11' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='11' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='nwAtvD49l1kf1QyrQx7tBqg03gPpfdown9ZjoK+rpIWlroWr9IsH5obE1efj8lqjqXx2zwJmAy01WELF3+VSA7Gb0IYsoRLQo9KAakaZTkbcOEk=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_11' value='WyJ7XCI3XCI6W1wiMDZmOTBhZWMxYmFjNjNkODgwMzIyMjg3MmZjNDZlOThcIixcImRiZjFmZTA4YzZiNDhiZjI0OGI4MWY2OThiMDJmNjA4XCIsXCIyZmI4Y2VkMGRkOWZiYWE5ZWQxZGU4ZDgxZGJiMDZhZFwiLFwiOGI4N2MzYjZkNTJhNjM3MTI4MjRlYzFlMGY0N2U2MThcIixcIjJiM2M5MWNjMzM2MWU3ZGFjNDNmMGEyYWUxMjk4M2QyXCIsXCJmNTdhYTYzZjFmNTU0YTgzZWYxZWMwMGRlOWQ4MzE3Y1wiLFwiZWQ0NGU0OWYxNWRmOGU2NGM3OWVmMzZkMDg0OTQ1MjdcIixcImUzNGZiZTJlODg3YWQ4ZmRhODMyODNlNWI5OTU1MDdiXCIsXCI1Y2I1YzNlNjNhNGVhNWQzNDRiNzgxMThkOGYyZmJjY1wiLFwiNGZiMjljNGNjMTU3NDZkNWY0ZDJjZTk3YWZlMDM5NTRcIixcIjhjODI2OTFlYTcyMWViYmIwODE2OWU4OGQ4NDAzY2I0XCIsXCJmMDAwZTMyZjE1MjY0ZTY4YWNiYTUzMjdlYmFmOGY5MlwiLFwiNjI2MTQzNDE1NzAzZjUxMzlkNzhjNjcwMTc4ODkxZjVcIixcImRmZTRlYmM4YmU4OWYzMmYxNTg5M2QzN2VhNTEzYzdiXCIsXCI2YmE4YTlhMWRhMmZkZTQzYmMzZTljNDMwZDdjZjYxOVwiLFwiMzcxZDJmMmMxZGQ5ZjQ3NWUyY2IxNmU4OWJkZDExZTdcIixcIjkzZDM2Y2E4OWY0YjQ3OTZmNWRiNjNjMDRkNDM2NjQyXCIsXCJkYTYzNDMwMGQ3MWY3Y2EzNDRhMTEwZGQ1MTljZTk4N1wiLFwiMTczN2Q2NDI4ZWRkYTI1NmFlZjkxMGEzZTc5YzI0NjNcIixcIjg0ODM2NjcwNTg1M2NhY2Q3ODAwMzdlNmIwZWI2OWVmXCIsXCI3MmRiN2FmMjYxN2VhYjJmM2MyNDI0NzkyZmEwNGUwZlwiLFwiZDE4NjMwOWI3MmUwNmQ4MWFlOGY4MDg4NzFkMjEwMGRcIixcImNhNjYwZjliNmU1ZTI2MmIwMWU4OTg5MWUxNDJmODNkXCIsXCJmN2ExNzFhYWQwOGQ4MGY1OGYyZDZhZTUzMGQwOWFlZVwiLFwiMmZkNjQzMDQ0ZDgzZGY4NzBjMTBhN2QwMDdhOTFkMTBcIixcIjZjNGVjNDc2MTI5NDU1Zjg4MTUzOTUyZmY2OWZkNmNjXCIsXCI5NDQ5N2QyOTg2YTJmMzhlY2RmMTAxZDZkMzg3MWU1M1wiLFwiM2JhY2QwYmQ1MDJjZGJjZjM1MTE1MzAzZDcxYmRiYTZcIixcImI5YjYxZTE3NzY2ZDRhODVkZTE0YTFjMzE1ZmQ4MTNjXCIsXCI0NjAyNzQ4MzU0ZmUwZDA2ZjA3NmM5NWJlYTc5NTk1ZVwiLFwiMzI2MjdhOTdkNGRlZDExOGExYjhhNGY4NGY3YTJmOGFcIixcIjk1NWEzMWM3YzcwZDViMGZiZWNlZmViMDY5ZjhkZGE5XCIsXCJiMzdhODM1OTBlOGYwYjZlODczMDFmZDExNTM5ZTA1N1wiLFwiYzk5ZWE3NGZkYmNjYmMzOGJmMjkwMDJmOGU4NWI3OTNcIixcIjI1NjYyZmM4Zjc5YmI4YmQ1ZjRjMWM2NmFiYmUyMDI0XCIsXCI1NGMxMGMxZmM3ZGI1MDk1ODEwMGRhMzZhMTBhM2MzOFwiLFwiMDU3NmY3YTgyNjFkZTQwYjhkMzA3MWEyMmE1OTQ1MTRcIixcImY1MDVhMWYyMDRjZDQyZmJkNWFjMDVjMzUyZmI4YmM3XCIsXCI0NDJiNDVhMTE5NWI1YmRiZDkyNGUwNmQ4OWY5MWI0YVwiLFwiYjBjZWMwNGYxODMwODhhOTllZGMxZmVlMDAwODA3NThcIixcIjUxZjdkYTRiNmVkNzg5NDBkYzY4ZGQ5ODkzNzVjYjBkXCIsXCI5YjdiZGU5Mzk4NGU3Y2NlNDQzMzAzZTBmYjFmYjcxNlwiLFwiYTljNWI4MDllYjM3M2Q3YzY3NjNhMjJkNjA0N2MyZGJcIixcIjVjMWY2NDg3Y2JkYWE1NmQ5ZjllNTY3ODFhZjlmNzk1XCIsXCI5OGZiNmVhMGFlNTZhMzUwNTA2ZTk4NzU0MzY0NDAwOFwiLFwiOWJlZmE3NWExNGViZjgzMDIyMmU1NjVhOTEyN2I5YjJcIixcIjdmMzNiNDc1ZGVhN2E4ZTg3NDhlM2EwZTI1ZDQyYTc3XCIsXCJmOTZiOWUxY2Y1MGI4N2JjYTIwNTE1ZGM3ZmFkOWVhOFwiLFwiZTYzNWJjOWRiN2MzZjgzMjZlOTk4MGM2NTM1NTk4Y2VcIixcImMwNzBiZWUzNjMyZTQzYTFhYWZhMzY1MjRjODhjYTZlXCIsXCIyMzRhMTYzOTVhYzhkZWE1ZDBjZjNjYzBiYTYyYTBjN1wiLFwiMDI3ZjJkZTFjMTRjNTVhN2NiYTBhNjhjN2ZiMGE3MjVcIixcImI2MzVhNmY2M2NlMDFjNWMzMmUwMGE2NzU4ZjE5NGRjXCIsXCIwOTU0NDRkYmNjMmI3Yzc3NmIzN2E4MWUyZjhjZjBjOVwiLFwiY2E3MDUxMGU3OTA5ZDBmNTc1NzU5NDQ3ZjE1YjYwZDRcIixcImE0NGZiZjhkNTQ0NzBhN2RhYmVlMzYwYTc4MzA2YWEyXCIsXCI4ZjVkNTlmOGQzNGM2YTk1ODZiYTY2ODExMjAxZWExM1wiLFwiYTk4NjEwN2JkMzkxMzYwZDkwZWY5NzZhYjA4OTk2MGFcIixcImYxNjQ2NzM2OGViMjc4ZWNhNGQ1MjE2YmI3NzdkMTgzXCIsXCJkMTA2ODgyMTBlNGFlZGI4N2NjOTA0YWU2NzFkOTljYVwiLFwiNzA3MzUxZDRhMjQwNmNiMzFiMjY3YTdiYTcwMGIzODRcIixcIjM2YTg2YjI3M2QyYjFiMjE0YTJjYzhmOTEwZmE0MGZkXCIsXCJmYTU0NzYyMWI2MDAyNWI5OGRlNTg5NmUyZGMyYTAzOFwiLFwiMTY4ZDI2Mjg3MDRiYzAzYzdlMWI4ZTAwZjFkZDE5MmFcIixcIjRkMDE4Njg4NTNhMjZlNGE4NTM2MGFlYWJkYmFkZDUxXCIsXCJkZWViMjczNTM0ZTg2OWU1NTM5YjIyN2RlZDY0ZDE2OVwiLFwiNDM3YzI2OTQ1MGQyYWFjZmZmZjk3ODE2Yzk1N2Y0MTBcIixcImRmNzVjYzdkMzk1OTQzNzQyZTQ1ZDM1MWYyNjZhMzM2XCIsXCI0ZWYzNmJiOGFiZjJmNDVmZjVhM2FmNjNkOGI3ZjhjN1wiLFwiNzFkMTE1OWI4NGE4N2Y0NDYwYjRjYjExODUwNWY4MTJcIixcImM0ZmQzZTU3MDJiNjI4NzhmYTBkNDFiMjk5YjMwNTFiXCIsXCIzMDRiZGI1ODVhZWM3ZGRjMGM5MjZjYTAwMjdlODA5ZFwiLFwiYWM4NzQ5YTIzZWM0Nzk4ZGNhZjdhZjBlYTQ2OWY0OGJcIixcImEyZGRlYzU5YTM1YWE2MjJiZDI1MzY2MTYzNGQ4MTE0XCIsXCIyZTc1MjAwNjEzNmEyMjI2ZjA2YTUyODRhY2QyNmRiNlwiLFwiYTA1NTE4MWM2YTE0ZGM2Mzc3MTE2ZmIyMWJjYzg4ODlcIixcImU5MWU1M2M0NGU5YzllNGIzNzkxZjM2ZDhlNzFkZjlkXCIsXCI3Mzk5OTlhZGE2ZWVkMDkzYWZiNTM2MTJiNGQxN2FlNlwiLFwiNWNjZWFjYTYxNjZkNTU5M2M1YzNjYTdlZjVjYWI2MGZcIixcImI5ZTkxMGNhNmNmNzkxMzg4OTJjMjljNzE2ZWY1Yzc0XCIsXCJmMDNkZjAxMDM4OGVmZGRlOWNlYjNkNzE1Zjk3ZjBmNlwiLFwiMmY5ZjExM2MxOThmN2MyNmMzZTY4MDRhMDFmYmZmM2FcIixcImU3MDEwZTI1ODM4ZTZmYzA3Y2NlN2ZkMTgxZGU1ZTVlXCIsXCJmMzNmZGJlNjlmODg4YWE2ZmQ4MjU2MDUxYjk2YTNhNVwiLFwiN2RlNDIyOTRjMGNiZjhmNjdlZjc1MTEzY2E4NzU2NGJcIixcImNhNGU2ZjEzNzViNTFhYmM5YmEwNjE5ZjAyNTdhMmVmXCIsXCI5NWM3OTdjMmIwOGI1OTMxZGI4YzVkOWQ2MDk4OTk5NFwiLFwiODQ5YTRmZWY0MmNjMmUwNzc4NWU5MWY3MGJmZTc2NGJcIixcImI2MDQxNjYwYThlZjA1ZjMwMjc1YzgyZDliODA2YTlmXCIsXCI0N2I5OGU3NTA0MWI0MzgyYjNmY2JhZDg2MGUzOWRkNFwiLFwiMDk2ZGI3YmYyMmIyZmU2ZTk0OGY0N2Q1ODFjNWI4Y2FcIixcIjUzODVmYjc2NDFiOTU3YTkxNjljM2I2Zjg5YzYyOGE2XCIsXCIzN2UwZDg3MWMxODNlNTEzODlkYjhjMDk0YWVjZDNmOFwiLFwiNGUyMDBmYWZlZDI4OTgxOTc5NzlmY2RjZDY2M2E5YzlcIixcIjI2ZTE0ZTI1MGZiODM5NmY0Njc5OWFmNTMwM2Q3Yjk5XCIsXCJlNWRiZDdkMzBjZjBjMGI1OGU1ZmYwZjVhNTYzMDI5Y1wiLFwiZjQyZDI1NjY0ZmI5Y2VjMGNmOWRhNGEzZTJjOTQ0MjNcIixcImFlZWU1N2NiM2U5M2VmM2VhOGE0ZDBmZTcyYjAxNTNlXCIsXCJjNDBhODQ4OTBiNjQzMzgxM2E4YWU1NjFiN2M4ZmQyNVwiLFwiNzAwZTg3N2NkMThmNjI4YjMyMjI2NzgxM2ViNzc4ZmRcIixcImVkZGM4MGRmOTk0MDk3Y2I1ZjBkOTQ0NzNkMjA5NTRiXCIsXCJlNjcwNGFkMDcxOTFkYTU5ZTdlOTg1OTU0ODU4OWNkMlwiLFwiODAzYzQ3OWIxM2ZmNzljZDBlZWI3NzI5NzY1OTkzYjlcIixcImU5N2MwZmZhNDZlY2JjMDNkN2JiMmJlZDJiODBlZmM4XCIsXCI5MmE1ZTJjOTE3OGRlZTYyZjRkZjFjMzdmOWYyOWM1OFwiLFwiZGJmMTI2NmFiMDVjMWQzOGFkYTJlZWZjZGNhY2MxZjdcIixcIjY4MTFmODY1ZDkxYTFkZTJmMGRiMTFiMTQ4OGQ2YzI3XCIsXCIwYmNkZjM5OTZkNjFhMmM2YWFiYzZhMDczZGY1ODQ3N1wiLFwiZDM2M2UzMjkwNzlkMzAxMjBhM2EzODJhY2I4Njg4NWFcIixcImM5YjdlODMwOTBiZjUyYTM5OWUzMmYzOGMxMDhlMjA3XCIsXCJlM2ZlM2FmYzk4MDZiZmQzNDM5OTk1MmE0ZDJjYTEyMlwiLFwiMTAzN2U0YzUzYTNhMzg3MDQ5Y2I4YzczNGQ0NzE4NjFcIixcIjM2ZjEyMjRmNjU1Y2RlNDA0NGI0YmU5OWU3NDg5NGRkXCIsXCJjMTdmMGRhYWUzZjgzN2FiNGM2YWE1ZjI5MGNiNzY0YlwiLFwiNDAzOTNiOGNkZDYyZDQ2MzFhYTAwNTEzMDBjYmEyOTVcIixcIjdhYWJjYWRkNzE0MWIyMWViNzA5ZmE0NzYwZjJiYmJmXCIsXCI1YWYzMDIyNTY3MDRiOTQ1NWVmNTUzOWQzZmRmNzM1MVwiLFwiMDQwZWZiYWM2YTMwYWViYzQ3ZWFkNDdjMDU4ZWJmMjJcIixcImIxNTBiNTc2NDFhZjBkNzZmM2Q3Njk4NWMwZWNlMGM5XCIsXCJlNTI0Y2RhYzc4YmIwZGYzZGRiMDQzMzBmOTZmNWNjYlwiLFwiZDQ5ZTQ5NWEzMGVlNjU2NTIzM2ZlMDRlNDc0NGVlYjZcIixcImYxMDI5OTIzZTBkODY3ZTVkYTMyMWRjNDc4MzM2ZDU3XCIsXCI1ZDMyMTIzYjI2N2QzNWI0Y2EyNjIwMzcwNjdiYmMzZVwiLFwiMTk2YzFkNzhmYjFjM2I2YmQ4ZDQ5NTI3YWZiZjU0OGRcIixcIjJjODA4MmRhZDcyYjUxMTI1Y2I3ODNmOGI0NDFmOTdkXCIsXCIwNzFmNmE4NDI2OTBjODIwYzFjM2I0ZjIxNzJmMDZjNlwiLFwiYTI2MjJjMzZhNWE2NzVlNmVmNWIyYjMwMWY1OTgyYjlcIixcImU2M2RjNjE4ZWMxMWQ0YTFiNmRlNjdiNWU4Yzg1Nzg4XCIsXCIzOWM0NzU0MTVmZDk1ZGZjMjgxZTI2NGNjYjU1ZGUwM1wiLFwiMzdkZjRiYTVkMjRiZDZhZDMyYjI3MTYwZDE1ZmE1ZDFcIixcImQxN2Y4Y2FkZDdlMTc3MTM0YmFlMDQyNDJkNDIyODNlXCIsXCI1NjQ3Mjk1ODBkNzUzYTZkOTYxZDI1Y2QzZDVlNTEwZVwiLFwiNzFhZTlmNDk2ODUyMGIzOTU4ZjM4OTMyNjQ1YjRkODdcIixcIjcxMThmMWNmYjJlMzNmMmUzOGU3YTBlMGVmMjkxNmJjXCIsXCI4YThiMjQ3YzJiOThiNjFhYmQ3NzYwNjVlMTg2YjdhNVwiLFwiMDMzOGI1OTA3OGVhYWIwY2I4OWEwYzUyZjRiOGRiZTBcIixcImIyZDJkMGU3M2RhOTVmOTFiYjMxYmE5OWViYWVjMTI5XCIsXCI4YWI4YzVlMmEwZjU0MWIxYTc0OWE2ODI3ZTYwMzU1YlwiLFwiMTZiZGYxMThiNzNjNWFkYWMwZDU5OWJkYzQyOTg1YjJcIixcIjA1ZDI5NThhYTk2MjljOGJiM2I5NDkyNWM4YjI5MjIwXCIsXCJmY2E4OTFkMTNjMWMzMjIxNTAyZWYxYjk0NGZhOTZkOFwiLFwiZTZiZmMzZGU4NDgwYWQzZmZmYjFjZDVkZTIzYTRjZWJcIixcIjE2ZGU5MzViOGIwNzcxMzkzYjkyY2UwYjhkOWIwZDJhXCIsXCIzMThlM2Y4M2E0MGFhYmIxNzA5MzdhMGY2NzQ1OTA1MVwiLFwiMGQ3Y2JhZGY1MzJjZWI2N2U1YWMwYTNhM2EyMGViNWNcIixcImFkN2M4ZmY3NDdmNzRlZDNmMjRhOGUyYWQ0M2VmOWJkXCIsXCJlZGI5YjBjNjEzZDBjYWE1NjI4YmFkMDM4YTkxZmEyNFwiLFwiMTdkNWQxYzczZDU4NTQxZmU1OWMyNzk5MTY1MWU4NDVcIixcIjY1ZDkwZTU1NDZjNTY1ZTQzYzU0MjhiOWY1ZjIwY2YwXCIsXCJkODg3NjMzNjQzZDZmYjI1N2I1MDVlM2NkYjdjY2Q0ZFwiLFwiOWY5YzdjMWRjZWJhNTc5YTM3NDdjZDI1OTg4ODQ2M2JcIixcIjRmODUxNmFjY2JkNjdiYzA1OTcyZmU3ZmQ1ZGY4YjhlXCIsXCJmNDkxNGI4ODAwMjhiNGYzYzAwNWU4ZWI1MjFlOGZmM1wiLFwiYjgxYWMyNmJjNTM0ZmEzZmY0OTEwMTQ4MGRmMDAyYWRcIixcImVjMzYwY2Y1YmE4Y2FiNDUyZGU5YjAwZWZiNzkzN2UyXCIsXCJkNWE1Yjc1OWFhNmQ0NjMxNGM3NDU2YjQzOWVlYjUxYVwiLFwiNjBkYzZhNGZkNWI1NGI0NTNhYzU4MjVlZDgxNjQ0NWFcIixcImRjZWRkZTQzMDdkOGY5NGVhNmZiZjRhM2ZmYzU0ODM4XCIsXCJkZmZlYWQ4NjdkNzM4MTRhZGIyZGJiN2U1MDU1NjcxM1wiLFwiMzBmMjM4ZTY3OTdmN2EwNGUxMTYyNjQzYjBkN2MyMzdcIixcIjZiN2JmZTNmZjgxYTIxNThkNDBmNjgwN2RlYTYzOGNkXCIsXCJmMTk5NWI2OWQ5MGFiY2FmZDE3MjY2ZjdmYTI3YWVkMVwiLFwiMTc1ZjI5NWE2YjkzYjJlYjMwYjBlYzExOWFkZWI5Y2RcIixcIjQ5MTJkMDcyMGM4YTQ0MGRiYjFiNzFkY2VmYjI3YTFiXCIsXCI4ZjdiYWVmMWUwZDFkZTlkNDBmOGJhMTk2MTdlNDI1ZlwiLFwiMzZhODZiMjczZDJiMWIyMTRhMmNjOGY5MTBmYTQwZmRcIixcIjE2MzA0ZGRiNmFlZTQwNmQyNTI1MjE5YTc0MjZkNDM2XCIsXCI1OTlkOGY4ODdlZWU0NTU0YWI1NDUyZTY5Y2NkYmZiNlwiLFwiNTAzNGMzMzMwYzcxY2MxOGZlYTY3Y2ZjZGQ2NjkzODRcIixcImFhOTk0NWU2ZmMwM2YyYzI0M2ZhMjE3YjZhMzgyN2Q5XCIsXCI5MmRmNWMxMjgzY2UyZWJlZjkyM2NjODIyZTJmMmYxYVwiLFwiNWFjZDMzODQzODU2MmY1ZGNjZmY3N2JjYWE4N2JmZGRcIixcIjAwNTdlOWUzYWRlYjg2MDJjNmZiOTEyOTJiNThjZDNhXCIsXCI4ZjY0OWNmNDA5MjljZDI1NTkwMjdhYzJiOGQzZDYxMlwiLFwiODdlODBkYTM1ZGM5NGNkZjNiNGY1NzRlNWQ2OGJhYTZcIixcIjAyMzQwYzFmMjUyOTgxMjhmOTY2ZGVmMDE0NGRjNzYxXCIsXCJlNjQyYmI1ODM4ZWViYWY3NGQzMDM5YTU4MGMxNGQzY1wiLFwiNjNlMDI4ZmMwNzdjNzZlYzM2NmI1YjU1YmM5N2Q3ZDdcIixcIjQ0MmQ1Zjk2ODNlMzY1MDhlODEzODRhOGY5Mzk3ZWMyXCIsXCJhMWMwODBmZjcwY2VhODZjNTQ2YTg0Mzk1NmE5MGYxN1wiLFwiNDIyNTI0ZTdmNTlkZTY0ODZhMDViMWU1ZjQxZjBhZDVcIixcIjRmY2NiM2MwZWM3NzljNTIzNjQzNjYyZDgzOTUwODAwXCIsXCI5YWY2NDg2OTVhNzE0MDgxNDU1OGFkMDZiY2NhY2ZhYVwiLFwiZTM2NWE1ZmY3YzEwOTg3MmExM2UyYmEzOTU0NzY5MTNcIixcIjEyNjNkNGYwMDRkODU3ZjRlNzBjZmFkZGU5NTRjYzdlXCIsXCJhZGQ4ODI4MWM2NmFkNjUyOTMyM2IwNzg3OTAwYzJjYVwiLFwiMjJlYjAwZDM2OTdlZGRjNDhjMThmOTUxMjRhNjZhYWFcIixcIjdiZTJlN2QyYjRiNDVjOWZhZDM3ZTRlZTE3NDQ1NzUzXCIsXCJmMzRhMjllMGFmOWQ4N2U2NDM0ZDkzMmJiMjdjN2MxNFwiLFwiZjhlNjg4ZWU4MjAwYzZlYmExNzRjZTljMjFlYmVkZTFcIixcIjk4NDBhNzJiNjRkMTMyMjMwNWNhODNjNjZlMzU4MjY4XCIsXCJkNjJlMThjZGFlMDEyMmIyNTlmZGE1ZjI4MzY0NWJjNlwiLFwiMGE2MGNkOTE1NjE1YTRkYzIxOTQ4NDg0MGU2NjE5MTNcIixcImUzNjI2ZjA0ZmYxN2Q2ODlhMTU2YWYyYTUzNWY4MGM5XCJdLFwiOC4xXCI6XCI1YzUxODMxZjBkYTE1NjI2ZWM0ODFkOGNkNTg5MmVmYVwifSIsIjFhNTdkODk1MjJjMzBlZWNlMTg0YjBmMzJiNGQ5NjNhIl0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_11' id='gform_target_page_number_11' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_11' id='gform_source_page_number_11' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+gform.initializeOnLoaded( function() {gformInitSpinner( 11, 'https://www.vallenevado.com/wp-content/plugins/gravityforms/images/spinner.svg', false );jQuery('#gform_ajax_frame_11').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_11');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_11').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_11').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_11').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_11').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */  }, 50 );if(window['gformInitDatepicker']) {gformInitDatepicker();}if(window['gformInitPriceFields']) {gformInitPriceFields();}var current_page = jQuery('#gform_source_page_number_11').val();gformInitSpinner( 11, 'https://www.vallenevado.com/wp-content/plugins/gravityforms/images/spinner.svg', false );jQuery(document).trigger('gform_page_loaded', [11, current_page]);window['gf_submitting_11'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_11').replaceWith(confirmation_content);jQuery(document).trigger('gform_confirmation_loaded', [11]);window['gf_submitting_11'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_11').text());}else{jQuery('#gform_11').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "11", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_11" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_11";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_11" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 11, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+
+
+
+<div class="div-c9eb9a6">
+<p>Al suscribirte a nuestro newsletter declaras conocer y aceptar nuestra política de privacidad de datos personales. <a href data-modal data-modalid="modal-privacy">Puedes verla aquí.</p>
+</div>
+
+
+
+<div id="modal-privacy" class="cc-mdl modal-modal-c78768e cc-modal-fade-in" data-classid="true" data-preventpagescroll="true" data-closeoverlay="true" data-every="true"><a href="#" class="cc-mdl-close" aria-hidden="true"></a><div class="cc-mdl-container"><div class="modal-c78768e cc-modaler">
+<h2 class="heading-c203fe2">Política de Privacidad de Datos Personales:</h2>
+
+
+
+<p class="paragraph-ce45573">La presente política regula el tratamiento de datos personales realizado por VALLE NEVADO SpA (en adelante, el &#8216;Responsable&#8217;), en cumplimiento de la Ley N° 19.628 sobre Protección de la Vida Privada y, con motivo de la suscripción voluntaria de personas que desean recibir información, noticias y promociones relacionadas con los servicios del centro de ski.</p>
+
+
+
+<p class="paragraph-c41d6d8"><br><strong>1. Datos Personales Tratados</strong></p>
+
+
+
+<p class="paragraph-c47792b">El Responsable podrá recopilar y tratar los siguientes datos personales:<br>· Nombre y apellido<br>· Correo electrónico<br>· Número de teléfono (opcional)<br>· Preferencias o intereses relacionados con actividades de montaña o nieve (cuando corresponda)<br></p>
+
+
+
+<p class="paragraph-c576b26"><strong>2 Finalidad del Tratamiento.</strong></p>
+
+
+
+<p class="paragraph-c7ae9f4">Los datos personales serán tratados exclusivamente para las siguientes finalidades:<br>· Envío de información comercial, promociones, descuentos y beneficios asociados a los servicios del centro de ski<br>· Comunicación de eventos, apertura de temporada, condiciones climáticas y novedades<br>· Elaboración de perfiles básicos para personalizar las comunicaciones (sin efectos jurídicos)<br>Los datos no serán utilizados para finalidades distintas sin una nueva autorización del titular.<br></p>
+
+
+
+<p class="paragraph-cb88ac9"><strong>3 Principios del Tratamiento</strong></p>
+
+
+
+<p class="paragraph-cdd6ab1">• <strong>Licitud, Lealtad y Transparencia</strong>: Los datos personales se tratarán solo cuando exista una base legal para ello, informando siempre al titular sobre los fines específicos.<br>• <strong>Finalidad y Proporcionalidad</strong>: Solo se solicitarán los datos estrictamente necesarios para identificar al cliente.<br>• <strong>Limitación de Conservación</strong>: Los datos serán mantenidos solo durante el tiempo necesario para cumplir con los fines del tratamiento o las obligaciones legales de almacenamiento tributario.<br>• <strong>Seguridad y Confidencialidad</strong>: Se garantizan estándares adecuados de seguridad, incluyendo cifrado SSL, para proteger los datos contra acceso no autorizado.<br></p>
+
+
+
+<p class="paragraph-cb54614"><strong>4 Derechos del Titular</strong></p>
+
+
+
+<p class="paragraph-c9ab259">De acuerdo a la normativa vigente, usted puede ejercer en cualquier momento los siguientes derechos ante el Responsable:<br>• <strong>Acceso</strong>:Conocer qué datos suyos están siendo tratados.<br>• <strong>Rectificación</strong>:Solicitar la corrección de datos inexactos o incompletos.<br>• <strong>Supresión (Cancelación)</strong>:Solicitar la eliminación de sus datos cuando ya no sean necesarios.<br>• <strong>Oposición</strong>:Oponerse al tratamiento para fines específicos, como marketing.<br>• <strong>Portabilidad</strong>:Solicitar una copia de sus datos en formato electrónico estructurado.<br>• <strong>Bloqueo</strong>:Solicitar la suspensión temporal del tratamiento de sus datos.<br></p>
+
+
+
+<p class="paragraph-cddacd7"><strong>5 Contacto</strong></p>
+
+
+
+<p class="paragraph-c43e143">Para ejercer sus derechos, puede contactarse al correo: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="552634361523343939303b302334313a7b363a38">[email&#160;protected]</a></p>
+</div></div></div>
+</div>
+</div>
+
+
+
+<div class="cc-clmn"></div>
+</div>
+</div>
+
+
+
+<section class="footer-spanish cc-sct">
+<div class="cc-cntr">
+<div class="div-c5f022b">
+<h2 class="heading-cbe0898">Auspiciadores 2026 </h2>
+
+
+
+<div class="logos">
+<img loading="lazy" decoding="async" class="image-cbd3142 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-scaled.png" srcset="https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-scaled.png 2560w, https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-300x97.png 300w, https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-1024x331.png 1024w, https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-768x248.png 768w, https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-1536x496.png 1536w, https://www.vallenevado.com/wp-content/uploads/2025/04/VISA-BLANCO-2048x662.png 2048w" sizes="auto, (max-width: 2560px) 100vw, 2560px" width="2560" height="827" alt=""/>
+
+
+
+<img decoding="async" class="image-c8a0c8d cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/Columbia-Logo.png" alt=""/>
+
+
+
+<img decoding="async" class="image-cf2cf38 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2024/02/ISDIN_LOGO.png" alt=""/>
+
+
+
+<img decoding="async" class="image-c688de3 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2024/01/cropped-2021-05-12.png" alt=""/>
+
+
+
+<img decoding="async" class="image-c22f3c5 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/04/PEPSI.svg" srcset="" sizes="" width="" height="" alt=""/>
+
+
+
+<img loading="lazy" decoding="async" class="image-c1b376c cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/04/DC-BLANCO.png" srcset="https://www.vallenevado.com/wp-content/uploads/2025/04/DC-BLANCO.png 690w, https://www.vallenevado.com/wp-content/uploads/2025/04/DC-BLANCO-300x248.png 300w" sizes="auto, (max-width: 690px) 100vw, 690px" width="690" height="570" alt=""/>
+
+
+
+<img loading="lazy" decoding="async" class="image-c25f98d cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/04/OAKLEY-01.png" srcset="https://www.vallenevado.com/wp-content/uploads/2025/04/OAKLEY-01.png 1149w, https://www.vallenevado.com/wp-content/uploads/2025/04/OAKLEY-01-300x113.png 300w, https://www.vallenevado.com/wp-content/uploads/2025/04/OAKLEY-01-1024x386.png 1024w, https://www.vallenevado.com/wp-content/uploads/2025/04/OAKLEY-01-768x289.png 768w" sizes="auto, (max-width: 1149px) 100vw, 1149px" width="1149" height="433" alt=""/>
+
+
+
+<img decoding="async" class="image-c69e0ec cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/03/loog-jeep-v2.svg" srcset="" sizes="" width="" height="" alt=""/>
+</div>
+</div>
+
+
+
+<div class="div-c767339">
+<h2 class="heading-c865d8f">Acuerdos Internacionales</h2>
+
+
+
+<div class="logos-2">
+<a class="" href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/les-3-vallees/">
+<img decoding="async" class="image-c2a86ea cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/Les-3-Vallees-Logo.png" alt=""/>
+</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/mountain-collective/">
+<img decoding="async" class="image-c23057a cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/Mountain-Collective-Logo.png" alt=""/>
+</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/ikon-pass/">
+<img decoding="async" class="image-c04b90c cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/IKON-Pass-Logo.png" alt=""/>
+</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/montana/ski/pases-internacionales/power-pass/">
+<img decoding="async" class="image-c49bcaa cc-img" src="https://www.vallenevado.com/wp-content/uploads/2024/01/PowerPass-logo.png" alt=""/>
+</a>
+</div>
+</div>
+
+
+
+<div>
+<h2 class="heading-cbdd215">Alianzas</h2>
+
+
+
+<div class="logos-3">
+<img decoding="async" class="image-c4e493c cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/Chile-Logo.png" alt=""/>
+
+
+
+<img loading="lazy" decoding="async" class="image-c005b81 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/04/isologo-DF-blanco.png" srcset="https://www.vallenevado.com/wp-content/uploads/2025/04/isologo-DF-blanco.png 625w, https://www.vallenevado.com/wp-content/uploads/2025/04/isologo-DF-blanco-300x253.png 300w" sizes="auto, (max-width: 625px) 100vw, 625px" width="625" height="528" alt=""/>
+
+
+
+<img loading="lazy" decoding="async" class="image-c141186 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-scaled.png" srcset="https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-scaled.png 2560w, https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-300x68.png 300w, https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-1024x232.png 1024w, https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-768x174.png 768w, https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-1536x348.png 1536w, https://www.vallenevado.com/wp-content/uploads/2025/04/Wines-of-Chile-1-2048x464.png 2048w" sizes="auto, (max-width: 2560px) 100vw, 2560px" width="2560" height="580" alt=""/>
+
+
+
+<img loading="lazy" decoding="async" class="image-c33b84c cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/03/uc-christus-v2.png" srcset="https://www.vallenevado.com/wp-content/uploads/2026/03/uc-christus-v2.png 400w, https://www.vallenevado.com/wp-content/uploads/2026/03/uc-christus-v2-300x40.png 300w" sizes="auto, (max-width: 400px) 100vw, 400px" width="400" height="53" alt=""/>
+
+
+
+<img loading="lazy" decoding="async" class="image-c26bc3d cc-img" src="https://www.vallenevado.com/wp-content/uploads/2026/05/hbt-logo.png" srcset="" sizes="auto, (max-width: 300px) 100vw, 300px" width="300" height="253" alt=""/>
+</div>
+</div>
+</div>
+</section>
+
+
+
+<div class="div-c19d2db">
+<div class="columns-cea3488">
+<div class="cc-clmn">
+<p class="paragraph-c164073">Reservas Hoteleras</p>
+
+
+
+<p><a href="/cdn-cgi/l/email-protection#e89a8d9b8d9a9e899ba89e8984848d868d9e898c87c68b8785"><span class="__cf_email__" data-cfemail="0371667066717562704375626f6f666d667562676c2d606c6e">[email&#160;protected]</span></a><br></p>
+
+
+
+<p>BRA: <a href="tel:0800-892-0490">0800-892-0490</a><br>US/CAN: <a href="tel:1-844-657-0466">1-844-657-0466</a></p>
+</div>
+
+
+
+<div class="column-cc08bd3 footer-column cc-clmn">
+<p class="paragraph-c3a8f54">Eventos</p>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/eventos/">Cotiza tu evento AQUÍ</a>
+</div>
+
+
+
+<div class="cc-clmn">
+<p class="paragraph-c3ad349">Servicio al cliente e informaciones AQUÍ</p>
+
+
+
+<a class="button-cd90785 cc-btn " href="https://sac.vallenevado.com" rel="noopener" target="_blank">SAC <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M20.852 17.145c-0.091-0.091-0.147-0.216-0.147-0.354 0-0.204 0.122-0.38 0.297-0.457l0.003-0.001 5.595-2.433c0.528-0.24 0.889-0.763 0.889-1.37 0-0.657-0.422-1.215-1.010-1.418l-0.011-0.003-20.010-6.534c-0.136-0.045-0.293-0.071-0.456-0.071-0.828 0-1.5 0.672-1.5 1.5 0 0.163 0.026 0.32 0.074 0.467l-0.003-0.011 6.534 20.010c0.191 0.583 0.718 1.002 1.347 1.030l0.003 0h0.074c0.002 0 0.004 0 0.006 0 0.608 0 1.13-0.366 1.358-0.889l0.004-0.010 2.432-5.595c0.079-0.178 0.255-0.301 0.459-0.301 0.138 0 0.263 0.056 0.354 0.147v0l6.209 6.209c0.272 0.273 0.647 0.441 1.063 0.441s0.791-0.169 1.062-0.441l1.586-1.586c0.273-0.272 0.441-0.647 0.441-1.063s-0.169-0.791-0.441-1.062l-0-0zM26.352 24.77l-1.586 1.586c-0.090 0.090-0.215 0.146-0.353 0.146s-0.263-0.056-0.353-0.146v0l-6.209-6.209c-0.271-0.272-0.646-0.44-1.060-0.44h-0c-0.001 0-0.001 0-0.002 0-0.099 0-0.195 0.010-0.288 0.029l0.009-0.002c-0.494 0.096-0.896 0.425-1.091 0.865l-0.004 0.010-2.433 5.595c-0.082 0.172-0.254 0.288-0.453 0.288-0.216 0-0.4-0.137-0.47-0.328l-0.001-0.003-6.532-20.011c-0.014-0.044-0.022-0.095-0.022-0.147 0-0.276 0.224-0.5 0.5-0.5 0.053 0 0.103 0.008 0.151 0.023l-0.004-0.001 20.008 6.535c0.2 0.066 0.341 0.251 0.341 0.47 0 0.202-0.121 0.375-0.294 0.452l-0.003 0.001-5.595 2.434c-0.535 0.237-0.902 0.763-0.902 1.376 0 0.414 0.168 0.789 0.439 1.061l6.209 6.209c0.090 0.090 0.146 0.215 0.146 0.353s-0.056 0.263-0.146 0.353v0zM11.5 3v-1c0-0.276 0.224-0.5 0.5-0.5s0.5 0.224 0.5 0.5v0 1c0 0.276-0.224 0.5-0.5 0.5s-0.5-0.224-0.5-0.5v0zM1.5 12c0-0.276 0.224-0.5 0.5-0.5v0h1c0.276 0 0.5 0.224 0.5 0.5s-0.224 0.5-0.5 0.5v0h-1c-0.276 0-0.5-0.224-0.5-0.5v0zM15.553 3.776l1-2c0.084-0.165 0.253-0.277 0.448-0.277 0.276 0 0.5 0.224 0.5 0.5 0 0.082-0.020 0.159-0.054 0.227l0.001-0.003-1 2c-0.084 0.165-0.253 0.277-0.448 0.277-0.276 0-0.5-0.224-0.5-0.5 0-0.082 0.020-0.159 0.054-0.227l-0.001 0.003zM4.447 15.776c0.033 0.065 0.053 0.142 0.053 0.224 0 0.195-0.111 0.363-0.274 0.446l-0.003 0.001-2 1c-0.065 0.033-0.142 0.052-0.224 0.052h-0c-0 0-0 0-0.001 0-0.276 0-0.5-0.224-0.5-0.5 0-0.195 0.111-0.364 0.274-0.446l0.003-0.001 2-1c0.065-0.033 0.142-0.053 0.224-0.053 0.195 0 0.364 0.111 0.446 0.274l0.001 0.003z"></path></svg></a>
+
+
+
+<p><a href="https://www.vallenevado.com/es/preguntas-frecuentes/">Preguntas frecuentes</a> </p>
+</div>
+
+
+
+<div class="cc-clmn">
+<div class="div-c8019d7">
+<a class="icon-c41e60a cc-icn " href="https://www.facebook.com/vallenevadoskiresort" rel="noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 28"><path d="M14.984 0.187v4.125h-2.453c-1.922 0-2.281 0.922-2.281 2.25v2.953h4.578l-0.609 4.625h-3.969v11.859h-4.781v-11.859h-3.984v-4.625h3.984v-3.406c0-3.953 2.422-6.109 5.953-6.109 1.687 0 3.141 0.125 3.563 0.187z"></path></svg></a>
+
+
+
+<a class="icon-ca82ae3 cc-icn " href="https://twitter.com/valle_nevado" rel="noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M24.325 3h4.412l-9.637 11.012 11.338 14.988h-8.875l-6.956-9.087-7.95 9.087h-4.419l10.306-11.781-10.869-14.219h9.1l6.281 8.306 7.269-8.306zM22.775 26.363h2.444l-15.775-20.863h-2.625l15.956 20.863z"></path></svg></a>
+
+
+
+<a class="icon-c7a0201 cc-icn " href="https://www.youtube.com/channel/UCeugwuttf3KGSyVuax_AzNw" rel="noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><path d="M11.109 17.625l7.562-3.906-7.562-3.953v7.859zM14 4.156c5.891 0 9.797 0.281 9.797 0.281 0.547 0.063 1.75 0.063 2.812 1.188 0 0 0.859 0.844 1.109 2.781 0.297 2.266 0.281 4.531 0.281 4.531v2.125s0.016 2.266-0.281 4.531c-0.25 1.922-1.109 2.781-1.109 2.781-1.062 1.109-2.266 1.109-2.812 1.172 0 0-3.906 0.297-9.797 0.297v0c-7.281-0.063-9.516-0.281-9.516-0.281-0.625-0.109-2.031-0.078-3.094-1.188 0 0-0.859-0.859-1.109-2.781-0.297-2.266-0.281-4.531-0.281-4.531v-2.125s-0.016-2.266 0.281-4.531c0.25-1.937 1.109-2.781 1.109-2.781 1.062-1.125 2.266-1.125 2.812-1.188 0 0 3.906-0.281 9.797-0.281v0z"></path></svg></a>
+
+
+
+<a class="icon-c8ae0df cc-icn " href="https://instagram.com/valle_nevado" rel="noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 28"><path d="M16 14c0-2.203-1.797-4-4-4s-4 1.797-4 4 1.797 4 4 4 4-1.797 4-4zM18.156 14c0 3.406-2.75 6.156-6.156 6.156s-6.156-2.75-6.156-6.156 2.75-6.156 6.156-6.156 6.156 2.75 6.156 6.156zM19.844 7.594c0 0.797-0.641 1.437-1.437 1.437s-1.437-0.641-1.437-1.437 0.641-1.437 1.437-1.437 1.437 0.641 1.437 1.437zM12 4.156c-1.75 0-5.5-0.141-7.078 0.484-0.547 0.219-0.953 0.484-1.375 0.906s-0.688 0.828-0.906 1.375c-0.625 1.578-0.484 5.328-0.484 7.078s-0.141 5.5 0.484 7.078c0.219 0.547 0.484 0.953 0.906 1.375s0.828 0.688 1.375 0.906c1.578 0.625 5.328 0.484 7.078 0.484s5.5 0.141 7.078-0.484c0.547-0.219 0.953-0.484 1.375-0.906s0.688-0.828 0.906-1.375c0.625-1.578 0.484-5.328 0.484-7.078s0.141-5.5-0.484-7.078c-0.219-0.547-0.484-0.953-0.906-1.375s-0.828-0.688-1.375-0.906c-1.578-0.625-5.328-0.484-7.078-0.484zM24 14c0 1.656 0.016 3.297-0.078 4.953-0.094 1.922-0.531 3.625-1.937 5.031s-3.109 1.844-5.031 1.937c-1.656 0.094-3.297 0.078-4.953 0.078s-3.297 0.016-4.953-0.078c-1.922-0.094-3.625-0.531-5.031-1.937s-1.844-3.109-1.937-5.031c-0.094-1.656-0.078-3.297-0.078-4.953s-0.016-3.297 0.078-4.953c0.094-1.922 0.531-3.625 1.937-5.031s3.109-1.844 5.031-1.937c1.656-0.094 3.297-0.078 4.953-0.078s3.297-0.016 4.953 0.078c1.922 0.094 3.625 0.531 5.031 1.937s1.844 3.109 1.937 5.031c0.094 1.656 0.078 3.297 0.078 4.953z"></path></svg></a>
+</div>
+</div>
+</div>
+
+
+
+<div class="columns-c927515">
+<div class="column-c7bcc0c cc-clmn">
+<p class="paragraph-c67452a">Normas y protocolos</p>
+
+
+
+<a class="" href="https://www.vallenevado.com/wp-content/uploads/2026/09/NORMAS-SEGURIDAD2027VN.pdf">Invierno</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/montana/verano/registro-montanistas/">Verano</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/wp-content/uploads/2026/01/Terminos_y_condiciones_2026.pdf">Términos &amp; condiciones 2026</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/wp-content/uploads/2026/09/contratopases2027vn.pdf">Contrato Pases 2027</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/wp-content/uploads/2026/01/cotizacion-hotel-2026.pdf">Condiciones reservas hoteleras 2026</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/wp-content/uploads/2026/11/Politicaprivacidadhoteles2027_ES.pdf" rel="noopener" target="_blank">Política privacidad Hoteles 2027</a>
+</div>
+
+
+
+<div class="column-c75227b cc-clmn">
+<p class="paragraph-cf01252">Somos Valle Nevado</p>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/acerca-de-valle-nevado/">Acerca de Valle Nevado</a>
+
+
+
+<a class="" href="https://www.vallenevado.com/es/trabaja-con-nosotros/" rel="noopener" target="_blank">Trabaja con nosotros</a>
+
+
+
+<a class="" href="/cdn-cgi/l/email-protection#2053454c454343494f4e7f45534355454c416056414c4c454e455641444f0e434f4d" rel="noopener" target="_blank">Postula a nuestra Escuela de Ski</a>
+
+
+
+<p><a href="https://vallenevado.eticaenlinea.cl/" target="_blank" rel="noreferrer noopener">Canal de denuncias</a></p>
+
+
+
+<p><a href="https://www.vallenevado.com/es/compliance/">Compliance</a> </p>
+</div>
+
+
+
+<div class="cc-clmn">
+<p class="paragraph-c6d3387">Valle Nevado Ski Resort</p>
+
+
+
+<p class="paragraph-c7f66ea">Isidora Goyenechea 2800, oficina 502<br>Titanium La Portada<br></p>
+
+
+
+<p class="paragraph-c0548af">Camino a Valle Nevado S/N, Farellones <br>Lo Barnechea, Santiago<br></p>
+</div>
+
+
+
+<div class="cc-clmn">
+<div class="div-c4768e1">
+<div>
+<img decoding="async" class="image-cecc945 cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/Tripadvisor-COE-Icon.png" srcset="" sizes="" width="" height="" alt=""/>
+</div>
+
+
+
+<img decoding="async" class="image-c68a005 cc-img" src="https://vallenevado.com/wp-content/uploads/2023/06/Mejores-Empresas-de-Chile-Icon.png" srcset="" sizes="" width="" height="" alt=""/>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<div class="div-cbdd26c">
+<p class="paragraph-c0b81d0">Copyright ©2025 — www.vallenevado.com</p>
+</div>
+</div>
+</footer>
+
+
+
+<div class="div-c7a2f37">
+<a class="div-c99ba79 " href="https://www.vallenevado.com" data-tooltip="Portada" data-tooltipplace="left">
+<img loading="lazy" decoding="async" class="image-c52bdb0 cc-img" src="https://www.vallenevado.com/wp-content/uploads/2025/07/iso-scaled.png" srcset="https://www.vallenevado.com/wp-content/uploads/2025/07/iso-scaled.png 2560w, https://www.vallenevado.com/wp-content/uploads/2025/07/iso-300x179.png 300w, https://www.vallenevado.com/wp-content/uploads/2025/07/iso-1024x611.png 1024w, https://www.vallenevado.com/wp-content/uploads/2025/07/iso-768x458.png 768w, https://www.vallenevado.com/wp-content/uploads/2025/07/iso-1536x916.png 1536w, https://www.vallenevado.com/wp-content/uploads/2025/07/iso-2048x1222.png 2048w" sizes="auto, (max-width: 2560px) 100vw, 2560px" width="2560" height="1527" alt=""/>
+</a>
+
+
+
+<a class="bar-btn " href="https://www.vallenevado.com/es/pistas/" data-tooltip="Pistas" data-tooltipplace="left">
+<div class="icon-c318f32 cc-icn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25 21c-1.854 0.002-3.413 1.262-3.869 2.972l-0.006 0.028h-12.125c-2.209 0-4-1.791-4-4s1.791-4 4-4v0h12c2.761 0 5-2.239 5-5s-2.239-5-5-5v0h-12c-0.552 0-1 0.448-1 1s0.448 1 1 1v0h12c1.657 0 3 1.343 3 3s-1.343 3-3 3v0h-12c-3.314 0-6 2.686-6 6s2.686 6 6 6v0h12.125c0.46 1.739 2.019 3 3.873 3 2.209 0 4-1.791 4-4s-1.79-3.999-3.998-4h-0zM25 27c-1.105 0-2-0.895-2-2s0.895-2 2-2c1.105 0 2 0.895 2 2v0c0 1.105-0.895 2-2 2v0z"></path></svg></div>
+</a>
+
+
+
+<a class="div-c24cf50 bar-btn " href="https://www.vallenevado.com/es/hospedaje/hoteles/" data-tooltip="Alojamiento" data-tooltipplace="left">
+<div class="icon-c06f724 cc-icn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M3 23h26c0.552 0 1-0.448 1-1s-0.448-1-1-1v0h-1v-2c-0.008-6.272-4.821-11.418-10.955-11.954l-0.045-0.003v-2.042h2c0.552 0 1-0.448 1-1s-0.448-1-1-1v0h-6c-0.552 0-1 0.448-1 1s0.448 1 1 1v0h2v2.043c-6.179 0.54-10.992 5.685-11 11.957v2.001h-1c-0.552 0-1 0.448-1 1s0.448 1 1 1v0zM6 19c0-5.523 4.477-10 10-10s10 4.477 10 10v0 2h-20zM30 26c0 0.552-0.448 1-1 1v0h-26c-0.552 0-1-0.448-1-1s0.448-1 1-1v0h26c0.552 0 1 0.448 1 1v0z"></path></svg></div>
+</a>
+
+
+
+<a class="div-c7885dd bar-btn " href="https://store.vallenevado.com/?_gl=1*rl1wo3*_gcl_au*MTIzMjMxNTg2NS4xNzQ1MjQyNjEx*_ga*MTY4Njk5MzU4Ni4xNzAxMTg5MDE0*_ga_05235W66GE*czE3NTI3MjcwNDAkbzY3NyRnMSR0MTc1MjcyODAzMSRqNjAkbDAkaDA." rel="noopener" target="_blank" data-tooltip="Bilhetes" data-tooltipplace="left">
+<div class="icon-cad04de cc-icn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28.399 13.060c0.92-0.192 1.601-0.996 1.601-1.959v-3.101c0-1.105-0.895-2-2-2v0h-24c-1.105 0-2 0.895-2 2v0 3.101c0.001 0.963 0.682 1.767 1.588 1.956l0.013 0.002c1.375 0.293 2.391 1.496 2.391 2.938s-1.016 2.645-2.371 2.934l-0.020 0.003c-0.92 0.192-1.601 0.996-1.601 1.96 0 0.001 0 0.003 0 0.004v-0 3.101c0 1.105 0.895 2 2 2v0h24c1.105 0 2-0.895 2-2v0-3.101c-0.001-0.963-0.682-1.767-1.588-1.956l-0.013-0.002c-1.375-0.293-2.391-1.496-2.391-2.938s1.016-2.645 2.371-2.934l0.020-0.004zM4 20.9c2.3-0.481 4.002-2.491 4.002-4.899s-1.702-4.419-3.969-4.894l-0.033-0.006v-3.101h7v16h-7zM28 20.9v3.1h-15v-16h15v3.1c-2.3 0.481-4.002 2.491-4.002 4.899s1.702 4.419 3.969 4.894l0.033 0.006z"></path></svg></div>
+</a>
+</div>
+
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/cwicly/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+			<style id="skip-link-styles">.skip-link.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip:auto!important;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}</style>
+			<script>
+		!function(){var e,t,n,i=document.querySelector("main");i&&(e=document.body&&document.body.firstChild)&&((t=i.id)||(t="wp--skip-link--target",i.id=t),(n=document.createElement("a")).classList.add("skip-link","screen-reader-text"),n.href="#"+t,n.innerHTML='Saltar al contenido',e.parentElement.insertBefore(n,e))}();
+	</script>
+		<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/cc-gallery.min.js?ver=1.4.4" id="cc-gallery-js"></script>
+<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/cc-tab.min.js?ver=1.4.4" id="cc-tab-js"></script>
+<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/cc-interactions.min.js?ver=1.4.4" id="cc-interactions-js"></script>
+<script src="https://www.vallenevado.com/wp-includes/js/dist/dom-ready.min.js?ver=f77871ff7694fffea381" id="wp-dom-ready-js"></script>
+<script src="https://www.vallenevado.com/wp-includes/js/dist/hooks.min.js?ver=dd5603f07f9220ed27f1" id="wp-hooks-js"></script>
+<script src="https://www.vallenevado.com/wp-includes/js/dist/i18n.min.js?ver=c26c3dc7bed366793375" id="wp-i18n-js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", {"translation-revision-date":"2026-05-20 21:36:43+0000","generator":"GlotPress\/4.0.3","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n != 1;","lang":"es_CL"},"Notifications":["Notificaciones"]}},"comment":{"reference":"wp-includes\/js\/dist\/a11y.js"}} );
+//# sourceURL=wp-a11y-js-translations
+</script>
+<script src="https://www.vallenevado.com/wp-includes/js/dist/a11y.min.js?ver=cb460b4676c94bd228ed" id="wp-a11y-js"></script>
+<script defer='defer' src="https://www.vallenevado.com/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=2.10.2" id="gform_placeholder-js"></script>
+<script defer='defer' src="https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=7c651d0ba638ce98b9c65141edddd567" id="gform_gravityforms_theme_vendors-js"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"fc32227ed95b4b480aae891f000440eb"},"ajax":{"ajaxurl":"https://www.vallenevado.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"9f96c5b7f2","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"hmr_dev":"","public_path":"https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"46783f26ac"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script defer='defer' src="https://www.vallenevado.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=301fdc9aa6144168f3b854c4c2c8f6d3" id="gform_gravityforms_theme-js"></script>
+<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/tooltip.js?ver=1.4.4" id="cc-tooltip-js"></script>
+<script id="CCers-js-before">
+window.CCers = {"ajaxurl":"https:\/\/www.vallenevado.com\/wp-admin\/admin-ajax.php","restBase":"https:\/\/www.vallenevado.com\/wp-json","nonce":"6907b56760","logoutNonce":"53a87b981e","loggedIn":false,"cwiclyDefaults":"false","postID":44336,"removeIDsClasses":"true","breakpoints":"{\"lg\":{\"name\":\"Desktop\",\"width\":1366,\"isMain\":true,\"icon\":\"Desktop\",\"active\":true},\"md\":{\"name\":\"Tablet\",\"width\":992,\"icon\":\"Tablet\",\"active\":true},\"sm\":{\"name\":\"Mobile\",\"width\":576,\"icon\":\"Mobile\"}}"}
+//# sourceURL=CCers-js-before
+</script>
+<script src="https://www.vallenevado.com/wp-content/plugins/cwicly/assets/js/ccers.min.js?ver=1.4.4" id="CCers-js"></script>
+<script id="pll_cookie_script-js-after">
+(function() {
+				var expirationDate = new Date();
+				expirationDate.setTime( expirationDate.getTime() + 31536000 * 1000 );
+				document.cookie = "pll_language=es; expires=" + expirationDate.toUTCString() + "; path=/; secure; SameSite=Lax";
+			}());
+
+//# sourceURL=pll_cookie_script-js-after
+</script>
+<script id="gforms_recaptcha_recaptcha-js-extra">
+var gforms_recaptcha_recaptcha_strings = {"nonce":"7f1e7ccb28","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https://www.vallenevado.com/wp-content/plugins/gravityforms/images/spinner.svg","connection_type":"enterprise","disable_badge":"1","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LeB0essAAAAANCZcrL9NRKaBdp9mFeUc6vJkXUw","key_type":"SCORE","ajaxurl":"https://www.vallenevado.com/wp-admin/admin-ajax.php"};
+//# sourceURL=gforms_recaptcha_recaptcha-js-extra
+</script>
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LeB0essAAAAANCZcrL9NRKaBdp9mFeUc6vJkXUw&amp;ver=2.2.1" id="gforms_recaptcha_recaptcha-js" defer data-wp-strategy="defer"></script>
+<script src="https://www.vallenevado.com/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js?ver=2.2.1" id="gforms_recaptcha_frontend-js" defer data-wp-strategy="defer"></script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 11) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "11", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_11" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_11";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_11" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 11, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"723586b998914154b65e9260d2d69868","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+<!--
+Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
+
+Caché de objetos 145/241 objetos usando Redis
+Almacenamiento en caché de páginas con Disk 
+
+Served from: www.vallenevado.com @ 2026-12-09 18:45:59 by W3 Total Cache
+-->

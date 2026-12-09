@@ -1,0 +1,2682 @@
+
+  <!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#" class="domain-crystal" data-domain="crystal">
+
+<head>
+
+            <!-- Google Tag Manager -->
+        <link href="https://www.googletagmanager.com" rel="preconnect" crossorigin>
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+        <script>(function(w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    'gtm.start':
+                        new Date().getTime(), event: 'gtm.js',
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-NXC23NJ');</script>
+        <!-- End Google Tag Manager -->
+    
+    <link rel="preload"
+      href="https://cdn.jsdelivr.net/combine/npm/@accessible360/accessible-slick@1.0.1/slick/slick.min.css" as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload"
+      href="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/accessible-slick-theme.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+<noscript>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/combine/npm/@accessible360/accessible-slick@1.0.1/slick/slick.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/accessible-slick-theme.min.css">
+</noscript>
+
+
+<script>
+    /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+    /* This file is meant as a standalone workflow for
+    - testing support for link[rel=preload]
+    - enabling async CSS loading in browsers that do not support rel=preload
+    - applying rel preload css once loaded, whether supported or not.
+    */
+    (function(w) {
+        'use strict';
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function() {
+            };
+        }
+        // define on the loadCSS obj
+        var rp = loadCSS.relpreload = {};
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function() {
+            var ret;
+            try {
+                ret = w.document.createElement('link').relList.supports('preload');
+            } catch (e) {
+                ret = false;
+            }
+            return function() {
+                return ret;
+            };
+        })();
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function(link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || 'all';
+
+            function enableStylesheet() {
+                // unbind listeners
+                if (link.addEventListener) {
+                    link.removeEventListener('load', enableStylesheet);
+                } else if (link.attachEvent) {
+                    link.detachEvent('onload', enableStylesheet);
+                }
+                link.setAttribute('onload', null);
+                link.media = finalMedia;
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener('load', enableStylesheet);
+            } else if (link.attachEvent) {
+                link.attachEvent('onload', enableStylesheet);
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function() {
+                link.rel = 'stylesheet';
+                link.media = 'only x';
+            });
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000);
+        };
+
+        // loop through link elements in DOM
+        rp.poly = function() {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return;
+            }
+            var links = w.document.getElementsByTagName('link');
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i];
+                // qualify links to those with rel=preload and as=style attrs
+                if (link.rel === 'preload' && link.getAttribute('as') === 'style' && !link.getAttribute('data-loadcss')) {
+                    // prevent rerunning on link
+                    link.setAttribute('data-loadcss', true);
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link);
+                }
+            }
+        };
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly();
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500);
+            if (w.addEventListener) {
+                w.addEventListener('load', function() {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            } else if (w.attachEvent) {
+                w.attachEvent('onload', function() {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            }
+        }
+
+
+        // commonjs
+        if (typeof exports !== 'undefined') {
+            exports.loadCSS = loadCSS;
+        } else {
+            w.loadCSS = loadCSS;
+        }
+    }(typeof global !== 'undefined' ? global : this));
+
+</script>
+<script></script><!-- here to ensure a non-blocking load still occurs in IE and Edge, even if scripts follow loadCSS in head -->
+    <meta charset="utf-8" />
+<style>/* @see https://github.com/aFarkas/lazysizes#broken-image-symbol */.js img.lazyload:not([src]) { visibility: hidden; }/* @see https://github.com/aFarkas/lazysizes#automatically-setting-the-sizes-attribute */.js img.lazyloaded[data-sizes=auto] { display: block; width: 100%; }/* Transition effect. */.js .lazyload, .js .lazyloading { opacity: 0; }.js .lazyloaded { opacity: 1; -webkit-transition: opacity 2000ms; transition: opacity 2000ms; }</style>
+<meta name="description" content="Terrain Based Learning Like Training Wheels for Snow Sliding" />
+<link rel="canonical" href="https://crystalridge.com/lessons/terrain-based-learning" />
+<link rel="image_src" href="https://crystalridge.com/sites/default/files/styles/max_2600x2600/public/2025-01/ridge%20site%20wallpaper3.png?itok=Ntc6xbWY" />
+<meta property="og:site_name" content="Crystal Ridge" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://crystalridge.com/lessons/terrain-based-learning" />
+<meta property="og:title" content="Terrain Based Learning" />
+<meta property="og:description" content="Terrain Based Learning Like Training Wheels for Snow Sliding" />
+<meta property="og:image" content="https://crystalridge.com/sites/default/files/styles/max_2600x2600/public/2025-01/ridge%20site%20wallpaper3.png?itok=Ntc6xbWY" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://crystalridge.com/#organization",
+            "sameAs": [
+                "https://www.instagram.com/crystalridgeski",
+                "https://www.facebook.com/crystalridgeski"
+            ],
+            "url": "https://crystalridge.com/",
+            "name": "Crystal Ridge",
+            "telephone": "414 235 8818",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "414 235 8818",
+                "email": "info@crystalridge.com",
+                "url": "https://crystalridge.com/"
+            },
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://crystalridge.com/sites/default/files/styles/max_2600x2600/public/styles/max_2600x2600/public/2026-10/Screenshot%202026-10-20%20at%2011.19.16%E2%80%AFAM.png?itok=Od4EADNl"
+            },
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://crystalridge.com//themes/custom/crystal/logo.svg"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "7011 S Ballpark Dr",
+                "addressLocality": "Franklin",
+                "addressRegion": "WI",
+                "postalCode": "53132",
+                "addressCountry": "US"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://crystalridge.com/lessons/terrain-based-learning/#webpage",
+            "description": "Terrain Based Learning\nLike Training Wheels for Snow Sliding",
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://crystalridge.com/#organization"
+            },
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://crystalridge.com/#website",
+            "name": "Crystal Ridge",
+            "url": "https://crystalridge.com/",
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://crystalridge.com/#organization"
+            },
+            "inLanguage": "en-US"
+        }
+    ]
+}</script>
+<link rel="icon" href="/core/misc/favicon.ico" type="image/vnd.microsoft.icon" />
+
+        <title>Terrain Based Learning | Crystal Ridge</title>
+        <link rel="stylesheet" media="all" href="/sites/default/files/css/css_b-8rTGx_1YOWbK99CMWW7dH5D8P7cQq_S6ebKUQ_JaI.css?delta=0&amp;language=en&amp;theme=crystal&amp;include=eJx9jkFyBCEIRS9kt0dKoRKHKgQLdNE5fZgkU1n1rIDP43-AMtBHZy3AqTK4X3mgO3T01yzaMFU1zFXHVEFZfqpRJzmOCtbeLXU78j2gskL4cfFb6u0D06iS9GNB4XvKA2GMPN5DoszrFl1oBtEUcGwHI5jE8S8uagOYviLILl_A-a-mgY0gK46C7fx8YiuM0gSDbjAfnpvtCXz-K-eWuQuTP7AlDxsc-Rn6DVEqm18" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_u_T5awbNDAkEiJq_i5zmc8I2SpwtIJeYjWOur4pAtHc.css?delta=1&amp;language=en&amp;theme=crystal&amp;include=eJx9jkFyBCEIRS9kt0dKoRKHKgQLdNE5fZgkU1n1rIDP43-AMtBHZy3AqTK4X3mgO3T01yzaMFU1zFXHVEFZfqpRJzmOCtbeLXU78j2gskL4cfFb6u0D06iS9GNB4XvKA2GMPN5DoszrFl1oBtEUcGwHI5jE8S8uagOYviLILl_A-a-mgY0gK46C7fx8YiuM0gSDbjAfnpvtCXz-K-eWuQuTP7AlDxsc-Rn6DVEqm18" />
+
+            <script src="https://app.termly.io/resource-blocker/e6672221-f672-41ef-a9ae-4ad178475add?autoBlock=on" async></script>
+
+
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+
+                <link rel="icon" type="image/svg+xml" href="/themes/custom/crystal/images/favicon/favicon.svg">
+                <link rel="apple-touch-icon" sizes="180x180"
+                      href="/themes/custom/crystal/images/favicon/apple-touch-icon.png">
+                <link rel="icon" type="image/png" sizes="32x32"
+                      href="/themes/custom/crystal/images/favicon/favicon-32x32.png">
+                <link rel="icon" type="image/png" sizes="16x16"
+                      href="/themes/custom/crystal/images/favicon/favicon-16x16.png">
+                <link rel="manifest" href="/themes/custom/crystal/images/favicon/site.webmanifest">
+                <link rel="mask-icon" href="/themes/custom/crystal/images/favicon/safari-pinned-tab.svg"
+                      color="#00334E">
+                <link rel="shortcut icon" href="/themes/custom/crystal/images/favicon/favicon.ico">
+                <meta name="msapplication-TileColor" content="#ffffff">
+                <meta name="msapplication-config" content="/themes/custom/crystal/images/favicon/browserconfig.xml">
+                <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body class="season--winter path-node page-node-type-page">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXC23NJ"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+<a href="#main-content" class="center-horizontal pos-fixed opacity-0 focusable button primary skip-link">
+    Skip to main content
+</a>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="d-flex flex-direction-column layout-container">
+
+    <header class="transition-ui pos-fixed z-index-30 w-100 bg-white site-header" role="banner">
+    <div class="container d-flex jc-space-between ai-center header-inner">
+
+                    <a href="/" title="Home" rel="home" class="transition-ui d-block logo">
+                <svg fill="none" aria-label="Crystal Ridge" class="d-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 50">
+    <path
+            d="M37.393 9.617 21.382.945a3.663 3.663 0 0 0-3.502 0L1.87 9.617A3.54 3.54 0 0 0 0 12.723v24.555c0 1.291.717 2.482 1.87 3.106l16.01 8.671a3.673 3.673 0 0 0 3.501 0l16.011-8.671a3.538 3.538 0 0 0 1.87-3.106V12.723a3.539 3.539 0 0 0-1.87-3.106Z"
+            fill="#00334E" />
+    <path
+            d="m29.33 28.693.301 5.172-9.998 5.565-10.129-5.637V16.208l10.129-5.637 9.999 5.565-.303 5.183a.385.385 0 0 0 .39.403h4.906a.384.384 0 0 0 .388-.414l-.59-6.756a1.72 1.72 0 0 0-.89-1.502L20.501 5.798a1.787 1.787 0 0 0-1.74 0L5.732 13.05c-.552.307-.892.88-.892 1.502V35.45c0 .621.34 1.195.892 1.501l13.03 7.253a1.787 1.787 0 0 0 1.74 0l13.03-7.252c.551-.307.892-.88.892-1.502L35 28.704a.385.385 0 0 0-.389-.413h-4.895a.385.385 0 0 0-.388.403v-.001Z"
+            fill="#7ED3F6" />
+    <path
+            d="m16.18 26.31-2.433-.494-1.197 3.4a.304.304 0 0 0 .235.399l3.602.684.78-2.314 1.64-1.117-.163 3.361-1.653 1.818 2.405 2.716c.124.14.346.14.47 0l2.406-2.716-1.654-1.82-.167-3.36 1.645 1.12.78 2.312 3.601-.684a.304.304 0 0 0 .235-.398l-1.196-3.4-2.435.494-2.428-1.305 2.43-1.305 2.433.495 1.196-3.4a.304.304 0 0 0-.235-.399l-3.601-.684-.78 2.314-1.643 1.092.167-3.336 1.652-1.818-2.405-2.715a.316.316 0 0 0-.47 0l-2.405 2.715 1.653 1.82.169 3.368-1.646-1.128-.78-2.312-3.602.684a.304.304 0 0 0-.235.399l1.197 3.4 2.434-.495 2.442 1.3-2.443 1.31h-.001Z"
+            fill="#fff" />
+    <path
+            d="M57.013 18.337c-1.387 0-2.552-.509-3.461-1.513a5.164 5.164 0 0 1-1.371-3.566c0-1.432.466-2.654 1.385-3.63.922-.978 2.081-1.475 3.447-1.475 1.068 0 2.055.296 2.94.882a.328.328 0 0 0 .48-.134l1.32-2.925a.316.316 0 0 0-.1-.385c-1.627-1.18-3.503-1.776-5.58-1.776-2.621 0-4.892.942-6.75 2.8-1.855 1.854-2.796 4.056-2.796 6.544 0 2.489.962 4.796 2.856 6.605 1.896 1.81 4.143 2.728 6.678 2.728 2.534 0 4.55-.79 6.318-2.348.136-.12.14-.329.012-.458l-2.143-2.159a.333.333 0 0 0-.408-.046c-.952.57-1.902.857-2.828.857ZM72.312 22.234h4.14a.32.32 0 0 0 .302-.44l-2.565-6.253.067-.056c1.646-1.36 2.474-3.038 2.462-4.99 0-1.735-.658-3.26-1.956-4.531-1.297-1.272-2.844-1.917-4.597-1.917h-6.064a.323.323 0 0 0-.326.32v17.547c0 .176.146.32.326.32h4.589c.18 0 .326-.144.326-.32v-4.64c0-.176.146-.32.326-.32h.824c.143 0 .27.092.312.226L72 22.009a.326.326 0 0 0 .312.225h-.001Zm-3.322-9.2V8.017c0-.176.146-.32.326-.32h.536c.554 0 1.03.278 1.416.826.38.54.573 1.207.573 1.983s-.184 1.448-.546 1.993c-.376.566-.828.852-1.343.852h-.636a.323.323 0 0 1-.326-.32v.001ZM82.443 22.246h4.588c.18 0 .327-.143.327-.32v-8.492l.016-.028 5.222-8.867a.32.32 0 0 0-.282-.48h-3.548a.328.328 0 0 0-.282.16l-2.65 4.48a.33.33 0 0 1-.565 0L82.632 4.22a.328.328 0 0 0-.283-.16h-5.3a.32.32 0 0 0-.282.48l5.307 8.992a.316.316 0 0 1 .044.16v8.235c0 .176.146.32.326.32ZM96.572 14.37l.613.324a16.778 16.778 0 0 1 .923.59c.212.145.465.346.786.6l.022.017c.337.267.584.534.755.818.171.285.254.562.254.847 0 .393-.155.71-.46.942a1.703 1.703 0 0 1-1.052.344c-.305 0-.601-.066-.88-.196a2.492 2.492 0 0 1-.777-.58 8.518 8.518 0 0 1-.546-.648c-.14-.186-.305-.437-.495-.746-.035-.059-.07-.113-.101-.164a.33.33 0 0 0-.464-.094l-3.095 2.111a.316.316 0 0 0-.067.466c.937 1.101 1.896 1.954 2.858 2.538 1.064.648 2.306.977 3.692.977 1.734 0 3.222-.555 4.425-1.65 1.196-1.088 1.802-2.447 1.802-4.037 0-1.25-.404-2.377-1.201-3.35-.806-.985-1.843-1.826-3.082-2.5l-.102-.055.008-.017a12.113 12.113 0 0 1-.42-.222 8.43 8.43 0 0 1-.75-.45 15.143 15.143 0 0 1-.644-.482c-.27-.211-.464-.419-.593-.635a1.332 1.332 0 0 1-.205-.687c0-.343.114-.627.337-.846.223-.219.51-.33.85-.33.115 0 .249.023.399.067a2.499 2.499 0 0 1 .725.348 4.012 4.012 0 0 1 .475.393c.054.049.096.088.131.116.068.053.153.137.283.264.048.047.087.087.117.119l2.699-2.816a.317.317 0 0 0-.032-.468c-1.356-1.11-2.968-1.673-4.797-1.673-1.673 0-3.128.535-4.326 1.59-1.195 1.052-1.8 2.372-1.8 3.924 0 2.04 1.257 3.807 3.734 5.25ZM109.098 22.246h4.589c.18 0 .326-.143.326-.32V8.032c0-.177.146-.32.326-.32h3.815a.322.322 0 0 0 .325-.34l-.193-3.012a.323.323 0 0 0-.325-.299h-12.273a.323.323 0 0 0-.325.298l-.204 3.012a.323.323 0 0 0 .325.34h2.962c.18 0 .326.144.326.32v13.896c0 .177.146.32.326.32ZM123.7 4.26l-7.227 17.547a.32.32 0 0 0 .303.44h3.002c.133 0 .253-.08.302-.2l.737-1.787c.05-.12.169-.2.302-.2h5.012c.132 0 .251.079.301.2l.749 1.788c.049.12.169.199.301.199h4.558a.32.32 0 0 0 .302-.44L125.115 4.26a.326.326 0 0 0-.303-.2h-.809a.328.328 0 0 0-.303.2Zm-1.316 12.202.961-2.331a.328.328 0 0 1 .605.003l.932 2.33a.32.32 0 0 1-.303.436h-1.893a.32.32 0 0 1-.302-.439ZM138.744 18.276V4.38a.323.323 0 0 0-.326-.32h-4.588a.323.323 0 0 0-.326.32v17.547c0 .177.146.32.326.32h10.641c.171 0 .314-.13.325-.298l.204-3.012a.323.323 0 0 0-.325-.34h-5.605a.323.323 0 0 1-.326-.32v-.001ZM58.334 39.389c1.646-1.36 2.474-3.039 2.462-4.99 0-1.735-.658-3.26-1.955-4.532-1.298-1.272-2.845-1.917-4.598-1.917H48.18a.323.323 0 0 0-.327.32v17.547c0 .177.146.32.327.32h4.588c.18 0 .326-.143.326-.32v-4.64c0-.176.146-.319.326-.319h.824c.143 0 .27.091.312.225l1.523 4.83a.326.326 0 0 0 .311.225h4.14a.32.32 0 0 0 .303-.44l-2.566-6.253.067-.056Zm-2.961-2.986c-.376.566-.828.853-1.343.853h-.636a.323.323 0 0 1-.325-.32v-5.015c0-.177.145-.32.325-.32h.536c.553 0 1.03.278 1.416.825.38.54.573 1.207.573 1.984 0 .776-.184 1.448-.546 1.993ZM67.968 27.963h-4.6a.323.323 0 0 0-.327.32V45.83c0 .176.146.32.326.32h4.6c.18 0 .327-.144.327-.32V28.283a.323.323 0 0 0-.326-.32ZM77.2 27.975l-5.848-.011a.323.323 0 0 0-.327.32V45.83c0 .176.146.32.326.32h5.876a9.026 9.026 0 0 0 4.658-1.272c1.432-.847 2.568-1.977 3.376-3.358a8.696 8.696 0 0 0 1.224-4.445c0-2.5-.923-4.648-2.744-6.384-1.826-1.741-4.027-2.655-6.54-2.716Zm2.557 12.999c-.785 1.084-1.741 1.634-2.843 1.634h-.347a.323.323 0 0 1-.326-.32V31.847c0-.177.146-.32.326-.32h.36c1.118 0 2.075.567 2.844 1.686.762 1.108 1.148 2.407 1.148 3.86 0 1.454-.39 2.834-1.162 3.9ZM101.09 38.955c.18 0 .326.144.326.32v1.437l-.039.036c-1.1.99-2.224 1.492-3.34 1.492-1.415 0-2.589-.509-3.486-1.514-.892-1-1.345-2.2-1.345-3.566 0-1.455.465-2.724 1.382-3.773.922-1.055 2.074-1.59 3.424-1.59.91-.01 1.901.363 2.938 1.11a.33.33 0 0 0 .491-.126l1.335-2.914a.317.317 0 0 0-.101-.388c-1.627-1.177-3.506-1.774-5.59-1.774h-.025c-2.653.072-4.93 1.026-6.764 2.837-1.83 1.805-2.757 3.999-2.757 6.52v.135c.037 2.55 1.002 4.736 2.868 6.493 1.867 1.758 4.101 2.668 6.642 2.705h.023a10.487 10.487 0 0 0 4.477-1.092 9.894 9.894 0 0 0 3.384-2.73.318.318 0 0 0 .069-.199v-6.247a.323.323 0 0 0-.327-.32h-7.584a.324.324 0 0 0-.326.299l-.166 2.508a.322.322 0 0 0 .325.34h4.164l.002.001ZM117.876 31.274l-.194-3.012a.324.324 0 0 0-.326-.3h-9.876a.323.323 0 0 0-.326.32V45.83c0 .177.146.32.326.32h9.876a.324.324 0 0 0 .326-.3l.194-3.011a.323.323 0 0 0-.326-.34h-4.829a.323.323 0 0 1-.326-.32v-2.045c0-.176.146-.32.326-.32h3.612c.171 0 .313-.129.325-.296l.185-2.52a.321.321 0 0 0-.325-.343h-3.798a.323.323 0 0 1-.326-.32v-4.4c0-.177.146-.32.326-.32h4.83a.322.322 0 0 0 .325-.34h.001Z"
+            fill="#00334E" />
+</svg>
+
+                            </a>
+        
+        <button id="main-menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"
+                class="d-flex ai-center hide-large-layout hamburger hamburger--squeeze">
+            <span class="hamburger-box">
+                <span class="hamburger-inner">
+                </span>
+            </span>
+            <span class="t-t-uppercase text">
+                Menu
+            </span>
+        </button>
+
+        <div class="transition-visibility visibility-hidden opacity-0 border-radius main-menu">
+            <div class="hide-tp utility">
+
+    
+    
+    
+    <ul class="reset d-flex">
+        <li class="weather-icon">
+            <a href="/mountain-info/snow-report" class="d-block f-icon icon-gradient icon--snow" title="Weather Report">
+                <span class="visually-hidden">Weather Report</span>
+            </a>
+        </li>
+        <li>
+            <a href="/mountain-info/snow-report#webcams" class="d-block f-icon icon-gradient icon--webcam" title="Webcams">
+                <span class="visually-hidden">Webcams</span>
+            </a>
+        </li>
+        <li>
+            <a href="https://shop.crystalridge.com/account" target="_blank"
+               class="d-block f-icon icon-gradient icon--person"
+               title="Account">
+                <span class="visually-hidden">Account</span>
+            </a>
+        </li>
+    </ul>
+
+</div>
+            <nav role="navigation" aria-labelledby="block-crystal-main-menu-menu" id="block-crystal-main-menu" class="block block-menu navigation menu--crystal-ridge-main">
+            
+  <h2 class="visually-hidden" id="block-crystal-main-menu-menu">Crystal Ridge Main</h2>
+  
+
+        
+        <ul class="reset d-flex ai-center jc-center menu">
+                                                <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-mountain-info"
+                                aria-expanded="false">Mountain Info</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/mountain-info/hours" class="d-flex ai-center" data-drupal-link-system-path="node/99">Hours</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/trail-map" class="d-flex ai-center" data-drupal-link-system-path="node/100">Trail Map</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/snow-report" class="d-flex ai-center" data-drupal-link-system-path="node/101">Snow Report</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/terrain-parks" class="d-flex ai-center" data-drupal-link-system-path="node/103">Terrain Parks</a>
+                                    </li>
+                                            <li class="menu-item menu-item--collapsed">
+                                            <a href="/mountain-info/events-calendar" class="d-flex ai-center" data-drupal-link-system-path="node/104">Events Calendar</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/safety-responsibility" class="d-flex ai-center" data-drupal-link-system-path="node/105">Safety &amp; Responsibility</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/about-us" title="History of Our Name" class="d-flex ai-center" data-drupal-link-system-path="node/242">About Us</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/mountain-info/weddings-events-0" class="d-flex ai-center" data-drupal-link-system-path="node/349">Weddings &amp; Events</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-ski-board"
+                                aria-expanded="false">Ski &amp; Board</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/ski-board/tickets" class="d-flex ai-center" data-drupal-link-system-path="node/108">Tickets</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/season-passes" class="d-flex ai-center" data-drupal-link-system-path="node/109">Season Passes</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/multi-visit-products" class="d-flex ai-center" data-drupal-link-system-path="node/354">Multi-Visit Products</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/ski-board-rentals" class="d-flex ai-center" data-drupal-link-system-path="node/197">Ski &amp; Board Rentals</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/services" class="d-flex ai-center" data-drupal-link-system-path="node/356">Services</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/ski-racing" class="d-flex ai-center" data-drupal-link-system-path="node/111">Ski Racing</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/group-bookings" class="d-flex ai-center" data-drupal-link-system-path="node/112">Group Bookings</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/ski-board/first-tracks-fridays" class="d-flex ai-center" data-drupal-link-system-path="node/270">First Tracks Fridays</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-tubing"
+                                aria-expanded="false">Tubing</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/tubing/tickets-hours" class="d-flex ai-center" data-drupal-link-system-path="node/114">Tickets &amp; hours</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/tubing/groups-parties" class="d-flex ai-center" data-drupal-link-system-path="node/116">Groups &amp; Parties</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded menu-item--active-trail">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-lessons"
+                                aria-expanded="false">Lessons</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/lessons/beginners-guide" class="d-flex ai-center" data-drupal-link-system-path="node/122">Beginner&#039;s Guide</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/lesson-catalog" class="d-flex ai-center" data-drupal-link-system-path="node/118">Lesson Catalog</a>
+                                    </li>
+                                            <li class="menu-item menu-item--active-trail">
+                                            <a href="/lessons/terrain-based-learning" class="d-flex ai-center is-active" data-drupal-link-system-path="node/119" aria-current="page">Terrain Based Learning</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="https://crystalridge.com/kids-clinics" class="d-flex ai-center">Kids Clinics</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/private-lessons" class="d-flex ai-center" data-drupal-link-system-path="node/120">Private Lessons</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="https://crystalridge.com/lessons/multi-week-lessons" class="d-flex ai-center">Multi-Week Academy</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lessons/packages-0" class="d-flex ai-center" data-drupal-link-system-path="node/277">Packages</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                                            <li class="menu-item menu-item--expanded">
+                                            <button class="reset-button d-flex ai-center f-icon f-heading"
+                                id="main-menu-contact"
+                                aria-expanded="false">Contact</button>
+                                    <div class="transition-visibility visibility-hidden opacity-0 f-heading submenu">
+        <ul class="reset menu">
+                                                        <li class="menu-item">
+                                            <a href="/contact/general" class="d-flex ai-center" data-drupal-link-system-path="node/125">General</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/employment" class="d-flex ai-center" data-drupal-link-system-path="node/149">Employment</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/contact/ski-patrol" class="d-flex ai-center" data-drupal-link-system-path="node/124">Ski Patrol</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/contact/faqs-0" class="d-flex ai-center" data-drupal-link-system-path="node/117">FAQ&#039;s</a>
+                                    </li>
+                                            <li class="menu-item menu-item--collapsed">
+                                            <a href="/contact/media-center" class="d-flex ai-center" data-drupal-link-system-path="node/194">Media Center</a>
+                                    </li>
+                                            <li class="menu-item">
+                                            <a href="/lost-items" class="d-flex ai-center" data-drupal-link-system-path="node/50">Lost Items</a>
+                                    </li>
+                    </ul>
+            </div>
+            
+                                    </li>
+                    </ul>
+                
+
+
+  </nav>
+
+        </div>
+
+        <div class="show-tp utility">
+
+    
+    
+    
+    <ul class="reset d-flex">
+        <li class="weather-icon">
+            <a href="/mountain-info/snow-report" class="d-block f-icon icon-gradient icon--snow" title="Weather Report">
+                <span class="visually-hidden">Weather Report</span>
+            </a>
+        </li>
+        <li>
+            <a href="/mountain-info/snow-report#webcams" class="d-block f-icon icon-gradient icon--webcam" title="Webcams">
+                <span class="visually-hidden">Webcams</span>
+            </a>
+        </li>
+        <li>
+            <a href="https://shop.crystalridge.com/account" target="_blank"
+               class="d-block f-icon icon-gradient icon--person"
+               title="Account">
+                <span class="visually-hidden">Account</span>
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+        
+        <a href="https://shop.crystalridge.com" target="_blank" class="button primary">Buy</a>
+
+    </div>
+</header>
+
+<div id="block-alert-bar" class="block block-config-pages block-config-pages-block">
+  
+    
+      
+
+    <div class="config_pages config_pages--type--alert-bar config_pages--view-mode--full config_pages--alert-bar--full bg-dark rte">
+
+        <div class="container t-body-small pos-relative">
+
+                
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy field--type-text-long field--label-hidden field__item"
+                        >
+
+            
+                                    <p>OPENING SOON - SNOWMAKING WHEN TEMPS ALLOW</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                            <p class="m-b-0 button-wrap">
+                    <a href="/ski-board/season-passes"
+                       target="" class="button-arrow">
+                        OWN YOUR WINTER
+                    </a>
+                </p>
+            
+            <button aria-label="Close alert bar" type="button" class="reset-button pos-absolute reset f-icon close"
+                    aria-controls="block-alert-bar">
+                <span class="visibility-hidden">Close</span>
+            </button>
+
+        </div>
+
+    </div>
+
+  </div>
+
+
+    
+
+    <main id="main-content" role="main"
+          class="  main-content">
+
+        <div class="  layout-content">
+
+            
+                      <div class="region region-content">
+    <div id="block-crystal-content" class="block block-system block-system-main-block">
+  
+    
+      
+
+<div data-history-node-id="119" class="node node--type-page node--view-mode-full has-hero-image" id="node-119">
+
+    
+
+<div class=" component-node">
+
+    
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+
+    
+
+<div class="container pos-relative row-padding p-t-0 inner-grid row-gap-0 hero with-image ">
+
+        
+        <div data-offset="20"
+             class="parallax row grid-inner-full pos-relative z-index-10 d-flex flex-direction-column jc-center title">
+            <h1>Terrain Based Learning</h1>
+
+                        
+        </div>
+        <div class="overflow-hidden border-radius grid-inner-full container-offset-right media-portrait image">
+            <div class="parallax" data-offset="40">
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-main-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper3.webp?itok=tYCeXaPa 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper3.webp?itok=-uLz_flw 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper3.webp?itok=wYY7YPJp 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper3.webp?itok=_3-pNUnT 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper3.webp?itok=dDdFsD_M 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper3.webp?itok=m9E6NQC2 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper3.webp?itok=dOHBBGu4 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper3.webp?itok=Qzv56eNm 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper3.png?itok=tYCeXaPa 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper3.png?itok=-uLz_flw 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper3.png?itok=wYY7YPJp 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper3.png?itok=_3-pNUnT 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper3.png?itok=dDdFsD_M 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper3.png?itok=m9E6NQC2 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper3.png?itok=dOHBBGu4 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper3.png?itok=Qzv56eNm 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="1920" height="1080" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.5625" data-aspectratio="1.7777777777778" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="terrain based learning area" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper3.png?itok=dOHBBGu4" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper3.png?itok=tYCeXaPa 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper3.png?itok=-uLz_flw 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper3.png?itok=wYY7YPJp 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper3.png?itok=_3-pNUnT 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper3.png?itok=dDdFsD_M 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper3.png?itok=m9E6NQC2 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper3.png?itok=dOHBBGu4 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper3.png?itok=Qzv56eNm 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </div>
+        </div>
+
+    
+                <img class="fade-in z-index-10 pos-absolute arrow" aria-hidden="true" alt="" loading="lazy"
+     src="/themes/custom/crystal/images/arrow-down-default.webp"  />
+    
+    <div class="parallax pos-absolute fade-in bg-img trees" data-offset="-40"></div>
+
+</div>
+
+    
+            
+
+            
+            
+                            <div class="node-content">
+
+                    
+                        
+                                                    <div class="grid-inner-full container inner-grid body">
+                                <div class="content-container">
+                                        
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden rte field__item"
+                        >
+
+            
+                                    <h3>Terrain Based Learning</h3>
+<h4>Like Training Wheels for Snow Sliding</h4>
+<p>At Crystal Ridge, our team of highly-qualified instructors is dedicated to providing you with the best beginner lesson programs in the country. From the equipment we provide you with to the terrain within our learning area, everything about your lesson experience has been designed to ensure your success and enjoyment. Our instructors will have you making your first turns on day one, and will help you to build the fundamental skills for a lifetime of fun on snow.</p>
+<p>Terrain Based Learning is widely recognized as a game-changing revolution within the snow industry and has been adopted by some of the best ski schools in the country. We are proud to offer the award-winning Terrain Based Learning method here at Crystal Ridge.</p>
+
+                
+            
+            </div>
+
+        
+    
+
+                                </div>
+                            </div>
+                        
+                        
+                        
+    
+
+
+    
+        <div class="field field--name-field-paragraphs field--type-entity-reference-revisions field--label-hidden row field__items">
+
+            
+                
+                                                                                    
+                                            <div class="field__item row paragraph-custom-cards">
+                            
+
+<div class="paragraph paragraph--type--custom-cards paragraph--view-mode--default" id="paragraph-870">
+
+    <div class="container inner-grid  component-content-cards">
+    <div class="grid-inner-2-10-large">
+
+        <div class="fade-in intro-copy">
+                            <h2>
+                    Ticket &amp; Rental Packages
+                </h2>
+                        <p>Our ticket and rental package give you everything you need to enjoy a day on the slopes or begin your lifetime of love on snow. These include: Lift Ticket, Equipment Rentals, as well as complimentary access to our Terrain Based Learning™ skills area for self-guided lesson and dedicated instructors.</p>
+<p class="t-micetype">TBL access is included with your ticket and rental package.</p>
+
+        </div>
+
+        <div class="columns columns-2 delay-grid-2">
+                                        
+
+<div class="paragraph paragraph--type--pricing-table paragraph--view-mode--default" id="paragraph-855">
+
+    
+
+<div class="fade-in  component-pricing-table">
+
+            <h3>
+            4 Hour Ticket &amp; Rental
+        </h3>
+                <div class="h5">Includes lift, rental, and Terrain Based Learning access</div>
+        
+
+    <div class="d-flex prices">
+                                <div class="discount-items items">
+                                    <h4 class="border-bottom h5">
+                        Adult (+13)
+                    </h4>
+                                <div class="d-flex flex-direction-column price-items">
+                                            <div class="reg-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Window Price
+                                </h5>
+                                                                                        <div class="price  h2 m-0">
+                                    $90</div>
+                            
+                            
+                        </div>
+                                            <div class="sale-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Online From
+                                </h5>
+                                                                                        <div class="price t-c-highlight h2 m-0">
+                                    $74</div>
+                            
+                                                                                                                                                                                                                                        <span class="tag">Save 18%</span>
+                                                            
+                        </div>
+                                    </div>
+            </div>
+                                <div class="discount-items items">
+                                    <h4 class="border-bottom h5">
+                        12 and under/65+
+                    </h4>
+                                <div class="d-flex flex-direction-column price-items">
+                                            <div class="reg-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Window Price
+                                </h5>
+                                                                                        <div class="price  h2 m-0">
+                                    $80</div>
+                            
+                            
+                        </div>
+                                            <div class="sale-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Online From
+                                </h5>
+                                                                                        <div class="price t-c-highlight h2 m-0">
+                                    $64</div>
+                            
+                                                                                                                                                                                                                                        <span class="tag">Save 20%</span>
+                                                            
+                        </div>
+                                    </div>
+            </div>
+            </div>
+
+
+    
+</div>
+
+</div>
+
+                            
+
+<div class="paragraph paragraph--type--pricing-table paragraph--view-mode--default" id="paragraph-862">
+
+    
+
+<div class="fade-in  component-pricing-table">
+
+            <h3>
+            All Day Ticket &amp; Rental
+        </h3>
+                <div class="h5">Includes lift, rental, and Terrain Based Learning access</div>
+        
+
+    <div class="d-flex prices">
+                                <div class="discount-items items">
+                                    <h4 class="border-bottom h5">
+                        Adult (+13)
+                    </h4>
+                                <div class="d-flex flex-direction-column price-items">
+                                            <div class="reg-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Window Price
+                                </h5>
+                                                                                        <div class="price  h2 m-0">
+                                    $105</div>
+                            
+                            
+                        </div>
+                                            <div class="sale-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Online From
+                                </h5>
+                                                                                        <div class="price t-c-highlight h2 m-0">
+                                    $85</div>
+                            
+                                                                                                                                                                                                                                        <span class="tag">Save 20%</span>
+                                                            
+                        </div>
+                                    </div>
+            </div>
+                                <div class="discount-items items">
+                                    <h4 class="border-bottom h5">
+                        12 and under/65+
+                    </h4>
+                                <div class="d-flex flex-direction-column price-items">
+                                            <div class="reg-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Window Price
+                                </h5>
+                                                                                        <div class="price  h2 m-0">
+                                    $95</div>
+                            
+                            
+                        </div>
+                                            <div class="sale-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Online From
+                                </h5>
+                                                                                        <div class="price t-c-highlight h2 m-0">
+                                    $74</div>
+                            
+                                                                                                                                                                                                                                        <span class="tag">Save 23%</span>
+                                                            
+                        </div>
+                                    </div>
+            </div>
+            </div>
+
+
+    
+</div>
+
+</div>
+
+                            
+
+<div class="paragraph paragraph--type--pricing-table paragraph--view-mode--default" id="paragraph-869">
+
+    
+
+<div class="fade-in  component-pricing-table">
+
+            <h3>
+            Weeknight (Monday-Thursday) Open - Close Ticket
+        </h3>
+                <div class="h5">Includes lift, rental, and Terrain Based Learning access</div>
+        
+
+    <div class="d-flex prices">
+                                <div class="discount-items items">
+                                    <h4 class="border-bottom h5">
+                        Adult (13+)
+                    </h4>
+                                <div class="d-flex flex-direction-column price-items">
+                                            <div class="reg-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Window Price
+                                </h5>
+                                                                                        <div class="price  h2 m-0">
+                                    $75</div>
+                            
+                            
+                        </div>
+                                            <div class="sale-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Online From
+                                </h5>
+                                                                                        <div class="price t-c-highlight h2 m-0">
+                                    $59</div>
+                            
+                                                                                                                                                                                                                                        <span class="tag">Save 22%</span>
+                                                            
+                        </div>
+                                    </div>
+            </div>
+                                <div class="discount-items items">
+                                    <h4 class="border-bottom h5">
+                        12 and under/65+
+                    </h4>
+                                <div class="d-flex flex-direction-column price-items">
+                                            <div class="reg-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Window Price
+                                </h5>
+                                                                                        <div class="price  h2 m-0">
+                                    $65</div>
+                            
+                            
+                        </div>
+                                            <div class="sale-price item">
+                                                                                        <h5 class="t-micetype">
+                                    Online From
+                                </h5>
+                                                                                        <div class="price t-c-highlight h2 m-0">
+                                    $59</div>
+                            
+                                                                                                                                                                                                                                        <span class="tag">Save 10%</span>
+                                                            
+                        </div>
+                                    </div>
+            </div>
+            </div>
+
+
+    
+</div>
+
+</div>
+
+                            </div>
+
+    </div>
+</div>
+
+</div>
+
+                        </div>
+                    
+                
+                                                                                    
+                                            <div class="field__item row paragraph-single-column-copy">
+                            
+
+<div class="paragraph paragraph--type--single-column-copy paragraph--view-mode--default" id="paragraph-1399">
+
+    
+<div class="container inner-grid  component-single-column-copy">
+
+    <div class="fade-in content-container width--normal ">
+
+                            
+                        
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p><a class="button large" href="https://shop.crystalridge.com/lifttickets">Buy Package</a></p>
+
+                
+            
+            </div>
+
+        
+    
+
+        
+    </div>
+
+</div>
+
+
+</div>
+
+                        </div>
+                    
+                
+                                                                                    
+                                            <div class="field__item row paragraph-from-library">
+                                
+
+
+    <div class="paragraph paragraph--type--from-library paragraph--view-mode--default" id="paragraph-913">
+
+                        
+
+
+
+    
+        
+                        
+            <div class="field field--name-paragraphs field--type-entity-reference-revisions field--label-hidden field__item"
+                        >
+
+            
+                                    
+
+<div class="paragraph paragraph--type--terrain-based-learning paragraph--view-mode--default" id="paragraph-911">
+
+    
+
+
+<div class="bg-dark row-padding  component-terrain-based-learning">
+
+    
+<div class="container inner-grid row component-single-column-copy">
+
+    <div class="fade-in content-container width-- ">
+
+                    <h2>
+                What is Terrain Based Learning?
+            </h2>
+        
+                        
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p>Simply put, Terrain Based Learning makes learning to ski or snowboard easier and more fun. By using specifically shaped snow features to naturally control your speed and body position, Terrain Based Learning removes the traditional fears and anxieties associated with your first time sliding on snow, allowing you to focus purely on the fun!</p>
+<p>Using Terrain Based Learning, we’ve simplified the process down to five simple steps. To begin your lesson, head to the Flats. Find Station 1, then follow the instruction on the signage and feel free to ask one of our instructors in the <strong>bright green Helmet covers</strong> if you need additional assistance.</p>
+<p><strong>TBL access is included with your ticket and rental package.</strong></p>
+
+                
+            
+            </div>
+
+        
+    
+
+        
+    </div>
+
+</div>
+
+
+    <div class="container row inner-grid row-gap-row scroller">
+
+        <div class="fade-in scroller-ui pos-sticky">
+            <span class="scroller-ui__label t-micetype t-align-center d-block">never-ever</span>
+            <div class="pos-relative h-100 scroller-ui__inner">
+                <div class="pos-absolute scroller-ui__arrow">
+                    <span class="visually-hidden">arrow</span>
+                    <img class="fade-in arrow" aria-hidden="true" alt="" loading="lazy"
+     src="/themes/custom/switz/images/arrow-down-white.webp"  />
+                </div>
+            </div>
+            <span class="scroller-ui__label t-micetype t-align-center d-block">never stopping</span>
+        </div>
+
+                                            <div class="fade-in item">
+                <h3 class="h2">
+                    <span class="d-flex jc-space-between">
+                        <span>Station</span>
+                        <span>One</span>
+                    </span>
+                </h3>
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=9_GtC8hi 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=ZZVECgR0 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=4p1etgRb 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=aJ-7o7oq 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=QUnes4_O 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=iBBbz39L 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=Z-Syd3Ln 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.webp?itok=EGpLKrHm 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=9_GtC8hi 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=ZZVECgR0 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=4p1etgRb 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=aJ-7o7oq 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=QUnes4_O 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=iBBbz39L 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=Z-Syd3Ln 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=EGpLKrHm 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2226" height="832" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.37376460017969" data-aspectratio="2.6754807692308" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="flats diagram" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=Z-Syd3Ln" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=9_GtC8hi 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=ZZVECgR0 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=4p1etgRb 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=aJ-7o7oq 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=QUnes4_O 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=iBBbz39L 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=Z-Syd3Ln 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%201_1.png?itok=EGpLKrHm 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                <div class="columns row-gap-base">
+                    <h4 class="h1">Flats</h4>
+                    <div class="rte copy">
+                            
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p>In the Flats, you will meet your instructor and fellow lesson participants. Here’s where you’ll get familiar with your equipment and the basic ranges of motion needed for your time on the snow.</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                                                                            <p>
+                                <button class="reset-button button primary reverse play open-modal"
+                                        aria-controls="modal-0" aria-haspopup="dialog"
+                                        data-video='    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DXCtESjnJxD4&amp;max_width=0&amp;max_height=0&amp;hash=ljS5b3MuXepSTy7JU8Q4k3w3sq_oUHX3yvyWOfRhjq4&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 1 - The Flats"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+' data-dialog="modal-0">
+                                    WATCH VIDEO
+                                </button>
+                            </p>
+                            <dialog class="h-100vh w-100 modal border-none flex-direction-column jc-center"
+                                    id="modal-0"
+                                    aria-labelledby="terrain based learning video modal"
+                                    aria-describedby="skills based video embed" aria-modal="true">
+                                <div class="inner-grid">
+                                    <div class="grid-inner-2-10-large">
+                                        <form class="t-align-right pos-fixed" method="dialog">
+                                            <button class="f-icon reset-button modal__close"><span
+                                                        class="visually-hidden">Close</span>
+                                            </button>
+                                        </form>
+                                        <div class="modal__inner">
+                                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DXCtESjnJxD4&amp;max_width=0&amp;max_height=0&amp;hash=ljS5b3MuXepSTy7JU8Q4k3w3sq_oUHX3yvyWOfRhjq4&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 1 - The Flats"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </dialog>
+                                            </div>
+
+                </div>
+            </div>
+                                            <div class="fade-in item">
+                <h3 class="h2">
+                    <span class="d-flex jc-space-between">
+                        <span>Station</span>
+                        <span>Two</span>
+                    </span>
+                </h3>
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=xGXWzGnL 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=p4-JHCAa 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=PX1tTQsc 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=8ddx6Eqi 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=px3WS858 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=-4GnMrW- 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=X2kfFXGA 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.webp?itok=kL0bqkS7 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=xGXWzGnL 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=p4-JHCAa 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=PX1tTQsc 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=8ddx6Eqi 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=px3WS858 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=-4GnMrW- 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=X2kfFXGA 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=kL0bqkS7 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2226" height="832" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.37376460017969" data-aspectratio="2.6754807692308" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="mini pipe diagram" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=X2kfFXGA" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=xGXWzGnL 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=p4-JHCAa 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=PX1tTQsc 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=8ddx6Eqi 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=px3WS858 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=-4GnMrW- 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=X2kfFXGA 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%203_0.png?itok=kL0bqkS7 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                <div class="columns row-gap-base">
+                    <h4 class="h1">Mini-Pipe</h4>
+                    <div class="rte copy">
+                            
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p>In the Mini-Pipe, you will have your first experience with sliding on snow. Here’s where you’ll learn to pump the terrain, steer, and slide forward and backwards.</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                                                                            <p>
+                                <button class="reset-button button primary reverse play open-modal"
+                                        aria-controls="modal-1" aria-haspopup="dialog"
+                                        data-video='    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DT_btU4GjASI&amp;max_width=0&amp;max_height=0&amp;hash=H10cYHUbkUG8V6qGUzPdidWikZHN0d26cuf-ix-bAIg&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 2 - The Mini Pipe"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+' data-dialog="modal-1">
+                                    WATCH VIDEO
+                                </button>
+                            </p>
+                            <dialog class="h-100vh w-100 modal border-none flex-direction-column jc-center"
+                                    id="modal-1"
+                                    aria-labelledby="terrain based learning video modal"
+                                    aria-describedby="skills based video embed" aria-modal="true">
+                                <div class="inner-grid">
+                                    <div class="grid-inner-2-10-large">
+                                        <form class="t-align-right pos-fixed" method="dialog">
+                                            <button class="f-icon reset-button modal__close"><span
+                                                        class="visually-hidden">Close</span>
+                                            </button>
+                                        </form>
+                                        <div class="modal__inner">
+                                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DT_btU4GjASI&amp;max_width=0&amp;max_height=0&amp;hash=H10cYHUbkUG8V6qGUzPdidWikZHN0d26cuf-ix-bAIg&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 2 - The Mini Pipe"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </dialog>
+                                            </div>
+
+                </div>
+            </div>
+                                            <div class="fade-in item">
+                <h3 class="h2">
+                    <span class="d-flex jc-space-between">
+                        <span>Station</span>
+                        <span>Three</span>
+                    </span>
+                </h3>
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=XVct5Idh 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=iD3svAKX 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=eo6fmEuI 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=9lOD2Czm 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=m34MgkMC 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=cV53E4JD 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=_fS2w0pF 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.webp?itok=cmpeDhZf 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=XVct5Idh 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=iD3svAKX 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=eo6fmEuI 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=9lOD2Czm 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=m34MgkMC 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=cV53E4JD 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=_fS2w0pF 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=cmpeDhZf 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2226" height="832" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.37376460017969" data-aspectratio="2.6754807692308" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="rollers diagram" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=_fS2w0pF" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=XVct5Idh 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=iD3svAKX 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=eo6fmEuI 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=9lOD2Czm 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=m34MgkMC 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=cV53E4JD 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=_fS2w0pF 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%204_0.png?itok=cmpeDhZf 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                <div class="columns row-gap-base">
+                    <h4 class="h1">Rollers</h4>
+                    <div class="rte copy">
+                            
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p>The Rollers are where you will get your first taste of what it’s like to experience the thrills of gravity. Here’s where you will gain confidence in sliding downhill while the gently rolling terrain helps to naturally control your speed.</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                                                                            <p>
+                                <button class="reset-button button primary reverse play open-modal"
+                                        aria-controls="modal-2" aria-haspopup="dialog"
+                                        data-video='    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DspKBoCyelGY&amp;max_width=0&amp;max_height=0&amp;hash=0Ln2VfhmaFty3ub8CA3W1qRZFjiZSGJS8ucUbB4taUg&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 3 - The Rollers"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+' data-dialog="modal-2">
+                                    WATCH VIDEO
+                                </button>
+                            </p>
+                            <dialog class="h-100vh w-100 modal border-none flex-direction-column jc-center"
+                                    id="modal-2"
+                                    aria-labelledby="terrain based learning video modal"
+                                    aria-describedby="skills based video embed" aria-modal="true">
+                                <div class="inner-grid">
+                                    <div class="grid-inner-2-10-large">
+                                        <form class="t-align-right pos-fixed" method="dialog">
+                                            <button class="f-icon reset-button modal__close"><span
+                                                        class="visually-hidden">Close</span>
+                                            </button>
+                                        </form>
+                                        <div class="modal__inner">
+                                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DspKBoCyelGY&amp;max_width=0&amp;max_height=0&amp;hash=0Ln2VfhmaFty3ub8CA3W1qRZFjiZSGJS8ucUbB4taUg&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 3 - The Rollers"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </dialog>
+                                            </div>
+
+                </div>
+            </div>
+                                            <div class="fade-in item">
+                <h3 class="h2">
+                    <span class="d-flex jc-space-between">
+                        <span>Station</span>
+                        <span>Four</span>
+                    </span>
+                </h3>
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=LgU0q2Bs 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=xBwNYiip 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=PrnKNwus 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=CySPW8SF 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=AWV0clHD 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=EULRrMXt 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=1CYO1m9X 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.webp?itok=laNiNbrl 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=LgU0q2Bs 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=xBwNYiip 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=PrnKNwus 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=CySPW8SF 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=AWV0clHD 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=EULRrMXt 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=1CYO1m9X 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=laNiNbrl 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2226" height="832" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.37376460017969" data-aspectratio="2.6754807692308" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="banked turns diagram" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=1CYO1m9X" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=LgU0q2Bs 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=xBwNYiip 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=PrnKNwus 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=CySPW8SF 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=AWV0clHD 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=EULRrMXt 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=1CYO1m9X 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%205_0.png?itok=laNiNbrl 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                <div class="columns row-gap-base">
+                    <h4 class="h1">Banked Turns</h4>
+                    <div class="rte copy">
+                            
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p>Now you are ready for your first turns! The subtle banking of these turns will gently help to redirect your skis or board through your first series of turns.</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                                                                            <p>
+                                <button class="reset-button button primary reverse play open-modal"
+                                        aria-controls="modal-3" aria-haspopup="dialog"
+                                        data-video='    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3Dz7YKmGi44s8&amp;max_width=0&amp;max_height=0&amp;hash=YZkBTard_tGDvf10cgdAAGogjZ6WY3CRo3BAVB7mHMo&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 4 - The Banked Turns"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+' data-dialog="modal-3">
+                                    WATCH VIDEO
+                                </button>
+                            </p>
+                            <dialog class="h-100vh w-100 modal border-none flex-direction-column jc-center"
+                                    id="modal-3"
+                                    aria-labelledby="terrain based learning video modal"
+                                    aria-describedby="skills based video embed" aria-modal="true">
+                                <div class="inner-grid">
+                                    <div class="grid-inner-2-10-large">
+                                        <form class="t-align-right pos-fixed" method="dialog">
+                                            <button class="f-icon reset-button modal__close"><span
+                                                        class="visually-hidden">Close</span>
+                                            </button>
+                                        </form>
+                                        <div class="modal__inner">
+                                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3Dz7YKmGi44s8&amp;max_width=0&amp;max_height=0&amp;hash=YZkBTard_tGDvf10cgdAAGogjZ6WY3CRo3BAVB7mHMo&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 4 - The Banked Turns"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </dialog>
+                                            </div>
+
+                </div>
+            </div>
+                                            <div class="fade-in item">
+                <h3 class="h2">
+                    <span class="d-flex jc-space-between">
+                        <span>Station</span>
+                        <span>Five</span>
+                    </span>
+                </h3>
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=l3_JVwBu 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=Z3R_XHbO 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=hQcPAx2R 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=uohbjbkC 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=ZaZD4Y70 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=uHgzpW_G 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=R564BMQ5 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.webp?itok=Dt4Y892q 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="299" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=l3_JVwBu 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=Z3R_XHbO 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=hQcPAx2R 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=uohbjbkC 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=ZaZD4Y70 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=uHgzpW_G 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=R564BMQ5 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=Dt4Y892q 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2226" height="832" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.37376460017969" data-aspectratio="2.6754807692308" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="the perfect slope diagram" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=R564BMQ5" data-srcset="/sites/default/files/styles/scale_320/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=l3_JVwBu 320w, /sites/default/files/styles/scale_480/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=Z3R_XHbO 480w, /sites/default/files/styles/scale_640/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=hQcPAx2R 640w, /sites/default/files/styles/scale_800/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=uohbjbkC 800w, /sites/default/files/styles/scale_1024/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=ZaZD4Y70 1024w, /sites/default/files/styles/scale_1280/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=uHgzpW_G 1280w, /sites/default/files/styles/scale_1440/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=R564BMQ5 1440w, /sites/default/files/styles/scale_1920/public/2024-07/279077232_410878777545204_6806384045856628680_n%202_0.png?itok=Dt4Y892q 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+                <div class="columns row-gap-base">
+                    <h4 class="h1">The Perfect Slope</h4>
+                    <div class="rte copy">
+                            
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-copy-first-column field--type-text-long field--label-hidden rte field__item"
+                        >
+
+            
+                                    <p>After mastering the Banked Turns, you are ready to put it all together for yourself. On the Perfect Slope, you’re in control. Here you will make your first unassisted turns and build the skills and confidence needed to head up the mountain to our beginner terrain.</p>
+
+                
+            
+            </div>
+
+        
+    
+
+
+                                                                            <p>
+                                <button class="reset-button button primary reverse play open-modal"
+                                        aria-controls="modal-4" aria-haspopup="dialog"
+                                        data-video='    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DCiK7MNKyFi0&amp;max_width=0&amp;max_height=0&amp;hash=wAtRAa0ZgAKJqG5VJQbQmWJ0rgQe8qagPv3GEaJWrl0&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 5 - The Perfect Slope"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+' data-dialog="modal-4">
+                                    WATCH VIDEO
+                                </button>
+                            </p>
+                            <dialog class="h-100vh w-100 modal border-none flex-direction-column jc-center"
+                                    id="modal-4"
+                                    aria-labelledby="terrain based learning video modal"
+                                    aria-describedby="skills based video embed" aria-modal="true">
+                                <div class="inner-grid">
+                                    <div class="grid-inner-2-10-large">
+                                        <form class="t-align-right pos-fixed" method="dialog">
+                                            <button class="f-icon reset-button modal__close"><span
+                                                        class="visually-hidden">Close</span>
+                                            </button>
+                                        </form>
+                                        <div class="modal__inner">
+                                                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-oembed-video field--type-string field--label-hidden field__item"
+                        >
+
+            
+                                    <iframe src="https://crystalridge.com/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DCiK7MNKyFi0&amp;max_width=0&amp;max_height=0&amp;hash=wAtRAa0ZgAKJqG5VJQbQmWJ0rgQe8qagPv3GEaJWrl0&amp;media_oembed_control%5Bprovider_name%5D=YouTube&amp;media_oembed_control%5Bsettings%5D%5Bvideo_autoplay%5D=1&amp;media_oembed_control%5Bsettings%5D%5Bvideo_background%5D=0" width="200" height="113" class="media-oembed-content" loading="eager" title="Terrain Based Learning - Ski Station 5 - The Perfect Slope"></iframe>
+
+                
+            
+            </div>
+
+        
+    
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </dialog>
+                                            </div>
+
+                </div>
+            </div>
+            </div>
+
+</div>
+
+</div>
+
+                
+            
+            </div>
+
+        
+    
+
+        
+    </div>
+
+                        </div>
+                    
+                
+                                                                                    
+                                            <div class="field__item row paragraph-media-slideshow">
+                            
+
+<div class="paragraph paragraph--type--media-slideshow paragraph--view-mode--default" id="paragraph-2011">
+
+    
+
+<div class=" component-carousel">
+
+    <div class="fade-in container inner-grid carousel-heading">
+        <div class="grid-inner-2-10-large">
+                        
+                </div>
+    </div>
+
+                    
+    
+
+
+    
+        <div class="field field--name-field-medias field--type-entity-reference field--label-hidden default-carousel carousel field__items">
+
+                        <div class="slides-wrap ">
+                
+                
+                                        
+                                            <div class="field__item">
+                            
+    
+
+<article class="media media--type-image media--view-mode-with-details">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Crystal___Ridge2026_7.webp?itok=eXuS12Tl 320w, /sites/default/files/styles/scale_480/public/2026-10/Crystal___Ridge2026_7.webp?itok=Ov9WvPin 480w, /sites/default/files/styles/scale_640/public/2026-10/Crystal___Ridge2026_7.webp?itok=OIeSbRhy 640w, /sites/default/files/styles/scale_800/public/2026-10/Crystal___Ridge2026_7.webp?itok=HVhvfQb1 800w, /sites/default/files/styles/scale_1024/public/2026-10/Crystal___Ridge2026_7.webp?itok=hVS8k4Ty 1024w, /sites/default/files/styles/scale_1920/public/2026-10/Crystal___Ridge2026_7.webp?itok=P4kITvNY 1200w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Crystal___Ridge2026_7.JPG?itok=eXuS12Tl 320w, /sites/default/files/styles/scale_480/public/2026-10/Crystal___Ridge2026_7.JPG?itok=Ov9WvPin 480w, /sites/default/files/styles/scale_640/public/2026-10/Crystal___Ridge2026_7.JPG?itok=OIeSbRhy 640w, /sites/default/files/styles/scale_800/public/2026-10/Crystal___Ridge2026_7.JPG?itok=HVhvfQb1 800w, /sites/default/files/styles/scale_1024/public/2026-10/Crystal___Ridge2026_7.JPG?itok=hVS8k4Ty 1024w, /sites/default/files/styles/scale_1920/public/2026-10/Crystal___Ridge2026_7.JPG?itok=P4kITvNY 1200w" data-sizes="auto"/>
+                  <img loading="lazy" width="1200" height="800" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.66666666666667" data-aspectratio="1.5" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Snowy ski slope overlooking a town, with skiers and snowboarders descending." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-10/Crystal___Ridge2026_7.JPG?itok=WCInD5vv" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Crystal___Ridge2026_7.JPG?itok=eXuS12Tl 320w, /sites/default/files/styles/scale_480/public/2026-10/Crystal___Ridge2026_7.JPG?itok=Ov9WvPin 480w, /sites/default/files/styles/scale_640/public/2026-10/Crystal___Ridge2026_7.JPG?itok=OIeSbRhy 640w, /sites/default/files/styles/scale_800/public/2026-10/Crystal___Ridge2026_7.JPG?itok=HVhvfQb1 800w, /sites/default/files/styles/scale_1024/public/2026-10/Crystal___Ridge2026_7.JPG?itok=hVS8k4Ty 1024w, /sites/default/files/styles/scale_1920/public/2026-10/Crystal___Ridge2026_7.JPG?itok=P4kITvNY 1200w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                        </div>
+                    
+                
+                                        
+                                            <div class="field__item">
+                            
+    
+
+<article class="media media--type-image media--view-mode-with-details">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-09/CrystalRidge2026_4%20Large.webp?itok=h0D9tGJD 320w, /sites/default/files/styles/scale_480/public/2026-09/CrystalRidge2026_4%20Large.webp?itok=DWfECtdI 480w, /sites/default/files/styles/scale_640/public/2026-09/CrystalRidge2026_4%20Large.webp?itok=0MO3W_7u 640w, /sites/default/files/styles/scale_800/public/2026-09/CrystalRidge2026_4%20Large.webp?itok=Ank8PjbC 800w, /sites/default/files/styles/scale_1024/public/2026-09/CrystalRidge2026_4%20Large.webp?itok=yL_eesb2 1024w, /sites/default/files/styles/scale_1920/public/2026-09/CrystalRidge2026_4%20Large.webp?itok=nYijg1Xc 1280w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="533" data-srcset="/sites/default/files/styles/scale_320/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=h0D9tGJD 320w, /sites/default/files/styles/scale_480/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=DWfECtdI 480w, /sites/default/files/styles/scale_640/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=0MO3W_7u 640w, /sites/default/files/styles/scale_800/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=Ank8PjbC 800w, /sites/default/files/styles/scale_1024/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=yL_eesb2 1024w, /sites/default/files/styles/scale_1920/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=nYijg1Xc 1280w" data-sizes="auto"/>
+                  <img loading="lazy" width="1280" height="853" data-x="50" data-y="50.058616647128" style="--focal-point: 50% 50.058616647128%;--intrinsic: 0.66640625" data-aspectratio="1.5005861664713" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Adult helping two young children walk in the snow." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=Yx8O1Y-T" data-srcset="/sites/default/files/styles/scale_320/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=h0D9tGJD 320w, /sites/default/files/styles/scale_480/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=DWfECtdI 480w, /sites/default/files/styles/scale_640/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=0MO3W_7u 640w, /sites/default/files/styles/scale_800/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=Ank8PjbC 800w, /sites/default/files/styles/scale_1024/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=yL_eesb2 1024w, /sites/default/files/styles/scale_1920/public/2026-09/CrystalRidge2026_4%20Large.jpeg?itok=nYijg1Xc 1280w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                        </div>
+                    
+                
+                                        
+                                            <div class="field__item">
+                            
+    
+
+<article class="media media--type-image media--view-mode-with-details">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="435" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=pq3hm_sd 320w, /sites/default/files/styles/scale_480/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=sLUEZoPG 480w, /sites/default/files/styles/scale_640/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=xG1NhCKI 640w, /sites/default/files/styles/scale_800/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=ODfEHnwN 800w, /sites/default/files/styles/scale_1024/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=tay1pJfh 1024w, /sites/default/files/styles/scale_1280/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=RXSg8hRI 1280w, /sites/default/files/styles/scale_1440/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=0MBjqI0X 1440w, /sites/default/files/styles/scale_1920/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.webp?itok=YHIrWqqa 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="435" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=pq3hm_sd 320w, /sites/default/files/styles/scale_480/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=sLUEZoPG 480w, /sites/default/files/styles/scale_640/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=xG1NhCKI 640w, /sites/default/files/styles/scale_800/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=ODfEHnwN 800w, /sites/default/files/styles/scale_1024/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=tay1pJfh 1024w, /sites/default/files/styles/scale_1280/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=RXSg8hRI 1280w, /sites/default/files/styles/scale_1440/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=0MBjqI0X 1440w, /sites/default/files/styles/scale_1920/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=YHIrWqqa 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="2594" height="1410" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.54356206630686" data-aspectratio="1.8397163120567" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Aerial view of skiers and snowboarders on a snowy hillside near a ski lodge" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=0MBjqI0X" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=pq3hm_sd 320w, /sites/default/files/styles/scale_480/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=sLUEZoPG 480w, /sites/default/files/styles/scale_640/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=xG1NhCKI 640w, /sites/default/files/styles/scale_800/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=ODfEHnwN 800w, /sites/default/files/styles/scale_1024/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=tay1pJfh 1024w, /sites/default/files/styles/scale_1280/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=RXSg8hRI 1280w, /sites/default/files/styles/scale_1440/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=0MBjqI0X 1440w, /sites/default/files/styles/scale_1920/public/2026-10/Screenshot%202026-01-11%20at%207.56.09%E2%80%AFAM.png?itok=YHIrWqqa 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                        </div>
+                    
+                
+                                        
+                                            <div class="field__item">
+                            
+    
+
+<article class="media media--type-image media--view-mode-with-details">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=_1iiFta9 320w, /sites/default/files/styles/scale_480/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=S2BHmmpl 480w, /sites/default/files/styles/scale_640/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=sGnm0WfW 640w, /sites/default/files/styles/scale_800/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=yZpz_2wm 800w, /sites/default/files/styles/scale_1024/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=o7Jmx66r 1024w, /sites/default/files/styles/scale_1280/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=ULdM1qjA 1280w, /sites/default/files/styles/scale_1440/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=ajsa4krW 1440w, /sites/default/files/styles/scale_1920/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.webp?itok=HTbKqHGZ 1920w" data-sizes="auto"/>
+              <source type="image/jpeg" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=_1iiFta9 320w, /sites/default/files/styles/scale_480/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=S2BHmmpl 480w, /sites/default/files/styles/scale_640/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=sGnm0WfW 640w, /sites/default/files/styles/scale_800/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=yZpz_2wm 800w, /sites/default/files/styles/scale_1024/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=o7Jmx66r 1024w, /sites/default/files/styles/scale_1280/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=ULdM1qjA 1280w, /sites/default/files/styles/scale_1440/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=ajsa4krW 1440w, /sites/default/files/styles/scale_1920/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=HTbKqHGZ 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="4608" height="2592" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.5625" data-aspectratio="1.7777777777778" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Child in a patterned snowsuit skiing on a sunny slope." class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=ajsa4krW" data-srcset="/sites/default/files/styles/scale_320/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=_1iiFta9 320w, /sites/default/files/styles/scale_480/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=S2BHmmpl 480w, /sites/default/files/styles/scale_640/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=sGnm0WfW 640w, /sites/default/files/styles/scale_800/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=yZpz_2wm 800w, /sites/default/files/styles/scale_1024/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=o7Jmx66r 1024w, /sites/default/files/styles/scale_1280/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=ULdM1qjA 1280w, /sites/default/files/styles/scale_1440/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=ajsa4krW 1440w, /sites/default/files/styles/scale_1920/public/2026-10/1_15_23%20Kid%20Skiing%20TBL%20Banked%20Turns.JPG?itok=HTbKqHGZ 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                        </div>
+                    
+                
+                            </div>
+            <div class="fade-in container d-flex ai-center jc-center pos-relative carousel-utils">
+    <div class="pos-absolute w-100 h-100 d-flex jc-space-between carousel-arrows"></div>
+            <div class="h3 m-0 carousel-count">
+            <span class="current">1</span><span class="divider">/</span><span class="total"></span>
+        </div>
+    </div>
+            
+        </div>
+
+    
+
+        
+</div>
+
+    
+</div>
+
+                        </div>
+                    
+                
+                
+        </div>
+
+    
+
+
+                                        
+                </div>
+            
+
+            
+
+            
+
+            
+
+            
+                <div class="row container inner-grid related-content">
+                    <div class="grid-inner-2-10-large component-content-cards">
+
+                                                    <h2 class="fade-in">Related Content</h2>
+                        
+                                                
+                        <div class="columns columns-3 delay-grid-3">
+                                                            
+
+
+
+
+<div data-history-node-id="277" class="node node--type-page node--view-mode-card" id="node-277">
+
+    
+
+    <div class="fade-in pos-relative  component-card">
+
+    <div class="image-border media-portrait image">
+                    <a href="/lessons/packages-0" class="image" tabindex="-1" aria-hidden="true">
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-main-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=v2xkEDV4 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=aJUq1gKI 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=pcsLdcG8 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=2pMmR8_H 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=M4E9rsXl 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=GXusY_tH 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=zX870CHI 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=Sfzz9tM2 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=v2xkEDV4 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=aJUq1gKI 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=pcsLdcG8 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=2pMmR8_H 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=M4E9rsXl 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=GXusY_tH 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=zX870CHI 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=Sfzz9tM2 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="1920" height="1080" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.5625" data-aspectratio="1.7777777777778" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="people loading onto conveyor belt on bunny hill" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=zX870CHI" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=v2xkEDV4 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=aJUq1gKI 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=pcsLdcG8 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=2pMmR8_H 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=M4E9rsXl 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=GXusY_tH 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=zX870CHI 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=Sfzz9tM2 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </a>
+            </div>
+
+    <div class="copy">
+
+                            <h3>
+                            <a class="d-block" href="/lessons/packages-0">Packages</a>
+                    </h3>
+                            
+            <p>
+                <a href="/lessons/packages-0" class="button secondary" tabindex="-1" aria-hidden="true">
+
+    Read More
+    
+            <span class="visually-hidden">: Packages</span>
+    
+</a>
+            </p>
+            </div>
+
+</div>
+
+</div>
+
+                                                            
+
+
+
+
+<div data-history-node-id="121" class="node node--type-page node--view-mode-card" id="node-121">
+
+    
+
+    <div class="fade-in pos-relative  component-card">
+
+    <div class="image-border media-portrait image">
+                    <a href="/lessons/multi-week-lessons" class="image" tabindex="-1" aria-hidden="true">
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-main-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="800" data-srcset="/sites/default/files/styles/scale_320/public/2024-12/website%20crystal3.webp?itok=TN8S-Ig0 320w, /sites/default/files/styles/scale_480/public/2024-12/website%20crystal3.webp?itok=8TtIL-or 480w, /sites/default/files/styles/scale_640/public/2024-12/website%20crystal3.webp?itok=5dOBw6qK 640w, /sites/default/files/styles/scale_800/public/2024-12/website%20crystal3.webp?itok=GcvqTaTf 800w, /sites/default/files/styles/scale_1024/public/2024-12/website%20crystal3.webp?itok=-SnPwGQd 1024w, /sites/default/files/styles/scale_1920/public/2024-12/website%20crystal3.webp?itok=88a9_jZ2 1080w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="800" data-srcset="/sites/default/files/styles/scale_320/public/2024-12/website%20crystal3.png?itok=TN8S-Ig0 320w, /sites/default/files/styles/scale_480/public/2024-12/website%20crystal3.png?itok=8TtIL-or 480w, /sites/default/files/styles/scale_640/public/2024-12/website%20crystal3.png?itok=5dOBw6qK 640w, /sites/default/files/styles/scale_800/public/2024-12/website%20crystal3.png?itok=GcvqTaTf 800w, /sites/default/files/styles/scale_1024/public/2024-12/website%20crystal3.png?itok=-SnPwGQd 1024w, /sites/default/files/styles/scale_1920/public/2024-12/website%20crystal3.png?itok=88a9_jZ2 1080w" data-sizes="auto"/>
+                  <img loading="lazy" width="1080" height="1080" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 1" data-aspectratio="1" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="instructor and snowboarding student" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2024-12/website%20crystal3.png?itok=GBMQeXsC" data-srcset="/sites/default/files/styles/scale_320/public/2024-12/website%20crystal3.png?itok=TN8S-Ig0 320w, /sites/default/files/styles/scale_480/public/2024-12/website%20crystal3.png?itok=8TtIL-or 480w, /sites/default/files/styles/scale_640/public/2024-12/website%20crystal3.png?itok=5dOBw6qK 640w, /sites/default/files/styles/scale_800/public/2024-12/website%20crystal3.png?itok=GcvqTaTf 800w, /sites/default/files/styles/scale_1024/public/2024-12/website%20crystal3.png?itok=-SnPwGQd 1024w, /sites/default/files/styles/scale_1920/public/2024-12/website%20crystal3.png?itok=88a9_jZ2 1080w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </a>
+            </div>
+
+    <div class="copy">
+
+                            <h3>
+                            <a class="d-block" href="/lessons/multi-week-lessons">Multi-Week Academy</a>
+                    </h3>
+                                
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden rte field__item"
+                        >
+
+            
+                                      <p>Crystal Ridge is happy to offer multi-week lessons to children and adults to reinforce skills and build confidence with consistent weekly instruction.</p>
+
+
+
+                
+            
+            </div>
+
+        
+    
+
+            <p>
+                <a href="/lessons/multi-week-lessons" class="button secondary" tabindex="-1" aria-hidden="true">
+
+    Read More
+    
+            <span class="visually-hidden">: Multi-Week Academy</span>
+    
+</a>
+            </p>
+            </div>
+
+</div>
+
+</div>
+
+                                                            
+
+
+
+
+<div data-history-node-id="122" class="node node--type-page node--view-mode-card" id="node-122">
+
+    
+
+    <div class="fade-in pos-relative  component-card">
+
+    <div class="image-border media-portrait image">
+                    <a href="/lessons/beginners-guide" class="image" tabindex="-1" aria-hidden="true">
+                    
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-main-image field--type-entity-reference field--label-hidden field__item"
+                        >
+
+            
+                                    
+    
+
+<article class="media media--type-image media--view-mode-default">
+
+    
+
+    
+        
+            
+                
+
+
+
+    
+        
+                        
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"
+                        >
+
+            
+                                        <picture>
+                  <source type="image/webp" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=v2xkEDV4 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=aJUq1gKI 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=pcsLdcG8 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=2pMmR8_H 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=M4E9rsXl 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=GXusY_tH 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=zX870CHI 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper5_0.webp?itok=Sfzz9tM2 1920w" data-sizes="auto"/>
+              <source type="image/png" width="800" height="450" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=v2xkEDV4 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=aJUq1gKI 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=pcsLdcG8 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=2pMmR8_H 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=M4E9rsXl 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=GXusY_tH 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=zX870CHI 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=Sfzz9tM2 1920w" data-sizes="auto"/>
+                  <img loading="lazy" width="1920" height="1080" data-x="50" data-y="50" style="--focal-point: 50% 50%;--intrinsic: 0.5625" data-aspectratio="1.7777777777778" data-parent-fit="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="people loading onto conveyor belt on bunny hill" class="lazyload" data-src="/sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=zX870CHI" data-srcset="/sites/default/files/styles/scale_320/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=v2xkEDV4 320w, /sites/default/files/styles/scale_480/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=aJUq1gKI 480w, /sites/default/files/styles/scale_640/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=pcsLdcG8 640w, /sites/default/files/styles/scale_800/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=2pMmR8_H 800w, /sites/default/files/styles/scale_1024/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=M4E9rsXl 1024w, /sites/default/files/styles/scale_1280/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=GXusY_tH 1280w, /sites/default/files/styles/scale_1440/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=zX870CHI 1440w, /sites/default/files/styles/scale_1920/public/2025-01/ridge%20site%20wallpaper5_0.png?itok=Sfzz9tM2 1920w" data-sizes="auto" />
+
+  </picture>
+
+
+                
+            
+            </div>
+
+        
+    
+
+
+            
+        
+    
+</article>
+
+                
+            
+            </div>
+
+        
+    
+
+            </a>
+            </div>
+
+    <div class="copy">
+
+                            <h3>
+                            <a class="d-block" href="/lessons/beginners-guide">Beginner&#039;s Guide</a>
+                    </h3>
+                                
+    
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden rte field__item"
+                        >
+
+            
+                                      <p>The fundamentals are important for fun and safety on the mountain. Please check out our beginner's hub for resources on getting started.</p>
+
+
+
+                
+            
+            </div>
+
+        
+    
+
+            <p>
+                <a href="/lessons/beginners-guide" class="button secondary" tabindex="-1" aria-hidden="true">
+
+    Read More
+    
+            <span class="visually-hidden">: Beginner&#039;s Guide</span>
+    
+</a>
+            </p>
+            </div>
+
+</div>
+
+</div>
+
+                                                    </div>
+
+                    </div>
+                </div>
+
+            
+        
+</div>
+
+</div>
+
+  </div>
+
+  </div>
+
+
+                
+        </div>
+    </main>
+
+    <div class="fade-in row m-b-0 bg-img footer-trees"></div>
+
+<footer class="container site-footer" role="contentinfo">
+    <div class="rte inner-grid row-gap-0">
+
+        <div class="grid-inner-full logo">
+            <a href="/" title="Home" rel="home" class="transition-ui d-block">
+                <img loading="lazy" class="w-100" src="/themes/custom/crystal/logo.svg" alt="Home" />
+            </a>
+        </div>
+
+        <div class="grid-inner-full lh-1 address">
+                
+
+
+
+    
+        
+                        
+            <div class="clearfix text-formatted field field--name-field-address field--type-text-long field--label-hidden field__item"
+                        >
+
+            
+                                    <p>7011 S Ballpark Dr<br>Franklin, WI 53132</p>
+
+                
+            
+            </div>
+
+        
+    
+
+        </div>
+
+        <div class="grid-inner-full hours">
+            
+        </div>
+
+        <nav role="navigation" aria-labelledby="block-crystal-footer-menu" id="block-crystal-footer" class="block block-menu navigation menu--crystal-ridge-footer">
+            
+  <h2 class="visually-hidden" id="block-crystal-footer-menu">Crystal Ridge Footer</h2>
+  
+
+        
+        <ul class="menu reset d-flex flex-wrap">
+                                    <li class="menu-item">
+                <a href="https://shop.crystalridge.com/" class="button-arrow">Buy</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="https://shop.crystalridge.com/forms" class="button-arrow">Waivers</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/directions" class="button-arrow" data-drupal-link-system-path="node/195">Directions</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/employment" class="button-arrow" data-drupal-link-system-path="node/149">Employment</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/lost-items" class="button-arrow" data-drupal-link-system-path="node/50">Lost Items</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="https://crystalridge.com/mountain-info/snow-report#webcams" class="button-arrow">Live Cams</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/press-room" class="button-arrow" data-drupal-link-system-path="node/328">Press Room</a>
+                            </li>
+            </ul>
+        
+
+
+  </nav>
+
+
+        <div class="copyright-social">
+            <nav role="navigation" aria-labelledby="block-crystal-copyright-menu" id="block-crystal-copyright" class="block block-menu navigation menu--crystal-ridge-copyright">
+            
+  <h2 class="visually-hidden" id="block-crystal-copyright-menu">Crystal Ridge Copyright</h2>
+  
+
+        
+        <ul class="menu reset d-flex">
+                                    <li class="menu-item">
+                <a href="/privacy-policy" class="button-arrow-secondary" data-drupal-link-system-path="node/199">Privacy Policy</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/terms-conditions" class="button-arrow-secondary" data-drupal-link-system-path="node/198">Terms &amp; Conditions</a>
+                            </li>
+            </ul>
+        
+
+
+  </nav>
+
+            <nav role="navigation" aria-labelledby="block-crystal-social-menu" id="block-crystal-social" class="block block-menu navigation menu--crystal-ridge-social">
+            
+  <h2 class="visually-hidden" id="block-crystal-social-menu">Crystal Ridge Social</h2>
+  
+
+        
+              <ul class="reset d-flex ai-center menu">
+                    <li class="menu-item">
+        <a href="https://www.instagram.com/crystalridgeski" target="_blank" class="f-icon"><span class="visually-hidden">Instagram</span></a>
+              </li>
+                <li class="menu-item">
+        <a href="https://www.facebook.com/crystalridgeski/" target="_blank" class="f-icon"><span class="visually-hidden">Facebook</span></a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+        </div>
+
+        <div class="grid-inner-full resorts">
+            <h2 class="t-t-uppercase t-body t-c-text f-w-normal">
+                Explore our other partner resorts
+            </h2>
+            <ul class="reset d-grid column-gap-base buttons">
+                <li class="switz">
+                    <a href="https://www.littleswitz.com/" class="button large switz" target="_blank">
+                        <img class=""  alt="Little Switz" loading="lazy"
+     src="/themes/custom/switz/logo.svg"  />
+                    </a>
+                </li>
+                <li class="nordic">
+                    <a href="https://www.nordicmountain.com/" class="button large nordic" target="_blank">
+                        <img class=""  alt="Nordic Mountain" loading="lazy"
+     src="/themes/custom/origin/images/logo-nordic-horizontal.svg"  />
+                    </a>
+                </li>
+                <li class="crystal">
+                    <a href="https://crystalridge.com" class="button large crystal" target="_blank">
+                        <img class=""  alt="Crystal Ridge" loading="lazy"
+     src="/themes/custom/crystal/logo.svg"  />
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <p class="grid-inner-full t-small t-align-center copyright">
+            &copy; 2026 Schmitz Brothers, LLC., Inc. <br class="hide-tp"> All Rights Reserved
+        </p>
+
+    </div>
+</footer>
+
+
+</div>
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/119","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"lazy":{"lazysizes":{"lazyClass":"lazyload","loadedClass":"lazyloaded","loadingClass":"lazyloading","preloadClass":"lazypreload","errorClass":"lazyerror","autosizesClass":"lazyautosizes","srcAttr":"data-src","srcsetAttr":"data-srcset","sizesAttr":"data-sizes","minSize":40,"customMedia":[],"init":true,"expFactor":1.5,"hFac":0.8,"loadMode":2,"loadHidden":true,"ricTimeout":0,"throttleDelay":125,"plugins":{"object-fit":"object-fit\/ls.object-fit","parent-fit":"parent-fit\/ls.parent-fit"}},"placeholderSrc":"data:image\/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==","preferNative":false,"minified":true,"libraryPath":"https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/lazysizes\/5.3.2"},"user":{"uid":0,"permissionsHash":"c8f0cb91bca7f84fe42e29ba50533fe7b7a78fbf16f320bd29fdd9ee6c541667"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_hhDVZByQsley98Nj4C-KT1hrIeY54kOYsgFtOYn7Gjk.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=crystal&amp;include=eJxFyEEOgCAMRNELQTgSGQupjdWaogs8vTFG3MzPPEiCZFaboEFx9fRMMBeWLRHczlZ1fLNFaibv7cDQIlDjuFr5jR37LBQbualW__zNDZRgLbo"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-inview@1.1.2/jquery.inview.min.js"></script>
+<script src="/sites/default/files/js/js_P0m8358KDv7eswCx-eJrLg1JeCvMj_IpjY_V5j7Lp5I.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=crystal&amp;include=eJxFyEEOgCAMRNELQTgSGQupjdWaogs8vTFG3MzPPEiCZFaboEFx9fRMMBeWLRHczlZ1fLNFaibv7cDQIlDjuFr5jR37LBQbualW__zNDZRgLbo"></script>
+
+
+</body>
+
+</html>
