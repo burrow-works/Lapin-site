@@ -1,0 +1,1097 @@
+<!DOCTYPE html> 
+<link rel="stylesheet" href="components/headers/headers.css" type="text/css"><link rel="stylesheet" href="components/weather/weather.css" type="text/css"><link rel="stylesheet" href="components/global/global.css" type="text/css"><link rel="stylesheet" href="components/infos/info.css" type="text/css"><link rel="stylesheet" href="components/poi/poi.css" type="text/css"><link rel="stylesheet" href="components/poi/circle.css" type="text/css"><link rel="stylesheet" href="components/legende/legende.css" type="text/css"><link rel="stylesheet" href="components/legende/legendeV2.css" type="text/css"><style>:root { --primaryColor: #2a2840;}</style><style>:root { --backgroundColor: #ffffff;}</style><style>:root { --contentColor: #f8f8f8;}</style><style>:root { --primaryFont: Arial, Helvetica, sans-serif;}</style><style>:root { --displayMessagePOI: initial;}</style><style>:root { --fontForPrint: Arial, Helvetica, sans-serif;}</style>
+    <html lang=fr>
+        <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+            <link rel="stylesheet" href="bulletin.css" type="text/css">
+            <link rel="stylesheet" href="print.css" type="text/css" media="print">
+            <title>Bulletin d'ouvertures Les Arcs</title>
+        </head><body><div class="content">
+        <div class="intro"><div class="logo1">
+                        <img class="logo_1" height="60" src="image/logo/les-arcs/logo.jpg"></div><div class="title"><span class="intro_title">Weather report & open status on the area</span><div class="maj_soir">
+                            <span class="intro_maj">Last Update 12/09/2026 at 10:19 PM</span></div></div><div class="pdf" style="display: none" >
+                        <img class="icone" src="image/document/pdf-download-icon.png"></div></div></div><div class="content_marge">
+        <div class="bloc_meteo">
+        <div class="title_info_crop">
+        <div class="conditions">
+            <img class="image_conditions" src="image/base/image_meteo.svg" alt="conditions">
+            <h1 class="conditions_title">Weather</h1>
+        </div>
+    
+    <div class="legend_info">
+        <img class="image_infos" src="image/document/icon-info.png" alt="légende">
+    </div>
+    
+    <div class="icon_crop">
+        <img class="image_infos" src="image/document/arrow-circular-button.svg">
+    </div>
+    </div>
+        <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">GRAND COL</h2><h2>- 3000 m</h2></div>
+        <div class="card-content meteo_row">
+    <div class="meteo">
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-02.svg" alt="information météo">
+                <span class="subtext">Morning</span>
+                <span class="text">-3°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-04.svg" alt="information météo">
+                <span class="subtext">Afternoon</span>
+                <span class="text">-2°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/wind.svg" alt="information météo">
+                <span class="subtext">7km/h</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="wind_direction_image" src="image/meteo/windDirection/SW.svg" alt="information météo">
+                <span class="subtext">South West</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/image_neige.svg" alt="information météo">
+                <span class="text">150 cm</span>
+                <span class="subtext">Fresh</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/calendrier_neige.svg" alt="information météo">
+                <span class="text">90 cm</span>
+                <span class="text_italic">23/11/2026</span> 
+            </div><div class="avalanche">
+            <div class="info_avalanche">
+                <div class="avalanche_score"><span class="bold">2</span>/5</div>
+            </div>
+            <img class="avalanche_image" src="image/avalanche_risk/R2.svg" alt="info avalanche"></div></div>
+            </div>
+        </div>
+        <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ARC 2000</h2><h2>- 2000 m</h2></div>
+        <div class="card-content meteo_row">
+    <div class="meteo">
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-02.svg" alt="information météo">
+                <span class="subtext">Morning</span>
+                <span class="text">-3°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-04.svg" alt="information météo">
+                <span class="subtext">Afternoon</span>
+                <span class="text">-2°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/wind.svg" alt="information météo">
+                <span class="subtext">7km/h</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="wind_direction_image" src="image/meteo/windDirection/SW.svg" alt="information météo">
+                <span class="subtext">South West</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/image_neige.svg" alt="information météo">
+                <span class="text">111 cm</span>
+                <span class="subtext">Packed powder</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/calendrier_neige.svg" alt="information météo">
+                <span class="text">71 cm</span>
+                <span class="text_italic">23/11/2026</span> 
+            </div><div class="avalanche">
+            <div class="info_avalanche">
+                <div class="avalanche_score"><span class="bold">2</span>/5</div>
+            </div>
+            <img class="avalanche_image" src="image/avalanche_risk/R2.svg" alt="info avalanche"></div></div>
+            </div>
+        </div>
+        <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ARC 1800</h2><h2>- 1800 m</h2></div>
+        <div class="card-content meteo_row">
+    <div class="meteo">
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-02.svg" alt="information météo">
+                <span class="subtext">Morning</span>
+                <span class="text">2°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-04.svg" alt="information météo">
+                <span class="subtext">Afternoon</span>
+                <span class="text">1°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/wind.svg" alt="information météo">
+                <span class="subtext">6km/h</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="wind_direction_image" src="image/meteo/windDirection/S.svg" alt="information météo">
+                <span class="subtext">South</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/image_neige.svg" alt="information météo">
+                <span class="text">45 cm</span>
+                <span class="subtext">Packed powder</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/calendrier_neige.svg" alt="information météo">
+                <span class="text">30 cm</span>
+                <span class="text_italic">23/11/2026</span> 
+            </div><div class="avalanche">
+            <div class="info_avalanche">
+                <div class="avalanche_score"><span class="bold">2</span>/5</div>
+            </div>
+            <img class="avalanche_image" src="image/avalanche_risk/R2.svg" alt="info avalanche"></div></div>
+            </div>
+        </div>
+        <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ARC 1600</h2><h2>- 1600 m</h2></div>
+        <div class="card-content meteo_row">
+    <div class="meteo">
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-02.svg" alt="information météo">
+                <span class="subtext">Morning</span>
+                <span class="text">-1°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-04.svg" alt="information météo">
+                <span class="subtext">Afternoon</span>
+                <span class="text">3°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/wind.svg" alt="information météo">
+                <span class="subtext">4km/h</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="wind_direction_image" src="image/meteo/windDirection/N.svg" alt="information météo">
+                <span class="subtext">North</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/image_neige.svg" alt="information météo">
+                <span class="text">40 cm</span>
+                <span class="subtext">Packed powder</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/calendrier_neige.svg" alt="information météo">
+                <span class="text">25 cm</span>
+                <span class="text_italic">23/11/2026</span> 
+            </div><div class="avalanche">
+            <div class="info_avalanche">
+                <div class="avalanche_score"><span class="bold">2</span>/5</div>
+            </div>
+            <img class="avalanche_image" src="image/avalanche_risk/R2.svg" alt="info avalanche"></div></div>
+            </div>
+        </div>
+        <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">BOURG ST MAURICE</h2><h2>- 800 m</h2></div>
+        <div class="card-content meteo_row">
+    <div class="meteo">
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-02.svg" alt="information météo">
+                <span class="subtext">Morning</span>
+                <span class="text">-1°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/skyStatus/EM-04.svg" alt="information météo">
+                <span class="subtext">Afternoon</span>
+                <span class="text">3°C</span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/wind.svg" alt="information météo">
+                <span class="subtext">4km/h</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="wind_direction_image" src="image/meteo/windDirection/N.svg" alt="information météo">
+                <span class="subtext">North</span>
+                <span class=""></span> 
+            </div>
+            <div class="meteo_matin">
+                <img class="image_weather" src="image/meteo/image_neige.svg" alt="information météo">
+                <span class="text">0 cm</span>
+                <span class="subtext"></span> 
+            </div></div>
+            </div>
+        </div>
+        <div class="meteo_card prevision"><div class="bloc_title"><h2 class="bloc_title_text">Forecasts and Trends</h2></div>
+            <div class="card-content prevision_row">
+        <div class="previsions">
+                    <div class="titre_prevision">Weather report of the day</div>
+                    <div class="text_prevision">Weather becoming cloudier ; snow and showers everywhere late in the day and early in the night. Variable winds, light at most places.</div>
+        </div>
+    
+        <div class="previsions">
+                    <div class="titre_prevision">Weather report for the following day</div>
+                    <div class="text_prevision">Rain and snow. Variable winds, light at most places.</div>
+        </div>
+    
+            </div>
+        </div>
+        
+        </div>
+    </div><div class="content_marge">
+            <div class="bloc_conditions">
+        <div class="title_info_crop">
+        <div class="conditions">
+            <img class="image_conditions" src="image/base/smiley.svg" alt="conditions">
+            <h1 class="conditions_title">Conditions of stay</h1>
+        </div>
+    
+    <div class="legend_info">
+        <img class="image_infos" src="image/document/icon-info.png" alt="légende">
+    </div>
+    
+    <div class="icon_crop">
+        <img class="image_infos" src="image/document/arrow-circular-button.svg">
+    </div>
+    </div>
+        <div class="road_card"><div class="bloc_title"><h2 class="bloc_title_text">Roads</h2></div>
+            <div class="card-content road_row">
+        <div class="road">
+            <div class="road_status"><div class="road_image">State</div>
+            </div><div class="road_name">Name</div><div class="road_number">N°</div><div class="road_surface">Surface</div><div class="road_equipment">Equipment</div><div class="road_message">Message</div></div>    
+    
+        <div class="road">
+            <div class="road_status"><img class="road_image" src="image/etats/lp_runway_trail_opened.svg" alt="statut">
+            </div><div class="road_name">LES ARCS</div><div class="road_number">N°0</div><div class="road_surface">Clear and wet</div><div class="road_equipment">Traction law in effect</div><div class="road_message"></div></div>    
+    
+            </div>
+        </div>
+        </div></div><div class="content_marge">
+        <div class="bloc_etat">
+        <div class="title_info_crop">
+        <div class="conditions">
+            <img class="image_conditions" src="image/base/image_domaine.svg" alt="conditions">
+            <h1 class="conditions_title">Area status</h1>
+        </div>
+    
+    <div class="legend_info">
+        <img class="image_infos" src="image/document/icon-info.png" alt="légende">
+    </div>
+    
+    <div class="icon_crop">
+        <img class="image_infos" src="image/document/arrow-circular-button.svg">
+    </div>
+    </div><div class="totaux_row"><div class="totaux_lift_inter"><div class="c100 p0 normal"><img class="image" src="image/type/LIFTS.svg" alt="activité"><div class="text default" style="color: #3d4754;">
+                <span class="strong">0</span>
+                /52</div><div class="slice">
+               <div class="bar" style="border-color: #3d4754;"></div>
+               <div class="fill" style="border-color: #3d4754;"></div>
+           </div></div></div><div class="totaux_trails"><div class="row_trails"><div class="c100 p0 normal"><img class="image" src="image/type/DOWNHILL_SKIING.svg" alt="activité"><div class="text default" style="color: #3d4754;">
+                <span class="strong">0</span>
+                /115</div><div class="slice">
+               <div class="bar" style="border-color: #3d4754;"></div>
+               <div class="fill" style="border-color: #3d4754;"></div>
+           </div></div><div class="c100 p0 small"><img class="image" src="image/type/DOWNHILL_SKIING_GREEN.svg" alt="activité"><div class="text default" style="color: #3f9b48;">
+                <span class="strong">0</span>
+                /14</div><div class="slice">
+               <div class="bar" style="border-color: #3f9b48;"></div>
+               <div class="fill" style="border-color: #3f9b48;"></div>
+           </div></div><div class="c100 p0 small"><img class="image" src="image/type/DOWNHILL_SKIING_BLUE.svg" alt="activité"><div class="text default" style="color: #0052B4;">
+                <span class="strong">0</span>
+                /49</div><div class="slice">
+               <div class="bar" style="border-color: #0052B4;"></div>
+               <div class="fill" style="border-color: #0052B4;"></div>
+           </div></div><div class="c100 p0 small"><img class="image" src="image/type/DOWNHILL_SKIING_RED.svg" alt="activité"><div class="text default" style="color: #E42623;">
+                <span class="strong">0</span>
+                /35</div><div class="slice">
+               <div class="bar" style="border-color: #E42623;"></div>
+               <div class="fill" style="border-color: #E42623;"></div>
+           </div></div><div class="c100 p0 small"><img class="image" src="image/type/DOWNHILL_SKIING_BLACK.svg" alt="activité"><div class="text default" style="color: #000000;">
+                <span class="strong">0</span>
+                /17</div><div class="slice">
+               <div class="bar" style="border-color: #000000;"></div>
+               <div class="fill" style="border-color: #000000;"></div>
+           </div></div></div><div class="row_trails"><div class="c100 p0 normal"><img class="image" src="image/type/PEDESTRIAN.svg" alt="activité"><div class="text default" style="color: #3d4754;">
+                <span class="strong">0</span>
+                /13</div><div class="slice">
+               <div class="bar" style="border-color: #3d4754;"></div>
+               <div class="fill" style="border-color: #3d4754;"></div>
+           </div></div></div></div></div></div></div><div class="content_marge">
+        <div class="bloc_pistes_remontees">
+        <div class="title_info_crop">
+        <div class="conditions">
+            <img class="image_conditions" src="image/base/skis.svg" alt="conditions">
+            <h1 class="conditions_title">Lifts and trails</h1>
+        </div>
+    
+    <div class="legend_info">
+        <img class="image_infos" src="image/document/icon-info.png" alt="légende">
+    </div>
+    
+    <div class="icon_crop">
+        <img class="image_infos" src="image/document/arrow-circular-button.svg">
+    </div>
+    </div>
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ARC 1600</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Lifts</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUNICULAR.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FUNICULAIRE</span><div class="heure"><span>07:30 AM</span>
+                  <span> - </span>
+                  <span>09:00 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARPETTE.</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CACHETTE.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MONT BLANC.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CLOCHERET.</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:10 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COMBETTES.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:40 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MILLERETTE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">SNOWPARK</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TOMMELET</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VEZAILLE</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div></div>
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN MILLERETTE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PISTE DES ANIMAUX</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VEZAILLE</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARPETTE 1</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BELVEDERE 3</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BELVEDERE 4</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOIS DE SAULE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CLAPET</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:40 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COMBETTES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GOLLET</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LUTINS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MONT BLANC</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TRAVERSEE 1</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">AROLLES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CACHETTE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CLAIR BLANC </span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CLOCHERET</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:40 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRANGES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FOND BLANC</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MALGOVERT</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ROUELLES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ARC 1800</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Lifts</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/TRAM.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">DAHU</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>11:00 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TRANSARC 1</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:10 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TRANSARC 2</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VILLARDS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>07:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CARRELEY.</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VAGERE.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHARMETTOGER.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:15 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN ALPIN</span><div class="heure"><span>08:45 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/MAGIC_CARPET.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ere GLISSE 1800</span><div class="heure"><span>10:15 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/ROPE_TOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ers VIRAGES 1800</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>07:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div></div>
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERE GLISSE 1800</span><div class="heure"><span>10:15 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERS VIRAGES 1800</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">Piste des Minis</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>08:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARPETTE 2</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARPETTE 3</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BELVEDERE 2</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHANTEL</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHARMETTOGER</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">L'ALPAGE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MAITAZ</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TRAVERSEE 2</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CARRELEY</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COL DES FRETTES</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FROIDE FONTAINE</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GOLF</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRAND RENARD</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRANDS MELEZES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LES COQS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PETIT RENARD</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RECHES 1</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RECHES 2</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VAGERE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SLALOM_STADIUM_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">STADE DE SLALOM TETRAS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ARC 2000</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Lifts</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/TRAM.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">AIGUILLE ROUGE..</span><div class="heure"><span>09:45 AM</span>
+                  <span> - </span>
+                  <span>03:35 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VARET</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_BUBBLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARCABULLE</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_BUBBLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PRE ST ESPRIT</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOIS DE L'OURS.</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COMBORCIERE.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MARMOTTES.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:40 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAGNETTES.</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRAND COL.</span><div class="heure"><span>09:30 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LANCHETTES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:15 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ST JACQUES.</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:15 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LAC DES COMBES</span><div class="heure"><span>08:45 AM</span>
+                  <span> - </span>
+                  <span>04:15 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RHODOS</span><div class="heure"><span>08:45 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/MAGIC_CARPET.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ELDORADOR.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/MAGIC_CARPET.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ETERLOU</span><div class="heure"><span>09:20 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/MAGIC_CARPET.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FLAMME OLYMPIQUE</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/ROPE_TOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAN VERT.</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CABRIOLET_GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CABRIOLET</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>11:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div></div>
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERE GLISSE 2000</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERS VIRAGES (BAS KL)</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHALETS</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ST JACQUES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOSSE DE LA FLAMME</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COL DE LA CHAL</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">DENTS DU PEIGNE</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">EDELWEISS</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LAC DES COMBES</span><div class="heure"><span>08:45 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MARAIS</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MARMOTTES</span><div class="heure"><span>08:55 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PISTE À STEF</span><div class="heure"><span>08:55 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAN</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAN DES EAUX</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAN VERT</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RESERVOIR</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VALLEE DE L'ARC 1</span><div class="heure"><span>08:55 AM</span>
+                  <span> - </span>
+                  <span>05:10 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VALLEE DE L'ARC 2</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VALLEE DE L'ARC 3</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VALLEE DE L'ARC 4</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARANDELIERES 1</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARANDELIERES 2</span><div class="heure"><span>09:45 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRAND COL</span><div class="heure"><span>09:30 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LAC</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MUGUET</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAGNETTES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">SECRET</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TEPPES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TUFFES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">AIGUILLE ROUGE</span><div class="heure"><span>09:45 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOIS DE L'OURS</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COMBES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COMBORCIERE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CRETES</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">DOU DE HOMME</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">DROSET</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GÉNÉPI</span><div class="heure"><span>09:45 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LANCHES</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">REFUGE</span><div class="heure"><span>09:30 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ROBERT BLANC</span><div class="heure"><span>09:45 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ESPACES LUDIQUES</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SNOWPARK_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">Spark (ligne bleue)</span><div class="heure"><span>10:00 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SNOWPARK_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">Spark (ligne rouge)</span><div class="heure"><span>10:00 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SNOWPARK_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">Spark (ligne noire)</span><div class="heure"><span>10:00 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/BOARDERCROSS_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOARDER 2000 BLEU</span><div class="heure"><span>10:30 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/BOARDERCROSS_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOARDER 2000 ROUGE</span><div class="heure"><span>10:30 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SLEDDING_HILL.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LUGE 1800</span><div class="heure"><span>01:30 PM</span>
+                  <span> - </span>
+                  <span>08:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SLEDDING_HILL.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LUGE 2000</span><div class="heure"><span>10:15 AM</span>
+                  <span> - </span>
+                  <span>03:40 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SLEDDING_HILL.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LUGE BOSSE DE LA FLAMME</span></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SLEDDING_HILL.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LUGE FRONT DE NEIGE 1800</span></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHRONOSKI</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FORET DE MELEZA</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GALERIE DES MINERAUX</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:00 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LA TYROLIENNE DE L'AIGUILLE ROUGE</span><div class="heure"><span>09:25 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">SNAKE RUN</span><div class="heure"><span>09:30 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GEANTS DE MALGOVERT</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LES FRESQUES LUMINEUSES DE L'AIGUILLE ROUGE</span><div class="heure"><span>09:25 AM</span>
+                  <span> - </span>
+                  <span>03:50 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MUSEUM DES ANIMAUX DE MONTAGNE</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ITINERAIRES PIETONS</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN BOIS DE SAULE</span></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DE BELLECOTE</span></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DE COURBATON</span></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DE MAITAZ</span></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DE SOLLIET</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>03:40 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DES VERNETTES</span></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DU CANAL</span></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DU GENIE</span></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN DU ROC DE BELLEFACE</span></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN LES SAPINS</span></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CHEMIN VILLAGE IGLOO</span><div class="heure"><span>08:55 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COL DE LA CHAL</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:00 PM </span></div></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/PEDESTRIAN_YELLOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TOUR RETENUE DES TUFFES</span></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">ITINERAIRES SKI ALPINISME</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SKI_TOURING.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LA PIERRE BLANCHE 1</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>03:45 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SKI_TOURING.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LA PIERRE BLANCHE 2</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>03:45 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SKI_TOURING.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LA VERDACHE</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>03:45 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SKI_TOURING.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LES TETRAS</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>03:45 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">JARDINS D'ENFANTS</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ESPACE ESF 1800</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN A AVENTURES</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN CLUB MED 1600</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN ESF 1600</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN ESF 2000</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN ESF PEISEY CLUB MED</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN EVO2 - ARC 1950</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN EVO2 - ARC 2000</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN PEISEY BAS</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN PEISEY HAUT</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/FUN_ZONE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">JARDIN VALLANDRY HAUT</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:15 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">LIAISONS</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Interconnections</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/LINK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARC 1600 / ARC 2000</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:05 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/LINK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARC 1800 / ARC 2000</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/LINK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARC 2000 / PEISEY VALLANDRY</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/LINK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ARC 2000 / VILLAROGER</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">PEISEY-VALLANDRY</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Lifts</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TELEVILLAGE</span><div class="heure"><span>08:30 AM</span>
+                  <span> - </span>
+                  <span>07:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VALLANDRY</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">DERBY</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRIZZLY</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DETACHABLE_CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PEISEY</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:30 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">2300</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PARCHEY</span><div class="heure"><span>08:50 AM</span>
+                  <span> - </span>
+                  <span>04:15 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ER VIRAGES</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CABRI.</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:25 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/MAGIC_CARPET.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERE GLISSE</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div></div>
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERE GLISSE VALLANDRY</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERS VIRAGES VALLANDRY</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">CABRI</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BARMONT</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BELVEDERE 1</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FORET 1</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">FORET 2</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">GRIVE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MAITAZ</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PARCHEY</span><div class="heure"><span>08:50 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PLAN BOIS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:50 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PONEY</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RENARD</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RHODOS</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">TRAVERSEE 3</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">AIGLE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BELETTE</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">COMBE</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/partially_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MOREY</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">MYRTILLES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">OURS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">OURSON</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">PERDRIX</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">BOSSES</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>04:55 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">ECUREUILS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>05:00 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+        
+            <div class="meteo_card"><div class="bloc_title"><h2 class="bloc_title_text">VILLAROGER</h2></div>
+            <div class="card-content remontee_pistes">
+        <div class="POI_title">
+            <div class="title">Lifts</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/GONDOLA.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VILLAROGER.</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:05 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/CHAIRLIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">DROSET.</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:20 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/SURFACE_LIFT.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RHONAZ.</span></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/ROPE_TOW.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">AZURE</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:00 PM </span></div></div><span class="message">THE SKI AREA OPENS ON THE 12/12/2026.</span></div><div class="picto"><img src="image/type/DEFAULT_IMAGE_TRANSPARENTE.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_closed.svg" class="img_status" alt="statut ouverture"></div></div></div>
+        <div class="POI_title">
+            <div class="title">Trails and activities</div>
+        </div>
+     <div class="liaisons"><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">1ERE GLISSE VILLAROGER</span><div class="heure"><span>09:10 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">LES LYS</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">RHONAZ</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">VILLAROGER</span><div class="heure"><span>09:15 AM</span>
+                  <span> - </span>
+                  <span>05:30 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">AIGUILLE ROUGE.</span><div class="heure"><span>09:05 AM</span>
+                  <span> - </span>
+                  <span>04:45 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_RED.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">SOLLIERES</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/not_groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div><div class="POI_info"><div class="poi_type_picto"><img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="img_type" alt="pistes/remontées"></div><div class="poi_content"><div class="nom_heure"><span class="nom">SOLLIET</span><div class="heure"><span>09:00 AM</span>
+                  <span> - </span>
+                  <span>04:35 PM </span></div></div></div><div class="picto"><img src="image/damage/groomed.svg" class="img_status" alt="statut damage"><img src="image/etats/lp_runway_trail_out_period.svg" class="img_status" alt="statut ouverture"></div></div></div> <div class="liaisons"></div> <div class="liaisons"></div>
+            </div>
+        </div>
+          
+        </div>
+    </div><div class="legend"><div class="all_legend">
+            <div class="marge_legend">
+                <h2>Légende :</h2>
+                <div class="content_legend">
+    <div class="tooltip_meteo_neige">
+        <div class="title_legend">
+            <div>Météo et Neige</div>
+        </div>
+        <!-- Vitesse du vent -->
+            <div class="legende_meteo">
+                <img src="image/meteo/vent.svg" class="image_tooltip">
+                <div class="text_tooltip">Vitesse du vent en Km/h</div>
+            </div>
+        <!-- Direction du vent -->
+        <div class="legende_meteo">
+            <img src="image/meteo/direction_vent.svg" class="image_tooltip_vent">
+            <div class="text_tooltip">Direction du vent suivant les points<br> cardinaux</div>
+        </div>
+        <!-- Hauteur et qualité de la neige -->
+        <div class="legende_meteo">
+            <img src="image/meteo/image_neige.svg" class="image_tooltip">
+            <div class="text_tooltip">Cumul de neige & Qualité de la neige</div>
+        </div>
+        <!-- Limite pluie-neige -->
+        <div class="legende_meteo">
+            <img src="image/meteo/limite_pluie_neige.svg" class="image_tooltip">
+            <div class="text_tooltip">Limite pluie/neige, altitude à laquelle la<br> pluie se transforme en neige</div>
+        </div>
+        <!-- Chute de neige -->
+        <div class="legende_meteo">
+            <img src="image/meteo/calendrier_neige.svg" class="image_tooltip">
+            <div class="text_tooltip">Hauteur et date de la dernière chute de<br> neige</div>
+        </div>
+    </div>
+    <div class="tooltip_meteo_neige border">
+        <div class="title_legend">
+            <div>Risque d'avalanche</div>
+        </div>
+    <div class="tooltip_avalanche">
+        <div class="legende_avalanche">
+            <img class="image_tooltip_avalanche" src="image/avalanche_risk/R1.svg">
+            <div class="info_legend">
+                <span>1</span>
+                <div class="text_tooltip_avalanche">Faible</div>
+            </div>
+        </div>
+        <div class="legende_avalanche">
+            <img class="image_tooltip_avalanche" src="image/avalanche_risk/R2.svg">
+            <div class="info_legend">
+                <span>2</span>
+                <div class="text_tooltip_avalanche" >Limité</div>
+            </div>
+        </div>
+        <div class="legende_avalanche">
+            <img class="image_tooltip_avalanche" src="image/avalanche_risk/R3.svg">
+            <div class="info_legend">
+                <span>3</span>
+                <div class="text_tooltip_avalanche">Marqué</div>
+            </div>
+        </div>
+        <div class="legende_avalanche">
+            <img class="image_tooltip_avalanche" src="image/avalanche_risk/R4.svg">
+            <div class="info_legend">
+                <span>4</span>
+                <div class="text_tooltip_avalanche">Fort</div>
+            </div>
+        </div>
+        <div class="legende_avalanche">
+            <img class="image_tooltip_avalanche" src="image/avalanche_risk/R5.svg">
+            <div class="info_legend">
+                <span>5</span>
+                <div class="text_tooltip_avalanche">Très fort</div>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+    <div class="tooltip_meteo_neige border">
+        <div class="title_legend">
+            <div>Types</div>
+        </div>
+        <div class="type">
+            <div class="col">
+            <!-- Remontées mécaniques -->
+            <div class="legende_poi">
+                <img src="image/base/telecabine.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Télécabine</div>
+            </div>
+
+            <!-- Pistes ski alpin - Freestyle -->
+            <div class="legende_poi">
+                <img src="image/base/ts_black.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Télésiège</div>
+            </div>
+
+            <!-- Liaisons -->
+            <div class="legende_poi">
+                <img src="image/base/tk_black.svg" class="tooltip_domaine_image" >
+                <div class="text_tooltip">Téléski</div>
+            </div>
+
+            <!-- Ski aurore -->
+            <div class="legende_poi">
+                <img src="image/base/tlc_black.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Tapis roulant</div>
+            </div>
+
+            <!-- Ski Nocturne -->
+            <div class="legende_poi">
+                <img src="image/base/LIAISON.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Liaison</div>
+            </div>
+            </div>
+            <div class="col">
+            <div class="legende_poi">
+                <img src="image/base/ski-fond.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Ski de fond</div>
+            </div>
+            <div class="legende_poi">
+                <img src="image/base/boardercross_black.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Snowpark</div>
+            </div>
+            <div class="legende_poi">
+                <img src="image/base/ski-rando_black.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Ski de rando</div>
+            </div>
+            <div class="legende_poi">
+                <img src="image/base/luge.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Luge</div>
+            </div>
+            <div class="legende_poi">
+                <img src="image/base/pietons.svg" class="tooltip_domaine_image">
+                <div class="text_tooltip">Chemin piéton</div>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tooltip_meteo_neige border">
+        <div class="title_legend">
+            <div>Niveaux</div>
+        </div>
+
+        <!-- Ouvert -->
+        <div class="legende_prl">
+            <img src="image/type/DOWNHILL_SKIING_GREEN.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Piste verte</div>
+        </div>
+
+        <!-- Prévision d'ouverture -->
+        <div class="legende_prl">
+            <img src="image/type/DOWNHILL_SKIING_BLUE.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Piste bleu</div>
+        </div>
+
+        <!-- Retardé -->
+        <div class="legende_prl">
+            <img src="image/type/DOWNHILL_SKIING_RED.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Piste rouge</div>
+        </div>
+
+        <!-- Arrêt -->
+        <div class="legende_prl">
+            <img src="image/type/DOWNHILL_SKIING_BLACK.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Piste noir</div>
+        </div>
+    </div>
+    
+    <div class="tooltip_meteo_neige border">
+        <div class="title_legend">
+            <div>Damage</div>
+        </div>
+        <!-- Vitesse du vent -->
+            <div class="legende_meteo">
+                <img src="image/grooming/GROOMING.svg" class="image_tooltip">
+                <div class="text_tooltip">Damé</div>
+            </div>
+        <!-- Direction du vent -->
+        <div class="legende_meteo">
+            <img src="image/grooming/PARTIAL_GROOMING.svg" class="image_tooltip_vent">
+            <div class="text_tooltip">Partiellement damé</div>
+        </div>
+        <!-- Hauteur et qualité de la neige -->
+        <div class="legende_meteo">
+            <img src="image/grooming/GROOMED_48H.svg" class="image_tooltip">
+            <div class="text_tooltip">Damé du matin</div>
+        </div>
+        <!-- Limite pluie-neige -->
+        <div class="legende_meteo">
+            <img src="image/grooming/GROOMED_MORNING.svg" class="image_tooltip">
+            <div class="text_tooltip">Damé du soir</div>
+        </div>
+        <!-- Chute de neige -->
+        <div class="legende_meteo">
+            <img src="image/grooming/GROOMED_EVENING.svg" class="image_tooltip">
+            <div class="text_tooltip">Damé il y a 48h</div>
+        </div>
+        <!-- Chute de neige -->
+        <div class="legende_meteo">
+            <img src="image/grooming/GROOMING_FORECAST.svg" class="image_tooltip">
+            <div class="text_tooltip">Prévision de damage</div>
+        </div>
+        <!-- Chute de neige -->
+        <div class="legende_meteo">
+            <img src="image/grooming/NOT_GROOMED.svg" class="image_tooltip">
+            <div class="text_tooltip">Non damé</div>
+        </div>
+    </div>
+    <div class="tooltip_meteo_neige border">
+        <div class="title_legend">
+            <div>Etats d'ouvertures</div>
+        </div>
+
+        <!-- Ouvert -->
+        <div class="legende_prl">
+            <img src="image/etats/lp_runway_trail_opened.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Ouvert</div>
+        </div>
+
+        <!-- Prévision d'ouverture -->
+        <div class="legende_prl">
+            <img src="image/etats/lp_runway_trail_scheduled.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Prévision</div>
+        </div>
+
+        <!-- Retardé -->
+        <div class="legende_prl">
+            <img src="image/etats/lp_runway_trail_delayed.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Retardé</div>
+        </div>
+
+        <!-- Arrêt -->
+        <div class="legende_prl">
+            <img src="image/etats/lp_runway_trail_on_hold.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Arrêt</div>
+        </div>
+
+        <!-- Fermé -->
+        <div class="legende_prl">
+            <img src="image/etats/lp_runway_trail_closed.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Fermé</div>
+        </div>
+
+        <!-- Hors période -->
+        <div class="legende_prl">
+            <img src="image/etats/lp_runway_trail_out_period.svg" class="tooltip_domaine_image">
+            <div class="text_tooltip">Hors période</div>
+        </div>
+        
+    </div>
+    </div></div></div></div></body>
+    </html>
+    
