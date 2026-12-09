@@ -2178,7 +2178,15 @@
   "start": "LIFT REPORT",
   "end": "Fun Facts",
   "row": "\\|\\s*([^|:]+?):\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
-  "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026."
+  "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026. Runs: the Lifts and Trails Report page's Trail Report table (issue #17), Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "url": "https://snowyrangeski.com/lifts-and-trails-report/",
+   "start": "Trail Report \\| Trail Name \\| Difficulty \\| Symbol \\| Status \\|",
+   "end": "\\| Lift Status \\| LIFT NAME",
+   "row": "\\| ([^|]+?) \\| (?:Easiest|More Difficult|Most Difficult|Expert|Experts Only|Terrain Park|[^|]{0,25}) \\| (OPEN|CLOSED|ON HOLD)(?= \\||\\s*$)"
+  }
  },
  "soda-springs": {
   "kind": "json",
