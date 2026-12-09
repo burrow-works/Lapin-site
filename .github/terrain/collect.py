@@ -579,6 +579,34 @@ KINDS = {"vail": vail, "mtnpowder": mtnpowder, "counts": counts, "boyne": boyne,
          "jsoncounts": json_counts, "pattern": pattern}
 
 
+def add_also(entry, src):
+    """Dec 2026: a resort whose lifts are published on more than one page (Alpe Cimbra: Folgaria and Lavarone) names
+    the other pages in `also`, a list of entries (each takes the resort's options, such as kind and row, unless it gives
+    its own; at least its url). Their lifts, and runs
+    where every part has them, are added to the reading. A part that can't be read fails the whole reading, so a
+    partial count never stands for the resort."""
+    for part in src.get("also") or []:
+        p = {k: v for k, v in src.items() if k not in ("also", "runs", "page", "note", "updated")}
+        p.update(part)
+        if not allowed(p["url"]):
+            raise ValueError(f"robots.txt disallows {p['url']}")
+        got = KINDS[p["kind"]](p)
+        if "lifts" not in got or "lifts" not in entry:
+            raise ValueError(f"no lifts in {p['url']}")
+        entry = dict(entry)
+        for what, names in (("lifts", "openLifts"), ("trails", "openTrails")):
+            if what in entry and what in got:
+                entry[what] = [entry[what][0] + got[what][0], entry[what][1] + got[what][1]]
+                if names in entry or names in got:
+                    entry[names] = list(entry.get(names) or []) + list(got.get(names) or [])
+            elif what in entry:
+                entry.pop(what)
+                entry.pop(names, None)
+        if got.get("reported") and (not entry.get("reported") or got["reported"] < entry["reported"]):
+            entry["reported"] = got["reported"]
+    return entry
+
+
 def add_runs(entry, src):
     """Dec 2026 (Blake: King Pine showed 4 lifts open and no runs): a resort whose reader gives lifts only can name a
     second reader for its runs in `runs`, an entry of its own (kind, url, and that kind's options; kind and url default
@@ -646,7 +674,7 @@ def run(item):
         if not allowed(url):
             return rid, None, "robots.txt disallows"
         _pages.cache = {}
-        entry = skiing_lifts(add_runs(KINDS[src["kind"]](src), src), src)
+        entry = skiing_lifts(add_runs(add_also(KINDS[src["kind"]](src), src), src), src)
         entry = {k: v for k, v in entry.items() if v is not None}
         entry["kind"] = src["kind"]
         # Dec 2026: `url` is the link the app opens ("Show what's open"). A reader that fetches a data feed (Intermaps,

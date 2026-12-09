@@ -174,6 +174,32 @@ class RowsReportTime(unittest.TestCase):
         self.assertEqual(got["reported"], "2026-12-09T06:08:00Z")
 
 
+class Also(unittest.TestCase):
+    def setUp(self):
+        self.get, self.allowed = collect.get, collect.allowed
+        collect.allowed = lambda url: True
+
+    def tearDown(self):
+        collect.get, collect.allowed = self.get, self.allowed
+
+    def test_parts_are_added(self):
+        pages = {"a": "Lifts 3 of 10 | Runs 5 of 20", "b": "Lifts 1 of 4"}
+        collect.get = lambda url: pages[url]
+        src = {"kind": "pattern", "url": "a", "lifts": r"Lifts (\d+) of (\d+)", "trails": r"Runs (\d+) of (\d+)",
+               "also": [{"url": "b", "lifts": r"Lifts (\d+) of (\d+)"}]}
+        got = collect.add_also(collect.pattern(src), src)
+        self.assertEqual(got["lifts"], [4, 14])
+        self.assertNotIn("trails", got)    # the second page has no runs, so a run count would be part of the resort
+
+    def test_a_part_that_fails_fails_the_reading(self):
+        pages = {"a": "Lifts 3 of 10", "b": "nothing"}
+        collect.get = lambda url: pages[url]
+        src = {"kind": "pattern", "url": "a", "lifts": r"Lifts (\d+) of (\d+)",
+               "also": [{"url": "b", "lifts": r"Lifts (\d+) of (\d+)"}]}
+        with self.assertRaises(ValueError):
+            collect.add_also(collect.pattern(src), src)
+
+
 class Rcr(unittest.TestCase):
     SET = "if (parent.document.getElementById('{0}')) {{parent.document.getElementById('{0}').innerHTML= {1};}}"
 
