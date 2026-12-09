@@ -166,6 +166,14 @@
   "end": "Grooming Report",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A)\\b"
  },
+ "are": {
+  "kind": "pattern",
+  "url": "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/",
+  "lifts": "(\\d+) / (\\d+) \\| Open Lifts right now",
+  "trails": "(\\d+) / (\\d+) \\| Open slopes right now",
+  "max": 120,
+  "note": "SkiStar own weather and slopes page for Åre (\"4 / 48 | Open Lifts right now\", \"Open slopes right now\"). Its Updated line is relative (Today 07:39), so the reading has no report time. Found by terrain-discover round r6, Dec 2026."
+ },
  "arizona-snowbowl": {
   "kind": "counts",
   "url": "http://www.arizonasnowbowl.com/snow-report",
@@ -3165,6 +3173,31 @@
   },
   "note": "Lumiplan's snow bulletin for the station (saint-francois-longchamp), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
+ "salen": {
+  "kind": "pattern",
+  "url": "https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/",
+  "lifts": "(\\d+) / (\\d+) \\| Open Lifts right now",
+  "trails": "(\\d+) / (\\d+) \\| Open slopes right now",
+  "max": 120,
+  "note": "SkiStar own weather and slopes page for Sälen (\"4 / 48 | Open Lifts right now\", \"Open slopes right now\"). Its Updated line is relative (Today 07:39), so the reading has no report time. Found by terrain-discover round r6, Dec 2026."
+ },
+ "san-martino": {
+  "kind": "rows",
+  "url": "https://www.sanmartino.com/it/piste-impianti-live-info/impianti-aperti",
+  "start": "N\\. \\| Tipo \\| Impianto \\| Stato",
+  "row": "\\| (?:Cabinovia|Funivia|Seggiovia[^|]*|Skilift|Sciovia|Tappeto mobile|Telemix|Ovovia) \\| ([^|]+) \\| ([^|]{1,40}) \\| \\d\\d:\\d\\d",
+  "open": "aperto",
+  "max": 80,
+  "runs": {
+   "kind": "rows",
+   "url": "https://www.sanmartino.com/it/piste-impianti-live-info/piste-aperte",
+   "start": "N\\. \\| Tipo \\| Pista \\| Stato",
+   "row": "\\| \\d+[a-z]? \\| [^|]+ \\| ([^|]+) \\| ([^|]{1,40}) \\| \\d+ m \\|",
+   "open": "aperto",
+   "what": "trails"
+  },
+  "note": "San Martino di Castrozza own live info pages (impianti aperti, piste aperte): every lift and slope of San Martino, Passo Rolle and Prà delle Nasse with its Stato (Aperto, Chiuso). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "sappada": {
   "kind": "json",
   "url": "https://winter.intermaps.com/sappada/data?lang=en",
@@ -3218,6 +3251,27 @@
   "trails": "slopes.*",
   "page": "https://semmering.com/page/winter",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
+ },
+ "serfaus-fiss-ladis": {
+  "kind": "rows",
+  "url": "https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebietsstatus-und-pistenplan",
+  "start": "Status \\| Anlage \\| Typ \\| Betriebszeit \\| Zusätzliche Infos",
+  "end": "Status \\| Piste/Route",
+  "row": "\\| (Geöffnet|Geschlossen) \\| ([^|]+) \\|",
+  "order": "status,name",
+  "open": "geöffnet",
+  "max": 80,
+  "runs": {
+   "kind": "rows",
+   "url": "https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebietsstatus-und-pistenplan",
+   "start": "Status \\| Piste/Route \\| Schwierigkeitsgrad \\| Zusätzliche Infos",
+   "end": "Status \\| Kinder",
+   "row": "\\| (Geöffnet|Geschlossen) \\| ([^|]+) \\|",
+   "order": "status,name",
+   "open": "geöffnet",
+   "what": "trails"
+  },
+  "note": "Serfaus-Fiss-Ladis own ski area status page (updated every five minutes, it says), each lift and each slope Geöffnet or Geschlossen. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "serlesbahnen": {
   "kind": "json",
