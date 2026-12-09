@@ -119,6 +119,26 @@
   "updated_format": "%d.%m.%Y %H:%M",
   "utc_offset": 1
  },
+ "appi": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=20",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=20",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.appi.co.jp/ski/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 20, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
  "arapahoe-basin": {
   "ids": [
    93
@@ -179,6 +199,24 @@
  "attitash": {
   "kind": "vail",
   "url": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "aussois": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=aussois&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.aussois.com",
+  "note": "Lumiplan's snow bulletin for the station (aussois), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "bad-kleinkirchheim": {
   "kind": "json",
@@ -312,6 +350,24 @@
   "lifts": "Lifts Open - \\| (\\d+)/(\\d+)",
   "trails": "Trails Open - \\| (\\d+)/(\\d+)",
   "note": "Today at Boler Mountain on the home page. Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "bonneval-sur-arc": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=bonneval-sur-arc&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.bonneval-sur-arc.com/",
+  "note": "Lumiplan's snow bulletin for the station (bonneval-sur-arc), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "boreal-mountain-resort": {
   "kind": "json",
@@ -538,6 +594,41 @@
   "end": "Links \\| Slope Passes",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)"
  },
+ "chamonix": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://en.chamonix.com/activities/winter/skiing-in-chamonix-mont-blanc-valley/list-of-ski-areas/domaine-skiable-brevent-flegere",
+  "note": "Lumiplan's snow bulletin for the station (chamonix), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
+ "chastreix-sancy": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=chastreix-sancy&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "note": "Lumiplan's snow bulletin for the station (chastreix-sancy), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "cherry-peak": {
   "kind": "counts",
   "browser": true,
@@ -627,6 +718,26 @@
    80
   ],
   "kind": "mtnpowder"
+ },
+ "cupid-of-romance": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=213",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=213",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://iiyama-makinoiri.snowpark.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 213, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "cypress": {
   "kind": "json",
@@ -814,6 +925,25 @@
   "page": "https://www.engelberg.ch/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. The feed covers Titlis with Brunni (24 lifts). Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
  },
+ "espace-diamant": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "max": 120,
+  "page": "https://www.espacediamant.com",
+  "note": "Lumiplan's snow bulletin for the station (espace-diamant), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "feldberg": {
   "kind": "json",
   "url": "https://winter.intermaps.com/feldberg/data?lang=en",
@@ -849,6 +979,24 @@
   "updated": "Last changes: (\\d\\d\\.\\d\\d\\.\\d{4}) (\\d\\d:\\d\\d)",
   "updated_format": "%d.%m.%Y %H:%M",
   "utc_offset": 1
+ },
+ "formigueres": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=formigueres&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.formigueres.fr/",
+  "note": "Lumiplan's snow bulletin for the station (formigueres), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "forni-di-sopra": {
   "kind": "json",
@@ -910,6 +1058,24 @@
   "trails": "_source.slopes.list.*",
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 14, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "gavarnie-gedre": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=gavarnie&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "http://hiver.gavarnie.com/",
+  "note": "Lumiplan's snow bulletin for the station (gavarnie), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "geikopf": {
   "kind": "json",
@@ -1003,6 +1169,24 @@
   "page": "https://www.golm.at/de/aktuelles",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "gourette": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=gourette&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.gourette.com/",
+  "note": "Lumiplan's snow bulletin for the station (gourette), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "grachen": {
   "kind": "pattern",
   "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=52&tab=web-wi",
@@ -1014,9 +1198,65 @@
   "updated_format": "%d.%m.%Y %H:%M",
   "utc_offset": 1
  },
+ "grand-massif": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-massif&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "max": 120,
+  "page": "https://www.grand-massif.com/",
+  "note": "Lumiplan's snow bulletin for the station (grand-massif), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "grand-targhee": {
   "kind": "counts",
   "url": "https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report"
+ },
+ "grand-tourmalet": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-tourmalet&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.n-py.com/fr/grand-tourmalet",
+  "note": "Lumiplan's snow bulletin for the station (grand-tourmalet), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
+ "grandvalira": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grandvalira&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "max": 120,
+  "page": "https://www.grandvalira.com/",
+  "note": "Lumiplan's snow bulletin for the station (grandvalira), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "granite-peak": {
   "kind": "counts",
@@ -1082,6 +1322,66 @@
   "trails": "_source.slopes.list.*",
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 12, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "hakuba-47": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=252",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=252",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.hakuba47.co.jp",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 252, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
+ "hakuba-goryu": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=230",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=230",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.hakubagoryu.com/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 230, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
+ "hakuba-happo-one": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=229",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=229",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.happo-one.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 229, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "hallingskarvet": {
   "kind": "json",
@@ -1270,6 +1570,26 @@
   "kind": "vail",
   "url": "https://www.huntermtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "hunter-mountain-shiobara": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=93",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=93",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.hunter.co.jp/winter/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 93, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
  "innsbruck-region": {
   "kind": "json",
   "url": "https://winter.intermaps.com/innsbruck/data?lang=en",
@@ -1288,6 +1608,44 @@
   "trails": "slopes.*",
   "page": "https://www.ischgl.com/en/winter/snow-report",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "ishiuchi-maruyama": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=136",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=136",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.ishiuchi.or.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 136, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
+ "isola-2000": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.isola2000.com/",
+  "note": "Lumiplan's snow bulletin for the station (isola-2000), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "jack-frost": {
   "kind": "vail",
@@ -1354,6 +1712,26 @@
   "trails": "slopes.*",
   "page": "https://www.gg-resort.at/aktuelles/schneebericht",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "kandatsu": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=153",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=153",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.kandatsu.com/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 153, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "katschberg": {
   "kind": "json",
@@ -1472,6 +1850,24 @@
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 13, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
+ "la-norma": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.la-norma.ski/",
+  "note": "Lumiplan's snow bulletin for the station (la-norma), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "lachtal": {
   "kind": "json",
   "url": "https://winter.intermaps.com/lachtal/data?lang=en",
@@ -1511,6 +1907,24 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
   "access": "Wiler-Lauchernalp"
  },
+ "le-lioran": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=le-lioran&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://skipass.lelioran.com",
+  "note": "Lumiplan's snow bulletin for the station (le-lioran), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "le-massif": {
   "kind": "counts",
   "url": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
@@ -1532,6 +1946,24 @@
   "lifts": "\\| (\\d+)/(\\d+) \\| Chairlifts",
   "trails": "\\| (\\d+)/(\\d+) \\| Trails \\|",
   "note": "The home page's conditions bar (Chairlifts, Trails). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "les-arcs": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=les-arcs&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://paradiski.com/",
+  "note": "Lumiplan's snow bulletin for the station (les-arcs), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "leukerbad": {
   "kind": "pattern",
@@ -1621,6 +2053,23 @@
  "lutsen": {
   "kind": "counts",
   "url": "https://www.lutsen.com/mountain-info/mountain-report"
+ },
+ "luz-ardiden": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=luz-ardiden&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "note": "Lumiplan's snow bulletin for the station (luz-ardiden), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "mad-river": {
   "kind": "vail",
@@ -1714,6 +2163,23 @@
   "page": "https://www.meran2000.com/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
  },
+ "metabief": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=metabief&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "note": "Lumiplan's snow bulletin for the station (metabief), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "middlebury-snowbowl": {
   "kind": "counts",
   "browser": true,
@@ -1803,6 +2269,24 @@
   "row": "class=\"Testi\">([^<]+)</td>\\s*<td[^>]*><img src=.img-situaz/([a-z]+)\\.gif",
   "open": "aperta",
   "note": "Trento Funivie's lift status table for Monte Bondone, served from the Funivie Campiglio site that Liftie reads: each lift has aperta.gif (open) or chiusa.gif (closed). Found by the terrain-discover round 1 of Liftie's resort list, Dec 2026."
+ },
+ "monts-jura": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.monts-jura.com/",
+  "note": "Lumiplan's snow bulletin for the station (monts-jura), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "mount-ashland": {
   "kind": "rows",
@@ -1952,6 +2436,26 @@
   "page": "https://www.nauders.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "nekoma": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=88",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=88",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.nekoma.co.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 88, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
  "nesfjellet": {
   "kind": "json",
   "url": "https://api.fnugg.no/get/resort/72",
@@ -1963,6 +2467,48 @@
   "trails": "_source.slopes.list.*",
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 72, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "niseko-united": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=390",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=390",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate",
+   "also": [
+    {
+     "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=394"
+    },
+    {
+     "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=393"
+    },
+    {
+     "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=379"
+    }
+   ]
+  },
+  "also": [
+   {
+    "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=394"
+   },
+   {
+    "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=393"
+   },
+   {
+    "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=379"
+   }
+  ],
+  "page": "https://www.niseko.ne.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 390, 394, 393, 379, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "nordic-mountain": {
   "kind": "pattern",
@@ -2037,6 +2583,26 @@
   "kind": "vail",
   "url": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "okutadami-maruyama": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=145",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=145",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "http://www.okutadami.co.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 145, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
  "oppdal": {
   "kind": "json",
   "url": "https://api.fnugg.no/get/resort/78",
@@ -2048,6 +2614,23 @@
   "trails": "_source.slopes.list.*",
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 78, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "orelle": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=orelle&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "note": "Lumiplan's snow bulletin for the station (orelle), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "ovindoli": {
   "kind": "pattern",
@@ -2147,6 +2730,24 @@
   "page": "https://www.petzen.net/winterbetrieb/pisten-lifte",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "peyragudes": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=peyragudes&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.n-py.com/fr/peyragudes",
+  "note": "Lumiplan's snow bulletin for the station (peyragudes), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "piancavallo": {
   "kind": "json",
   "url": "https://winter.intermaps.com/piancavallo/data?lang=en",
@@ -2216,6 +2817,24 @@
   "trails_total": "piste.totalCount",
   "note": "The resort's live overview feed (impianti = lifts, piste = runs). Found by terrain-discover step 13, Dec 2026."
  },
+ "porte-puymorens": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=porte-puymorens&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.trio-pyrenees.com/porte-puymorens/",
+  "note": "Lumiplan's snow bulletin for the station (porte-puymorens), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
  "portes-du-soleil": {
   "kind": "json",
   "url": "https://winter.intermaps.com/portes_du_soleil/data?lang=en",
@@ -2260,6 +2879,60 @@
   "kind": "counts",
   "url": "https://www.purgatory.ski/snow-report",
   "note": "The Mountain Capital Partners snow report template (\"N | of M | Trails Open | N | of M | Lifts Open\"). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "puy-saint-vincent": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=puy-saint-vincent&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.puysaintvincent.com/",
+  "note": "Lumiplan's snow bulletin for the station (puy-saint-vincent), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
+ "queyras-arvieux": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=queyras-arvieux&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://lequeyras.com/",
+  "note": "Lumiplan's snow bulletin for the station (queyras-arvieux), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
+ "queyras-ceillac": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=queyras-ceillac&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.ceillac.com/",
+  "note": "Lumiplan's snow bulletin for the station (queyras-ceillac), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "rabbit-hill-snow-resort": {
   "kind": "rows",
@@ -2412,6 +3085,23 @@
    "trails_open": "data.trailStatus.openTrails",
    "trails_total": "data.trailStatus.totalTrails"
   }
+ },
+ "saint-francois-longchamp": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=saint-francois-longchamp&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "note": "Lumiplan's snow bulletin for the station (saint-francois-longchamp), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "sappada": {
   "kind": "json",
@@ -2679,6 +3369,26 @@
   "kind": "counts",
   "url": "https://snowkingmountain.com/mountain/conditions/",
   "note": "Conditions page: 'LIFTS | 0 / 8 | TRAILS | 0 / 41' (the rendered page is behind a bot check; the plain one isn't). robots.txt allows; Dec 2026."
+ },
+ "snow-park-yeti": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=292",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=292",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.yeti-resort.com/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 292, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "snow-trails": {
   "kind": "pattern",
@@ -3133,6 +3843,26 @@
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 2, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
+ "tsugaike": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=227",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=227",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://www.tsugaike.gr.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 227, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
+ },
  "turracher-hohe": {
   "kind": "json",
   "url": "https://winter.intermaps.com/turracher_hoehe/data?lang=en",
@@ -3193,6 +3923,24 @@
   "trails": "_source.slopes.list.*",
   "updated": "_source.conditions.current_report.top.last_updated",
   "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 55, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "valfrejus": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=valfrejus&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.valfrejus.ski/",
+  "note": "Lumiplan's snow bulletin for the station (valfrejus), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
  },
  "vassfjellet": {
   "kind": "json",
@@ -3270,6 +4018,26 @@
   "open": "true",
   "note": "The resort's own snow report feed, loaded by its site. Found by terrain-discover step 13, Dec 2026.",
   "trails": "Trails.*"
+ },
+ "washigatake": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=278",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=278",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://ski.washigatake.jp/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 278, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "waterville-valley": {
   "kind": "rows",
@@ -3370,6 +4138,26 @@
   "updated": "([A-Z][a-z]+ \\d{1,2}, \\d{4}) - (\\d{1,2}:\\d\\d [AP]M)",
   "updated_format": "%B %d, %Y %I:%M %p",
   "note": "Mountain report: \"December 9, 2026 - 5:52 AM | ... | Trails Open | 0/60 | Lifts Open | 0/12\" (the old windhammountain.com address redirects here). Found by the terrain-discover round 1 of Liftie's resort list, Dec 2026."
+ },
+ "winghills-shiratori-resort": {
+  "kind": "json",
+  "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=286",
+  "list": "results.*",
+  "name": "name",
+  "status": "status",
+  "open": "OPERATING|OPEN|OPERATION_SLOWED",
+  "item_time": "updateDate",
+  "runs": {
+   "kind": "json",
+   "url": "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=course&lang=ja&skiareaId=286",
+   "list": "results.*",
+   "name": "name",
+   "status": "status",
+   "open": "OPEN",
+   "item_time": "updateDate"
+  },
+  "page": "https://winghills.net/",
+  "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 286, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
  "winsport-canada-olympic-park": {
   "kind": "rows",

@@ -353,7 +353,7 @@ def json_list(src):
     values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails);
     a list of values keeps any of them (Powdr's lift feeds: "season": ["winter", "all"], leaving out summer lifts)."""
     data = json.loads(get(src["url"]))
-    found = []
+    found, times = [], []
     where = src.get("where") or {}
     for key, it in walk(data, src["list"]):
         if not isinstance(it, dict) or any(pick(it, k) not in (v if isinstance(v, list) else [v]) for k, v in where.items()):
@@ -365,10 +365,34 @@ def json_list(src):
         st = pick(it, src.get("status", "status"))
         if name is not None and st is not None:
             found.append((str(name).strip(), str(st).strip()))
+            if src.get("item_time"):
+                times.append(pick(it, src["item_time"]))
     runs_only = src.get("what") == "trails"      # a feed read for its runs (`runs`)
     if len(found) < 2 or len(found) > src.get("max", 400 if runs_only else 60):
         raise ValueError(f"{len(found)} {'runs' if runs_only else 'lifts'} in the feed")
     is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
+    # Dec 2026: `item_time`, the key of each item's own time (yukiyama: "updateDate"), for a feed where a lift keeps
+    # the last status it was given until someone changes it: Sugadaira's lifts still said OPERATING in December, set
+    # last February. An item set open before this season began (1 August; `item_max_age_h` sets a window in hours
+    # instead) counts as closed. Open lifts aren't touched every day (Goryu's were set on 6 Dec and still ran on the
+    # 9th), so nothing shorter than the season is safe by default. The newest item time is the reading's time, so a
+    # feed nobody has touched lately is doubted (see doubt()).
+    newest = None
+    if src.get("item_time"):
+        now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+        if src.get("item_max_age_h"):
+            since = now - dt.timedelta(hours=src["item_max_age_h"])
+        else:
+            since = dt.datetime(now.year if now.month >= 8 else now.year - 1, 8, 1)
+        stamps = []
+        for t in times:
+            try:
+                stamps.append(iso_utc(t) if t else None)
+            except ValueError:
+                stamps.append(None)
+        found = [(n, st if (ts and ts >= since) or not is_open.fullmatch(st) else "stale")
+                 for (n, st), ts in zip(found, stamps)]
+        newest = max((ts for ts in stamps if ts), default=None)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
     if runs_only:
         return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
@@ -391,6 +415,8 @@ def json_list(src):
         got = walk(data, src["updated"])
         if got and got[0][1]:
             out["reported"] = iso_utc(got[0][1]).strftime("%Y-%m-%dT%H:%M:%SZ")
+    elif newest:
+        out["reported"] = newest.strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
 
 
@@ -593,8 +619,9 @@ def add_also(entry, src):
         if not allowed(p["url"]):
             raise ValueError(f"robots.txt disallows {p['url']}")
         got = KINDS[p["kind"]](p)
-        if "lifts" not in got or "lifts" not in entry:
-            raise ValueError(f"no lifts in {p['url']}")
+        need = "lifts" if "lifts" in entry else "trails"      # a runs reader (`runs` with its own `also`) adds runs
+        if need not in got or need not in entry:
+            raise ValueError(f"no {need} in {p['url']}")
         entry = dict(entry)
         for what, names in (("lifts", "openLifts"), ("trails", "openTrails")):
             if what in entry and what in got:
@@ -624,7 +651,7 @@ def add_runs(entry, src):
     try:
         if r["url"] != src["url"] and not allowed(r["url"]):
             return entry
-        got = KINDS[r["kind"]](r)
+        got = add_also(KINDS[r["kind"]](r), r)     # runs spread over several feeds (Niseko's four areas)
     except Exception:
         return entry
     t = got.get("trails")

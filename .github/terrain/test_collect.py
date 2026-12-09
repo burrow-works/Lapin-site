@@ -200,6 +200,30 @@ class Also(unittest.TestCase):
             collect.add_also(collect.pattern(src), src)
 
 
+class ItemTime(unittest.TestCase):
+    def test_an_old_open_status_counts_as_closed(self):
+        import datetime as dt
+        now = dt.datetime.now(dt.timezone.utc)
+        fresh = (now - dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S.000000Z")
+        old = "2026-02-27T03:00:00.000000Z"
+        feed = {"results": [{"name": "A", "status": "OPERATING", "updateDate": fresh},
+                            {"name": "B", "status": "OPERATING", "updateDate": old},
+                            {"name": "C", "status": "SUSPENDED", "updateDate": old}]}
+        collect.get = lambda url: json.dumps(feed)
+        got = collect.json_list({"kind": "json", "url": "u", "list": "results.*", "open": "OPERATING",
+                                 "item_time": "updateDate"})
+        self.assertEqual(got["lifts"], [1, 3])
+        self.assertEqual(got["openLifts"], ["A"])
+        self.assertEqual(got["reported"], fresh[:19] + "Z")
+        # Open since the start of this season is still open, however long ago that was set.
+        start = dt.datetime(now.year if now.month >= 8 else now.year - 1, 8, 1, tzinfo=dt.timezone.utc)
+        back = min(dt.timedelta(days=3), (now - start) / 2)
+        feed["results"][1]["updateDate"] = (now - back).strftime("%Y-%m-%dT%H:%M:%S.000000Z")
+        got = collect.json_list({"kind": "json", "url": "u", "list": "results.*", "open": "OPERATING",
+                                 "item_time": "updateDate"})
+        self.assertEqual(got["lifts"], [2, 3])
+
+
 class Rcr(unittest.TestCase):
     SET = "if (parent.document.getElementById('{0}')) {{parent.document.getElementById('{0}').innerHTML= {1};}}"
 
