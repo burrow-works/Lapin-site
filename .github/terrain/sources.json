@@ -1,4 +1,18 @@
 {
+ "adelboden-lenk": {
+  "kind": "pattern",
+  "url": "https://www.adelboden-lenk.ch/en/Service/Lifts-and-pistes",
+  "lifts": "main area Adelboden-Lenk(?:(?!subarea|main area|Metsch area).)*?Cable cars \\| (\\d+)/(\\d+) open",
+  "trails": "main area Adelboden-Lenk(?:(?!subarea|main area|Metsch area).)*?Slopes \\| (\\d+)/(\\d+) open",
+  "note": "Adelboden-Lenk's lifts and pistes page, one section per area (the main area: 'Cable cars | 10/21 open', 'Slopes | 18/61 open', each lift and slope listed Open or Closed); the summary tiles at the top of each section say 0 until the page's script runs, so the lists' own counts are read. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
+ "adelboden-tschentenalp": {
+  "kind": "pattern",
+  "url": "https://www.adelboden-lenk.ch/en/Service/Lifts-and-pistes",
+  "lifts": "subarea Tschentenalp(?:(?!subarea|main area|Metsch area).)*?Cable cars \\| (\\d+)/(\\d+) open",
+  "trails": "subarea Tschentenalp(?:(?!subarea|main area|Metsch area).)*?Slopes \\| (\\d+)/(\\d+) open",
+  "note": "Adelboden-Lenk's lifts and pistes page, one section per area (TschentenAlp: 'Cable cars | 10/21 open', 'Slopes | 18/61 open', each lift and slope listed Open or Closed); the summary tiles at the top of each section say 0 until the page's script runs, so the lists' own counts are read. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "afton-alps": {
   "kind": "vail",
   "url": "https://www.aftonalps.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -269,6 +283,13 @@
   "trails": "slopes.*",
   "page": "https://www.bergeralm.net/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "betelberg": {
+  "kind": "pattern",
+  "url": "https://www.adelboden-lenk.ch/en/Service/Lifts-and-pistes",
+  "lifts": "subarea Betelberg(?:(?!subarea|main area|Metsch area).)*?Cable cars \\| (\\d+)/(\\d+) open",
+  "trails": "subarea Betelberg(?:(?!subarea|main area|Metsch area).)*?Slopes \\| (\\d+)/(\\d+) open",
+  "note": "Adelboden-Lenk's lifts and pistes page, one section per area (Lenk Betelberg: 'Cable cars | 10/21 open', 'Slopes | 18/61 open', each lift and slope listed Open or Closed); the summary tiles at the top of each section say 0 until the page's script runs, so the lists' own counts are read. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "big-bear-ca": {
   "ids": [
@@ -916,6 +937,13 @@
   "updated_format": "%B %d, %Y %I:%M %p",
   "note": "The conditions report's totals with its own Updated time (still last March on 9 Dec, so read as old until it is updated). Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
  },
+ "elsigenalp": {
+  "kind": "pattern",
+  "url": "https://www.adelboden-lenk.ch/en/Service/Lifts-and-pistes",
+  "lifts": "Elsigen-Metsch area(?:(?!subarea|main area|Metsch area).)*?Cable cars \\| (\\d+)/(\\d+) open",
+  "trails": "Elsigen-Metsch area(?:(?!subarea|main area|Metsch area).)*?Slopes \\| (\\d+)/(\\d+) open",
+  "note": "Adelboden-Lenk's lifts and pistes page, one section per area (Elsigen-Metsch: 'Cable cars | 10/21 open', 'Slopes | 18/61 open', each lift and slope listed Open or Closed); the summary tiles at the top of each section say 0 until the page's script runs, so the lists' own counts are read. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "engelberg-titlis": {
   "kind": "json",
   "url": "https://winter.intermaps.com/engelberg/data?lang=en",
@@ -924,6 +952,13 @@
   "trails": "slopes.*",
   "page": "https://www.engelberg.ch/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. The feed covers Titlis with Brunni (24 lifts). Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
+ },
+ "engstligenalp": {
+  "kind": "pattern",
+  "url": "https://www.adelboden-lenk.ch/en/Service/Lifts-and-pistes",
+  "lifts": "subarea Engstligenalp(?:(?!subarea|main area|Metsch area).)*?Cable cars \\| (\\d+)/(\\d+) open",
+  "trails": "subarea Engstligenalp(?:(?!subarea|main area|Metsch area).)*?Slopes \\| (\\d+)/(\\d+) open",
+  "note": "Adelboden-Lenk's lifts and pistes page, one section per area (Engstligenalp: 'Cable cars | 10/21 open', 'Slopes | 18/61 open', each lift and slope listed Open or Closed); the summary tiles at the top of each section say 0 until the page's script runs, so the lists' own counts are read. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "espace-diamant": {
   "kind": "rows",
@@ -1946,6 +1981,14 @@
   "lifts": "\\| (\\d+)/(\\d+) \\| Chairlifts",
   "trails": "\\| (\\d+)/(\\d+) \\| Trails \\|",
   "note": "The home page's conditions bar (Chairlifts, Trails). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "les-3-vallees": {
+  "kind": "pattern",
+  "url": "https://www.les3vallees.com/fr/live/ouverture-des-pistes-et-remontees",
+  "lifts": "Remontées \\| (\\d+)/(\\d+)",
+  "trails": "Pistes \\| (\\d+)/(\\d+)",
+  "max": 200,
+  "note": "Les 3 Vallées own live openings page (Ouvertures des 3 Vallées en direct: Remontées 80/158, Pistes 186/361), the whole area. Found by terrain-discover round r6 from the resort home page, Dec 2026."
  },
  "les-arcs": {
   "kind": "rows",
