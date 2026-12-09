@@ -1,4 +1,28 @@
 {
+ "49-degrees-north": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.ski49n.com/mountain-info/trail-status",
+  "start": "insert\\(\"Header\", \"Lifts\"\\)",
+  "end": "insert\\(\"Header\"",
+  "row": "insert\\(\"([^\"]*)\", \"([^\"]*)\"\\)",
+  "order": "status,name",
+  "open": "open",
+  "updated": "Last updated: (\\d\\d/\\d\\d/\\d\\d) at (\\d+:\\d\\d[ap]m)",
+  "updated_format": "%m/%d/%y %I:%M%p",
+  "utc_offset": -8,
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "url": "https://www.ski49n.com/mountain-info/trail-status",
+   "start": "insert\\(\"Header\", \"Lifts\"\\)(?:(?!insert\\(\"Header\")[\\s\\S])*",
+   "row": "insert\\(\"(?!Header)([^\"]*)\", \"([^\"]*)\"\\)",
+   "order": "status,name",
+   "open": "open",
+   "what": "trails"
+  },
+  "note": "49 Degrees North own trail status page: a script on it lists each lift and run with its status (insert(\"Closed\", \"Payday #3\"), under Header rows for Lifts and each basin; the page itself colours a run when its status is Open), and Last updated: 12/09/26 at 1:07pm. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "adelboden-lenk": {
   "kind": "pattern",
   "url": "https://www.adelboden-lenk.ch/en/Service/Lifts-and-pistes",
@@ -440,6 +464,28 @@
   "kind": "boyne",
   "url": "https://globalconditionsfeed.azurewebsites.net/bm/printablereports"
  },
+ "branas": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.branas.se/skidakning-i-branas/backar-och-vader/",
+  "start": "slopes-table--lifts\"",
+  "end": "slopes-table--slopes\"",
+  "row": "<tr data-openess=\"(\\d+)\"[^>]*>\\s*<td>\\s*<span class=\"bold-text\">([^<]+)",
+  "order": "status,name",
+  "open": "1",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "url": "https://www.branas.se/skidakning-i-branas/backar-och-vader/",
+   "start": "slopes-table--slopes\"",
+   "end": "slopes-table--trails\"",
+   "row": "<tr data-trickyness=\"\\d+\" data-openess=\"(\\d+)\"[\\s\\S]*?<span class=\"bold-text\">([^<]+)",
+   "order": "status,name",
+   "open": "1",
+   "what": "trails"
+  },
+  "note": "Branäs own slopes and lifts page (the Branäs group's template): each lift and slope row carries data-openess, 1 when open (Öppen: 09:00-16:30 and an open mark; checked on the page as archived in February 2026), 7, 9 or 10 for opens on a date, forecast and closed. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "brandnertal-brand-burserberg": {
   "kind": "json",
   "url": "https://winter.intermaps.com/brandnertal/data?lang=en",
@@ -836,6 +882,24 @@
    "note": "The snow report's slope table (the snowshoe / XC trail left out); OPEN/PM = open this afternoon."
   }
  },
+ "devoluy": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=super-devoluy&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.ledevoluy.com/",
+  "note": "Lumiplan's snow bulletin for station super-devoluy, which the resort's own site links to. Found by terrain-discover round r7 (Lumiplan stations named on the r6 pages), Dec 2026."
+ },
  "diamond-peak": {
   "kind": "rows",
   "url": "https://www.diamondpeak.com/the-mountain/mountain-report/",
@@ -1033,6 +1097,24 @@
   "updated": "Last changes: (\\d\\d\\.\\d\\d\\.\\d{4}) (\\d\\d:\\d\\d)",
   "updated_format": "%d.%m.%Y %H:%M",
   "utc_offset": 1
+ },
+ "font-durle-chaud-clapier": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=font-d-urle&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.lesstationsdeladrome.fr/",
+  "note": "Lumiplan's snow bulletin for station font-d-urle, which the resort's own site links to. Found by terrain-discover round r7 (Lumiplan stations named on the r6 pages), Dec 2026."
  },
  "formigueres": {
   "kind": "rows",
@@ -1332,6 +1414,15 @@
   "end": "Times are",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?(?=\\s*\\|)",
   "open": "(?!closed\\b).+"
+ },
+ "groer-arber": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/arber/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.arber.de/",
+  "note": "Intermaps' map feed for Großer Arber, the live map the resort's own site embeds. Found by terrain-discover round r7 (Intermaps maps named on the r6 pages), Dec 2026."
  },
  "grong": {
   "kind": "json",
@@ -1892,6 +1983,28 @@
   "page": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "kungsberget": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.kungsberget.se/en/skidakning-i-kungsberget/backar-och-vader/",
+  "start": "slopes-table--lifts\"",
+  "end": "slopes-table--slopes\"",
+  "row": "<tr data-openess=\"(\\d+)\"[^>]*>\\s*<td>\\s*<span class=\"bold-text\">([^<]+)",
+  "order": "status,name",
+  "open": "1",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "url": "https://www.kungsberget.se/en/skidakning-i-kungsberget/backar-och-vader/",
+   "start": "slopes-table--slopes\"",
+   "end": "slopes-table--trails\"",
+   "row": "<tr data-trickyness=\"\\d+\" data-openess=\"(\\d+)\"[\\s\\S]*?<span class=\"bold-text\">([^<]+)",
+   "order": "status,name",
+   "open": "1",
+   "what": "trails"
+  },
+  "note": "Kungsberget own slopes and lifts page (the Branäs group's template): each lift and slope row carries data-openess, 1 when open (Öppen: 09:00-16:30 and an open mark; checked on the page as archived in February 2026), 7, 9 or 10 for opens on a date, forecast and closed. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "kvitfjell": {
   "kind": "json",
   "url": "https://api.fnugg.no/get/resort/13",
@@ -2201,6 +2314,13 @@
   "page": "https://www.mayrhofner-bergbahnen.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "mcintyre": {
+  "kind": "pattern",
+  "url": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+  "lifts": "(\\d+) of (\\d+) lifts",
+  "trails": "(\\d+) of (\\d+) trails",
+  "note": "McIntyre Ski Area own hours and mountain report page (Trails & Lifts Open: 0 of 11 trails · 0 of 4 lifts). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "melchsee-frutt": {
   "kind": "pattern",
   "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=117&tab=web-wi",
@@ -2294,6 +2414,31 @@
   "page": "https://www.erlebnisalm.com",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
  },
+ "mont-blanc-natural-resort": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.montblancnaturalresort.com/fr/info-live",
+  "note": "Lumiplan's snow bulletin for station chamonix, the one the Compagnie du Mont-Blanc's own Info live page (montblancnaturalresort.com) is built from; the same area as Lapin's Chamonix entry. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
+ "mont-cascades-ski": {
+  "kind": "pattern",
+  "url": "https://montcascades.ca/ski/the-mountain/todays-report/",
+  "lifts": "Open Chairlifts \\| (\\d+)/(\\d+)",
+  "trails": "Open Trails \\( Day \\) \\| (\\d+)/(\\d+)",
+  "note": "Mont Cascades own today report page (Open Chairlifts 0/6, Open Trails (Day) 0/21, each chairlift Open or Closed). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "mont-orford": {
   "kind": "pattern",
   "url": "https://montorford.com/fr-ca/hiver/conditions-ski/",
@@ -2321,6 +2466,24 @@
   "end": "\\*Lift and Trail operating schedule",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
   "note": "Trails page's lift table, name | status. robots.txt allows; no terms found. Dec 2026."
+ },
+ "montagnes-de-lans": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=lans-en-vercors&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.lansenvercors.com",
+  "note": "Lumiplan's snow bulletin for station lans-en-vercors, which the resort's own site links to. Found by terrain-discover round r7 (Lumiplan stations named on the r6 pages), Dec 2026."
  },
  "montana-snowbowl": {
   "kind": "rows",
@@ -2639,6 +2802,15 @@
   "trails": "slopes.*",
   "page": "https://www.obertauern.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "oberwiesenthal": {
+  "kind": "json",
+  "url": "https://winter.intermaps.com/fichtelberg/data?lang=en",
+  "list": "lifts.*",
+  "name": "popup.title",
+  "trails": "slopes.*",
+  "page": "https://www.fichtelberg-ski.de/",
+  "note": "Intermaps' map feed for Fichtelberg Oberwiesenthal, the live map the resort's own site embeds. Found by terrain-discover round r7 (Intermaps maps named on the r6 pages), Dec 2026."
  },
  "ofterschwang-gunzesried": {
   "kind": "json",
@@ -3467,6 +3639,13 @@
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
   "note": "Ski report's lift table, name | status. robots.txt allows. Dec 2026."
  },
+ "ski-ward": {
+  "kind": "pattern",
+  "url": "https://skiward.com/mountain-info/conditions/",
+  "lifts": "Lifts Open \\| : (\\d+)/(\\d+)",
+  "trails": "Open Terrain \\| : (\\d+) of (\\d+) trails",
+  "note": "Ski Ward own conditions page (Open Terrain: 0 of 9 trails, Lifts Open: 0/5). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "skiwelt": {
   "kind": "json",
   "url": "https://winter.intermaps.com/skiwelt/data?lang=en",
@@ -3706,6 +3885,24 @@
   "trails": "slopes.*",
   "page": "https://www.alpenbahnen-spitzingsee.de/de/liftstatus.html",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "station-du-col-de-rousset": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=col-de-rousset&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "page": "https://www.lesstationsdeladrome.fr/stations/col-du-rousset/",
+  "note": "Lumiplan's snow bulletin for station col-de-rousset, which the resort's own site links to. Found by terrain-discover round r7 (Lumiplan stations named on the r6 pages), Dec 2026."
  },
  "steamboat": {
   "ids": [
