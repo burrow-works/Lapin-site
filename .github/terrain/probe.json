@@ -1,110 +1,87 @@
 {
  "urls": [
   {
-   "id": "alta",
-   "url": "https://www.alta.com/lift-terrain-status"
+   "id": "fnugg-api",
+   "url": "https://api.fnugg.no/search?size=300"
   },
   {
-   "id": "alta-badia",
-   "url": "https://www.altabadia.org/en/winter-holidays/italian-alps/open-lifts-snow-report.html"
+   "id": "fnugg-api-get",
+   "url": "https://api.fnugg.no/get/resort/1"
   },
   {
-   "id": "alta-badia-slopes",
-   "url": "https://www.altabadia.org/en/winter-holidays/italian-alps/open-slopes-snow-report.html"
-  },
-  {
-   "id": "braunwald",
-   "url": "https://winter.intermaps.com/braunwald/data?lang=en"
-  },
-  {
-   "id": "feldberg",
-   "url": "https://winter.intermaps.com/feldberg/data?lang=en"
-  },
-  {
-   "id": "cannon",
-   "url": "https://www.cannonmt.com/mountain-report"
-  },
-  {
-   "id": "cannon-b",
-   "url": "https://www.cannonmt.com/mountain-report",
+   "id": "fnugg-hafjell",
+   "url": "https://fnugg.no/hafjell/",
    "browser": true
   },
   {
-   "id": "discovery",
-   "url": "https://www.skidiscovery.com/snow-report/"
-  },
-  {
-   "id": "flumserberg",
-   "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=37&tab=web-wi"
-  },
-  {
-   "id": "lake-louise",
-   "url": "https://www.skilouise.com/snow-conditions/"
-  },
-  {
-   "id": "mt-rose",
-   "url": "https://skirose.com/snow-report/"
-  },
-  {
-   "id": "silverstar-trails",
-   "url": "https://api.skisilverstar.com/api/v1/dor/drupal/trails"
-  },
-  {
-   "id": "silverstar-runs",
-   "url": "https://api.skisilverstar.com/api/v1/dor/drupal/runs"
-  },
-  {
-   "id": "silvretta",
-   "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/en/navbar-live-info"
-  },
-  {
-   "id": "snowy-range",
-   "url": "https://snowyrangeski.com/"
-  },
-  {
-   "id": "sugarloaf",
-   "url": "https://globalconditionsfeed.azurewebsites.net/sl/printablereports"
-  },
-  {
-   "id": "waterville",
-   "url": "https://features.waterville.com/propsnow/"
-  },
-  {
-   "id": "whitewater-runs",
-   "url": "https://whitewatermountainresort.com/runs-json/"
-  },
-  {
-   "id": "whitewater-lifts",
-   "url": "https://whitewatermountainresort.com/lifts-json/"
-  },
-  {
-   "id": "wild-mountain",
-   "url": "https://wildmountain.com/mountain-info/snow-report"
-  },
-  {
-   "id": "wild-mountain-b",
-   "url": "https://wildmountain.com/mountain-info/snow-report",
+   "id": "skistar-trysil",
+   "url": "https://www.skistar.com/en/ski-destinations/trysil/weather-and-slopes/",
    "browser": true
   },
   {
-   "id": "snowriver",
-   "url": "https://www.snowriver.com/mountain-info/mountain-report"
+   "id": "skistar-robots",
+   "url": "https://www.skistar.com/robots.txt"
   },
   {
-   "id": "perfect-north",
-   "url": "https://perfectnorth.com/snow-report/"
+   "id": "snowy-range-report",
+   "url": "https://snowyrangeski.com/lifts-and-trails-report/"
   },
   {
-   "id": "red-mountain",
-   "url": "https://api.redresort.com/report/full"
+   "id": "great-divide-lifts",
+   "url": "https://snow-conditions.bubbleapps.io/api/1.1/obj/lift?limit=100"
   },
   {
-   "id": "saddleback",
-   "url": "https://saddlebackapi.netlify.app/.netlify/functions/getAll"
+   "id": "great-divide-report",
+   "url": "https://snow-conditions.bubbleapps.io/api/1.1/obj/daily_conditions_report?sort_field=Created%20Date&descending=true&limit=3"
   },
   {
-   "id": "wachusett",
-   "url": "https://axiom-api.wachusett.com/api/SnowReport/Status"
+   "id": "great-divide-status",
+   "url": "https://snow-conditions.bubbleapps.io/api/1.1/obj/dailyliftstatus?sort_field=Created%20Date&descending=true&limit=30"
+  },
+  {
+   "id": "hakuba-valley",
+   "url": "https://www.hakubavalley.com/en/lift-status/",
+   "browser": true
+  },
+  {
+   "id": "happo-one",
+   "url": "https://www.happo-one.jp/en/",
+   "browser": true
+  },
+  {
+   "id": "rusutsu",
+   "url": "https://rusutsu.com/en/lift-status/",
+   "browser": true
+  },
+  {
+   "id": "niseko",
+   "url": "https://www.niseko.ne.jp/en/niseko-lift-status/",
+   "browser": true
+  },
+  {
+   "id": "levi",
+   "url": "https://www.levi.fi/en/ski/slopes-and-lifts/",
+   "browser": true
+  },
+  {
+   "id": "ruka",
+   "url": "https://www.ruka.fi/en/slopes-and-lifts",
+   "browser": true
+  },
+  {
+   "id": "grandvalira",
+   "url": "https://www.grandvalira.com/en/state-of-slopes",
+   "browser": true
+  },
+  {
+   "id": "baqueira",
+   "url": "https://www.baqueira.es/estado-pistas",
+   "browser": true
+  },
+  {
+   "id": "innsbruck",
+   "url": "https://www.innsbruck.info/en/ski-areas/lift-status.html",
+   "browser": true
   }
  ]
 }
