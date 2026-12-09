@@ -491,6 +491,17 @@
   "kind": "counts",
   "url": "https://bromley.com/snow-report"
  },
+ "bromont": {
+  "kind": "pattern",
+  "url": "https://www.bromontmontagne.com/conditions-detaillees/",
+  "lifts": "Remontées \\| IMPORTANT[^|]*\\| (\\d+) \\| /(\\d+)",
+  "trails": "Pistes \\| (\\d+) \\| /(\\d+)",
+  "max": 20,
+  "updated": "Mise à jour le (\\d\\d-\\d\\d-\\d{4} \\d\\d:\\d\\d:\\d\\d)",
+  "updated_format": "%d-%m-%Y %H:%M:%S",
+  "utc_offset": -5,
+  "note": "Bromont own detailed conditions page (Remontées 0 /11, Pistes 0 /95, each lift Ouvert or Fermé, Mise à jour le 09-12-2026 13:16:51); the first count is the day, the second the evening. Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "brundage": {
   "kind": "pattern",
   "url": "https://brundage.com/on-the-mountain/snow-report/",
@@ -2058,6 +2069,14 @@
   "trails": "(\\d+)/(\\d+) \\| Ski trails are open today",
   "note": "Snow report: '0/9 | Lifts are open today', '0/19 | Ski trails are open today'. robots.txt allows; its terms have no automated-access clause. Dec 2026."
  },
+ "livigno": {
+  "kind": "rows",
+  "url": "https://www.skipasslivigno.com/it/impianti-e-piste/",
+  "start": "Telecabine \\| Seggiovie \\| Skilift \\| Tutti",
+  "row": "\\| (?-i:N)\\S \\d+ \\| ([^|]+?) \\|(?:(?!\\| (?-i:N)\\S \\d+ \\|).)*?Stato attuale: \\| ([^|]+?) \\|",
+  "open": "aperto",
+  "note": "Livigno own lifts page (skipasslivigno.com), each lift with its Stato attuale (Aperto, Chiuso, Momentaneamente chiuso). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "loch-lomond": {
   "kind": "rows",
   "what": "trails",
@@ -3433,6 +3452,18 @@
   "page": "https://www.yeti-resort.com/",
   "note": "yukiyama, the Japanese ski-area app where the resort posts each lift's and course's status (skiareaId 292, matched by the area's name and its lift names, Dec 2026; robots.txt: none). The API sends gzip to every client. A status stays as it was last set, so an open status set before this season counts as closed (item_time), and the newest item time is the reading's time."
  },
+ "snow-space-salzburg": {
+  "kind": "rows",
+  "raw": true,
+  "max": 100,
+  "url": "https://www.snow-space.com/offenelifte",
+  "open": "open",
+  "row": "lift-status--(\\w+)\">\\s*<i[^>]*></i>\\s*</span>\\s*</div>\\s*<div class=\"col-5\">([^<]+)</div>\\s*<div[^>]*>[^<]*</div>\\s*<div class=\"col-md-2 col-4\">\\d+<",
+  "order": "status,name",
+  "start": "id=\"tab-pane-3\"",
+  "end": "id=\"tab-pane-1036\"",
+  "note": "Snow Space Salzburg own open lifts page, the Flachau, Wagrain and St. Johann tabs, each lift with an open or closed mark (lift-status--open); the lift rows are the ones with a seat count (the slopes have none). Found by terrain-discover round r6 from the resort home page, Dec 2026."
+ },
  "snow-trails": {
   "kind": "pattern",
   "url": "https://www.snowtrails.com/snow-report",
@@ -4251,6 +4282,19 @@
   "trails": "slopes.*",
   "page": "https://www.hiwu.at/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
+ },
+ "zauchensee": {
+  "kind": "rows",
+  "raw": true,
+  "max": 100,
+  "url": "https://www.snow-space.com/offenelifte",
+  "open": "open",
+  "row": "lift-status--(\\w+)\">\\s*<i[^>]*></i>\\s*</span>\\s*</div>\\s*<div class=\"col-5\">([^<]+)</div>\\s*<div[^>]*>[^<]*</div>\\s*<div class=\"col-md-2 col-4\">\\d+<",
+  "order": "status,name",
+  "dedupe": true,
+  "start": "id=\"tab-pane-1036\"",
+  "page": "https://www.zauchensee.at/",
+  "note": "Snow Space Salzburg's open lifts page, its connected areas tabs (Flachauwinkl-Kleinarl and Zauchensee), each lift with an open or closed mark; Panorama Link is in both tabs and counts once. Found by terrain-discover round r6, Dec 2026."
  },
  "zillertal-arena": {
   "kind": "json",

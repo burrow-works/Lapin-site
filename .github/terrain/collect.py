@@ -292,6 +292,8 @@ def rows(src):
     # A name with markup inside ("Pejo Fonti -<br />Tarlenta", Pejo's raw table) loses the tags.
     found = [(re.sub(r"\s*\|\s*|\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", n))).strip(), st.strip())
              for n, st in pairs]
+    if src.get("dedupe"):      # a lift listed under two villages (Snow Space Salzburg's Panorama Link) counts once
+        found = [r for i, r in enumerate(found) if not r[0] or r not in found[:i]]
     if len(found) < 2 or len(found) > src.get("max", 200 if src.get("what") == "trails" else 60):
         raise ValueError(f"{len(found)} lifts in the list")
     is_open = re.compile(src.get("open", "open|on hold|hold"), re.I)
