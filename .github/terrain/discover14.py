@@ -1,14 +1,15 @@
 """Discovery step 14 (Dec 2026): try many candidate addresses on the shared status providers and save a short summary of
 each answer, not the whole page, so a session that can't reach resort sites can see which guesses are real feeds.
 
-    python3 .github/terrain/discover14.py OUT_DIR
+    python3 .github/terrain/discover14.py OUT_DIR [ROUND]
 
-Reads enum.json beside this file: {"jobs": [{"id": .., "provider": .., "url": .., "save": false}], "mtnpowder": [a, b]}.
+Reads enum.json beside this file (enum-ROUND.json with a ROUND, pushed to discovery-enum-ROUND): {"jobs": [{"id": .., "provider": .., "url": .., "save": false}], "mtnpowder": [a, b]}.
 - Each url is fetched only where robots.txt allows LapinTerrainStatus (collect.allowed, the same check the collector
   makes). One host at a time per thread, a short pause between requests to the same host.
 - summary.json: per job its status, final address, content type, size, the page title, the counts the `counts`
   reader finds, and for JSON the top-level keys and (Intermaps' shape) lifts and slopes with how many are open.
-- The first three answers per provider that look real, and every job with "save": true, are kept whole (<n>.txt).
+- The first three answers per provider that look real, and jobs with "save": true (at most two 200 answers per id),
+  are kept whole (<n>.txt).
 - "mtnpowder": every resortId in that range on the shared MtnPowder feed (name, lifts, open), as step 13 does.
 The workflow pushes OUT_DIR to the `discovery-enum` branch. Nothing here reaches the app.
 """
@@ -110,9 +111,15 @@ def run_host(jobs, out, saved, lock):
             entry.update(status=st, final=final, type=ct.split(";")[0], bytes=len(body))
             entry.update(summarise(body, ct))
             with lock:
-                keep = job.get("save") or (looks_real(entry) and saved[job.get("provider")] < 3)
-                if keep and looks_real(entry):
-                    saved[job.get("provider")] += 1
+                # "save": kept whole, at most two answers per id (200s only); else the first three real ones a provider
+                if job.get("save"):
+                    keep = st == 200 and saved[("id", job.get("id"))] < 2
+                    if keep:
+                        saved[("id", job.get("id"))] += 1
+                else:
+                    keep = looks_real(entry) and saved[job.get("provider")] < 3
+                    if keep:
+                        saved[job.get("provider")] += 1
             if keep:
                 open(os.path.join(out, f"{n}.txt"), "w").write(body)
                 entry["saved"] = f"{n}.txt"
@@ -121,9 +128,9 @@ def run_host(jobs, out, saved, lock):
         time.sleep(PAUSE)
 
 
-def main(out):
+def main(out, round_=""):
     os.makedirs(out, exist_ok=True)
-    spec = json.load(open(os.path.join(HERE, "enum.json")))
+    spec = json.load(open(os.path.join(HERE, f"enum-{round_}.json" if round_ else "enum.json")))
     index, by_host = [], collections.defaultdict(list)
     for n, job in enumerate(spec.get("jobs", [])):
         entry = {"id": job.get("id"), "provider": job.get("provider"), "url": job["url"]}
@@ -157,4 +164,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")

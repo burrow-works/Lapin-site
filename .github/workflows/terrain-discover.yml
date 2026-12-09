@@ -123,14 +123,17 @@ jobs:
           git add -A
           git commit -qm "Probe answers saved $(date -u +%FT%RZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-probe
-      - name: Step 14, try the candidate addresses in enum.json and save a summary to the discovery-enum branch
+      - name: Step 14, try the candidate addresses in enum.json (or enum-<states>.json) and save a summary to the discovery-enum branch (discovery-enum-<states>)
         if: ${{ inputs.step == '14' }}
+        env:
+          ROUND: ${{ inputs.states }}
         run: |
-          python3 .github/terrain/discover14.py discovery-out
+          python3 .github/terrain/discover14.py discovery-out "$ROUND"
+          B="discovery-enum${ROUND:+-$ROUND}"
           cd discovery-out
-          git init -q -b discovery-enum
+          git init -q -b "$B"
           git config user.name "lapin-discovery"
           git config user.email "lapin-discovery@users.noreply.github.com"
           git add -A
           git commit -qm "Enumeration answers saved $(date -u +%FT%RZ)"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-enum
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
