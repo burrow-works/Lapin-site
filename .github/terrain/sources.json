@@ -4833,6 +4833,29 @@
   "page": "https://www.zauchensee.at/",
   "note": "Snow Space Salzburg's open lifts page, its connected areas tabs (Flachauwinkl-Kleinarl and Zauchensee), each lift with an open or closed mark; Panorama Link is in both tabs and counts once. Found by terrain-discover round r6, Dec 2026."
  },
+ "zell-am-see": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://www.schmitten.at/de/Winter-Bergerlebnis/Skifahren/Geoeffnete-Anlagen-und-Pisten",
+  "start": "Seilbahn</th>",
+  "end": "Pisten</th>",
+  "order": "status,name",
+  "row": "aria-description=\"([^\"]+)\"></i>\\s*</td>\\s*<td>([^<]+)</td>",
+  "open": "geöffnet",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "Schwierigkeit:",
+   "end": "Highlight</th>",
+   "order": "status,name",
+   "row": "<i class=\"icon (icon-status-[\\w-]+(?: icon--blink)? text-\\w+) icon--status\"></i>\\s*</td>\\s*<td><i [^>]*></i>\\s*([^<]+)</td>",
+   "open": "icon-status-offen text-success",
+   "dedupe": true,
+   "max": 300
+  },
+  "site": "https://www.schmitten.at",
+  "note": "Schmittenhöhe's own open lifts and slopes page. Lifts: each row's status icon is described as geöffnet, in Vorbereitung (blinking orange, 'getting ready') or geschlossen, the words of the page's legend; only geöffnet counts as open (the page's 'Für Sie geöffnet' total counted the 8 in Vorbereitung at night on 9 Dec). Slopes: the same icons without the words, told apart by their classes as the legend gives them (icon-status-offen text-success = geöffnet); a slope listed twice counts once. 27 lifts, as Lapin has. Found by terrain-discover enum r8/r12, Dec 2026."
+ },
  "zillertal-arena": {
   "kind": "json",
   "url": "https://winter.intermaps.com/zillertalarena/data?lang=en",
