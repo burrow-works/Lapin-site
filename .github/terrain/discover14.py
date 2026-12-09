@@ -16,6 +16,7 @@ The workflow pushes OUT_DIR to the `discovery-enum` branch. Nothing here reaches
 import collections
 import concurrent.futures as cf
 import html
+import gzip
 import json
 import os
 import re
@@ -32,11 +33,21 @@ import collect  # noqa: E402
 PAUSE = 0.35
 
 
+
+def unzip(body):
+    """Some feeds send gzip whether or not it was asked for (yukiyama's)."""
+    if body[:2] == b"\x1f\x8b":
+        try:
+            return gzip.decompress(body)
+        except (OSError, EOFError):
+            pass
+    return body
+
 def fetch(u):
     req = urllib.request.Request(u, headers={"User-Agent": collect.UA, "Accept": "text/html,application/json,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
-            return r.status, r.geturl(), r.headers.get("content-type", ""), r.read(6_000_000).decode("utf-8", "replace")
+            return r.status, r.geturl(), r.headers.get("content-type", ""), unzip(r.read(6_000_000)).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         try:
             body = e.read(20000).decode("utf-8", "replace")

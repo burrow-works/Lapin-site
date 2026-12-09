@@ -18,6 +18,7 @@ User-Agent, 20 s timeouts.
 """
 import concurrent.futures as cf
 import datetime as dt
+import gzip
 import html
 import json
 import os
@@ -40,13 +41,23 @@ _browser = {}
 _pages = threading.local()      # Dec 2026: one resort's pages, so its run counts (`runs`) don't fetch a page twice
 
 
+def unzip(body):
+    """Dec 2026: some feeds (yukiyama's, Japan) send gzip whether or not it was asked for; urllib doesn't undo it."""
+    if body[:2] == b"\x1f\x8b":
+        try:
+            return gzip.decompress(body)
+        except (OSError, EOFError):
+            return body
+    return body
+
+
 def get(url):
     cache = getattr(_pages, "cache", None)
     if cache is not None and url in cache:
         return cache[url]
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        page = r.read(8_000_000).decode("utf-8", "replace")
+        page = unzip(r.read(8_000_000)).decode("utf-8", "replace")
     if cache is not None:
         cache[url] = page
     return page
@@ -287,9 +298,10 @@ def rows(src):
     # their statuses in the next (Black Mountain's runs): the names aren't listed then.
     open_names = [n for n, st in found if n and is_open.fullmatch(st)]
     # "what": "trails" for a page that lists runs, not lifts (West Mountain).
+    # "updated" as in pattern: the report's own time (Lumiplan's bulletins: "Last Update 12/09/2026 at 7:08 AM").
     if src.get("what") == "trails":
-        return dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names)
-    return dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names)
+        return with_report_time(dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names), src, text)
+    return with_report_time(dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names), src, text)
 
 
 def walk(o, path):
@@ -441,6 +453,11 @@ def pattern(src):
     # "updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
     # the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
     # 08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()).
+    return with_report_time(out, src, text)
+
+
+def with_report_time(out, src, text):
+    """`updated` / `updated_format` / `utc_offset` (see pattern) on any page reader: the report's own time."""
     m = re.search(src["updated"], text, re.I) if src.get("updated") else None
     if m:
         local = dt.datetime.strptime(" ".join(m.groups()), src["updated_format"])

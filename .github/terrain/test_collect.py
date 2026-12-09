@@ -7,6 +7,13 @@ import unittest
 import collect
 
 
+class Unzip(unittest.TestCase):
+    def test_gzip_body_is_undone(self):
+        import gzip
+        self.assertEqual(collect.unzip(gzip.compress(b'{"a": 1}')), b'{"a": 1}')
+        self.assertEqual(collect.unzip(b'{"a": 1}'), b'{"a": 1}')
+
+
 class Counts(unittest.TestCase):
     CASES = [
         ("5 of 12 lifts Open 17 of 139 trails Open Legend", [5, 12], [17, 139]),            # Banff Sunshine
@@ -146,6 +153,25 @@ class Rows(unittest.TestCase):
     def test_more_count_styles(self):
         self.assertEqual(([1, 6], [59, 95]), collect.read_counts("Lifts 1 /6 Trails 59 /95 Groomed 20 /95"))
         self.assertEqual(([0, 4], [0, 53]), collect.read_counts('0" BASE SNOW 0/53 TRAILS 0/4 LIFTS SNOW REPORT'))
+
+
+class RowsReportTime(unittest.TestCase):
+    def test_lumiplan_rows_with_their_time(self):
+        page = ('<p>Last Update 12/09/2026 at 7:08 AM</p>'
+                '<div class="POI_info"><img src="image/type/GONDOLA.svg" class="img_type"><span class="nom">Vizelle</span>'
+                '<img src="image/etats/lp_runway_trail_opened.svg"></div>'
+                '<div class="POI_info"><img src="image/type/CHAIRLIFT.svg" class="img_type"><span class="nom">Biollay</span>'
+                '<img src="image/etats/lp_runway_trail_scheduled.svg"></div>')
+        src = {"kind": "rows", "raw": True, "url": "u", "start": "<p", "open": "opened|on_hold",
+               "row": r'image/type/[A-Z_]+\.svg" class="img_type"(?:(?!POI_info)[\s\S])*?<span class="nom">([^<]+)</span>'
+                      r'(?:(?!POI_info)[\s\S])*?lp_runway_trail_(\w+)\.svg',
+               "updated": r"Last Update (\d\d/\d\d/\d{4}) at (\d+:\d\d [AP]M)",
+               "updated_format": "%m/%d/%Y %I:%M %p", "utc_offset": 1}
+        collect.get = lambda url: page
+        got = collect.rows(src)
+        self.assertEqual(got["lifts"], [1, 2])
+        self.assertEqual(got["openLifts"], ["Vizelle"])
+        self.assertEqual(got["reported"], "2026-12-09T06:08:00Z")
 
 
 class Rcr(unittest.TestCase):
