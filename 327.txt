@@ -1,0 +1,71 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>リフト運行情報｜舞子スノーリゾート</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta http-equiv="refresh" content="60">
+    <link rel="stylesheet" type="text/css" href="/wp/wp-content/themes/maiko2024/liftmap.css?time=250127">
+    <!-- Facebook Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window,
+            document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1440150172902326');
+        fbq('track', "PageView");
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1440150172902326&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+</head>
+
+<body>
+        <div id="mapBase"><img src="/wp/wp-content/themes/maiko2024/assets/images/liftmap/lift.gif?date=250206" alt=""></div>
+        <script>
+        function bgImg(tgtId) {
+            let tgt = document.getElementById(tgtId);
+            if (tgt) {
+                let bgImgUrl = tgt.style.backgroundImage;
+                setInterval(function() {
+                    let result = bgImgUrl.indexOf('-a.png');
+                    if (result !== -1) {
+                        bgImgUrl = bgImgUrl.replace('-a.png', '-b.png')
+                    } else {
+                        bgImgUrl = bgImgUrl.replace('-b.png', '-a.png')
+                    }
+                    tgt.style.backgroundImage = bgImgUrl;
+                }, 500);
+            }
+        }
+        bgImg('map-gondola');
+        bgImg('map-b');
+        bgImg('map-c');
+        bgImg('map-d');
+        bgImg('map-e');
+        bgImg('map-f');
+        bgImg('map-g');
+        bgImg('map-h');
+        bgImg('map-i');
+        bgImg('map-j');
+    </script>
+</body>
+
+</html>

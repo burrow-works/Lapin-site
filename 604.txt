@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8" />
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+<link rel="profile" href="https://gmpg.org/xfn/11" />
+
+        <style id="pressidium-cc-styles">
+            .pressidium-cc-theme {
+                --cc-bg: #f8f8f8;
+--cc-text: #242424;
+--cc-btn-primary-bg: #0c9fe0;
+--cc-btn-primary-text: #ffffff;
+--cc-btn-primary-hover-bg: #0b54b7;
+--cc-btn-primary-hover-text: #ffffff;
+--cc-btn-secondary-bg: #ceecf9;
+--cc-btn-secondary-text: #242424;
+--cc-btn-secondary-hover-bg: #0c9fe0;
+--cc-btn-secondary-hover-text: #ffffff;
+--cc-toggle-bg-off: #8fa8d6;
+--cc-toggle-bg-on: #3859d0;
+--cc-toggle-bg-readonly: #cbd8f1;
+--cc-toggle-knob-bg: #fff;
+--cc-toggle-knob-icon-color: #ecf2fa;
+--cc-cookie-category-block-bg: #ebeff9;
+--cc-cookie-category-block-bg-hover: #dbe5f9;
+--cc-section-border: #f1f3f5;
+--cc-block-text: #112954;
+--cc-cookie-table-border: #e1e7f3;
+--cc-overlay-bg: rgba(230, 235, 255, .85);
+--cc-webkit-scrollbar-bg: #ebeff9;
+--cc-webkit-scrollbar-bg-hover: #3859d0;
+--cc-btn-floating-bg: #3859d0;
+--cc-btn-floating-icon: #f9faff;
+--cc-btn-floating-hover-bg: #1d2e38;
+--cc-btn-floating-hover-icon: #f9faff;
+            }
+        </style>
+
+        <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script data-cfasync="false" data-cookieconsent="ignore" data-ezscrex="false" data-no-defer="1" data-pagespeed-no-defer>
+var ctPublicFunctions = {"_ajax_nonce":"7ccb3f3026","_rest_nonce":"a76d42d0db","_ajax_url":"\/wp-admin\/admin-ajax.php","_rest_url":"https:\/\/vistaridge.ab.ca\/wp-json\/","data__cookies_type":"none","data__ajax_type":"rest","bot_detector_enabled":true,"data__frontend_data_log_enabled":1,"data__bot_detector_enabled":1,"cookiePrefix":"","wprocket_detected":false,"text__ee_click_to_select":"Click to select the whole data","text__ee_original_email":"The complete one is","text__ee_got_it":"Got it","text__ee_blocked":"Blocked","text__ee_cannot_connect":"Cannot connect","text__ee_cannot_decode":"Can not decode email. Unknown reason","text__ee_email_decoder":"CleanTalk email decoder","text__ee_wait_for_decoding":"The magic is on the way!","text__ee_decoding_process":"Please wait a few seconds while we decode the contact data."}
+</script>
+<script data-cfasync="false" data-cookieconsent="ignore" data-ezscrex="false" data-no-defer="1" data-pagespeed-no-defer>
+var ctPublic = {"_ajax_nonce":"7ccb3f3026","settings__forms__check_internal":"0","settings__forms__check_external":"0","settings__forms__force_protection":"0","settings__forms__search_test":"1","settings__forms__wc_add_to_cart":"0","bot_detector_enabled":true,"settings__sfw__anti_crawler":0,"blog_home":"https:\/\/vistaridge.ab.ca\/","pixel__setting":"3","pixel__enabled":false,"pixel__url":null,"data__email_check_before_post":"1","data__email_check_exist_post":"1","data__cookies_type":"none","data__key_is_ok":true,"data__visible_fields_required":true,"wl_brandname":"Anti-Spam by Octopus Creative","wl_brandname_short":"Anti-Spam by Octopus Creative","ct_checkjs_key":1133021078,"emailEncoderPassKey":"26c6353ce7e84ae963ec084b9d583861","bot_detector_forms_excluded":"W10=","advancedCacheExists":false,"varnishCacheExists":false,"wc_ajax_add_to_cart":false}
+</script>
+
+	<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Ski and Snowboard Lessons for All Ages | Vista Ridge Recreational Association</title>
+	<meta name="description" content="Learn to ski or snowboard with our experienced instructors. Vista Ridge Snow School offers lessons for beginners, kids, and families. Book your lesson today!" />
+	<link rel="canonical" href="https://vistaridge.ab.ca/snow-school/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Ski and Snowboard Lessons for All Ages | Vista Ridge Recreational Association" />
+	<meta property="og:description" content="Learn to ski or snowboard with our experienced instructors. Vista Ridge Snow School offers lessons for beginners, kids, and families. Book your lesson today!" />
+	<meta property="og:url" content="https://vistaridge.ab.ca/snow-school/" />
+	<meta property="og:site_name" content="Vista Ridge Recreational Association" />
+	<meta property="article:publisher" content="https://www.facebook.com/vistaridge/" />
+	<meta property="article:modified_time" content="2026-09-17T22:55:40+00:00" />
+	<meta property="og:image" content="https://vistaridge.ab.ca/wp-content/uploads/2024/08/ski-school.jpg" />
+	<meta property="og:image:width" content="960" />
+	<meta property="og:image:height" content="960" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@vistaridgesnow" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="7 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/vistaridge.ab.ca\/snow-school\/","url":"https:\/\/vistaridge.ab.ca\/snow-school\/","name":"Ski and Snowboard Lessons for All Ages | Vista Ridge Recreational Association","isPartOf":{"@id":"https:\/\/vistaridge.ab.ca\/#website"},"primaryImageOfPage":{"@id":"https:\/\/vistaridge.ab.ca\/snow-school\/#primaryimage"},"image":{"@id":"https:\/\/vistaridge.ab.ca\/snow-school\/#primaryimage"},"thumbnailUrl":"https:\/\/vistaridge.ab.ca\/wp-content\/uploads\/2024\/08\/ski-school.jpg","datePublished":"2024-08-12T06:06:17+00:00","dateModified":"2026-09-17T22:55:40+00:00","description":"Learn to ski or snowboard with our experienced instructors. Vista Ridge Snow School offers lessons for beginners, kids, and families. Book your lesson today!","breadcrumb":{"@id":"https:\/\/vistaridge.ab.ca\/snow-school\/#breadcrumb"},"inLanguage":"en-CA","potentialAction":[{"@type":"ReadAction","target":["https:\/\/vistaridge.ab.ca\/snow-school\/"]}]},{"@type":"ImageObject","inLanguage":"en-CA","@id":"https:\/\/vistaridge.ab.ca\/snow-school\/#primaryimage","url":"https:\/\/vistaridge.ab.ca\/wp-content\/uploads\/2024\/08\/ski-school.jpg","contentUrl":"https:\/\/vistaridge.ab.ca\/wp-content\/uploads\/2024\/08\/ski-school.jpg","width":960,"height":960},{"@type":"BreadcrumbList","@id":"https:\/\/vistaridge.ab.ca\/snow-school\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/vistaridge.ab.ca\/"},{"@type":"ListItem","position":2,"name":"Snow School"}]},{"@type":"WebSite","@id":"https:\/\/vistaridge.ab.ca\/#website","url":"https:\/\/vistaridge.ab.ca\/","name":"Vista Ridge Recreational Association","description":"","publisher":{"@id":"https:\/\/vistaridge.ab.ca\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/vistaridge.ab.ca\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-CA"},{"@type":"Organization","@id":"https:\/\/vistaridge.ab.ca\/#organization","name":"Vista Ridge Recreational Association","url":"https:\/\/vistaridge.ab.ca\/","logo":{"@type":"ImageObject","inLanguage":"en-CA","@id":"https:\/\/vistaridge.ab.ca\/#\/schema\/logo\/image\/","url":"https:\/\/vistaridge.ab.ca\/wp-content\/uploads\/2024\/08\/vista-transparent-_edited.png","contentUrl":"https:\/\/vistaridge.ab.ca\/wp-content\/uploads\/2024\/08\/vista-transparent-_edited.png","width":306,"height":306,"caption":"Vista Ridge Recreational Association"},"image":{"@id":"https:\/\/vistaridge.ab.ca\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/vistaridge\/","https:\/\/x.com\/vistaridgesnow","https:\/\/www.instagram.com\/vista.ridge\/"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//fd.cleantalk.org' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="Vista Ridge Recreational Association &raquo; Feed" href="https://vistaridge.ab.ca/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Vista Ridge Recreational Association &raquo; Comments Feed" href="https://vistaridge.ab.ca/comments/feed/" />
+<link rel="alternate" type="text/calendar" title="Vista Ridge Recreational Association &raquo; iCal Feed" href="https://vistaridge.ab.ca/events/?ical=1" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://vistaridge.ab.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fvistaridge.ab.ca%2Fsnow-school%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://vistaridge.ab.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fvistaridge.ab.ca%2Fsnow-school%2F&#038;format=xml" />
+<link rel="preload" href="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/fonts/fontawesome/7.2.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='genesis-blocks-style-css-css' href='https://vistaridge.ab.ca/wp-content/plugins/genesis-blocks/dist/style-blocks.build.css?ver=1787282443' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--fl-heading-text: #333333;--wp--preset--color--fl-body-bg: #f2f2f2;--wp--preset--color--fl-body-text: #757575;--wp--preset--color--fl-accent: #2b7bb9;--wp--preset--color--fl-accent-hover: #2b7bb9;--wp--preset--color--fl-topbar-bg: #ffffff;--wp--preset--color--fl-topbar-text: #000000;--wp--preset--color--fl-topbar-link: #2b7bb9;--wp--preset--color--fl-topbar-hover: #2b7bb9;--wp--preset--color--fl-header-bg: #ffffff;--wp--preset--color--fl-header-text: #000000;--wp--preset--color--fl-header-link: #2b7bb9;--wp--preset--color--fl-header-hover: #2b7bb9;--wp--preset--color--fl-nav-bg: #ffffff;--wp--preset--color--fl-nav-link: #2b7bb9;--wp--preset--color--fl-nav-hover: #2b7bb9;--wp--preset--color--fl-content-bg: #ffffff;--wp--preset--color--fl-footer-widgets-bg: #ffffff;--wp--preset--color--fl-footer-widgets-text: #000000;--wp--preset--color--fl-footer-widgets-link: #2b7bb9;--wp--preset--color--fl-footer-widgets-hover: #2b7bb9;--wp--preset--color--fl-footer-bg: #ffffff;--wp--preset--color--fl-footer-text: #000000;--wp--preset--color--fl-footer-link: #2b7bb9;--wp--preset--color--fl-footer-hover: #2b7bb9;--wp--preset--color--brand-color-primary: #0c9fe0;--wp--preset--color--brand-color-secondary: #00437A;--wp--preset--color--button-color-default: #0c9fe0;--wp--preset--color--button-color-hover: #0b54b7;--wp--preset--color--button-text-color: #FFFFFF;--wp--preset--color--bg-color-light: #F8F7F4;--wp--preset--color--bg-color-dark: #394855;--wp--preset--color--summer-brand-color-primary: #02833F;--wp--preset--color--summer-button-color-default: #FFB420;--wp--preset--color--summer-button-color-hover: #F99106;--wp--preset--color--summer-button-text-color: #242424;--wp--preset--color--winter-brand-color-primary: #0c9fe0;--wp--preset--color--winter-button-color-default: #0c9fe0;--wp--preset--color--winter-button-color-hover: #0b54b7;--wp--preset--color--winter-button-text-color: #FFFFFF;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-fl-heading-text-color{color: var(--wp--preset--color--fl-heading-text) !important;}.has-fl-body-bg-color{color: var(--wp--preset--color--fl-body-bg) !important;}.has-fl-body-text-color{color: var(--wp--preset--color--fl-body-text) !important;}.has-fl-accent-color{color: var(--wp--preset--color--fl-accent) !important;}.has-fl-accent-hover-color{color: var(--wp--preset--color--fl-accent-hover) !important;}.has-fl-topbar-bg-color{color: var(--wp--preset--color--fl-topbar-bg) !important;}.has-fl-topbar-text-color{color: var(--wp--preset--color--fl-topbar-text) !important;}.has-fl-topbar-link-color{color: var(--wp--preset--color--fl-topbar-link) !important;}.has-fl-topbar-hover-color{color: var(--wp--preset--color--fl-topbar-hover) !important;}.has-fl-header-bg-color{color: var(--wp--preset--color--fl-header-bg) !important;}.has-fl-header-text-color{color: var(--wp--preset--color--fl-header-text) !important;}.has-fl-header-link-color{color: var(--wp--preset--color--fl-header-link) !important;}.has-fl-header-hover-color{color: var(--wp--preset--color--fl-header-hover) !important;}.has-fl-nav-bg-color{color: var(--wp--preset--color--fl-nav-bg) !important;}.has-fl-nav-link-color{color: var(--wp--preset--color--fl-nav-link) !important;}.has-fl-nav-hover-color{color: var(--wp--preset--color--fl-nav-hover) !important;}.has-fl-content-bg-color{color: var(--wp--preset--color--fl-content-bg) !important;}.has-fl-footer-widgets-bg-color{color: var(--wp--preset--color--fl-footer-widgets-bg) !important;}.has-fl-footer-widgets-text-color{color: var(--wp--preset--color--fl-footer-widgets-text) !important;}.has-fl-footer-widgets-link-color{color: var(--wp--preset--color--fl-footer-widgets-link) !important;}.has-fl-footer-widgets-hover-color{color: var(--wp--preset--color--fl-footer-widgets-hover) !important;}.has-fl-footer-bg-color{color: var(--wp--preset--color--fl-footer-bg) !important;}.has-fl-footer-text-color{color: var(--wp--preset--color--fl-footer-text) !important;}.has-fl-footer-link-color{color: var(--wp--preset--color--fl-footer-link) !important;}.has-fl-footer-hover-color{color: var(--wp--preset--color--fl-footer-hover) !important;}.has-brand-color-primary-color{color: var(--wp--preset--color--brand-color-primary) !important;}.has-brand-color-secondary-color{color: var(--wp--preset--color--brand-color-secondary) !important;}.has-button-color-default-color{color: var(--wp--preset--color--button-color-default) !important;}.has-button-color-hover-color{color: var(--wp--preset--color--button-color-hover) !important;}.has-button-text-color-color{color: var(--wp--preset--color--button-text-color) !important;}.has-bg-color-light-color{color: var(--wp--preset--color--bg-color-light) !important;}.has-bg-color-dark-color{color: var(--wp--preset--color--bg-color-dark) !important;}.has-summer-brand-color-primary-color{color: var(--wp--preset--color--summer-brand-color-primary) !important;}.has-summer-button-color-default-color{color: var(--wp--preset--color--summer-button-color-default) !important;}.has-summer-button-color-hover-color{color: var(--wp--preset--color--summer-button-color-hover) !important;}.has-summer-button-text-color-color{color: var(--wp--preset--color--summer-button-text-color) !important;}.has-winter-brand-color-primary-color{color: var(--wp--preset--color--winter-brand-color-primary) !important;}.has-winter-button-color-default-color{color: var(--wp--preset--color--winter-button-color-default) !important;}.has-winter-button-color-hover-color{color: var(--wp--preset--color--winter-button-color-hover) !important;}.has-winter-button-text-color-color{color: var(--wp--preset--color--winter-button-text-color) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-fl-heading-text-background-color{background-color: var(--wp--preset--color--fl-heading-text) !important;}.has-fl-body-bg-background-color{background-color: var(--wp--preset--color--fl-body-bg) !important;}.has-fl-body-text-background-color{background-color: var(--wp--preset--color--fl-body-text) !important;}.has-fl-accent-background-color{background-color: var(--wp--preset--color--fl-accent) !important;}.has-fl-accent-hover-background-color{background-color: var(--wp--preset--color--fl-accent-hover) !important;}.has-fl-topbar-bg-background-color{background-color: var(--wp--preset--color--fl-topbar-bg) !important;}.has-fl-topbar-text-background-color{background-color: var(--wp--preset--color--fl-topbar-text) !important;}.has-fl-topbar-link-background-color{background-color: var(--wp--preset--color--fl-topbar-link) !important;}.has-fl-topbar-hover-background-color{background-color: var(--wp--preset--color--fl-topbar-hover) !important;}.has-fl-header-bg-background-color{background-color: var(--wp--preset--color--fl-header-bg) !important;}.has-fl-header-text-background-color{background-color: var(--wp--preset--color--fl-header-text) !important;}.has-fl-header-link-background-color{background-color: var(--wp--preset--color--fl-header-link) !important;}.has-fl-header-hover-background-color{background-color: var(--wp--preset--color--fl-header-hover) !important;}.has-fl-nav-bg-background-color{background-color: var(--wp--preset--color--fl-nav-bg) !important;}.has-fl-nav-link-background-color{background-color: var(--wp--preset--color--fl-nav-link) !important;}.has-fl-nav-hover-background-color{background-color: var(--wp--preset--color--fl-nav-hover) !important;}.has-fl-content-bg-background-color{background-color: var(--wp--preset--color--fl-content-bg) !important;}.has-fl-footer-widgets-bg-background-color{background-color: var(--wp--preset--color--fl-footer-widgets-bg) !important;}.has-fl-footer-widgets-text-background-color{background-color: var(--wp--preset--color--fl-footer-widgets-text) !important;}.has-fl-footer-widgets-link-background-color{background-color: var(--wp--preset--color--fl-footer-widgets-link) !important;}.has-fl-footer-widgets-hover-background-color{background-color: var(--wp--preset--color--fl-footer-widgets-hover) !important;}.has-fl-footer-bg-background-color{background-color: var(--wp--preset--color--fl-footer-bg) !important;}.has-fl-footer-text-background-color{background-color: var(--wp--preset--color--fl-footer-text) !important;}.has-fl-footer-link-background-color{background-color: var(--wp--preset--color--fl-footer-link) !important;}.has-fl-footer-hover-background-color{background-color: var(--wp--preset--color--fl-footer-hover) !important;}.has-brand-color-primary-background-color{background-color: var(--wp--preset--color--brand-color-primary) !important;}.has-brand-color-secondary-background-color{background-color: var(--wp--preset--color--brand-color-secondary) !important;}.has-button-color-default-background-color{background-color: var(--wp--preset--color--button-color-default) !important;}.has-button-color-hover-background-color{background-color: var(--wp--preset--color--button-color-hover) !important;}.has-button-text-color-background-color{background-color: var(--wp--preset--color--button-text-color) !important;}.has-bg-color-light-background-color{background-color: var(--wp--preset--color--bg-color-light) !important;}.has-bg-color-dark-background-color{background-color: var(--wp--preset--color--bg-color-dark) !important;}.has-summer-brand-color-primary-background-color{background-color: var(--wp--preset--color--summer-brand-color-primary) !important;}.has-summer-button-color-default-background-color{background-color: var(--wp--preset--color--summer-button-color-default) !important;}.has-summer-button-color-hover-background-color{background-color: var(--wp--preset--color--summer-button-color-hover) !important;}.has-summer-button-text-color-background-color{background-color: var(--wp--preset--color--summer-button-text-color) !important;}.has-winter-brand-color-primary-background-color{background-color: var(--wp--preset--color--winter-brand-color-primary) !important;}.has-winter-button-color-default-background-color{background-color: var(--wp--preset--color--winter-button-color-default) !important;}.has-winter-button-color-hover-background-color{background-color: var(--wp--preset--color--winter-button-color-hover) !important;}.has-winter-button-text-color-background-color{background-color: var(--wp--preset--color--winter-button-text-color) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-fl-heading-text-border-color{border-color: var(--wp--preset--color--fl-heading-text) !important;}.has-fl-body-bg-border-color{border-color: var(--wp--preset--color--fl-body-bg) !important;}.has-fl-body-text-border-color{border-color: var(--wp--preset--color--fl-body-text) !important;}.has-fl-accent-border-color{border-color: var(--wp--preset--color--fl-accent) !important;}.has-fl-accent-hover-border-color{border-color: var(--wp--preset--color--fl-accent-hover) !important;}.has-fl-topbar-bg-border-color{border-color: var(--wp--preset--color--fl-topbar-bg) !important;}.has-fl-topbar-text-border-color{border-color: var(--wp--preset--color--fl-topbar-text) !important;}.has-fl-topbar-link-border-color{border-color: var(--wp--preset--color--fl-topbar-link) !important;}.has-fl-topbar-hover-border-color{border-color: var(--wp--preset--color--fl-topbar-hover) !important;}.has-fl-header-bg-border-color{border-color: var(--wp--preset--color--fl-header-bg) !important;}.has-fl-header-text-border-color{border-color: var(--wp--preset--color--fl-header-text) !important;}.has-fl-header-link-border-color{border-color: var(--wp--preset--color--fl-header-link) !important;}.has-fl-header-hover-border-color{border-color: var(--wp--preset--color--fl-header-hover) !important;}.has-fl-nav-bg-border-color{border-color: var(--wp--preset--color--fl-nav-bg) !important;}.has-fl-nav-link-border-color{border-color: var(--wp--preset--color--fl-nav-link) !important;}.has-fl-nav-hover-border-color{border-color: var(--wp--preset--color--fl-nav-hover) !important;}.has-fl-content-bg-border-color{border-color: var(--wp--preset--color--fl-content-bg) !important;}.has-fl-footer-widgets-bg-border-color{border-color: var(--wp--preset--color--fl-footer-widgets-bg) !important;}.has-fl-footer-widgets-text-border-color{border-color: var(--wp--preset--color--fl-footer-widgets-text) !important;}.has-fl-footer-widgets-link-border-color{border-color: var(--wp--preset--color--fl-footer-widgets-link) !important;}.has-fl-footer-widgets-hover-border-color{border-color: var(--wp--preset--color--fl-footer-widgets-hover) !important;}.has-fl-footer-bg-border-color{border-color: var(--wp--preset--color--fl-footer-bg) !important;}.has-fl-footer-text-border-color{border-color: var(--wp--preset--color--fl-footer-text) !important;}.has-fl-footer-link-border-color{border-color: var(--wp--preset--color--fl-footer-link) !important;}.has-fl-footer-hover-border-color{border-color: var(--wp--preset--color--fl-footer-hover) !important;}.has-brand-color-primary-border-color{border-color: var(--wp--preset--color--brand-color-primary) !important;}.has-brand-color-secondary-border-color{border-color: var(--wp--preset--color--brand-color-secondary) !important;}.has-button-color-default-border-color{border-color: var(--wp--preset--color--button-color-default) !important;}.has-button-color-hover-border-color{border-color: var(--wp--preset--color--button-color-hover) !important;}.has-button-text-color-border-color{border-color: var(--wp--preset--color--button-text-color) !important;}.has-bg-color-light-border-color{border-color: var(--wp--preset--color--bg-color-light) !important;}.has-bg-color-dark-border-color{border-color: var(--wp--preset--color--bg-color-dark) !important;}.has-summer-brand-color-primary-border-color{border-color: var(--wp--preset--color--summer-brand-color-primary) !important;}.has-summer-button-color-default-border-color{border-color: var(--wp--preset--color--summer-button-color-default) !important;}.has-summer-button-color-hover-border-color{border-color: var(--wp--preset--color--summer-button-color-hover) !important;}.has-summer-button-text-color-border-color{border-color: var(--wp--preset--color--summer-button-text-color) !important;}.has-winter-brand-color-primary-border-color{border-color: var(--wp--preset--color--winter-brand-color-primary) !important;}.has-winter-button-color-default-border-color{border-color: var(--wp--preset--color--winter-button-color-default) !important;}.has-winter-button-color-hover-border-color{border-color: var(--wp--preset--color--winter-button-color-hover) !important;}.has-winter-button-text-color-border-color{border-color: var(--wp--preset--color--winter-button-text-color) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='ultimate-icons-css' href='https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/icons/ultimate-icons/style.css?ver=2.11.2.1' media='all' />
+<link rel='stylesheet' id='font-awesome-5-css' href='https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/fonts/fontawesome/7.2.0/css/all.min.css?ver=2.11.2.1' media='all' />
+<link rel='stylesheet' id='jquery-bxslider-css' href='https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/css/jquery.bxslider.css?ver=2.11.2.1' media='all' />
+<link rel='stylesheet' id='fl-builder-layout-89-css' href='https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/89-layout.css?ver=fa4eb114b531618dc90afb5fcac9b4df' media='all' />
+<link rel='stylesheet' id='cleantalk-public-css-css' href='https://vistaridge.ab.ca/wp-content/plugins/cleantalk-spam-protect/css/cleantalk-public.min.css?ver=6.93_1796200597' media='all' />
+<link rel='stylesheet' id='cleantalk-email-decoder-css-css' href='https://vistaridge.ab.ca/wp-content/plugins/cleantalk-spam-protect/css/cleantalk-email-decoder.min.css?ver=6.93_1796200597' media='all' />
+<link rel='stylesheet' id='fl-builder-layout-bundle-c8b2d09b25430bf0a986f049e455ec10-css' href='https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/c8b2d09b25430bf0a986f049e455ec10-layout-bundle.css?ver=2.11.2.1-1.6.1.1' media='all' />
+<link rel='stylesheet' id='cookie-consent-client-style-css' href='https://vistaridge.ab.ca/wp-content/plugins/pressidium-cookie-consent/public/bundle.client.css?ver=a42c7610e2f07a53bd90' media='all' />
+<link rel='stylesheet' id='tablepress-default-css' href='https://vistaridge.ab.ca/wp-content/plugins/tablepress/css/build/default.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='jquery-magnificpopup-css' href='https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/css/jquery.magnificpopup.min.css?ver=2.11.2.1' media='all' />
+<link rel='stylesheet' id='base-css' href='https://vistaridge.ab.ca/wp-content/themes/bb-theme/css/base.min.css?ver=1.7.20' media='all' />
+<link rel='stylesheet' id='fl-automator-skin-css' href='https://vistaridge.ab.ca/wp-content/uploads/bb-theme/skin-6ae50aded14a0.css?ver=1.7.20' media='all' />
+<link rel='stylesheet' id='fl-child-theme-css' href='https://vistaridge.ab.ca/wp-content/themes/bb-theme-child/style.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='fl-builder-google-fonts-a7e28d40f7128cd95ed824c0b19f344b-css' href='//fonts.googleapis.com/css?family=Overpass:500,300,700&#038;ver=7.1.5' media='all' />
+<script id="consent-mode-script-js-extra">
+var pressidiumCCGCM = {"gcm":{"enabled":false,"implementation":"gtag","ads_data_redaction":false,"url_passthrough":false,"regions":[]}};
+//# sourceURL=consent-mode-script-js-extra
+</script>
+<script id="consent-mode-script-js" src="https://vistaridge.ab.ca/wp-content/plugins/pressidium-cookie-consent/public/consent-mode.js?ver=e12e26152e9ebe6a26ba"></script>
+<script id="jquery-core-js" src="https://vistaridge.ab.ca/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://vistaridge.ab.ca/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="apbct-public-bundle.min-js-js" src="https://vistaridge.ab.ca/wp-content/plugins/cleantalk-spam-protect/js/apbct-public-bundle.min.js?ver=6.93_1796200598"></script>
+<script async data-wp-strategy="async" id="ct_bot_detector-js" src="https://fd.cleantalk.org/ct-bot-detector-wrapper.js?ver=6.93"></script>
+<link rel="https://api.w.org/" href="https://vistaridge.ab.ca/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://vistaridge.ab.ca/wp-json/wp/v2/pages/89" /><link rel='shortlink' href='https://vistaridge.ab.ca/?p=89' />
+<meta name="tec-api-version" content="v1"><meta name="tec-api-origin" content="https://vistaridge.ab.ca"><link rel="alternate" href="https://vistaridge.ab.ca/wp-json/tribe/events/v1/" /><link rel="icon" href="https://vistaridge.ab.ca/wp-content/uploads/2024/08/cropped-vista-transparent-_edited-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://vistaridge.ab.ca/wp-content/uploads/2024/08/cropped-vista-transparent-_edited-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://vistaridge.ab.ca/wp-content/uploads/2024/08/cropped-vista-transparent-_edited-180x180.png" />
+<meta name="msapplication-TileImage" content="https://vistaridge.ab.ca/wp-content/uploads/2024/08/cropped-vista-transparent-_edited-270x270.png" />
+<style id="wp-custom-css">
+.tribe-events .tribe-events-c-search__button, .tribe-events button.tribe-events-c-search__button {
+	background-color: #0C9FE1;
+}
+
+.tribe-events .tribe-events-c-search__button:hover, .tribe-events button.tribe-events-c-search__button:hover {
+	background-color: #0B54B7;
+}
+
+.tribe-common .tribe-common-c-btn-border, .tribe-common a.tribe-common-c-btn-border {
+	border-color: #0C9FE1;
+	color: #0C9FE1;
+}
+
+.tribe-common .tribe-common-c-btn-border:hover, .tribe-common a.tribe-common-c-btn-border:hover {
+	border-color: #0B54B7;
+	background-color: #0B54B7 !important;
+}
+
+/* .wp-singular.tribe_events-template-default article.type-page * {
+	font-family: 'Overpass', serif;
+} */
+
+.tribe-events-single-event-title {
+	font-family: "Brandon Grotesque", Verdana, Arial, sans-serif;
+}
+
+.tribe-events-content {
+	font-family: "Overpass", sans-serif;
+}
+
+.tribe-events-schedule {
+	font-family: "Brandon Grotesque", sans-serif;
+	font-size: 18px;
+	margin: 10px 0 40px
+}
+
+.tribe-events-meta-group a {
+	color: #0C9FE1;
+}
+
+.tribe-events-meta-group a:hover {
+	color: #0B54B7;
+}
+
+/* VR-QA-B-V5-1000025128 begin: /events/ blank gap under the hero header. Scoped to the TEC archive, all widths. */
+body.post-type-archive-tribe_events .tribe-events-l-container { padding-top: 24px !important; }
+body.post-type-archive-tribe_events .fl-module-fl-the-events-calendar-archive-view > .fl-module-content { margin-top: 0 !important; }
+body.post-type-archive-tribe_events .fl-node-90byw74ao1sm > .fl-row-content-wrap { margin-top: 0 !important; }
+/* VR-QA-B-V5-1000025128 end */
+</style>
+<script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
+<link rel='stylesheet' id='fl-builder-wp-editor-css' href='https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/css/build/wp-editor.bundle.min.css?ver=2.11.2.1' media='all' />
+
+</head>
+<body class="wp-singular page-template-default page page-id-89 wp-theme-bb-theme wp-child-theme-bb-theme-child fl-builder fl-builder-2-11-2-1 fl-themer-1-6-1-1 fl-theme-1-7-20 fl-no-js tribe-no-js page-template-beaver-builder-child-theme fl-theme-builder-header fl-theme-builder-header-header fl-theme-builder-footer fl-theme-builder-footer-footer pressidium-cc-theme fl-framework-base fl-preset-default fl-full-width fl-search-active" itemscope="itemscope" itemtype="https://schema.org/WebPage">
+<a aria-label="Skip to content" class="fl-screen-reader-text" href="#fl-main-content">Skip to content</a><div class="fl-page">
+	<header class="fl-builder-content fl-builder-content-15 fl-builder-global-templates-locked" data-post-id="15" data-type="header" data-sticky="0" data-sticky-on="" data-sticky-breakpoint="medium" data-shrink="0" data-overlay="1" data-overlay-bg="transparent" data-shrink-image-height="50px" itemscope="itemscope" itemtype="http://schema.org/WPHeader"><div id="customHeader" class="fl-row fl-row-full-width fl-row-bg-color fl-node-zwh6rs8q2ldb fl-row-default-height fl-row-align-top fl-visible-desktop fl-visible-large" data-node="zwh6rs8q2ldb">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-4pexv5mql3bf fl-col-group-equal-height fl-col-group-align-center" data-node="4pexv5mql3bf">
+			<div class="fl-col fl-node-zlqx7veotdc5 fl-col-bg-color" data-node="zlqx7veotdc5">
+	<div class="fl-col-content fl-node-content"><div id="headerLogo" class="fl-module fl-module-photo fl-node-m4hdzelg856k" data-node="m4hdzelg856k">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-left" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+				<a href="/" target="_self" itemprop="url">
+					<img decoding="async" class="fl-photo-img wp-image-79 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter.png" alt="VistaRidgewinter" height="471" width="625" title="VistaRidgewinter"  data-no-lazy="1" itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter.png 625w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter-300x226.png 300w" sizes="auto, (max-width: 625px) 100vw, 625px" />
+				</a>
+					</div>
+	</div>
+	</div>
+</div>
+<div id="headerNav" class="fl-module fl-module-uabb-advanced-menu fl-node-rjb49q30ng5m" data-node="rjb49q30ng5m">
+	<div class="fl-module-content fl-node-content">
+			<div class="uabb-creative-menu
+	 uabb-creative-menu-accordion-collapse	uabb-menu-default">
+		<div class="uabb-creative-menu-mobile-toggle-container"><div class="uabb-creative-menu-mobile-toggle hamburger" tabindex="0"><div class="uabb-svg-container"><svg title="uabb-menu-toggle" version="1.1" class="hamburger-menu" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink" viewBox="0 0 50 50">
+<rect class="uabb-hamburger-menu-top" width="50" height="10"/>
+<rect class="uabb-hamburger-menu-middle" y="20" width="50" height="10"/>
+<rect class="uabb-hamburger-menu-bottom" y="40" width="50" height="10"/>
+</svg>
+</div></div></div>			<div class="uabb-clear"></div>
+					<ul id="menu-header-nav-winter" class="menu uabb-creative-menu-horizontal uabb-toggle-none"><li id="menu-item-18" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="/about-vista-ridge"><span class="menu-item-text">About Us<span class="uabb-menu-toggle"></span></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-166" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/about-vista-ridge/#board-of-directors"><span class="menu-item-text">Board of Directors</span></a></li>
+</ul>
+</li>
+<li id="menu-item-19" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="/winter/"><span class="menu-item-text">Winter<span class="uabb-menu-toggle"></span></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-20" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item uabb-creative-menu uabb-cm-style"><a href="/snow-school/"><span class="menu-item-text">Snow School</span></a></li>
+	<li id="menu-item-21" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/rates-hours/"><span class="menu-item-text">Rates &#038; Hours</span></a></li>
+</ul>
+</li>
+<li id="menu-item-582" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="https://vistaridge.ab.ca/summer/"><span class="menu-item-text">Summer<span class="uabb-menu-toggle"></span></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-585" class="menu-item menu-item-type-post_type menu-item-object-page uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/rates-hours-summer/"><span class="menu-item-text">Summer Rates &#038; Hours</span></a></li>
+	<li id="menu-item-583" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="https://vistaridge.ab.ca/golf/"><span class="menu-item-text">Golf at Vista Ridge<span class="uabb-menu-toggle"></span></span></a></div>
+	<ul class="sub-menu">
+		<li id="menu-item-902" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/golf/#mini-putt"><span class="menu-item-text">Mini-Putt</span></a></li>
+		<li id="menu-item-903" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/golf/#aqua-range"><span class="menu-item-text">Aqua Range</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-584" class="menu-item menu-item-type-post_type menu-item-object-page uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/aerial-park/"><span class="menu-item-text">Aerial Park</span></a></li>
+</ul>
+</li>
+<li id="menu-item-22" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/employment-opportunities/"><span class="menu-item-text">Employment</span></a></li>
+<li id="menu-item-304" class="menu-item menu-item-type-post_type_archive menu-item-object-tribe_events uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/events/"><span class="menu-item-text">Events</span></a></li>
+<li id="menu-item-24" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="https://www.inntopia.travel/ecomm/shop/merchandise/24027032/en-US/?productsupercategoryid=17"><span class="menu-item-text">Buy Passes</span></a></li>
+</ul>	</div>
+
+		</div>
+</div>
+<div id="weatherWidget" class="fl-module fl-module-html fl-node-oxw3skv9d286" data-node="oxw3skv9d286">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	<div class="elfsight-app-761f7e2c-aec2-4fb8-837f-bc6100f68bab" data-elfsight-app-lazy></div></div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-none fl-node-o0djf6m849zy fl-row-default-height fl-row-align-center fl-visible-medium fl-visible-mobile" data-node="o0djf6m849zy">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-8ic2zogswnf9 fl-col-group-equal-height fl-col-group-align-center fl-col-group-custom-width" data-node="8ic2zogswnf9">
+			<div class="fl-col fl-node-yf7ha1qskmet fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="yf7ha1qskmet">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-photo fl-node-t6n1qrgj9epl" data-node="t6n1qrgj9epl">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-left" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+				<a href="/" target="_self" itemprop="url">
+					<img decoding="async" class="fl-photo-img wp-image-79 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter.png" alt="VistaRidgewinter" height="471" width="625" title="VistaRidgewinter"  data-no-lazy="1" itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter.png 625w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter-300x226.png 300w" sizes="auto, (max-width: 625px) 100vw, 625px" />
+				</a>
+					</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-c6xjnqdlu9fi fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="c6xjnqdlu9fi">
+	<div class="fl-col-content fl-node-content"><div id="headerNav" class="fl-module fl-module-uabb-advanced-menu fl-node-7lxwra018zbf" data-node="7lxwra018zbf">
+	<div class="fl-module-content fl-node-content">
+				<div class="uabb-creative-menu-mobile-toggle-container"><div class="uabb-creative-menu-mobile-toggle hamburger" tabindex="0"><div class="uabb-svg-container"><svg title="uabb-menu-toggle" version="1.1" class="hamburger-menu" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink" viewBox="0 0 50 50">
+<rect class="uabb-hamburger-menu-top" width="50" height="10"/>
+<rect class="uabb-hamburger-menu-middle" y="20" width="50" height="10"/>
+<rect class="uabb-hamburger-menu-bottom" y="40" width="50" height="10"/>
+</svg>
+</div></div></div>			<div class="uabb-creative-menu
+			 uabb-creative-menu-accordion-collapse			off-canvas">
+				<div class="uabb-clear"></div>
+				<div class="uabb-off-canvas-menu uabb-menu-right"> <div class="uabb-menu-close-btn">×</div>						<ul id="menu-header-nav-winter-1" class="menu uabb-creative-menu-horizontal uabb-toggle-none"><li id="menu-item-18" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="/about-vista-ridge"><span class="menu-item-text">About Us<span class="uabb-menu-toggle"></span></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-166" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/about-vista-ridge/#board-of-directors"><span class="menu-item-text">Board of Directors</span></a></li>
+</ul>
+</li>
+<li id="menu-item-19" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="/winter/"><span class="menu-item-text">Winter<span class="uabb-menu-toggle"></span></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-20" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item uabb-creative-menu uabb-cm-style"><a href="/snow-school/"><span class="menu-item-text">Snow School</span></a></li>
+	<li id="menu-item-21" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/rates-hours/"><span class="menu-item-text">Rates &#038; Hours</span></a></li>
+</ul>
+</li>
+<li id="menu-item-582" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="https://vistaridge.ab.ca/summer/"><span class="menu-item-text">Summer<span class="uabb-menu-toggle"></span></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-585" class="menu-item menu-item-type-post_type menu-item-object-page uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/rates-hours-summer/"><span class="menu-item-text">Summer Rates &#038; Hours</span></a></li>
+	<li id="menu-item-583" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children uabb-has-submenu uabb-creative-menu uabb-cm-style" aria-haspopup="true"><div class="uabb-has-submenu-container"><a href="https://vistaridge.ab.ca/golf/"><span class="menu-item-text">Golf at Vista Ridge<span class="uabb-menu-toggle"></span></span></a></div>
+	<ul class="sub-menu">
+		<li id="menu-item-902" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/golf/#mini-putt"><span class="menu-item-text">Mini-Putt</span></a></li>
+		<li id="menu-item-903" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/golf/#aqua-range"><span class="menu-item-text">Aqua Range</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-584" class="menu-item menu-item-type-post_type menu-item-object-page uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/aerial-park/"><span class="menu-item-text">Aerial Park</span></a></li>
+</ul>
+</li>
+<li id="menu-item-22" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/employment-opportunities/"><span class="menu-item-text">Employment</span></a></li>
+<li id="menu-item-304" class="menu-item menu-item-type-post_type_archive menu-item-object-tribe_events uabb-creative-menu uabb-cm-style"><a href="https://vistaridge.ab.ca/events/"><span class="menu-item-text">Events</span></a></li>
+<li id="menu-item-24" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="https://www.inntopia.travel/ecomm/shop/merchandise/24027032/en-US/?productsupercategoryid=17"><span class="menu-item-text">Buy Passes</span></a></li>
+</ul>				</div>
+			</div>
+				</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</header><div class="uabb-js-breakpoint" style="display: none;"></div>	<div id="fl-main-content" class="fl-page-content" itemprop="mainContentOfPage" role="main">
+
+		
+<div class="fl-content-full container">
+	<div class="row">
+		<div class="fl-content col-md-12">
+			<article class="fl-post post-89 page type-page status-publish has-post-thumbnail hentry" id="fl-post-89" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+
+			<div class="fl-post-content clearfix" itemprop="text">
+		<div class="fl-builder-content fl-builder-content-89 fl-builder-content-primary fl-builder-global-templates-locked" data-post-id="89"><div id="innerHero" class="fl-row fl-row-full-width fl-row-bg-photo fl-node-wau6fjl25i7q fl-row-default-height fl-row-align-bottom fl-row-bg-overlay" data-node="wau6fjl25i7q">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-lzo1tgey3prx fl-col-group-custom-width" data-node="lzo1tgey3prx">
+			<div class="fl-col fl-node-usdvoxkjp3r2 fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="usdvoxkjp3r2">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-l4t7bhfuks6v" data-node="l4t7bhfuks6v">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-left ">
+<h2 >
+		<span class="uabb-first-heading-text">From First-Timer to</span>
+	
+		<span class="uabb-second-heading-text">Powder Pro</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-0hvuibat6zf1" data-node="0hvuibat6zf1">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p>Fun, Safe, and Confidence-Building Lessons for All Ages</p>
+</div>
+	</div>
+</div>
+<div id="heroButton" class="fl-module fl-module-uabb-button fl-node-c21wyedz8nkh" data-node="c21wyedz8nkh">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-button-wrap uabb-creative-button-wrap uabb-button-width-auto uabb-creative-button-width-auto uabb-button-left uabb-creative-button-left uabb-button-tablet-left uabb-creative-button-tablet-left uabb-button-reponsive-left uabb-creative-button-reponsive-left">
+			<a href="/snow-school/#lessons" title="Unlock Your Ski Potential" target="_self"  class="uabb-button ast-button uabb-creative-button uabb-creative-default-btn   "  role="button" aria-label="Unlock Your Ski Potential">
+								<img decoding="async" class="uabb-btn-img uabb-button-icon-before uabb-creative-button-icon-before" src="https://vistaridge.ab.ca/wp-content/uploads/2025/12/ic-arrow.png"/>
+								<span class="uabb-button-text uabb-creative-button-text">Unlock Your Ski Potential</span>
+
+				
+		</a>
+	</div>
+
+
+
+
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-lqgswxzeu34o fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="lqgswxzeu34o">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div id="introRow" class="fl-row fl-row-full-width fl-row-bg-photo fl-node-8izjqv35upc0 fl-row-default-height fl-row-align-center" data-node="8izjqv35upc0">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-5d4ht7nv2g69 fl-col-group-equal-height fl-col-group-align-center fl-col-group-medium-reversed fl-col-group-responsive-reversed" data-node="5d4ht7nv2g69">
+			<div class="fl-col fl-node-g9dhxp0sw673 fl-col-bg-color fl-col-small" data-node="g9dhxp0sw673">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-08twxmrqnybp" data-node="08twxmrqnybp">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-center ">
+<h2 >
+		<span class="uabb-first-heading-text">From First Steps to</span>
+	
+		<span class="uabb-second-heading-text">Favourite Slopes</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-photo fl-node-m8ha04wtzlqu" data-node="m8ha04wtzlqu">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img decoding="async" class="fl-photo-img wp-image-46 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png" alt="Group 2" height="33" width="384" title="Group 2"  itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png 384w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3-300x26.png 300w" sizes="auto, (max-width: 384px) 100vw, 384px" />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-2y7ln85s49hi" data-node="2y7ln85s49hi">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-center ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Creating Memories One Lesson at a Time</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p>We believe that ski and snowboard skills are a necessary skill for everyone. Our dedicated instructors specialize in nurturing new skiers and snowboarders, turning hesitation into excitement. With our family-friendly approach, gentle terrain, and focus on fun and safety, you'll be amazed at how quickly you and your kids progress.</p>	</div>
+			</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-button fl-node-n7xvf0debj4h" data-node="n7xvf0debj4h">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-button-wrap uabb-creative-button-wrap uabb-button-width-auto uabb-creative-button-width-auto uabb-button-center uabb-creative-button-center uabb-button-tablet-center uabb-creative-button-tablet-center uabb-button-reponsive-center uabb-creative-button-reponsive-center">
+			<a href="https://www.inntopia.travel/ecomm/shop/calendar/24027032/en-US/?productcategoryid=1045" title="Book your lessons" target="_blank" rel="noopener" class="uabb-button ast-button uabb-creative-button uabb-creative-default-btn   "  role="button" aria-label="Book your lessons">
+							<span class="uabb-button-text uabb-creative-button-text">Book your lessons</span>
+							
+						
+		</a>
+	</div>
+
+
+
+
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-z95jphvdi31o fl-col-bg-color fl-col-small" data-node="z95jphvdi31o">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-photo fl-node-u3wo56g0scq8" data-node="u3wo56g0scq8">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center fl-photo-crop-landscape" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-jpg">
+					<img fetchpriority="high" decoding="async" class="fl-photo-img wp-image-228 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/ski-school-landscape-4620619adbc71b3b5caca2794665504d-u3wo56g0scq8.jpg" alt="ski-school" height="960" width="960" title="ski-school"  itemprop="image" />
+					</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div id="lessons" class="fl-row fl-row-full-width fl-row-bg-color fl-node-ovxh0cq4w91y fl-row-default-height fl-row-align-center" data-node="ovxh0cq4w91y">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-4zg2r8kbwypl" data-node="4zg2r8kbwypl">
+			<div class="fl-col fl-node-3lajbvz2x8q5 fl-col-bg-color" data-node="3lajbvz2x8q5">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-mlgjs9txnqv1" data-node="mlgjs9txnqv1">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-center ">
+<h2 >
+		<span class="uabb-first-heading-text">Find Your</span>
+	
+		<span class="uabb-second-heading-text">Perfect</span>
+			<span class="uabb-after-heading-text">Fit</span>
+			</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-photo fl-node-4dnaz0bkug1i" data-node="4dnaz0bkug1i">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img decoding="async" class="fl-photo-img wp-image-46 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png" alt="Group 2" height="33" width="384" title="Group 2"  itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png 384w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3-300x26.png 300w" sizes="auto, (max-width: 384px) 100vw, 384px" />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-oedf3j9az1xr" data-node="oedf3j9az1xr">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p>Lessons Tailored to Your Family's Needs</p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-tnb7elhxypo0 fl-col-group-equal-height fl-col-group-align-top" data-node="tnb7elhxypo0">
+			<div id="ageColumn" class="fl-col fl-node-7nrdfatlixvu fl-col-bg-color fl-col-small" data-node="7nrdfatlixvu">
+	<div class="fl-col-content fl-node-content"><div id="age" class="fl-module fl-module-uabb-heading fl-node-9a8y6jnu5t21" data-node="9a8y6jnu5t21">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Ages 8 and Under</span>
+			</h3>
+						</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-dv3n9ueaicgt" data-node="dv3n9ueaicgt">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">KINDER KIDS</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><b>Price: $60</b></p>	</div>
+			</div>
+	</div>
+</div>
+<div id="listIcon" class="fl-module fl-module-list-icon fl-node-ndb28s54apfi" data-node="ndb28s54apfi">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Available for all kids aged 8 and under.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Lift Tickets and Rentals are not included but available at a 50% discount.</h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div id="ageColumn" class="fl-col fl-node-niqre5kuf3v7 fl-col-bg-color fl-col-small" data-node="niqre5kuf3v7">
+	<div class="fl-col-content fl-node-content"><div id="age" class="fl-module fl-module-uabb-heading fl-node-e0rxiyg74mcn" data-node="e0rxiyg74mcn">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Ages 9 and older</span>
+			</h3>
+						</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-sa43hm07eiku" data-node="sa43hm07eiku">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">GROUP &amp; Private LESSONS</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><strong>Group: $50</strong></p><p><strong>Private: $80</strong></p><p><strong>Bring a Friend: $40</strong></p>	</div>
+			</div>
+	</div>
+</div>
+<div id="listIcon" class="fl-module fl-module-list-icon fl-node-8m9h2pbwfl1c" data-node="8m9h2pbwfl1c">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Available for ages 9 and older.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Group &amp; Private Lessons are 90 minutes. </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Lift Tickets and Rentals are not included but available at a 50% discount.</h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div id="ageColumn" class="fl-col fl-node-ey2jd6z1vxtf fl-col-bg-color fl-col-small" data-node="ey2jd6z1vxtf">
+	<div class="fl-col-content fl-node-content"><div id="age" class="fl-module fl-module-uabb-heading fl-node-h8if6lk5em1a" data-node="h8if6lk5em1a">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Ages 18+</span>
+			</h3>
+						</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-r6ul3hwe9ibx" data-node="r6ul3hwe9ibx">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">DISCOVER SKIING <br />SNOWBOARDING<br /></span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><strong>Price: $99</strong></p>	</div>
+			</div>
+	</div>
+</div>
+<div id="listIcon" class="fl-module fl-module-list-icon fl-node-hxi0a614umdv" data-node="hxi0a614umdv">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">This is an adult lesson program, must be 18+ to join.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">The price includes a lift ticket, a set of rentals with a helmet and a 90-minute group lesson.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Group size will not exceed 8 people. </h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-gz3vqn1duh2b fl-col-group-equal-height fl-col-group-align-top" data-node="gz3vqn1duh2b">
+			<div id="ageColumn" class="fl-col fl-node-84mkqxignzvp fl-col-bg-color fl-col-small" data-node="84mkqxignzvp">
+	<div class="fl-col-content fl-node-content"><div id="age" class="fl-module fl-module-uabb-heading fl-node-gtpuayhf3k94" data-node="gtpuayhf3k94">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Ages 6 to 10</span>
+			</h3>
+						</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-hyso3jnqw7ri" data-node="hyso3jnqw7ri">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">NEVER EVER CAMP</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><strong>Price: $139</strong></p><p><span style="font-weight: 400">The Never Ever Camp is for first time skiers and snowboarders aged 6 to 10. </span></p>	</div>
+			</div>
+	</div>
+</div>
+<div id="listIcon" class="fl-module fl-module-list-icon fl-node-f4x7hqnemk2y" data-node="f4x7hqnemk2y">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">This is a Two-day 5-hour Camp: 10:00 - 12:30  </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">When making your booking, please ensure you pick Ski or Snowboard.  Both Camp days will be in the same sport. </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Maximum 3 kids per instructor, the entire camp will take place on the Bunny Hill.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Lift Tickets and Rentals are not included but available at a 50% discount on camp days.</h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div id="ageColumn" class="fl-col fl-node-cevwahyfzbd3 fl-col-bg-color fl-col-small" data-node="cevwahyfzbd3">
+	<div class="fl-col-content fl-node-content"><div id="age" class="fl-module fl-module-uabb-heading fl-node-719mu5a6pdcq" data-node="719mu5a6pdcq">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Ages 6 to 10</span>
+			</h3>
+						</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-at0m8qk4z6or" data-node="at0m8qk4z6or">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">LEARN TO RIDE CAMP</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><strong>Price: $139</strong></p><p><span style="font-weight: 400">The Learn to Ride Camp is for skiers and snowboarders aged 6 to 10.  They must be able to stop, turn and ride the carpet lift independently.  Children that cannot safely participate under these parameters will be turned away without refund.  Parents must ensure their child has adequate skills to participate at this level.</span></p>	</div>
+			</div>
+	</div>
+</div>
+<div id="listIcon" class="fl-module fl-module-list-icon fl-node-dz9s2aoyhn85" data-node="dz9s2aoyhn85">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">This is a Two-day 5-hour Camp: 1:00 - 3:30 </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">When making your booking, please ensure you pick Ski or Snowboard.  Both Camp days will be in the same sport. </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Maximum 3 kids per instructor, this camp will start on the Bunny Hill with the goal of progressing to the Chairlift.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Lift Tickets and Rentals are not included but available at a 50% discount on camp days.</h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div id="ageColumn" class="fl-col fl-node-x6k5ru4g018j fl-col-bg-color fl-col-small" data-node="x6k5ru4g018j">
+	<div class="fl-col-content fl-node-content"><div id="age" class="fl-module fl-module-uabb-heading fl-node-uir3z0f8wghn" data-node="uir3z0f8wghn">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Ages 10+</span>
+			</h3>
+						</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-y61sqfje7o0x" data-node="y61sqfje7o0x">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">EXPLORER CAMP</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><b>Price: $199</b></p><p><span style="font-weight: 400">The Explorer Camp is for Skiers aged 10+.  Must be able to ride the Chairlift and stop and turn on a green run.  Children that cannot safely participate under these parameters will be turned away without refund.  Parents must ensure their child has adequate skills to participate at this level.  </span></p>	</div>
+			</div>
+	</div>
+</div>
+<div id="listIcon" class="fl-module fl-module-list-icon fl-node-ez3mrwqsjlhy" data-node="ez3mrwqsjlhy">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">This is a Two-day, 10-hour Camp: 5 hours 10:00 am to 3:00 pm with a meal break each day.  </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">When making your booking, please ensure you pick Ski or Snowboard.  Both Camp days will be in the same sport. </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Maximum 6 kids per instructor.</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Lunch is not included; participants should bring a bag lunch or purchase from the cafeteria.  </h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Lift Tickets and Rentals are not included but available at a 50% discount on camp days. </h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-mp0nz7wt6kd3" data-node="mp0nz7wt6kd3">
+			<div class="fl-col fl-node-rqjm1zsghtwl fl-col-bg-color" data-node="rqjm1zsghtwl">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-rich-text fl-node-lp0rm3wjq9dv" data-node="lp0rm3wjq9dv">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><span style="font-weight: 400;">ALL LESSONS &amp; CAMPS will be pre-booked online with payment in full.  Guests will register at the counter a minimum of 30 minutes prior to ensure that they are fitted with rentals and ready to be on snow for the lesson.  Late arrivals may be denied lesson access.  No-Show Lessons are non-refundable.  </span></p>
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-button fl-node-qapcx79i5rg1" data-node="qapcx79i5rg1">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-button-wrap uabb-creative-button-wrap uabb-button-width-auto uabb-creative-button-width-auto uabb-button-center uabb-creative-button-center uabb-button-tablet-center uabb-creative-button-tablet-center uabb-button-reponsive-center uabb-creative-button-reponsive-center">
+			<a href="https://www.inntopia.travel/ecomm/shop/calendar/24027032/en-US/?productcategoryid=1045" title="Book your lessons" target="_blank" rel="noopener" class="uabb-button ast-button uabb-creative-button uabb-creative-default-btn   "  role="button" aria-label="Book your lessons">
+							<span class="uabb-button-text uabb-creative-button-text">Book your lessons</span>
+							
+						
+		</a>
+	</div>
+
+
+
+
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div id="InstructorsRow" class="fl-row fl-row-full-width fl-row-bg-photo fl-node-p57eklmb3wcg fl-row-default-height fl-row-align-center" data-node="p57eklmb3wcg">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-aeupjbxt42kf fl-col-group-equal-height fl-col-group-align-center" data-node="aeupjbxt42kf">
+			<div class="fl-col fl-node-4vu82fhbj9xg fl-col-bg-color fl-col-small" data-node="4vu82fhbj9xg">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-photo fl-node-p5bw1az9gcik" data-node="p5bw1az9gcik">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center fl-photo-crop-landscape" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img loading="lazy" decoding="async" class="fl-photo-img wp-image-285 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/Vista-Ridge-Join-the-Team-landscape-b98e2ba16cf1bc3efdd7fb124ed208b1-p5bw1az9gcik.png" alt="Vista Ridge - Join the Team" height="1200" width="1600" title="Vista Ridge - Join the Team"  itemprop="image" />
+					</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-csfn9i7j1tgr fl-col-bg-color fl-col-small" data-node="csfn9i7j1tgr">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-kqxeo9cwbrdu" data-node="kqxeo9cwbrdu">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-center ">
+<h2 >
+		<span class="uabb-first-heading-text">Your Guides to</span>
+	
+		<span class="uabb-second-heading-text">Winter Fun</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-photo fl-node-nqfwpy4l1e62" data-node="nqfwpy4l1e62">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img loading="lazy" decoding="async" class="fl-photo-img wp-image-46 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png" alt="Group 2" height="33" width="384" title="Group 2"  itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png 384w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3-300x26.png 300w" sizes="auto, (max-width: 384px) 100vw, 384px" />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-j7xdls8or4gm" data-node="j7xdls8or4gm">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-center ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Patient, Experienced, and Here for You</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p>Our team of certified instructors is passionate about introducing families to the joys of skiing and snowboarding. With a perfect blend of enthusiasm and expertise, they'll ensure your time on the slopes is safe, fun, and rewarding.</p>	</div>
+			</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-none fl-node-0tolm6hb54c2 fl-row-default-height fl-row-align-center" data-node="0tolm6hb54c2">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-l5ya106gtnj4 fl-col-group-equal-height fl-col-group-align-top" data-node="l5ya106gtnj4">
+			<div id="conditionsColumn" class="fl-col fl-node-znkxayql7de0 fl-col-bg-color fl-col-small" data-node="znkxayql7de0">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-ndowsrgu2e0h" data-node="ndowsrgu2e0h">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-left ">
+<h2 >
+		<span class="uabb-first-heading-text">Everything You Need to</span>
+	
+		<span class="uabb-second-heading-text">Get Started</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-heading fl-node-9ykb3exljrp5" data-node="9ykb3exljrp5">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Quality Rentals for the Whole Family</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p>No equipment? No problem! Our rental shop has you covered:</p>	</div>
+			</div>
+	</div>
+</div>
+<div class="fl-module fl-module-list-icon fl-node-vd3o5tq2g0pf" data-node="vd3o5tq2g0pf">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-list-icon">
+		<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Skis, snowboards, and boots in all sizes</h3>
+							</div>
+		</div>
+			<div class="uabb-list-icon-wrap">
+			<div class="uabb-callout-outter"><div class="uabb-module-content uabb-imgicon-wrap">				<span class="uabb-icon-wrap">
+			<span class="uabb-icon">
+			<i class="fas fa-circle" aria-hidden="true"></i>
+			</span>
+		</span>
+	
+		</div></div><!-- Inline Block Space Fix
+		--><div class="uabb-list-icon-text">
+									<h3 class="uabb-list-icon-text-heading">Helmets for safety (recommended but not mandatory)</h3>
+							</div>
+		</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-button fl-node-84l5youmzhc9" data-node="84l5youmzhc9">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-button-wrap uabb-creative-button-wrap uabb-button-width-auto uabb-creative-button-width-auto uabb-button-left uabb-creative-button-left uabb-button-tablet-left uabb-creative-button-tablet-left uabb-button-reponsive-left uabb-creative-button-reponsive-left">
+			<a href="/rates-hours/#rental-equipment" title="Check Out Our Rental Rates" target="_self"  class="uabb-button ast-button uabb-creative-button uabb-creative-default-btn   "  role="button" aria-label="Check Out Our Rental Rates">
+							<span class="uabb-button-text uabb-creative-button-text">Check Out Our Rental Rates</span>
+							
+						
+		</a>
+	</div>
+
+
+
+
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-z3yas6iqkhw1 fl-col-bg-photo fl-col-small fl-visible-desktop fl-visible-large" data-node="z3yas6iqkhw1">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-color fl-node-36s49nzghq08 fl-row-default-height fl-row-align-center" data-node="36s49nzghq08">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-3grv6nfxub1i" data-node="3grv6nfxub1i">
+			<div class="fl-col fl-node-f41g3tjuisap fl-col-bg-color" data-node="f41g3tjuisap">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-k0n98yie1qjt" data-node="k0n98yie1qjt">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-center ">
+<h2 >
+		<span class="uabb-first-heading-text">We're Here to</span>
+	
+		<span class="uabb-second-heading-text">Help</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-photo fl-node-62hmr5397t04" data-node="62hmr5397t04">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img loading="lazy" decoding="async" class="fl-photo-img wp-image-46 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png" alt="Group 2" height="33" width="384" title="Group 2"  itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png 384w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3-300x26.png 300w" sizes="auto, (max-width: 384px) 100vw, 384px" />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-0gbx3dzc5412" data-node="0gbx3dzc5412">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p>Need assistance? If you have any questions or need further information, don't hesitate to reach out.</p>
+<p><strong>Phone:</strong> <a href="tel:7807438651">780-743-8651</a><br />
+<strong>Email: </strong><a href="/cdn-cgi/l/email-protection#4c252266660c66666666666666666666662d2e622f2d" title="This contact has been encoded by Anti-Spam by Octopus Creative. Click to decode. To finish the decoding make sure that JavaScript is enabled in your browser." data-original-string="msQPoEHPtVpAWEmpaC/ifA==af3RVC6jDbDreyl3DJ4L3OiuatPUIwmjtSD6UEikuTn74s="><span data-original-string="SZto0W0oBs4nzpjNdQG+YA==af3Ivg3InmHP8QRv1MBJ1LPn3yrndYq/fUGgu41k76DAbw=" class="apbct-email-encoder" title="This contact has been encoded by Anti-Spam by Octopus Creative. Click to decode. To finish the decoding make sure that JavaScript is enabled in your browser.">in<span class="apbct-blur">**</span>@<span class="apbct-blur">***********</span>ab.ca</span></a></p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-dl2mptr096oa" data-node="dl2mptr096oa">
+			<div class="fl-col fl-node-fz8a4ew07t1m fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="fz8a4ew07t1m">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+			<div class="fl-col fl-node-3k5yi9u7mbfp fl-col-bg-color" data-node="3k5yi9u7mbfp">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+			<div class="fl-col fl-node-s28fvrend43c fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="s28fvrend43c">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-rif3se4c5pzq" data-node="rif3se4c5pzq">
+			<div class="fl-col fl-node-tasby2xvpefw fl-col-bg-color" data-node="tasby2xvpefw">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-photo fl-node-kx2j5oezyw3u fl-row-default-height fl-row-align-center fl-row-bg-overlay" data-node="kx2j5oezyw3u">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-p349rnclsadb" data-node="p349rnclsadb">
+			<div class="fl-col fl-node-8uevfa9ohckm fl-col-bg-color" data-node="8uevfa9ohckm">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-helwvgp4ixfd" data-node="helwvgp4ixfd">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-center ">
+<h2 >
+		<span class="uabb-first-heading-text">Real Families,</span>
+	
+		<span class="uabb-second-heading-text">Real Progress</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-photo fl-node-mbkqhgty4fuw" data-node="mbkqhgty4fuw">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img loading="lazy" decoding="async" class="fl-photo-img wp-image-92 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/divider-light.png" alt="divider-light" height="32" width="384" title="divider-light"  itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/divider-light.png 384w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/divider-light-300x25.png 300w" sizes="auto, (max-width: 384px) 100vw, 384px" />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-hgw9iak2bc8f" data-node="hgw9iak2bc8f">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p>See What's Possible at Vista Ridge</p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-zpbiru2cmxld" data-node="zpbiru2cmxld">
+			<div class="fl-col fl-node-23rxwt5p07mz fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="23rxwt5p07mz">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+			<div class="fl-col fl-node-nex1wi0r47yo fl-col-bg-color" data-node="nex1wi0r47yo">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-adv-testimonials fl-node-c9pn0z75fvle" data-node="c9pn0z75fvle">
+	<div class="fl-module-content fl-node-content">
+			<div class="uabb-module-content uabb-testimonials-wrap wide">
+		<div class="uabb-testimonials uabb-testimonial-top">
+							<div class="uabb-testimonial uabb-testimonial0">
+										<div class="uabb-testimonial-photo uabb-testimonial-top testimonial-photoc9pn0z75fvle square">
+						<div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-square		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img decoding="async" class="uabb-photo-img wp-image-98 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/ic-quote-square.png" alt="ic-quote" title="ic-quote" itemprop="image"/>
+			</div>
+		</div>
+
+		</div>					</div>
+					
+					<div class="uabb-testimonial-info uabb-testimonial-top testimonial-infoc9pn0z75fvle" style="
+																									">
+						
+						<div class="uabb-testimonial-author-description uabb-text-editor testimonial-author-descriptionc9pn0z75fvle">
+							<p>"I learned to ski on this resort. Kudos to all their instructors especially Mike, he's really good. All the staffs we encountered are pretty amazing!!!!"</p>						</div>
+													<div class="uabb-testimonial-author testimonial-authorc9pn0z75fvle">
+								<h3 class="uabb-testimonial-author-name testimonial-author-namec9pn0z75fvle">C. Magno</h3>								<div class="uabb-testimonial-author-designation testimonial-author-designationc9pn0z75fvle">
+																	</div>
+															</div>
+												</div>
+				</div>
+								<div class="uabb-testimonial uabb-testimonial1">
+										<div class="uabb-testimonial-photo uabb-testimonial-top testimonial-photoc9pn0z75fvle square">
+						<div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-square		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img decoding="async" class="uabb-photo-img wp-image-98 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/ic-quote-square.png" alt="ic-quote" title="ic-quote" itemprop="image"/>
+			</div>
+		</div>
+
+		</div>					</div>
+					
+					<div class="uabb-testimonial-info uabb-testimonial-top testimonial-infoc9pn0z75fvle" style="
+																									">
+						
+						<div class="uabb-testimonial-author-description uabb-text-editor testimonial-author-descriptionc9pn0z75fvle">
+							<p><span style="font-weight: 400">"The </span><b>instructors</b><span style="font-weight: 400"> are absolutely incredible and do a really great job of teaching the kids."</span></p>						</div>
+													<div class="uabb-testimonial-author testimonial-authorc9pn0z75fvle">
+								<h3 class="uabb-testimonial-author-name testimonial-author-namec9pn0z75fvle">B. Price</h3>								<div class="uabb-testimonial-author-designation testimonial-author-designationc9pn0z75fvle">
+																	</div>
+															</div>
+												</div>
+				</div>
+								<div class="uabb-testimonial uabb-testimonial2">
+										<div class="uabb-testimonial-photo uabb-testimonial-top testimonial-photoc9pn0z75fvle square">
+						<div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-square		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img decoding="async" class="uabb-photo-img wp-image-98 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/ic-quote-square.png" alt="ic-quote" title="ic-quote" itemprop="image"/>
+			</div>
+		</div>
+
+		</div>					</div>
+					
+					<div class="uabb-testimonial-info uabb-testimonial-top testimonial-infoc9pn0z75fvle" style="
+																									">
+						
+						<div class="uabb-testimonial-author-description uabb-text-editor testimonial-author-descriptionc9pn0z75fvle">
+							<p><span style="font-weight: 400">"</span><span style="font-weight: 400">In a word amazing! Chokie was an awesome instructor and the rest of the staff was friendly and helpful.pps thank you Chokie for helping out the newbies from UK and making sure I had no injuries before my wedding! 10/10 will come again for lesson 0.2</span><span style="font-weight: 400">"</span></p>						</div>
+													<div class="uabb-testimonial-author testimonial-authorc9pn0z75fvle">
+								<h3 class="uabb-testimonial-author-name testimonial-author-namec9pn0z75fvle">G. Wolf</h3>								<div class="uabb-testimonial-author-designation testimonial-author-designationc9pn0z75fvle">
+																	</div>
+															</div>
+												</div>
+				</div>
+								<div class="uabb-testimonial uabb-testimonial3">
+										<div class="uabb-testimonial-photo uabb-testimonial-top testimonial-photoc9pn0z75fvle square">
+						<div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-square		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img decoding="async" class="uabb-photo-img wp-image-98 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/ic-quote-square.png" alt="ic-quote" title="ic-quote" itemprop="image"/>
+			</div>
+		</div>
+
+		</div>					</div>
+					
+					<div class="uabb-testimonial-info uabb-testimonial-top testimonial-infoc9pn0z75fvle" style="
+																									">
+						
+						<div class="uabb-testimonial-author-description uabb-text-editor testimonial-author-descriptionc9pn0z75fvle">
+							<p>"Had a great time with the kids! The loved the instructor Amy!"</p>						</div>
+													<div class="uabb-testimonial-author testimonial-authorc9pn0z75fvle">
+								<h3 class="uabb-testimonial-author-name testimonial-author-namec9pn0z75fvle">F. Rileigh</h3>								<div class="uabb-testimonial-author-designation testimonial-author-designationc9pn0z75fvle">
+																	</div>
+															</div>
+												</div>
+				</div>
+						</div>
+		<div class="uabb-slider-prev"></div>
+		<div class="uabb-slider-next"></div>
+	</div>
+		</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-hig7ou3cqp1v fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="hig7ou3cqp1v">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-75vhxuf0wn1r" data-node="75vhxuf0wn1r">
+			<div class="fl-col fl-node-zk17svdoi0ex fl-col-bg-color" data-node="zk17svdoi0ex">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div id="book" class="fl-row fl-row-full-width fl-row-bg-photo fl-node-0o4u9airdckg fl-row-default-height fl-row-align-center" data-node="0o4u9airdckg">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-t5pirv4zs108" data-node="t5pirv4zs108">
+			<div class="fl-col fl-node-78mpv6boxzqu fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="78mpv6boxzqu">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+			<div class="fl-col fl-node-ounjmg2kldwx fl-col-bg-color" data-node="ounjmg2kldwx">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-dual-color-heading fl-node-oi02ywezkm3c" data-node="oi02ywezkm3c">
+	<div class="fl-module-content fl-node-content">
+		<div class="uabb-module-content uabb-dual-color-heading  uabb-heading-layout-inline uabb-heading-align-center ">
+<h2 >
+		<span class="uabb-first-heading-text">Get Ready for</span>
+	
+		<span class="uabb-second-heading-text">Snow School!</span>
+				</h2>	
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-photo fl-node-d320nrm4awpi" data-node="d320nrm4awpi">
+	<div class="fl-module-content fl-node-content">
+		<div role="figure" class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img loading="lazy" decoding="async" class="fl-photo-img wp-image-46 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png" alt="Group 2" height="33" width="384" title="Group 2"  itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3.png 384w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/Group-2-3-300x26.png 300w" sizes="auto, (max-width: 384px) 100vw, 384px" />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-uabb-button fl-node-fdm2hw5itvl9" data-node="fdm2hw5itvl9">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-button-wrap uabb-creative-button-wrap uabb-button-width-auto uabb-creative-button-width-auto uabb-button-center uabb-creative-button-center uabb-button-tablet-center uabb-creative-button-tablet-center uabb-button-reponsive-center uabb-creative-button-reponsive-center">
+			<a href="https://www.inntopia.travel/ecomm/shop/calendar/24027032/en-US/?productcategoryid=1045" title="Book Your Lessons" target="_blank" rel="noopener" class="uabb-button ast-button uabb-creative-button uabb-creative-default-btn   "  role="button" aria-label="Book Your Lessons">
+							<span class="uabb-button-text uabb-creative-button-text">Book Your Lessons</span>
+							
+						
+		</a>
+	</div>
+
+
+
+
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-oz2xbvsri8jl fl-col-bg-color fl-col-small fl-visible-desktop fl-visible-large" data-node="oz2xbvsri8jl">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</div><div class="uabb-js-breakpoint" style="display: none;"></div>	</div><!-- .fl-post-content -->
+	
+</article>
+
+<div class="fl-comments">
+
+	
+		</div>
+<!-- .fl-post -->
+		</div>
+	</div>
+</div>
+
+
+	</div><!-- .fl-page-content -->
+	<footer class="fl-builder-content fl-builder-content-29 fl-builder-global-templates-locked" data-post-id="29" data-type="footer" itemscope="itemscope" itemtype="http://schema.org/WPFooter"><div class="fl-row fl-row-full-width fl-row-bg-color fl-node-135p9r6c4myu fl-row-default-height fl-row-align-center" data-node="135p9r6c4myu">
+	<div class="fl-row-content-wrap">
+								<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-tvgc86s4xeuw fl-col-group-custom-width" data-node="tvgc86s4xeuw">
+			<div class="fl-col fl-node-s7fr8gnaeq2z fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="s7fr8gnaeq2z">
+	<div class="fl-col-content fl-node-content"><div role="figure" class="fl-module fl-module-photo fl-photo fl-photo-align-left fl-node-21k0j7tuxba9" data-node="21k0j7tuxba9" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img decoding="async" class="fl-photo-img wp-image-33 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter-white.png" alt="VistaRidgewinter-white" height="471" width="625" title="VistaRidgewinter-white" loading="lazy" itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter-white.png 625w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/VistaRidgewinter-white-300x226.png 300w" sizes="auto, (max-width: 625px) 100vw, 625px" />
+					</div>
+	</div>
+<div  class="fl-module fl-module-rich-text fl-rich-text fl-node-9dybelzjtpns" data-node="9dybelzjtpns">
+	<p>1 Spruce Valley Drive<br />
+Fort McMurray, Alberta<br />
+T9H 5B4</p>
+</div>
+<div class="fl-module fl-module-uabb-button fl-node-7b4laojydfcr" data-node="7b4laojydfcr">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-button-wrap uabb-creative-button-wrap uabb-button-width-auto uabb-creative-button-width-auto uabb-button-left uabb-creative-button-left uabb-button-tablet-left uabb-creative-button-tablet-left uabb-button-reponsive-left uabb-creative-button-reponsive-left">
+			<a href="https://www.google.com/maps/place/Vista+Ridge+All+Seasons+Park/@56.6617119,-111.138503,17z/data=!3m1!4b1!4m6!3m5!1s0x53b00ecbc054b4cd:0xb3d478fbc9cf009d!8m2!3d56.661712!4d-111.133895!16s%2Fm%2F0k5mrfx?entry=ttu&#038;g_ep=EgoyMDI0MDgyMy4wIKXMDSoASAFQAw%3D%3D" title="Get directions" target="_blank" rel="noopener" class="uabb-button ast-button uabb-creative-button uabb-creative-default-btn   "  role="button" aria-label="Get directions">
+							<span class="uabb-button-text uabb-creative-button-text">Get directions</span>
+
+									<img decoding="async" class="uabb-btn-img uabb-button-icon-before uabb-creative-button-icon-before" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/ic_-arrow.png"/>
+					
+		</a>
+	</div>
+
+
+
+
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-pai10s2evdl5 fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="pai10s2evdl5">
+	<div class="fl-col-content fl-node-content"><div id="footerLinks" class="fl-module fl-module-uabb-heading fl-node-zv0f543nkh67" data-node="zv0f543nkh67">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Explore</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p><a style="color: #ffffff;text-decoration: none;font-weight: light" href="/about-vista-ridge">About us</a><br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="/winter">Winter</a><br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="/summer">Summer</a><br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="/employment">Employment</a><br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="/events">Events</a><br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="https://www.facebook.com/fortmcmurrayskiteam">Fort McMurray Ski Team</a></p>
+	</div>
+			</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-kqzdbs0rmt2x fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="kqzdbs0rmt2x">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+			<div class="fl-col fl-node-zyqruxtc04pv fl-col-bg-color fl-col-small fl-col-small-custom-width" data-node="zyqruxtc04pv">
+	<div class="fl-col-content fl-node-content"><div id="footerLinks" class="fl-module fl-module-uabb-heading fl-node-g5m1l8n3zdqa" data-node="g5m1l8n3zdqa">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content uabb-heading-wrapper uabb-heading-align-left ">
+	
+	
+	<h3 class="uabb-heading">
+				<span class="uabb-heading-text">Get in touch</span>
+			</h3>
+					<div class="uabb-subheading uabb-text-editor">
+			<p>Phone:<br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="tel:7807438651">780-743-8651</a></p>
+<p>Email:<br />
+<a style="color: #ffffff;text-decoration: none;font-weight: light" href="/cdn-cgi/l/email-protection#422b2c242d02342b313623302b2625276c23206c2123"><span class="__cf_email__" data-cfemail="e0898e868fa096899394819289848785ce8182ce8381">[email&#160;protected]</span></a></p>
+	</div>
+			</div>
+	</div>
+</div>
+<div class="fl-module fl-module-advanced-icon fl-node-wqa2sfvmd8x5" data-node="wqa2sfvmd8x5">
+	<div class="fl-module-content fl-node-content">
+		
+<div class="uabb-module-content adv-icon-wrap adv-icon-horizontal adv-icon-left">
+<a class="adv-icon-link adv-icon-1" href="https://www.facebook.com/vistaridge/" target="_blank" rel="noopener" aria-label="Go to https://www.facebook.com/vistaridge/"><div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-simple		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img loading="lazy" decoding="async" width="72" height="72" class="uabb-photo-img wp-image-32 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/ic-fb.png" alt="ic-fb" title="ic-fb" itemprop="image"/>
+			</div>
+		</div>
+
+		</div></a><a class="adv-icon-link adv-icon-2" href="https://www.instagram.com/vista.ridge/" target="_blank" rel="noopener" aria-label="Go to https://www.instagram.com/vista.ridge/"><div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-simple		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img loading="lazy" decoding="async" width="72" height="72" class="uabb-photo-img wp-image-31 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/ic-ig.png" alt="ic-ig" title="ic-ig" itemprop="image"/>
+			</div>
+		</div>
+
+		</div></a><a class="adv-icon-link adv-icon-3" href="https://twitter.com/vistaridgesnow" target="_blank" rel="noopener" aria-label="Go to https://twitter.com/vistaridgesnow"><div class="uabb-module-content uabb-imgicon-wrap">		
+					<div class="uabb-image
+		 uabb-image-crop-simple		" itemscope itemtype="https://schema.org/ImageObject">
+			<div class="uabb-image-content">
+				<img loading="lazy" decoding="async" width="72" height="72" class="uabb-photo-img wp-image-30 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/ic-x.png" alt="ic-x" title="ic-x" itemprop="image"/>
+			</div>
+		</div>
+
+		</div></a></div>
+	</div>
+</div>
+<div role="figure" class="fl-module fl-module-photo fl-photo fl-photo-align-left fl-node-7fx1rasj38cl" data-node="7fx1rasj38cl" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img decoding="async" class="fl-photo-img wp-image-167 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/rmwb-logo-text-1.png" alt="rmwb-logo-text 1" height="163" width="556" title="rmwb-logo-text 1" loading="lazy" itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/rmwb-logo-text-1.png 556w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/rmwb-logo-text-1-300x88.png 300w" sizes="auto, (max-width: 556px) 100vw, 556px" />
+					</div>
+	</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-cblsjxpuwh7q" data-node="cblsjxpuwh7q">
+			<div class="fl-col fl-node-93dohn4sqkbz fl-col-bg-color" data-node="93dohn4sqkbz">
+	<div class="fl-col-content fl-node-content"><div role="figure" class="fl-module fl-module-photo fl-photo fl-photo-align-right fl-node-9h5pa862m3zw" id="iconPine" data-node="9h5pa862m3zw" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+					<img decoding="async" class="fl-photo-img wp-image-39 size-full" src="https://vistaridge.ab.ca/wp-content/uploads/2024/08/trees_523303.png" alt="trees_523303" height="512" width="512" title="trees_523303" loading="lazy" itemprop="image" srcset="https://vistaridge.ab.ca/wp-content/uploads/2024/08/trees_523303.png 512w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/trees_523303-300x300.png 300w, https://vistaridge.ab.ca/wp-content/uploads/2024/08/trees_523303-150x150.png 150w" sizes="auto, (max-width: 512px) 100vw, 512px" />
+					</div>
+	</div>
+<div  class="fl-module fl-module-separator fl-node-poisg8kqu4t2" data-node="poisg8kqu4t2">
+	<div class="fl-separator"></div>
+</div>
+</div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-ro75jepnt3y9 fl-col-group-equal-height fl-col-group-align-center" data-node="ro75jepnt3y9">
+			<div class="fl-col fl-node-wm83ftel7qvd fl-col-bg-color fl-col-small" data-node="wm83ftel7qvd">
+	<div class="fl-col-content fl-node-content"><div id="legalMenu" class="fl-module fl-module-uabb-advanced-menu fl-node-cvlink3taw27" data-node="cvlink3taw27">
+	<div class="fl-module-content fl-node-content">
+			<div class="uabb-creative-menu
+	 uabb-creative-menu-accordion-collapse	uabb-menu-default">
+					<div class="uabb-clear"></div>
+					<ul id="menu-legal-menu" class="menu uabb-creative-menu-horizontal uabb-toggle-none"><li id="menu-item-35" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/privacy-policy-terms-of-use/#privacy-policy"><span class="menu-item-text">Privacy Policy</span></a></li>
+<li id="menu-item-36" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a href="/privacy-policy-terms-of-use/#terms-of-use"><span class="menu-item-text">Terms of Use</span></a></li>
+<li id="menu-item-37" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a target="_blank"rel="noopener" href="https://826d6367-ad87-4360-8544-9641527fbdc0.filesusr.com/ugd/b867f1_665bd5219d1141539d38b756821a3553.pdf"><span class="menu-item-text">Exclusion Liability</span></a></li>
+<li id="menu-item-38" class="menu-item menu-item-type-custom menu-item-object-custom uabb-creative-menu uabb-cm-style"><a target="_blank"rel="noopener" href="https://waiver.smartwaiver.com/w/5f6f78db0304a/web/"><span class="menu-item-text">Release Agreement</span></a></li>
+</ul>	</div>
+
+		</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-tuxi9yf1loe7 fl-col-bg-color fl-col-small" data-node="tuxi9yf1loe7">
+	<div class="fl-col-content fl-node-content"><div  class="fl-module fl-module-html fl-html fl-node-fh7kw58xr06q fl-visible-desktop fl-visible-large" data-node="fh7kw58xr06q">
+	<span style="text-align: right"><p style="font-family: 'Brandon Grotesque';color: #FFF; font-size: 18px; margin-bottom: 0;">Hand Crafted by <a href="http://octopuscreative.ca" target="_blank" rel="nofollow" class="link" style="color: #FFF"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416.86 416.86" style="max-width:24px; margin: 0 3px -7px;"><path d="M488.29,208.43c0,115.11-93.31,208.43-208.43,208.43S71.43,323.54,71.43,208.43,164.75,0,279.86,0,488.29,93.32,488.29,208.43ZM277,225.19a4.23,4.23,0,0,0-2.11-5.6l-0.2-.09a85,85,0,0,1-20.31-13.18A64.37,64.37,0,0,1,239.63,188a53.29,53.29,0,0,1-6.14-21.9l-0.26-2.85s0-.57,0-1l0.11-1.4c0.17-1.89.43-3.82,0.77-5.72a71.24,71.24,0,0,1,3-11.17,50.31,50.31,0,0,1,11.54-18.83A45.78,45.78,0,0,1,267.16,114a60.12,60.12,0,0,1,11.08-2.41c1.89-.3,3.85-0.4,5.8-0.52l1.46-.09h1.08c0.9,0,1.83.06,2.78,0.14a63.38,63.38,0,0,1,21.94,5.61A42.82,42.82,0,0,1,328,130.26a48,48,0,0,1,8.27,20.3,74.23,74.23,0,0,1,1.11,11.61,50,50,0,0,1-1.14,11.16,84.43,84.43,0,0,1-8,22.19,96,96,0,0,1-13.83,19.67l-2,2.27-0.26.29,0.12-.11-0.07.07-0.14.14-0.58.57-1.16,1.13-4.61,4.55-9.21,9.12L278,251.48l-4.57,4.6a56.39,56.39,0,0,0-4.85,5.25,33,33,0,0,0-4.14,6.57,15.82,15.82,0,0,0-1.46,9.48l-0.08-.92a6.33,6.33,0,0,0,.15,1.27,5.29,5.29,0,0,0,.22.81,7.53,7.53,0,0,0,.55,1.33,10.37,10.37,0,0,0,1.38,2.07,16,16,0,0,0,1.55,1.52c0.53,0.42,1.05.76,1.59,1.12a19,19,0,0,0,3.14,1.53,22.32,22.32,0,0,0,3,.95,25.56,25.56,0,0,0,3,.6c1,0.13,1.94.3,2.89,0.39,1.88,0.11,3.79.3,5.62,0.25a51.3,51.3,0,0,0,5.49-.17c1.82-.1,3.62-0.25,5.39-0.48s3.57-.38,5.32-0.68l5.27-.83a3.55,3.55,0,0,0-.81-7H306.5l-5.11.37c-1.7.16-3.39,0.16-5.09,0.23s-3.38.08-5,0-3.33-.08-5-0.2-3.22-.33-4.81-0.51c-0.78-.12-1.51-0.31-2.27-0.45a17.19,17.19,0,0,1-2.13-.58,12.74,12.74,0,0,1-1.91-.72,9.16,9.16,0,0,1-1.5-.85l-0.52-.42c-0.07-.13-0.24-0.25-0.28-0.34s-0.09-.15,0-0.12,0,0.05.06,0.12,0,0.07,0,.18a2.8,2.8,0,0,1,.05.62l-0.09-.92a7,7,0,0,1,1-3,22.79,22.79,0,0,1,3.06-4.16,45.58,45.58,0,0,1,4.21-4L286,260l19.26-17.35L314.9,234l4.8-4.35,1.2-1.09,0.6-.55,0.49-.46,0.3-.31,2.38-2.48a110.24,110.24,0,0,0,16.64-22.08,93.66,93.66,0,0,0,10.25-26.11,65.54,65.54,0,0,0,1.77-14.53,90.28,90.28,0,0,0-1.05-14.18,62.71,62.71,0,0,0-10.74-27.4,59.73,59.73,0,0,0-22.91-19A80.22,80.22,0,0,0,290.7,94c-1.21-.11-2.43-0.17-3.69-0.21-0.62,0-1.28,0-2.16,0l-1.77.12c-2.36.15-4.73,0.31-7.1,0.69a77.11,77.11,0,0,0-14.17,3.21c-9.29,3.12-18.36,8.32-25.2,15.75a66.75,66.75,0,0,0-14.72,25.35,77.8,77.8,0,0,0-3.12,14c-0.31,2.37-.52,4.73-0.62,7.15l-0.05,1.84c0,0.67,0,1.15,0,2.25l0.47,3.59a64.42,64.42,0,0,0,9.42,27.1,72.93,72.93,0,0,0,19.29,20.43,84.92,84.92,0,0,0,24.6,12.28A4.24,4.24,0,0,0,277,225.19Zm57.27,12.93a4.08,4.08,0,0,0-5.94,5.57c1.66,2,3.37,3.9,5.1,5.78s3.58,3.61,5.44,5.36,3.77,3.43,5.77,5,4,3.19,6.07,4.73,4.26,2.91,6.42,4.33,4.42,2.74,6.78,3.88a67.62,67.62,0,0,0,7.16,3.35c1.23,0.49,2.43,1.06,3.7,1.48l3.83,1.24a73.74,73.74,0,0,0,7.89,2,38.61,38.61,0,0,0,4.08.54c1.42,0.14,2.63.3,4.24,0.41a69.79,69.79,0,0,0,8.28-.35,65.24,65.24,0,0,0,8.17-1.33,45,45,0,0,0,8.24-2.74,33,33,0,0,0,8-5A24,24,0,0,0,436.15,254L436,255.15a26.25,26.25,0,0,0,.28-3.42,25.94,25.94,0,0,0-.12-3.06,28.49,28.49,0,0,0-1.2-6c-0.37-1-.7-2-1.14-3s-1-1.91-1.53-2.82-1.24-1.77-1.89-2.62-1.49-1.56-2.24-2.3a25,25,0,0,0-2.5-1.93,13.21,13.21,0,0,0-2.66-1.55,21.86,21.86,0,0,0-2.74-1.21c-0.93-.29-1.84-0.59-2.77-0.83a16.69,16.69,0,0,0-2.76-.49c-0.91-.12-1.82-0.24-2.72-0.31-1.78,0-3.55.08-5.27,0.23a3.79,3.79,0,0,0-1.16,7.26l0.54,0.23c1.37,0.59,2.72,1.06,4,1.53,0.61,0.33,1.22.61,1.82,0.89a9.16,9.16,0,0,1,1.72.9c0.52,0.36,1,.66,1.57,1a9.68,9.68,0,0,1,1.35,1.09,6.72,6.72,0,0,1,1.18,1.13,12.92,12.92,0,0,1,1,1.18c0.28,0.43.56,0.84,0.85,1.24a12.26,12.26,0,0,0,.66,1.33,21.38,21.38,0,0,1,.91,2.9,21.1,21.1,0,0,1,.38,3.2c0,0.55,0,1.1,0,1.64s-0.1,1.21-.1,1.26l-0.08.47,0,0.66a9.55,9.55,0,0,1-3.47,7.52c-2.36,2.09-6.08,3.7-10.14,4.73a51,51,0,0,1-6.33,1.23,56.67,56.67,0,0,1-6.42.49l-3.1-.24a27.43,27.43,0,0,1-3.23-.32,59.54,59.54,0,0,1-6.48-1.26L379,265c-1.08-.29-2.13-0.73-3.2-1.09-2.16-.69-4.24-1.63-6.35-2.52s-4.16-2-6.25-3c-2-1.13-4.09-2.23-6.09-3.46s-4-2.44-6-3.78-3.87-2.72-5.81-4.09-3.79-2.87-5.63-4.37-3.7-3-5.38-4.58Zm-83.09,2.44a4.08,4.08,0,0,0-5.76-.22l0,0c-1.68,1.56-3.55,3.08-5.38,4.58s-3.73,3-5.64,4.37-3.82,2.81-5.81,4.09-4,2.57-6,3.78-4.06,2.33-6.09,3.46c-2.1,1-4.12,2.15-6.26,3s-4.2,1.84-6.35,2.52c-1.07.36-2.12,0.8-3.2,1.09l-3.24.86a59.38,59.38,0,0,1-6.48,1.27,27,27,0,0,1-3.23.32l-3.1.24a56.91,56.91,0,0,1-6.43-.49,51.25,51.25,0,0,1-6.33-1.23c-4.06-1-7.78-2.64-10.14-4.72a9.53,9.53,0,0,1-3.47-7.52l0-.66-0.08-.47s-0.1-.79-0.1-1.26,0-1.08,0-1.64a20.9,20.9,0,0,1,.38-3.2,21.23,21.23,0,0,1,.92-2.89,12.61,12.61,0,0,0,.66-1.33c0.28-.4.57-0.8,0.84-1.23a12.73,12.73,0,0,1,1-1.18,6.6,6.6,0,0,1,1.18-1.13,9.78,9.78,0,0,1,1.35-1.09c0.52-.32,1-0.61,1.57-1a9.13,9.13,0,0,1,1.72-.9c0.6-.28,1.21-0.56,1.82-0.89,1.31-.47,2.65-0.94,4-1.53l0.55-.23a3.79,3.79,0,0,0-1.17-7.26q-2.59-.22-5.28-0.23c-0.9.07-1.81,0.19-2.72,0.31a16.84,16.84,0,0,0-2.76.49c-0.93.24-1.84,0.55-2.77,0.83a21.59,21.59,0,0,0-2.74,1.21,13.1,13.1,0,0,0-2.66,1.54,24.53,24.53,0,0,0-2.5,1.93c-0.76.75-1.51,1.51-2.25,2.3s-1.28,1.73-1.89,2.62-1,1.87-1.53,2.82-0.77,2-1.14,3a28.57,28.57,0,0,0-1.2,6,24.79,24.79,0,0,0-.12,3.06,25.19,25.19,0,0,0,.27,3.42l-0.11-1.14a24,24,0,0,0,8.62,18.35,32.91,32.91,0,0,0,8,5,44.82,44.82,0,0,0,8.24,2.74,65.54,65.54,0,0,0,8.17,1.34,69.92,69.92,0,0,0,8.28.35c1.61-.11,2.81-0.27,4.24-0.41a38.57,38.57,0,0,0,4.09-.54,73.29,73.29,0,0,0,7.89-2l3.83-1.25c1.27-.42,2.47-1,3.7-1.48a67.07,67.07,0,0,0,7.16-3.35c2.37-1.14,4.52-2.6,6.78-3.89s4.35-2.81,6.42-4.33,4.11-3.08,6.07-4.72,3.89-3.31,5.77-5,3.67-3.52,5.44-5.36,3.44-3.73,5.1-5.78A4.08,4.08,0,0,0,251.18,240.56Zm21.61,65.82a4.08,4.08,0,0,0,2.15,5.35,5.53,5.53,0,0,0,.88.53,22.84,22.84,0,0,0,2.65,1.19,28,28,0,0,0,3.79,1.08,29.94,29.94,0,0,0,4.54.43l2.34-.1a10.39,10.39,0,0,0,2.25-.34c0.73-.15,1.43-0.33,2.09-0.5a6.67,6.67,0,0,0,1.81-.63,39.26,39.26,0,0,0,3.51-1.82,3.91,3.91,0,0,0-2.27-7.23l-1,.06a23.44,23.44,0,0,0-2.73.37,4.82,4.82,0,0,1-1.28.15c-0.47,0-.95,0-1.44.11a24.32,24.32,0,0,1-3.14.08c-1.07.07-2.17-.16-3.21-0.14-1-.18-2-0.2-2.83-0.35l-1.92-.25a6.28,6.28,0,0,1-.81-0.13A4.08,4.08,0,0,0,272.79,306.38Z" transform="translate(-71.43)" style="fill:#FFF"></path></svg> <span>Octopus Creative Inc.</span></a></p></span></div>
+<div  class="fl-module fl-module-html fl-html fl-node-79vz5pstmduy fl-visible-medium fl-visible-mobile" data-node="79vz5pstmduy">
+	<span style="text-align: left"><p style="font-family: 'Brandon Grotesque';color: #FFF; font-size: 18px; margin-bottom: 0;">Hand Crafted by <a href="http://octopuscreative.ca" target="_blank" rel="nofollow" class="link" style="color: #FFF"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416.86 416.86" style="max-width:24px; margin: 0 3px -7px;"><path d="M488.29,208.43c0,115.11-93.31,208.43-208.43,208.43S71.43,323.54,71.43,208.43,164.75,0,279.86,0,488.29,93.32,488.29,208.43ZM277,225.19a4.23,4.23,0,0,0-2.11-5.6l-0.2-.09a85,85,0,0,1-20.31-13.18A64.37,64.37,0,0,1,239.63,188a53.29,53.29,0,0,1-6.14-21.9l-0.26-2.85s0-.57,0-1l0.11-1.4c0.17-1.89.43-3.82,0.77-5.72a71.24,71.24,0,0,1,3-11.17,50.31,50.31,0,0,1,11.54-18.83A45.78,45.78,0,0,1,267.16,114a60.12,60.12,0,0,1,11.08-2.41c1.89-.3,3.85-0.4,5.8-0.52l1.46-.09h1.08c0.9,0,1.83.06,2.78,0.14a63.38,63.38,0,0,1,21.94,5.61A42.82,42.82,0,0,1,328,130.26a48,48,0,0,1,8.27,20.3,74.23,74.23,0,0,1,1.11,11.61,50,50,0,0,1-1.14,11.16,84.43,84.43,0,0,1-8,22.19,96,96,0,0,1-13.83,19.67l-2,2.27-0.26.29,0.12-.11-0.07.07-0.14.14-0.58.57-1.16,1.13-4.61,4.55-9.21,9.12L278,251.48l-4.57,4.6a56.39,56.39,0,0,0-4.85,5.25,33,33,0,0,0-4.14,6.57,15.82,15.82,0,0,0-1.46,9.48l-0.08-.92a6.33,6.33,0,0,0,.15,1.27,5.29,5.29,0,0,0,.22.81,7.53,7.53,0,0,0,.55,1.33,10.37,10.37,0,0,0,1.38,2.07,16,16,0,0,0,1.55,1.52c0.53,0.42,1.05.76,1.59,1.12a19,19,0,0,0,3.14,1.53,22.32,22.32,0,0,0,3,.95,25.56,25.56,0,0,0,3,.6c1,0.13,1.94.3,2.89,0.39,1.88,0.11,3.79.3,5.62,0.25a51.3,51.3,0,0,0,5.49-.17c1.82-.1,3.62-0.25,5.39-0.48s3.57-.38,5.32-0.68l5.27-.83a3.55,3.55,0,0,0-.81-7H306.5l-5.11.37c-1.7.16-3.39,0.16-5.09,0.23s-3.38.08-5,0-3.33-.08-5-0.2-3.22-.33-4.81-0.51c-0.78-.12-1.51-0.31-2.27-0.45a17.19,17.19,0,0,1-2.13-.58,12.74,12.74,0,0,1-1.91-.72,9.16,9.16,0,0,1-1.5-.85l-0.52-.42c-0.07-.13-0.24-0.25-0.28-0.34s-0.09-.15,0-0.12,0,0.05.06,0.12,0,0.07,0,.18a2.8,2.8,0,0,1,.05.62l-0.09-.92a7,7,0,0,1,1-3,22.79,22.79,0,0,1,3.06-4.16,45.58,45.58,0,0,1,4.21-4L286,260l19.26-17.35L314.9,234l4.8-4.35,1.2-1.09,0.6-.55,0.49-.46,0.3-.31,2.38-2.48a110.24,110.24,0,0,0,16.64-22.08,93.66,93.66,0,0,0,10.25-26.11,65.54,65.54,0,0,0,1.77-14.53,90.28,90.28,0,0,0-1.05-14.18,62.71,62.71,0,0,0-10.74-27.4,59.73,59.73,0,0,0-22.91-19A80.22,80.22,0,0,0,290.7,94c-1.21-.11-2.43-0.17-3.69-0.21-0.62,0-1.28,0-2.16,0l-1.77.12c-2.36.15-4.73,0.31-7.1,0.69a77.11,77.11,0,0,0-14.17,3.21c-9.29,3.12-18.36,8.32-25.2,15.75a66.75,66.75,0,0,0-14.72,25.35,77.8,77.8,0,0,0-3.12,14c-0.31,2.37-.52,4.73-0.62,7.15l-0.05,1.84c0,0.67,0,1.15,0,2.25l0.47,3.59a64.42,64.42,0,0,0,9.42,27.1,72.93,72.93,0,0,0,19.29,20.43,84.92,84.92,0,0,0,24.6,12.28A4.24,4.24,0,0,0,277,225.19Zm57.27,12.93a4.08,4.08,0,0,0-5.94,5.57c1.66,2,3.37,3.9,5.1,5.78s3.58,3.61,5.44,5.36,3.77,3.43,5.77,5,4,3.19,6.07,4.73,4.26,2.91,6.42,4.33,4.42,2.74,6.78,3.88a67.62,67.62,0,0,0,7.16,3.35c1.23,0.49,2.43,1.06,3.7,1.48l3.83,1.24a73.74,73.74,0,0,0,7.89,2,38.61,38.61,0,0,0,4.08.54c1.42,0.14,2.63.3,4.24,0.41a69.79,69.79,0,0,0,8.28-.35,65.24,65.24,0,0,0,8.17-1.33,45,45,0,0,0,8.24-2.74,33,33,0,0,0,8-5A24,24,0,0,0,436.15,254L436,255.15a26.25,26.25,0,0,0,.28-3.42,25.94,25.94,0,0,0-.12-3.06,28.49,28.49,0,0,0-1.2-6c-0.37-1-.7-2-1.14-3s-1-1.91-1.53-2.82-1.24-1.77-1.89-2.62-1.49-1.56-2.24-2.3a25,25,0,0,0-2.5-1.93,13.21,13.21,0,0,0-2.66-1.55,21.86,21.86,0,0,0-2.74-1.21c-0.93-.29-1.84-0.59-2.77-0.83a16.69,16.69,0,0,0-2.76-.49c-0.91-.12-1.82-0.24-2.72-0.31-1.78,0-3.55.08-5.27,0.23a3.79,3.79,0,0,0-1.16,7.26l0.54,0.23c1.37,0.59,2.72,1.06,4,1.53,0.61,0.33,1.22.61,1.82,0.89a9.16,9.16,0,0,1,1.72.9c0.52,0.36,1,.66,1.57,1a9.68,9.68,0,0,1,1.35,1.09,6.72,6.72,0,0,1,1.18,1.13,12.92,12.92,0,0,1,1,1.18c0.28,0.43.56,0.84,0.85,1.24a12.26,12.26,0,0,0,.66,1.33,21.38,21.38,0,0,1,.91,2.9,21.1,21.1,0,0,1,.38,3.2c0,0.55,0,1.1,0,1.64s-0.1,1.21-.1,1.26l-0.08.47,0,0.66a9.55,9.55,0,0,1-3.47,7.52c-2.36,2.09-6.08,3.7-10.14,4.73a51,51,0,0,1-6.33,1.23,56.67,56.67,0,0,1-6.42.49l-3.1-.24a27.43,27.43,0,0,1-3.23-.32,59.54,59.54,0,0,1-6.48-1.26L379,265c-1.08-.29-2.13-0.73-3.2-1.09-2.16-.69-4.24-1.63-6.35-2.52s-4.16-2-6.25-3c-2-1.13-4.09-2.23-6.09-3.46s-4-2.44-6-3.78-3.87-2.72-5.81-4.09-3.79-2.87-5.63-4.37-3.7-3-5.38-4.58Zm-83.09,2.44a4.08,4.08,0,0,0-5.76-.22l0,0c-1.68,1.56-3.55,3.08-5.38,4.58s-3.73,3-5.64,4.37-3.82,2.81-5.81,4.09-4,2.57-6,3.78-4.06,2.33-6.09,3.46c-2.1,1-4.12,2.15-6.26,3s-4.2,1.84-6.35,2.52c-1.07.36-2.12,0.8-3.2,1.09l-3.24.86a59.38,59.38,0,0,1-6.48,1.27,27,27,0,0,1-3.23.32l-3.1.24a56.91,56.91,0,0,1-6.43-.49,51.25,51.25,0,0,1-6.33-1.23c-4.06-1-7.78-2.64-10.14-4.72a9.53,9.53,0,0,1-3.47-7.52l0-.66-0.08-.47s-0.1-.79-0.1-1.26,0-1.08,0-1.64a20.9,20.9,0,0,1,.38-3.2,21.23,21.23,0,0,1,.92-2.89,12.61,12.61,0,0,0,.66-1.33c0.28-.4.57-0.8,0.84-1.23a12.73,12.73,0,0,1,1-1.18,6.6,6.6,0,0,1,1.18-1.13,9.78,9.78,0,0,1,1.35-1.09c0.52-.32,1-0.61,1.57-1a9.13,9.13,0,0,1,1.72-.9c0.6-.28,1.21-0.56,1.82-0.89,1.31-.47,2.65-0.94,4-1.53l0.55-.23a3.79,3.79,0,0,0-1.17-7.26q-2.59-.22-5.28-0.23c-0.9.07-1.81,0.19-2.72,0.31a16.84,16.84,0,0,0-2.76.49c-0.93.24-1.84,0.55-2.77,0.83a21.59,21.59,0,0,0-2.74,1.21,13.1,13.1,0,0,0-2.66,1.54,24.53,24.53,0,0,0-2.5,1.93c-0.76.75-1.51,1.51-2.25,2.3s-1.28,1.73-1.89,2.62-1,1.87-1.53,2.82-0.77,2-1.14,3a28.57,28.57,0,0,0-1.2,6,24.79,24.79,0,0,0-.12,3.06,25.19,25.19,0,0,0,.27,3.42l-0.11-1.14a24,24,0,0,0,8.62,18.35,32.91,32.91,0,0,0,8,5,44.82,44.82,0,0,0,8.24,2.74,65.54,65.54,0,0,0,8.17,1.34,69.92,69.92,0,0,0,8.28.35c1.61-.11,2.81-0.27,4.24-0.41a38.57,38.57,0,0,0,4.09-.54,73.29,73.29,0,0,0,7.89-2l3.83-1.25c1.27-.42,2.47-1,3.7-1.48a67.07,67.07,0,0,0,7.16-3.35c2.37-1.14,4.52-2.6,6.78-3.89s4.35-2.81,6.42-4.33,4.11-3.08,6.07-4.72,3.89-3.31,5.77-5,3.67-3.52,5.44-5.36,3.44-3.73,5.1-5.78A4.08,4.08,0,0,0,251.18,240.56Zm21.61,65.82a4.08,4.08,0,0,0,2.15,5.35,5.53,5.53,0,0,0,.88.53,22.84,22.84,0,0,0,2.65,1.19,28,28,0,0,0,3.79,1.08,29.94,29.94,0,0,0,4.54.43l2.34-.1a10.39,10.39,0,0,0,2.25-.34c0.73-.15,1.43-0.33,2.09-0.5a6.67,6.67,0,0,0,1.81-.63,39.26,39.26,0,0,0,3.51-1.82,3.91,3.91,0,0,0-2.27-7.23l-1,.06a23.44,23.44,0,0,0-2.73.37,4.82,4.82,0,0,1-1.28.15c-0.47,0-.95,0-1.44.11a24.32,24.32,0,0,1-3.14.08c-1.07.07-2.17-.16-3.21-0.14-1-.18-2-0.2-2.83-0.35l-1.92-.25a6.28,6.28,0,0,1-.81-0.13A4.08,4.08,0,0,0,272.79,306.38Z" transform="translate(-71.43)" style="fill:#FFF"></path></svg> <span>Octopus Creative Inc.</span></a></p></span></div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</footer><div class="uabb-js-breakpoint" style="display: none;"></div>	</div><!-- .fl-page -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/bb-theme-child/*","/wp-content/themes/bb-theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<script>
+		( function ( body ) {
+			'use strict';
+			body.className = body.className.replace( /\btribe-no-js\b/, 'tribe-js' );
+		} )( document.body );
+		</script>
+			<script type="text/javascript">
+		function genesisBlocksShare( url, title, w, h ){
+			var left = ( window.innerWidth / 2 )-( w / 2 );
+			var top  = ( window.innerHeight / 2 )-( h / 2 );
+			return window.open(url, title, 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width=600, height=600, top='+top+', left='+left);
+		}
+		// Open share popup via data attributes; never reads executable context from the DOM.
+		document.addEventListener( 'click', function( e ) {
+			var el = e.target && e.target.closest( '[data-gb-share-url]' );
+			if ( ! el ) { return; }
+			e.preventDefault();
+			genesisBlocksShare( el.getAttribute( 'data-gb-share-url' ), el.getAttribute( 'data-gb-share-label' ) || '', '600', '600' );
+		} );
+	</script>
+	<script> /* <![CDATA[ */var tribe_l10n_datatables = {"aria":{"sort_ascending":": activate to sort column ascending","sort_descending":": activate to sort column descending"},"length_menu":"Show _MENU_ entries","empty_table":"No data available in table","info":"Showing _START_ to _END_ of _TOTAL_ entries","info_empty":"Showing 0 to 0 of 0 entries","info_filtered":"(filtered from _MAX_ total entries)","zero_records":"No matching records found","search":"Search:","all_selected_text":"All items on this page were selected. ","select_all_link":"Select all pages","clear_selection":"Clear Selection.","pagination":{"all":"All","next":"Next","previous":"Previous"},"select":{"rows":{"0":"","_":": Selected %d rows","1":": Selected 1 row"}},"datepicker":{"dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesMin":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Prev","currentText":"Today","closeText":"Done","today":"Today","clear":"Clear"}};/* ]]> */ </script><script id="tec-user-agent-js" src="https://vistaridge.ab.ca/wp-content/plugins/the-events-calendar/common/build/js/user-agent.js?ver=da75d0bdea6dde3898df"></script>
+<script id="jquery-easing-js" src="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/js/libs/jquery.easing.min.js?ver=1.4"></script>
+<script id="jquery-fitvids-js" src="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/js/libs/jquery.fitvids.min.js?ver=1.2"></script>
+<script id="jquery-bxslider-js" src="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/js/libs/jquery.bxslider.min.js?ver=2.11.2.1"></script>
+<script id="fl-builder-layout-89-js" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/89-layout.js?ver=6d1666a86bee332002eb09ba3100e484"></script>
+<script id="imagesloaded-js" src="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/js/libs/jquery.imagesloaded.min.js?ver=2.11.2.1"></script>
+<script id="jquery-throttle-js" src="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/js/libs/jquery.ba-throttle-debounce.min.js?ver=2.11.2.1"></script>
+<script id="fl-builder-layout-bundle-ec58c68b7647da9899deadc13045b0c1-js" src="https://vistaridge.ab.ca/wp-content/uploads/bb-plugin/cache/ec58c68b7647da9899deadc13045b0c1-layout-bundle.js?ver=2.11.2.1-1.6.1.1"></script>
+<script id="genesis-blocks-dismiss-js-js" src="https://vistaridge.ab.ca/wp-content/plugins/genesis-blocks/dist/assets/js/dismiss.js?ver=1787282443"></script>
+<script id="cookie-consent-client-script-js-extra">
+var pressidiumCCClientDetails = {"settings":{"autorun":true,"force_consent":false,"autoclear_cookies":false,"page_scripts":false,"hide_from_bots":true,"delay":0,"cookie_expiration":182,"cookie_path":"/","cookie_domain":"vistaridge.ab.ca","auto_language":"browser","cookie_name":"pressidium_cookie_consent","languages":{"en":{"consent_modal":{"title":"Cookie Consent","description":"Hi, we use cookies to ensure the website's proper operation, to analyze traffic and performance, and to provide social media features.  \u003Cbutton type=\"button\" data-cc=\"c-settings\" class=\"cc-link\"\u003ECookie Settings\u003C/button\u003E","primary_btn":{"text":"Accept all","role":"accept_all"},"secondary_btn":{"text":"Accept necessary","role":"accept_necessary"}},"settings_modal":{"title":"Cookie preferences","save_settings_btn":"Save settings","accept_all_btn":"Accept all","reject_all_btn":"Reject all","close_btn_label":"Close","cookie_table_headers":[{"name":"Name"},{"domain":"Domain"},{"expiration":"Expiration"},{"path":"Path"},{"description":"Description"}],"blocks":[{"title":"Cookie usage &#x1f4e2;","description":"We use cookies to ensure the website's proper operation, to analyze traffic and performance, and to provide social media features. Click on the different category headings to find out more and change our default settings. However, blocking some types of cookies may impact your experience of the site and the services we are able to offer."},{"title":"Strictly necessary cookies","description":"These cookies are necessary for the website to function and cannot be switched off in our systems. You can set your browser to block or alert you about these cookies, but some parts of the site may not then work.","toggle":{"value":"necessary","enabled":true,"readonly":true}},{"title":"Performance and Analytics cookies","description":"These cookies allow us to analyze visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site.","toggle":{"value":"analytics","enabled":false,"readonly":false}},{"title":"Advertisement and Targeting cookies","description":"These cookies may be set through our site by our social media providers and/or our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites. They do not store directly personal information, but are based on uniquely identifying your browser and internet device.","toggle":{"value":"targeting","enabled":false,"readonly":false}},{"title":"Functionality and Preferences cookies","description":"These cookies allow us to provide enhanced functionality and personalization by storing user preferences.","toggle":{"value":"preferences","enabled":false,"readonly":false}},{"title":"More information","description":"For any queries in relation to our policy on cookies and your choices, please contact us."}]}}},"gui_options":{"consent_modal":{"layout":"box","position":"bottom right","transition":"slide","swap_buttons":false},"settings_modal":{"layout":"box","position":"left","transition":"slide"}},"revision":1,"version":"1.9.2"},"api":{"rest_url":"https://vistaridge.ab.ca/wp-json/","route":"pressidium-cookie-consent/v1/settings","consent_route":"pressidium-cookie-consent/v1/consent","consents_route":"pressidium-cookie-consent/v1/consents"},"additional_options":{"record_consents":true,"hide_empty_categories":false,"floating_button":{"enabled":false,"size":"sm","position":"left","icon":"pressidium","transition":"fade-in-up"},"gcm":{"enabled":false,"implementation":"gtag","ads_data_redaction":false,"url_passthrough":false,"regions":[]}}};
+//# sourceURL=cookie-consent-client-script-js-extra
+</script>
+<script id="cookie-consent-client-script-js" src="https://vistaridge.ab.ca/wp-content/plugins/pressidium-cookie-consent/public/bundle.client.js?ver=a42c7610e2f07a53bd90"></script>
+<script id="jquery-magnificpopup-js" src="https://vistaridge.ab.ca/wp-content/plugins/bb-plugin/js/libs/jquery.magnificpopup.min.js?ver=2.11.2.1"></script>
+<script id="fl-automator-js-extra">
+var themeopts = {"medium_breakpoint":"992","mobile_breakpoint":"768","lightbox":"enabled","scrollTopPosition":"800"};
+//# sourceURL=fl-automator-js-extra
+</script>
+<script id="fl-automator-js" src="https://vistaridge.ab.ca/wp-content/themes/bb-theme/js/theme.min.js?ver=1.7.20"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://vistaridge.ab.ca/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://vistaridge.ab.ca/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>
+<!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+Retrieved 11170 objects (9 MB) from Redis using PhpRedis (v6.3.0).
+-->

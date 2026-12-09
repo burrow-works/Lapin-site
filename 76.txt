@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html  lang="de" dir="ltr" class="is-frontend node--no-banner node node--id--29 node--type--page node--view-mode--full season-winter no-js" data-scrolled="false" data-mainnav-overlay="false">
+<head>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+    const mediaQueries = {
+      'xs': window.matchMedia('screen and (max-width: 767px)'),
+      'sm': window.matchMedia('screen and (min-width: 768px) and (max-width: 1023px)'),
+      'md': window.matchMedia('screen and (min-width: 1024px) and (max-width: 1399px)'),
+      'lg': window.matchMedia('screen and (min-width: 1400px)'),
+    };
+    for (let [breakpoint, mql] of Object.entries(mediaQueries)) {
+      mql.addEventListener('change', setCurrentBreakpoint);
+    }
+    function setCurrentBreakpoint() {
+      for (let [breakpoint, mql] of Object.entries(mediaQueries)) {
+        if (mql.matches) {
+          document.documentElement.setAttribute('data-breakpoint', breakpoint);
+          if (window?.Alpine) {
+            Alpine.store('breakpoint', breakpoint);
+          }
+          return;
+        }
+      }
+    }
+    setCurrentBreakpoint();
+  </script>
+  <script>/**
+ * @file
+ * Google Consent Mode defaults, inlined as the first script in <head>.
+ *
+ * Runs before Google Tag Manager, drupalSettings and the banner library, so
+ * it has no dependencies. With a stored consent it sends the consent update
+ * right away, Google tags never see the page without the visitor's choice.
+ * The helper functions are reused by cookie-consent.js.
+ *
+ * Configuration: see \Drupal\cookie_consent\ConsentSettings::bootstrapConfig().
+ */
+
+/**
+ * Sets the consent defaults and applies a stored consent.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {Window} win
+ *   The window.
+ * @param {Document} doc
+ *   The document.
+ *
+ * @return {object|null}
+ *   The stored consent, or null if there is no valid consent.
+ */
+function cookieConsentBootstrap(config, win, doc) {
+  const helpers = cookieConsentBootstrap;
+  const gtag = helpers.gtag(config, win);
+
+  gtag('consent', 'default', {
+    ...helpers.signalStates(config, []),
+    wait_for_update: config.waitForUpdate,
+  });
+  if (config.adsDataRedaction) {
+    gtag('set', 'ads_data_redaction', true);
+  }
+  if (config.urlPassthrough) {
+    gtag('set', 'url_passthrough', true);
+  }
+  // Lets the shared GTM container block other consent tools on this site.
+  helpers.dataLayer(config, win).push({ cookie_consent_cmp: 'drupal' });
+
+  const consent = helpers.readConsent(config, doc.cookie, Date.now());
+  if (consent) {
+    helpers.applyConsent(config, win, consent);
+  }
+  return consent;
+}
+
+/**
+ * Returns the data layer, created if missing.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {Window} win
+ *   The window.
+ *
+ * @return {Array}
+ *   The data layer.
+ */
+cookieConsentBootstrap.dataLayer = function (config, win) {
+  win[config.dataLayer] = win[config.dataLayer] || [];
+  return win[config.dataLayer];
+};
+
+/**
+ * Returns a gtag() function that writes to the configured data layer.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {Window} win
+ *   The window.
+ *
+ * @return {function}
+ *   The gtag() function.
+ */
+cookieConsentBootstrap.gtag = function (config, win) {
+  const dataLayer = cookieConsentBootstrap.dataLayer(config, win);
+  return function gtag() {
+    // Google tags only process the arguments object, not an array.
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments);
+  };
+};
+
+/**
+ * Reads a valid consent from the consent cookie.
+ *
+ * Uses the same rules as the banner library: a consent ID, the categories,
+ * both timestamps and the current revision.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {string} cookies
+ *   The document.cookie string.
+ * @param {number} now
+ *   The current time in milliseconds.
+ *
+ * @return {object|null}
+ *   The consent, or null if there is no valid consent.
+ */
+cookieConsentBootstrap.readConsent = function (config, cookies, now) {
+  const prefix = `${config.cookieName}=`;
+  const cookie = String(cookies || '')
+    .split(';')
+    .map((part) => part.trim())
+    .find((part) => part.indexOf(prefix) === 0);
+  if (!cookie) {
+    return null;
+  }
+  let consent;
+  try {
+    consent = JSON.parse(decodeURIComponent(cookie.substring(prefix.length)));
+  } catch (e) {
+    return null;
+  }
+  if (
+    !consent ||
+    typeof consent.consentId !== 'string' ||
+    consent.consentId === '' ||
+    !Array.isArray(consent.categories) ||
+    !consent.consentTimestamp ||
+    !consent.lastConsentTimestamp ||
+    consent.revision !== config.revision ||
+    (consent.expirationTime && consent.expirationTime < now)
+  ) {
+    return null;
+  }
+  return consent;
+};
+
+/**
+ * Returns the Google Consent Mode state of all configured signals.
+ *
+ * A signal is granted if a required or an accepted category grants it.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {string[]} accepted
+ *   The accepted categories.
+ *
+ * @return {object}
+ *   The state ('granted' or 'denied') keyed by signal.
+ */
+cookieConsentBootstrap.signalStates = function (config, accepted) {
+  const states = {};
+  Object.keys(config.signals).forEach((category) => {
+    const granted =
+      config.required.indexOf(category) !== -1 ||
+      accepted.indexOf(category) !== -1;
+    config.signals[category].forEach((signal) => {
+      states[signal] =
+        granted || states[signal] === 'granted' ? 'granted' : 'denied';
+    });
+  });
+  return states;
+};
+
+/**
+ * Returns the data layer event of a consent.
+ *
+ * Contains a flag for every category and service, so GTM's recursive merge
+ * of the data layer never keeps outdated values.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {object} consent
+ *   The consent from the cookie.
+ *
+ * @return {object}
+ *   The data layer event.
+ */
+cookieConsentBootstrap.consentEvent = function (config, consent) {
+  const state = { services: {} };
+  Object.keys(config.services).forEach((category) => {
+    state[category] =
+      config.required.indexOf(category) !== -1 ||
+      consent.categories.indexOf(category) !== -1;
+    const acceptedServices = (consent.services || {})[category] || [];
+    config.services[category].forEach((service) => {
+      state.services[service] =
+        config.required.indexOf(category) !== -1 ||
+        acceptedServices.indexOf(service) !== -1;
+    });
+  });
+  return { event: config.event, cookie_consent: state };
+};
+
+/**
+ * Sends the consent update to Google tags and the data layer event.
+ *
+ * @param {object} config
+ *   The configuration.
+ * @param {Window} win
+ *   The window.
+ * @param {object} consent
+ *   The consent from the cookie.
+ */
+cookieConsentBootstrap.applyConsent = function (config, win, consent) {
+  const helpers = cookieConsentBootstrap;
+  helpers.gtag(
+    config,
+    win,
+  )('consent', 'update', helpers.signalStates(config, consent.categories));
+  helpers.dataLayer(config, win).push(helpers.consentEvent(config, consent));
+};
+
+if (typeof module === 'object' && module.exports) {
+  module.exports = cookieConsentBootstrap;
+}
+cookieConsentBootstrap({"cookieName":"cookie_consent","event":"cookie_consent_update","dataLayer":"dataLayer","revision":1,"waitForUpdate":500,"adsDataRedaction":true,"urlPassthrough":false,"signals":{"necessary":["security_storage"],"functional":["functionality_storage","personalization_storage"],"analytics":["analytics_storage"],"marketing":["ad_storage","ad_user_data","ad_personalization"],"external_media":[]},"required":["necessary"],"services":{"necessary":["cookie_consent","google_tag_manager"],"functional":[],"analytics":["google_analytics"],"marketing":["google_ads"],"external_media":["youtube","vimeo","google_maps"]}}, window, document);</script>
+<meta charset="utf-8" />
+<noscript><style>form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; }</style>
+</noscript><meta name="description" content="Welche Anlagen und Pisten sind aktuell geöffnet? Finde hier den Live-Überblick der Brigels Bergbahnen – Sommer wie Winter immer top informiert." />
+<link rel="canonical" href="https://www.brigels-bergbahnen.ch/offene-anlagen" />
+<link rel="image_src" href="https://www.brigels-bergbahnen.ch/sites/default/files/styles/16_9_1920x1080/public/2025-09/img_20210130_082534.jpg.webp?h=3dc11cbf&amp;itok=i_Tcg1NX" />
+<meta name="apple-mobile-web-app-title" content="Bergbahnen Brigels" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="/sites/default/files/favicons/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/sites/default/files/favicons/favicon.svg" />
+<link rel="shortcut icon" href="/sites/default/files/favicons/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/sites/default/files/favicons/apple-touch-icon.png" />
+<link rel="manifest" href="/sites/default/files/favicons/site.webmanifest" />
+<link rel="alternate" hreflang="de" href="https://www.brigels-bergbahnen.ch/offene-anlagen" />
+<link rel="alternate" hreflang="en" href="https://www.brigels-bergbahnen.ch/en/open-facilities" />
+
+  <title>Offene Anlagen | Bergbahnen Brigels Waltensburg Andiast</title>
+  <link rel="stylesheet" media="all" href="/sites/default/files/css/css_IP2EWVodjfaz5hykwVcHkyPwFGGFAkv-oUOcsmWWuWI.css?delta=0&amp;language=de&amp;theme=frontend&amp;include=eJxdjVEOAiEMBS9E4EibAk-2ypamBaO31w_NRn9nkpkyxo2xlSEOmSmTCCyUYUjVllKPdKVHqHBu4k-fOFLr3PaZxx82uL4zfMc2KXf8WtfOFeFAZUoX7hMWC-nkIUHJqBnp7t_pSeISXbmz76jh08rkeAGTfkkP" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_rOmdUZJSQIaVmuDtWBq2BbePqI6vfEDXScFqTSrTpqA.css?delta=1&amp;language=de&amp;theme=frontend&amp;include=eJxdjVEOAiEMBS9E4EibAk-2ypamBaO31w_NRn9nkpkyxo2xlSEOmSmTCCyUYUjVllKPdKVHqHBu4k-fOFLr3PaZxx82uL4zfMc2KXf8WtfOFeFAZUoX7hMWC-nkIUHJqBnp7t_pSeISXbmz76jh08rkeAGTfkkP" />
+
+  <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/29","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"de"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"ajaxPageState":{"libraries":"eJxtjtEKwyAMRX_I6SeVqKnNpomYOLq_XwuD0bGXQM7l5iSJPAiXJKzIFiIw43AZlQrrSw1bKJXKZlH2Kx6o_WjRExeDWPGaaq-U_7JbmmrS3DqEDTkfTkVXREo9L5VQjvG7e7jDfoXNNcwEYaVqOHyCbiTsOgwoA_qmIY_Zofov8ZP7jJV0w-w-T532N-P4ZoM","theme":"frontend","theme_token":null},"ajaxTrustedUrl":[],"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"","blocklist_classes":"","include_environment":false,"environment_id":"","environment_token":""},"tagIds":["GTM-NSQM3Q7J"]},"cookieConsent":{"bootstrap":{"cookieName":"cookie_consent","event":"cookie_consent_update","dataLayer":"dataLayer","revision":1,"waitForUpdate":500,"adsDataRedaction":true,"urlPassthrough":false,"signals":{"necessary":["security_storage"],"functional":["functionality_storage","personalization_storage"],"analytics":["analytics_storage"],"marketing":["ad_storage","ad_user_data","ad_personalization"],"external_media":[]},"required":["necessary"],"services":{"necessary":["cookie_consent","google_tag_manager"],"functional":[],"analytics":["google_analytics"],"marketing":["google_ads"],"external_media":["youtube","vimeo","google_maps"]}},"revision":1,"expiryDays":182,"layout":"cloud","position":"bottom left","langcode":"de","categories":{"necessary":{"required":true,"services":{"cookie_consent":{"label":"Cookie-Einwilligung","cookies":["cookie_consent"]},"google_tag_manager":{"label":"Google Tag Manager","cookies":[]}}},"analytics":{"required":false,"services":{"google_analytics":{"label":"Google Analytics","cookies":["_ga","_ga_*"]}}},"marketing":{"required":false,"services":{"google_ads":{"label":"Google Ads","cookies":["_gcl_au","_gcl_aw"]}}},"external_media":{"required":false,"services":{"youtube":{"label":"YouTube","cookies":[]},"vimeo":{"label":"Vimeo","cookies":[]},"google_maps":{"label":"Google Maps","cookies":[]}}}},"translation":{"consentModal":{"label":"Wir respektieren Ihre Privatsph\u00e4re","title":"Wir respektieren Ihre Privatsph\u00e4re","description":"Wir verwenden Cookies und \u00e4hnliche Technologien, um unsere Website zu verbessern, Zugriffe zu analysieren und Inhalte externer Anbieter wie Videos und Karten anzuzeigen. Mit \u201eAlle akzeptieren\u201c stimmen Sie allen Zwecken zu. Mit \u201eAlle ablehnen\u201c verwenden wir nur notwendige Cookies. Ihre Auswahl k\u00f6nnen Sie jederzeit \u00fcber \u201eCookies\u201c am Ende der Seite \u00e4ndern. {{revisionMessage}}","revisionMessage":"\u003Cbr\u003E\u003Cbr\u003EWir haben unsere Datenschutzhinweise aktualisiert. Bitte best\u00e4tigen Sie Ihre Auswahl erneut.","acceptAllBtn":"Alle akzeptieren","acceptNecessaryBtn":"Alle ablehnen","showPreferencesBtn":"Einstellungen","footer":""},"preferencesModal":{"title":"Cookie-Einstellungen","acceptAllBtn":"Alle akzeptieren","acceptNecessaryBtn":"Alle ablehnen","savePreferencesBtn":"Auswahl speichern","closeIconLabel":"Schlie\u00dfen","serviceCounterLabel":"Dienst|Dienste","sections":[{"description":"Hier w\u00e4hlen Sie, welche Cookies und Dienste wir verwenden d\u00fcrfen. Notwendige Cookies sind immer aktiv. Ihre Einwilligung ist freiwillig und kann jederzeit mit Wirkung f\u00fcr die Zukunft widerrufen werden."},{"title":"Notwendig","description":"Diese Cookies und Dienste sind f\u00fcr den Betrieb der Website erforderlich, zum Beispiel um Ihre Cookie-Auswahl zu speichern. Sie k\u00f6nnen nicht deaktiviert werden.","linkedCategory":"necessary","cookieTable":{"headers":{"name":"Name","service":"Dienst","duration":"Speicherdauer","description":"Beschreibung"},"body":[{"name":"cookie_consent","service":"Cookie-Einwilligung","duration":"6 Monate","description":"Ihre Cookie-Auswahl"}]}},{"title":"Statistik","description":"Helfen uns zu verstehen, wie Besucher die Website nutzen. Die Informationen werden zusammengefasst ausgewertet und helfen uns, die Website zu verbessern.","linkedCategory":"analytics","cookieTable":{"headers":{"name":"Name","service":"Dienst","duration":"Speicherdauer","description":"Beschreibung"},"body":[{"name":"_ga","service":"Google Analytics","duration":"2 Jahre","description":"Unterscheidet Besucher"},{"name":"_ga_*","service":"Google Analytics","duration":"2 Jahre","description":"Speichert den Sitzungsstatus"}]}},{"title":"Marketing","description":"Werden verwendet, um die Wirkung unserer Werbung zu messen und Ihnen auf anderen Websites relevante Angebote anzuzeigen.","linkedCategory":"marketing","cookieTable":{"headers":{"name":"Name","service":"Dienst","duration":"Speicherdauer","description":"Beschreibung"},"body":[{"name":"_gcl_au","service":"Google Ads","duration":"3 Monate","description":"Misst Conversions von Anzeigen"},{"name":"_gcl_aw","service":"Google Ads","duration":"3 Monate","description":"Speichert Informationen zu Anzeigenklicks"}]}},{"title":"Externe Medien","description":"Inhalte von Video- und Kartenplattformen wie YouTube oder Google Maps. Beim Laden werden Daten an den jeweiligen Anbieter \u00fcbertragen.","linkedCategory":"external_media"},{"title":"Ihre gespeicherte Auswahl","description":"Ihre Einwilligung wird mit einer zuf\u00e4lligen ID protokolliert, damit wir sie nachweisen k\u00f6nnen. Personenbezogene Daten wie Ihre IP-Adresse werden dabei nicht gespeichert.\u003Cbr\u003E\u003Cbr\u003EEinwilligungs-ID: \u003Cspan data-cookie-consent-id\u003E\u2013\u003C\/span\u003E\u003Cbr\u003ELetzte \u00c4nderung: \u003Cspan data-cookie-consent-date\u003E\u2013\u003C\/span\u003E"}]}},"legalPaths":[],"logUrl":"\/cookie-consent\/log","autoShow":true},"user":{"uid":0,"permissionsHash":"8bf9ca77ca2b91288b272d396de01cad438aa3c81db5871e89bae949d6ff5f24"}}</script>
+<script src="/sites/default/files/js/js_Fh1G7DIqyhn16BQ6QXuQiN99GFK15SF3rd0tKvZzZcU.js?scope=header&amp;delta=0&amp;language=de&amp;theme=frontend&amp;include=eJxtzEsOgCAMhOELoRzJ8BgrCq2xNdHb6xbjZpL_W0wS2QqmJKxg8zEw43AZWoj1VkPzVAstFuXqWfdaMv5sSKeaNDcfwgbO76vCkQhVTBbI0zvfHsMarh7bAzoTPYg"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tpofr7"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tpofr7"></script>
+
+  
+<style data-tailwind-jit="output">/*! tailwindcss v3.4.10 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e5e5;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#a3a3a3;opacity:1}input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]{display:none}:root{--color-black:#000;--rgb-color-black:0 0 0;--color-white:#fff;--rgb-color-white:255 255 255;--color-inherit:inherit;--rgb-color-inherit:inherit;--color-transparent:transparent;--rgb-color-transparent:transparent;--color-current:currentColor;--rgb-color-current:currentColor;--color-currentcolor:currentColor;--rgb-color-currentcolor:currentColor;--color-gray-50:#fafafa;--rgb-color-gray-50:250 250 250;--color-gray-100:#f5f5f5;--rgb-color-gray-100:245 245 245;--color-gray-200:#e5e5e5;--rgb-color-gray-200:229 229 229;--color-gray-300:#d4d4d4;--rgb-color-gray-300:212 212 212;--color-gray-400:#a3a3a3;--rgb-color-gray-400:163 163 163;--color-gray-500:#737373;--rgb-color-gray-500:115 115 115;--color-gray-600:#525252;--rgb-color-gray-600:82 82 82;--color-gray-700:#404040;--rgb-color-gray-700:64 64 64;--color-gray-800:#262626;--rgb-color-gray-800:38 38 38;--color-gray-900:#171717;--rgb-color-gray-900:23 23 23;--color-gray-950:#0a0a0a;--rgb-color-gray-950:10 10 10;--color-primary-verylight:#c60219;--rgb-color-primary-verylight:198 2 25;--color-primary-light:#c60219;--rgb-color-primary-light:198 2 25;--color-primary:#c60219;--rgb-color-primary:198 2 25;--color-primary-dark:#c60219;--rgb-color-primary-dark:198 2 25;--color-beige:#f2f2f0;--rgb-color-beige:242 242 240;--color-gruen-verylight:#e0dfd9;--rgb-color-gruen-verylight:224 223 217;--color-gruen-light:#c0bfb2;--rgb-color-gruen-light:192 191 178;--color-gruen:#a19e8c;--rgb-color-gruen:161 158 140;--color-gruen-dark:#817e65;--rgb-color-gruen-dark:129 126 101;--color-schwarz-light:#3c3c3c;--rgb-color-schwarz-light:60 60 60;--color-schwarz:#282828;--rgb-color-schwarz:40 40 40}html{font-family:Poppins,sans-serif;font-weight:400}b,strong{font-weight:600}*,:after,:before{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}html{--drupal-displace-offset-top:0px;--drupal-displace-offset-left:0px;--fixed-top:calc(var(--drupal-displace-offset-top, 0px) + var(--fixed-header, 0px));scroll-behavior:smooth;scroll-padding-top:var(--fixed-top,0)!important}:where(:not(:focus-visible)){outline:2px solid transparent;outline-offset:2px}a{text-decoration-color:transparent;text-decoration-line:underline;transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}a:where(:not([class])):hover{text-decoration-color:inherit}a:where(:not([class])):focus{text-decoration-color:inherit}h1{font-family:Raleway,sans-serif;font-size:2.25rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){h1{font-size:3rem}}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h2 a,.h3 a,.h4 a,.h5 a,.h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h2 a,.h3 a,.h4 a,.h5 a,.h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h2 a,.h3 a,.h4 a,.h5 a,.h6 a):focus{color:inherit;text-decoration-color:inherit}h2{font-family:Raleway,sans-serif;font-size:2rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){h2{font-size:2.444rem}}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,h2 a,.h3 a,.h4 a,.h5 a,.h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,h2 a,.h3 a,.h4 a,.h5 a,.h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,h2 a,.h3 a,.h4 a,.h5 a,.h6 a):focus{color:inherit;text-decoration-color:inherit}h3{font-family:Raleway,sans-serif;font-size:1.75rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){h3{font-size:1.888rem}}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,h3 a,.h4 a,.h5 a,.h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,h3 a,.h4 a,.h5 a,.h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,h3 a,.h4 a,.h5 a,.h6 a):focus{color:inherit;text-decoration-color:inherit}h4{font-family:Raleway,sans-serif;font-size:1.4375rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){h4{font-size:1.555rem}}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,h4 a,.h5 a,.h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,h4 a,.h5 a,.h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,h4 a,.h5 a,.h6 a):focus{color:inherit;text-decoration-color:inherit}h5{font-family:Raleway,sans-serif;font-size:1.25rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){h5{font-size:1.166rem;letter-spacing:2px;line-height:1.6}}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,h5 a,.h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,h5 a,.h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,h5 a,.h6 a):focus{color:inherit;text-decoration-color:inherit}h6{font-family:Raleway,sans-serif;font-size:.875rem;font-style:normal;font-weight:800;letter-spacing:4.2px;line-height:1.5;text-decoration-line:none;text-transform:none;text-transform:uppercase}@media (min-width:769px){h6{font-size:.888rem;letter-spacing:4.8px}}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,.h5 a,h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,.h5 a,h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,.h5 a,h6 a):focus{color:inherit;text-decoration-color:inherit}hr{border-color:rgb(var(--rgb-color-foreground)/.2);margin-bottom:1rem;margin-top:1rem}:where(.ck-content) td,:where(.ck-content) th{padding:1rem}a>svg{display:inline-block;height:1em}input:where([type=time],[type=date],[type=tel],[type=datetime-local]),select{min-height:calc(1.5em + var(--input-padding-vertical)*2 + var(--input-border-width)*2)}:where(input[type=checkbox],input[type=radio])~label{display:inline-block;padding-bottom:.5em;vertical-align:top}input:where([type=checkbox],[type=radio]){height:1em;margin-right:.25em;width:1em}label{font-size:.875em}@media (min-width:769px){label{font-size:.888em}}label{cursor:pointer;font-weight:600}label[class*=required]:after{content:" *"}form :where(.description){font-size:12px;padding-top:4px;--tw-text-opacity:1;color:rgb(var(--rgb-color-foreground)/var(--tw-text-opacity))}html{font-size:16px;line-height:1.5;--image-rounded:16px;--nav-height:60px}@media (min-width:769px){html{font-size:18px;line-height:1.6;--nav-height:103px}}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }.container{width:100%}@media (min-width:769px){.container{max-width:769px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1400px){.container{max-width:1400px}}.cs-white{--rgb-color-background:255 255 255;--rgb-color-foreground:40 40 40;--rgb-color-onforeground:255 255 255;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-neutral-100{--rgb-color-background:242 242 240;--rgb-color-foreground:40 40 40;--rgb-color-onforeground:255 255 255;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-neutral-200{--rgb-color-background:224 223 217;--rgb-color-foreground:40 40 40;--rgb-color-onforeground:255 255 255;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-neutral-900{--rgb-color-background:40 40 40;--rgb-color-foreground:255 255 255;--rgb-color-onforeground:51 51 51;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-black{--rgb-color-background:0 0 0;--rgb-color-foreground:255 255 255;--rgb-color-onforeground:0 0 0;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-flashy{--rgb-color-background:198 2 25;--rgb-color-foreground:255 255 255;--rgb-color-onforeground:0 0 0;--rgb-color-flashy:0 0 0;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-lightimg{--rgb-color-background:transparent;--rgb-color-foreground:40 40 40;--rgb-color-onforeground:255 255 255;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}.cs-darkimg{--rgb-color-background:transparent;--rgb-color-foreground:255 255 255;--rgb-color-onforeground:0 0 0;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}[class*=" cs-"],[class*=":cs-"],[class^=cs-]{--color-background:rgb(var(--rgb-color-background));--color-foreground:rgb(var(--rgb-color-foreground));--color-onforeground:rgb(var(--rgb-color-onforeground));--color-flashy:rgb(var(--rgb-color-flashy));--color-onflashy:rgb(var(--rgb-color-onflashy));--color-flashyhocus:rgb(var(--rgb-color-flashyhocus));background-color:var(--color-background);color:var(--color-foreground)}[x-cloak]{display:none!important}:where(#drupal-live-announce).visually-hidden{inset:-100vh auto auto -100vw}.paragraph--type--banner_video :where(video),:where(.paragraph--type--banner_image)>.field--name--field_media_image :where(img){width:100%}:where(.node--banner--banner_lg) .paragraph--type--banner_video :where(video),:where(.node--banner--banner_lg) :where(.paragraph--type--banner_image)>.field--name--field_media_image :where(img),:where(.node--banner--banner_text) .paragraph--type--banner_video :where(video),:where(.node--banner--banner_text) :where(.paragraph--type--banner_image)>.field--name--field_media_image :where(img){height:calc(100svh - 90px - var(--drupal-displace-offset-top, 0px));-o-object-fit:cover;object-fit:cover}@media screen and (max-width:1023px){:where(.node--banner--banner_text) .paragraph--type--banner_video :where(video),:where(.node--banner--banner_text) :where(.paragraph--type--banner_image)>.field--name--field_media_image :where(img){height:auto;-o-object-fit:auto;object-fit:auto}}.paragraph--type--icon :where(.field--name--field_media_svg svg,.field--name--field_media_svg img){margin-left:auto;margin-right:auto}.paragraph--type--icon :where(.field--name--field_media_svg.field--view-mode--original img){max-width:none;width:-moz-fit-content;width:fit-content}.paragraph--type--icon :where(.field--name--field_media_svg.field--view-mode--scale img){width:100%}.text-smaller{font-size:.875em}@media (min-width:769px){.text-smaller{font-size:.888em}}.text-larger{font-size:1.125em}@media (min-width:769px){.text-larger{font-size:1.166em}}.h1{font-family:Raleway,sans-serif;font-size:2.25rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){.h1{font-size:3rem}}.h2{font-family:Raleway,sans-serif;font-size:2rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){.h2{font-size:2.444rem}}.h3{font-family:Raleway,sans-serif;font-size:1.75rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){.h3{font-size:1.888rem}}.h4{font-family:Raleway,sans-serif;font-size:1.4375rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){.h4{font-size:1.555rem}}.h5{font-family:Raleway,sans-serif;font-size:1.25rem;font-style:normal;font-weight:800;letter-spacing:0;line-height:normal;text-decoration-line:none;text-transform:none}@media (min-width:769px){.h5{font-size:1.166rem;letter-spacing:2px;line-height:1.6}}.h6{font-family:Raleway,sans-serif;font-size:.875rem;font-style:normal;font-weight:800;letter-spacing:4.2px;line-height:1.5;text-decoration-line:none;text-transform:none;text-transform:uppercase}@media (min-width:769px){.h6{font-size:.888rem;letter-spacing:4.8px}}.ck-content :where(p,h1,h2,h3,h4,h5,h6,ol,ul,dl,table,blockquote){margin:1em 0 .5em}.ck-content :where(:first-child){margin-top:0}.ck-content :where(:last-child){margin-bottom:0}.ck-content :where(ol,ul){list-style-position:outside;padding-left:1em}.ck-content :where(ul){list-style-type:disc}.ck-content :where(ol){list-style-type:decimal}.ck-content :where(a:not([class])){text-decoration-color:inherit}.ck-content :where(a:not([class])):hover{--tw-text-opacity:1;color:rgb(var(--rgb-color-flashy)/var(--tw-text-opacity))}.ck-content :where(a:not([class])):focus{--tw-text-opacity:1;color:rgb(var(--rgb-color-flashy)/var(--tw-text-opacity))}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,.h5 a,.h6 a){color:unset;text-decoration-color:transparent}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,.h5 a,.h6 a):hover{color:inherit;text-decoration-color:inherit}.ck-content :where(h1 a,h2 a,h3 a,h4 a,h5 a,h6 a,.h1 a,.h2 a,.h3 a,.h4 a,.h5 a,.h6 a):focus{color:inherit;text-decoration-color:inherit}.btn-filled-flashy{align-items:center;border:1px solid transparent;border-radius:9999px;display:inline-flex;font-size:16px;font-weight:600;gap:8px;justify-content:center;letter-spacing:.96px;line-height:normal;padding:12px 24px;--tw-bg-opacity:1!important;background-color:rgb(var(--rgb-color-flashy)/var(--tw-bg-opacity))!important;--tw-text-opacity:1!important;color:rgb(var(--rgb-color-onflashy)/var(--tw-text-opacity))!important}.btn-filled-flashy:focus,.btn-filled-flashy:hover{--tw-bg-opacity:1!important;background-color:rgb(var(--rgb-color-flashyhocus)/var(--tw-bg-opacity))!important}.btn-filled-foreground{align-items:center;border:1px solid transparent;border-radius:9999px;display:inline-flex;font-size:16px;font-weight:600;gap:8px;justify-content:center;letter-spacing:.96px;line-height:normal;padding:12px 24px;--tw-bg-opacity:1!important;background-color:rgb(var(--rgb-color-foreground)/var(--tw-bg-opacity))!important;--tw-text-opacity:1!important;color:rgb(var(--rgb-color-onforeground)/var(--tw-text-opacity))!important}.btn-filled-foreground:focus,.btn-filled-foreground:hover{background-color:rgb(var(--rgb-color-foreground)/.8)!important}.btn-outline{align-items:center;background-color:transparent!important;border:1px solid transparent;border-color:currentColor!important;border-radius:9999px;color:currentColor!important;display:inline-flex;font-size:16px;font-weight:600;gap:8px;justify-content:center;letter-spacing:.96px;line-height:normal;padding:12px 24px}.btn-outline:focus,.btn-outline:hover{--tw-text-opacity:1!important;color:rgb(var(--rgb-color-flashy)/var(--tw-text-opacity))!important}.link-decorated{font-weight:600!important;text-decoration-color:currentColor!important;text-underline-offset:4px!important;transition-duration:.15s!important;transition-property:all!important;transition-timing-function:cubic-bezier(.4,0,.2,1)!important}.link-decorated:focus,.link-decorated:hover{text-underline-offset:2px!important}.top-drupal{top:var(--drupal-displace-offset-top)}.left-drupal{left:var(--drupal-displace-offset-left)}.bg-red-paint{background-image:url(/themes/custom/frontend/images/decorations/bg-red-paint.svg);background-size:100% 100%}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.\!left-full{left:100%!important}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.bottom-\[95px\]{bottom:95px}.left-0{left:0}.left-1\/2{left:50%}.left-\[10px\]{left:10px}.left-\[calc\(var\(--drupal-displace-offset-left\)\+24px\)\]{left:calc(var(--drupal-displace-offset-left) + 24px)}.right-0{right:0}.right-16{right:4rem}.right-\[154px\]{right:154px}.top-0{top:0}.top-1\/2{top:50%}.top-\[10px\]{top:10px}.top-\[calc\(var\(--drupal-displace-offset-top\)\+54px\)\]{top:calc(var(--drupal-displace-offset-top) + 54px)}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-behind{z-index:-1}.z-modal{z-index:1259}.mx-0{margin-left:0;margin-right:0}.mx-auto{margin-left:auto;margin-right:auto}.my-\[32px\]{margin-bottom:32px;margin-top:32px}.mb-\[16px\]{margin-bottom:16px}.mb-\[32px\]{margin-bottom:32px}.mt-\[24px\]{margin-top:24px}.mt-\[32px\]{margin-top:32px}.inline-block{display:inline-block}.flex{display:flex}.hidden{display:none}.h-\[100px\]{height:100px}.h-\[12px\]{height:12px}.h-\[18px\]{height:18px}.h-\[20px\]{height:20px}.h-\[22px\]{height:22px}.h-\[24px\]{height:24px}.h-\[2px\]{height:2px}.h-\[60px\]{height:60px}.h-\[var\(--nav-height\)\]{height:var(--nav-height)}.h-auto{height:auto}.h-full{height:100%}.w-\[--fixed-top\]{width:var(--fixed-top)}.w-\[12px\]{width:12px}.w-\[130px\]{width:130px}.w-\[18px\]{width:18px}.w-\[20px\]{width:20px}.w-\[22px\]{width:22px}.w-\[24px\]{width:24px}.w-\[36px\]{width:36px}.w-full{width:100%}.min-w-\[340px\]{min-width:340px}.min-w-\[70px\]{min-width:70px}.max-w-\[1400px\]{max-width:1400px}.max-w-\[360px\]{max-width:360px}.max-w-screen-lg{max-width:1400px}.basis-1\/2{flex-basis:50%}.basis-full{flex-basis:100%}.origin-center{transform-origin:center}.-translate-x-1\/2,.-translate-x-\[50\%\]{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2,.-translate-y-\[50\%\]{--tw-translate-y:-50%}.-rotate-90,.-translate-y-1\/2,.-translate-y-\[50\%\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg}.rotate-90{--tw-rotate:90deg}.rotate-90,.scale-\[-1\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[-1\]{--tw-scale-x:-1;--tw-scale-y:-1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-\[10px\]{gap:10px}.gap-\[12px\]{gap:12px}.gap-\[16px\]{gap:16px}.gap-\[32px\]{gap:32px}.gap-\[40px\]{gap:40px}.gap-\[8px\]{gap:8px}.gap-y-\[16px\]{row-gap:16px}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[2px\]{border-radius:2px}.rounded-\[var\(--image-rounded\)\]{border-radius:var(--image-rounded)}.border{border-width:1px}.border-gruen-verylight\/40{border-color:hsla(51,10%,86%,.4)}.border-transparent{border-color:transparent}.border-b-white\/20{border-bottom-color:hsla(0,0%,100%,.2)}.border-b-white\/40{border-bottom-color:hsla(0,0%,100%,.4)}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity))}.bg-\[linear-gradient\(101\.06deg\2c transparent_0\%\2c transparent_50\%\2c \#E0DFD9_50\%\2c \#E0DFD9_100\%\)\]{background-image:linear-gradient(101.06deg,transparent,transparent 50%,#e0dfd9 0,#e0dfd9)}.p-\[10px\]{padding:10px}.p-\[24px\]{padding:24px}.p-\[32px\]{padding:32px}.px-\[20px\]{padding-left:20px;padding-right:20px}.px-\[24px\]{padding-left:24px;padding-right:24px}.px-\[48px\]{padding-left:48px;padding-right:48px}.px-\[4px\]{padding-left:4px;padding-right:4px}.px-\[8px\]{padding-left:8px;padding-right:8px}.py-\[24px\]{padding-bottom:24px;padding-top:24px}.py-\[32px\]{padding-bottom:32px;padding-top:32px}.py-\[8px\]{padding-bottom:8px;padding-top:8px}.py-\[9px\]{padding-bottom:9px;padding-top:9px}.pb-4{padding-bottom:1rem}.pb-\[32px\]{padding-bottom:32px}.pb-\[8px\]{padding-bottom:8px}.pt-\[32px\]{padding-top:32px}.text-left{text-align:left}.text-center{text-align:center}.font-family-headline{font-family:Raleway,sans-serif}.text-\[0\.7777rem\]{font-size:.7777rem}.text-\[0\.8888rem\]{font-size:.8888rem}.text-\[1\.4375rem\]{font-size:1.4375rem}.text-\[38px\]{font-size:38px}.font-weight-800{font-weight:800}.font-weight-thick{font-weight:600}.leading-\[1\.6\]{line-height:1.6}.leading-\[1\]{line-height:1}.leading-\[normal\]{line-height:normal}.text-flashy{--tw-text-opacity:1;color:rgb(var(--rgb-color-flashy)/var(--tw-text-opacity))}.text-foreground\/80{color:rgb(var(--rgb-color-foreground)/.8)}.text-primary{--tw-text-opacity:1;color:rgb(198 2 25/var(--tw-text-opacity))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.opacity-0{opacity:0}.opacity-100{opacity:1}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in{transition-timing-function:cubic-bezier(.4,0,1,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.text-align-left{text-align:left}.text-align-center{text-align:center}.text-align-right{text-align:right}.text-align-justify{text-align:justify}.display-block{display:block}.gap-vertical-\[24px\]{row-gap:24px;--gap-vertical:24px}@font-face{font-display:swap;font-family:Raleway;font-style:normal;font-weight:400;src:url(/themes/custom/frontend/fonts/raleway/raleway-v36-latin-regular.woff2) format("woff2")}@font-face{font-display:swap;font-family:Raleway;font-style:italic;font-weight:400;src:url(/themes/custom/frontend/fonts/raleway/raleway-v36-latin-italic.woff2) format("woff2")}@font-face{font-display:swap;font-family:Raleway;font-style:normal;font-weight:800;src:url(/themes/custom/frontend/fonts/raleway/raleway-v36-latin-800.woff2) format("woff2")}@font-face{font-display:swap;font-family:Raleway;font-style:italic;font-weight:800;src:url(/themes/custom/frontend/fonts/raleway/raleway-v36-latin-800italic.woff2) format("woff2")}@font-face{font-display:swap;font-family:Poppins;font-style:normal;font-weight:400;src:url(/themes/custom/frontend/fonts/poppins/poppins-v23-latin-regular.woff2) format("woff2")}@font-face{font-display:swap;font-family:Poppins;font-style:italic;font-weight:400;src:url(/themes/custom/frontend/fonts/poppins/poppins-v23-latin-italic.woff2) format("woff2")}@font-face{font-display:swap;font-family:Poppins;font-style:normal;font-weight:600;src:url(/themes/custom/frontend/fonts/poppins/poppins-v23-latin-600.woff2) format("woff2")}@font-face{font-display:swap;font-family:Poppins;font-style:italic;font-weight:600;src:url(/themes/custom/frontend/fonts/poppins/poppins-v23-latin-600italic.woff2) format("woff2")}.splide__pagination{--bullet-width:14px;--bullet-height:var(--bullet-width);--bullet-border:2px;gap:1rem}.splide__pagination li{align-items:center;display:flex;height:var(--bullet-height);justify-content:center;width:var(--bullet-width)}.splide__pagination button,.splide__pagination li{--tw-bg-opacity:1;background-color:rgb(var(--rgb-color-foreground)/var(--tw-bg-opacity))}.splide__pagination button{height:calc(var(--bullet-height) - var(--bullet-border));width:calc(var(--bullet-width) - var(--bullet-border))}.splide__pagination button:focus,.splide__pagination button:hover,.splide__pagination button[aria-selected=true]{--tw-bg-opacity:1;background-color:rgb(var(--rgb-color-onforeground)/var(--tw-bg-opacity))}.splide__pagination:not(.textslider-pagination){bottom:5%;left:50%;position:absolute;transform:translateX(-50%);z-index:10}#cc-main{--cc-font-family:Poppins,sans-serif;--cc-bg:#fff;--cc-primary-color:#282828;--cc-secondary-color:#282828;--cc-link-color:#c60219;--cc-btn-border-radius:1rem;--cc-btn-primary-bg:#c60219;--cc-btn-primary-color:#fff;--cc-btn-primary-border-color:#c60219;--cc-btn-primary-hover-bg:#c60219;--cc-btn-primary-hover-color:#fff;--cc-btn-primary-hover-border-color:#c60219;--cc-btn-secondary-bg:transparent;--cc-btn-secondary-color:#282828;--cc-btn-secondary-border-color:#282828;--cc-btn-secondary-hover-bg:transparent;--cc-btn-secondary-hover-color:#c60219;--cc-btn-secondary-hover-border-color:#c60219;--cc-toggle-on-bg:#c60219}#cc-main .cm__title,#cc-main .pm__title{font-family:Raleway,sans-serif}#cc-main .cm__btn,#cc-main .pm__btn,#cc-main .pm__close-btn{--cc-btn-border-radius:9999px}#cc-main .cm--cloud .cm__desc{max-height:none}.cookie-consent-embed{--cookie-consent-embed-bg:#fff;--cookie-consent-embed-color:#282828;--cookie-consent-embed-button-bg:#c60219;--cookie-consent-embed-button-color:#fff}@media (min-width:769px){.sm\:cs-lightimg{--rgb-color-background:transparent;--rgb-color-foreground:40 40 40;--rgb-color-onforeground:255 255 255;--rgb-color-flashy:198 2 25;--rgb-color-onflashy:255 255 255;--rgb-color-flashyhocus:198 2 25}}.group:hover .group-hover\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.node--no-banner .no-banner\:hidden{display:none}.node--no-banner .no-banner\:h-\[70px\]{height:70px}.node--no-banner .no-banner\:display-block{display:block}[data-mainnav-overlay=true] .overlay-open\:-mb-\[6px\]{margin-bottom:-6px}[data-mainnav-overlay=true] .overlay-open\:-mt-\[6px\]{margin-top:-6px}[data-mainnav-overlay=true] .overlay-open\:hidden{display:none}[data-mainnav-overlay=true] .overlay-open\:-rotate-45{--tw-rotate:-45deg}[data-mainnav-overlay=true] .overlay-open\:-rotate-45,[data-mainnav-overlay=true] .overlay-open\:rotate-45{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}[data-mainnav-overlay=true] .overlay-open\:rotate-45{--tw-rotate:45deg}[data-mainnav-overlay=true] .overlay-open\:display-block{display:block}.hocus\:text-flashy:hover{--tw-text-opacity:1;color:rgb(var(--rgb-color-flashy)/var(--tw-text-opacity))}.hocus\:text-foreground:hover{--tw-text-opacity:1;color:rgb(var(--rgb-color-foreground)/var(--tw-text-opacity))}.hocus\:text-primary:hover{--tw-text-opacity:1;color:rgb(198 2 25/var(--tw-text-opacity))}.hocus\:text-flashy:focus{--tw-text-opacity:1;color:rgb(var(--rgb-color-flashy)/var(--tw-text-opacity))}.hocus\:text-foreground:focus{--tw-text-opacity:1;color:rgb(var(--rgb-color-foreground)/var(--tw-text-opacity))}.hocus\:text-primary:focus{--tw-text-opacity:1;color:rgb(198 2 25/var(--tw-text-opacity))}.children\:mx-auto>*{margin-left:auto;margin-right:auto}.children\:h-full>*{height:100%}.children\:basis-full>*{flex-basis:100%}.images\:h-auto img{height:auto}.images\:h-full img{height:100%}.images\:rounded-\[var\(--image-rounded\)\] img{border-radius:var(--image-rounded)}.images\:object-cover img{-o-object-fit:cover;object-fit:cover}.images\:h-auto svg{height:auto}.images\:h-full svg{height:100%}.images\:rounded-\[var\(--image-rounded\)\] svg{border-radius:var(--image-rounded)}.images\:object-cover svg{-o-object-fit:cover;object-fit:cover}@media not all and (min-width:769px){.max-sm\:hidden{display:none}.max-sm\:w-full{width:100%}.max-sm\:max-w-full{max-width:100%}.max-sm\:shrink-0{flex-shrink:0}.max-sm\:grow-0{flex-grow:0}.max-sm\:basis-1\/4{flex-basis:25%}.max-sm\:basis-1\/5{flex-basis:20%}.max-sm\:basis-4\/5{flex-basis:80%}.max-sm\:basis-full{flex-basis:100%}.max-sm\:border-b{border-bottom-width:1px}.max-sm\:transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.max-sm\:duration-500{transition-duration:.5s}.node--no-banner .max-sm\:no-banner\:left-\[calc\(var\(--drupal-displace-offset-left\)\+50vw\)\]{left:calc(var(--drupal-displace-offset-left) + 50vw)}.node--no-banner .max-sm\:no-banner\:-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}}@media (min-width:769px){.sm\:absolute{position:absolute}.sm\:bottom-auto{bottom:auto}.sm\:left-\[calc\(var\(--drupal-displace-offset-left\)\+73px\)\]{left:calc(var(--drupal-displace-offset-left) + 73px)}.sm\:left-full{left:100%}.sm\:top-\[7px\]{top:7px}.sm\:top-\[calc\(var\(--drupal-displace-offset-top\)\+96px\)\]{top:calc(var(--drupal-displace-offset-top) + 96px)}.sm\:top-\[calc\(var\(--drupal-displace-offset-top\2c 0px\)\+96px\)\]{top:calc(var(--drupal-displace-offset-top,0px) + 96px)}.sm\:mb-\[64px\]{margin-bottom:64px}.sm\:ml-\[128px\]{margin-left:128px}.sm\:mt-0{margin-top:0}.sm\:hidden{display:none}.sm\:h-0{height:0}.sm\:h-\[103px\]{height:103px}.sm\:h-\[24px\]{height:24px}.sm\:h-\[var\(--nav-height\)\]{height:var(--nav-height)}.sm\:w-\[24px\]{width:24px}.sm\:min-w-\[360px\]{min-width:360px}.sm\:min-w-\[96px\]{min-width:96px}.sm\:max-w-\[720px\]{max-width:720px}.sm\:max-w-full{max-width:100%}.sm\:shrink{flex-shrink:1}.sm\:grow{flex-grow:1}.sm\:basis-0{flex-basis:0px}.sm\:flex-row{flex-direction:row}.sm\:justify-center{justify-content:center}.sm\:gap-\[10px\]{gap:10px}.sm\:gap-\[16px\]{gap:16px}.sm\:gap-y-\[64px\]{row-gap:64px}.sm\:border-b-transparent{border-bottom-color:transparent}.sm\:border-r-white\/40{border-right-color:hsla(0,0%,100%,.4)}.sm\:p-0{padding:0}.sm\:p-\[20px\]{padding:20px}.sm\:p-\[30px\]{padding:30px}.sm\:p-\[32px\]{padding:32px}.sm\:px-\[24px\]{padding-left:24px;padding-right:24px}.sm\:px-\[36px\]{padding-left:36px;padding-right:36px}.sm\:py-\[20px\]{padding-bottom:20px;padding-top:20px}.sm\:py-\[32px\]{padding-bottom:32px;padding-top:32px}.sm\:pb-\[24px\]{padding-bottom:24px}.sm\:pl-\[32px\]{padding-left:32px}.sm\:pr-\[32px\]{padding-right:32px}.sm\:text-\[2\.222rem\]{font-size:2.222rem}.sm\:text-\[69px\]{font-size:69px}.sm\:\!display-block{display:block!important}.sm\:display-block{display:block}.is-frontpage .sm\:frontpage\:inline-block{display:inline-block}[data-scroll-down=true] .sm\:scrolled-down\:translate-x-full{--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.node--no-banner .no-banner\:sm\:h-\[130px\]{height:130px}}@media (min-width:1024px){.md\:gap-\[64px\]{gap:64px}.md\:p-\[64px\]{padding:64px}.md\:px-\[32px\]{padding-left:32px;padding-right:32px}.md\:px-\[64px\]{padding-left:64px;padding-right:64px}.md\:py-\[64px\]{padding-top:64px}.md\:pb-\[64px\],.md\:py-\[64px\]{padding-bottom:64px}.md\:pt-\[64px\]{padding-top:64px}.md\:gap-vertical-\[64px\]{row-gap:64px;--gap-vertical:64px}.md\:children\:basis-\[calc\(50\%-16px\)\]>*{flex-basis:calc(50% - 16px)}}@media (min-width:1400px){.lg\:gap-\[128px\]{gap:128px}.lg\:py-\[128px\]{padding-bottom:128px;padding-top:128px}.lg\:children\:basis-\[calc\(25\%-\(32px\*3\/4\)\)\]>*{flex-basis:calc(25% - 24px)}}</style></head>
+<body>
+  <a href="#main" class="visually-hidden focusable skip-link">
+    Direkt zum Inhalt
+  </a>
+  <div id="scroll_observer"
+        aria-hidden="true"
+                class="absolute top-0 left-0 h-[100px] w-[--fixed-top] pointer-events-none opacity-0 z-behind"
+        x-data x-init="$store.scrolled=false; "
+        x-intersect:enter="$store.scrolled=false"
+        x-intersect:leave="$store.scrolled=true"
+        x-effect="document.documentElement.setAttribute('data-scrolled', $store.scrolled);"></div>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSQM3Q7J"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="frontend">
+  <div class="cs-white flex items-center justify-between px-[20px] sm:px-[36px] py-[9px] sm:py-[20px]">
+    <div  class="region region--top_navigation_left">
+          <div  id="block-frontend-topnavigationsocials" class="block block--id--frontend_topnavigationsocials block--region--top_navigation_left block--plugin--block_content block_content block_content--id--2 block_content--type--code block_content--view-mode--full">
+              
+          <div class="flex gap-[16px]">
+  <a href="https://www.facebook.com/BergbahnenBrigels/"
+     target="_blank"
+     title="Facebook Seite Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-facebook w-[18px] h-[18px] sm:w-[24px] sm:h-[24px]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+</svg>
+  </a>
+  <a href="https://www.instagram.com/bergbahnen_brigels/"
+     target="_blank"
+     title="Instagram Seite Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-instagram w-[18px] h-[18px] sm:w-[24px] sm:h-[24px]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+</svg>
+  </a>
+</div>
+
+      </div>
+
+  
+</div>
+
+    <div  class="region region--top_navigation_right">
+    <div  class="language-switcher-language-url block block--id--langswitch block--region--top_navigation_right block--plugin--language_block flex gap-[12px] items-center justify-start" id="block-langswitch" role="navigation">
+              
+        <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-regular fa6-globe w-[18px] h-[18px] sm:w-[24px] sm:h-[24px]" fill="currentColor" viewBox="0 0 512 512" width="24" height="24"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M256 464c7.4 0 27-7.2 47.6-48.4c8.8-17.7 16.4-39.2 22-63.6H186.4c5.6 24.4 13.2 45.9 22 63.6C229 456.8 248.6 464 256 464zM178.5 304h155c1.6-15.3 2.5-31.4 2.5-48s-.9-32.7-2.5-48h-155c-1.6 15.3-2.5 31.4-2.5 48s.9 32.7 2.5 48zm7.9-144H325.6c-5.6-24.4-13.2-45.9-22-63.6C283 55.2 263.4 48 256 48s-27 7.2-47.6 48.4c-8.8 17.7-16.4 39.2-22 63.6zm195.3 48c1.5 15.5 2.2 31.6 2.2 48s-.8 32.5-2.2 48h76.7c3.6-15.4 5.6-31.5 5.6-48s-1.9-32.6-5.6-48H381.8zm58.8-48c-21.4-41.1-56.1-74.1-98.4-93.4c14.1 25.6 25.3 57.5 32.6 93.4h65.9zm-303.3 0c7.3-35.9 18.5-67.7 32.6-93.4c-42.3 19.3-77 52.3-98.4 93.4h65.9zM53.6 208c-3.6 15.4-5.6 31.5-5.6 48s1.9 32.6 5.6 48h76.7c-1.5-15.5-2.2-31.6-2.2-48s.8-32.5 2.2-48H53.6zM342.1 445.4c42.3-19.3 77-52.3 98.4-93.4H374.7c-7.3 35.9-18.5 67.7-32.6 93.4zm-172.2 0c-14.1-25.6-25.3-57.5-32.6-93.4H71.4c21.4 41.1 56.1 74.1 98.4 93.4zM256 512A256 256 0 1 1 256 0a256 256 0 1 1 0 512z"/></svg>
+    
+      <ul  class="links flex text-[0.8888rem] leading-[1.6] font-weight-thick">
+              <li data-drupal-language="de" data-drupal-link-system-path="node/29" class="px-[4px] is-active" aria-current="page">
+                                
+          
+          <a href="/offene-anlagen" class="language-link langswitch-link is-active" hreflang="de" data-drupal-link-system-path="node/29" aria-current="page">de</a>
+        </li>
+
+                  <li data-drupal-language="de" data-drupal-link-system-path="node/29" class="px-[4px] is-active" aria-current="page">/</li>
+                      <li  data-drupal-language="en" data-drupal-link-system-path="node/29" class="px-[4px]">
+                                
+          
+          <a href="/en/open-facilities" class="language-link langswitch-link" hreflang="en" data-drupal-link-system-path="node/29">en</a>
+        </li>
+
+                  </ul>
+  
+  </div>
+
+</div>
+
+  </div>
+
+  <div class="flex items-center justify-center absolute top-[calc(var(--drupal-displace-offset-top)+54px)] sm:top-[calc(var(--drupal-displace-offset-top)+96px)] left-[calc(var(--drupal-displace-offset-left)+24px)] sm:left-[calc(var(--drupal-displace-offset-left)+73px)] h-auto sm:h-[var(--nav-height)] text-[0.7777rem] leading-[1] z-20 max-sm:no-banner:left-[calc(var(--drupal-displace-offset-left)+50vw)] max-sm:no-banner:-translate-x-1/2">
+    <div  class="region region--logo">
+          <div  id="block-frontend-logo" class="block block--id--frontend_logo block--region--logo block--plugin--block_content block_content block_content--id--5 block_content--type--code block_content--view-mode--full">
+              
+          <a href="/home"
+   title="Startseite Brigels"
+   class="text-[38px] sm:text-[69px] text-white">
+    <svg class="display-block no-banner:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 69" fill="none">
+    <g clip-path="url(#clip0_2044_2608)">
+      <path d="M13.6562 60.7223L15.4891 60.6911C34.8844 60.6911 50.0237 43.2312 50.0237 24.2747H40.8283C40.8283 38.8142 29.9243 50.6517 15.0542 50.6517L13.6562 60.7223Z" fill="currentColor"/>
+      <path d="M50.973 0.350391C33.4831 -0.3875 27.125 9.79747 27.125 24.2539H37.2006C35.8751 10.7224 43.714 6.20155 50.0204 6.55491L50.973 0.350391Z" fill="currentColor"/>
+      <path d="M0.0390625 0.350391C17.529 -0.3875 23.8871 9.79747 23.8871 24.2539H13.8115C15.1369 10.7224 7.2877 6.20155 0.991741 6.55491L0.0390625 0.350391Z" fill="currentColor"/>
+      <path d="M76.2327 24.4516C74.7623 24.4516 72.5773 24.3892 69.8125 24.3892V2.32522C71.6764 2.23169 74.4413 2.15894 77.1129 2.15894C81.8452 2.15894 84.4858 4.092 84.4858 7.62556C84.4858 9.81845 83.2743 11.7203 81.1618 12.5725V12.6349C83.5124 13.1234 85.1071 15.1188 85.1071 17.5819C85.1071 20.9803 82.6944 24.4516 76.2327 24.4516ZM76.4295 5.55739C75.5182 5.55739 74.7312 5.58857 74.0478 5.61975V11.4086C74.5655 11.4397 75.0937 11.4397 75.7771 11.4397C78.6766 11.4397 79.9813 10.2653 79.9813 8.3011C79.9813 6.67982 79.0079 5.55739 76.4295 5.55739ZM75.9117 14.6303C75.6218 14.6303 74.5138 14.6303 74.0581 14.6615V20.918C74.5759 20.9492 75.6218 21.0115 76.4088 21.0115C79.184 21.0115 80.5819 19.6397 80.5819 17.7066C80.5716 15.6073 78.8112 14.6303 75.9117 14.6303Z" fill="currentColor"/>
+      <path d="M97.5302 11.9072C94.434 11.2524 92.9325 13.2167 92.9325 17.7376V24.3786H88.7905V11.3252C88.0035 11.1901 86.8954 11.0654 85.9531 11.003V8.38402C88.0035 8.12419 90.5198 8.02027 92.7047 8.09302C92.7047 8.94523 92.6115 10.2547 92.4148 11.3979H92.4769C93.2639 9.34016 94.8275 7.5318 97.727 7.80202L97.5302 11.9072Z" fill="currentColor"/>
+      <path d="M101.509 24.3786V11.3252C100.722 11.1901 99.6142 11.0654 98.6719 11.003V8.38405C100.722 8.12423 103.239 8.0203 105.651 8.09305V24.389L101.509 24.3786ZM103.57 5.69231C102.172 5.69231 100.991 4.58027 100.991 3.17724C100.991 1.77421 102.162 0.620605 103.57 0.620605C105.009 0.620605 106.179 1.73264 106.179 3.17724C106.179 4.54909 104.999 5.69231 103.57 5.69231Z" fill="currentColor"/>
+      <path d="M113.908 32.537C112.086 32.537 110.356 32.2772 108.948 31.9135L109.341 28.0162C110.781 28.6085 112.572 28.9619 114.136 28.9619C117.201 28.9619 118.765 27.8811 118.765 24.8983V24.0461C118.765 23.2562 118.765 22.5391 118.93 21.7181L118.868 21.6869C118.019 23.5472 116.228 24.7008 114.074 24.7008C110.191 24.7008 108.078 22.0507 108.078 17.1037C108.078 11.6059 111.205 7.8125 116.921 7.8125C119.2 7.8125 121.095 8.00996 122.855 8.30096V24.8983C122.845 28.7021 121.115 32.537 113.908 32.537ZM118.703 11.3876C118.019 11.2213 117.336 11.159 116.518 11.159C114.136 11.159 112.438 12.6348 112.438 16.6568C112.438 19.7019 113.318 21.24 115.213 21.24C117.398 21.24 118.703 18.725 118.703 15.8669V11.3876Z" fill="currentColor"/>
+      <path d="M139.314 16.9894H129.3C129.269 20.0033 130.636 21.4375 133.763 21.4375C135.296 21.4375 136.922 21.105 138.465 20.4918L138.92 23.6616C137.16 24.3163 135.037 24.7113 133.049 24.7113C127.933 24.7113 125.055 22.1235 125.055 16.397C125.055 11.5228 127.923 7.79175 132.749 7.79175C137.481 7.79175 139.469 10.8368 139.469 14.703C139.479 15.3162 139.448 16.2619 139.314 16.9894ZM132.531 10.868C130.802 10.868 129.601 12.1775 129.373 14.2041H135.337C135.4 12.0736 134.292 10.868 132.531 10.868Z" fill="currentColor"/>
+      <path d="M142.15 24.3787V3.69696C141.363 3.56185 140.255 3.43714 139.312 3.37478V0.755788C141.404 0.495968 143.91 0.392041 146.323 0.46479V24.3891L142.15 24.3787Z" fill="currentColor"/>
+      <path d="M152.79 24.7113C151.516 24.7113 150.211 24.5866 149.165 24.2852L149.455 20.7829C150.439 21.209 151.702 21.4376 152.914 21.4376C154.478 21.4376 155.523 20.7517 155.523 19.6708C155.523 16.792 148.938 18.4964 148.938 12.9571C148.938 10.0782 151.122 7.75024 155.824 7.75024C156.735 7.75024 157.843 7.88535 158.754 8.08282L158.557 11.3566C157.677 11.0967 156.631 10.9305 155.627 10.9305C154.001 10.9305 153.245 11.5852 153.245 12.6037C153.245 15.3578 159.935 13.9756 159.935 19.3175C159.935 22.5496 157.097 24.7113 152.79 24.7113Z" fill="currentColor"/>
+      <path d="M76.2327 60.5145C74.7623 60.5145 72.5773 60.4522 69.8125 60.4522V38.3882C71.6764 38.2947 74.4413 38.2219 77.1129 38.2219C81.8452 38.2219 84.4858 40.155 84.4858 43.6886C84.4858 45.8814 83.2743 47.7833 81.1618 48.6355V48.6979C83.5124 49.1864 85.1071 51.1818 85.1071 53.6449C85.1071 57.0433 82.6944 60.5145 76.2327 60.5145ZM76.4295 41.6204C75.5182 41.6204 74.7312 41.6516 74.0478 41.6827V47.4715C74.5655 47.5027 75.0937 47.5027 75.7771 47.5027C78.6766 47.5027 79.9813 46.3283 79.9813 44.3641C79.9813 42.7428 79.0079 41.6204 76.4295 41.6204ZM75.9117 50.6933C75.6218 50.6933 74.5138 50.6933 74.0581 50.7245V56.9706C74.5759 57.0018 75.6218 57.0641 76.4088 57.0641C79.184 57.0641 80.5819 55.6923 80.5819 53.7592C80.5716 51.6702 78.8112 50.6933 75.9117 50.6933Z" fill="currentColor"/>
+      <path d="M100.822 53.0527H90.8081C90.7771 56.0667 92.1439 57.5009 95.2712 57.5009C96.8038 57.5009 98.4296 57.1787 99.9725 56.5551L100.428 59.7353C98.6677 60.3901 96.5449 60.785 94.5567 60.785C89.4412 60.785 86.5625 58.1972 86.5625 52.4707C86.5625 47.5965 89.4309 43.8655 94.2564 43.8655C98.9887 43.8655 100.977 46.9106 100.977 50.7767C100.987 51.3795 100.956 52.3252 100.822 53.0527ZM94.039 46.9314C92.3096 46.9314 91.1084 48.2409 90.8806 50.2675H96.8452C96.9073 48.1369 95.7993 46.9314 94.039 46.9314Z" fill="currentColor"/>
+      <path d="M113.327 47.9704C110.231 47.3157 108.729 49.2799 108.729 53.8008V60.4418H104.587V47.3884C103.8 47.2533 102.692 47.1286 101.75 47.0662V44.4472C103.8 44.1874 106.317 44.0835 108.502 44.1562C108.502 45.0085 108.408 46.318 108.212 47.4612H108.274C109.061 45.4034 110.624 43.595 113.524 43.8652L113.327 47.9704Z" fill="currentColor"/>
+      <path d="M119.971 68.6004C118.148 68.6004 116.419 68.3406 115.01 67.9768L115.404 64.0795C116.843 64.6719 118.635 65.0253 120.198 65.0253C123.264 65.0253 124.827 63.9444 124.827 60.9617V60.1095C124.827 59.3196 124.827 58.6025 124.993 57.7815L124.931 57.7503C124.082 59.621 122.29 60.7642 120.136 60.7642C116.253 60.7642 114.141 58.114 114.141 53.1671C114.141 47.6693 117.268 43.8655 122.984 43.8655C125.262 43.8655 127.157 44.0629 128.917 44.3539V60.9513C128.907 64.7655 127.178 68.6004 119.971 68.6004ZM124.765 47.451C124.082 47.2847 123.398 47.2224 122.58 47.2224C120.198 47.2224 118.5 48.6981 118.5 52.7202C118.5 55.7653 119.38 57.3034 121.275 57.3034C123.46 57.3034 124.765 54.7883 124.765 51.9303V47.451Z" fill="currentColor"/>
+      <path d="M138.663 60.7744C136.313 60.7744 134.49 60.5146 132.626 59.9845V39.7601C131.839 39.625 130.731 39.5003 129.789 39.4275V36.8085C131.881 36.5487 134.387 36.4448 136.8 36.5175V43.5535C136.8 44.5408 136.706 45.8815 136.541 46.7233H136.572C137.39 44.9565 139.212 43.8445 141.459 43.8445C145.343 43.8445 147.424 46.6609 147.424 51.4728C147.434 56.9706 144.245 60.7744 138.663 60.7744ZM140.269 47.3157C138.115 47.3157 136.81 49.8307 136.81 52.5537V57.1369C137.4 57.3344 138.084 57.4279 138.964 57.4279C141.345 57.4279 143.044 55.9209 143.044 51.8989C143.033 48.8538 142.153 47.3157 140.269 47.3157Z" fill="currentColor"/>
+      <path d="M158.526 60.4732C158.526 59.5275 158.557 58.5401 158.692 57.6879L158.66 57.6568C157.873 59.4859 155.885 60.7642 153.473 60.7642C150.542 60.7642 148.844 58.9663 148.844 56.3473C148.844 52.4499 152.696 50.4233 158.205 50.4233V49.6335C158.205 47.9291 157.387 47.0769 155.036 47.0769C153.566 47.0769 151.609 47.5341 150.304 48.2201L149.817 44.78C151.484 44.2188 153.638 43.7927 155.626 43.7927C160.908 43.7927 162.378 45.8921 162.378 49.4568V57.2099C163.165 57.345 164.273 57.4697 165.215 57.5424V60.1822C163.165 60.442 160.649 60.546 158.526 60.4732ZM158.205 53.1463C153.97 53.1463 152.82 54.2895 152.82 55.7029C152.82 56.7838 153.535 57.5632 154.746 57.5632C156.797 57.5632 158.205 55.599 158.205 53.6347V53.1463Z" fill="currentColor"/>
+      <path d="M176.896 60.4419V50.0387C176.896 48.3655 176.44 47.3574 174.876 47.3574C172.753 47.3574 171.128 49.7477 171.128 52.6265V60.4523H166.955V39.7706C166.168 39.6355 165.06 39.5108 164.117 39.438V36.819C166.209 36.5592 168.715 36.4553 171.128 36.528V43.5536C171.128 44.5409 171.066 45.8816 170.838 46.8585H170.9C171.842 45.0605 173.675 43.8446 176.212 43.8446C179.867 43.8446 181.038 46.1726 181.038 49.0202V60.4419H176.896Z" fill="currentColor"/>
+      <path d="M195.583 60.4419V50.0387C195.583 48.3655 195.128 47.3574 193.595 47.3574C191.472 47.3574 189.815 49.7477 189.815 52.5953V60.4523H185.673V47.3885C184.886 47.2534 183.778 47.1287 182.836 47.0664V44.4474C184.886 44.1876 187.403 44.0836 189.588 44.1564C189.588 44.9462 189.525 46.2142 189.36 47.0975H189.391C190.375 45.1957 192.259 43.855 194.9 43.855C198.555 43.855 199.725 46.183 199.725 49.0306V60.4523H195.583V60.4419Z" fill="currentColor"/>
+      <path d="M216.392 53.0527H206.378C206.347 56.0667 207.714 57.5009 210.842 57.5009C212.374 57.5009 214 57.1787 215.543 56.5551L215.998 59.7353C214.238 60.3901 212.115 60.785 210.127 60.785C205.012 60.785 202.133 58.1972 202.133 52.4707C202.133 47.5965 205.001 43.8655 209.827 43.8655C214.559 43.8655 216.547 46.9106 216.547 50.7767C216.558 51.3795 216.527 52.3252 216.392 53.0527ZM209.609 46.9314C207.88 46.9314 206.679 48.2409 206.441 50.2675H212.405C212.478 48.1369 211.37 46.9314 209.609 46.9314Z" fill="currentColor"/>
+      <path d="M230.06 60.4419V50.0387C230.06 48.3655 229.604 47.3574 228.072 47.3574C225.949 47.3574 224.292 49.7477 224.292 52.5953V60.4523H220.15V47.3885C219.363 47.2534 218.255 47.1287 217.312 47.0664V44.4474C219.363 44.1876 221.879 44.0836 224.064 44.1564C224.064 44.9462 224.002 46.2142 223.836 47.0975H223.867C224.851 45.1957 226.736 43.855 229.376 43.855C233.032 43.855 234.202 46.183 234.202 49.0306V60.4523H230.06V60.4419Z" fill="currentColor"/>
+    </g>
+    <defs>
+      <clipPath id="clip0_2044_2608">
+        <rect width="235" height="69" fill="currentColor"/>
+      </clipPath>
+    </defs>
+  </svg>
+    <svg class="hidden no-banner:display-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 69" fill="none">
+    <g clip-path="url(#clip0_2112_8313)">
+      <path d="M13.6562 60.7223L15.4891 60.6911C34.8844 60.6911 50.0237 43.2312 50.0237 24.2747H40.8283C40.8283 38.8142 29.9243 50.6517 15.0542 50.6517L13.6562 60.7223Z" fill="#C60219"/>
+      <path d="M50.973 0.350391C33.4831 -0.3875 27.125 9.79747 27.125 24.2539H37.2006C35.8751 10.7224 43.714 6.20155 50.0204 6.55491L50.973 0.350391Z" fill="#3C3C3C"/>
+      <path d="M0.0390625 0.350391C17.529 -0.3875 23.8871 9.79747 23.8871 24.2539H13.8115C15.1369 10.7224 7.2877 6.20155 0.991741 6.55491L0.0390625 0.350391Z" fill="#3C3C3C"/>
+      <path d="M76.2327 24.4516C74.7623 24.4516 72.5773 24.3892 69.8125 24.3892V2.32522C71.6764 2.23169 74.4413 2.15894 77.1129 2.15894C81.8452 2.15894 84.4858 4.092 84.4858 7.62556C84.4858 9.81845 83.2743 11.7203 81.1618 12.5725V12.6349C83.5124 13.1234 85.1071 15.1188 85.1071 17.5819C85.1071 20.9803 82.6944 24.4516 76.2327 24.4516ZM76.4295 5.55739C75.5182 5.55739 74.7312 5.58857 74.0478 5.61975V11.4086C74.5655 11.4397 75.0937 11.4397 75.7771 11.4397C78.6766 11.4397 79.9813 10.2653 79.9813 8.3011C79.9813 6.67982 79.0079 5.55739 76.4295 5.55739ZM75.9117 14.6303C75.6218 14.6303 74.5138 14.6303 74.0581 14.6615V20.918C74.5759 20.9492 75.6218 21.0115 76.4088 21.0115C79.184 21.0115 80.5819 19.6397 80.5819 17.7066C80.5716 15.6073 78.8112 14.6303 75.9117 14.6303Z" fill="#3C3C3C"/>
+      <path d="M97.5302 11.9072C94.434 11.2524 92.9325 13.2167 92.9325 17.7376V24.3786H88.7905V11.3252C88.0035 11.1901 86.8954 11.0654 85.9531 11.003V8.38402C88.0035 8.12419 90.5198 8.02027 92.7047 8.09302C92.7047 8.94523 92.6115 10.2547 92.4148 11.3979H92.4769C93.2639 9.34016 94.8275 7.5318 97.727 7.80202L97.5302 11.9072Z" fill="#3C3C3C"/>
+      <path d="M101.509 24.3786V11.3252C100.722 11.1901 99.6142 11.0654 98.6719 11.003V8.38405C100.722 8.12423 103.239 8.0203 105.651 8.09305V24.389L101.509 24.3786ZM103.57 5.69231C102.172 5.69231 100.991 4.58027 100.991 3.17724C100.991 1.77421 102.162 0.620605 103.57 0.620605C105.009 0.620605 106.179 1.73264 106.179 3.17724C106.179 4.54909 104.999 5.69231 103.57 5.69231Z" fill="#3C3C3C"/>
+      <path d="M113.908 32.537C112.086 32.537 110.356 32.2772 108.948 31.9135L109.341 28.0162C110.781 28.6085 112.572 28.9619 114.136 28.9619C117.201 28.9619 118.765 27.8811 118.765 24.8983V24.0461C118.765 23.2562 118.765 22.5391 118.93 21.7181L118.868 21.6869C118.019 23.5472 116.228 24.7008 114.074 24.7008C110.191 24.7008 108.078 22.0507 108.078 17.1037C108.078 11.6059 111.205 7.8125 116.921 7.8125C119.2 7.8125 121.095 8.00996 122.855 8.30096V24.8983C122.845 28.7021 121.115 32.537 113.908 32.537ZM118.703 11.3876C118.019 11.2213 117.336 11.159 116.518 11.159C114.136 11.159 112.438 12.6348 112.438 16.6568C112.438 19.7019 113.318 21.24 115.213 21.24C117.398 21.24 118.703 18.725 118.703 15.8669V11.3876Z" fill="#3C3C3C"/>
+      <path d="M139.314 16.9894H129.3C129.269 20.0033 130.636 21.4375 133.763 21.4375C135.296 21.4375 136.922 21.105 138.465 20.4918L138.92 23.6616C137.16 24.3163 135.037 24.7113 133.049 24.7113C127.933 24.7113 125.055 22.1235 125.055 16.397C125.055 11.5228 127.923 7.79175 132.749 7.79175C137.481 7.79175 139.469 10.8368 139.469 14.703C139.479 15.3162 139.448 16.2619 139.314 16.9894ZM132.531 10.868C130.802 10.868 129.601 12.1775 129.373 14.2041H135.337C135.4 12.0736 134.292 10.868 132.531 10.868Z" fill="#3C3C3C"/>
+      <path d="M142.15 24.3787V3.69696C141.363 3.56185 140.255 3.43714 139.312 3.37478V0.755788C141.404 0.495968 143.91 0.392041 146.323 0.46479V24.3891L142.15 24.3787Z" fill="#3C3C3C"/>
+      <path d="M152.79 24.7113C151.516 24.7113 150.211 24.5866 149.165 24.2852L149.455 20.7829C150.439 21.209 151.702 21.4376 152.914 21.4376C154.478 21.4376 155.523 20.7517 155.523 19.6708C155.523 16.792 148.938 18.4964 148.938 12.9571C148.938 10.0782 151.122 7.75024 155.824 7.75024C156.735 7.75024 157.843 7.88535 158.754 8.08282L158.557 11.3566C157.677 11.0967 156.631 10.9305 155.627 10.9305C154.001 10.9305 153.245 11.5852 153.245 12.6037C153.245 15.3578 159.935 13.9756 159.935 19.3175C159.935 22.5496 157.097 24.7113 152.79 24.7113Z" fill="#3C3C3C"/>
+      <path d="M76.2327 60.5145C74.7623 60.5145 72.5773 60.4522 69.8125 60.4522V38.3882C71.6764 38.2947 74.4413 38.2219 77.1129 38.2219C81.8452 38.2219 84.4858 40.155 84.4858 43.6886C84.4858 45.8814 83.2743 47.7833 81.1618 48.6355V48.6979C83.5124 49.1864 85.1071 51.1818 85.1071 53.6449C85.1071 57.0433 82.6944 60.5145 76.2327 60.5145ZM76.4295 41.6204C75.5182 41.6204 74.7312 41.6516 74.0478 41.6827V47.4715C74.5655 47.5027 75.0937 47.5027 75.7771 47.5027C78.6766 47.5027 79.9813 46.3283 79.9813 44.3641C79.9813 42.7428 79.0079 41.6204 76.4295 41.6204ZM75.9117 50.6933C75.6218 50.6933 74.5138 50.6933 74.0581 50.7245V56.9706C74.5759 57.0018 75.6218 57.0641 76.4088 57.0641C79.184 57.0641 80.5819 55.6923 80.5819 53.7592C80.5716 51.6702 78.8112 50.6933 75.9117 50.6933Z" fill="#3C3C3C"/>
+      <path d="M100.822 53.0527H90.8081C90.7771 56.0667 92.1439 57.5009 95.2712 57.5009C96.8038 57.5009 98.4296 57.1787 99.9725 56.5551L100.428 59.7353C98.6677 60.3901 96.5449 60.785 94.5567 60.785C89.4412 60.785 86.5625 58.1972 86.5625 52.4707C86.5625 47.5965 89.4309 43.8655 94.2564 43.8655C98.9887 43.8655 100.977 46.9106 100.977 50.7767C100.987 51.3795 100.956 52.3252 100.822 53.0527ZM94.039 46.9314C92.3096 46.9314 91.1084 48.2409 90.8806 50.2675H96.8452C96.9073 48.1369 95.7993 46.9314 94.039 46.9314Z" fill="#3C3C3C"/>
+      <path d="M113.327 47.9704C110.231 47.3157 108.729 49.2799 108.729 53.8008V60.4418H104.587V47.3884C103.8 47.2533 102.692 47.1286 101.75 47.0662V44.4472C103.8 44.1874 106.317 44.0835 108.502 44.1562C108.502 45.0085 108.408 46.318 108.212 47.4612H108.274C109.061 45.4034 110.624 43.595 113.524 43.8652L113.327 47.9704Z" fill="#3C3C3C"/>
+      <path d="M119.971 68.6004C118.148 68.6004 116.419 68.3406 115.01 67.9768L115.404 64.0795C116.843 64.6719 118.635 65.0253 120.198 65.0253C123.264 65.0253 124.827 63.9444 124.827 60.9617V60.1095C124.827 59.3196 124.827 58.6025 124.993 57.7815L124.931 57.7503C124.082 59.621 122.29 60.7642 120.136 60.7642C116.253 60.7642 114.141 58.114 114.141 53.1671C114.141 47.6693 117.268 43.8655 122.984 43.8655C125.262 43.8655 127.157 44.0629 128.917 44.3539V60.9513C128.907 64.7655 127.178 68.6004 119.971 68.6004ZM124.765 47.451C124.082 47.2847 123.398 47.2224 122.58 47.2224C120.198 47.2224 118.5 48.6981 118.5 52.7202C118.5 55.7653 119.38 57.3034 121.275 57.3034C123.46 57.3034 124.765 54.7883 124.765 51.9303V47.451Z" fill="#3C3C3C"/>
+      <path d="M138.663 60.7744C136.313 60.7744 134.49 60.5146 132.626 59.9845V39.7601C131.839 39.625 130.731 39.5003 129.789 39.4275V36.8085C131.881 36.5487 134.387 36.4448 136.8 36.5175V43.5535C136.8 44.5408 136.706 45.8815 136.541 46.7233H136.572C137.39 44.9565 139.212 43.8445 141.459 43.8445C145.343 43.8445 147.424 46.6609 147.424 51.4728C147.434 56.9706 144.245 60.7744 138.663 60.7744ZM140.269 47.3157C138.115 47.3157 136.81 49.8307 136.81 52.5537V57.1369C137.4 57.3344 138.084 57.4279 138.964 57.4279C141.345 57.4279 143.044 55.9209 143.044 51.8989C143.033 48.8538 142.153 47.3157 140.269 47.3157Z" fill="#3C3C3C"/>
+      <path d="M158.526 60.4732C158.526 59.5275 158.557 58.5401 158.692 57.6879L158.66 57.6568C157.873 59.4859 155.885 60.7642 153.473 60.7642C150.542 60.7642 148.844 58.9663 148.844 56.3473C148.844 52.4499 152.696 50.4233 158.205 50.4233V49.6335C158.205 47.9291 157.387 47.0769 155.036 47.0769C153.566 47.0769 151.609 47.5341 150.304 48.2201L149.817 44.78C151.484 44.2188 153.638 43.7927 155.626 43.7927C160.908 43.7927 162.378 45.8921 162.378 49.4568V57.2099C163.165 57.345 164.273 57.4697 165.215 57.5424V60.1822C163.165 60.442 160.649 60.546 158.526 60.4732ZM158.205 53.1463C153.97 53.1463 152.82 54.2895 152.82 55.7029C152.82 56.7838 153.535 57.5632 154.746 57.5632C156.797 57.5632 158.205 55.599 158.205 53.6347V53.1463Z" fill="#3C3C3C"/>
+      <path d="M176.896 60.4419V50.0387C176.896 48.3655 176.44 47.3574 174.876 47.3574C172.753 47.3574 171.128 49.7477 171.128 52.6265V60.4523H166.955V39.7706C166.168 39.6355 165.06 39.5108 164.117 39.438V36.819C166.209 36.5592 168.715 36.4553 171.128 36.528V43.5536C171.128 44.5409 171.066 45.8816 170.838 46.8585H170.9C171.842 45.0605 173.675 43.8446 176.212 43.8446C179.867 43.8446 181.038 46.1726 181.038 49.0202V60.4419H176.896Z" fill="#3C3C3C"/>
+      <path d="M195.583 60.4419V50.0387C195.583 48.3655 195.128 47.3574 193.595 47.3574C191.472 47.3574 189.815 49.7477 189.815 52.5953V60.4523H185.673V47.3885C184.886 47.2534 183.778 47.1287 182.836 47.0664V44.4474C184.886 44.1876 187.403 44.0836 189.588 44.1564C189.588 44.9462 189.525 46.2142 189.36 47.0975H189.391C190.375 45.1957 192.259 43.855 194.9 43.855C198.555 43.855 199.725 46.183 199.725 49.0306V60.4523H195.583V60.4419Z" fill="#3C3C3C"/>
+      <path d="M216.392 53.0527H206.378C206.347 56.0667 207.714 57.5009 210.842 57.5009C212.374 57.5009 214 57.1787 215.543 56.5551L215.998 59.7353C214.238 60.3901 212.115 60.785 210.127 60.785C205.012 60.785 202.133 58.1972 202.133 52.4707C202.133 47.5965 205.001 43.8655 209.827 43.8655C214.559 43.8655 216.547 46.9106 216.547 50.7767C216.558 51.3795 216.527 52.3252 216.392 53.0527ZM209.609 46.9314C207.88 46.9314 206.679 48.2409 206.441 50.2675H212.405C212.478 48.1369 211.37 46.9314 209.609 46.9314Z" fill="#3C3C3C"/>
+      <path d="M230.06 60.4419V50.0387C230.06 48.3655 229.604 47.3574 228.072 47.3574C225.949 47.3574 224.292 49.7477 224.292 52.5953V60.4523H220.15V47.3885C219.363 47.2534 218.255 47.1287 217.312 47.0664V44.4474C219.363 44.1876 221.879 44.0836 224.064 44.1564C224.064 44.9462 224.002 46.2142 223.836 47.0975H223.867C224.851 45.1957 226.736 43.855 229.376 43.855C233.032 43.855 234.202 46.183 234.202 49.0306V60.4523H230.06V60.4419Z" fill="#3C3C3C"/>
+    </g>
+    <defs>
+      <clipPath id="clip0_2112_8313">
+        <rect width="235" height="69" fill="white"/>
+      </clipPath>
+    </defs>
+  </svg>
+</a>
+
+      </div>
+
+  
+</div>
+
+  </div>
+
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.store('mainnav', {
+        subtree: 0,
+        overlay: false,
+        height: window.innerHeight,
+        init: () => {
+          Alpine.effect(() => {
+            document.documentElement.setAttribute('data-mainnav-overlay', Alpine.store('mainnav').overlay);
+          })
+        }
+      });
+    });
+  </script>
+
+  <div class="flex items-stretch justify-end fixed bottom-0 sm:bottom-auto sm:top-[calc(var(--drupal-displace-offset-top,0px)+96px)] right-0 max-sm:w-full text-[0.7777rem] leading-[1] font-weight-thick z-40">
+    <div  class="region region--navigation max-sm:basis-4/5">
+          <div  id="block-frontend-navigationbuttons" class="block block--id--frontend_navigationbuttons block--region--navigation block--plugin--block_content block_content block_content--id--6 block_content--type--code block_content--view-mode--full">
+              
+          <div class="max-sm:basis-4/5  flex items-stretch justify-end transition-transform sm:scrolled-down:translate-x-full">
+  <div class="max-sm:hidden w-[20px] h-[60px] sm:h-[103px] bg-[linear-gradient(101.06deg,transparent_0%,transparent_50%,#E0DFD9_50%,#E0DFD9_100%)]"></div>
+  <a href="/betriebszeiten"
+     class="max-sm:basis-1/4 cs-neutral-200 flex flex-col items-center justify-center gap-[8px] sm:gap-[10px] p-[10px] sm:p-[20px] min-w-[70px] sm:min-w-[96px]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-regular fa6-clock w-[20px] sm:w-[24px] h-[20px] sm:h-[24px]" fill="currentColor" viewBox="0 0 512 512" width="24" height="24"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>
+    <span>Betrieb</span>
+  </a>
+  <a href="/panoramakarte"
+     class="max-sm:basis-1/4 cs-neutral-200 flex flex-col items-center justify-center gap-[8px] sm:gap-[10px] p-[10px] sm:p-[20px] min-w-[70px] sm:min-w-[96px]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-regular fa6-map w-[20px] sm:w-[24px] h-[20px] sm:h-[24px]" fill="currentColor" viewBox="0 0 576 512" width="24" height="24"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M565.6 36.2C572.1 40.7 576 48.1 576 56V392c0 10-6.2 18.9-15.5 22.4l-168 64c-5.2 2-10.9 2.1-16.1 .3L192.5 417.5l-160 61c-7.4 2.8-15.7 1.8-22.2-2.7S0 463.9 0 456V120c0-10 6.1-18.9 15.5-22.4l168-64c5.2-2 10.9-2.1 16.1-.3L383.5 94.5l160-61c7.4-2.8 15.7-1.8 22.2 2.7zM48 136.5V421.2l120-45.7V90.8L48 136.5zM360 422.7V137.3l-144-48V374.7l144 48zm48-1.5l120-45.7V90.8L408 136.5V421.2z"/></svg>
+    <span>Maps</span>
+  </a>
+  <a href="/webcams"
+     class="max-sm:basis-1/4 cs-neutral-200 flex flex-col items-center justify-center gap-[8px] sm:gap-[10px] p-[10px] sm:p-[20px] min-w-[70px] sm:min-w-[96px]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-regular fa6-video w-[20px] sm:w-[24px] h-[20px] sm:h-[24px]" fill="currentColor" viewBox="0 0 576 512" width="24" height="24"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M64 112c-8.8 0-16 7.2-16 16V384c0 8.8 7.2 16 16 16H320c8.8 0 16-7.2 16-16V128c0-8.8-7.2-16-16-16H64zM0 128C0 92.7 28.7 64 64 64H320c35.3 0 64 28.7 64 64v33V351v33c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128zM528 363.4V148.6L416 199V146.4L520.3 99.5c5.1-2.3 10.6-3.5 16.2-3.5c21.8 0 39.5 17.7 39.5 39.5v241c0 21.8-17.7 39.5-39.5 39.5c-5.6 0-11.1-1.2-16.2-3.5L416 365.6V313l112 50.4z"/></svg>
+    <span>Webcams</span>
+  </a>
+  <a href="/tickets"
+     class="max-sm:basis-1/4 cs-flashy flex flex-col items-center justify-center gap-[8px] sm:gap-[10px] p-[10px] sm:p-[20px] min-w-[70px] sm:min-w-[96px]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-regular fa6-cart-shopping w-[20px] sm:w-[24px] h-[20px] sm:h-[24px]" fill="currentColor" viewBox="0 0 576 512" width="24" height="24"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z"/></svg>
+    <span>Tickets</span>
+  </a>
+</div>
+
+      </div>
+
+  
+</div>
+
+
+    <button type="button"
+      target="_blank"
+      class="max-sm:basis-1/5 cs-neutral-900 flex flex-col items-center justify-center gap-[10px] p-[10px] sm:p-[30px] z-10"
+      aria-label="Toggle navigation"
+      x-data
+      @click="$store.mainnav.overlay = !$store.mainnav.overlay; $store.mainnav.subtree = 0;">
+      <span class="w-[36px] h-[2px] bg-white rounded-[2px] transition-all origin-center overlay-open:rotate-45 overlay-open:-mb-[6px]"></span>
+      <span class="w-[36px] h-[2px] bg-white rounded-[2px] transition-all overlay-open:hidden"></span>
+      <span class="w-[36px] h-[2px] bg-white rounded-[2px] transition-all origin-center overlay-open:-rotate-45 overlay-open:-mt-[6px]"></span>
+    </button>
+  </div>
+
+  <div class="cs-neutral-200 hidden overlay-open:display-block fixed top-drupal left-drupal right-0 bottom-0 p-[24px] md:p-[64px] z-30">
+    <div  class="region region--navigation_overlay h-full">
+  <div  id="block-mainnav" class="block block--id--mainnav block--region--navigation_overlay block--plugin--system_menu_block nav nav--main flex flex-col justify-start sm:justify-center items-start h-full max-w-[1400px] mx-auto" x-data="{
+  closeOverlayIfHashlink: (element) =&gt; {
+    try {
+      let u = new URL(element.href);
+      if (document.location.pathname == u.pathname &amp;&amp; u.hash) {
+        $store.mainnav.overlay = false;
+      }
+    }
+    catch (e) {}
+  }
+}">
+  
+
+            
+              
+    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="0" class="flex flex-col items-stretch justify-start gap-[32px] relative max-sm:w-full">
+      
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <button data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 1 ? 1 : 0);" type="button">Aktuelles</button>
+
+                      
+            
+            <a  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 1 ? 1 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 01">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 1">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                                  
+    
+                    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="1" x-show="$store.mainnav.subtree == 1" x-transition:enter-start="!left-full" x-transition:leave-end="!left-full" class="cs-neutral-900 sm:cs-lightimg fixed sm:absolute top-drupal sm:top-[7px] left-0 sm:left-full max-sm:transition-all max-sm:duration-500 max-sm:w-full bottom-0 sm:bottom-auto sm:ml-[128px] basis-full p-[24px] sm:p-0 flex flex-col items-start justify-start gap-[16px] z-50">
+              <li class="display-block sm:hidden">
+          <button type="button"
+                  class="flex items-center justify-start gap-[16px] font-weight-thick mb-[16px]"
+                  x-on:click="$store.mainnav.subtree=0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] scale-[-1]">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            zurück
+          </button>
+        </li>
+      
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/events-dem-berg" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/14">Veranstaltungen</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/news-rueckblicke" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/75">News &amp; Rückblicke</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/betriebszeiten" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/54">Betriebszeiten</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/panoramakarte" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/53">Panoramakarten</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/offene-anlagen" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap is-active" data-drupal-link-system-path="node/29" aria-current="page">Offene Anlagen</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/webcams" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/52">Webcams</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/ortsbus-parking" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/55">Ortsbus / Parken</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://virtual.surselva.info/F1Rb5CWu3Z/10599969p&amp;229.24h&amp;92.85t" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Virtuelle Tour</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/bilder-videos" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/92">Bilder / Videos</a>
+
+          
+                  </li>
+          </ul>
+  
+                  </li>
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <button data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 2 ? 2 : 0);" type="button">Tickets &amp; Shop</button>
+
+                      
+            
+            <a  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 2 ? 2 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 02">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 2">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                                  
+    
+                    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="1" x-show="$store.mainnav.subtree == 2" x-transition:enter-start="!left-full" x-transition:leave-end="!left-full" class="cs-neutral-900 sm:cs-lightimg fixed sm:absolute top-drupal sm:top-[7px] left-0 sm:left-full max-sm:transition-all max-sm:duration-500 max-sm:w-full bottom-0 sm:bottom-auto sm:ml-[128px] basis-full p-[24px] sm:p-0 flex flex-col items-start justify-start gap-[16px] z-50">
+              <li class="display-block sm:hidden">
+          <button type="button"
+                  class="flex items-center justify-start gap-[16px] font-weight-thick mb-[16px]"
+                  x-on:click="$store.mainnav.subtree=0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] scale-[-1]">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            zurück
+          </button>
+        </li>
+      
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://shop.surselva.info/de/tickets/brigels" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Bergbahntickets</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://brigels-jahresabo.ticketcorner.ch/de/brigels-waltensburg-andiast/skigebiet-14/skiticket" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Jahres-Abo</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/tarife" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/76">Tarife</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://shop.e-guma.ch/brigels-bergbahnen/de/tickets/surselva-pass-26-27-1371042" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Surselva Pass</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://www.graubuenden.ch/de/graubuendencard" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Graubünden Card</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://shop.e-guma.ch/brigels-bergbahnen/de/gutscheine" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Geschenk-Gutscheine</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="https://shop.e-guma.ch/brigels-bergbahnen/de/produkte" target="_blank" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);">Fan Shop</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/tickets" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/19">Alle Tickets</a>
+
+          
+                  </li>
+          </ul>
+  
+                  </li>
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <button data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 3 ? 3 : 0);" type="button">Sommer</button>
+
+                      
+            
+            <a  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 3 ? 3 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 03">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 3">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                                  
+    
+                    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="1" x-show="$store.mainnav.subtree == 3" x-transition:enter-start="!left-full" x-transition:leave-end="!left-full" class="cs-neutral-900 sm:cs-lightimg fixed sm:absolute top-drupal sm:top-[7px] left-0 sm:left-full max-sm:transition-all max-sm:duration-500 max-sm:w-full bottom-0 sm:bottom-auto sm:ml-[128px] basis-full p-[24px] sm:p-0 flex flex-col items-start justify-start gap-[16px] z-50">
+              <li class="display-block sm:hidden">
+          <button type="button"
+                  class="flex items-center justify-start gap-[16px] font-weight-thick mb-[16px]"
+                  x-on:click="$store.mainnav.subtree=0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] scale-[-1]">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            zurück
+          </button>
+        </li>
+      
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/sommer-brigels" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/57">Sommer in Brigels</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/wanderparadies" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/58">Wandern</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/biken-brigels" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/60">Biken</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/familien" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/80">Familien</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/badespass-wassersport" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/79">Badespaß &amp; Wassersport</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/barrierefreie-sommeraktivitaeten" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/68">Barrierefreie Aktivitäten</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/sommer-brigels" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/57">Alle Aktivitäten</a>
+
+          
+                  </li>
+          </ul>
+  
+                  </li>
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <button data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 4 ? 4 : 0);" type="button">Winter</button>
+
+                      
+            
+            <a  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 4 ? 4 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 04">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 4">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                                  
+    
+                    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="1" x-show="$store.mainnav.subtree == 4" x-transition:enter-start="!left-full" x-transition:leave-end="!left-full" class="cs-neutral-900 sm:cs-lightimg fixed sm:absolute top-drupal sm:top-[7px] left-0 sm:left-full max-sm:transition-all max-sm:duration-500 max-sm:w-full bottom-0 sm:bottom-auto sm:ml-[128px] basis-full p-[24px] sm:p-0 flex flex-col items-start justify-start gap-[16px] z-50">
+              <li class="display-block sm:hidden">
+          <button type="button"
+                  class="flex items-center justify-start gap-[16px] font-weight-thick mb-[16px]"
+                  x-on:click="$store.mainnav.subtree=0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] scale-[-1]">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            zurück
+          </button>
+        </li>
+      
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/winter-brigels" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/81">Winter in Brigels</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/ski-snowboard" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/82">Ski &amp; Snowboard</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/langlaufen" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/84">Langlauf</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/snow-specials" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/83">Snow Specials</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/ski-snowboard#barrierefrei" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/82">Barrierefreie Aktivitäten</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/winter-brigels" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/81">Alle Aktivitäten</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/anlagen" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/87">Anlagen</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/gruppen-schulen" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/136">Gruppen &amp; Schulen</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/sicherheit-piste" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/77">Sicherheit auf der Piste</a>
+
+          
+                  </li>
+          </ul>
+  
+                  </li>
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <button data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 5 ? 5 : 0);" type="button">Restaurants</button>
+
+                      
+            
+            <a  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 5 ? 5 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 05">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 5">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                                  
+    
+                    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="1" x-show="$store.mainnav.subtree == 5" x-transition:enter-start="!left-full" x-transition:leave-end="!left-full" class="cs-neutral-900 sm:cs-lightimg fixed sm:absolute top-drupal sm:top-[7px] left-0 sm:left-full max-sm:transition-all max-sm:duration-500 max-sm:w-full bottom-0 sm:bottom-auto sm:ml-[128px] basis-full p-[24px] sm:p-0 flex flex-col items-start justify-start gap-[16px] z-50">
+              <li class="display-block sm:hidden">
+          <button type="button"
+                  class="flex items-center justify-start gap-[16px] font-weight-thick mb-[16px]"
+                  x-on:click="$store.mainnav.subtree=0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] scale-[-1]">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            zurück
+          </button>
+        </li>
+      
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/restaurants-bars" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/89">Restaurants in Brigels</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/la-famusa" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/49">La Famusa</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/alp-dado" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/61">Alp Dado</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/bergrestaurant-stiva-da-rubi" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/67">Stiva da Rubi</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/ustria-curtginet" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/88">Ustria Curtginet</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/feste-feiern" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/96">Feste feiern</a>
+
+          
+                  </li>
+          </ul>
+  
+                  </li>
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <a href="/unterkuenfte" data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 6 ? 6 : 0);" data-drupal-link-system-path="node/90">Unterkünfte</a>
+
+                      
+                                      
+            <a href="/unterkuenfte" data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 6 ? 6 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 06">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 6">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                  </li>
+              
+                          
+        <li  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="flex items-center justify-between gap-[32px] md:gap-[64px] lg:gap-[128px]">
+                    
+                                            
+          
+          <button data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 7 ? 7 : 0);" type="button">Über uns</button>
+
+                      
+            
+            <a  data-menu-name="main" data-menu-level="0" data-menu-region="navigation_overlay" class="hocus:text-primary font-family-headline text-[1.4375rem] sm:text-[2.222rem] leading-[normal] font-weight-800 flex" @click.stop="$data.closeOverlayIfHashlink($event.target); $store.mainnav.subtree = ($store.mainnav.subtree != 7 ? 7 : 0);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px]" x-cloak="" x-show="$store.mainnav.subtree == 0 || $store.mainnav.subtree != 07">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] sm:w-[24px] sm:h-[24px] text-primary" x-cloak="" x-show="$store.mainnav.subtree == 7">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            </a>
+          
+                                  
+    
+                    
+    <ul  data-drupal-region="navigation_overlay" data-menu-name="main" data-menu-region="navigation_overlay" data-menu-level="1" x-show="$store.mainnav.subtree == 7" x-transition:enter-start="!left-full" x-transition:leave-end="!left-full" class="cs-neutral-900 sm:cs-lightimg fixed sm:absolute top-drupal sm:top-[7px] left-0 sm:left-full max-sm:transition-all max-sm:duration-500 max-sm:w-full bottom-0 sm:bottom-auto sm:ml-[128px] basis-full p-[24px] sm:p-0 flex flex-col items-start justify-start gap-[16px] z-50">
+              <li class="display-block sm:hidden">
+          <button type="button"
+                  class="flex items-center justify-start gap-[16px] font-weight-thick mb-[16px]"
+                  x-on:click="$store.mainnav.subtree=0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 18 27" fill="none" class="w-[12px] h-[12px] scale-[-1]">
+<path d="M5.17383 0.930664L17.1436 13.5L5.17383 26.0693L0.828125 21.9307L8.85644 13.5L0.828124 5.06934L5.17383 0.930664Z" fill="currentColor"/>
+</svg>
+            zurück
+          </button>
+        </li>
+      
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/team" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/34">Das Team</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/geschaeftsleitung" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/104">Geschäftsleitung</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/jobs" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/59">Karriere &amp; Jobs</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/kontakt-anreise" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/36">Kontakt &amp; Anreise</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/brigels-bergbahnen-chronologie" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/93">Geschichte</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/testberichte" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/35">Testberichte</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/aktienregister" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/95">Aktienregister</a>
+
+          
+                  </li>
+              
+        
+        <li  data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay">
+                    
+          
+                                            
+          <a href="/faq" data-menu-name="main" data-menu-level="1" data-menu-region="navigation_overlay" class="hocus:text-primary text-larger whitespace-nowrap" @click.stop="$data.closeOverlayIfHashlink($event.target);" data-drupal-link-system-path="node/105">FAQ</a>
+
+          
+                  </li>
+          </ul>
+  
+                  </li>
+          </ul>
+  
+
+
+</div>
+        <div  id="block-frontend-iconlogo" class="block block--id--frontend_iconlogo block--region--navigation_overlay block--plugin--block_content block_content block_content--id--4 block_content--type--code block_content--view-mode--full">
+              
+          <div class="hidden sm:display-block absolute bottom-[95px] right-[154px]">
+  <svg xmlns="http://www.w3.org/2000/svg" width="130" height="153" viewBox="0 0 130 153" fill="none" class="w-[130px]">
+  <path d="M34.9453 152.786L39.5753 152.707C88.5694 152.707 126.813 108.617 126.813 60.7487H103.584C103.584 97.4637 76.0397 127.355 38.4767 127.355L34.9453 152.786Z" fill="#C60219"/>
+  <path d="M129.219 0.335817C85.0376 -1.52749 68.9766 24.1914 68.9766 60.6965H94.4284C91.0801 26.5271 110.882 15.1111 126.812 16.0034L129.219 0.335817Z" fill="#3C3C3C"/>
+  <path d="M0.546875 0.335817C44.7279 -1.52749 60.7889 24.1914 60.7889 60.6965H35.3371C38.6854 26.5271 18.8575 15.1111 2.95342 16.0034L0.546875 0.335817Z" fill="#3C3C3C"/>
+</svg>
+</div>
+
+      </div>
+
+  
+</div>
+
+  </div>
+
+  <header class="frontend-header" id="top">
+    <div  class="region region--header">
+    <div  id="block-banner" class="block block--id--banner block--region--header block--plugin--entity_view">
+              
+            <div class="pb-[8px] px-[8px] sm:pb-[24px] sm:px-[24px] images:rounded-[var(--image-rounded)] no-banner:h-[70px] no-banner:sm:h-[130px]">
+    
+  </div>
+
+      </div>
+        <div  id="block-frontend-bannerbutton" class="block block--id--frontend_bannerbutton block--region--header block--plugin--block_content block_content block_content--id--13 block_content--type--code block_content--view-mode--full">
+              
+          <a href="https://virtual.surselva.info/F1Rb5CWu3Z/10599969p&229.24h&92.85t" target="_blank"
+   title="Virtuelle Tour"
+   class="group hidden sm:frontpage:inline-block no-banner:hidden absolute bottom-2 right-16 images:h-auto">
+    <svg xmlns="http://www.w3.org/2000/svg" width="158" height="158" viewBox="0 0 158 158" fill="none">
+  	<foreignObject x="-31.8" y="-31.8" width="221.6" height="221.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(15.9px);clip-path:url(#bgblur_0_2440_895_clip_path);height:100%;width:100%"></div></foreignObject><circle data-figma-bg-blur-radius="31.8" cx="79" cy="79" r="79" fill="#C60219"/>
+    <defs>
+      <clipPath id="bgblur_0_2440_895_clip_path" transform="translate(31.8 31.8)"><circle cx="79" cy="79" r="79"/>
+      </clipPath>
+    </defs>
+  </svg>
+  
+    <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" width="63" height="63" viewBox="0 0 63 63" fill="none">
+    <path d="M6.08314 32.4847C5.86812 31.9055 5.86812 31.2683 6.08314 30.6891C8.17729 25.6114 11.732 21.2698 16.2966 18.2147C20.8612 15.1597 26.2301 13.5288 31.7227 13.5288C37.2153 13.5288 42.5843 15.1597 47.1489 18.2147C51.7135 21.2698 55.2682 25.6114 57.3623 30.6891C57.5773 31.2683 57.5773 31.9055 57.3623 32.4847C55.2682 37.5625 51.7135 41.904 47.1489 44.9591C42.5843 48.0141 37.2153 49.645 31.7227 49.645C26.2301 49.645 20.8612 48.0141 16.2966 44.9591C11.732 41.904 8.17729 37.5625 6.08314 32.4847Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31.7242 39.3267C35.9988 39.3267 39.4641 35.8614 39.4641 31.5868C39.4641 27.3122 35.9988 23.8469 31.7242 23.8469C27.4496 23.8469 23.9844 27.3122 23.9844 31.5868C23.9844 35.8614 27.4496 39.3267 31.7242 39.3267Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  
+    <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" width="129" height="134" viewBox="0 0 129 134" fill="none">
+  	<path d="M122.809 59.8519L123.141 64.3577L121.077 64.5098L120.745 60.004L122.809 59.8519ZM123.791 85.16C123.488 85.0856 123.195 84.9705 122.912 84.8145C122.627 84.6702 122.377 84.4792 122.163 84.2415C121.962 84.0066 121.796 83.725 121.667 83.3966C121.549 83.0712 121.492 82.6989 121.496 82.2798L121.391 82.254C121.247 82.5893 121.066 82.8972 120.849 83.1775C120.632 83.4578 120.373 83.6845 120.071 83.8575C119.769 84.0305 119.427 84.1382 119.046 84.1806C118.662 84.2347 118.231 84.203 117.753 84.0858C117.124 83.9313 116.609 83.6628 116.209 83.2804C115.82 82.9008 115.536 82.448 115.356 81.9219C115.173 81.4076 115.082 80.8477 115.083 80.2423C115.083 79.6369 115.157 79.0313 115.306 78.4252C115.355 78.2271 115.418 77.9707 115.495 77.6561C115.569 77.3531 115.663 77.0238 115.775 76.6682C115.872 76.3215 115.984 75.9659 116.11 75.6016C116.234 75.2489 116.368 74.9296 116.512 74.6437L128.574 77.6043C128.555 77.8343 128.528 78.0935 128.495 78.3817C128.458 78.6817 128.412 78.9976 128.355 79.3297C128.298 79.6617 128.234 79.9982 128.163 80.339C128.088 80.6915 128.01 81.0367 127.927 81.3747C127.787 81.9457 127.604 82.4878 127.38 83.001C127.163 83.5288 126.893 83.9752 126.569 84.3404C126.242 84.7173 125.848 84.9853 125.389 85.1444C124.93 85.3035 124.397 85.3087 123.791 85.16ZM117.277 78.9276C117.206 79.2189 117.172 79.5072 117.176 79.7924C117.178 80.0893 117.222 80.3597 117.311 80.6038C117.411 80.8508 117.556 81.0656 117.746 81.2481C117.936 81.4306 118.182 81.5591 118.485 81.6335C118.87 81.7279 119.191 81.7265 119.45 81.6293C119.709 81.5322 119.926 81.3755 120.103 81.1594C120.291 80.9461 120.44 80.6923 120.549 80.3979C120.658 80.1034 120.75 79.8047 120.825 79.5017L121.138 78.2256L117.764 77.3975C117.726 77.45 117.686 77.539 117.643 77.6643C117.6 77.7896 117.555 77.9208 117.509 78.0578C117.472 78.2093 117.429 78.3594 117.38 78.508C117.34 78.6712 117.306 78.811 117.277 78.9276ZM122.767 79.441C122.727 79.6041 122.687 79.792 122.647 80.0047C122.605 80.229 122.578 80.4139 122.567 80.5595C122.598 81.0366 122.715 81.4669 122.917 81.8502C123.117 82.2452 123.444 82.4984 123.898 82.61C124.201 82.6843 124.466 82.6876 124.693 82.6197C124.92 82.5517 125.116 82.433 125.281 82.2635C125.443 82.1057 125.578 81.9101 125.684 81.6768C125.791 81.4435 125.877 81.1928 125.943 80.9248C126.017 80.6218 126.08 80.3406 126.131 80.0814C126.183 79.8221 126.214 79.6197 126.225 79.4742L122.956 78.6718L122.767 79.441ZM117.177 94.473C117.456 94.1934 117.659 93.9181 117.788 93.6471C117.968 93.2676 118.016 92.8989 117.934 92.5409C117.857 92.199 117.682 91.9101 117.409 91.6743L112.155 89.183L113.158 87.0687L121.29 90.9251L120.511 92.5678L119.322 92.3027L119.291 92.3678C119.605 92.7423 119.795 93.1383 119.863 93.5555C119.931 93.9728 119.864 94.3929 119.664 94.8157C119.53 95.0976 119.319 95.3892 119.03 95.6904L117.177 94.473ZM116.693 99.9761L115.394 101.923L107.908 96.9281L109.206 94.9815L116.693 99.9761ZM118.994 101.1C119.284 101.293 119.458 101.561 119.518 101.904C119.581 102.264 119.486 102.633 119.233 103.012C118.98 103.392 118.672 103.626 118.309 103.716C117.95 103.822 117.625 103.779 117.336 103.586C117.046 103.393 116.882 103.11 116.842 102.737C116.805 102.381 116.914 102.013 117.167 101.634C117.42 101.254 117.714 101.018 118.051 100.925C118.39 100.849 118.705 100.907 118.994 101.1ZM99.9361 106.145C98.9922 105.24 98.5446 104.32 98.5931 103.385C98.633 102.442 99.0933 101.512 99.9739 100.594C100.572 99.9705 101.089 99.5185 101.524 99.2379C101.952 98.9659 102.3 98.7847 102.57 98.6943L103.571 100.329C103.302 100.453 103.004 100.608 102.677 100.793C102.341 100.986 101.987 101.278 101.613 101.668C101.048 102.256 100.796 102.779 100.856 103.236C100.9 103.694 101.151 104.143 101.61 104.583L102.025 104.982L102.075 104.93C101.959 104.236 102.271 103.504 103.01 102.734C103.816 101.894 104.678 101.515 105.596 101.598C106.506 101.689 107.515 102.267 108.624 103.33C109.784 104.444 110.397 105.564 110.463 106.691C110.529 107.819 110.055 108.911 109.041 109.967C108.509 110.521 107.997 110.977 107.504 111.336C107.002 111.702 106.566 111.975 106.197 112.152L99.9361 106.145ZM103.925 104.484C103.609 104.813 103.442 105.135 103.423 105.449C103.395 105.772 103.483 106.123 103.686 106.501L106.609 109.304C106.979 109.144 107.355 108.865 107.737 108.466C108.152 108.033 108.312 107.538 108.216 106.98C108.128 106.43 107.729 105.814 107.019 105.133C106.387 104.527 105.806 104.169 105.278 104.061C104.75 103.954 104.298 104.094 103.925 104.484ZM91.2238 113.758C91.3631 113.319 91.6356 112.841 92.0411 112.324C92.4433 111.825 92.9338 111.382 93.5125 110.995C94.7199 110.189 95.8363 109.948 96.8617 110.273C97.8937 110.608 98.8197 111.389 99.6397 112.617C100.52 113.934 100.865 115.132 100.677 116.21C100.488 117.289 99.8248 118.208 98.6873 118.968C98.3082 119.221 97.9056 119.418 97.4798 119.558C97.0539 119.698 96.6246 119.747 96.1919 119.704C95.7592 119.661 95.328 119.502 94.8984 119.226C94.4688 118.95 94.0607 118.523 93.6741 117.944C93.5341 117.735 93.3991 117.5 93.269 117.241C93.129 116.988 92.9972 116.715 92.8738 116.422L97.364 113.423C96.9141 112.814 96.4378 112.447 95.9351 112.321C95.4224 112.201 94.8368 112.362 94.1783 112.802C93.7692 113.075 93.445 113.378 93.2057 113.711C92.963 114.061 92.8002 114.357 92.7173 114.6L91.2238 113.758ZM97.6773 117.391C98.1862 117.051 98.4621 116.643 98.5049 116.167C98.5444 115.708 98.4191 115.207 98.129 114.665L95.3451 116.525C95.6652 117.09 96.0266 117.448 96.4295 117.597C96.8224 117.753 97.2383 117.684 97.6773 117.391ZM86.171 119.06C86.0024 118.675 85.8301 118.416 85.6542 118.284C85.4782 118.151 85.2803 118.133 85.0605 118.229C84.9286 118.287 84.807 118.354 84.6957 118.429C84.5735 118.508 84.4358 118.628 84.2826 118.786L83.3149 117.206C83.4523 117.041 83.683 116.835 84.0072 116.588C84.3314 116.341 84.6858 116.134 85.0705 115.965C85.697 115.69 86.2377 115.624 86.6927 115.765C87.1525 115.917 87.5292 116.329 87.823 116.999L92.1575 126.891L90.0142 127.83L86.171 119.06ZM77.1318 121.55C77.1911 121.782 77.3373 121.943 77.5706 122.033C77.8038 122.122 78.0806 122.187 78.4009 122.23C78.7213 122.272 79.0707 122.307 79.4492 122.334C79.8306 122.373 80.1933 122.46 80.5374 122.596C80.8844 122.742 81.1982 122.953 81.4788 123.229C81.7624 123.516 81.9709 123.921 82.1042 124.444C82.3234 125.304 82.235 126.027 81.8389 126.61C81.4427 127.194 80.7621 127.609 79.7969 127.855C79.1341 128.024 78.5175 128.107 77.947 128.103C77.3765 128.1 76.9179 128.05 76.5711 127.952L76.6593 126.184C76.9534 126.221 77.3187 126.245 77.7554 126.258C78.192 126.27 78.6196 126.223 79.0382 126.117C79.7127 125.945 79.9833 125.597 79.85 125.074C79.7966 124.865 79.6548 124.721 79.4246 124.644C79.1943 124.566 78.919 124.506 78.5986 124.464C78.2813 124.433 77.9319 124.399 77.5504 124.36C77.169 124.32 76.8062 124.233 76.4622 124.098C76.1211 123.974 75.8103 123.775 75.5296 123.5C75.249 123.225 75.0435 122.831 74.9131 122.319C74.688 121.436 74.7951 120.665 75.2346 120.009C75.6654 119.366 76.4448 118.902 77.5727 118.614C78.189 118.457 78.7912 118.39 79.3792 118.414C79.9527 118.429 80.4346 118.498 80.8252 118.621L80.6283 120.473C80.3223 120.39 79.9291 120.33 79.4487 120.291C78.9713 120.264 78.5 120.31 78.0349 120.428C77.6976 120.514 77.4465 120.646 77.2814 120.825C77.1047 121.006 77.0548 121.248 77.1318 121.55ZM57.8927 123.913C57.8627 124.296 57.9819 124.619 58.2503 124.88C58.5068 125.141 58.8428 125.384 59.2585 125.609C59.6613 125.845 60.106 126.085 60.5926 126.327C61.0662 126.581 61.5067 126.874 61.914 127.207C62.3083 127.551 62.6313 127.962 62.8828 128.439C63.1224 128.915 63.2146 129.506 63.1594 130.212C63.1116 130.822 62.9687 131.34 62.7307 131.767C62.4918 132.206 62.1751 132.56 61.7809 132.83C61.3746 133.099 60.9087 133.285 60.383 133.389C59.8574 133.492 59.2775 133.519 58.6434 133.469C57.9137 133.412 57.2309 133.292 56.5952 133.11C55.9585 132.94 55.4402 132.719 55.0402 132.447L55.9733 130.444C56.2234 130.632 56.6065 130.812 57.1226 130.985C57.6378 131.17 58.2004 131.286 58.8106 131.334C59.3848 131.379 59.8363 131.3 60.1652 131.097C60.482 130.893 60.6555 130.599 60.6854 130.217C60.7135 129.858 60.5993 129.548 60.3429 129.287C60.0745 129.025 59.7389 128.776 59.3361 128.54C58.9213 128.303 58.4771 128.058 58.0035 127.804C57.5179 127.549 57.0779 127.25 56.6835 126.906C56.2762 126.573 55.9528 126.169 55.7132 125.693C55.4607 125.228 55.3607 124.66 55.4131 123.99C55.4655 123.32 55.6246 122.749 55.8903 122.276C56.1431 121.815 56.4855 121.438 56.9175 121.147C57.3376 120.855 57.8408 120.653 58.4273 120.543C59.0017 120.431 59.6299 120.402 60.3118 120.456C61.2091 120.526 61.9921 120.671 62.6609 120.892C63.3297 121.113 63.8191 121.32 64.129 121.513L63.1751 123.55C63.0491 123.468 62.8877 123.378 62.6909 123.278C62.4821 123.177 62.2489 123.081 61.9913 122.988C61.7338 122.896 61.4633 122.815 61.1799 122.744C60.8846 122.673 60.5814 122.625 60.2703 122.601C59.5405 122.544 58.9749 122.62 58.5733 122.829C58.1589 123.05 57.932 123.411 57.8927 123.913ZM47.0455 127.757L48.5529 122.872C48.7687 122.173 48.8441 121.643 48.7792 121.284C48.7027 120.921 48.4237 120.666 47.9421 120.517C47.5178 120.386 47.1292 120.404 46.7761 120.572C46.4116 120.736 46.104 120.98 45.8531 121.304L44.1387 126.86L41.9028 126.17L43.7499 120.184C43.8949 119.714 44.0153 119.243 44.111 118.77C44.2031 118.308 44.26 117.88 44.2815 117.485L45.967 118.005L45.9698 119.4L46.0386 119.421C46.4368 119.067 46.9152 118.819 47.4738 118.677C48.0324 118.536 48.6327 118.564 49.2749 118.762C49.7106 118.897 50.0828 119.074 50.3914 119.295C50.7 119.516 50.9282 119.794 51.0762 120.128C51.2241 120.463 51.2922 120.873 51.2803 121.359C51.257 121.842 51.1409 122.421 50.9321 123.098L49.2814 128.447L47.0455 127.757ZM32.8651 119.746C33.1305 120.039 33.3953 120.256 33.6597 120.397C34.0298 120.596 34.3956 120.663 34.7572 120.598C35.1025 120.538 35.3997 120.378 35.6489 120.116L38.3975 114.993L40.4595 116.099L36.2046 124.03L34.6026 123.171L34.9263 121.996L34.8629 121.962C34.4732 122.257 34.0683 122.428 33.6482 122.475C33.2281 122.522 32.8119 122.435 32.3995 122.213C32.1245 122.066 31.8438 121.84 31.5572 121.537L32.8651 119.746ZM28.476 111.525C28.328 111.714 28.29 111.928 28.3618 112.167C28.4336 112.407 28.5507 112.666 28.7129 112.945C28.8751 113.225 29.0609 113.523 29.2704 113.839C29.4725 114.165 29.625 114.505 29.728 114.86C29.8237 115.225 29.8482 115.602 29.8017 115.993C29.7477 116.392 29.5543 116.805 29.2214 117.23C28.6739 117.929 28.048 118.3 27.3438 118.343C26.6395 118.386 25.8953 118.101 25.1111 117.486C24.5726 117.065 24.1304 116.627 23.7846 116.173C23.4388 115.72 23.1985 115.326 23.0638 114.992L24.518 113.981C24.6687 114.237 24.8724 114.541 25.1291 114.894C25.3858 115.248 25.6842 115.558 26.0244 115.824C26.5723 116.253 27.0128 116.255 27.3457 115.83C27.4789 115.66 27.5059 115.46 27.4266 115.23C27.3474 115 27.2267 114.746 27.0645 114.466C26.8948 114.196 26.709 113.899 26.5069 113.573C26.3049 113.247 26.1523 112.906 26.0493 112.551C25.9389 112.206 25.9069 111.838 25.9535 111.447C26 111.057 26.186 110.654 26.5116 110.238C27.0738 109.52 27.7492 109.135 28.5377 109.082C29.3093 109.03 30.1534 109.364 31.0698 110.081C31.5706 110.473 31.9912 110.909 32.3317 111.389C32.6701 111.853 32.9097 112.277 33.0505 112.661L31.4639 113.636C31.3428 113.343 31.1508 112.995 30.8879 112.591C30.6177 112.196 30.2936 111.851 29.9157 111.555C29.6417 111.341 29.3837 111.222 29.1417 111.201C28.8903 111.171 28.6684 111.28 28.476 111.525ZM19.9886 100.651C20.4417 100.736 20.949 100.949 21.5105 101.289C22.0551 101.628 22.5543 102.061 23.0081 102.589C23.9548 103.69 24.3288 104.769 24.13 105.826C23.9222 106.891 23.2587 107.905 22.1395 108.867C20.9385 109.9 19.7913 110.388 18.6979 110.331C17.6044 110.274 16.6118 109.727 15.7198 108.69C15.4225 108.344 15.1785 107.968 14.9878 107.563C14.7972 107.157 14.6969 106.737 14.6871 106.302C14.6773 105.867 14.7833 105.42 15.0052 104.96C15.227 104.5 15.6018 104.043 16.1295 103.59C16.3206 103.425 16.537 103.263 16.7789 103.102C17.0129 102.933 17.2677 102.769 17.5434 102.611L21.0642 106.706C21.614 106.185 21.921 105.668 21.9852 105.154C22.0417 104.631 21.8117 104.069 21.2953 103.468C20.9745 103.095 20.6343 102.81 20.2748 102.613C19.8983 102.414 19.5844 102.288 19.3331 102.235L19.9886 100.651ZM17.1627 107.497C17.5617 107.961 18.0001 108.185 18.4777 108.17C18.9384 108.154 19.4204 107.969 19.9235 107.615L17.7406 105.077C17.218 105.463 16.9069 105.865 16.8074 106.283C16.7 106.692 16.8184 107.096 17.1627 107.497ZM14.1158 96.2724C14.4775 96.0589 14.7135 95.8568 14.824 95.6662C14.9344 95.4756 14.9286 95.2769 14.8066 95.0703C14.7333 94.9463 14.6528 94.8335 14.5651 94.7321C14.4712 94.6203 14.3362 94.4979 14.1602 94.3649L15.613 93.2145C15.7933 93.331 16.0255 93.5353 16.3095 93.8275C16.5935 94.1197 16.8422 94.4466 17.0558 94.8083C17.4035 95.3973 17.5346 95.9261 17.449 96.3947C17.353 96.8695 16.9899 97.2929 16.3596 97.6651L7.05966 103.156L5.86993 101.141L14.1158 96.2724ZM9.12516 88.7609L10.315 87.9871L10.2834 87.9028L8.86359 88.167L3.94447 88.3803L3.05834 86.0213L12.8907 86.3466L13.3907 87.6778L6.25475 94.5307L5.29899 91.9863L9.12516 88.7609ZM2.23375 81.284C1.94596 80.8433 1.69164 80.3062 1.47079 79.6728C1.23809 79.0412 1.06593 78.3698 0.954334 77.6585C0.857615 77.042 0.853762 76.5142 0.942778 76.0751C1.01994 75.6379 1.17625 75.2793 1.41171 74.9994C1.64532 74.7077 1.94436 74.4847 2.30884 74.3303C2.67146 74.1641 3.08987 74.0438 3.56407 73.9694C4.08569 73.8875 4.61602 73.8226 5.15508 73.7744C5.68227 73.7282 6.20169 73.671 6.71331 73.6028C7.22307 73.5228 7.71819 73.4269 8.19867 73.3151C8.66729 73.2052 9.10383 73.0456 9.50828 72.8363L9.80402 74.7213L8.63562 75.2872L8.64957 75.3761C9.05428 75.5556 9.42644 75.8373 9.76607 76.2213C10.092 76.5953 10.307 77.1142 10.4112 77.7781C10.4763 78.193 10.4756 78.5758 10.4091 78.9263C10.3308 79.2787 10.1976 79.5911 10.0096 79.8636C9.80966 80.1379 9.56583 80.3644 9.27806 80.5432C8.97843 80.7238 8.63301 80.8448 8.2418 80.9062C7.69647 80.9917 7.22145 80.9448 6.81675 80.7654C6.39833 80.5759 6.04116 80.2736 5.74523 79.8585C5.4356 79.4333 5.18999 78.9131 5.00843 78.2978C4.81315 77.6725 4.67191 76.9659 4.58472 76.1779C3.90782 76.1991 3.44106 76.3209 3.18444 76.5433C2.91597 76.7677 2.83009 77.1881 2.92681 77.8045C2.99935 78.2669 3.12396 78.7514 3.30064 79.2581C3.47546 79.753 3.66596 80.1543 3.87216 80.4621L2.23375 81.284ZM8.38848 77.312C8.31594 76.8497 8.15751 76.498 7.9132 76.2569C7.65703 76.0177 7.40016 75.8515 7.1426 75.7583L5.98674 75.9397C6.00884 76.3128 6.05871 76.6693 6.13636 77.0094C6.21215 77.3376 6.312 77.6256 6.4359 77.8734C6.55981 78.1212 6.7109 78.3101 6.8892 78.44C7.06749 78.57 7.27519 78.6163 7.51229 78.5791C7.84423 78.527 8.09016 78.3913 8.25008 78.1718C8.39628 77.9424 8.44242 77.6558 8.38848 77.312ZM2.98548 61.9714L3.55887 57.4899L5.61214 57.7527L5.03874 62.2341L2.98548 61.9714ZM9.05907 43.3373L11.1371 43.9497L11.1751 43.8682L9.37014 42.6283L3.70304 37.3212L4.79939 34.9725L14.3188 44.5808L13.5727 46.1792L0.0789788 45.085L1.28954 42.4916L9.05907 43.3373ZM10.5388 32.1035L11.9051 30.2038L19.2116 35.4588L17.8453 37.3585L10.5388 32.1035ZM8.27863 30.8993C7.99611 30.6961 7.831 30.4221 7.7833 30.0774C7.73287 29.7159 7.84078 29.3501 8.10703 28.9799C8.37329 28.6097 8.68928 28.3862 9.05502 28.3092C9.41802 28.2156 9.74078 28.2703 10.0233 28.4735C10.3058 28.6767 10.4604 28.9653 10.4871 29.3392C10.511 29.6964 10.3899 30.0601 10.1236 30.4303C9.85737 30.8005 9.55462 31.0262 9.21538 31.1074C8.8734 31.1718 8.56115 31.1025 8.27863 30.8993ZM20.6579 23.5026C20.303 23.6752 20.0203 23.8685 19.8099 24.0824C19.5154 24.3818 19.3485 24.7142 19.3091 25.0794C19.2695 25.4276 19.3402 25.758 19.521 26.0704L23.6661 30.1473L22.0252 31.8156L15.6087 25.5047L16.8835 24.2085L17.9198 24.8491L17.9703 24.7977C17.7968 24.3409 17.7465 23.9044 17.8194 23.488C17.8923 23.0716 18.0928 22.6965 18.421 22.3629C18.6398 22.1404 18.9351 21.9343 19.3069 21.7446L20.6579 23.5026ZM22.4989 18.6864L23.5007 17.9523L22.5007 16.5875L23.9946 14.6672L25.3883 16.5693L27.1597 15.2713L28.3299 16.8685L26.5586 18.1664L28.6012 20.9541C28.97 21.4575 29.2844 21.785 29.5443 21.9367C29.8068 22.0717 30.0784 22.0363 30.3592 21.8306C30.5527 21.6887 30.7031 21.5488 30.8103 21.4108C30.9271 21.2657 31.0442 21.0906 31.1617 20.8855L32.5596 22.0927C32.3904 22.4101 32.1635 22.74 31.8789 23.0824C31.5943 23.4249 31.2729 23.7273 30.9147 23.9897C30.2468 24.4791 29.629 24.6714 29.0614 24.5667C28.4963 24.4452 27.9265 23.9924 27.352 23.2084L24.671 19.5495L23.6692 20.2835L22.4989 18.6864ZM33.8215 11.3746L35.9971 16.0005C36.3086 16.6629 36.6093 17.1049 36.8993 17.3266C37.2 17.5432 37.5785 17.5443 38.0345 17.3298C38.4363 17.1408 38.7113 16.8656 38.8596 16.5041C39.0187 16.1376 39.0817 15.7499 39.0486 15.3411L36.5742 10.0799L38.6917 9.08404L41.3576 14.7524C41.567 15.1977 41.7956 15.6272 42.0433 16.0412C42.2859 16.4442 42.5324 16.7991 42.7827 17.1057L41.1864 17.8565L40.2449 16.8273L40.1797 16.8579C40.124 17.388 39.9374 17.8935 39.6199 18.3744C39.3023 18.8553 38.8395 19.2387 38.2314 19.5247C37.8188 19.7188 37.424 19.8381 37.0472 19.8827C36.6703 19.9274 36.3146 19.8759 35.9799 19.7282C35.6453 19.5806 35.3187 19.3232 35 18.9558C34.6923 18.5834 34.3877 18.0769 34.0864 17.4362L31.704 12.3705L33.8215 11.3746ZM53.3993 13.2407C53.1115 13.6009 52.6857 13.9491 52.1219 14.2855C51.5672 14.6075 50.9504 14.8451 50.2714 14.9983C48.8551 15.3179 47.7267 15.1419 46.8862 14.4705C46.0432 13.7873 45.4592 12.7258 45.1343 11.286C44.7857 9.74083 44.8929 8.49876 45.456 7.55978C46.0192 6.6208 46.968 6.00075 48.3024 5.69964C48.7472 5.59927 49.1935 5.56006 49.6414 5.58203C50.0892 5.604 50.5073 5.71262 50.8958 5.90789C51.2844 6.10317 51.6296 6.40661 51.9316 6.81823C52.2336 7.22985 52.4612 7.77512 52.6144 8.45405C52.6699 8.69987 52.7118 8.96721 52.7401 9.25607C52.78 9.54229 52.8051 9.84418 52.8153 10.1617L47.5477 11.3503C47.7492 12.0799 48.062 12.5936 48.486 12.8916C48.9217 13.187 49.5258 13.2475 50.2984 13.0731C50.7783 12.9648 51.1897 12.7982 51.5326 12.5732C51.8845 12.3339 52.1428 12.1157 52.3075 11.9186L53.3993 13.2407ZM48.6793 7.53365C48.0823 7.66836 47.6785 7.95017 47.4677 8.37908C47.266 8.79364 47.2033 9.30602 47.2794 9.91622L50.5453 9.17928C50.4495 8.53661 50.2404 8.07327 49.918 7.78928C49.6073 7.50264 49.1944 7.41743 48.6793 7.53365ZM60.0206 10.1097C60.0394 10.5293 60.107 10.8326 60.2235 11.0195C60.34 11.2065 60.5181 11.2946 60.7579 11.2839C60.9017 11.2774 61.0391 11.2593 61.1699 11.2294C61.3126 11.199 61.4841 11.1372 61.6841 11.0442L62.018 12.8671C61.8305 12.9716 61.5411 13.0806 61.1498 13.1943C60.7585 13.3079 60.353 13.3741 59.9334 13.3929C59.2501 13.4235 58.7217 13.291 58.3481 12.9954C57.9739 12.6879 57.7705 12.1685 57.7377 11.4372L57.2544 0.648017L59.5921 0.543297L60.0206 10.1097ZM68.0425 10.2537C68.0032 10.6718 68.0284 10.9815 68.118 11.1828C68.2076 11.384 68.3719 11.4959 68.6108 11.5183C68.7542 11.5317 68.8927 11.5327 69.0264 11.5211C69.172 11.5107 69.3503 11.4731 69.5612 11.4086L69.6407 13.2601C69.4405 13.3377 69.1389 13.4058 68.7356 13.4644C68.3324 13.523 67.9217 13.5327 67.5035 13.4935C66.8225 13.4296 66.3174 13.2255 65.9881 12.8813C65.6599 12.5251 65.53 11.9826 65.5984 11.2538L66.607 0.500985L68.9368 0.719524L68.0425 10.2537ZM80.0592 15.1165C79.6352 15.2973 79.0952 15.4023 78.4393 15.4315C77.7983 15.4522 77.1425 15.3693 76.472 15.1826C75.0732 14.793 74.1628 14.1035 73.7408 13.114C73.322 12.113 73.3106 10.9015 73.7065 9.47964C74.1315 7.9537 74.8143 6.91065 75.7551 6.35049C76.6958 5.79033 77.8251 5.69374 79.143 6.06073C79.5823 6.18306 79.9939 6.35997 80.3779 6.59147C80.7618 6.82296 81.0787 7.11671 81.3283 7.47274C81.5779 7.82876 81.7382 8.25955 81.8092 8.76512C81.8802 9.2707 81.8223 9.85873 81.6356 10.5292C81.568 10.772 81.4782 11.0273 81.3663 11.295C81.2659 11.566 81.145 11.8438 81.0035 12.1282L75.8014 10.6796C75.6333 11.4176 75.6653 12.0182 75.8976 12.4814C76.1414 12.9479 76.6447 13.2874 77.4077 13.4999C77.8817 13.6319 78.3229 13.68 78.7315 13.6443C79.1548 13.6003 79.4857 13.5305 79.724 13.4349L80.0592 15.1165ZM78.6061 7.85446C78.0165 7.69028 77.5274 7.74713 77.1386 8.02501C76.7645 8.29456 76.4665 8.71606 76.2446 9.28954L79.4698 10.1877C79.6899 9.57632 79.7253 9.06921 79.5758 8.66637C79.438 8.26674 79.1148 7.9961 78.6061 7.85446ZM102.741 16.2787L99.6882 14.2376L93.9051 22.8862L91.8551 21.5154L97.6383 12.8668L94.5709 10.8157L95.7915 8.99024L103.961 14.4532L102.741 16.2787ZM100.774 22.3253C101.861 21.2579 102.957 20.7039 104.06 20.6634C105.173 20.6145 106.199 21.0697 107.141 22.029C107.645 22.5429 108.001 23.0681 108.208 23.6047C108.415 24.1412 108.49 24.6808 108.434 25.2234C108.387 25.7575 108.212 26.2904 107.91 26.8222C107.616 27.3625 107.217 27.8806 106.712 28.3765C105.624 29.4439 104.524 30.002 103.412 30.0509C102.317 30.1 101.298 29.6449 100.357 28.6856C99.8528 28.1717 99.4972 27.6465 99.2901 27.1099C99.083 26.5734 98.999 26.0337 99.0381 25.491C99.0941 24.9485 99.2689 24.407 99.5625 23.8667C99.8646 23.335 100.268 22.8212 100.774 22.3253ZM102.463 24.0469C102.18 24.3242 101.944 24.6063 101.755 24.893C101.565 25.1797 101.431 25.4627 101.352 25.742C101.273 26.0213 101.262 26.2927 101.319 26.5563C101.393 26.8201 101.543 27.0676 101.77 27.2988C102.199 27.7356 102.677 27.9056 103.204 27.8088C103.731 27.7119 104.337 27.3273 105.022 26.6549C105.613 26.075 105.992 25.51 106.158 24.96C106.333 24.4016 106.19 23.8869 105.727 23.4158C105.324 23.0047 104.855 22.8348 104.319 22.9061C103.784 22.9774 103.165 23.3577 102.463 24.0469ZM114.911 31.6369L110.569 34.3354C109.948 34.7218 109.544 35.0718 109.357 35.3855C109.177 35.7095 109.22 36.0854 109.486 36.5135C109.72 36.8906 110.026 37.1318 110.402 37.237C110.784 37.3525 111.177 37.37 111.579 37.2896L116.517 34.2205L117.752 36.2079L112.432 39.5145C112.014 39.7742 111.614 40.0512 111.232 40.3453C110.86 40.6331 110.536 40.9192 110.26 41.2034L109.329 39.7052L110.242 38.6504L110.204 38.5893C109.671 38.5956 109.147 38.469 108.633 38.2095C108.118 37.95 107.684 37.5349 107.329 36.9641C107.088 36.5768 106.924 36.1986 106.836 35.8295C106.747 35.4604 106.757 35.1011 106.865 34.7516C106.973 34.4021 107.19 34.0477 107.518 33.6886C107.852 33.3396 108.32 32.9782 108.921 32.6045L113.676 29.6494L114.911 31.6369ZM120.425 46.8084C120.408 46.414 120.344 46.0777 120.231 45.7995C120.074 45.4101 119.836 45.1245 119.517 44.9428C119.213 44.7677 118.882 44.7007 118.523 44.742L113.132 46.9181L112.256 44.7482L120.602 41.3796L121.282 43.0654L120.282 43.7604L120.309 43.8272C120.797 43.8502 121.217 43.9781 121.57 44.211C121.923 44.4439 122.187 44.7773 122.362 45.2113C122.479 45.5006 122.55 45.8536 122.576 46.2702L120.425 46.8084Z" fill="white"/>
+  </svg>
+</a>
+
+      </div>
+
+  
+</div>
+
+  </header>
+
+  <main class="frontend-main" id="main">
+    <div  class="region region--content">
+  <div data-drupal-messages-fallback class="hidden"></div>
+  <div  id="block-maincontent" class="block block--id--maincontent block--region--content block--plugin--system_main_block">
+              
+            <div  class="node node--id--29 node--type--page node--view-mode--full teaserable teaserable--view-mode--full teaserable--entity--node teaserable--type--page">
+              
+            
+      <div  class="cs-white px-[24px] md:px-[64px] mx-0 bg-wrapper bg-wrapper--columns1 paragraph paragraph--id--845 paragraph--type--layout paragraph--view-mode--default relative">
+      
+              <div  class="max-w-screen-lg width-wrapper width-wrapper--columns1 overflow-hidden mx-auto">
+                      <div  class="justify-center pt-[32px] md:pt-[64px] pb-[32px] md:pb-[64px] layout layout--columns1 flex flex-row flex-wrap">
+                    <div  data-responsive-column-width="sm" class="max-sm:grow-0 max-sm:shrink-0 max-sm:basis-full max-sm:max-w-full sm:grow sm:shrink sm:basis-0 sm:max-w-full justify-start gap-vertical-[24px] md:gap-vertical-[64px] area area--columns1 area--one area--columns1--one flex flex-col items-stretch">
+                <div class="paragraph paragraph--id--846 paragraph--type--text paragraph--view-mode--default component component--columns1 component--one component--columns1--one flex flex-col align-stretch justify-start relative">
+          
+
+  <div  class="field field--entity--paragraph field--bundle--text field--name--field_text field--type--text_long field--view-mode--default ck-content">
+                                                                  <h1 class="text-align-center">Offene Anlagen</h1>
+  
+
+                  
+      
+
+  <div class="align-center children:mx-auto field field--entity--media field--bundle--vector_image field--name--field_media_svg field--type--svg_image_field field--view-mode--original">
+                                                                    <img alt src="/sites/default/files/2025-09/linie.svg">
+
+                                              </div>
+
+  
+<p class="text-align-center"><a class="link-decorated" href="/anlagen" data-entity-type="node" data-entity-uuid="9ea8bdf2-1aba-4a86-b8b3-f5e9bd0f4e81" data-entity-substitution="canonical" title="Anlagen">Unsere Anlagen im Überblick</a></p>
+                                              </div>
+
+      </div>
+
+          </div>
+              </div>
+                  </div>
+          </div>
+  
+  
+      <div  class="cs-white px-[24px] md:px-[64px] mx-0 bg-wrapper bg-wrapper--columns1 paragraph paragraph--id--847 paragraph--type--layout paragraph--view-mode--default relative">
+      
+              <div  class="max-w-screen-lg width-wrapper width-wrapper--columns1 overflow-hidden mx-auto">
+                      <div  class="justify-center pt-[32px] md:pt-[64px] pb-[32px] md:pb-[64px] layout layout--columns1 flex flex-row flex-wrap">
+                    <div  data-responsive-column-width="sm" class="max-sm:grow-0 max-sm:shrink-0 max-sm:basis-full max-sm:max-w-full sm:grow sm:shrink sm:basis-0 sm:max-w-full justify-start gap-vertical-[24px] md:gap-vertical-[64px] area area--columns1 area--one area--columns1--one flex flex-col items-stretch">
+                <div class="paragraph paragraph--id--848 paragraph--type--code paragraph--view-mode--default component component--columns1 component--one component--columns1--one">
+          <div class="wintersportbericht-wrapper">
+  <iframe src="https://www.siscontrol.ch/report/brigels?header=false&footer=true&legend=true&columns=1" class="wintersportbericht-iframe" scrolling="no"></iframe>
+</div>
+<style>
+.wintersportbericht-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.wintersportbericht-iframe {
+  border: 0;
+  width: 100%;
+  margin-top: -0px;
+}
+  
+@media (max-width: 767px) {
+  .wintersportbericht-iframe {
+    height: 3000px;
+  }
+}
+@media (max-width: 989px) {
+  .wintersportbericht-iframe {
+    margin-bottom: -0px;
+  }
+}
+@media (min-width: 768px) {
+  .wintersportbericht-iframe {
+    height: 4500px;
+  }
+}
+@media (min-width: 990px) {
+  .wintersportbericht-iframe {
+    height: 3000px;
+    margin-bottom: -0px;
+  }
+}
+</style>
+      </div>
+
+          </div>
+              </div>
+                  </div>
+          </div>
+  
+
+      </div>
+
+      </div>
+
+</div>
+
+  </main>
+
+  <div class="cs-flashy flex flex-col text-center p-[32px] sm:flex-row">
+    <div class="basis-1/2 flex flex-col items-center justify-center pb-[32px] sm:py-[32px] sm:pr-[32px] border border-transparent border-b-white/40 sm:border-b-transparent sm:border-r-white/40">
+      <div  class="region region--pre_footer_left">
+          <div  id="block-frontend-footernewsletter" class="block block--id--frontend_footernewsletter block--region--pre_footer_left block--plugin--block_content block_content block_content--id--7 block_content--type--code block_content--view-mode--full">
+              
+          <p class="h3 max-w-[360px] mx-auto mb-[32px]">
+  Alle News und Events rund um Brigels
+</p>
+
+<a href="/newsletter-anmeldung"
+   class="link-decorated">
+  zum Newsletter anmelden
+</a>
+
+
+      </div>
+
+  
+</div>
+
+    </div>
+    <div class="basis-1/2 flex flex-col items-center justify-center pt-[32px] sm:py-[32px] sm:pl-[32px]">
+      <div  class="region region--pre_footer_right">
+          <div  id="block-frontend-footersocials" class="block block--id--frontend_footersocials block--region--pre_footer_right block--plugin--block_content block_content block_content--id--8 block_content--type--code block_content--view-mode--full">
+              
+          <p class="h3 max-w-[360px] mx-auto mb-[32px]">
+  Folge uns auf Social Media
+</p>
+
+<div class="flex flex-wrap items-center justify-center gap-[40px]">
+  <a href="https://www.facebook.com/BergbahnenBrigels/"
+     target="_blank"
+     title="Facebook Seite Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-facebook w-[24px] h-[24px]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+</svg>
+  </a>
+  <a href="https://linkedin.com/company/bergbahnen-brigels"
+     target="_blank"
+     title="LinkedIn Seite Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-linkedin w-[24px] h-[24px]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+  <rect width="4" height="12" x="2" y="9"/>
+  <circle cx="4" cy="4" r="2"/>
+</svg>
+  </a>
+  <a href="https://www.youtube.com/@bergbahnen_brigels"
+     target="_blank"
+     title="YouTube Seite Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-youtube w-[24px] h-[24px]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+  <path d="m10 15 5-3-5-3z"/>
+</svg>
+  </a>
+  <a href="https://www.instagram.com/bergbahnen_brigels/"
+     target="_blank"
+     title="Instagram Seite Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-instagram w-[24px] h-[24px]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+</svg>
+  </a>
+  <a href="https://whatsapp.com/channel/0029VbCVrUM60eBjjQ2zav3m"
+     target="_blank"
+     title="WhatsApp Channel Brigels Bergbahnen"
+     class="display-block leading-[1]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-brands fa6-whatsapp w-[24px] h-[24px]" fill="currentColor" viewBox="0 0 448 512" width="24" height="24"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+  </a>
+</div>
+
+
+      </div>
+
+  
+</div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="cs-neutral-900 px-[24px] md:px-[32px] py-[24px] md:py-[64px] lg:py-[128px]">
+      <div class="flex flex-wrap items-start justify-between gap-[32px] gap-y-[16px] sm:gap-y-[64px] max-w-[1400px] mx-auto children:basis-full md:children:basis-[calc(50%-16px)] lg:children:basis-[calc(25%-(32px*3/4))]">
+        <div  class="region region--footer_office">
+          <div  id="block-frontend-footerburokontakt" class="block block--id--frontend_footerburokontakt block--region--footer_office block--plugin--block_content block_content block_content--id--9 block_content--type--code block_content--view-mode--full pb-4">
+              
+          <p class="h5 mb-[32px]">
+  Bergbahnen Brigels AG
+</p>
+
+<p class="mb-[16px]">
+  Via Plaun Rueun 44<br>
+  CH-7165 Breil/Brigels<br>
+  verkauf@brigels.ch<br>
+  <br>
+  <strong>Büro:</strong><br>
+  Montag bis Freitag:<br>
+  09:00 bis 12:00 Uhr<br>
+  14:00 bis 16:00 Uhr<br>
+  Telefon: <a href="tel:0041819201414">0041 81 920 14 14</a>
+</p>
+
+<p>
+  <a href="/node/36" class="link-decorated">
+  	Lage & Anreise
+  </a>
+</p>
+
+      </div>
+
+  
+</div>
+
+        <div  class="region region--footer_opening_times">
+  
+<div x-data="{ open: false }"
+      id="block-frontend-footeroffnungszeitenticketkassen" class="block block--id--frontend_footeroffnungszeitenticketkassen block--region--footer_opening_times block--plugin--block_content block_content block_content--id--10 block_content--type--code block_content--view-mode--full pb-4 max-sm:border-b border-gruen-verylight/40">
+                                    <button  class="block-title block-title--id--frontend_footeroffnungszeitenticketkassen block-title--region--footer_opening_times h5 flex items-center justify-between gap-[8px] w-full text-left"
+                    x-on:click="open = ! open">
+                Öffnungszeiten Ticketkassen
+                <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-sharp-solid fa6-chevron-right text-primary w-[24px] h-[24px] sm:hidden" fill="currentColor" viewBox="0 0 320 512" width="24" height="24" x-bind:class="open ? '-rotate-90' : 'rotate-90'"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M317.3 256l-22.6 22.6-192 192L80 493.3 34.7 448l22.6-22.6L226.7 256 57.4 86.6 34.7 64 80 18.7l22.6 22.6 192 192L317.3 256z"/></svg>
+            </button>
+            
+            <div class="sm:!display-block mt-[32px]"
+             x-cloak
+             x-show="open"
+             x-transition>
+            <p>
+	<strong>Tageskasse (Sommer):</strong><br>
+    Talstation Brigels<br>
+  	09:00 - 13:00 Uhr / 14:00 - 17:00 Uhr<br>
+  <br>
+	<strong>Kasse Brigels (Winter):</strong><br>
+  	08.15 bis 14:00 Uhr (bis 16:00 Uhr Hauptsaison)<br>
+  	Telefon: <a href="tel:0041819201424">0041 81 920 14 24</a><br>
+  <br>
+	<strong>Kasse Waltensburg (Winter):</strong><br>
+    08.15 bis 14:00 Uhr (bis 16:00 Uhr Hauptsaison)<br>
+  	Telefon: <a href="tel:0041819201420">0041 81 920 14 20</a><br>
+  <br>
+
+
+        </div>
+    </div>
+
+</div>
+
+        <div  class="region region--footer_links">
+  
+<nav x-data="{ open: false }"
+     aria-labelledby="block-footernav-menu"
+      id="block-footernav" class="block block--id--footernav block--region--footer_links block--plugin--system_menu_block nav nav--footer pb-4 max-sm:border-b border-gruen-verylight/40">
+    
+  <button type="button"
+          x-on:click="open = ! open"
+           class="block-title block-title--id--footernav block-title--region--footer_links h5 flex justify-between gap-[8px] w-full text-left" id="block-footernav-menu">
+    Interessante Links
+    <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-sharp-solid fa6-chevron-right text-primary w-[24px] h-[24px] sm:hidden" fill="currentColor" viewBox="0 0 320 512" width="24" height="24" x-bind:class="open ? '-rotate-90' : 'rotate-90'"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M317.3 256l-22.6 22.6-192 192L80 493.3 34.7 448l22.6-22.6L226.7 256 57.4 86.6 34.7 64 80 18.7l22.6 22.6 192 192L317.3 256z"/></svg>
+  </button>
+
+      <div class="sm:!display-block mt-[24px]"
+         x-cloak
+         x-show="open"
+         x-transition>
+      
+
+        <ul  data-drupal-region="footer_links" data-menu-name="footer" data-menu-region="footer_links" class="flex flex-col items-stretch">
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/tickets" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/19">Ticket Shop</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/tarife" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/76">Bergbahn Tarife</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/testberichte" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/35">Testberichte</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/offene-anlagen" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20 is-active" data-drupal-link-system-path="node/29" aria-current="page">Offene Anlagen</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/unterkuenfte" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/90">Unterkünfte</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/jobs" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/59">Karriere und Jobs</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/news-rueckblicke" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/75">Pressemitteilungen</a>
+              </li>
+                <li  data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links">
+                <a href="/partner-friends" data-menu-name="footer" data-menu-level="0" data-menu-region="footer_links" class="display-block py-[8px] border border-transparent border-b-white/20" data-drupal-link-system-path="node/91">Partner &amp; Friends</a>
+              </li>
+        </ul>
+  
+
+    </div>
+  </nav>
+
+</div>
+
+        <div  class="region region--footer_extras">
+          <div  id="block-frontend-footerextras" class="block block--id--frontend_footerextras block--region--footer_extras block--plugin--block_content block_content block_content--id--11 block_content--type--code block_content--view-mode--full">
+              
+          <div class="my-[32px] sm:mt-0 sm:mb-[64px] text-center">
+  <a href="/swisstainable" title="Swisstainable commited">
+    <img src="/themes/custom/frontend/images/logo/swiss-tainable.png"
+         alt="Swisstainable commited"
+         width="152"
+         height="152"
+         class="inline-block">
+  </a>
+</div>
+
+<div class="bg-red-paint text-center px-[48px] py-[24px]">
+  <span class="h5">Pistenrettung</span><br>
+  <a href="tel:0041819201434">0041 81 920 14 34</a>
+</div>
+
+      </div>
+
+  
+</div>
+
+      </div>
+    </div>
+    <div class="cs-black px-[24px] md:px-[32px] py-[24px]">
+      <div class="max-w-[1400px] mx-auto">
+        <div  class="region region--footer_bottom">
+  <nav aria-labelledby="block-legal-menu"  id="block-legal" class="block block--id--legal block--region--footer_bottom block--plugin--system_menu_block nav nav--legal">
+            <h2  class="block-title block-title--id--legal block-title--region--footer_bottom visually-hidden" id="block-legal-menu">Gesetzliches</h2>
+
+      
+
+
+				<ul  data-drupal-region="footer_bottom" data-menu-name="legal" data-menu-region="footer_bottom" class="flex flex-col sm:flex-row flex-wrap gap-[8px] sm:gap-[16px] text-smaller">
+											<li  data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom">
+										<a href="/agb" data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom" class="text-foreground/80 hocus:text-foreground" data-drupal-link-system-path="node/106">AGB</a>
+									</li>
+
+															<li  data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom">
+										<a href="/impressum" data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom" class="text-foreground/80 hocus:text-foreground" data-drupal-link-system-path="node/10">Impressum</a>
+									</li>
+
+															<li  data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom">
+										<a href="/datenschutz" data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom" class="text-foreground/80 hocus:text-foreground" data-drupal-link-system-path="node/11">Datenschutz</a>
+									</li>
+
+															<li  data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom">
+										<a href="/barrierefreiheitserklaerung" data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom" class="text-foreground/80 hocus:text-foreground" data-drupal-link-system-path="node/107">Barrierefreiheit</a>
+									</li>
+
+									<li  data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom">
+            <button type="button" data-cc="show-preferencesModal"  data-menu-name="legal" data-menu-level="0" data-menu-region="footer_bottom" class="text-foreground/80 hocus:text-foreground">
+              Cookies
+            </button>
+					</li>
+									</ul>
+	
+
+  </nav>
+
+</div>
+
+      </div>
+    </div>
+  </footer>
+
+  <div class="h-[var(--nav-height)] sm:h-0">
+      </div>
+
+  <div  class="region region--popup">
+        
+    <div class="fixed top-drupal left-drupal right-0 bottom-0 bg-black/40 z-modal"
+         x-data="{ popup_frontpage : $persist(true).using(sessionStorage)}"
+          x-show="popup_frontpage"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0"
+          x-transition:enter-end="opacity-100"
+          x-transition:leave="transition ease-in duration-300"
+          x-transition:leave-start="opacity-100"
+          x-transition:leave-end="opacity-0"
+          x-cloak>
+      <div  id="block-frontend-startseitenpopupmitbild" class="block block--id--frontend_startseitenpopupmitbild block--region--popup block--plugin--block_content block_content block_content--id--14 block_content--type--text_with_image block_content--view-mode--full cs-white fixed top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%] min-w-[340px] sm:max-w-[720px] flex images:h-full images:object-cover rounded-[var(--image-rounded)] overflow-hidden"
+                  >
+                  <button class="absolute top-[10px] left-[10px] display-block w-[22px] h-[22px] hocus:text-flashy transition"
+                  @click="popup_frontpage = false"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="fa6 fa6-regular fa6-xmark display-block w-full" fill="currentColor" viewBox="0 0 384 512"><!--! Font Awesome Pro 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2024 Fonticons, Inc. --><path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/></svg>
+          </button>
+        
+                  
+
+
+  <div  class="field field--entity--block_content field--bundle--text_with_image field--name--body field--type--text_with_summary field--view-mode--full ck-content w-full py-[32px] px-[24px] sm:p-[32px] sm:min-w-[360px]">
+                                                                  <h4 class="text-align-center"><span class="text-flashy"><strong>Zieh die ersten Spuren in den Schnee</strong></span></h4><p class="text-align-center"><strong>Wir öffnen früher!</strong></p><p class="text-align-center"><span class="text-flashy"><strong>Pre-Opening am 5. &amp; 6. und 12. &amp; 13. Dezember 2026.</strong></span></p><p class="text-align-center">Tageskarte zum Spezialpreis von <strong>CHF 45.– für Erwachsene.</strong><br><strong>Kinder bis 16 Jahre fahren gratis!</strong></p><p class="text-align-center">Täglicher Winterbetrieb ab 19. Dezember 2026.</p><p class="text-align-center"><strong>Tochen gleiti a Breil - Bis bald in Brigels</strong><br><br><a class="btn-filled-flashy" href="/pre-opening-5-6-12-13-dezember-2026" data-entity-type="node" data-entity-uuid="e761fc1b-0603-4925-a537-bfe7f97fe161" data-entity-substitution="canonical" title="PRE OPENING 5.-6. &amp; 12.-13. Dezember 2026"><strong>weitere Infos &amp; Tickets</strong></a></p>
+                                              </div>
+
+
+  
+              
+    <a href="/jobs"  class="max-sm:hidden imageblock w-full children:h-full sm:min-w-[360px] imageblock-linked">
+  
+  
+
+
+  
+
+  <div  class="field field--entity--media field--bundle--image field--name--field_media_image field--type--image field--view-mode--original">
+                                                      	    <img draggable="false" class="select-none" loading="eager" srcset="/sites/default/files/2026-11/surselvacarlojanka_ammann_20230226-223.jpg 1x" width="1500" height="1000" src="/sites/default/files/2026-11/surselvacarlojanka_ammann_20230226-223.jpg" alt="" />
+
+
+
+                                    </div>
+
+
+
+
+      </a>
+  
+              </div>
+    </div>
+  
+</div>
+
+  
+</div>
+
+  </div>
+
+  
+    <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.store('scrolled', false);
+      Alpine.store('linkify', true);
+      setCurrentBreakpoint();
+    });
+  </script>
+  <script src="/libraries/alpinejs-persist/dist/cdn.min.js"></script>
+  <script src="/libraries/alpinejs-intersect/dist/cdn.min.js"></script>
+  <script src="/libraries/alpinejs-collapse/dist/cdn.min.js"></script>
+  <script src="/libraries/alpinejs/dist/cdn.min.js"></script>
+    <script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js__d-ylvYzVyn7nGtFUhsoizz1o8wtOInlCxlxhlO88x0.js?scope=footer&amp;delta=1&amp;language=de&amp;theme=frontend&amp;include=eJxtzEsOgCAMhOELoRzJ8BgrCq2xNdHb6xbjZpL_W0wS2QqmJKxg8zEw43AZWoj1VkPzVAstFuXqWfdaMv5sSKeaNDcfwgbO76vCkQhVTBbI0zvfHsMarh7bAzoTPYg"></script>
+
+</body>
+</html>

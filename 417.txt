@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no" class="zs">
+	<head>
+		<meta charset="utf-8" />
+		<title>Stations de ski du QUEYRAS : Achat et rechargement de forfaits en ligne</title>
+		<meta name="description" content="Fini l'attente aux caisses : Achetez ou rechargez vos forfaits de ski en quelques clics et accédez directement aux domaines skiables du Queyras" />
+		<meta name="author" content="Régie des Stations de ski du Queyras (Hautes-Alpes)" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+		<!-- Facebook Open Graph -->
+		<meta property="fb:app_id" content="207420479451117" />
+		<meta property="og:site_name" content="Stations de ski du QUEYRAS : Achat et rechargement de forfaits en ligne" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Stations de ski du QUEYRAS : Achat et rechargement de forfaits en ligne" />
+		<meta property="og:url" content="https://queyras.skiperformance.com/fr/hiver/store" />
+		<meta property="og:description" content="Fini l'attente aux caisses : Achetez ou rechargez vos forfaits de ski en quelques clics et accédez directement aux domaines skiables du Queyras" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:image" content="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/bg-main.jpg" />
+		<!-- End Facebook Open Graph -->
+
+		<!-- Twitter Open Graph -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@skiperformance" />
+		<meta name="twitter:creator" content="@skiperformance" />
+		<meta name="twitter:title" content="Stations de ski du QUEYRAS : Achat et rechargement de forfaits en ligne" />
+		<meta name="twitter:description" content="Fini l'attente aux caisses : Achetez ou rechargez vos forfaits de ski en quelques clics et accédez directement aux domaines skiables du Queyras" />
+		<meta name="twitter:image" content="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/bg-main.jpg" />
+				<link rel="stylesheet" type="text/css" media="screen" href="https://cloud.skiperformance.com/media/css/shop-plugins.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="https://cloud.skiperformance.com/media/css/shop.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="https://cloud.skiperformance.com/media/css/merchants/queyras.css">
+			<!--FRAGMENT echoed: FRAG$queyras.skiperformance.com$fr$416$css_17_outer_page_css-->		<link rel="shortcut icon" href="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/favicon.png" type="image/png"/>
+		<link rel="icon" href="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/favicon.png" type="image/png"/>
+
+				<script src="https://www.google.com/recaptcha/enterprise.js?render=6LeX30kpAAAAAIZ-HrmlHKwbyirY6T1HDYl3Wnqs"></script>
+		<script src="https://cloud.skiperformance.com/media/js/jquery.min.js"></script>
+		<script src="https://cloud.skiperformance.com/media/js/chosen.jquery.min.js"></script>
+		<script src="https://cloud.skiperformance.com/media/zostrap/js/zostrap.min.js"></script>
+		<script src="https://cloud.skiperformance.com/media/js/modernizr-2.8.3.js"></script>
+		<script src="https://cloud.skiperformance.com/media/js/moment-2.24.0.js"></script>
+		<script src="https://cloud.skiperformance.com/media/js/vue/vue-2.6.11.min.js"></script>
+		<script src="https://cloud.skiperformance.com/media/js/shop/skp/skpStorage.js"></script>
+		<script src="https://cloud.skiperformance.com/media/js/shop/widget/buy/wallet_connector.js"></script>
+			<!--FRAGMENT echoed: FRAG$queyras.skiperformance.com$fr$416$js_17_outer_page_header_scripts-->
+		<script>
+			$(document).on('ZoStrap-preautobinder', function() {
+				$.datepicker.setDefaults({
+					closeText: 'Appliquer',
+					currentText: 'Aujourd\'hui',
+					firstDay: 1,
+					dateFormat: 'dd/mm/yy',
+					changeMonth: false,
+					changeYear: false,
+					beforeShow: function(input, inst) {
+						var calendar = inst.dpDiv;
+						requestAnimationFrame(function() {
+							calendar.position({
+								my: 'left top',
+								at: 'left bottom',
+								collision: 'none',
+								of: input,
+							});
+						});
+					}
+				});
+				$.timepicker.setDefaults({
+					beforeShow: function(input, inst) {
+						var calendar = inst.dpDiv;
+						requestAnimationFrame(function() {
+							calendar.position({
+								my: 'left top',
+								at: 'left bottom',
+								collision: 'none',
+								of: input,
+							});
+						});
+					}
+				});
+			});
+			$(document).on('ZoStrap-ready', function() {
+				if (ZoStrap.css_browser_selector_find.search("ie1") < 0) {
+					App.globals.loader_height = 150;
+					App.globals.zostrap_script_loaded = true;
+					// All scripts loaded
+					if (App.datatable_scripts_loaded) {
+						notifyAllScriptsLoaded();
+					} else {
+						$(window).off('datatable_scripts_loaded', null, notifyAllScriptsLoaded)
+							.on('datatable_scripts_loaded', notifyAllScriptsLoaded);
+					}
+					// this prevent open keyboard in mobile
+					$(document).ajaxComplete(function(event, request, settings) {
+						if ($('html').hasClass('mobile')) {
+							$('.datepicker, .zs-datepicker, .js-zostrap-datepicker').prop('readonly', true);
+						}
+					});
+				} else {
+					$('#content').remove();
+				}
+							});
+
+			function onContextmenu(event) {
+				var custom_tag = $(event.target).children('trk:first');
+				if (custom_tag.length > 0) {
+					event.preventDefault();
+					var tmp_bg_color = custom_tag.css('background-color');
+					// console.log(tmp_bg_color);
+					custom_tag
+						.css({'background-color': '#3cbce1'})
+						.animate({'backgroundColor': tmp_bg_color}, 1500);
+					var text = custom_tag.data('trk');
+					ZoStrap.copyToClipboard(text);
+				}
+			}
+		</script>
+
+		<script>
+		window.checkTermsAndPrivacyAuths = function () {
+		const cb = $('#register-form [type=checkbox][name^="auth_"]');
+
+		return (cb.length === 0 || cb.valid());
+	}
+
+	function Skp_AuthenticationManager() {
+		this.callbackUrl = null;
+		this.connectUrl = null;
+		this.state = null;
+		this.service_id = null;
+		this.access_mode = null;
+
+		this.getAccessMode = function () {
+			return this.access_mode;
+		}
+
+		this.setAccessMode = function (mode) {
+			this.access_mode = mode;
+		}
+
+		this.setCallbackUrl = function (callback_url) {
+			this.callbackUrl = callback_url;
+		}
+
+		this.hasServiceError = function () {
+			return window.authmanager_service_error;
+		}
+
+		this.getServiceErrorMessage = function () {
+			if (this.hasServiceError()) {
+				return window.authmanager_service_error.error_message;
+			}
+			return false;
+		}
+
+		this.clearError = function () {
+			window.authmanager_service_error = false;
+		}
+
+		this.removeStateFromUrl = function (url) {
+			const parsedUrl = new URL(url);
+			const searchParams = parsedUrl.searchParams;
+			searchParams.delete('state');
+
+			return parsedUrl.origin + parsedUrl.pathname + searchParams.toString();
+		}
+
+		this.addStateInConnectUrl = function () {
+			let url = this.connectUrl;
+
+			// removing eventually blank state
+			url = url.replace("&state&", "&");
+
+			// creating the state payload
+			const json_payload = JSON.stringify(this.state);
+
+			// adding it to the url
+			const statevar = "&state=" + this.rawurlencode(json_payload);
+
+			url += statevar;
+			this.connectUrl = url;
+
+			return url;
+		}
+
+		this.rawurlencode = function (str) {
+			return encodeURIComponent(str)
+				.replace(/!/g, '%21')
+				.replace(/'/g, '%27')
+				.replace(/\(/g, '%28')
+				.replace(/\)/g, '%29')
+				.replace(/\*/g, '%2A');
+		}
+
+		this.openConnectUrl = function (connectUrl, serviceId, mode, action, callback_route) {
+			if (checkTermsAndPrivacyAuths()) {
+				this.connectUrl = connectUrl;
+				this.state.id_service = serviceId;
+				this.state.redirect_url = this.callbackUrl;
+				this.state.mode = mode;
+
+				App.setCookie(
+					'authinfo_state',
+					JSON.stringify({action: action, id_service: serviceId, callback_route: callback_route}),
+										0.005,
+					window.location.hostname
+				);
+
+				const self = this;
+				$('#register-form [type=checkbox][name^="auth_"]').each(
+					function (idx, elem) {
+						self.state[elem.name] = elem.checked ? "Y" : "N";
+					}
+				)
+
+				this.state.user_operation = $('[type="hidden"][name="user_operation"]').val() || $('[type="radio"][name="user_operation"]:checked').val();
+
+				this.redirect_url = this.callbackUrl;
+
+				window.open(this.addStateInConnectUrl(), "_self");
+			}
+		}
+	}
+
+	window.Skp_AuthenticationManager = Skp_AuthenticationManager;
+
+	/**
+	 * @return {Skp_AuthenticationManager}
+	 */
+	Skp_AuthenticationManager.getInstance = function () {
+		if (!window.authmanager) {
+			window.authmanager = new Skp_AuthenticationManager();
+		}
+		return window.authmanager;
+	}
+
+	function AuthmanagerInit(callbackUrl) {
+		window.authmanager = new Skp_AuthenticationManager();
+		window.authmanager.setCallbackUrl(callbackUrl);
+		window.authmanager.state = {"id_service":0,"mode":"frontend","redirect_url":""};
+	}
+
+	window.authmanager_ready = true;
+
+	function togglePasswordType(elem) {
+		var icon = $(elem).find('.icon');
+		var input = $(elem).siblings('[name=password]');
+		if (input.is('[type="password"]')) {
+			icon.removeClass('zs-icon-eye').addClass('zs-icon-eye-bar');
+			input.attr('type', 'text');
+		} else {
+			icon.removeClass('zs-icon-eye-bar').addClass('zs-icon-eye');
+			input.attr('type', 'password');
+		}
+	}
+
+	if (Skp_AuthenticationManager.getInstance().hasServiceError()) {
+		const authmanager = Skp_AuthenticationManager.getInstance();
+		const error_element = 'authmanager_error_message';
+		document.getElementById(error_element).innerHTML = authmanager.getServiceErrorMessage();
+		// clearing error so that it will not show on next login/register action
+		authmanager.clearError();
+	}
+</script>
+		<script>
+			try {
+				AuthmanagerInit("https:\/\/queyras.skiperformance.com\/fr\/hiver\/store\/login");
+			} catch (e) {
+				location.reload();
+			}
+		</script>
+
+		<!-- Merchant Specific Code Before Start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" href="https://use.typekit.net/ivo0owz.css" as="style"><link rel="stylesheet" href="https://use.typekit.net/ivo0owz.css"><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;display=swap" rel="stylesheet"><style>@font-face {    font-family: "museo-sans";    src: url(https://use.typekit.net/af/2989c9/0000000â¦/31/l?primer=7cdcb44â¦&fvd=n5&v=3) format("woff2"), url(https://use.typekit.net/af/2989c9/0000000â¦/31/d?primer=7cdcb44â¦&fvd=n5&v=3) format("woff"), url(https://use.typekit.net/af/2989c9/0000000â¦/31/a?primer=7cdcb44â¦&fvd=n5&v=3) format("opentype");    font-display: auto;    font-style: normal;    font-weight: 500;    font-stretch: normal;}@font-face {    font-family: "switzer";    src: url(/media/merchants/chalmazel.skiperformance.com/fonts/switzer/switzer-900.woff2) format("woff2"), url(/media/merchants/chalmazel.skiperformance.com/fonts/switzer/switzer-900.woff) format("woff"), url(/media/merchants/chalmazel.skiperformance.com/fonts/switzer/switzer-900.ttf) format("truetype");    font-weight: 900;    font-display: swap;    font-style: normal;}:root {    --color-nv1: #FFFFFF;     --color-nv2: #7C9E46;     --color-nv3: #0D1D14;     --color-nv4: #D3DCC0;     --color-nv5: #F6F6F2;     --color-nv6: #000000;     --color-nv7: #C2C6C4; }.zs .page-header .top-header {background: var(--color-nv3, #0D1D14);}.zs .page-header .main-header {background: var(--color-nv2, #7C9E46);font-family: "Open Sans",Helvetica,sans-serif;font-weight:600;text-transform:uppercase;}.zs .page-header .zs-dropdown-menu a, .zs .page-header .zs-dropdown-menu label {color: var(--color-nv1, #FFFFFF);}.zs .page-header .zs-dropdown-menu a:hover {color: var(--color-nv3, #0D1D14);}.zs .page-header a, .zs .page-header a:hover {color: var(--color-nv1, #FFFFFF);}.zs .zs-dropdown-menu li:not(.mega-menu) .dropdown-level-one li {font-family: "Open Sans", Arial, Helvetica, sans-serif;text-transform:none;font-size: 14px;letter-spacing: -0.5px;}@media (min-width: 1024px) {    .zs .shoptabs-widget .shoptab-links {background: var(--color-nv2, #7C9E46);box-shadow: 0 0 30px 4px rgba(0, 0, 0, .15);}    .zs .shoptabs-widget .shoptab-links .tab-group .tab-link {color: #FFFFFF;font-size: 16px;}    .zs .shoptabs-widget .shoptab-links .tab-group .tab-link:hover {color: var(--color-nv3, #0D1D14);}    .zs .shoptabs-widget .shoptab-links .tab-group.active .tab-link {color: var(--color-nv3, #0D1D14);}    .zs .shoptabs-widget .shoptab-links .tab-group .tab-link.with-icon {border: solid 1px #FFFFFF; border-radius:7px;}    .zs .shoptabs-widget .shoptab-links .tab-group .tab-link.with-icon:hover {color: var(--color-nv3, #0D1D14);border: solid 1px #009196;}    .zs .shoptabs-widget .shoptab-links .tab-group.active .tab-link.with-icon {color: var(--color-nv3, #0D1D14);border: solid 1px #009196;}    .zs .shoptabs-widget .shoptab-links .tab-group.active .tab-link.with-icon .shoptab-icon {        background-color: #009196;}}@media (max-width: 767px) {.zs h1, .zs .page-title {font-size: 22px !important;}}.shoptab-container {background: var(--color-nv5, #F6F6F2);}html:not(.zs.shop-page-basket) .content, html:not(.zs.shop-page-config) .content, html:not(.zs.shop-page-confirm) .content, html:not(.zs.shop-page-personal-info) .content, html:not(.zs.shop-page-review-and-pay) .content {background: var(--color-nv5, #F6F6F2);}.zs .xs-white-fill {background-color: #F6F6F2;}.shoptab-description:before {content: "";    display: block;    position: absolute;    top: 50px;    left: 95%;    width: 150px;    height: 150px;    -webkit-mask: url(https://woody.cloudly.space/app/dist/guillestrois-queyras/img/svg/section-shape.svg) no-repeat;    mask: url(https://woody.cloudly.space/app/dist/guillestrois-queyras/img/svg/section-shape.svg) no-repeat;    background-color: #89815b;    transform: translateX(-50%) translateY(-35px);}@media (min-width: 1024px) {.zs .lg-gray-fff-fill {background-color: #FFFFFF;}.zs .highlight {color: var(--color-nv7, #C2C6C4);}}div.product-grid-description > h3 {color: var(--color-nv2, #7C9E46) !important; font-size: 2rem !important;}div.product-grid-block > a > img {border-radius:20px;}img.product-image {border-radius:20px;}section.product-description > h2 {font-size: 2.5rem;}section.product-practical-info > h2 {font-size: 2.5rem;}div.shoptab-description > div > h2 {font-size: 4rem;}div.shoptab-description > div > h3 {font-size: 2.5rem;}h2.buy-options-title {font-size: 2.5rem !important;}#choose_insert_promo_code > section {background-color: inherit;}@media (min-width: 768px) {.zs .promocode-form {max-width: 768px;} #promo_code {max-width:200px;}}@media (max-width: 767px) {.zs h1.shoptab-name, .zs .page-title {font-size: 2.5rem !important;}div.shoptab-description > div > h2 {font-size: 2rem;}div.shoptab-description > div > h3 {font-size: 1.8rem;}div.product-grid-description > h3 {font-size: 1.8rem !important;}.zs .button {font-size: 14px;}}div[id^='slide-']:before {content: "";position: absolute;bottom: -8px;right: 0;width: 100%;top: 0;background-image: url(https://woody.cloudly.space/app/dist/guillestrois-queyras/img/teaser-brush.png);background-color: rgba(0, 0, 0, 0);background-position: bottom;background-repeat: no-repeat;background-size: cover;pointer-events: none;}.zs .skp-slide .text-color-default {color: var(--color-nv1, #FFFFFF) !important;}.zs .skp-slide .text-color-main {color: var(--color-nv5, #F6F6F2) !important;}.zs .skp-slide .text-color-highlight {color: var(--color-nv2, #7C9E46) !important;}@media (min-width: 768px) {.skp-slide .skp-slide-content {width: 95%;}}h1.skp-slide-title {text-shadow: 0 5px 5px rgba(0, 0, 0, .5);line-height:1em; padding: 12px 25px; padding-top: 14px;}h3.skp-slide-text {font-size: 1.5rem;font-weight: 700;text-shadow: 0 3px 5px rgba(0, 0, 0, .5);line-height:1 ;font-family: "Open Sans", Helvetica, sans-serif !important;margin-top: 15px;}.zs h1, .zs h2, .zs h3, .zs h4, .zs h5, .zs h6 {color: var(--color-nv2, #7C9E46) !important;}.zs h1, .zs h2, .zs h3 {font-family: "Amatic SC",sans-serif; font-weight: bold; letter-spacing:-1.2px;}.zs h1, .zs .text-1 {font-size: 4rem;}.zs h2, .zs .text-2 {font-size: 2.5rem;}.zs h3, .zs .text-3 {font-size: 2rem;}.zs.shop-page-review-and-pay .card-title h2, .zs.shop-page-review-and-pay h2.card-title {font-size: 1.8rem;}.zs .offers-section {border-top: 0px;background: #F6F6F2;background: linear-gradient(180deg, rgba(246, 246, 242, 1) 0%, rgba(255, 255, 255, 1) 20%);}.offer-block {background-color: #0D1D14 !important; color: var(--color-nv1, #FFFFFF);border-radius: 15px;}div.js-offer-scroller > div > div > img {border-radius: 15px 15px 0px 0px}div.js-offer-scroller > div > div > a > img {border-radius: 15px 15px 0px 0px}h3.xs-text-20 {font-size: 1.6rem !important; color: var(--color-nv1, #FFFFFF) !important;}div.js-offer-scroller > div > div > div.main-color {color: var(--color-nv1, #FFFFFF) !important;}div.js-offer-scroller > div > div > a > div.main-color {color: var(--color-nv1, #FFFFFF) !important;}.zs .button {background-color: #0D1D14;color: #FFFFFF;border-color: #FFFFFF; border: solid 1px;font-weight:600;}.zs .button:hover {background-color: #7C9E46 !important;border-color: #7C9E46 !important; border: solid 1px;}.zs .buy-button:hover {color:#FFFFFF; background: #0D1D14 !important; border-color: #0D1D14;}.zs .buy-button {color:#FFFFFF; background: #7C9E46 !important; border-color: #7C9E46;}.zs .page-footer-wrapper {background: var(--color-nv2, #7C9E46); color: var(--color-nv1, #FFFFFF);font-size:15px;letter-spacing:-0.3px;font-family: "Open Sans", Arial, Helvetica, Sans-Serif;}.zs .page-footer-wrapper .footer-title {color: var(--color-nv1, #FFFFFF);font-family: "Open Sans",Helvetica,sans-serif;text-transform:uppercase;font-size:17px;}.zs .page-footer-wrapper a:not(.button) {color: var(--color-nv7, #C2C6C4); font-size: 14px; letter-spacing: -0.5px;}.zs .page-footer-wrapper a:not(.button):hover {color: var(--color-nv1, #FFFFFF) !important;}.zs .page-footer-wrapper .zs-menu a {color: var(--color-nv1, #FFFFFF); font-size: 14px; letter-spacing: -0.5px;}.zs .page-footer-wrapper .zs-menu a:hover {color: var(--color-nv3, #0D1D14) !important;}html.zs .page-subfooter {background: var(--color-nv3, #0D1D14); color: var(--color-nv7, #C2C6C4);}#js-page-footer > footer.page-subfooter > div > div > div > nav > ul > li > a {color: var(--color-nv7, #C2C6C4);}#js-page-footer > footer.page-subfooter > div > div > div > nav > ul > li > a:hover {color: var(--color-nv1, #FFFFFF) !important;}#page-footer:before {content: "";    position: absolute;    bottom: 0;    width: 100%;    height: 300px;    -webkit-mask: url(https://woody.cloudly.space/app/dist/guillestrois-queyras/img/svg/section-mountain.svg) no-repeat;    mask: url(https://woody.cloudly.space/app/dist/guillestrois-queyras/img/svg/section-mountain.svg) no-repeat;    background-color: #0d1d14;}[id^="validity_start-pg_"] {border:5px solid #ff0000 !important;}.zs .xs-gray-eee-fill {background-color: #ffff !important;}</style>
+<!-- Merchant Specific Code Before End-->	</head>
+	<body class="xs-relative skp-production">
+		<div class="loader-wrapper active xs-gray-f0f0f0-fill"><div class="loader"><span></span></div></div>
+		<!-- BEGINNING OF PAGE CONTROLLER: Shop - ACTION: init - VIEW: shop/pages/outer_page -->
+		<!-- HEADER -->
+		<header id="js-page-header" class="page-header xs-fixed xs-r0 xs-l0 xs-t0 lg-relative xs-text-14 lg-text-16 xs-relative xs-z1">
+		<div class="top-header xs-relative xs-z2 xs-hide lg-block">
+	<div class="container">
+		<ul class="list-unstyled xs-text-right">
+			<!-- help link -->
+			<li class="xs-inline-block xs-align-top xs-pr1">
+				<a href="#" class="help-link top-level hover-underline" onclick="App.goTo('/fr/hiver/support/help'); return false;">Aide</a>
+			</li>
+			<!-- season menu -->
+			<li class="header-season-menu xs-inline-block xs-text-left">
+				<div class="zs-navbar">
+					<ul class="zs-dropdown-menu">
+								<!--FRAGMENT returned: FRAG$queyras.skiperformance.com$fr$416$Controller_Shop$getSeasonMenu$header$-->					</ul>
+				</div>
+			</li>
+			<!-- language menu -->
+			<li class="header-language-menu xs-inline-block xs-text-left">
+				<div class="zs-navbar">
+					<ul class="zs-dropdown-menu">
+						<li class="language-menu has-children">
+	<input type="checkbox" name="language_selector" id="language_selector_header">
+	<label class="current-language top-level has-arrow pointer" for="language_selector_header">
+	<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+	FR	</label>
+	<ul class="dropdown-level-one caps">
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/en/winter/store#/en/winter/buy');return false;" class="xs-nowrap">
+				<img alt="en" src="https://cloud.skiperformance.com/media/img/flags/en.png" class="flag-icon">
+				EN			</a>
+		</li>
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy');return false;" class="xs-nowrap">
+				<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+				FR			</a>
+		</li>
+			</ul>
+</li>
+					</ul>
+				</div>
+			</li>
+	</ul>
+	</div>
+</div>
+<div class="js-zostrap-sticky-wrapper">
+	<div id="js-main-header" class="main-header xs-white-fill js-zostrap-sticky">
+		<div class="container">
+			<div class=" grid xs-grid--center xs-height-full">
+				<!-- mobile menu -->
+				<div class="header-mobile-menu gc lg-hide">
+					<div class="header-menu-button pointer js-zs-accordion-menu-mobile-toggle xs-text-center xs-relative" data-nav_id="js-zs-nav-mobile">
+						<i class="zs-accordion-menu-mobile-toggle zs-icon-mobile-menu xs-text-32 xs-center"></i>
+					</div>
+				</div>
+				<!-- logo -->
+				<div class="header-logo-wrapper gc lg-gc--none xs-text-center lg-text-left lg-mr3">
+					<a href="https://queyras.skiperformance.com/fr/hiver/store" class="header-logo">
+						<img src="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/logo.png" />
+					</a>
+				</div>
+				<!-- product and support menus -->
+				<div class="header-desktop-menu gc xs-hide lg-block">
+					<div id="zs-dropdown-menu-header-left" class="zs-navbar">
+						<ul class="left-menu zs-dropdown-menu js-zs-dropdown-menu">
+							<!-- product menu -->
+										<li class="product-menu products-10  has-children">
+			<a href="javascript:void(0)" class="main-level has-arrow xs-relative">
+				Nos produits / forfaits			</a>
+			<ul class="dropdown-level-one">
+																			<li class="has-children ">
+							<a href="#/fr/hiver/buy?skugroup_id=7489">ACCUEIL</a>
+															<ul class="dropdown-level-two">
+																			<li>
+											<a href="#/fr/hiver/buy?skugroup_id=7489&product_id=25672&bookable_y_n_a=a">Carte MyQueyras</a>
+										</li>
+																			<li>
+											<a href="#/fr/hiver/buy?skugroup_id=7489&product_id=31168&bookable_y_n_a=a">Forfait saison</a>
+										</li>
+																	</ul>
+													</li>
+											<li class="has-children ">
+							<a href="#/fr/hiver/buy?skugroup_id=5963">Forfaits SAISON</a>
+															<ul class="dropdown-level-two">
+																			<li>
+											<a href="#/fr/hiver/buy?skugroup_id=5963&product_id=31168&bookable_y_n_a=a">Forfait saison</a>
+										</li>
+																	</ul>
+													</li>
+											<li class="has-children ">
+							<a href="#/fr/hiver/buy?skugroup_id=5422">💎 CARTE MYQUEYRAS</a>
+															<ul class="dropdown-level-two">
+																			<li>
+											<a href="#/fr/hiver/buy?skugroup_id=5422&product_id=25672&bookable_y_n_a=a">Carte MyQueyras</a>
+										</li>
+																	</ul>
+													</li>
+											<li class="">
+							<a href="#/fr/hiver/buy?is_promo=1&promo_connector_id=284">Promo</a>
+													</li>
+												</ul>
+		</li>
+		<!--FRAGMENT returned: FRAG$queyras.skiperformance.com$fr$416$Controller_Shop$getProductMenu-->														<!-- information menu -->
+							<li class="information-menu has-children"><a href="javascript:void(0)" class="main-level has-arrow xs-relative">Information</a>
+								<ul class="dropdown-level-one">
+									<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/prices">Tableau de tarifs</a></li>
+<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/service">Service Client</a></li>
+<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/faq">FAQ</a></li>
+
+<script>
+	function handleMenuItemClick() {
+		closeFooterMenuInformation();
+	}
+</script>
+								</ul>
+							</li>
+													</ul>
+					</div>
+				</div>
+			<!-- user menu -->
+				<div class="header-user-menu gc xs-hide lg-block lg-gc--none lg-mr3">
+					<div class="user-block xs-inline-block xs-align-top ">
+							<div class="user-not-logged inline-block">
+							<i class="zs-icon-login xs-align-text-bottom xs-mr04"></i>
+							<a href="#"  onclick="App.openLoginModal();return false;" class="main-level hover-underline xs-relative xs-nowrap">Connexion</a>
+							/
+							<a  href="#" onclick="App.openLoginModal('registration');return false;" class="main-level hover-underline xs-relative xs-nowrap">Création de compte</a>
+						</div>
+						</div>
+				</div>
+			<!-- basket -->
+				<div class="header-basket-wrapper gc xs-relative xs-text-right lg-gc--none">
+					<!-- BEGINNING OF PAGE CONTROLLER: Shop_Widget_Basket - ACTION: top_minibasket - VIEW: shop/widgets/top_minibasket -->
+<section class="header-basket hover-underline xs-nowrap js-header-basket">
+	<a href = "#" class="xs-inline-block xs-relative" onclick = "App.goTo('/fr/hiver/basket'); return false;">
+		<span class="bold">0</span>
+		<span class="zs-icon-shopping-cart xs-text-24 xs-align-middle"></span>
+		<noobserved id="js-booking_item_countdown" class="booking-countdown xs-inline-block" title="Minuterie indiquant le temps durant lequel les billets sont réservés."></noobserved>
+	</a>
+</section>
+<script>
+$(document).ready(function(){
+	var empty = true;
+	if (empty)
+		$('.js-header-basket').addClass('empty-basket');
+	else
+		$('.js-header-basket').removeClass('empty-basket');
+	App.globals.top_minibacket_countdown_run = false;
+});
+</script>
+
+<!-- END OF PAGE CONTROLLER: Shop_Widget_Basket - ACTION: top_minibasket - VIEW: shop/widgets/top_minibasket -->				</div>
+			</div>
+		</div>
+	</div>
+</div>
+	</header>
+		<!-- END HEADER -->
+
+	<div id="js-page-content_wrapper" class="content-wrapper">
+		<div id="home-message"
+			  class="home-message xs-py4 xs-px2 xs-text-center xs-relative js-hide"
+			  style="background-image: url(https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/bg-main.jpg)">
+			<section class="home-message-text xs-r0 xs-l0">
+				<div class="container">
+					<h1 class="page-title xs-mx-auto xs-p2 sm-inline-block md-px4 md-py3">
+						<span>Billetterie en ligne des stations du QUEYRAS</span>
+					</h1>
+					<button
+						class="button home-message-button xs-width-full sm-block sm-width-auto sm-mx-auto sm-mt2 md-mt3 lg-button--lg"
+						onclick="App.goTo('/fr/hiver/support/help');return false;"
+						type="button">Comment ça marche ?</button>
+				</div>
+			</section>
+		</div>
+		<!-- what is this? -->
+		<div id="js-top-user_merchant_message" class="top-banner page-message page-message--error" style="display:none;"></div>
+
+		<!-- ribbon -->
+		<div id="ribbon" class="ribbon xs-hide md-block md-py3 md-text-14">
+			<div class="container">
+				<ol class="breadcrumb"></ol>
+			</div>
+		</div>
+
+		<!-- content -->
+		<div id="content" class="content"></div>
+	</div>
+
+	<div id="js-page-footer" class="page-footer-wrapper xs-z1 xs-text-center lg-text-left">
+		<footer id="page-footer" class="page-footer lg-py3">
+	<div class="container">
+		<div class="grid">
+			<div class="gc xs-gc12 lg-gc--auto">
+				<div class="grid xs-text-left lg-ml1-">
+
+					<!-- BUY TICKETS -->
+							<div class="buy-tickets-menu gc xs-gc12 lg-gc--auto">
+			<div class="zs-navbar xs-border-top xs-border-left xs-border-right xs-mt2 xs-mx2 lg-m0 lg-border-none">
+				<ul class="zs-menu js-zs-menu-onresize js-menu-footer">
+					<li class="has-children">
+						<input type="checkbox" name ="footer-menu-buy_tickets" id="footer-menu-buy_tickets">
+						<label class="footer-title caps bold" for="footer-menu-buy_tickets">Acheter/recharger un forfait</label>
+						<ul class="js-menu-footer-skugroups">
+																								<li onclick="closeFooterMenuSkugroups()"><a href="#/fr/hiver/buy?skugroup_id=7489">ACCUEIL</a></li>
+																	<li onclick="closeFooterMenuSkugroups()"><a href="#/fr/hiver/buy?skugroup_id=5963">Forfaits SAISON</a></li>
+																	<li onclick="closeFooterMenuSkugroups()"><a href="#/fr/hiver/buy?skugroup_id=5422">💎 CARTE MYQUEYRAS</a></li>
+																	<li onclick="closeFooterMenuSkugroups()"><a href="#/fr/hiver/buy?is_promo=1&promo_connector_id=284">Promo</a></li>
+																					</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<script>
+			function closeFooterMenuSkugroups(event)
+			{
+				$('#footer-menu-buy_tickets').prop('checked', false);
+			}
+		</script>
+	
+					<!-- INFORMATION -->
+					<div class="gc xs-gc12 lg-gc--auto">
+						<div class="zs-navbar xs-border-left xs-border-right xs-mx2 lg-m0 lg-border-none">
+							<ul class="zs-menu js-zs-menu-onresize js-menu-footer">
+								<li class="has-children">
+									<input type="checkbox" name ="footer-menu-information" id="footer-menu-information">
+									<label class="footer-title caps bold" for="footer-menu-information">Information</label>
+									<ul>
+										<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/prices">Tableau de tarifs</a></li>
+<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/service">Service Client</a></li>
+<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/faq">FAQ</a></li>
+
+<script>
+	function handleMenuItemClick() {
+		closeFooterMenuInformation();
+	}
+</script>
+									</ul>
+								</li>
+							</ul>
+																				</div>
+						<script>
+							function closeFooterMenuInformation(event)
+							{
+								$('#footer-menu-information').prop('checked', false);
+							}
+						</script>
+					</div>
+									</div>
+											</div>
+						<div class="contact-us gc xs-gc12 xs-px2 xs-py3 lg-p0 lg-order1 lg-gc3">
+				<div class="footer-title caps bold xs-pt04 xs-mb1 xs-hide lg-block">Contactez nous</div>
+				<p>Régie Syndicale des Stations du Queyras <br>Adresse: 145 Impasse entre les Aigues<br />Clot La Chalp<br />05350 MOLINES-EN-QUEYRAS <br>Téléphone: 04.92.45.83.18 <br>Email: info@stationsqueyras.com</p>									<div class="open-in-tab institutional-link">
+						<i class="zs-icon-globe xs-align-top"></i>
+						<a href="https://lequeyras.com/" target="_blank">Site de l'Office de Tourisme</a>
+					</div>
+							</div>
+						<div class="payment-methods gc xs-gc12 xs-pb3 lg-px2 lg-order0 lg-gc3 lg-pb0 lg-text-center">
+				<div class="footer-title caps bold xs-pt04 xs-mb2">Méthode de paiement</div>
+				<img srcset="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/img_credit-cards.png 2.5x" src="https://cloud.skiperformance.com/media/merchants/queyras.skiperformance.com/img/custom/default/img_credit-cards.png" class="credit-card-image xs-mx-auto xs-block" />
+			</div>
+		</div>
+	</div>
+</footer>
+<footer class="page-subfooter xs-py2 xs-text-14 lg-py1">
+	<div class="container">
+		<div class="grid xs-grid--center">
+			<div class="gc xs-gc12 xs-mb1 lg-gc--auto lg-mb0">
+				<nav class="lg-inline-block">
+					<ul class="list-unstyled xs-mb3 lg-mb0">
+						<li class="md-inline-block"><a href="#" onclick="App.goTo('/fr/hiver/support/terms');return false;">CGVU 2026/2027</a><span class="xs-hide md-inline-block"> &nbsp;|&nbsp; </span></li>
+						<li class="md-inline-block"><a href="#" onclick="App.goTo('/fr/hiver/support/privacy');return false;">Politique de confidentialité</a><span class="xs-hide md-inline-block"> &nbsp;|&nbsp; </span></li>
+						<li class="md-inline-block"><a href="#" onclick="App.goTo('/fr/hiver/support/cookie');return false;">Politique de cookies</a><span class="xs-hide md-inline-block"> &nbsp;|&nbsp; </span></li>
+						<li class="md-inline-block"><a href="#" onclick="App.goTo('/fr/hiver/support/european_accessibility_act');return false;">Accessibilité</a></li>
+					</ul>
+				</nav>
+				<div class="share-links xs-text-14 xs-mb1 lg-inline-block lg-mb0">
+	<span class="xs-hide lg-inline-block">&nbsp;|&nbsp; </span>
+	<div class="footer-share caps bold xs-mb04 lg-inline-block lg-mb0 xs-mr04">Partager</div>
+	<div class="xs-align-middle lg-inline-block">
+		<!-- Facebook -->
+		<a class="js-share-button share-button share-facebook xs-inline-block xs-py1" href="javascript:void(0);"
+			data-href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Fqueyras.skiperformance.com%2Ffr%2Fhiver%2Fstore"><i class="zs-icon-facebook"></i>
+		</a>
+
+		<!-- Twitter -->
+		<a class="js-share-button share-button share-twitter xs-inline-block xs-py1" href="javascript:void(0);"
+			data-href="http://twitter.com/share?url=https%3A%2F%2Fqueyras.skiperformance.com%2Ffr%2Fhiver%2Fstore&amp;text=Stations+du+Queyras" target="_blank"><i class="zs-icon-twitter"></i>
+		</a>
+
+		<!-- LinkedIn -->
+		<a class="js-share-button share-button share-linkedin xs-inline-block xs-py1" href="javascript:void(0);"
+			data-href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fqueyras.skiperformance.com%2Ffr%2Fhiver%2Fstore" target="_blank"><i class="zs-icon-linkedin"></i>
+		</a>
+	</div>
+</div>
+
+<script>
+	$('.js-share-button').on('click', function (e) {
+		e.preventDefault();
+		window.open($(this).data('href'), 'social', "resizable=yes,fullscreen=yes,location=no");
+	});
+</script>
+				<div class="xs-align-middle xs-mb2 lg-inline-block lg-mb0">
+					<span class="xs-hide lg-inline-block"> &nbsp;|&nbsp; </span>
+						<ul class="list-unstyled xs-inline-block">
+			<li class="xs-inline-block xs-mr12 lg-mr04">
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/en/winter/store#/en/winter/buy');return false;">
+				<img alt="en" src="https://cloud.skiperformance.com/media/img/flags/en.png" class="flag-footer">
+			</a>
+		</li>
+			<li class="xs-inline-block xs-mr12 lg-mr04">
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy');return false;">
+				<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-footer">
+			</a>
+		</li>
+		</ul>
+				</div>
+			</div>
+			<div class="copyright caps lh5 gc bold xs-gc12 lg-nowrap lg-gc--none lg-text-right">
+				<span>Copyright 2026</span>
+				<span class="xs-hide lg-inline-block"> &nbsp;|&nbsp; </span>
+				<a href="http://www.skiperformance.com/" target="_blank" class="xs-block lg-inline-block"><i>Powered by Skiperformance</i></a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script>
+	$(document).ready(function()
+	{
+		App.pageSetUp(function()
+		{
+			$(document).off('ZoStrap-resize', null, resizeMenu).on('ZoStrap-resize', null, null, resizeMenu);
+			changeMenuTypes(getMenuType());
+		});
+	});
+
+	function resizeMenu(event) {
+		changeMenuTypes(getMenuType());
+	}
+	function getMenuType()
+	{
+		var val = 'normal';
+		if (ZoStrap.viewport.width < ZoStrap.breakpoints.lg)
+		{
+			val = 'accordion';
+		}
+		return val;
+	}
+	function changeMenuTypes(val)
+	{
+		$('.js-zs-menu-onresize').removeClass('zs-accordion-menu zs-dropdown-menu zs-menu');
+		//$('.js-zs-menu-onresize input[type="checkbox"]').addClass('js-hide');
+		if (val == 'accordion')
+		{
+		//$('.js-zs-menu-onresize input[type="checkbox"]').removeClass('js-hide');
+			$('.js-zs-menu-onresize').addClass('zs-accordion-menu');
+		} else if (val == 'dropdown')
+		{
+			$('.js-zs-menu-onresize').addClass('zs-dropdown-menu');
+		} else if (val == 'normal')
+		{
+			$('.js-zs-menu-onresize').addClass('zs-menu');
+		}
+	}
+</script>
+<!--FRAGMENT returned: FRAG$queyras.skiperformance.com$fr$416$Controller_Shop$getFooter$-->	</div>
+
+	<!-- necessary for site to work -->
+	<nav style="display:none;">
+		<ul>
+<!-- NOTE: Notice the gaps after each icon usage <i></i>..
+Please note that these links work a bit different than
+traditional href="" links. See documentation for details.
+-->
+	<li>
+		<a href="/fr/hiver/buy"><span class="menu-item-parent">Achat</span></a>
+	</li>
+
+	<li>
+		<a href="/fr/hiver/basket"><span class="menu-item-parent">Panier</span></a>
+		<ul>
+			<li>
+				<a href="/fr/hiver/buy/user_info?force=1"><span class="menu-item-parent">Infos utilisateur</span></a>
+				<ul>
+					<li>
+						<a href="/fr/hiver/buy/configure"><span class="menu-item-parent">Attribution</span></a>
+						<ul>
+							<li>
+								<a href="/fr/hiver/buy/review_and_pay"><span class="menu-item-parent">Vérification et paiement</span></a>
+								<ul>
+									<li>
+										<a href="/fr/hiver/buy/confirm_purchase/OK"><span class="menu-item-parent">Confirmer</span></a>
+									</li>
+									<li>
+										<a href="/fr/buy/confirm_purchase/OK"><span class="menu-item-parent">Confirmer</span></a>
+									</li>
+									<li>
+										<a href="/fr/hiver/buy/confirm_purchase"><span class="menu-item-parent">Confirmer</span></a>
+									</li>
+									<li>
+										<a href="/fr/buy/confirm_purchase"><span class="menu-item-parent">Confirmer</span></a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="/fr/hiver/buy/user_info"><span class="menu-item-parent">Infos utilisateur</span></a>
+				<ul>
+					<li>
+						<a href="configure"><span class="menu-item-parent">Attribution</span></a>
+						<ul>
+							<li>
+								<a href="review_and_pay"><span class="menu-item-parent">Vérification et paiement</span></a>
+								<ul>
+									<li>
+										<a href="confirm_ok"><span class="menu-item-parent">Confirmer</span></a>
+									</li>
+									<li>
+										<a href="confirm"><span class="menu-item-parent">Confirmer</span></a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</li>
+
+	<li>
+		<a href="/fr/hiver/account"><span class="menu-item-parent">Mon compte</span></a>
+		<ul>
+			<li>
+				<a href="/fr/hiver/personal_info"><span class="menu-item-parent">Infos personnelles</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/manage_invoice"><span class="menu-item-parent">Données de facturation</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/communication_preferences"><span class="menu-item-parent">Abonnement newsletter</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/manage_password"><span class="menu-item-parent">Mon mot de passe</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/manage_Skicards"><span class="menu-item-parent">Gestion de mes Keycards</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/manage_team"><span class="menu-item-parent">Gestion de ma tribu</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/order_history"><span class="menu-item-parent">Historique des commandes</span></a>
+				<ul>
+					<li>
+						<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/order_details/:id" data-href="/fr/hiver/order_details/:id"><span class="menu-item-parent">Détail de la commande</span></a>
+						<ul>
+							<li>
+								<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/order_details/:order_id/refund_request/:id" data-href="/fr/hiver/order_details/:order_id/refund_request/:id"><span class="menu-item-parent">Demande d'annulation</span></a>
+							</li>
+							<li>
+								<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/order_details/:order_id/refund_request" data-href="/fr/hiver/order_details/:order_id/refund_request"><span class="menu-item-parent">Demande d'annulation</span></a>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="/fr/hiver/manage_tickets"><span class="menu-item-parent">Tickets</span></a>
+				<ul>
+					<li>
+						<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/ticket_details/:id" data-href="/fr/hiver/ticket_details/:id"><span class="menu-item-parent">Ticket details</span></a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="/fr/hiver/wallet"><span class="menu-item-parent">Porte-monnaie électronique</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/manage_account"><span class="menu-item-parent">Mes données personnelles</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/b2b_manage_virtualcard"><span class="menu-item-parent">Gestion des cartes virtuelles</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/b2b_report"><span class="menu-item-parent">Rapport administrateur</span></a>
+			</li>
+		</ul>
+	</li>
+
+	<li>
+		<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/guest/order_details/:id/:ref_num" data-href="/fr/hiver/guest/order_details/:id/:ref_num"><span class="menu-item-parent">Détail de la commande</span></a>
+		<ul>
+			<li>
+				<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/guest/order_details/:order_id/:ref_num/refund_request/:id" data-href="/fr/hiver/guest/order_details/:order_id/:ref_num/refund_request/:id"><span class="menu-item-parent">Demande d'annulation</span></a>
+			</li>
+			<li>
+				<a class="js-skp-breadcrumbs_fix" href="/fr/hiver/guest/order_details/:order_id/:ref_num/refund_request" data-href="/fr/hiver/guest/order_details/:order_id/:ref_num/refund_request"><span class="menu-item-parent">Demande d'annulation</span></a>
+			</li>
+		</ul>
+	</li>
+
+	<li>
+		<a href="/fr/hiver/support"><span class="menu-item-parent">Information</span></a>
+		<ul>
+			<li>
+				<a href="/fr/hiver/support/service"><span class="menu-item-parent">Service Client</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/support/faq"><span class="menu-item-parent">FAQ</span></a>
+			</li>
+
+			<li>
+				<a href="/fr/hiver/support/prices"><span class="menu-item-parent">Tableau de tarifs</span></a>
+			</li>
+		</ul>
+	</li>
+
+	<li>
+		<ul>
+			<li>
+				<a href="/fr/hiver/support/terms"><span class="menu-item-parent">CGVU 2026/2027</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/support/privacy"><span class="menu-item-parent">Politique de confidentialité</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/support/cookie"><span class="menu-item-parent">Politique de cookies</span></a>
+			</li>
+			<li>
+				<a href="/fr/hiver/support/european_accessibility_act"><span class="menu-item-parent">Accessibilité</span></a>
+			</li>
+		</ul>
+	</li>
+</ul>
+	</nav>
+
+	<div id="no-browser-support" class="modal">
+		<div class="modal-dialog">
+			<header class="modal-header">
+				<!-- language menu -->
+				<div id="js-modal_no_ie-header-lang_menu" class="zs-navbar xs-mt1-" style="display:none;">
+					<ul class="zs-dropdown-menu xs-float-right">
+						<li class="language-menu has-children">
+	<input type="checkbox" name="language_selector" id="language_selector_modal-ie8">
+	<label class="current-language top-level has-arrow pointer" for="language_selector_modal-ie8">
+	<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+	FR	</label>
+	<ul class="dropdown-level-one caps">
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/en/winter/store#/en/winter/buy');return false;" class="xs-nowrap">
+				<img alt="en" src="https://cloud.skiperformance.com/media/img/flags/en.png" class="flag-icon">
+				EN			</a>
+		</li>
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy');return false;" class="xs-nowrap">
+				<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+				FR			</a>
+		</li>
+			</ul>
+</li>
+					</ul>
+				</div>
+				<!-- end language menu -->
+			</header>
+			<div class="modal-content">
+				<div style="margin-bottom: 16px;"><b>Nous sommes désolés, mais ce site ne supporte pas ce navigateur.</b><br><br> S'il vous plaît utiliser un navigateur moderne.</div>
+				<div>
+					<a href="https://www.google.com/chrome/browser/desktop/index.html" target="_blank">Télécharger la dernière version de Google Chrome</a>				</div>
+			</div>
+		</div>
+	</div>
+
+		<!-- LOADING SPINNER -->
+	<div class="modal fade modal-loader js-modal-z_order" id="ajax_loading" tabindex="-1" role="dialog" style="display: none;">
+		<div class="modal-dialog">
+			<div class="modal-content alert-info xs-text-center">
+				<div class="xs-relative xs-my1 xs-mx3" style="height: 60px;">
+					<div class="loader active"><span></span></div>
+				</div>
+				<h2 id="ajax_loading_text" class="xs-pt1">Chargement...</h2>
+			</div>
+		</div>
+	</div>
+	<!-- END LOADING SPINNER -->
+
+	<!-- DIALOG BOX -->
+	<div class="modal fade js-modal-z_order" id="message_box" tabindex="-1" role="dialog" style="display: none;">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<button type="button" class="modal__close close" data-dismiss="modal"><div class="zs-icon-close-thin main-color xs-text-24 js-zostrap-hide-modal"></div></button>
+				<div class="modal__body xs-text-center">
+					<div id="message_text" class="message-text xs-mb0 bold"></div>
+					<div id="message_text_extra"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- END DIALOG BOX -->
+
+
+	<!-- MODAL CONTAINER -->
+	<div id="js-multi_modal_container" class="multi-modal2">
+		<!-- MODAL CONTENT - used on review page for update profile and language menu -->
+		<div id="modal_content" class="modal fade" style="display:none">
+			<div id="modal-layout" class="modal-dialog">
+				<div class="modal__content">
+					<header class="modal__header">
+						<!-- language menu -->
+						<div id="js-modal_content-header-lang_menu" class="modal-language-menu zs-navbar xs-pt1" style="display:none;">
+							<ul class="zs-dropdown-menu xs-float-right">
+								<li class="language-menu has-children">
+	<input type="checkbox" name="language_selector" id="language_selector_modal-content">
+	<label class="current-language top-level has-arrow pointer" for="language_selector_modal-content">
+	<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+	FR	</label>
+	<ul class="dropdown-level-one caps">
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/en/winter/store#/en/winter/buy');return false;" class="xs-nowrap">
+				<img alt="en" src="https://cloud.skiperformance.com/media/img/flags/en.png" class="flag-icon">
+				EN			</a>
+		</li>
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy');return false;" class="xs-nowrap">
+				<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+				FR			</a>
+		</li>
+			</ul>
+</li>
+							</ul>
+						</div>
+						<!-- end language menu -->
+						<a id="js-modal-close" class="modal__close" data-dismiss="modal">
+							<i class="zs-icon-close-thin main-color xs-text-24 js-zostrap-hide-modal"></i>
+						</a>
+					</header>
+					<div id ="modal_content_html" class="modal__body"></div>
+				</div>
+			</div>
+		</div>
+		<!-- END MODAL CONTENT -->
+		<!-- DIALOG CONFIRM - used for yes or no questions -->
+		<div class="modal fade js-modal-z_order zs" id="confirm_box" tabindex="-1" role="dialog" style="display: none;">
+			<div class="modal-dialog modal-dialog-sm">
+				<div class="modal-content alert-info delete-confirm">
+					<div id="confirm_message_text" class="bold xs-mb2"></div>
+					<div class="xs-p1">
+						<button id="btn_NO" type="button" class="button button--secondary">NO</button>
+						<button id="btn_YES" type="button" class="button">Oui</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- END DIALOG CONFIRM -->
+	</div>
+	<!-- END MODAL CONTAINER -->
+
+	<!-- mobile menu links -->
+	<!-- BEGINNING OF PAGE CONTROLLER: Shop_Widget_Mobile - ACTION: header_menu - VIEW: shop/widgets/menu/mobile_header_menu -->
+<div id="js-zs-nav-mobile" class="mobile-menu zs-navbar xs-w4 js-zs-navbar xs-text-20">
+	<!-- close -->
+	<div class="zs-accordion-menu-mobile-close pointer xs-text-right xs-p12 js-zs-accordion-menu-mobile-close" data-nav_id="js-zs-nav-mobile">
+		<i class="zs-icon-close-thin xs-text-28"></i>
+	</div>
+	<!-- menu -->
+	<ul class="zs-accordion-menu animated js-zs-accordion-menu">
+			<li class="login-links xs-border-bottom xs-border-top">
+			<a href="#" onclick="App.openLoginModal();return false;" class="xs-nowrap">Connexion</a>
+			<span class="xs-mx1-">/</span>
+			<a href="#" onclick="App.openLoginModal('registration');return false;" class="xs-nowrap">Création de compte</a>
+		</li>
+					<li class="season-menu has-children">
+			<input type="checkbox" name="season_selector" id="season_selector_mobile">
+			<label for="season_selector_mobile" class="current-season top-level has-arrow pointer">
+									<i class="zs-icon-switch lg-align-middle"></i>
+								Changer de saison			</label>
+			<ul class="dropdown-level-one">
+									<li class='season-menu-item'>
+						<a href="javascript:void(0)"
+						   onclick="App.goTo('https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy');return false;">
+														<span class="season-menu-link">
+								Hiver							</span>
+						</a>
+					</li>
+							</ul>
+		</li>
+		<!--FRAGMENT returned: FRAG$queyras.skiperformance.com$fr$416$Controller_Shop$getSeasonMenu$mobile$1-->	<!-- product menu -->
+			<li class="product-menu has-children">
+			<input type="checkbox" name ="mobile-menu-buy_tickets" id="mobile-menu-buy_tickets">
+			<label class="bold" for="mobile-menu-buy_tickets">Acheter/recharger un forfait</label>
+			<ul>
+										<li><a href="#/fr/hiver/buy?skugroup_id=7489">ACCUEIL</a></li>
+											<li><a href="#/fr/hiver/buy?skugroup_id=5963">Forfaits SAISON</a></li>
+											<li><a href="#/fr/hiver/buy?skugroup_id=5422">💎 CARTE MYQUEYRAS</a></li>
+											<li><a href="#/fr/hiver/buy?is_promo=1&promo_connector_id=284">Promo</a></li>
+								</ul>
+		</li>
+	<!--FRAGMENT returned: FRAG$queyras.skiperformance.com$fr$416$Controller_Shop_Widget_Mobile$getProductMenuMobile-->				<li class="has-children">
+			<input type="checkbox" name ="nav-support" id="nav-support">
+			<label for="nav-support">Information</label>
+			<ul>
+				<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/prices">Tableau de tarifs</a></li>
+<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/service">Service Client</a></li>
+<li onclick="handleMenuItemClick()"><a href="#/fr/hiver/support/faq">FAQ</a></li>
+
+<script>
+	function handleMenuItemClick() {
+		closeFooterMenuInformation();
+	}
+</script>
+			</ul>
+		</li>
+		<li class="language-menu has-children">
+	<input type="checkbox" name="language_selector" id="language_selector_mobile">
+	<label class="current-language top-level has-arrow pointer" for="language_selector_mobile">
+	<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+	Choisir une langue	</label>
+	<ul class="dropdown-level-one caps">
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/en/winter/store#/en/winter/buy');return false;" class="xs-nowrap">
+				<img alt="en" src="https://cloud.skiperformance.com/media/img/flags/en.png" class="flag-icon">
+				EN			</a>
+		</li>
+				<li>
+			<a href="javascript:void(0)" onclick="App.goTo('https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy');return false;" class="xs-nowrap">
+				<img alt="fr" src="https://cloud.skiperformance.com/media/img/flags/fr.png" class="flag-icon">
+				FR			</a>
+		</li>
+			</ul>
+</li>
+	</ul>
+</div>
+
+<!-- END OF PAGE CONTROLLER: Shop_Widget_Mobile - ACTION: header_menu - VIEW: shop/widgets/menu/mobile_header_menu -->
+<!--================================================== -->
+
+<script src="https://cloud.skiperformance.com/media/js/bootstrap-modal.js"></script>
+<script src="https://cloud.skiperformance.com/media/js/jquery-validation/jquery.validate.min.js"></script>
+<script src="https://cloud.skiperformance.com/media/js/jquery-validation/localization/messages_fr.min.js"></script>
+<script src="https://cloud.skiperformance.com/media/js/skp/jquery.validate.step.js"></script>
+<script src="https://cloud.skiperformance.com/media/js/skp/skpmenu.js"></script>
+	<!--FRAGMENT echoed: FRAG$queyras.skiperformance.com$fr$416$js_17_outer_page_scripts-->
+<script type="text/javascript">
+	// global settings to disable the new  gtag tracking system
+	window.skp_gtag_enabled = true;
+
+	// this disables only the customer tracking codes
+	window.skp_gtag_customer_tracking_enabled = true;
+</script>
+
+<script>
+	function Skp_Tracking_Event(name, params, type) {
+		this._name = name;
+		this._params = params;
+		this._type = type;
+		/**
+		 * @descr we can prevent the event from firing
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @return {boolean}
+		 */
+		this.canBeFired = function(tracking_code) {
+			return !!tracking_code.shouldAllowClientSideEvent(this);
+		};
+
+		this.getParams = function() {
+			return this._params;
+		};
+
+		this.setParams = function(params) {
+			this._params = params;
+		};
+
+		this.setType = function(type) {
+			this._type = type;
+		};
+
+		this.getType = function() {
+			return this._type;
+		};
+
+		this.getName = function() {
+			return this._name;
+		};
+
+		/**
+		 * This needs to be implemented on specific events.
+		 *
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Abstract} tracker
+		 *
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			// get the tracking system
+			var tracking_system = Skp_TrackingSystem.getInstance();
+			return true;
+		};
+	}
+</script>
+<script>
+	function Skp_Tracking_Event_Pageview(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'page_view';
+
+		/**
+		 *
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			return true;
+		};
+	}
+
+	Skp_Tracking_Event_Pageview.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_Pageview.prototype.constructor = Skp_Tracking_Event;
+</script>
+<script>
+	function Skp_Tracking_Event_AddToCart(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'add_to_cart';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 *
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			return true;
+		};
+	}
+
+	Skp_Tracking_Event_AddToCart.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_AddToCart.prototype.constructor = Skp_Tracking_Event;
+
+	Skp_Tracking_Event_AddToCart.buildGa4Params = function(item) {
+		return {
+			items: [
+				{
+					item_id: item['sku_id'],
+					item_name: item['sku_name'],
+					item_category: item['category'],
+					currency: item['currency'],
+					price: parseFloat(item['price']),
+					quantity: parseFloat(item['qty']),
+					custom_params: {
+						order_id: item['order_id'],
+					},
+				}
+			],
+		};
+	};
+
+	Skp_Tracking_Event_AddToCart.buildGa4Event = function(item) {
+		var gtag_params = Skp_Tracking_Event_AddToCart.buildGa4Params(item);
+		var event = new Skp_Tracking_Event_AddToCart();
+		event.setParams(gtag_params);
+		event.setType('ga4');
+		return event;
+	};
+</script>
+<script>
+	function Skp_Tracking_Event_RemoveFromCart(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'remove_from_cart';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 *
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			return true;
+		};
+	}
+
+	Skp_Tracking_Event_RemoveFromCart.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_RemoveFromCart.prototype.constructor = Skp_Tracking_Event;
+
+	Skp_Tracking_Event_RemoveFromCart.buildGa4Params = function(item) {
+		return {
+			items: [
+				{
+					item_id: item['sku_id'],
+					item_name: item['sku_name'],
+					item_category: item['category'],
+					currency: item['currency'],
+					price: parseFloat(item['price']),
+					quantity: parseFloat(item['qty']),
+					custom_params: {
+						order_id: item['order_id'],
+					},
+				}
+			],
+		};
+	};
+
+	Skp_Tracking_Event_RemoveFromCart.buildGa4Event = function(item) {
+		var gtag_params = Skp_Tracking_Event_RemoveFromCart.buildGa4Params(item);
+		var event = new Skp_Tracking_Event_RemoveFromCart();
+		event.setParams(gtag_params);
+		event.setType('ga4');
+		return event;
+	};
+</script>
+<script>
+	function Skp_Tracking_Event_Purchase(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'purchase';
+
+		this.shouldFire = function(tracking_code, tracker) {
+			//var tracking_system=Skp_TrackingSystem.getInstance();
+
+			return true;
+		};
+
+	}
+
+	Skp_Tracking_Event_Purchase.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_Purchase.prototype.constructor = Skp_Tracking_Event;
+
+	Skp_Tracking_Event_Purchase.buildGa4Params = function(items, transaction) {
+		return {
+			'transaction_id': transaction['order_id'],
+			'value': parseFloat(transaction['amount']),
+			'tax': parseFloat(transaction['vat']),
+			'affiliation': transaction['merchant_name'],
+			'currency': transaction['currency'],
+			'shipping': 0,
+			'items': items,
+		};
+	};
+
+	Skp_Tracking_Event_Purchase.buildGa4Event = function(items, transaction) {
+		var gtag_params = Skp_Tracking_Event_Purchase.buildGa4Params(items, transaction);
+		var event = new Skp_Tracking_Event_Purchase();
+		event.setParams(gtag_params);
+		event.setType('ga4');
+		return event;
+	};
+</script>
+<script>
+	function Skp_Tracking_Event_Refund(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'refund';
+
+		this.shouldFire = function(tracking_code, tracker) {
+			//var tracking_system=Skp_TrackingSystem.getInstance();
+
+			return true;
+		};
+
+	}
+
+	Skp_Tracking_Event_Refund.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_Refund.prototype.constructor = Skp_Tracking_Event_Refund;
+
+	Skp_Tracking_Event_Refund.buildGa4Params = function(items, transaction) {
+		return {
+			'transaction_id': transaction['order_id'],
+			'value': parseFloat(transaction['amount']),
+			'tax': parseFloat(transaction['vat']),
+			'affiliation': transaction['merchant_name'],
+			'currency': transaction['currency'],
+			'shipping': 0,
+			'items': items,
+		};
+	};
+
+	Skp_Tracking_Event_Refund.buildGa4Event = function(items, transaction) {
+		var gtag_params = Skp_Tracking_Event_Refund.buildGa4Params(items, transaction);
+		var event = new Skp_Tracking_Event_Refund();
+		event.setParams(gtag_params);
+		event.setType('ga4');
+		return event;
+	};
+</script>
+<script>
+	function Skp_Tracking_Event_ViewItem(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'view_item';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 *
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			return true;
+		};
+	}
+
+	Skp_Tracking_Event_ViewItem.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_ViewItem.prototype.constructor = Skp_Tracking_Event;
+</script>
+<script>
+	function Skp_Tracking_Event_ViewItemList(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'view_item_list';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 *
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			return true;
+		};
+	}
+
+	Skp_Tracking_Event_ViewItemList.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_ViewItemList.prototype.constructor = Skp_Tracking_Event;
+</script>
+<script>
+	function Skp_Tracking_Event_BeginCheckout(name, params, type) {
+		Skp_Tracking_Event.call(this, name);
+		this._name = 'begin_checkout';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 *
+		 * @return {boolean}
+		 */
+		this.shouldFire = function(tracking_code, tracker) {
+			return true;
+		};
+	}
+
+	Skp_Tracking_Event_BeginCheckout.prototype = Object.create(Skp_Tracking_Event.prototype);
+	Skp_Tracking_Event_BeginCheckout.prototype.constructor = Skp_Tracking_Event;
+</script>
+
+<script type="text/javascript">
+	function Skp_UserProperties(properties) {
+		this._properties = properties;
+		this.getProperties = function() {
+			return this._properties;
+		};
+
+		this.getAgeRange = function() {
+			return this._properties['age_range'];
+		};
+
+		this.getUserId = function() {
+			return this._properties['user_id'];
+		};
+
+	}
+
+	function Skp_Shop_Item(item, transaction) {
+		this._item = item;
+		this._transaction = transaction;
+
+		this.getItem = function() {
+			return this._item;
+		};
+
+		this.getTransaction = function() {
+			return this._transaction;
+		};
+
+		this.setTransaction = function(transaction) {
+			this._transaction = transaction;
+		};
+	}
+
+	function Skp_Shop_Items_Purchase(transaction, items, tracker_items) {
+		this._items = items;
+		this._transaction = transaction;
+
+		this._tracker_items = tracker_items;
+
+		this.getItems = function() {
+			return this._items;
+		};
+
+		this.getTrackerItems = function() {
+			return this._tracker_items;
+		};
+
+		this.getTransaction = function() {
+			return this._transaction;
+		};
+
+		this.setTransaction = function(transaction) {
+			this._transaction = transaction;
+		};
+
+		this.setOrderId = function(id) {
+			this._transaction['order_id'] = id;
+			for (var i in this._items) {
+				this._items[i]['_item']['order_id'] = id;
+			}
+		};
+	}
+
+	function Skp_Shop_Items_Refund(transaction, items, tracker_items) {
+		this._items = items;
+		this._transaction = transaction;
+
+		this._tracker_items = tracker_items;
+
+		this.getItems = function() {
+			return this._items;
+		};
+
+		this.getTrackerItems = function() {
+			return this._tracker_items;
+		};
+
+		this.getTransaction = function() {
+			return this._transaction;
+		};
+
+		this.setTransaction = function(transaction) {
+			this._transaction = transaction;
+		};
+
+		this.setOrderId = function(id) {
+			this._transaction['order_id'] = id;
+			for (var i in this._items) {
+				this._items[i]['_item']['order_id'] = id;
+			}
+		};
+	}
+
+	function Skp_TrackingCode(code, type) {
+		this._code = code;
+		this._type = type;
+		this._active = true;
+		this._events_config = {};
+		this._server_enabled = false;
+		this._debug_mode = false;
+
+		this._descr = null;
+		this._owner = null;
+		this._partners = Array();
+		this._groups = Array();
+
+		this.enableServerSide = function(enable) {
+			this._server_enabled = enable;
+		};
+
+		this.enableDebugMode = function(enable) {
+			this._debug_mode = enable;
+		};
+
+		this.isDebugModeEnabled = function() {
+			return this._debug_mode;
+		};
+
+		this.isServerSideEnabled = function() {
+			return this._server_enabled;
+		};
+
+		this.setEventsConfig = function(config) {
+			this._events_config = config;
+		};
+
+		this.shouldAllowClientSideEvent = function(event) {
+			return this.hasClientSideEvent(event);
+		};
+
+		this.hasClientSideEvent = function (event) {
+			if (Skp_TrackingSystem.getInstance().shouldAlwaysFireClientSide()) {
+				return true;
+			}
+
+			var event_name = event.getName();
+
+			if (this._events_config.hasOwnProperty(event_name)) {
+				return this._events_config[event_name] === 'c';
+			}
+			var events_config = Skp_TrackingSystem.getInstance().getEventsConfig();
+			if (!events_config.hasOwnProperty(event_name)) {
+				// no specific rules so consider allowed
+				return true;
+			}
+			if (events_config[event_name] === 'c') {
+				return true;
+			}
+
+			return !this.isServerSideEnabled();
+		};
+
+		this.setOwner = function(owner) {
+			this._owner = owner;
+		};
+
+		this.getOwner = function() {
+			return this._owner;
+		};
+
+		this.addGroup = function(name) {
+			return this._groups.push(name);
+		};
+
+		this.hasGroup = function(name) {
+			for (var i = 0; i < this._groups.length; i++) {
+				if (this._groups[i] === name) {
+					return true;
+				}
+			}
+			return false;
+		};
+
+		this.addPartner = function(partner) {
+			this._partners.push(partner);
+		};
+
+		this.getPartners = function() {
+			return this._partners;
+		};
+
+		this.getGroups = function() {
+			return this._groups;
+		};
+
+		this._type = Skp_TrackingCode.getTypeCode(type);
+
+		this.getCode = function() {
+			return this._code;
+		};
+
+		this.setCode = function(code) {
+			this._code = code;
+		};
+
+		this.getType = function() {
+			return this._type;
+		};
+
+		this.activate = function(activ) {
+			this._active = activ;
+		};
+
+		this.enable = function(activ) {
+
+			this._active = activ;
+		};
+	}
+
+
+	Skp_TrackingCode.getTypeCode = function(descr) {
+		var code = descr;
+		if (descr === 'Google Analytics (gtag)' || descr === 'Google Analytics (gtag) - DEBUG ONLY') {
+			code = 'ga4';
+		} else if (descr === 'Google Tag Manager' || descr === 'Google Tag Manager - DEBUG ONLY') {
+			code = 'tagmanager';
+		}
+		return code;
+	};
+
+	function Skp_TrackingCode_Gtag(code, type) {
+		Skp_TrackingCode.call(this, code);
+	}
+
+	Skp_TrackingCode_Gtag.prototype = Object.create(Skp_TrackingCode.prototype);
+	Skp_TrackingCode_Gtag.prototype.constructor = Skp_TrackingCode;
+
+	function Skp_TrackingCode_Gtag_Tagmanager(code) {
+		this._fullcode = code;
+		var splitted_code = code.split('/');
+		code = splitted_code[0];
+
+		Skp_TrackingCode.call(this, code, 'tagmanager');
+		this.getFullCode = function() {
+			return this._fullcode;
+		};
+	}
+
+	Skp_TrackingCode_Gtag_Tagmanager.prototype = Object.create(Skp_TrackingCode_Gtag.prototype);
+	Skp_TrackingCode_Gtag_Tagmanager.prototype.constructor = Skp_TrackingCode_Gtag;
+
+	function Skp_TrackingSystem() {
+		this._always_fire_client_side = true;
+
+		this._trace_enabled = true;
+
+		this._simulate_new_order = false;
+
+		this._fake_order = 0;
+
+		this._trackings_added = false;
+		this._skp_ga_4 = null;
+		this._events_config = null;
+
+		this._trackers = Array();
+		this._tracking_codes = null;
+		this._tracking_codes_remove = null;
+
+		this._handlers = new Object();
+		this._handlers_id_counter = 0;
+
+		this._on_ready_status = 0;
+
+		this._items = Array();
+
+		this._user_properties = null;
+
+		this.shouldAlwaysFireClientSide = function () {
+			return this._always_fire_client_side;
+		}
+
+		this.setUserProperties = function(user_properties) {
+			this._user_properties = new Skp_UserProperties(user_properties);
+			return this._user_properties;
+		};
+
+		this.handleEvent = function(evtname, params) {
+			for (var i in params.addItem) {
+				if (evtname === 'add_to_cart') {
+					this._execTrackersFunction('sendAddToCartEvent', params.addItem[i]);
+				}
+			}
+			for (var i in params.removeItem) {
+				if (evtname === 'remove_from_cart') {
+					this._execTrackersFunction('sendRemoveFromCartEvent', params.removeItem[i]);
+				}
+			}
+			if (evtname === 'view_item') {
+				this._execTrackersFunction('sendViewItemEvent', params);
+			}
+			if (evtname === 'view_item_list') {
+				this._execTrackersFunction('sendViewItemListEvent', params);
+			}
+			if (evtname === 'begin_checkout') {
+				this._execTrackersFunction('sendBeginCheckoutEvent', params);
+			}
+			if (evtname === 'purchase') {
+				this._execTrackersFunction('sendPurchaseEvent', params);
+			}
+			if (evtname === 'refund') {
+				this._execTrackersFunction('sendRefundEvent', params);
+			}
+		};
+
+		/**
+		 * @return {Skp_UserProperties}
+		 */
+		this.getUserProperties = function() {
+			return this._user_properties;
+		};
+
+		this.getNewTestOrder = function() {
+			return Math.floor(Math.random() * 9999999999);
+		};
+
+		if (this._simulate_new_order) {
+			this._fake_order = this.getNewTestOrder();
+		}
+
+		this.enableSimulateNewOrder = function() {
+			this._simulate_new_order = true;
+			this._fake_order = this.getNewTestOrder();
+		};
+
+		/**
+		 *
+		 * @return {Skp_Tracker_Abstract[]}
+		 */
+		this.getTrackers = function() {
+			return this._trackers;
+		};
+
+		/**
+		 * @param  {function} callback
+		 */
+		this.whenReady = function(callback) {
+			var self = this;
+			if (this._on_ready_status != 5) {
+				setTimeout(
+					function() {
+						self.whenReady(callback);
+					}, 10
+				);
+				return;
+			}
+			callback();
+		};
+
+		this.handleEvent = function(evtname, params) {
+			if (evtname === 'view_item') {
+				this.sendViewItemEvent(params);
+			}
+			if (evtname === 'view_item_list') {
+				this.sendViewItemListEvent(params.items, params.list_id, params.list_name);
+			}
+			if (evtname === 'begin_checkout') {
+				this.sendBeginCheckoutEvent(params.items, params.value, params.currency);
+			}
+			if (evtname === 'add_to_cart') {
+				if (
+					typeof params.addItem !== 'undefined' &&
+					(Array.isArray(params.addItem) || typeof params.addItem === 'object')
+				) {
+					if (typeof params.addItem === 'object') {
+						var order_items = Object.values(params.addItem);
+					} else {
+						var order_items = params.addItem;
+					}
+					this.sendAddToCartEvent(order_items);
+				}
+			}
+			if (evtname === 'remove_from_cart') {
+				if (
+					typeof params.removeItem !== 'undefined' &&
+					(Array.isArray(params.removeItem) || typeof params.removeItem === 'object')
+				) {
+					if (typeof params.removeItem === 'object') {
+						var order_items = Object.values(params.removeItem);
+					} else {
+						var order_items = params.removeItem;
+					}
+					this.sendRemoveFromCartEvent(order_items);
+				}
+			}
+		};
+
+		/**
+		 * @param {function} handler
+		 * @param id
+		 */
+		this.onReady = function(handler, id) {
+			if (!id) {
+				id = 'id_' + this._handlers_id_counter;
+				this._handlers_id_counter++;
+			}
+			this.addHandler('onReady', id, handler);
+		};
+
+		this.addHandler = function(when, id, funct) {
+			if (!this._handlers.hasOwnProperty(when)) {
+				this._handlers[when] = {};
+			}
+
+			this._handlers[when][id] = funct;
+			return this;
+		};
+
+		this.log = function(msg) {
+			App.log(msg);
+		};
+
+		this.trace = function(msg) {
+			var prefix = 'TrackingSystem -> ';
+			if (!this._trace_enabled) {
+				return;
+			}
+			typeof msg === 'object' || Array.isArray(msg) ?
+				(this.log(prefix + JSON.stringify(msg)), this.log(msg)) :
+				this.log(prefix + msg);
+		};
+
+		this._execHandlers = function(hdl_type, evt) {
+			var on_ready_check = false;
+			if (hdl_type === 'onReady') {
+				this.trace('firing onReady');
+				on_ready_check = true;
+			}
+
+			if (this._handlers[hdl_type]) {
+				var keys = Object.keys(this._handlers[hdl_type]);
+
+				if (on_ready_check) {
+					this.trace('handling onReady');
+				}
+				for (var key in this._handlers[hdl_type]) {
+					this._handlers[hdl_type][key](evt, this);
+				}
+			}
+		};
+
+		/**
+		 *
+		 * @return {Skp_Tracker_Abstract[]}
+		 */
+		this.getTrackersIds = function() {
+			var ids = [];
+			for (var i in this._trackers) {
+				ids.push(this._trackers[i].getId());
+			}
+			return ids;
+		};
+
+		this.isReady = function() {
+			for (var i in this._trackers) {
+				if (!this._trackers[i].isReady()) {
+					return false;
+				}
+			}
+			return true;
+		};
+
+		/**
+		 *
+		 * @param id
+		 * @return {Skp_Tracker_Abstract}
+		 */
+		this.getTrackerById = function(id) {
+			for (i in this._trackers) {
+				if (this._trackers[i].getId() === id) {
+					return this._trackers[i];
+				}
+			}
+			return null;
+		};
+
+		/**
+		 * @param id
+		 * @return {Skp_Tracker_Gtag}
+		 */
+		this.getTrackerGtag = function(id) {
+			return this.getTrackerById('gtag');
+		};
+
+		this.resetItems = function() {
+			this.trace('Resetting  Items');
+			for (var i in this._trackers) {
+				this._trackers[i].resetItems();
+			}
+			this._items = Array();
+		};
+
+		this.addNewItem = function(item, transaction) {
+			this.trace('Adding new Item');
+			var item_instance = new Skp_Shop_Item(item, transaction);
+			for (var i in this._trackers) {
+				this._trackers[i].addItem(item_instance);
+			}
+			this.addItem(item_instance);
+		};
+
+		this.isObject = function(val) {
+			return typeof val === 'object'
+				&& !Array.isArray(val)
+				&& val !== null;
+		};
+
+		this.addItem = function(item) {
+			this._items.push(item);
+		};
+
+		this._execTrackersFunction = function(fname, params) {
+			for (var i in this._trackers) {
+				var built_event = null;
+				var tracker = this._trackers[i];
+				if (fname === 'sendPurchaseEvent') {
+					var shop_purchase = this.buildShopItemsPurchase(params, this._items, tracker.getTrackerItems());
+					if (this._simulate_new_order) {
+						this._trackers[i]._simulate_new_order = this._simulate_new_order;
+						this._trackers[i]._fake_order = this._fake_order;
+						shop_purchase.setOrderId(this._fake_order);
+					}
+					built_event = this._trackers[i][fname](shop_purchase);
+				} else if (fname === 'sendAddToCartEvent') {
+					var shop_items = this.buildShopItems(params);
+					built_event = this._trackers[i][fname](shop_items);
+				} else if (fname === 'sendRemoveFromCartEvent') {
+					var shop_items = this.buildShopItems(params);
+					built_event = this._trackers[i][fname](shop_items);
+				} else {
+					if (this._trackers[i][fname]) {
+						built_event = this._trackers[i][fname](params);
+					}
+				}
+
+				if (this.isObject(built_event)) {
+					if (this._trackers[i]._fireEvent) {
+						this._trackers[i]._fireEvent(built_event);
+					}
+				}
+			}
+
+		};
+
+		this.setDimensions = function(dimensions) {
+			this._execTrackersFunction('setDimensions', dimensions);
+		};
+
+		this.sendUserPropertiesEvent = function(user_properties) {
+			var userprops = this.setUserProperties(user_properties);
+			this._execTrackersFunction('sendUserPropertiesEvent', userprops);
+		};
+
+		this.sendNavigationEvent = function(params) {
+			this._execTrackersFunction('sendNavigationEvent', params);
+		};
+
+		this.sendPageViewEvent = function(params) {
+			this._execTrackersFunction('sendPageViewEvent', params);
+		};
+
+		this.sendAddToCartEvent = function(items) {
+			this._execTrackersFunction('sendAddToCartEvent', items);
+		};
+
+		this.sendRemoveFromCartEvent = function(items) {
+			this._execTrackersFunction('sendRemoveFromCartEvent', items);
+		};
+
+		this.sendViewItemEvent = function(item_data) {
+			this._execTrackersFunction('sendViewItemEvent', item_data);
+		};
+
+		this.sendViewItemListEvent = function(items_data) {
+			this._execTrackersFunction('sendViewItemListEvent', { items: items_data.items, list_id: items_data.list_id, list_name: items_data.list_name });
+		};
+
+		this.sendBeginCheckoutEvent = function(items_data) {
+			this._execTrackersFunction('sendBeginCheckoutEvent', { items: items_data.items, value: items_data.value, currency: items_data.currency });
+		};
+
+		/**
+		 * @param transaction
+		 * @return {Skp_Shop_Items_Purchase}
+		 */
+		this.buildShopItemsPurchase = function(transaction, items, tracker_items) {
+			return new Skp_Shop_Items_Purchase(transaction, items, tracker_items);
+		};
+
+		/**
+		 * @param transaction
+		 * @return {Skp_Shop_Items_Refund}
+		 */
+		this.buildShopItemsRefund = function(transaction, items, tracker_items) {
+			return new Skp_Shop_Items_Refund(transaction, items, tracker_items);
+		};
+
+		/**
+		 * @param item
+		 * @return {Skp_Shop_Item}
+		 */
+		this.buildShopItem = function(item) {
+			return new Skp_Shop_Item(item);
+		};
+
+		/**
+		 * @param items
+		 * @return {Skp_Shop_Item[]}
+		 */
+		this.buildShopItems = function(items) {
+			var shop_items = Array();
+			for (var i in items) {
+				shop_items.push(this.buildShopItem(items[i]));
+			}
+			return shop_items;
+		};
+
+		this.sendPurchaseEvent = function(transaction) {
+			this._execTrackersFunction('sendPurchaseEvent', transaction);
+		};
+
+		this.isGa4Enabled = function(enab) {
+			return true;
+		};
+
+		this.getSkpGa4Code = function() {
+			return this._skp_ga_4;
+		};
+
+		this.isSkpGa4ServerEnabled = function() {
+			return this._skp_ga_4_server;
+		};
+
+		/**
+		 *
+		 * @param {Skp_Tracker_Abstract} tracker
+		 */
+		this.addTracker = function(tracker, id) {
+			id = typeof id !== 'undefined' ? id : tracker.getId();
+			tracker._id = id;
+			this._trackers.push(tracker);
+		};
+
+		this.getEventsConfig = function () {
+			return this._events_config;
+		};
+
+		this.getDomainAndSubdomains = function () {
+			var hostname = window.location.hostname;
+			var parts = hostname.split('.');
+			var result = [];
+
+			for (var i = 0; i < parts.length; i++) {
+				if (parts.slice(i).length > 1) {
+					var domain = parts.slice(i).join('.');
+					result.push(domain);
+				}
+			}
+			return result;
+		}
+
+		this.stopTracking=function (tracking_code)
+		{
+			var cookie_name= tracking_code.replace('G-','_ga_');
+			var domains = this.getDomainAndSubdomains();
+			for(var i in domains) {
+				document.cookie = cookie_name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;domain=."+domains[i];
+			}
+		}
+
+		/**
+		 *
+		 * @param callback
+		 * @param App
+		 */
+		this.setup = function(callback, App) {
+			//ensure we are adding tracking only once
+			if (this._trackings_added) {
+				return;
+			}
+			this.app= App;
+			var self = this;
+
+			this._trackings_added = true;
+			App._trackings_added = true;
+			this._events_config = App.events_config;
+
+			this._skp_ga_4 = App.skp_ga_4;
+			this._skp_ga_4_server = App.skp_ga_4_main_tc_server;
+			this._tracking_codes = App.tracking_codes;
+			this._tracking_codes_remove = App.tracking_codes_remove;
+
+			for (var i = 0; i < this._tracking_codes_remove.length; i++) {
+				var tc = this._tracking_codes_remove[i];
+				if (tc.type === 'Google Analytics (gtag)') {
+					this.stopTracking(tc.code);
+				}
+			}
+			this.trace('Setting up Trackers');
+
+			this._on_ready_status = 4;
+			var self = this;
+
+			this._setupTrackers(this._tracking_codes,
+				function() {
+					self._execHandlers('onReady', new Skp_Tracking_Event('ready', self));
+					self.trace('Trackers All set');
+					self._on_ready_status = 5;
+					callback();
+				}
+			);
+			// Next we will set up  Fb pixel and Tagmanager and any other
+		};
+
+		this._current_tracker_idx = 0;
+
+		this._setupTrackers = function(tracking_codes, callback) {
+			this._current_tracker_idx = 0;
+			var self = this;
+			this._setupTracker(this._current_tracker_idx, tracking_codes, self, function() {}, callback);
+		};
+
+		/**
+		 *
+		 * @param {Skp_Tracker_Abstract_Base} tracker
+		 * @private
+		 */
+		this._getTrackerTrackingCodes = function(tracker) {
+			var tcode_instances = Array();
+			for (var i in this._tracking_codes) {
+				if (tracker.canHandleTrackingCode(this._tracking_codes[i])) {
+					tcode_instance = tracker.buildNewTrackingCodeInstance();
+					tcode_instance.setCode(this._tracking_codes[i].code);
+					if (this._tracking_codes[i].hasOwnProperty('events_cfg')) {
+						tcode_instance.setEventsConfig(this._tracking_codes[i].events_cfg);
+					}
+
+					if (this._tracking_codes[i].hasOwnProperty('server_enabled') && this._tracking_codes[i].server_enabled === 'Y') {
+						tcode_instance.enableServerSide(true);
+					}
+					if (this._tracking_codes[i].hasOwnProperty('debug_mode') && this._tracking_codes[i].debug_mode) {
+						tcode_instance.enableDebugMode(true);
+					}
+					tcode_instances.push(tcode_instance);
+				} else {
+				}
+			}
+			return tcode_instances;
+		};
+
+		this._setupTracker = function(idx, tracking_codes, skp_tracking, callback, callback_end) {
+			var self = skp_tracking;
+			skp_tracking._current_tracker_idx++;
+
+			if (skp_tracking._trackers.length == 0 || idx >= skp_tracking._trackers.length) {
+				callback_end();
+				return;
+			}
+			var tcodes = this._getTrackerTrackingCodes(skp_tracking._trackers[idx]);
+
+			skp_tracking._trackers[idx].setup(tcodes, skp_tracking,
+				function() {
+					if (!skp_tracking._trackers[skp_tracking._current_tracker_idx]) {
+
+						callback_end();
+					} else {
+
+						skp_tracking._setupTracker(self._current_tracker_idx, tracking_codes, skp_tracking, function() {
+
+							}
+							, callback_end
+						);
+					}
+				}
+			);
+		};
+
+	}
+
+	/**
+	 * @return {Skp_TrackingSystem}
+	 */
+	Skp_TrackingSystem.getInstance = function() {
+		if (!Skp_TrackingSystem._instance) {
+			Skp_TrackingSystem._instance = new Skp_TrackingSystem();
+		}
+		return Skp_TrackingSystem._instance;
+	};
+</script>
+<script type="text/javascript">
+	function Skp_Tracker_Abstract_Base() {
+		this._id = '';
+		// event handler
+		this.onBeforeConfigure = null;
+
+		/**
+		 * @param {function} handler
+		 */
+		this.onReady = function(handler) {
+			this.addHandler('onReady', handler);
+		};
+
+		this._fake_order = 0;
+
+		this._trace_enabled = true;
+
+		this._simulate_new_order = false;
+
+		this._tracking_codes = Array();
+		this._tracking_codes_remove = Array();
+		this._enable_universal = false;
+		this._customer_tracking_enabled = true;
+		this._tracking_enabled = true;
+		this._handlers = {};
+		this._last_sent_event = null;
+
+		this._managed_tcodes_types = {};
+
+		this._items = Array();
+		this._items_tracker = Array();
+
+		this.getId = function() {
+			return this._id;
+		};
+
+		this.addItem = function(item) {
+			this._items_tracker.push(item);
+		};
+
+		this.enableOrderSimulation = function() {
+			this._simulate_new_order = trueM;
+		};
+
+		/**
+		 *
+		 * @return {Skp_TrackingCode}
+		 */
+		this.buildNewTrackingCodeInstance = function() {
+			return new Skp_TrackingCode();
+		};
+
+		this.addManagedTrackingCodeType = function(type, used_alias) {
+			if (!used_alias) {
+				used_alias = type;
+			}
+			this._managed_tcodes_types[type] = used_alias;
+		};
+
+		this.getLastSentEvent = function() {
+			return this._last_sent_event;
+		};
+
+		// run an init function if defined
+		if (this.init) {
+			this.init();
+		}
+
+		this._fireEvent = function(evt) {
+			this._execHandlers('onBeforeSend', evt);
+			var excluded_tcodes = this._geteEventExcludedTrackingCodes(evt);
+			this.addSendToParams(evt.getParams(), evt.getType(), excluded_tcodes);
+
+			this.fireEvent(evt);
+			this._execHandlers('onAfterSend', evt);
+			this._last_sent_event = evt;
+			return evt;
+		};
+
+		this.addHandler = function(when, id, funct) {
+			if (!this._handlers.hasOwnProperty(when)) {
+				this._handlers[when] = {};
+			}
+			this._handlers[when][id] = funct;
+			return this;
+		};
+
+		this.enableCustomerTracking = function(enable) {
+			this._customer_tracking_enabled = enable ?? true;;
+		};
+
+		/**
+		 *
+		 * @param id
+		 * @return {Skp_TrackingCode_Gtag}
+		 */
+		this.getTrackingCode = function(id) {
+			for (var i in this._tracking_codes) {
+				if (this._tracking_codes[i].getCode() === id) {
+					return this._tracking_codes[i];
+				}
+			}
+		};
+
+		/**
+		 *
+		 * @param owner
+		 * @return {Skp_TrackingCode_Gtag[]}
+		 */
+		this.getTrackingCodesByOwner = function(owner) {
+			var tcodes = Array();
+			for (var i in this._tracking_codes) {
+				if (this._tracking_codes[i].getOwner() === owner) {
+					tcodes.push(this._tracking_codes[i]);
+				}
+			}
+			return tcodes;
+		};
+
+		this.enableTrackingCodesOf = function(owner, enab) {
+			enab = typeof enab !== 'undefined' ? enab : true;
+			var tcodes = this.getTrackingCodesByOwner(owner);
+			for (var key in tcodes) {
+				enab ? tcodes[key].activate(true) : tcodes[key].activate(false);
+			}
+			return tcodes;
+		};
+
+		this.disableTrackingCodesOf = function(owner, enab) {
+			this.enableTrackingCodesOf(owner, false);
+		};
+
+		this.enableTracking = function(enable) {
+			this._tracking_enabled = enable ?? true;;
+		};
+
+		this.log = function(msg) {
+			App.log(msg);
+		};
+
+		this.trace = function(msg) {
+			var prefix = 'tracking_system (tracker): ';
+			if (!this._trace_enabled) {
+				return;
+			}
+			typeof msg === 'object' || Array.isArray(msg) ?
+				(this.log(prefix + JSON.stringify(msg)), this.log(msg)) :
+				this.log(prefix + msg);
+		};
+
+		this.getTargetTrackingCodeInstances = function(type) {
+			var tcodes = [];
+			for (var i in this._tracking_codes) {
+				var code = this._tracking_codes[i];
+				if (code.hasOwnProperty('getType') && code.getType() === type && code._active) {
+					tcodes.push(code);
+				}
+			}
+			return tcodes;
+		};
+
+		this.getTrackingCodes = function(type, active_only) {
+			type = typeof type !== 'undefined' ? type : 'all';
+			active_only = typeof active_only !== 'undefined' ? active_only : true;
+
+			var tcodes = [];
+			for (var i in this._tracking_codes) {
+				if ((type === 'all' || type === this._tracking_codes[i].getType())
+					&&
+					(!active_only || this._tracking_codes[i]._active)) {
+					tcodes.push(this._tracking_codes[i].getCode());
+				}
+			}
+			return tcodes;
+		};
+
+		this.getActiveTrackingCodes = function(type) {
+			type = typeof type !== 'undefined' ? type : 'all';
+			return this.getTrackingCodes(type, true);
+		};
+
+		this.canHandleTrackingCode = function(tcode) {
+			return !!this._managed_tcodes_types[tcode.type];
+		};
+
+		this.getTrackerItems = function() {
+			return this._items_tracker;
+		};
+	}
+
+	Skp_Tracker_Abstract_Base.prototype.resetItems = function() {
+		this._items = Array();
+		this._items_tracker = Array();
+	};
+
+	Skp_Tracker_Abstract_Base.prototype.addNewItem = function(item_generic) {
+		this._items_tracker = QA;
+		if (this._simulate_new_order) {
+			if (transaction) {
+				transaction['order_id'] = this._fake_order;
+			}
+		}
+
+		var item = this.buildItem(item_generic);
+		this._items.push(item_generic);
+		this._items_tracker.push(item);
+	};
+
+	function Skp_Tracker_Abstract() {
+		// invoke this constructor in extended objects
+		Skp_Tracker_Abstract_Base.call(this);
+		// you must implement this methods
+
+		/**
+		 *
+		 * @param tracking_codes
+		 * @param {Skp_TrackingSystem} skp_object
+		 * @param callback
+		 */
+		this.setup = function(tracking_codes, skp_object, callback) {
+			callback();
+		};
+
+		this.isReady = function() {
+			return true;
+		};
+
+		// you can override these function just remember to call supper super class if you need standard handling
+		this.resetItems = function() {
+			Skp_Tracker_Abstract_Base.prototype.resetItems(this);
+		};
+
+		this.addNewItem = function(item, transaction) {
+			Skp_Tracker_Abstract_Base.prototype.addNewItem.call(this, item, transaction);
+		};
+
+		// you can implement any method you need of these in extended object
+		/**
+		 *
+		 * @param {Skp_Shop_Items_Purchase} shop_purchase
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendPurchaseEvent = function(shop_purchase) {
+		};
+
+		/**
+		 *
+		 * @param {Skp_Shop_Items_Refund} shop_items_refund
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendRefundEvent = function(shop_items_refund) {
+		};
+
+		/**
+		 * @param {Skp_Shop_Item} items
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendAddToCartEvent = function(items) {
+		};
+
+		/**
+		 * @param {Skp_Shop_Item} items
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendRemoveFromCartEvent = function(items) {
+		};
+
+		/**
+		 * @param  {Object} params
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendSetEvent = function(params) {
+		};
+
+		/**
+		 * @param  {Object} params
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendNavigationEvent = function(params) {
+		};
+
+		/**
+		 * @param  {Object} params
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendPageViewEvent = function(params) {
+		};
+
+		/**
+		 * @param  {Object} params
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.setDimensions = function(params) {
+		};
+	}
+
+	Skp_Tracker_Abstract.prototype = Object.create(Skp_Tracker_Abstract_Base.prototype);
+	Skp_Tracker_Abstract.prototype.constructor = Skp_Tracker_Abstract_Base;
+</script>
+
+<script type="text/javascript">
+	function Skp_Tracker_Gtag() {
+		Skp_Tracker_Abstract.call(this);
+		this._id = 'gtag';
+
+		this.fillServerContainerUrl = function(configpars) {
+			if (configpars.hasOwnProperty('server_container_url')) {
+				configpars['server_container_url'] = configpars.server_container_url;
+			}
+			return configpars;
+		};
+
+		this.setupDefaultTrackingCodes = function() {
+		};
+
+		this.setup = function(tracking_codes, skp_tracking, callback) {
+			this.setupDefaultTrackingCodes();
+
+			this.addTrackingCodes(tracking_codes, 'customer');
+			this.configureTrackings(
+				function() {
+					callback();
+				}
+			);
+		};
+
+		Skp_Tracker_Gtag._instance = this;
+		window.skp_gtag_customer_tracking_enabled === false ? this._customer_tracking_enabled = false : true;
+
+		this.canAddToTheDataLayer = function(argument) {
+			// eventually change this default based on the argument
+			return true;
+		};
+
+		this.configureTrackings = function(callback) {
+			if (window.skp_gtag_enabled === false) {
+				this.enableTracking(false);
+			}
+
+			if (!this._tracking_enabled) {
+				window.gtag = function() {
+					this.trace('GTAG tracking disabled');
+				};
+				return;
+			}
+
+			var self = this;
+			if (typeof self.onBeforeConfigure === 'function') {
+				self.onBeforeConfigure(self);
+			}
+
+			// importing gtag and configuring it for rhe properties
+			var script = document.createElement('script');
+			// relying only on send_to to select default tracking code
+			script.src = 'https://www.googletagmanager.com/gtag/js';
+
+			script.async = true;
+
+			script.onload = function() {
+				window.dataLayer = window.dataLayer || [];
+
+				window.dataLayer._push = window.dataLayer.push;
+				window.dataLayer.push = function() {
+					var allarguments = [];
+					for (var idx in arguments) {
+						try {
+							if (self.canAddToTheDataLayer(arguments[idx])) {
+								allarguments[idx] = arguments[idx];
+							}
+						} catch (e) {
+						}
+					}
+					return window.dataLayer._push.apply(window.dataLayer, allarguments);
+				};
+				window.gtag = function() {
+					dataLayer.push(arguments);
+				};
+				gtag('js', new Date());
+
+				for (var i in self._tracking_codes) {
+					var tcode_groups = 'default';
+					if (self._tracking_codes[i].getGroups().length > 0) {
+						tcode_groups = self._tracking_codes[i].getGroups();
+					}
+					var configpars = {
+						'enable_ads': true,
+						'enhanced_conversions': true,
+						'groups': tcode_groups,
+						'send_page_view': false,
+					};
+					if (Skp_Tracker_Gtag._debug_mode || self._tracking_codes[i]._debug_mode) {
+						configpars.debug_mode = true;
+					}
+					if (!App.cookie_is_accepted_statistic && self._tracking_codes[i].getType() === 'tagmanager') {
+						configpars['anonymize_ip'] = true;
+					}
+
+					self.fillServerContainerUrl(configpars);
+					gtag('config', self._tracking_codes[i].getCode(),
+						configpars
+					);
+
+					self._tracking_codes[i]._active = true;
+
+					// we may want to skip cutstomer trackings
+					if (!self._customer_tracking_enabled) {
+						break;
+					}
+				}
+
+				window.skp_ga4_ready = true;
+
+				self._execHandlers('onReady', new Skp_Tracking_Event('ready', self));
+
+				if (callback) {
+					callback();
+				}
+
+			};
+
+			document.head.appendChild(script);
+		};
+
+		/**
+		 *
+		 * @param {Skp_Tracking_Event} evt
+		 */
+		this.fireEvent = function(evt) {
+			gtag('event', evt.getName(), evt.getParams());
+			return true;
+		};
+
+		this.getSendToParam = function(type, removeCodes) {
+			var tcodes = [];
+			for (var i in this._tracking_codes) {
+				var code = this._tracking_codes[i];
+				if (code.hasOwnProperty('getType') && code.getType() === type && code._active) {
+					var skip = false;
+					if (removeCodes) {
+						for (var n in removeCodes) {
+							if (removeCodes[n].getCode() === this._tracking_codes[i].getCode()) {
+								skip = true;
+							}
+						}
+					}
+					if (!skip) {
+						tcodes.push(code.getCode());
+					}
+				}
+			}
+			return tcodes;
+		};
+
+
+		this.getTagType = function(orig_type) {
+			if (this._managed_tcodes_types.hasOwnProperty(orig_type)) {
+				return this._managed_tcodes_types[orig_type];
+			}
+			return 'unknown';
+		};
+
+		/**
+		 * @param tracking_code
+		 * @param type
+		 *
+		 *  @return {Skp_TrackingCode_Ga4}
+		 */
+		this.buildTrackingCode = function(tracking_code, type, owner) {
+			var track_code = null;
+			var tagtype = this.getTagType(type);
+
+			if (tagtype === 'ga4') {
+				track_code = new Skp_TrackingCode_Gtag_Ga4(tracking_code);
+			} else if (tagtype === 'tagmanager') {
+				track_code = new Skp_TrackingCode_Gtag_Tagmanager(tracking_code);
+			} else if (this.getTagType(type) === 'unknown') {
+				throw new Error('Cannot handle tracking code of type:' + type);
+			}
+
+			if (track_code !== null) {
+				track_code.setOwner(owner);
+			}
+			return track_code;
+		};
+
+		this.canHandleTrackingType = function(type) {
+			return this._managed_tcodes_types.hasOwnProperty(type);
+		};
+
+		this.addNewTrackingCode = function(code, type, owner) {
+			owner = typeof owner !== 'undefined' ? owner : 'skiperformance';
+			if (!this.canHandleTrackingType(type)) {
+				return false;
+			}
+			var track_code = this.buildTrackingCode(code, type, owner);
+			this._tracking_codes.push(track_code);
+			return track_code;
+		};
+
+		this.addTrackingCode = function(tracking_object) {
+			this._tracking_codes.push(tracking_object);
+		};
+
+		this.addTrackingCodes = function(track_codes, owner) {
+			owner = typeof owner !== 'undefined' ? owner : 'customer';
+
+			for (var i in track_codes) {
+				this.addTrackingCode(track_codes[i]);
+			}
+		};
+
+		this.sendNavigationEvent = function(pars) {
+			// automatic in ga4
+		};
+
+		this.sendPageViewEvent = function(pars) {
+			// automatic in ga4
+		};
+
+		this.addSendToParams = function(params, type, excluded_tcodes) {
+			params.send_to = this.getSendToParam(type, excluded_tcodes);
+			return params;
+		};
+
+		this._execHandlers = function(hdl_type, evt) {
+			if (this._handlers[hdl_type]) {
+				var keys = Object.keys(this._handlers[hdl_type]);
+				for (var key in this._handlers[hdl_type]) {
+					this._handlers[hdl_type][key](evt, this);
+				}
+			}
+		};
+
+		/**
+		 * @private
+		 * @param {Skp_Tracking_Event} evt
+		 */
+		this._geteEventExcludedTrackingCodes = function(evt) {
+			var tcodes = this.getTargetTrackingCodeInstances('ga4');
+			var excluded = Array();
+			for (var i in tcodes) {
+				if (!tcodes[i].hasClientSideEvent(evt)
+					|| !evt.shouldFire(tcodes[i], this)
+				) {
+					excluded.push(tcodes[i]);
+				}
+			}
+			return excluded;
+		};
+
+		this.sendNewEvent = function(event_name, params, type) {
+			type = type || 'ga4';
+
+			if (event_name === 'add_to_cart') {
+				var evt = new Skp_Tracking_Event_AddToCart();
+				evt.setParams(params);
+				evt.setType(type);
+			} else if (event_name === 'remove_to_cart') {
+				var evt = new Skp_Tracking_Event_RemoveFromCart();
+				evt.setParams(params);
+				evt.setType(type);
+			} else {
+				var evt = new Skp_Tracking_Event(event_name, params, 'ga4');
+			}
+
+			this._fireEvent(evt);
+			this._last_sent_event = evt;
+
+			return evt;
+		};
+
+		this.sendSetEvent = function(params) {
+			return this.sendNewEvent('set', params);
+		};
+
+		this.isReady = function() {
+			return window.skp_ga4_ready;
+		};
+
+		this.setDimensions = function(params) {
+			var self = this;
+			if (!this.isReady()) {
+				setTimeout(function() {
+					self.setDimensions(params);
+				}, 100);
+			} else {
+				this.sendSetEvent(params);
+			}
+		};
+	}
+
+	Skp_Tracker_Gtag.prototype = Object.create(Skp_Tracker_Abstract.prototype);
+	Skp_Tracker_Gtag.prototype.constructor = Skp_Tracker_Abstract;
+	Skp_Tracker_Gtag._instance = null;
+
+	/**
+	 * @return {Skp_Tracker_Gtag}
+	 */
+	Skp_Tracker_Gtag.getInstance = function() {
+		if (!Skp_Tracker_Gtag._instance) {
+			Skp_Tracker_Gtag._instance = new Skp_Tracker_Gtag();
+		}
+		return Skp_Tracker_Gtag._instance;
+	};
+
+	Skp_Tracker_Gtag._debug_mode = false;
+	Skp_Tracker_Gtag.enableDebugMode = function() {
+		Skp_Tracker_Gtag._debug_mode = true;
+	};
+
+	Skp_Tracker_Gtag.getInstance().addHandler('onBeforeSend',
+		'exclude', function(evt, taginstance) {
+			var tagi = Skp_Tracker_Gtag.getInstance();
+			if (evt.getName() === 'purchase') {
+				/*
+				var tcodes = tagi.enableTrackingCodesOf("skiperformance",false);
+				var tcodes = tagi.enableTrackingCodesOf("customer",false);
+				*/
+			}
+
+		}
+	);
+
+</script>
+<script type="text/javascript">
+	function Skp_TrackingCode_Gtag_Ga4(code) {
+		Skp_TrackingCode.call(this, code,"ga4");
+	}
+	Skp_TrackingCode_Gtag_Ga4.prototype = Object.create(Skp_TrackingCode_Gtag.prototype);
+	Skp_TrackingCode_Gtag_Ga4.prototype.constructor = Skp_TrackingCode_Gtag;
+</script>
+<script>
+	// EVENT ADD TO CART -------------------------------------------------------------------
+	function Skp_Tracking_Event_AddToCart_Ga4() {
+		Skp_Tracking_Event.call(this, 'add_to_cart');
+		this._type = 'ga4';
+
+		/**
+		 * @descr we can prevent the event from firing
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			// get the tracking system
+			var tracking_system = Skp_TrackingSystem.getInstance();
+			// sample filtering on tracker
+			if (tracker.getId() === "gtag") {
+				if (tracking_code.getOwner() === "skiperformance") {
+					return true;
+				}
+			}
+			return true;
+		}
+	}
+
+	Skp_Tracking_Event_AddToCart_Ga4.prototype = Object.create(Skp_Tracking_Event_AddToCart.prototype);
+	Skp_Tracking_Event_AddToCart_Ga4.prototype.constructor = Skp_Tracking_Event_AddToCart;
+
+	/**
+	 *
+	 * @param {Skp_Shop_Item} shop_items
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_AddToCart_Ga4.buildParams = function (shop_items) {
+		var items = Array();
+
+		for(var i in shop_items) {
+			var item = shop_items[i].getItem();
+
+			items.push(
+				{
+					item_id: item['sku_id'],
+					item_name: item['sku_name'],
+					item_category: item['category'],
+					currency: item['currency'],
+					price: parseFloat(item['price']),
+					quantity: parseFloat(item['qty']),
+					custom_params: {
+						order_id: item['order_id']
+					}
+				}
+			);
+		}
+
+		return {
+			items: items
+		};
+	}
+
+	/**
+	 * @param {Skp_Shop_Item[]} shop_items
+	 * @return {Skp_Tracking_Event_AddToCart_Ga4}
+	 */
+	Skp_Tracking_Event_AddToCart_Ga4.buildEvent = function (shop_items) {
+		var gtag_params = Skp_Tracking_Event_AddToCart_Ga4.buildParams(shop_items);
+
+		var event = new Skp_Tracking_Event_AddToCart_Ga4();
+		event.setParams(gtag_params);
+
+		return event;
+	}
+</script>
+<script>
+	function Skp_Tracking_Event_Pageview_Ga4() {
+		Skp_Tracking_Event.call(this, "page_view");
+		this._type = "ga4"
+
+		/**
+		 * @param {Skp_TrackingCode_Gtag_Ga4} tracking_code
+		 * @param {Skp_Tracker} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			return true;
+		}
+	}
+	Skp_Tracking_Event_Pageview.prototype = Object.create(Skp_Tracking_Event_Pageview.prototype);
+	Skp_Tracking_Event_Pageview.prototype.constructor = Skp_Tracking_Event_Pageview;
+</script>
+<script>
+	function Skp_Tracking_Event_RemoveFromCart_Ga4() {
+		Skp_Tracking_Event.call(this, 'remove_from_cart');
+		this._type = 'ga4';
+
+		/**
+		 * @descr we can prevent the event from firing
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			return true;
+		}
+	}
+
+	Skp_Tracking_Event_RemoveFromCart_Ga4.prototype = Object.create(Skp_Tracking_Event_RemoveFromCart.prototype);
+	Skp_Tracking_Event_RemoveFromCart_Ga4.prototype.constructor = Skp_Tracking_Event_RemoveFromCart;
+
+	/**
+	 * @param {Skp_Shop_Item[]} shop_items
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_RemoveFromCart_Ga4.buildParams = function (shop_items) {
+		var items = Array();
+		for(var i in shop_items) {
+			var item = shop_items[i].getItem();
+			items.push(
+				{
+					item_id: item['sku_id'],
+					item_name: item['sku_name'],
+					item_category: item['category'],
+					currency: item['currency'],
+					price: parseFloat(item['price']),
+					quantity: parseFloat(item['qty']),
+					custom_params: {
+						order_id: item['order_id']
+					}
+				}
+			);
+		}
+
+		return {
+			items: items
+		};
+	}
+
+	/**
+	 * @param {Skp_Shop_Item} shop_items
+	 * @return {Skp_Tracking_Event_RemoveFromCart_Ga4}
+	 */
+	Skp_Tracking_Event_RemoveFromCart_Ga4.buildEvent = function (shop_items) {
+		var gtag_params = Skp_Tracking_Event_RemoveFromCart_Ga4.buildParams(shop_items);
+		var event = new Skp_Tracking_Event_RemoveFromCart_Ga4();
+		event.setParams(gtag_params);
+		return event;
+	}
+</script>
+<script>
+	function Skp_Tracking_Event_Purchase_Ga4() {
+		Skp_Tracking_Event.call(this, "purchase");
+		this._type = "ga4"
+
+		/**
+		 * @param {Skp_TrackingCode_Gtag_Ga4} tracking_code
+		 * @param {Skp_Tracker} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			return true;
+		}
+	}
+
+	Skp_Tracking_Event_Purchase_Ga4.prototype = Object.create(Skp_Tracking_Event_Purchase.prototype);
+	Skp_Tracking_Event_Purchase_Ga4.prototype.constructor = Skp_Tracking_Event_Purchase;
+
+	/**
+	 *
+	 * @param {Skp_Shop_Item} shop_item
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_Purchase_Ga4.buildItemParam = function (shop_item) {
+		var item = shop_item.getItem();
+
+		var gtag_param = {
+			item_id: item['sku_id'],
+			item_name: item['sku_name'],
+			item_category: item['category'],
+			currency: item['currency'],
+			price: parseFloat(item['price']),
+			quantity: parseFloat(item['qty']),
+			itm_order_id: item['order_id']
+		};
+
+		if (App.cookie_is_accepted_marketing) {
+			var up = Skp_TrackingSystem.getInstance().getUserProperties();
+			gtag_param.itm_user_id = up.getProperties().user_id;
+			gtag_param.itm_age_range = up.getProperties().age_range;
+		}
+
+		return gtag_param;
+	}
+
+	/**
+	 * @descr this build the params as required by ga4
+	 * @param {Skp_Shop_Items_Purchase} shop_items_purchase
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_Purchase_Ga4.buildParams = function (shop_items_purchase) {
+		// we are converting transaction to the information required by ga4
+		var t_items = shop_items_purchase.getTrackerItems();
+		var items = Array();
+		for (var i in t_items) {
+			var item = Skp_Tracking_Event_Purchase_Ga4.buildItemParam(t_items[i]);
+			items.push(item);
+		}
+
+		var transaction = shop_items_purchase.getTransaction();
+		var up = Skp_TrackingSystem.getInstance().getUserProperties();
+		var purchaseEventPars = {
+				'event_id': transaction['event_id'],
+				'transaction_id': transaction['order_id'],
+				'value': parseFloat(transaction['price']),
+				'tax': parseFloat(transaction['vat']),
+				'affiliation': transaction['merchant_name'],
+				'currency': transaction['currency'],
+				'shipping': 0,
+				'items': items
+			};
+
+		if (App.cookie_is_accepted_marketing) {
+			purchaseEventPars.evt_user_id = up.getProperties().evt_user_id;
+			purchaseEventPars.evt_age_range = up.getProperties().age_range;
+		}
+		return purchaseEventPars;
+	}
+
+	/**
+	 * @descr
+	 * @param {Skp_Shop_Items_Purchase} shop_items_purchase
+	 * @return {Skp_Tracking_Event_Purchase_Ga4}
+	 */
+	Skp_Tracking_Event_Purchase_Ga4.buildEvent = function (shop_items_purchase) {
+		var gtag_params = Skp_Tracking_Event_Purchase_Ga4.buildParams(shop_items_purchase);
+
+		var event = new Skp_Tracking_Event_Purchase_Ga4();
+		event.setParams(gtag_params);
+		event.setType("ga4");
+
+		return event;
+	}
+</script>
+<script>
+	function Skp_Tracking_Event_ViewItem_Ga4() {
+		Skp_Tracking_Event.call(this, 'view_item');
+		this._type = 'ga4';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			return true;
+		}
+	}
+
+	Skp_Tracking_Event_ViewItem_Ga4.prototype = Object.create(Skp_Tracking_Event_ViewItem.prototype);
+	Skp_Tracking_Event_ViewItem_Ga4.prototype.constructor = Skp_Tracking_Event_ViewItem;
+
+	/**
+	 * @param {Object} item_data - { item_id, item_type, item_name, item_category, currency, price }
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_ViewItem_Ga4.buildParams = function (item_data) {
+		var item = {
+			item_id: item_data.item_id,
+			item_type: item_data.item_type,
+			item_name: item_data.item_name,
+			item_category: item_data.item_category || '',
+			currency: item_data.currency || '',
+			price: parseFloat(item_data.price) || 0
+		};
+
+		return {
+			currency: item_data.currency || '',
+			value: item.price,
+			items: [item]
+		};
+	}
+
+	/**
+	 * @param {Object} item_data
+	 * @return {Skp_Tracking_Event_ViewItem_Ga4}
+	 */
+	Skp_Tracking_Event_ViewItem_Ga4.buildEvent = function (item_data) {
+		var gtag_params = Skp_Tracking_Event_ViewItem_Ga4.buildParams(item_data);
+		var event = new Skp_Tracking_Event_ViewItem_Ga4();
+		event.setParams(gtag_params);
+		return event;
+	}
+</script>
+<script>
+	function Skp_Tracking_Event_ViewItemList_Ga4() {
+		Skp_Tracking_Event.call(this, 'view_item_list');
+		this._type = 'ga4';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			return true;
+		}
+	}
+
+	Skp_Tracking_Event_ViewItemList_Ga4.prototype = Object.create(Skp_Tracking_Event_ViewItemList.prototype);
+	Skp_Tracking_Event_ViewItemList_Ga4.prototype.constructor = Skp_Tracking_Event_ViewItemList;
+
+	/**
+	 * @param {Array} items_data - array of { item_id, item_name, item_category, currency, price }
+	 * @param {String} list_id
+	 * @param {String} list_name
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_ViewItemList_Ga4.buildParams = function (items_data, list_id, list_name) {
+		var items = [];
+		for (var i = 0; i < items_data.length; i++) {
+			items.push({
+				item_id: items_data[i].item_id,
+				item_name: items_data[i].item_name,
+				item_category: items_data[i].item_category || '',
+				currency: items_data[i].currency || '',
+				price: parseFloat(items_data[i].price) || 0,
+				index: i
+			});
+		}
+
+		return {
+			item_list_id: list_id || '',
+			item_list_name: list_name || '',
+			items: items
+		};
+	}
+
+	/**
+	 * @param {Array} items_data
+	 * @param {String} list_id
+	 * @param {String} list_name
+	 * @return {Skp_Tracking_Event_ViewItemList_Ga4}
+	 */
+	Skp_Tracking_Event_ViewItemList_Ga4.buildEvent = function (items_data, list_id, list_name) {
+		var gtag_params = Skp_Tracking_Event_ViewItemList_Ga4.buildParams(items_data, list_id, list_name);
+		var event = new Skp_Tracking_Event_ViewItemList_Ga4();
+		event.setParams(gtag_params);
+		return event;
+	}
+</script>
+<script>
+	function Skp_Tracking_Event_BeginCheckout_Ga4() {
+		Skp_Tracking_Event.call(this, 'begin_checkout');
+		this._type = 'ga4';
+
+		/**
+		 * @param {Skp_TrackingCode} tracking_code
+		 * @param {Skp_Tracker_Gtag} tracker
+		 * @return {boolean}
+		 */
+		this.shouldFire = function (tracking_code, tracker) {
+			return true;
+		}
+	}
+
+	Skp_Tracking_Event_BeginCheckout_Ga4.prototype = Object.create(Skp_Tracking_Event_BeginCheckout.prototype);
+	Skp_Tracking_Event_BeginCheckout_Ga4.prototype.constructor = Skp_Tracking_Event_BeginCheckout;
+
+	/**
+	 * @param {Array} items - array of { item_id, item_name, item_category, currency, price, quantity }
+	 * @param {Number} value - total cart value
+	 * @param {String} currency
+	 * @return {Object}
+	 */
+	Skp_Tracking_Event_BeginCheckout_Ga4.buildParams = function (items, value, currency) {
+		var ga4_items = [];
+		for (var i = 0; i < items.length; i++) {
+			ga4_items.push({
+				item_id: items[i].item_id,
+				item_name: items[i].item_name,
+				item_category: items[i].item_category || '',
+				currency: items[i].currency || currency || '',
+				price: parseFloat(items[i].price) || 0,
+				quantity: parseFloat(items[i].quantity) || 1
+			});
+		}
+
+		return {
+			currency: currency || '',
+			value: parseFloat(value) || 0,
+			items: ga4_items
+		};
+	}
+
+	/**
+	 * @param {Array} items
+	 * @param {Number} value
+	 * @param {String} currency
+	 * @return {Skp_Tracking_Event_BeginCheckout_Ga4}
+	 */
+	Skp_Tracking_Event_BeginCheckout_Ga4.buildEvent = function (items, value, currency) {
+		var gtag_params = Skp_Tracking_Event_BeginCheckout_Ga4.buildParams(items, value, currency);
+		var event = new Skp_Tracking_Event_BeginCheckout_Ga4();
+		event.setParams(gtag_params);
+		return event;
+	}
+</script>
+<script type="text/javascript">
+	function Skp_Tracker_Gtag_Ga4() {
+		this.init = function() {
+			this.addManagedTrackingCodeType('Google Analytics (gtag)', 'ga4');
+			this.addManagedTrackingCodeType('Google Analytics (gtag) - DEBUG ONLY', 'ga4');
+			this.addManagedTrackingCodeType('ga4', 'ga4');
+		};
+
+		Skp_Tracker_Gtag.call(this);
+		this._id = 'gtag_ga4';
+
+		// this allows to specify a specific tracking code class if necessary
+		/**
+		 *
+		 * @return {Skp_TrackingCode_Gtag_Ga4}
+		 */
+		this.buildNewTrackingCodeInstance = function() {
+			return new Skp_TrackingCode_Gtag_Ga4();
+		};
+
+		this.setupDefaultTrackingCodes = function() {
+			// setting up default tracking codes
+			var tc = this.buildNewTrackingCodeInstance();
+			tc.setCode(Skp_TrackingSystem.getInstance().getSkpGa4Code());
+			tc.enableServerSide(Skp_TrackingSystem.getInstance().isSkpGa4ServerEnabled());
+			tc.setOwner('skiperformance');
+			this.addTrackingCode(tc);
+		};
+
+		/**
+		 *
+		 * @param {Skp_UserProperties}user_properties
+		 */
+		this.sendUserPropertiesEvent = function(user_properties) {
+			return new Skp_Tracking_Event('set', { user_properties: user_properties.getProperties() }, 'ga4');
+		};
+
+		/**
+		 * @param {Skp_Shop_Item} shop_items
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendAddToCartEvent = function(shop_items) {
+			return Skp_Tracking_Event_AddToCart_Ga4.buildEvent(shop_items);
+		};
+
+		/**
+		 * @param {Skp_Shop_Item} shop_items
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendRemoveFromCartEvent = function(shop_items) {
+			return Skp_Tracking_Event_RemoveFromCart_Ga4.buildEvent(shop_items);
+		};
+
+		/**
+		 * @param {Skp_Shop_Items_Purchase} shop_items_purchase
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendPurchaseEvent = function(shop_items_purchase) {
+			var transaction = shop_items_purchase.getTransaction();
+			return  Skp_Tracking_Event_Purchase_Ga4.buildEvent(shop_items_purchase);
+		};
+
+		/**
+		 * @param {Skp_Shop_Items_Refund} shop_items_refund
+		 * @return {Skp_Tracking_Event}
+		 */
+		this.sendRefundEvent = function(shop_items_refund) {
+			var transaction = shop_items_refund.getTransaction();
+			return  Skp_Tracking_Event_Refund_Ga4.buildEvent(shop_items_refund);
+		};
+
+		/**
+		 * @param  {Object} params
+		 * @return {Skp_Tracking_Event_Pageview_Ga4}
+		 */
+		this.sendPageViewEvent = function(params) {
+			const ga4_params = {
+				page_location: params.page_location,
+				page_path: params.page_location,
+				client_id: params.client_id,
+				language: params.language,
+				page_encoding: params.page_encoding,
+				page_title: params.page_title,
+				user_agent: params.user_agent,
+				page_referrer: document.referrer
+			};
+
+			var evt = new Skp_Tracking_Event_Pageview_Ga4();
+			evt.setParams(ga4_params);
+
+			return evt;
+		};
+
+		/**
+		 * @param {Object} item_data - { item_id, item_name, item_category, currency, price }
+		 * @return {Skp_Tracking_Event_ViewItem_Ga4}
+		 */
+		this.sendViewItemEvent = function(item_data) {
+			return Skp_Tracking_Event_ViewItem_Ga4.buildEvent(item_data);
+		};
+
+		/**
+		 * @param {Object} params - { items, list_id, list_name }
+		 * @return {Skp_Tracking_Event_ViewItemList_Ga4}
+		 */
+		this.sendViewItemListEvent = function(params) {
+			return Skp_Tracking_Event_ViewItemList_Ga4.buildEvent(params.items, params.list_id, params.list_name);
+		};
+
+		/**
+		 * @param {Object} params - { items, value, currency }
+		 * @return {Skp_Tracking_Event_BeginCheckout_Ga4}
+		 */
+		this.sendBeginCheckoutEvent = function(params) {
+			return Skp_Tracking_Event_BeginCheckout_Ga4.buildEvent(params.items, params.value, params.currency);
+		};
+	}
+
+	Skp_Tracker_Gtag_Ga4.prototype = Object.create(Skp_Tracker_Gtag.prototype);
+	Skp_Tracker_Gtag_Ga4.prototype.constructor = Skp_Tracker_Gtag;
+	Skp_Tracker_Gtag_Ga4._instance = null;
+
+	/**
+	 * @return {Skp_Tracker_Gtag}
+	 */
+	Skp_Tracker_Gtag_Ga4.getInstance = function() {
+		if (!Skp_Tracker_Gtag_Ga4._instance) {
+			Skp_Tracker_Gtag_Ga4._instance = new Skp_Tracker_Gtag_Ga4();
+		}
+		return Skp_Tracker_Gtag_Ga4._instance;
+	};
+</script>
+<script>
+	const skpAppConfig = {
+		version: 41,
+		baseUrl: 'https://queyras.skiperformance.com/fr/hiver/store',
+		currentDomain: 'queyras.skiperformance.com',
+		dateFormat: 'd/m/Y',
+		isProduction: true,
+		environment: '10',
+		messageInDialog: true,
+		messageLifetime: 1500,
+		is_backoffice: false,
+		language: 'fr',
+		locale: 'fr-FR',
+		events_config: {"purchase":"s","refund":"s"},
+		jsVersionHeader: 'x-skp-app-version',
+		tokenHeader: 'x-csrf-token',
+		csrfToken: 'a0eef03bb782f41fa8ed09d6c2c5ba872b3a21e3.01m9ebc9y7h5jrcbnxx2v5zhab.219402200',
+		flashMessage: null,
+		lb_header: 'awselb/2.0',
+
+		g_key: 'AIzaSyDpe6vOtmyNDvhiUcGH_pi5uTYYEJgtHBE',
+		// these are the Google Analytics of skiperformance
+		skp_ga_4: 'G-16DXPC6HWK',
+		skp_ga_4_main_tc_server: true,
+		consents: {"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","functionality_storage":"granted","personalization_storage":"denied","security_storage":"granted","wait_for_update":500},
+		consent_configs: {"default":{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","functionality_storage":"denied","personalization_storage":"denied","security_storage":"denied","wait_for_update":500},"technical":{"functionality_storage":"granted","security_storage":"granted"},"statistic":{"analytics_storage":"granted"},"marketing":{"ad_storage":"granted","ad_user_data":"granted","ad_personalization":"granted","personalization_storage":"granted"}},
+
+		enable_tracking: true,
+		analyticsDebug: false,
+		tracking_codes: [],
+		tracking_codes_remove: [],
+		// Tracking code types
+		tracking_code_type_ga4: "Google Analytics (gtag)",
+		tracking_code_type_ga4_debug: "Google Analytics (gtag) - DEBUG ONLY",
+		tracking_code_type_gtm: "Google Tag Manager",
+		tracking_code_type_gtm_debug: "Google Tag Manager - DEBUG ONLY",
+		tracking_code_type_facebook_pixel: "Facebook Pixel",
+		// Standard GA4 events
+		tracking_code_gtag_command_event: "event",
+		tracking_code_event_pageview: "page_view",
+		tracking_code_event_add_to_cart: "add_to_cart",
+		tracking_code_event_begin_checkout: "begin_checkout",
+		tracking_code_event_purchase: "purchase",
+		tracking_code_event_refund: "refund",
+		tracking_code_event_remove_from_cart: "remove_from_cart",
+		tracking_code_event_view_item: "view_item",
+		tracking_code_event_view_item_list: "view_item_list",
+		// User and cookie info
+		cookie_is_accepted_statistic: false,
+		cookie_is_accepted_marketing: false,
+		user_age_range: "unknown",
+		user_id: null,
+
+		globals: {
+			html_classes: ["shop-page-buy","support-page-account","shop-page-basket","shop-page-booking","shop-page-config","shop-page-review-and-pay","shop-page-personal-info","shop-page-user-verifier","shop-page-confirm","shop-page-support","shop-page-account","shop-page-guest-account","shop-page-help","shop-page-maintenance","shop-page-replan","shop-page-booking-keycard-association","shop-page-wallet"],
+		},
+
+		sendPositionUrl: '/fr/ajax/hiver/json/Ajax_User/get_position',
+
+		breadCrumb: {
+			homeUrl: '/fr/hiver/buy',
+		},
+
+		text: {
+			basket: 'Panier',
+			bookingChooseAvailabilityRequired: 'Please choose an availability',
+			bookingChooseTimeRequired: 'Please select a time slot with available products',
+			buy: 'Achat',
+			copyToClipboardError: 'Error copying link',
+			copyToClipboardSuccess: 'Link copied',
+			copyToClipboardNotSupported: 'copy_to_clipboard.not_supported',
+			clientError: 'Something went wrong with the request.',
+			wafError: 'Ce fichier a été bloqué par notre filtre de sécurité. Veuillez réenregistrer le fichier et le télécharger à nouveau, ou utiliser un autre fichier.',
+			notFound: 'Erreur 404! Page non trouvée',
+			serverError: 'We\'re having some trouble on our end. Please try again later.',
+			genericError: 'Une erreur est produite',
+			showErrorDetails: 'Show technical details',
+			home: 'Accueil',
+			homeBuy: 'Achetez ou rechargez votre forfaits de ski en ligne',
+			loading: 'Chargement',
+			title: "Stations de ski du QUEYRAS : Achat et rechargement de forfaits en ligne",
+		},
+
+		cookie: {
+			cleanUpUrl: '/fr/ajax/hiver/json/Ajax_User/cleanup_cookies',
+			prefix: 'js_',
+			sameSite: 'Lax',
+		},
+
+		login: {
+			loginUrl: '/fr/hiver/login',
+			registrationUrl: '/fr/hiver/create_account',
+			guestRegistrationUrl: '/fr/hiver/create_account_guest',
+		},
+
+		promoCodeUrl: '/fr/ajax/hiver/html/Shop_Widget_PromoCode/promo_wid',
+		shopChooseUrl: '/fr/hiver/buy',
+		shopChooseCompleteUrl: 'https://queyras.skiperformance.com/fr/hiver/store#/fr/hiver/buy',
+		navUrl: '/fr/ajax/hiver/html/Ajax_Backoffice/nav',
+		multilangTrkey: 'The fields are required in all languages<br />'
+	};
+</script>
+<script src="https://cloud.skiperformance.com/media/js/app.js"></script>
+<script>
+	App.applyDefaultConsents();
+	var tracking_system = Skp_TrackingSystem.getInstance();
+
+	// adding tracking services
+	tracking_system.addTracker(Skp_Tracker_Gtag_Ga4.getInstance());
+
+	//  tracking_system.addTracker(Skp_Tracker_Sample.getInstance());
+	// next tagmanager / pixel / ...
+
+	// this will initialize all trackers with the respective setup functions
+	tracking_system.setup(
+		function() {
+			App.start_tracking();
+			/**
+			 *  @todo this needs to change when all services will be removed from App object
+			 * tracking_system.start_tracking();
+			 */
+		},
+		App
+	)
+
+	App.fixBreadCrumbs(window.location.hash);
+</script>
+	<script>
+	url_elements = location.href.split("#");
+	if (url_elements.length == 1)
+	{
+		var querystring = '';
+		var default_shop_url = '/fr/hiver/store';
+		var default_subpage = '/fr/hiver/buy?bookable_y_n_a=a';
+		var full_url = default_shop_url;
+		if (querystring != '') {
+			full_url += '?' + querystring;
+		}
+		full_url += '#' + default_subpage;
+		window.history.replaceState({}, null, full_url);
+	}
+</script>
+<section id="site-cookies" class="site-cookies xs-fixed xs-b0 xs-l0 xs-r0 xs-p3 xs-z4 lg-px5" style="display:none;">
+	<div class="grid xs-grid--g0 xs-grid--center">
+		<div class="gc xs-gc--auto">
+			<h3 class="cookie__title">Ce site web utilise des cookies</h3>
+		</div>
+		<div class="gc xs-gc--none">
+			<a class="cookie__close xs-relative xs-t1- xs-r1-">
+				<i   class="zs-icon-close-thin pointer main-color xs-text-24 js-cookie-form-submit" value="cookie.accept_close"></i>
+			</a>
+		</div>
+	</div>
+	<div class="xs-mb3">
+		Notre site utilise des cookies à des fins techniques et, avec votre consentement, à des fins statistiques et de marketing, comme indiqué dans la politique relative aux cookies. Vous pouvez consentir à l'utilisation de ces technologies en utilisant le bouton "Accepter tout" ou définir vos préférences en utilisant le bouton "Accepter la sélection". En fermant cette bannière, vous continuez à naviguer en utilisant uniquement les cookies nécessaires.	</div>
+	<form class="js-cookie-form">
+		<div class="grid xs-grid--g2 md-grid--g0 xs-grid--center lg-grid--top lg-grid--center">
+			<div class="gc xs-gc12 xs-relative lg-gc--auto">
+								<fieldset class="xs-mb2 md-mb0 md-inline-block md-mr3">
+					<div class="grid xs-grid--center">
+						<div class="gc">
+							<span class="xs-gray-ccc-text bold xs-mr1">Nécessaire</span>
+						</div>
+						<div class="gc xs-text-right">
+							<label class="zs-switch xs-align-middle xs-text-right">
+							<input type="checkbox" class="js-cookie-form-checkbox" name="technical" value="1" checked disabled autocomplete="off">
+								<span class="zs-switch-slider"></span>
+							</label>
+						</div>
+					</div>
+				</fieldset>
+								<fieldset class="xs-mb2 md-mb0 md-inline-block md-mr3">
+					<div class="grid xs-grid--center">
+						<div class="gc">
+							<span class=" bold xs-mr1">Statistiques</span>
+						</div>
+						<div class="gc xs-text-right">
+							<label class="zs-switch xs-align-middle xs-text-right">
+							<input type="checkbox" class="js-cookie-form-checkbox" name="statistic" value="1"  autocomplete="off">
+								<span class="zs-switch-slider"></span>
+							</label>
+						</div>
+					</div>
+				</fieldset>
+								<fieldset class="xs-mb2 md-mb0 md-inline-block md-mr3">
+					<div class="grid xs-grid--center">
+						<div class="gc">
+							<span class=" bold xs-mr1">Marketing</span>
+						</div>
+						<div class="gc xs-text-right">
+							<label class="zs-switch xs-align-middle xs-text-right">
+							<input type="checkbox" class="js-cookie-form-checkbox" name="marketing" value="1"  autocomplete="off">
+								<span class="zs-switch-slider"></span>
+							</label>
+						</div>
+					</div>
+				</fieldset>
+								<div class="xs-mb2 xs-mt3 md-my0 md-inline md-center-y lg-block lg-no-center-y lg-mb0 lg-inline-block lg-center-y">
+					<a href="#" onclick="App.goTo('/fr/hiver/support/cookie');return false;">
+						Lire la suite <i class="zs-icon-caret-right xs-align-middle"></i>
+					</a>
+				</div>
+			</div>
+			<div class="gc xs-gc12 lg-gc--none">
+				<fieldset class="xs-text-center md-mt2 lg-text-right lg-mt0">
+					<input type="button" class="button xs-mr04 xs-w40p xs-button--sm lg-w4 js-cookie-form-submit" value="Accepter tout">
+					<input type="button" class="button xs-ml04 xs-w40p xs-button--sm lg-w4 js-cookie-form-submit" value="Accepter la sélection">
+				</fieldset>
+			</div>
+		</div>
+	</form>
+</section>
+
+<script>
+	var isPrerender = false;
+	var cookie_lifetime_days = 180;
+
+	function cookieAcceptEvent(event) {
+		cookieAccept($(event.target).attr('value'));
+	}
+
+	function cookieAccept(value) {
+		const cookie_consent = {};
+		$('.js-cookie-form-checkbox').each(function(index, elem) {
+			if (value == "Accepter tout") {
+				cookie_consent[elem.name] = true;
+			} else if (value == "cookie.accept_close") {
+				cookie_consent[elem.name] = elem.name === 'technical';
+			} else {
+				cookie_consent[elem.name] = elem.checked;
+			}
+		});
+		App.setCookie('cookie_consent', JSON.stringify(cookie_consent), cookie_lifetime_days, window.location.hostname);
+		App.deleteCookieNotTechnical(applyQueryParameters);
+		$('#site-cookies').fadeOut(400);
+	}
+
+	function cookieBannerShow() {
+		$('#site-cookies').fadeIn(400);
+	}
+
+	function saveQueryParameters() {
+		const query_params = getQueryParameters();
+		sessionStorage.setItem('cookie_query_parameters', new URLSearchParams(query_params).toString());
+	}
+
+	function getQueryParameters() {
+		const full_url = new URL(window.location.href);
+		const hash_query_params = full_url.hash.split('?')[1] || '';
+		const session_query_params = sessionStorage.getItem('cookie_query_parameters') ?? '';
+
+		return {
+			...Object.fromEntries(new URLSearchParams(session_query_params)),
+			...Object.fromEntries(new URLSearchParams(window.location.search)),
+			...Object.fromEntries(new URLSearchParams(hash_query_params)),
+		};
+	}
+
+	function applyQueryParameters() {
+		const query_params = getQueryParameters();
+		if (Object.keys(query_params).length) {
+			// take the current url, remove any existing query parameters, and append the saved query parameters to it.
+			// If there is a hash in the URL, preserve it as well.
+			const current_url = new URL(window.location.href);
+			const new_url = current_url.origin
+				+ current_url.pathname
+				+ '?' + new URLSearchParams(query_params).toString()
+				+ current_url.hash;
+			if (new_url !== window.location.href) {
+				window.location.href = new_url;
+				return;
+			}
+		}
+		location.reload();
+	}
+
+	App.pageSetUp(function() {
+		saveQueryParameters();
+		if (!isPrerender) {
+			if (App.getCookie('cookie_consent') === '') {
+				cookieBannerShow();
+			}
+		}
+		// Consent defaults are now set in outer_page.php before any tag loads.
+		// Only the update call is needed here, based on stored user preferences.
+		App.applyConsents();
+
+		$('.js-cookie-form-submit').off('click', null, cookieAcceptEvent).on('click', null, null, cookieAcceptEvent);
+	});
+</script>
+
+<script>
+	var is_prerender = false;
+
+	App.pageSetUp(function() {
+		if (!is_prerender) {
+			
+			var targetNode = document.getElementById('content');
+			var config = { attributes: true, childList: true, subtree: true };
+			var callback = function(mutationsList, observer) {
+				mutationsList.forEach(function(mutation) {
+					if (mutation.type == 'childList' && mutation.addedNodes.length > 0) {
+						if ($('.js-buy-promocode').length > 0) {
+							$('body').addClass('promotab-selected');
+						} else {
+							$('body').removeClass('promotab-selected');
+						}
+						if ($('.js-buy-shoptab-wrapper li.tab-group').length == 1) {
+							$('body').addClass('only-one-shoptab');
+						} else {
+							$('body').removeClass('only-one-shoptab');
+						}
+					}
+				});
+			};
+			var observer = new MutationObserver(callback);
+			observer.observe(targetNode, config);
+
+			$(document).off('ZoStrap-scroll', null, scrollOuterPage).on('ZoStrap-scroll', null, null, scrollOuterPage);
+			$(document).off('ZoStrap-resize', null, resizeOuterPage).on('ZoStrap-resize', null, null, resizeOuterPage);
+		}
+	});
+
+	function loadSnowFall() {
+		var show_snow = false;
+		if (show_snow) {
+			var snowfall_today = new Date();
+			var snowfall_from = new Date(snowfall_today.getFullYear(), 11, 8, 0, 0, 0);
+			var snowfall_to = new Date(snowfall_today.getFullYear() + 1, 0, 6, 23, 59, 59);
+			if (snowfall_today.getTime() >= snowfall_from.getTime() && snowfall_today.getTime() <= snowfall_to.getTime()) {
+				App.loadScript('https://cloud.skiperformance.com/media/js/snowfall.jquery.min.js', function()  {
+					$('#home-message:visible:not(:empty), #slideshow_above:visible:not(:empty), #slideshow_below:visible:not(:empty)').each(function (indx, elem) {
+						$(elem).snowfall();
+					});
+				});
+			}
+		}
+	}
+
+	function scrollOuterPage(event) {
+		var buy_datepickers = $('[id^="js-validity_start-"]:not([id$="-mobile"]):visible');
+		if (buy_datepickers.datepicker( "widget" ).is(":visible")) {
+			ZoStrap.datepicker_recalculatePosition(buy_datepickers);
+			// buy_datepickers.blur().datepicker('hide');
+		}
+		if (typeof grid_details_buynow == 'function') {
+			grid_details_buynow();
+		}
+		$header = $("#js-page-header");
+		if ($(window).scrollTop() > $header.height())
+		{
+			$header.addClass('header-small');
+		} else
+		{
+			$header.removeClass('header-small');
+		}
+	}
+
+	function resizeOuterPage(event) {
+		if (typeof tab_behavior == 'function') {
+			tab_behavior();
+		}
+		if (typeof promoTab_behavior == 'function') {
+			promoTab_behavior();
+		}
+		if (typeof grid_details_behavior == 'function') {
+			grid_details_behavior();
+		}
+		if (typeof numberGroupBehaviour == 'function') {
+			numberGroupBehaviour();
+		}
+		if (typeof backetBehaviour == 'function') {
+			backetBehaviour();
+		}
+		$('.js-buy-options-wrapper').css({
+			marginTop: 0
+		});
+	}
+
+	function numberGroupBehaviour() {
+		var ngi = $('.js-zostrap-ng-number');
+		ngi.each(function (index, elem) {
+			elem = $(elem);
+			var ng = elem.closest('.number-group');
+			if (ZoStrap.isMobile()) {
+				ng.removeClass('number-group--small');
+			} else {
+				ng.addClass('number-group--small');
+			}
+			ZoStrap.numberGroupSize(elem);
+		});
+	}
+
+	function getDatefromString(date, separator) {
+		// var tz = new Date(date).toString().match(/([-\+][0-9]+)\s/)[1];
+		var arr_date = date.split(separator).map(function (x) {
+			return parseInt(x, 10);
+		});
+		return new Date(arr_date[0], arr_date[1] - 1, arr_date[2], 0, 0, 0)
+	}
+
+	App.loadScript('https://cloud.skiperformance.com/media/js/datatables/datatables.min.js', function () {
+		notifyDatatableScriptsLoaded();
+	});
+</script>
+
+<!-- END OF PAGE CONTROLLER: Shop - ACTION: init - VIEW: shop/pages/outer_page -->					</body>
+</html>

@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script id="cc-blocked-scripts" type="application/json">
+{"until_consent":{"functional":{"files":["https:\/\/www.youtube.com\/s\/player\/9d2ef9ef\/www-widgetapi.vflset\/www-widgetapi.js"],"inline":[]}}}
+</script>
+<script>
+(function() {
+	const dataTag = document.getElementById('cc-blocked-scripts');
+
+	if (!dataTag) {
+		return;
+	}
+
+	const blockedScripts = JSON.parse(dataTag.textContent);
+	const cookieName = 'cookiez-user-consent';
+
+	const readConsent = () => {
+		const match = document.cookie.match(new RegExp('(?:^|;\\s*)' + cookieName + '=([^;]*)'));
+
+		if (!match) {
+			return {};
+		}
+
+		try {
+			const parsed = JSON.parse(decodeURIComponent(match[1]));
+
+			return (parsed.data && parsed.data.consent) || {};
+		} catch (e) {
+			return {};
+		}
+	};
+
+	const consent = readConsent();
+	const ALWAYS_MODE = 'always';
+	const IGNORED_PATTERNS = ["plugins\/cookiez\/assets\/build\/banner.js","plugins\/cookiez\/assets\/build\/gutenberg-blocks\/preferences-link\/frontend.js"];
+	const GOOGLE_BYPASS_PATTERNS = [];
+	const FILE_TYPE = 'file';
+	const INLINE_TYPE = 'inline';
+	const usedPatterns = new Set();
+
+	const matchesPatterns = (src, outerHtml, patterns) =>
+		patterns.some((pattern) => (src && src.indexOf(pattern) !== -1) || outerHtml.indexOf(pattern) !== -1);
+
+	const findUnusedPattern = (type, haystack, patterns) => {
+		for (let i = 0; i < patterns.length; i++) {
+			const pattern = patterns[i];
+
+			if (usedPatterns.has(type + ':' + pattern)) {
+				continue;
+			}
+
+			if (haystack.indexOf(pattern) !== -1) {
+				return pattern;
+			}
+		}
+
+		return null;
+	};
+
+	const blockScript = (script) => {
+		if (script.type === 'application/json' || script.type === 'text/plain') {
+			return;
+		}
+
+		const src = script.getAttribute('src');
+
+		if (src && IGNORED_PATTERNS.some((pattern) => src.indexOf(pattern) !== -1)) {
+			return;
+		}
+
+		const outerHtml = script.outerHTML || '';
+		const isGoogleScript = matchesPatterns(src, outerHtml, GOOGLE_BYPASS_PATTERNS);
+
+		for (const mode in blockedScripts) {
+			const isBypassed = mode !== ALWAYS_MODE && isGoogleScript;
+			const categories = blockedScripts[mode];
+
+			for (const category in categories) {
+				if (mode !== ALWAYS_MODE && consent[category] === true) {
+					continue;
+				}
+
+				const { files = [], inline = [] } = categories[category];
+				const matchedFile = src ? findUnusedPattern(FILE_TYPE, src, files) : null;
+
+				if (matchedFile !== null) {
+					if (isBypassed) {
+						return;
+					}
+
+					usedPatterns.add(FILE_TYPE + ':' + matchedFile);
+					script.setAttribute('data-cc-src', src);
+					script.removeAttribute('src');
+					script.type = 'text/plain';
+					script.setAttribute('data-cc-category', category);
+					script.setAttribute('data-cc-mode', mode);
+
+					return;
+				}
+
+				const matchedInline = findUnusedPattern(INLINE_TYPE, outerHtml, inline);
+
+				if (matchedInline !== null) {
+					if (isBypassed) {
+						return;
+					}
+
+					usedPatterns.add(INLINE_TYPE + ':' + matchedInline);
+					script.type = 'text/plain';
+					script.setAttribute('data-cc-category', category);
+					script.setAttribute('data-cc-mode', mode);
+
+					return;
+				}
+			}
+		}
+	};
+
+	new MutationObserver((mutations) => {
+		mutations.forEach((mutation) => {
+			mutation.addedNodes.forEach((node) => {
+				if (node.nodeName === 'SCRIPT') {
+					blockScript(node);
+				}
+			});
+		});
+	}).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+	<!-- This site is optimized with the Yoast SEO Premium plugin v25.3.1 (Yoast SEO v28.9) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>Snow Stars Ski Program for Kids | The Heights, Barrie</title>
+	<meta name="description" content="Snow Stars at The Heights helps young skiers build skills and confidence in a fun program at our family ski club in Horseshoe Valley." />
+	<link rel="canonical" href="https://theheights.ski/programs/snow-stars/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Snow Stars Ski Program for Kids | The Heights, Barrie" />
+	<meta property="og:description" content="Snow Stars at The Heights helps young skiers build skills and confidence in a fun program at our family ski club in Horseshoe Valley." />
+	<meta property="og:url" content="https://theheights.ski/programs/snow-stars/" />
+	<meta property="og:site_name" content="The Heights Ski &amp; Country Club" />
+	<meta property="article:publisher" content="https://www.facebook.com/theheightsscc/" />
+	<meta property="article:modified_time" content="2026-11-18T16:54:20+00:00" />
+	<meta property="og:image" content="https://theheights.ski/wp-content/uploads/2023/05/snow-stars.jpg" />
+	<meta property="og:image:width" content="356" />
+	<meta property="og:image:height" content="451" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Snow Stars @ The Heights" />
+	<meta name="twitter:site" content="@theheightsclub" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="2 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/theheights.ski\/programs\/snow-stars\/","url":"https:\/\/theheights.ski\/programs\/snow-stars\/","name":"Snow Stars Ski Program for Kids | The Heights, Barrie","isPartOf":{"@id":"https:\/\/theheights.ski\/#website"},"primaryImageOfPage":{"@id":"https:\/\/theheights.ski\/programs\/snow-stars\/#primaryimage"},"image":{"@id":"https:\/\/theheights.ski\/programs\/snow-stars\/#primaryimage"},"thumbnailUrl":"https:\/\/theheights.ski\/wp-content\/uploads\/2023\/05\/snow-stars.jpg","datePublished":"2023-07-25T19:31:07+00:00","dateModified":"2026-11-18T16:54:20+00:00","description":"Snow Stars at The Heights helps young skiers build skills and confidence in a fun program at our family ski club in Horseshoe Valley.","breadcrumb":{"@id":"https:\/\/theheights.ski\/programs\/snow-stars\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/theheights.ski\/programs\/snow-stars\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/theheights.ski\/programs\/snow-stars\/#primaryimage","url":"https:\/\/theheights.ski\/wp-content\/uploads\/2023\/05\/snow-stars.jpg","contentUrl":"https:\/\/theheights.ski\/wp-content\/uploads\/2023\/05\/snow-stars.jpg","width":356,"height":451,"caption":"Young Snow Stars skier wearing bib 59"},{"@type":"BreadcrumbList","@id":"https:\/\/theheights.ski\/programs\/snow-stars\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/theheights.ski\/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https:\/\/theheights.ski\/programs\/"},{"@type":"ListItem","position":3,"name":"Snow Stars @ The Heights"}]},{"@type":"WebSite","@id":"https:\/\/theheights.ski\/#website","url":"https:\/\/theheights.ski\/","name":"The Heights Ski & Country Club","description":"Member-owned private ski club in Horseshoe Valley, near Barrie, Ontario","publisher":{"@id":"https:\/\/theheights.ski\/#organization"},"alternateName":"The Heights","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/theheights.ski\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/theheights.ski\/#organization","name":"The Heights Ski & Country Club","alternateName":"The Heights","url":"https:\/\/theheights.ski\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/theheights.ski\/#\/schema\/logo\/image\/","url":"https:\/\/theheights.ski\/wp-content\/uploads\/2023\/05\/the-heights-logo-black.svg","contentUrl":"https:\/\/theheights.ski\/wp-content\/uploads\/2023\/05\/the-heights-logo-black.svg","width":339,"height":114,"caption":"The Heights Ski & Country Club"},"image":{"@id":"https:\/\/theheights.ski\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/theheightsscc\/","https:\/\/x.com\/theheightsclub","https:\/\/www.instagram.com\/heightsski_","https:\/\/www.instagram.com\/theheightsweddings"],"description":"The Heights Ski & Country Club is a member-owned private ski club founded in 1989 in Horseshoe Valley, Oro-Medonte, just north of Barrie, Ontario. It has 28 runs from green to double black diamond, 4 chairlifts and a magic carpet on 102 acres, alpine race and recreational programs, and hosts weddings, corporate events and public pub nights.The Heights Ski & Country Club is a private, family-focused ski club founded in 1989 in Horseshoe Valley, Oro-Medonte, just north of Barrie, Ontario. It has 28 runs from green to double black diamond, 4 chairlifts and a magic carpet on 102 acres, alpine race and recreational programs, and hosts weddings, corporate events and public pub nights.","email":"events@theheightsscc.com","telephone":"+1-705-835-7887"}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//cdn.elementor.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="The Heights Ski &amp; Country Club &raquo; Feed" href="https://theheights.ski/feed/" />
+<link rel="alternate" type="application/rss+xml" title="The Heights Ski &amp; Country Club &raquo; Comments Feed" href="https://theheights.ski/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://theheights.ski/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ftheheights.ski%2Fprograms%2Fsnow-stars%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://theheights.ski/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ftheheights.ski%2Fprograms%2Fsnow-stars%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='mec-select2-style-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/select2/select2.min.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='mec-font-icons-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/css/iconfonts.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='mec-frontend-style-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/css/frontend.min.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='mec-tooltip-style-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltip.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='mec-tooltip-shadow-style-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltipster-sideTip-shadow.min.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='featherlight-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/featherlight/featherlight.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='mec-lity-style-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/lity/lity.min.css?ver=7.37.0.1794406162' media='all' />
+<link rel='stylesheet' id='mec-general-calendar-style-css' href='https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/css/mec-general-calendar.css?ver=7.37.0.1794406162' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-flow > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-constrained > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='m1miniweather-css' href='https://theheights.ski/wp-content/plugins/m1miniweather/css/weather-icons.min.css?ver=0.6' media='all' />
+<link rel='stylesheet' id='ea11y-widget-fonts-css' href='https://theheights.ski/wp-content/plugins/pojo-accessibility/assets/build/fonts.css?ver=4.1.4' media='all' />
+<link rel='stylesheet' id='ea11y-skip-link-css' href='https://theheights.ski/wp-content/plugins/pojo-accessibility/assets/build/skip-link.css?ver=4.1.4' media='all' />
+<link rel='stylesheet' id='hello-elementor-css' href='https://theheights.ski/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.5.2' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://theheights.ski/wp-content/themes/hello-elementor/assets/css/theme.css?ver=3.5.2' media='all' />
+<link rel='stylesheet' id='hello-elementor-header-footer-css' href='https://theheights.ski/wp-content/themes/hello-elementor/assets/css/header-footer.css?ver=3.5.2' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://theheights.ski/wp-content/uploads/elementor/css/custom-frontend.min.css?ver=1796755778' media='all' />
+<link rel='stylesheet' id='elementor-post-2369-css' href='https://theheights.ski/wp-content/uploads/elementor/css/post-2369.css?ver=1796755778' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://theheights.ski/wp-content/uploads/elementor/css/custom-widget-icon-list.min.css?ver=1796755778' media='all' />
+<link rel='stylesheet' id='widget-nav-menu-css' href='https://theheights.ski/wp-content/uploads/elementor/css/custom-pro-widget-nav-menu.min.css?ver=1796755778' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://theheights.ski/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://theheights.ski/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-form-css' href='https://theheights.ski/wp-content/plugins/elementor-pro/assets/css/widget-form.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-animation-fadeIn-css' href='https://theheights.ski/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-popup-css' href='https://theheights.ski/wp-content/plugins/elementor-pro/assets/css/conditionals/popup.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://theheights.ski/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.57.0' media='all' />
+<link rel='stylesheet' id='elementor-post-926-css' href='https://theheights.ski/wp-content/uploads/elementor/css/post-926.css?ver=1796758125' media='all' />
+<link rel='stylesheet' id='elementor-post-13-css' href='https://theheights.ski/wp-content/uploads/elementor/css/post-13.css?ver=1796755779' media='all' />
+<link rel='stylesheet' id='elementor-post-191-css' href='https://theheights.ski/wp-content/uploads/elementor/css/post-191.css?ver=1796755779' media='all' />
+<link rel='stylesheet' id='elementor-post-2549-css' href='https://theheights.ski/wp-content/uploads/elementor/css/post-2549.css?ver=1796755779' media='all' />
+<link rel='stylesheet' id='hello-elementor-child-style-css' href='https://theheights.ski/wp-content/themes/hello-theme-child-master/style.css?ver=1.0.0' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-roboto-css' href='https://theheights.ski/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1749818861' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-robotoslab-css' href='https://theheights.ski/wp-content/uploads/elementor/google-fonts/css/robotoslab.css?ver=1749818863' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-anton-css' href='https://theheights.ski/wp-content/uploads/elementor/google-fonts/css/anton.css?ver=1749818863' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-poppins-css' href='https://theheights.ski/wp-content/uploads/elementor/google-fonts/css/poppins.css?ver=1749818865' media='all' />
+<link rel='stylesheet' id='elementor-icons-shared-0-css' href='https://theheights.ski/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-solid-css' href='https://theheights.ski/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
+<script id="jquery-core-js" src="https://theheights.ski/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://theheights.ski/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=GT-MKR8PST" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["theheights.ski"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-MKR8PST");
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://theheights.ski/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://theheights.ski/wp-json/wp/v2/pages/926" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://theheights.ski/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel='shortlink' href='https://theheights.ski/?p=926' />
+<meta name="generator" content="Site Kit by Google 1.192.0" /><meta name="generator" content="Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+<script>
+setTimeout(() => {
+	jQuery(document).ready(function($) {  
+		
+
+		
+	});
+}, 500);
+</script>
+<!-- Local business / venue schema for The Heights (complements Yoast Organization graph) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["SportsActivityLocation", "EventVenue"],
+  "@id": "https://theheights.ski/#venue",
+  "name": "The Heights Ski & Country Club",
+  "alternateName": "The Heights",
+  "description": "Member-owned private ski club founded in 1989 in Horseshoe Valley, Oro-Medonte, just north of Barrie, Ontario. 28 runs from green to double black diamond, 4 chairlifts and a magic carpet on 102 acres, alpine race and recreational programs, and a post-and-beam clubhouse for weddings, corporate events and public pub nights.",
+  "url": "https://theheights.ski/",
+  "telephone": "+1-705-835-7887",
+  "email": "events@theheightsscc.com",
+  "image": "https://theheights.ski/wp-content/uploads/2023/10/theheights-web-feature.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1106 Horseshoe Valley Road West",
+    "addressLocality": "Barrie",
+    "addressRegion": "ON",
+    "postalCode": "L4M 4Y8",
+    "addressCountry": "CA"
+  },
+  "containedInPlace": { "@type": "Place", "name": "Horseshoe Valley, Oro-Medonte, Ontario" },
+  "areaServed": ["Barrie", "Oro-Medonte", "Simcoe County"],
+  "hasMap": "https://theheights.ski/our-club/trail-map/",
+  "parentOrganization": { "@id": "https://theheights.ski/#organization" },
+  "sameAs": [
+    "https://www.facebook.com/theheightsscc/",
+    "https://x.com/theheightsclub",
+    "https://www.instagram.com/heightsski_",
+    "https://www.instagram.com/theheightsweddings"
+  ]
+}
+</script>
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://theheights.ski/wp-content/uploads/2023/12/cropped-thscc-shield-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://theheights.ski/wp-content/uploads/2023/12/cropped-thscc-shield-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://theheights.ski/wp-content/uploads/2023/12/cropped-thscc-shield-180x180.png" />
+<meta name="msapplication-TileImage" content="https://theheights.ski/wp-content/uploads/2023/12/cropped-thscc-shield-270x270.png" />
+<style>:root,::before,::after{--mec-heading-font-family: inherit;--mec-paragraph-font-family: inherit;--mec-color-skin: #0a0000;--mec-color-skin-rgba-1: rgba(10,0,0,.25);--mec-color-skin-rgba-2: rgba(10,0,0,.5);--mec-color-skin-rgba-3: rgba(10,0,0,.75);--mec-color-skin-rgba-4: rgba(10,0,0,.11);--mec-primary-border-radius: 12px;--mec-secondary-border-radius: 3px;--mec-container-normal-width: 1196px;--mec-container-large-width: 1690px;--mec-fes-main-color: #40d9f1;--mec-fes-main-color-rgba-1: rgba(64, 217, 241, 0.12);--mec-fes-main-color-rgba-2: rgba(64, 217, 241, 0.23);--mec-fes-main-color-rgba-3: rgba(64, 217, 241, 0.03);--mec-fes-main-color-rgba-4: rgba(64, 217, 241, 0.3);--mec-fes-main-color-rgba-5: rgb(64 217 241 / 7%);--mec-fes-main-color-rgba-6: rgba(64, 217, 241, 0.2);--mec-fes-main-color-rgba-7: rgba(64, 217, 241, 0.5);</style><style>.mec-single-event-description p {
+    margin-bottom: 10px;
+}
+.mec-single-event-description ul {
+    margin-bottom: 15px;
+}
+.mec-event-label-captions:not(.mec-fc-style) {
+top: 25px
+}
+.single-mec-events .mec-events-event-image {
+    display: none;
+}
+.mec-single-event .mec-event-content {
+    padding: 0 0 30px 0;
+}
+.mec-single-event .mec-event-content h1 {
+    line-height: 120%;
+    letter-spacing: 0px;
+}
+section#comments {
+    display: none!important;
+}
+.mec-single-event .mec-event-export-module {
+    border: none;
+    padding: 0;
+}
+.mec-single-event .mec-event-export-module.mec-frontbox .mec-event-exporting .mec-export-details ul li {
+    display: inline-block;
+}
+.mec-single-event .mec-event-content .wp-block-button a {
+    background-color: #26aaea;
+    color: #fff;
+    border: 1px solid #26aaea;
+    transition: all 0.3s
+}
+.mec-single-event .mec-event-content .wp-block-button a:hover {
+    background-color: #FFF;
+    color: #26aaea;
+}</style></head>
+<body class="wp-singular page-template page-template-elementor_header_footer page page-id-926 page-child parent-pageid-589 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master mec-theme-hello-elementor eio-default ecc-default manage-default ally-default esm-default hello-elementor-default elementor-default elementor-template-full-width elementor-kit-2369 elementor-page elementor-page-926">
+
+		<script>
+			const onSkipLinkClick = () => {
+				const htmlElement = document.querySelector('html');
+
+				htmlElement.style['scroll-behavior'] = 'smooth';
+
+				setTimeout( () => htmlElement.style['scroll-behavior'] = null, 1000 );
+			}
+			document.addEventListener("DOMContentLoaded", () => {
+				if (!document.querySelector('#content')) {
+					document.querySelector('.ea11y-skip-to-content-link').remove();
+				}
+			});
+		</script>
+		<nav aria-label="Skip to content navigation">
+			<a class="ea11y-skip-to-content-link"
+				href="#content"
+				tabindex="-1"
+				onclick="onSkipLinkClick()"
+			>
+				Skip to content
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" role="presentation">
+					<path d="M18 6V12C18 12.7956 17.6839 13.5587 17.1213 14.1213C16.5587 14.6839 15.7956 15 15 15H5M5 15L9 11M5 15L9 19"
+								stroke="black"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+					/>
+				</svg>
+			</a>
+			<div class="ea11y-skip-to-content-backdrop"></div>
+		</nav>
+
+		
+
+		<header data-elementor-type="header" data-elementor-id="13" class="elementor elementor-13 elementor-location-header" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-68502f7 elementor-section-full_width elementor-section-content-middle elementor-section-height-default elementor-section-height-default" data-id="68502f7" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-5daa7d1" data-id="5daa7d1" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-a9b8ce8 elementor-section-full_width elementor-section-content-middle elementor-section-height-default elementor-section-height-default" data-id="a9b8ce8" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-0c04f6a elementor-hidden-tablet elementor-hidden-mobile elementor-hidden-mobile_extra" data-id="0c04f6a" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0680e8e elementor-align-start elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="0680e8e" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="tel:+17058357887">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 20 20" style="enable-background:new 0 0 20 20;" xml:space="preserve"><style type="text/css">	.pi0{fill:#26AAEA;}</style><path class="pi0" d="M15.9,20c-0.6,0-1.2-0.1-1.7-0.2c-0.1,0-0.2-0.1-0.3-0.1c-1.1-0.3-2.1-0.7-3-1.3c-2.5-1.4-4.7-3.3-6.6-5.5 C3,11.5,1.9,10,1.1,8.3c-0.5-1-0.9-2.1-1.1-3.3C0,4.2,0,3.4,0.5,2.7c0.1-0.1,0.2-0.2,0.3-0.3C1.4,1.8,2,1.2,2.5,0.6 c0.8-0.8,2-0.7,2.8,0c0.9,0.9,1.8,1.8,2.7,2.7c0.8,0.8,0.8,2,0,2.7C7.9,6.2,7.7,6.3,7.5,6.4c-0.5,0.2-1,0.5-1.2,1.1 C6.1,7.8,6.1,8.2,6.2,8.6c0.3,1,0.8,1.8,1.5,2.6c0.8,0.9,1.7,1.7,2.8,2.3c0.4,0.2,0.8,0.4,1.3,0.4c0.9,0,1.5-0.5,1.8-1.3 c0.1-0.4,0.4-0.7,0.7-0.9c0.7-0.5,1.7-0.4,2.3,0.3c0.9,0.9,1.9,1.8,2.8,2.8c0.7,0.8,0.7,2,0,2.8c-0.6,0.6-1.2,1.2-1.8,1.8 c-0.4,0.4-0.6,0.6-1.1,0.7C16.4,20,16,20,15.9,20C15.9,20,15.9,20,15.9,20z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">705.835.7887</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-6fb9afe" data-id="6fb9afe" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-99a2400 elementor-align-center elementor-mobile-align-start elementor-tablet-align-start elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="99a2400" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/our-club/trail-report/">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 20 20" style="enable-background:new 0 0 20 20;" xml:space="preserve"><style type="text/css">	.snow0{fill:#26AAEA;}</style><path class="snow0" d="M10.5,0.2c0.2,0.2,0.3,0.4,0.2,0.7c0,0.6,0,1.3,0,1.9c0,0,0,0,0,0c0.1-0.1,0.1-0.1,0.2-0.1 c0.5-0.4,1-0.8,1.5-1.1c0.2-0.2,0.5-0.2,0.8,0c0.3,0.2,0.4,0.4,0.3,0.7c0,0.2-0.2,0.4-0.3,0.5c-0.8,0.6-1.6,1.2-2.4,1.8 c-0.1,0.1-0.2,0.2-0.2,0.3c0,1.2,0,2.4,0,3.7c0,0.1,0,0.1,0,0.2c0,0,0,0,0,0c0.1,0,0.1-0.1,0.2-0.1C11.9,8,13,7.4,14.1,6.7 c0.1,0,0.1-0.1,0.1-0.2c0.1-1,0.2-2,0.3-2.9c0-0.5,0.3-0.8,0.7-0.8c0.4,0,0.7,0.4,0.7,0.8c-0.1,0.7-0.1,1.3-0.2,2c0,0,0,0,0,0.1 c0.1,0,0.1-0.1,0.2-0.1c0.5-0.3,1.1-0.7,1.6-1c0.4-0.2,0.8-0.1,1,0.2c0.2,0.3,0.1,0.8-0.2,1c0,0-0.1,0-0.1,0.1 c-0.5,0.3-1,0.6-1.5,0.9c-0.1,0-0.1,0.1-0.2,0.1c0,0,0,0,0,0c0.7,0.3,1.3,0.5,1.9,0.8c0.4,0.1,0.5,0.5,0.5,0.8 c-0.1,0.4-0.6,0.7-1,0.5c-0.7-0.3-1.3-0.5-2-0.8c-0.3-0.1-0.6-0.2-0.9-0.3c-0.1,0-0.2,0-0.2,0c-1.1,0.7-2.3,1.4-3.4,2c0,0,0,0-0.1,0 c0.1,0,0.1,0.1,0.1,0.1c1.1,0.7,2.2,1.3,3.3,2c0.1,0.1,0.2,0.1,0.3,0c0.9-0.4,1.9-0.8,2.8-1.1c0.5-0.2,1.1,0.2,1,0.7 c0,0.3-0.2,0.5-0.5,0.6c-0.6,0.2-1.2,0.5-1.8,0.7c-0.1,0-0.1,0-0.2,0.1c0,0,0,0,0,0c0.2,0.1,0.4,0.2,0.5,0.3 c0.4,0.3,0.9,0.5,1.3,0.8c0.3,0.2,0.4,0.4,0.3,0.7c0,0.3-0.3,0.5-0.6,0.6c-0.2,0-0.4,0-0.5-0.1c-0.5-0.3-1.1-0.6-1.6-0.9 c-0.1,0-0.1-0.1-0.2-0.1c0,0,0,0,0,0c0.1,0.7,0.1,1.4,0.2,2.1c0,0.4-0.2,0.7-0.5,0.8c-0.3,0.1-0.7-0.1-0.8-0.4 c-0.1-0.2-0.1-0.5-0.1-0.7c-0.1-0.8-0.2-1.7-0.3-2.5c0-0.1-0.1-0.2-0.1-0.2c-1.1-0.7-2.2-1.3-3.3-2c0,0-0.1,0-0.1-0.1c0,0,0,0,0,0 c0,0.1,0,0.1,0,0.2c0,1.2,0,2.5,0,3.7c0,0.1,0,0.2,0.1,0.3c0.8,0.6,1.6,1.2,2.4,1.8c0.4,0.3,0.4,0.8,0.2,1.1c-0.2,0.3-0.7,0.3-1,0.1 c-0.5-0.4-1-0.8-1.5-1.1c-0.1,0-0.1-0.1-0.2-0.1c0,0,0,0,0,0c0,0.1,0,0.2,0,0.3c0,0.6,0,1.3,0,1.9c0,0.3-0.3,0.6-0.6,0.7 c-0.3,0-0.7-0.2-0.8-0.5c0-0.1,0-0.2,0-0.3c0-0.7,0-1.3,0-2c0,0,0,0,0,0c-0.1,0-0.1,0.1-0.1,0.1c-0.5,0.4-1,0.8-1.5,1.1 c-0.4,0.3-0.8,0.2-1.1-0.1c-0.3-0.3-0.2-0.8,0.2-1c0.8-0.6,1.6-1.2,2.4-1.8c0.1,0,0.1-0.1,0.1-0.2c0-1.3,0-2.6,0-3.9c0,0,0,0,0-0.1 c-0.1,0-0.1,0.1-0.2,0.1C8.1,12,7,12.6,6,13.2c-0.2,0.1-0.2,0.2-0.2,0.4c-0.1,1-0.2,2-0.3,2.9c0,0.4-0.4,0.7-0.8,0.7 c-0.4,0-0.7-0.4-0.7-0.8c0-0.6,0.1-1.2,0.2-1.7c0-0.1,0-0.2,0-0.4c0,0,0,0,0,0c-0.1,0-0.1,0.1-0.2,0.1c-0.5,0.3-1.1,0.7-1.6,1 c-0.2,0.1-0.5,0.1-0.7,0c-0.3-0.1-0.4-0.4-0.4-0.7c0-0.3,0.2-0.4,0.4-0.5c0.5-0.3,1.1-0.6,1.6-1c0.1,0,0.1-0.1,0.2-0.1c0,0,0,0,0,0 c-0.5-0.2-0.9-0.4-1.4-0.6c-0.2-0.1-0.4-0.1-0.6-0.2c-0.4-0.2-0.6-0.6-0.4-0.9c0.1-0.4,0.6-0.5,1-0.4C3,11.3,4,11.7,4.9,12.1 c0.1,0,0.2,0,0.2,0c1.1-0.7,2.2-1.3,3.4-2c0,0,0,0,0.1-0.1c0,0,0,0,0,0c-0.1,0-0.1-0.1-0.2-0.1C7.3,9.2,6.3,8.6,5.2,7.9 C5.1,7.9,5,7.9,4.9,7.9C4,8.3,3,8.7,2.1,9C2,9.1,1.8,9.1,1.6,9.1C1.3,9,1.1,8.7,1.1,8.5c0-0.3,0.1-0.6,0.5-0.7 C2.1,7.5,2.7,7.3,3.3,7C3.3,7,3.4,7,3.5,6.9c0,0,0,0,0,0C3.3,6.8,3.1,6.7,2.9,6.6C2.5,6.3,2.1,6.1,1.7,5.8c-0.4-0.2-0.5-0.6-0.3-1 c0.2-0.4,0.6-0.5,1-0.2C3,4.9,3.5,5.3,4,5.6c0.1,0,0.1,0.1,0.2,0.1c0,0,0,0,0,0c0-0.3,0-0.5-0.1-0.8c0-0.4-0.1-0.9-0.1-1.3 c0-0.5,0.4-0.9,0.9-0.8c0.3,0.1,0.5,0.3,0.6,0.6c0.1,0.7,0.2,1.4,0.2,2.2c0,0.3,0.1,0.6,0.1,0.9c0,0.1,0.1,0.2,0.1,0.2 C7,7.4,8.1,8,9.2,8.7c0,0,0,0,0.1,0c0-0.1,0-0.1,0-0.2c0-1.2,0-2.5,0-3.7c0-0.1,0-0.2-0.1-0.3C8.3,3.9,7.5,3.3,6.8,2.7 c-0.3-0.3-0.4-0.6-0.2-1c0.2-0.4,0.7-0.5,1.1-0.2c0.5,0.4,1,0.8,1.5,1.1c0,0,0.1,0.1,0.2,0.1c0,0,0,0,0,0c0-0.1,0-0.1,0-0.2 c0-0.6,0-1.2,0-1.7c0-0.3,0.1-0.6,0.3-0.7C9.8-0.1,10.2-0.1,10.5,0.2z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">Trail Report / Live Webcam</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-c1ff287" data-id="c1ff287" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0b78b6e elementor-align-end elementor-mobile-align-end elementor-tablet-align-end elementor-icon-list--layout-inline elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="0b78b6e" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://theheightsmerch.com/" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" id="uuid-6138b7d1-f91d-45f0-875d-308fb09054bc" viewBox="0 0 22.07 20"><defs><style>.uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782{fill:#26aaea;}</style></defs><path class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" d="M16.68,7.71c-.48,1.09-1.56,1.85-2.82,1.85s-2.35-.76-2.82-1.85c-.48,1.09-1.56,1.85-2.82,1.85s-2.35-.76-2.82-1.85c-.48,1.09-1.56,1.85-2.82,1.85-.42,0-.82-.09-1.19-.24v10.33c0,.19.16.34.34.34h2.41v-7.93c0-.19.16-.34.34-.34h4.14c.19,0,.34.16.34.34v7.93h11.38c.19,0,.34-.16.34-.34v-10.33c-.37.15-.77.24-1.19.24-1.26,0-2.35-.76-2.82-1.85ZM18.28,16.19c0,.19-.16.34-.34.34h-5.52c-.19,0-.34-.16-.34-.34v-4.14c0-.19.16-.34.34-.34h5.52c.19,0,.34.16.34.34v4.14Z"></path><polygon class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" points="6.16 0 2.45 0 .16 4.58 5.18 4.58 6.16 0"></polygon><polygon class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" points="10.78 4.58 10.78 0 6.69 0 6.69 0 5.71 4.58 10.78 4.58"></polygon><polygon class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" points="15.38 0 11.29 0 11.29 4.58 16.36 4.58 15.38 0"></polygon><polygon class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" points="16.89 4.58 21.91 4.58 19.62 0 15.91 0 16.89 4.58"></polygon><path class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" d="M2.56,9.05c1.41,0,2.56-1.15,2.56-2.56v-1.38H0v1.38c0,.99.56,1.84,1.38,2.27.35.19.76.29,1.19.29Z"></path><path class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" d="M5.65,6.48c0,1.41,1.15,2.56,2.56,2.56s2.56-1.15,2.56-2.56v-1.38h-5.13v1.38Z"></path><path class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" d="M13.86,9.05c1.41,0,2.56-1.15,2.56-2.56v-1.38h-5.13v1.38c0,1.41,1.15,2.56,2.56,2.56Z"></path><path class="uuid-b8a86ac4-2a80-46a4-b1b8-c1720546d782" d="M16.94,5.1v1.38c0,1.41,1.15,2.56,2.56,2.56.43,0,.83-.11,1.19-.29.82-.43,1.38-1.29,1.38-2.27v-1.38h-5.13Z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">Shop Merch</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://theheights.ski/events">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-calendar-alt"></i>						</span>
+										<span class="elementor-icon-list-text">Public Events Calendar</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://theheights.ski/calendar">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-calendar-alt"></i>						</span>
+										<span class="elementor-icon-list-text">Member Events Calendar</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-9088d1f elementor-hidden-tablet elementor-hidden-mobile elementor-hidden-mobile_extra elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="9088d1f" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[],&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-d02d237" data-id="d02d237" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f6cdd00 elementor-nav-menu__align-end elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="f6cdd00" data-element_type="widget" data-e-type="widget" data-settings="{&quot;layout&quot;:&quot;horizontal&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-caret-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-f6cdd00" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-588"><a href="https://theheights.ski/about-us/" class="elementor-item">About Us<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-662"><a href="https://theheights.ski/about-us/careers/" class="elementor-sub-item">Careers</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1563"><a href="https://theheights.ski/about-us/board-of-directors/" class="elementor-sub-item">Board of Directors</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1002"><a href="https://theheights.ski/about-us/staff/" class="elementor-sub-item">Staff</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-866"><a href="https://theheights.ski/about-us/resources/" class="elementor-sub-item">Resources</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-56"><a href="#" class="elementor-item elementor-item-anchor">Our Club<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3655"><a href="https://theheights.ski/events" class="elementor-sub-item">Public Dining</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-908"><a href="https://theheights.ski/our-club/membership/" class="elementor-sub-item">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-611"><a href="https://theheights.ski/our-club/amenities/" class="elementor-sub-item">Amenities</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3058"><a href="https://theheights.ski/our-club/trail-report/" class="elementor-sub-item">Trail Report</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3072"><a href="/our-club/trail-report/#live-webcam" class="elementor-sub-item elementor-item-anchor">Live Webcam</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1548"><a href="https://theheights.ski/our-club/snow-shoeing-trail-map/" class="elementor-sub-item">Snow Shoeing Trail Map</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-826"><a href="https://theheights.ski/our-club/gallery/" class="elementor-sub-item">Gallery</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022"><a href="https://theheights.ski/our-club/testimonials/" class="elementor-sub-item">Testimonials</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-606"><a href="https://theheights.ski/programs/" class="elementor-item">Programs<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1148"><a href="https://theheights.ski/programs/competitive-programs/" class="elementor-sub-item">Competitive Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1166"><a href="https://theheights.ski/programs/development-programs/" class="elementor-sub-item">All Mountain Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1147"><a href="https://theheights.ski/programs/adult-programs/" class="elementor-sub-item">Adult Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1157"><a href="https://theheights.ski/programs/private-lessons/" class="elementor-sub-item">Private Lessons</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-634"><a href="https://theheights.ski/programs/become-a-coach-instructor/" class="elementor-sub-item">Become a Coach/Instructor</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-926 current_page_item menu-item-928"><a href="https://theheights.ski/programs/snow-stars/" aria-current="page" class="elementor-sub-item elementor-item-active">Snow Stars @ The Heights</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3062"><a target="_blank" href="https://skianywhere.com/theheights/booking/" class="elementor-sub-item">Friday Training and Invitationals</a></li>
+</ul>
+</li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-f6cdd00" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-588"><a href="https://theheights.ski/about-us/" class="elementor-item" tabindex="-1">About Us<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-662"><a href="https://theheights.ski/about-us/careers/" class="elementor-sub-item" tabindex="-1">Careers</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1563"><a href="https://theheights.ski/about-us/board-of-directors/" class="elementor-sub-item" tabindex="-1">Board of Directors</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1002"><a href="https://theheights.ski/about-us/staff/" class="elementor-sub-item" tabindex="-1">Staff</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-866"><a href="https://theheights.ski/about-us/resources/" class="elementor-sub-item" tabindex="-1">Resources</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-56"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Our Club<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3655"><a href="https://theheights.ski/events" class="elementor-sub-item" tabindex="-1">Public Dining</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-908"><a href="https://theheights.ski/our-club/membership/" class="elementor-sub-item" tabindex="-1">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-611"><a href="https://theheights.ski/our-club/amenities/" class="elementor-sub-item" tabindex="-1">Amenities</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3058"><a href="https://theheights.ski/our-club/trail-report/" class="elementor-sub-item" tabindex="-1">Trail Report</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3072"><a href="/our-club/trail-report/#live-webcam" class="elementor-sub-item elementor-item-anchor" tabindex="-1">Live Webcam</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1548"><a href="https://theheights.ski/our-club/snow-shoeing-trail-map/" class="elementor-sub-item" tabindex="-1">Snow Shoeing Trail Map</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-826"><a href="https://theheights.ski/our-club/gallery/" class="elementor-sub-item" tabindex="-1">Gallery</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1022"><a href="https://theheights.ski/our-club/testimonials/" class="elementor-sub-item" tabindex="-1">Testimonials</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-606"><a href="https://theheights.ski/programs/" class="elementor-item" tabindex="-1">Programs<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1148"><a href="https://theheights.ski/programs/competitive-programs/" class="elementor-sub-item" tabindex="-1">Competitive Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1166"><a href="https://theheights.ski/programs/development-programs/" class="elementor-sub-item" tabindex="-1">All Mountain Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1147"><a href="https://theheights.ski/programs/adult-programs/" class="elementor-sub-item" tabindex="-1">Adult Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1157"><a href="https://theheights.ski/programs/private-lessons/" class="elementor-sub-item" tabindex="-1">Private Lessons</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-634"><a href="https://theheights.ski/programs/become-a-coach-instructor/" class="elementor-sub-item" tabindex="-1">Become a Coach/Instructor</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-926 current_page_item menu-item-928"><a href="https://theheights.ski/programs/snow-stars/" aria-current="page" class="elementor-sub-item elementor-item-active" tabindex="-1">Snow Stars @ The Heights</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3062"><a target="_blank" href="https://skianywhere.com/theheights/booking/" class="elementor-sub-item" tabindex="-1">Friday Training and Invitationals</a></li>
+</ul>
+</li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-798d9e3" data-id="798d9e3" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-7fb5d92 elementor-widget elementor-widget-image" data-id="7fb5d92" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://theheights.ski">
+							<img alt="The Heights Ski &amp; Country Club logo" class="attachment-large size-large wp-image-53" height="114" src="https://theheights.ski/wp-content/uploads/2023/05/the-heights-logo-black.svg" width="339">								</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-7386e95" data-id="7386e95" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-89ac540 elementor-nav-menu__align-start elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="89ac540" data-element_type="widget" data-e-type="widget" data-settings="{&quot;layout&quot;:&quot;horizontal&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-caret-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-89ac540" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-58"><a href="#" class="elementor-item elementor-item-anchor">Weddings &#038; Events<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-737"><a href="https://theheights.ski/corporate-events/" class="elementor-sub-item">Corporate Events</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-775"><a href="https://theheights.ski/weddings/" class="elementor-sub-item">Weddings</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-672"><a href="https://theheights.ski/contact-us/" class="elementor-item">Contact</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-60"><a target="_blank" href="https://hoh20.clubhouseonline-e3.com/login.aspx" class="elementor-item">Member Login</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-89ac540" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-58"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Weddings &#038; Events<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-737"><a href="https://theheights.ski/corporate-events/" class="elementor-sub-item" tabindex="-1">Corporate Events</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-775"><a href="https://theheights.ski/weddings/" class="elementor-sub-item" tabindex="-1">Weddings</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-672"><a href="https://theheights.ski/contact-us/" class="elementor-item" tabindex="-1">Contact</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-60"><a target="_blank" href="https://hoh20.clubhouseonline-e3.com/login.aspx" class="elementor-item" tabindex="-1">Member Login</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-f64605a elementor-hidden-desktop elementor-hidden-widescreen elementor-hidden-laptop elementor-hidden-tablet_extra elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="f64605a" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-f941cde" data-id="f941cde" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-da62d20 elementor-view-default elementor-widget elementor-widget-icon" data-id="da62d20" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="https://theheights.ski">
+			<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 339.9 114.3" style="enable-background:new 0 0 339.9 114.3;" xml:space="preserve"><style type="text/css">	.hl0{fill:#231F20;}	.hl1{clip-path:url(#SVGID_00000052077682569311440260000008556759754186692994_);fill:#FFFFFF;}	.hl2{fill:none;stroke:#231F20;stroke-width:1.875;stroke-miterlimit:10;}	.hl3{fill:none;stroke:#FFFFFF;stroke-width:0.469;stroke-miterlimit:10;}</style><g>	<path class="hl0" d="M51.3,112.9c54.5-30.6,49-102.1,49-102.8l-0.1-1l-1-0.2L50.9,1l-0.2,0l-0.2,0L2.1,8.9l-1,0.2l-0.1,1  c-0.1,0.7-5.5,72.2,49,102.8l0.6,0.3L51.3,112.9z"></path>	<g>		<defs>			<path id="SVGID_1_" d="M2.3,10.1c0,0-6,71,48.4,101.6C105.1,81.2,99.1,10.1,99.1,10.1L50.7,2.2L2.3,10.1z"></path>		</defs>		<clipPath id="SVGID_00000035526979085879178060000013103812898467706014_">			<use xlink:href="#SVGID_1_" style="overflow:visible;"></use>		</clipPath>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M89.7,112.7   c-4.6-11.2-9.5-19.6-14.7-29c-5.3-9.5-10.3-18-16.6-33.5c0-0.1-0.1-0.2-0.1-0.2c-5.1-12.5-9.1-27.2-13.1-42.2   c-1.2-4.4-2.2-8.6-4.4-14.1l-0.3,0.1c2.1,5.4,3,9.2,4.1,13.4c4.1,14.9,8.3,30.4,13.4,42.7c0,0.1,0.1,0.2,0.1,0.3   C64.9,66.6,69.7,74.9,75,84.4c5.3,9.5,10,17.7,14.4,28.4l1.5,3.7l0.3-0.1L89.7,112.7z"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M74.2,84.3   C67.2,71.8,62.8,63.5,57,49.4c0-0.1-0.1-0.2-0.1-0.3c-6.5-15.6-13.2-44.9-17.3-55l-0.3,0.1c3.9,9.6,13.3,46.1,17.6,56.3   c0,0.1,0.1,0.2,0.1,0.3c5.2,13.3,10.9,22.9,15.8,31.9c5,9,10.6,18.9,15.4,30.5l1.5,3.7l0.3-0.1l-1.5-3.7   C83.6,101.1,79.1,93.2,74.2,84.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M53.8,51.5   c0-0.1-0.1-0.2-0.1-0.3C49.4,40.8,39,5.1,35.2-4.1L35-4c3.8,9.6,14,44.5,18.5,55.4c0,0.1,0.1,0.2,0.1,0.3   c10.9,26.2,23,45.5,30.4,63.4l1.5,3.6l0.3-0.1l-1.5-3.6C76.6,96.4,64.5,77.3,53.8,51.5"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M54.4,51.5   c0-0.1-0.1-0.2-0.1-0.3C49.5,39.6,38.9,1.7,36.4-4.6l-0.3,0.1c3.4,8.8,13,43.8,17.9,55.8c0,0.1,0.1,0.2,0.1,0.3   c11.9,28.9,22.8,43.3,30.9,63l1.5,3.7l0.3-0.1l-1.5-3.7C76.9,94,66.1,79.8,54.4,51.5"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M85.9,90.3   c-1.2-13.4-2.8-21.6-2.8-30.6v-0.2c0-22,4.4-59,4.4-67.9h-0.3c0,9.9-4.6,43.6-4.6,69.9v0.2c0,9.8,2.2,18.2,3.1,29.4   c1.2,14.6,1.5,23.6,1.5,29.4v3.9h0.3v-3.9C87.4,114.3,87.2,104.8,85.9,90.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M87.1,90   c-1.3-13.6-2.8-21.5-2.8-31.3v-0.2c0-22.1,4.2-56.7,4.4-66.9h-0.3c-0.2,9.9-4.5,47.1-4.5,68.4v0.2c0,10,1.7,16.5,3,30.1   c1.3,13.8,1.5,23.4,1.5,30.1v3.9h0.3v-3.9C88.6,113.3,88.4,103.8,87.1,90"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-2.9,88.3   c1.3-13.5,0.5-22.2,2.8-30.9c0-0.1,0-0.1,0-0.2C5.4,36,22.1,2.1,24.4-6.5l-0.5-0.1C21.4,3,5.1,33.6-1.5,59c0,0.1,0,0.1,0,0.2   C-4,68.6-2.3,77.8-3.6,88.9c-1.7,14.7-3.4,23.5-4.8,29.1l-1,3.8l0.5,0.1l1-3.8C-6.3,112.3-4.4,103-2.9,88.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-0.8,88.6   c1.2-13.8,0.6-22.1,3-31.5c0-0.1,0-0.1,0.1-0.2C7.7,35.4,23.6,3.9,26.4-6l-0.5-0.1C23.1,3.4,6.3,37.5,1,58.1c0,0.1,0,0.1-0.1,0.2   C-1.5,67.9-0.2,75-1.4,88.7c-1.2,13.9-3.2,23.3-4.9,29.8l-1,3.8l0.5,0.1l1-3.8C-4,111.9-2.1,102.5-0.8,88.6"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M23.6,119.4v3.9H24   v-3.9c0-5.8,0.4-14.8,1.8-29.4c1.1-11.1,3.7-19.6,3.7-29.4v-0.2C29.4,34.2,24,0.5,24-9.4h-0.4c0,8.9,5.2,45.9,5.2,67.9v0.2   c0,9-2,17.2-3.4,30.6C23.9,103.8,23.6,113.3,23.6,119.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M22.2,119.4v3.9h0.4   v-3.9c0-6.7,0.3-16.3,1.8-30.1c1.5-13.6,3.6-20.1,3.6-30.1c0-0.1,0-0.1,0-0.2c0-21.2-5.2-58.5-5.4-68.4h-0.4   c0.2,10.2,5.2,44.8,5.2,66.9v0.2c0,9.7-1.9,17.6-3.4,31.3C22.5,102.7,22.2,112.3,22.2,119.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-10.3,89.2   c-1.4-13.4-3.3-21.6-3.3-30.6c0-0.1,0-0.1,0-0.2c0-22,5-59,5-67.9h-0.3c0,9.9-5.3,43.6-5.3,69.9v0.2c0,9.8,2.5,18.2,3.5,29.4   c1.3,14.6,1.7,23.6,1.7,29.4v3.9h0.3v-3.9C-8.5,113.3-8.8,103.8-10.3,89.2"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-8.9,89   c-1.5-13.6-3.2-21.5-3.3-31.3v-0.2c0-22.1,4.9-56.7,5.1-66.9h-0.3c-0.3,9.9-5.2,47.1-5.2,68.4c0,0.1,0,0.1,0,0.2   c0,10,2,16.5,3.5,30.1c1.5,13.8,1.8,23.4,1.8,30.1v3.9h0.3v-3.9C-7.1,112.3-7.4,102.7-8.9,89"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-9.5,50.1   c0-0.1,0-0.2-0.1-0.3c-3-11-8.1-47.9-10.7-57.5l-0.3,0.1c2.5,10,7.6,46,10.7,57.5c0,0.1,0.1,0.2,0.1,0.3   c7.4,27.4,17.6,47.9,22.6,66.6l1,3.8l0.3-0.1l-1-3.8C8,97.3-2.2,77.1-9.5,50.1"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-8.8,50.1   c0-0.1-0.1-0.2-0.1-0.3c-3.2-12.1-8.3-51.2-10-57.8l-0.3,0.1c2.2,9.2,6.6,45.3,10,57.8c0,0.1,0.1,0.2,0.1,0.3   C-1,80.4,8.7,95.9,14.2,116.4l1,3.8l0.3-0.1l-1-3.8C8.8,95-0.8,79.7-8.8,50.1"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M20.7,46.1   C23.3,39.5,32,17.4,41.4-6.7L41-6.9C31.6,17.3,20.9,44.4,20.3,46c0,0,0,0,0,0.1c-1.1,3-24.7,65.6-25.4,67.4l-1.4,3.6l0.4,0.2   l1.3-3.5C-4.1,111.8,20.7,46.1,20.7,46.1"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M21.4,46.4   C21.4,46.4,21.4,46.4,21.4,46.4c1.1-2.8,11.9-29.1,21.2-52.7l-0.4-0.2C32.8,17.1,24.8,36.5,21,46.3c-7,18.3-22.3,60.2-24.9,67.6   l-1.4,3.6l0.4,0.2l1.4-3.6C0,104.4,19.4,51.7,21.4,46.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M3.9,119.3   c0-12.1-1.5-21.7-3-32.4c-1.5-10.8-3-20.6-3.1-37.3v-0.3c0-13.5,2.3-28.6,4.5-44C3,0.7,3.8-3.5,3.9-9.4H3.6   c-0.1,5.8-0.9,9.7-1.5,14c-2.2,15.3-4.5,31.3-4.5,44.6c0,0.1,0,0.2,0,0.3c0,17.9,1.5,27.3,3,38.1c1.5,10.8,2.9,20.2,2.9,31.7v4   h0.3V119.3z"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-0.2,87.2   c-1.9-14.2-3-23.6-3-38.8c0-0.1,0-0.2,0-0.3C-3.3,31.1,2.4,1.5,2.5-9.4H2.1c0,10.3-6.1,47.7-5.9,58.7c0,0.1,0,0.2,0,0.4   C-4,63.9-2.3,75-0.9,85.2c1.3,10.2,3,21.5,3,34.1v4h0.3v-4C2.5,106.2,1.1,97.3-0.2,87.2"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M-8.8,50.1   c0-0.1-0.1-0.2-0.1-0.3c-3.2-12.1-8.3-51.2-10-57.8l-0.3,0.1c2.2,9.2,6.6,45.3,10,57.8c0,0.1,0.1,0.2,0.1,0.3   C-1,80.4,8.7,95.9,14.2,116.4l1,3.8l0.3-0.1l-1-3.8C8.8,95-0.8,79.7-8.8,50.1"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M58.2,8.5   c1-2.8,3.2-8.4,5.5-14.4L63.4-6C61.1-0.1,59,5.5,57.9,8.4c0,0.1,0,0.1-0.1,0.2c-4.7,13.1-6.9,22.7-11,38.3   c-4,15.3-9.1,29.6-11,34.8c0,0,0,0.1,0,0.1c-2.2,6.2-6,13.6-10.8,24.2c-1.5,3.3-4.8,9.6-6.2,13l0.3,0.1c1.2-3,4.8-9.5,6.8-13.7   c4.8-10.1,8.2-16.9,11.1-24.9c0-0.1,0-0.1,0.1-0.1c2.6-7.6,5.8-17.1,10-33.5C51.4,30.4,53.7,21,58.1,8.7   C58.1,8.6,58.2,8.6,58.2,8.5"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M55.4,12.3   c1.1-3.2,4.3-11.9,7.1-18.6l-0.3-0.1C59.9-0.8,56.3,8,55,12.2c0,0.1-0.1,0.2-0.1,0.2C51.9,20.7,47.6,38,43.6,53   c-3.9,14.8-6.3,22.2-8.4,28.2c0,0.1,0,0.1-0.1,0.2c-2.6,7.3-7.2,15.9-10.9,24.1c-1.4,3.2-5.2,10.3-6.4,13.3l0.3,0.1   c1.2-2.9,4.9-9.9,6.3-13c3.7-8.4,8.3-16.8,11-24.3c0-0.1,0-0.1,0.1-0.2c2.2-6.3,5-14.7,9-29.5c3.8-14.2,7.7-29.9,11-39.2   C55.4,12.5,55.4,12.4,55.4,12.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M44.9-9.4h-0.3   c-0.1,7.1-0.2,13.5-0.2,15.2c0,0,0,0.1,0,0.1c0,3.8,0.3,21.5,0.7,39c0.3,17.5,0.7,34.9,0.7,37.8v0.1c0,3.3-0.2,12-0.5,24.9   c-0.1,3.8-0.7,12.1-0.7,15.6h0.3c0.1-3.5,0.7-11.8,0.7-15.6c0.2-12.9,0.5-22.7,0.5-24.9c0-4.5-0.3-20.8-0.6-38.4   c-0.3-17.5-0.7-34.9-0.7-38.6C44.7,4.9,44.8-2.3,44.9-9.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M46-9.4h-0.3   c-0.1,7.3-0.1,14-0.1,15.2v0.1c0,5,0.8,72.8,0.8,76.9c0,0-0.3,24.2-0.7,40.5H46c0.6-17.6,0.8-40.4,0.8-40.4   c0-11-0.8-72.2-0.8-77.2C46,4.8,46-2.1,46-9.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M19.5,8.3   c-1.4-5.7-2.2-10.7-2.9-15.5l-0.3,0.1c0.7,4.7,1.5,9.7,2.9,15.5c0,0.1,0.1,0.3,0.1,0.4c3.8,15.9,8.5,28.3,12.8,39.6   c4.3,11.3,8.4,21.4,11.1,32.8c0,0.1,0,0.2,0.1,0.3c3.3,14,3.4,23.8,3.7,31.5c0.1,3-0.1,6.1,0.2,9.1l0.3-0.1   c-0.3-2.7-0.1-6.3-0.2-9.2c-0.3-7.7,0.1-17.2-3.3-31.4c0-0.1,0-0.2-0.1-0.3C41.1,69.2,36.6,59,32.3,47.8   c-4.3-11.3-8.9-23.5-12.6-39.1C19.6,8.5,19.6,8.4,19.5,8.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M18.5,8.9   C17.2,3.4,16.4-1.8,15.6-7l-0.3,0.1C16.1-1.8,16.7,3.5,18,9c0,0.1,0.1,0.2,0.1,0.3c3.8,15.8,8.8,28.6,13.3,40   c4.5,11.5,8.7,21.6,11.1,32c0,0.1,0,0.1,0,0.2c3,12.9,2.8,21.9,3.1,30.1c0.1,3.1,0,7.5,0.4,10.5l0.3-0.1c-0.3-2.8-0.2-6.8-0.3-9.9   c-0.3-8.2-0.1-17.5-3.2-30.7c0-0.1,0-0.1-0.1-0.2C40.2,70.4,36,60.2,31.5,48.7c-4.5-11.4-9.2-24-12.9-39.5   C18.5,9.1,18.5,9,18.5,8.9"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M89.3,9   c2.5-4.4,5.4-8.8,8.3-13.2l-0.2-0.1c-2.9,4.3-5.7,8.8-8.3,13.2c-0.1,0.1-0.1,0.2-0.2,0.3C82,21.2,76.1,34,70.6,46   c-5.5,12-10.5,23.1-15.4,31.7c0,0.1-0.1,0.1-0.1,0.2c-8.2,14.3-17.3,23.7-23.9,32.8l0.2,0.1C37.9,101.9,47,92.3,55.3,78   c0-0.1,0.1-0.2,0.1-0.2c5.1-8.9,10.1-20.1,15.6-32c5.4-11.9,11.3-24.6,18.1-36.4C89.2,9.2,89.2,9.1,89.3,9"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M90.4,9.5   c2.3-4,5.2-8.6,8.2-13.2l-0.2-0.1c-2.9,4.6-5.9,9.1-8.2,13.2C90.1,9.5,90,9.6,90,9.7c-6.3,10.9-12.5,24.1-18.3,36.5   c-5.8,12.4-11.3,24-15.7,31.8c0,0.1-0.1,0.1-0.1,0.2c-7.4,12.9-18.9,26.6-23.6,33l0.2,0.1c2.7-3.8,16.1-20,23.6-33   c0-0.1,0.1-0.1,0.1-0.2C60.8,70,66.2,58.3,72.1,46c5.8-12.4,12-25.4,18.2-36.1C90.3,9.7,90.3,9.6,90.4,9.5"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M109.7,6   c0.3-2.9,1-8.9,1.8-15.3l-0.4,0C110.4-3,109.6,2.9,109.4,6c0,0.1,0,0.2,0,0.2c-1.3,13.9-0.6,23.7-0.2,39.9   c0.4,15.9-0.9,31-1.4,36.5c0,0,0,0.1,0,0.1c-0.6,6.6-2.7,14.7-5,26.1c-0.7,3.6-2.7,10.5-3.2,14.1l0.4,0c0.5-3.2,2.7-10.3,3.7-14.9   c2.5-11,4.4-18.3,5.2-26.9c0-0.1,0-0.1,0-0.2c0.6-8,1.2-18,0.7-35c-0.6-17-1-26.7,0.2-39.7C109.7,6.1,109.7,6.1,109.7,6"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M107.6,10.4   c0.3-3.4,1.2-12.6,2.4-19.8l-0.4,0c-1,6-2.5,15.4-2.7,19.7c0,0.1,0,0.2,0,0.3c-0.7,8.8-0.1,26.7,0.3,42.2   c0.4,15.3,0,23.1-0.5,29.5c0,0.1,0,0.1,0,0.2c-0.7,7.7-3.5,17.2-5.3,26c-0.7,3.4-2.9,11.2-3.4,14.4l0.4,0   c0.5-3.2,2.7-10.8,3.4-14.2c1.8-9,4.5-18.3,5.2-26.2c0-0.1,0-0.1,0-0.2c0.6-6.7,1-15.5,0.8-30.9c-0.2-14.7-1-31-0.2-40.7   C107.6,10.5,107.6,10.5,107.6,10.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M64.7-9.7l-0.3,0.1   C66.8-3,69.1,3.1,69.7,4.7c0,0,0,0.1,0,0.1c1.4,3.5,8.3,19.8,15.2,36c6.8,16.1,13.6,32.1,14.7,34.8c0,0,0,0,0,0.1   c1.2,3.1,4.1,11.3,8.5,23.4c1.3,3.6,3.6,11.5,4.8,14.8l0.3-0.1c-1.2-3.3-3.5-11.3-4.8-14.9c-4.4-12.1-7.7-21.3-8.5-23.4   c-1.7-4.2-8-19.3-14.8-35.4C78.3,24,71.5,8,70.1,4.6C69.8,3.7,67.1-3.1,64.7-9.7"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M66.1-10.3l-0.3,0.1   c2.6,6.8,5,13,5.4,14.2c0,0,0,0.1,0,0.1c1.9,4.7,27.7,67.3,29.2,71.1c0,0,8.5,22.7,14,38l0.3-0.1c-5.8-16.7-13.8-38-13.9-38   c-4-10.3-27.5-66.8-29.3-71.4C71.3,3,68.7-3.4,66.1-10.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M114.2,9.7   c2.5-5.3,5.2-9.6,7.8-13.7l-0.3-0.2c-2.6,4.1-5.2,8.4-7.8,13.7c-0.1,0.1-0.1,0.2-0.2,0.4c-7,14.8-10.7,27.6-14,39.3   c-3.2,11.7-6,22.4-11,32.9c0,0.1-0.1,0.2-0.1,0.2c-6.2,13-13,20.3-18.1,26.2c-2,2.3-4.4,4.4-6.1,6.9l0.3,0.2   c1.6-2.3,4.3-4.8,6.2-7c5.1-5.9,12.2-12.7,18.5-25.9c0-0.1,0.1-0.2,0.1-0.3c5.2-10.9,7.5-22,10.7-33.7   c3.2-11.7,6.9-24.3,13.8-38.8C114.1,10,114.1,9.9,114.2,9.7"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M78.1,10.7   c-1.9-5.1-3.3-10.1-4.6-15l-0.4,0.1c1.3,4.8,2.7,9.8,4.6,15c0.1,0.1,0.1,0.3,0.2,0.4c5.3,14.2,11.7,26.3,17.7,37.4   c6,11.1,11.7,21.3,15.4,31.4c0,0.1,0.1,0.2,0.1,0.3c4.6,12.5,4.8,19.4,6,26.3c0.7,3.9,1.2,10.8,1.9,13.7l0.4-0.1   c-0.6-2.8-1.2-10.1-1.8-13.1c-1.4-8.1-1.5-14.3-6.1-27c0-0.1-0.1-0.2-0.1-0.3c-3.9-10.5-9.6-20.7-15.6-31.8   c-6-11.1-12.4-23.1-17.5-37C78.2,11,78.2,10.8,78.1,10.7"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M112.7,9.4   c2.4-5.1,5.2-9.6,8-14l-0.3-0.2c-2.7,4.3-5.7,8.8-8.2,13.9c0,0.1-0.1,0.2-0.1,0.3c-7,14.7-10.5,28-13.7,40   c-3.2,12-5.8,22.8-10.4,32.4c0,0.1-0.1,0.1-0.1,0.2C82,94,75.4,100.4,70,106.8c-2,2.4-5.2,5.6-7,8.1l0.4,0.2   c1.6-2.3,4.6-5.2,6.7-7.6c5.4-6.3,12.1-13.1,18-25.3c0-0.1,0.1-0.1,0.1-0.2c4.8-10.1,7.4-21,10.6-33c3.2-12,6.9-25,13.7-39.4   C112.6,9.6,112.6,9.5,112.7,9.4"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M79.7,10.1   C77.9,5.3,76.4,0.3,75-4.8l-0.4,0.1c1.4,5,2.9,10.1,4.7,14.9c0,0.1,0.1,0.2,0.1,0.4c4.8,13,11.3,25.6,17.3,37.3   c6.1,11.7,11.8,22.5,15.2,31.8c0,0.1,0.1,0.2,0.1,0.2c5.7,15.5,6.1,28.9,8.4,39.9l0.4-0.1c-2.2-10.8-2.7-24.3-8.4-39.9   c0-0.1-0.1-0.2-0.1-0.2c-3.6-9.6-9.3-20.5-15.4-32.2c-6.1-11.7-12.4-24.2-17.2-36.9C79.8,10.3,79.7,10.2,79.7,10.1"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M19.8,6.7   c-0.1,16.1-2.2,29-4.3,41c-2.1,12-4.9,22.9-4.9,35v0.3c0,14.6,3.5,23.7,5.5,31.3c0.8,2.9,2.1,6.2,2.6,9h0.4c-0.5-3-1.7-6-2.5-8.9   c-2.1-7.5-5-17.1-5-31.5c0-0.1,0-0.2,0-0.3c0-11.6,2.1-22.5,4.2-34.4c2.1-12,4.3-25.1,4.4-41.5c0-0.1,0-0.3,0-0.4   c0-5.9-0.5-11-1.1-15.7h-0.4c0.6,4.8,1.1,9.9,1.1,15.7C19.8,6.4,19.8,6.6,19.8,6.7"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M21.3,7   c0,15.9-2.3,29.3-4.6,41.4c-2.3,12.2-4.6,23.1-4.6,34.3c0,0.1,0,0.1,0,0.2c0,13.5,3.2,22.5,5.3,30.6c0.8,3.1,2.3,6.9,2.7,9.7h0.4   c-0.5-3-2-7.2-2.8-10.3c-2.1-8.1-5.3-16.8-5.3-30c0-0.1,0-0.1,0-0.2C12.4,72,14.7,61.2,17,49C19.3,36.8,22,23.2,22,7   c0-0.1,0-0.2,0-0.3c0-5.7-0.8-11-1.4-16.1h-0.4C20.8-4.3,21.3,1,21.3,6.6C21.3,6.7,21.3,6.9,21.3,7"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M70.7,6.2   c0-5.5,0.4-10.6,0.9-15.6h-0.4c-0.5,5-0.8,10.1-0.8,15.6c0,0.1,0,0.3,0,0.4c0.1,15.1,1.9,28.7,3.7,41.2c1.8,12.5,3.6,24,3.6,34.8   c0,0.1,0,0.2,0,0.3c0,13.3-2.2,19.9-3.5,26.8c-0.7,3.9-2.6,10.5-3,13.5h0.4c0.4-2.8,2.3-9.9,2.9-12.9c1.5-8.1,3.5-13.9,3.6-27.4   c0-0.1,0-0.2,0-0.3c0-11.2-1.8-22.7-3.6-35.3c-1.8-12.5-3.6-26-3.7-40.8C70.7,6.5,70.7,6.3,70.7,6.2"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M72.3,6.2   c0-5.1,0.4-10.3,0.8-15.6h-0.4C72.3-4.2,72,1,72,6.2c0,0.1,0,0.3,0,0.4c0.1,13.9,1.7,27.9,3.4,41c1.7,13.1,3.3,25.2,3.3,35.1   c0,0.1,0,0.2,0,0.2c0,16.5-4.3,29.2-5.9,40.3h0.4c1.6-10.9,5.8-23.7,5.9-40.3c0-0.1,0-0.2,0-0.3c0-10.3-1.7-22.5-3.3-35.5   c-1.7-13.1-3.3-27-3.4-40.6C72.3,6.4,72.3,6.3,72.3,6.2"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M101.2,6.3   c0-5.9,0.3-10.9,0.6-15.7h-0.2c-0.3,4.8-0.6,9.8-0.6,15.7c0,0.1,0,0.3,0,0.4c0,16.4,1.3,29.5,2.6,41.5c1.3,12,2.5,22.8,2.5,34.4   c0,0.1,0,0.2,0,0.3c0,14.4-1.7,23.9-2.9,31.5c-0.5,2.9-1.2,5.9-1.5,8.9h0.2c0.2-2.7,1-6.1,1.5-9c1.2-7.6,3.2-16.7,3.3-31.3v-0.3   c0-12.1-1.6-23-2.9-35c-1.3-12-2.5-24.9-2.5-41C101.2,6.6,101.2,6.4,101.2,6.3"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M100.3,6.6   c0-5.6,0.3-10.9,0.7-16.1h-0.2C100.4-4.3,100,0.9,100,6.6c0,0.1,0,0.2,0,0.3c0,16.3,1.5,29.8,2.9,42c1.4,12.2,2.7,23.1,2.7,33.7   v0.2c0,13.3-1.9,21.9-3.1,30c-0.5,3.1-1.3,7.3-1.6,10.3h0.2c0.3-2.8,1.1-6.7,1.6-9.7c1.3-8.1,3.1-17,3.1-30.6c0-0.1,0-0.2,0-0.2   c0-11.2-1.4-22.1-2.7-34.3c-1.4-12.2-2.7-25.5-2.7-41.4V6.6z"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M102.9,103   c-5.6-15-11.8-26.6-17.6-37.2c-5.8-10.6-11.7-20.1-15.9-31.4c0-0.1-0.1-0.2-0.1-0.3c-5.1-13.7-5.6-23.2-6.7-30.9   c-0.4-2.9-0.5-6.5-1.2-9.2l0.3-0.1c0.7,2.9,0.8,6.1,1.2,9c1,7.6,2.2,17.4,7.2,30.9c0,0.1,0.1,0.2,0.1,0.3   c4.1,10.9,9.4,20.5,15.2,31.1c5.8,10.6,12,22.3,17.8,37.7c0,0.1,0.1,0.2,0.1,0.4c2.1,5.5,3.5,10.4,4.7,15.1l-0.3,0.1   c-1.2-4.7-2.6-9.6-4.7-15.1C103,103.2,102.9,103.1,102.9,103"></path>		<path style="clip-path:url(#SVGID_00000035526979085879178060000013103812898467706014_);fill:#FFFFFF;" d="M103.9,102.3   C98.4,87.4,92,75.5,86,64.8C80,54,74.4,44.4,70.5,33.9c0-0.1-0.1-0.1-0.1-0.2C65.7,21,65,11.7,63.8,3.5c-0.4-3.1-0.7-7.1-1.3-9.9   l0.3-0.1c0.7,3,1,7.3,1.5,10.4c1.2,8.2,1.9,17.2,6.5,29.6c0,0.1,0,0.1,0.1,0.2c3.7,10,9.2,19.5,15.2,30.3   c6,10.8,12.7,22.7,18.4,38c0,0.1,0.1,0.2,0.1,0.3c2,5.3,3.2,10.5,4.5,15.5l-0.3,0.1c-1.3-5-2.8-10.1-4.7-15.4   C104,102.5,104,102.4,103.9,102.3"></path>	</g>	<path class="hl2" d="M51.3,112.9c54.5-30.6,49-102.1,49-102.8l-0.1-1l-1-0.2L50.9,1l-0.2,0l-0.2,0L2.1,8.9l-1,0.2l-0.1,1  c-0.1,0.7-5.5,72.2,49,102.8l0.6,0.3L51.3,112.9z"></path>	<path class="hl3" d="M50.7,111.8C105.1,81.2,99.1,10.1,99.1,10.1L50.7,2.2L2.3,10.1C2.3,10.1-3.7,81.2,50.7,111.8z"></path>	<path class="hl0" d="M324.8,61.2c0,1,0.9,2.6,2.7,4.7c4.7,3.6,7.1,5.8,7.1,6.5c0,1.4-1,2.4-2.9,2.9c-2,0-3-0.7-3.2-2.1h-0.3  l-0.9,0.9v0.6c0,1.9,1.2,3,3.5,3.5h0.9c3.9-0.8,5.9-2.5,5.9-5v-0.9c0-0.8-0.4-1.9-1.2-3.2c-4.2-3.1-7-5.7-8.3-7.7  c0.2-0.9,1.8-1.5,4.7-1.8l0.3,0.3l0.9-0.9v-0.6c-0.8-1.2-1.7-1.8-2.7-1.8C327,57.7,324.8,59.1,324.8,61.2 M318.1,38.8l0.3,2.7v6.2  c-7.7,1.7-11.5,3-11.5,3.8l1.2,1.2h1.8l8-1.5h0.3c-1.8,12.6-2.7,21.3-2.7,26.2v2.7c0,1.4,0.7,2.4,2.1,2.9c1.2,0,1.8-0.7,1.8-2.1  v-2.1h-0.6v0.9h-0.3v-1.2c0-4.3,0.9-13.5,2.7-27.4c0-1.7,4.3-2.9,13-3.8c1.9,0,3.7,0.8,5.6,2.4h0.3v-0.6c-2-2.9-4.1-4.4-6.5-4.4  h-3.2l-8.3,1.8h-0.3v-2.1c0-5.1-0.5-7.7-1.5-7.7h-0.9C318.9,36.7,318.5,37.4,318.1,38.8 M297.3,70.5c0.2,4.9,1.3,7.4,3.2,7.4  c1,0,1.8-0.6,2.4-1.8c0.9-5.8,2.1-9.4,3.5-10.9h0.3l0.3,0.3l0.3,1.2c0.2,6.1,1,9.1,2.4,9.1l1.5-0.9c0-8.6-1.5-13-4.4-13l-0.9,0.3  c-2.3,0-3.9,3.1-5,9.4h-0.3V69c0-3.6,0.7-10.3,2.1-20c0-0.3-0.4-0.6-1.2-0.9C299.4,48.1,298,55.6,297.3,70.5 M286.9,90.4h0.3  l0.6,10.6v0.3l-2.1-0.6c0-1-6.2-2.3-18.6-3.8v-0.3C271.5,95.6,278,93.5,286.9,90.4 M282.5,61.8c2.4,0.5,3.5,1.1,3.5,1.8v0.6  c-2.6,4.5-4.9,6.8-6.8,6.8c-1-0.3-1.5-0.9-1.5-1.8C277.8,65.7,279.4,63.3,282.5,61.8 M289.6,53.5c-1.6,0-2.6,2.3-2.9,6.8h-0.3  c-1.1-1-2.3-1.5-3.5-1.5h-0.3c-3.6,0-6.1,2.9-7.7,8.8v2.4c0,1.9,1.4,3.1,4.1,3.8h0.6c1.7,0,3.8-1.3,6.5-3.8h0.3l0.6,18v0.9l-19.2,5  c-8.5,0.3-12.7,0.9-12.7,1.8v1.2c0,1,2.5,1.9,7.4,2.7c9.3,0.2,18.3,2.1,26.8,5.6h0.9l0.9-0.6l-0.9-15c0.8-0.6,4.3-1.7,10.6-3.2  v-0.6l-10.6,2.7l-0.9-21.2v-1.2c1.8-4,2.7-7.1,2.7-9.1c-0.4-2.2-1.1-3.2-2.1-3.2H289.6z M267.1,49.3v1.2c0,1.5,1,2.4,2.9,2.7h0.9  c1.4-0.9,2.1-1.9,2.1-2.9v-1.5c-1-1.8-2.1-2.7-3.2-2.7h-0.6C267.8,47,267.1,48.1,267.1,49.3 M265.2,70.6v2.7c0,2.8,0.9,4.4,2.7,5  l0.9-0.3l-0.6-6.5l1.2-12.4v-0.3l-1.2-1.2h-0.3C266.7,57.6,265.8,61.9,265.2,70.6 M247,69.4c2.7-5.3,5.5-8,8.6-8l0.6,0.6v0.9  c-2.5,3.5-5.4,5.7-8.8,6.5H247z M250.2,60.3c-5.1,5-7.7,9-7.7,12.1v1.2c0,2.8,2.3,4.1,6.8,4.1c5.7,0,11.6-2.2,17.7-6.5  c-8.5,2.2-14.2,3.2-17.1,3.2h-1.8c-1.8,0-2.7-0.7-2.7-2.1h2.1l1.8-0.3c6.5-2.9,9.7-6.2,9.7-9.7v-0.9c0-1.6-1-2.6-2.9-2.9h-1.5  C253.5,58.5,252,59.1,250.2,60.3 M222.3,26.9v0.6h0.3l0.3-0.3l0.3,4.1c-0.5,8.2-1.7,17.8-3.5,28.9c0,0.6-1.4,1.4-4.1,2.4  c0,1.1,0.7,1.7,2.1,1.8l1.2-0.3h0.3l-0.6,8.8c0,5.3,0.6,8,1.8,8h1.5c0.6-0.1,0.9-0.7,0.9-1.8v-0.9c-0.6,0-0.9-0.2-0.9-0.6v-5.9  l0.6-8.3c4.1-1.8,8.5-3.2,13-4.4h0.3l-2.7,22.1c0,3,0.7,4.9,2.1,5.6l1.2-1.2v-4.7c0-2.5,0.9-10.1,2.7-22.7c6-1.8,11.3-2.7,15.6-2.7  l10.3,0.3c0.6,0,1.5,0.5,2.7,1.5V57c-2.2-2.9-5.8-4.4-10.9-4.4h-1.8c-4.5,0-9.5,0.7-15,2.1h-0.3l2.7-19.5c0-1.6-0.5-3-1.5-4.1h-0.3  c-0.4,0-1.8,8.2-4.1,24.5L222.9,60c2.2-15,3.2-24.5,3.2-28.3v-0.9c0-2-0.8-3.5-2.4-4.7h-0.6L222.3,26.9z M195.6,69.4  c2.7-5.3,5.5-8,8.5-8l0.6,0.6v0.9c-2.5,3.5-5.4,5.7-8.8,6.5H195.6z M198.8,60.3c-5.1,5-7.7,9-7.7,12.1v1.2c0,2.8,2.3,4.1,6.8,4.1  c5.7,0,11.6-2.2,17.7-6.5c-8.5,2.2-14.2,3.2-17.1,3.2h-1.8c-1.8,0-2.7-0.7-2.7-2.1h2.1l1.8-0.3c6.5-2.9,9.7-6.2,9.7-9.7v-0.9  c0-1.6-1-2.6-2.9-2.9h-1.5C202,58.5,200.6,59.1,198.8,60.3 M175.4,70.5c0.2,4.9,1.3,7.4,3.2,7.4c1,0,1.8-0.6,2.4-1.8  c0.9-5.8,2.1-9.4,3.5-10.9h0.3l0.3,0.3l0.3,1.2c0.2,6.1,1,9.1,2.4,9.1l1.5-0.9c0-8.6-1.5-13-4.4-13l-0.9,0.3c-2.3,0-3.9,3.1-5,9.4  h-0.3V69c0-3.6,0.7-10.3,2.1-20c0-0.3-0.4-0.6-1.2-0.9C177.5,48.1,176.2,55.6,175.4,70.5 M133.4,30.2v0.3c0,0.8,2.1,1.4,6.2,1.8  v-0.6l-4.4-0.9v-0.3c2.6-1.8,5.7-2.7,9.4-2.7c4.4,0,12,0.6,23,1.8c0.4,0,0.6,1,0.6,2.9v6.2l-1.8,44.5c0,7.1,0.8,10.6,2.4,10.6  l1.2-0.6l-0.3-8v-6.5l1.8-42.7l-0.3-6.2c15.9,1.2,26,1.8,30.4,1.8l9.7-0.6v-0.6l-3.2-0.6c0-0.5-12.7-1.6-38-3.2  c-0.6-1-1.4-1.5-2.4-1.5c-0.5,0-0.8,0.4-0.9,1.2h-0.3c-9.5-1-17-1.5-22.4-1.5C138.2,24.9,134.6,26.6,133.4,30.2"></path>	<path class="hl0" d="M315.6,95.8c-1.3,0-2.3-0.9-2.3-2.4c0-1.4,0.9-2.4,2.3-2.4c0.6,0,1.2,0.3,1.6,0.7l0.8-0.8  c-0.6-0.6-1.5-1-2.4-1c-2,0-3.5,1.5-3.5,3.6c0,2.2,1.6,3.6,3.5,3.6c1,0,1.8-0.4,2.4-1l-0.8-0.8C316.9,95.5,316.3,95.8,315.6,95.8   M308.8,95.8c-1.3,0-2.3-0.9-2.3-2.4c0-1.4,0.9-2.4,2.3-2.4c0.6,0,1.2,0.3,1.6,0.7l0.8-0.8c-0.6-0.6-1.5-1-2.4-1  c-2,0-3.5,1.5-3.5,3.6c0,2.2,1.6,3.6,3.5,3.6c1,0,1.8-0.4,2.4-1l-0.8-0.8C310,95.5,309.4,95.8,308.8,95.8 M302.1,96.9  c1.1,0,2.2-0.7,2.2-2c0-0.8-0.4-1.5-1.1-1.9c-0.5-0.2-1-0.2-1-0.2c-0.5,0-1-0.3-1-0.9c0-0.6,0.5-1,1-1c0.5,0,1,0.3,1,0.8h1.1  c0-1.2-0.9-2-2.1-2c-1.1,0-2.2,0.8-2.2,2.1c0,0.8,0.4,1.4,1.1,1.8c0.5,0.2,1,0.2,1,0.2c0.5,0,1,0.4,1,1c0,0.5-0.5,0.9-1,0.9  c-0.5,0-1-0.3-1-0.9h-1.2C299.9,96.2,300.9,96.9,302.1,96.9"></path></g></svg>			</a>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-a3f13d5 elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="a3f13d5" data-element_type="widget" data-e-type="widget" data-settings="{&quot;layout&quot;:&quot;horizontal&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-caret-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-a3f13d5" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-2164"><a href="https://theheights.ski/about-us/" class="elementor-item">About Us<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2166"><a href="https://theheights.ski/about-us/careers/" class="elementor-sub-item">Careers</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2165"><a href="https://theheights.ski/about-us/board-of-directors/" class="elementor-sub-item">Board of Directors</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2167"><a href="https://theheights.ski/about-us/resources/" class="elementor-sub-item">Resources</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2168"><a href="https://theheights.ski/about-us/staff/" class="elementor-sub-item">Staff</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-2169"><a href="https://theheights.ski/our-club/" class="elementor-item">Our Club<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2171"><a href="https://theheights.ski/our-club/membership/" class="elementor-sub-item">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2175"><a href="https://theheights.ski/our-club/amenities/" class="elementor-sub-item">Amenities</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3057"><a href="https://theheights.ski/our-club/trail-report/" class="elementor-sub-item">Trail Report</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3071"><a href="/our-club/trail-report/#live-webcam" class="elementor-sub-item elementor-item-anchor">Live Webcam</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2173"><a href="https://theheights.ski/our-club/snow-shoeing-trail-map/" class="elementor-sub-item">Snow Shoeing Trail Map</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2170"><a href="https://theheights.ski/our-club/gallery/" class="elementor-sub-item">Gallery</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2174"><a href="https://theheights.ski/our-club/testimonials/" class="elementor-sub-item">Testimonials</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-2177"><a href="https://theheights.ski/programs/" class="elementor-item">Programs<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2180"><a href="https://theheights.ski/programs/competitive-programs/" class="elementor-sub-item">Competitive Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2179"><a href="https://theheights.ski/programs/development-programs/" class="elementor-sub-item">All Mountain Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2181"><a href="https://theheights.ski/programs/adult-programs/" class="elementor-sub-item">Adult Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2182"><a href="https://theheights.ski/programs/private-lessons/" class="elementor-sub-item">Private Lessons</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2183"><a href="https://theheights.ski/programs/become-a-coach-instructor/" class="elementor-sub-item">Become a Coach/Instructor</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-926 current_page_item menu-item-2178"><a href="https://theheights.ski/programs/snow-stars/" aria-current="page" class="elementor-sub-item elementor-item-active">Snow Stars @ The Heights</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3063"><a target="_blank" href="https://skianywhere.com/theheights/booking/" class="elementor-sub-item">Friday Training and Invitationals</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-2184"><a href="#" class="elementor-item elementor-item-anchor">Weddings &#038; Events<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2186"><a href="https://theheights.ski/corporate-events/" class="elementor-sub-item">Corporate Events</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2185"><a href="https://theheights.ski/weddings/" class="elementor-sub-item">Weddings</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3656"><a href="https://theheights.ski/events" class="elementor-item">Public Dining</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2187"><a href="https://theheights.ski/contact-us/" class="elementor-item">Contact</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2188"><a target="_blank" href="https://hoh20.clubhouseonline-e3.com/login.aspx" class="elementor-item">Member Login</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2947"><a target="_blank" href="https://theheightsmerch.com/" class="elementor-item">Shop Merch</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<span class="elementor-menu-toggle__icon--open"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 30 30" style="enable-background:new 0 0 30 30;" xml:space="preserve"><style type="text/css">	.st0{fill:none;}	.st1{fill:#231F20;}</style><rect x="0" class="st0" width="30" height="30"></rect><g>	<g>		<rect y="3" class="st1" width="30" height="4"></rect>	</g>	<g>		<rect y="23" class="st1" width="30" height="4"></rect>	</g>	<g>		<rect x="9" y="13" class="st1" width="21" height="4"></rect>	</g></g></svg></span><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-a3f13d5" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-2164"><a href="https://theheights.ski/about-us/" class="elementor-item" tabindex="-1">About Us<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2166"><a href="https://theheights.ski/about-us/careers/" class="elementor-sub-item" tabindex="-1">Careers</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2165"><a href="https://theheights.ski/about-us/board-of-directors/" class="elementor-sub-item" tabindex="-1">Board of Directors</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2167"><a href="https://theheights.ski/about-us/resources/" class="elementor-sub-item" tabindex="-1">Resources</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2168"><a href="https://theheights.ski/about-us/staff/" class="elementor-sub-item" tabindex="-1">Staff</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-2169"><a href="https://theheights.ski/our-club/" class="elementor-item" tabindex="-1">Our Club<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2171"><a href="https://theheights.ski/our-club/membership/" class="elementor-sub-item" tabindex="-1">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2175"><a href="https://theheights.ski/our-club/amenities/" class="elementor-sub-item" tabindex="-1">Amenities</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3057"><a href="https://theheights.ski/our-club/trail-report/" class="elementor-sub-item" tabindex="-1">Trail Report</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3071"><a href="/our-club/trail-report/#live-webcam" class="elementor-sub-item elementor-item-anchor" tabindex="-1">Live Webcam</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2173"><a href="https://theheights.ski/our-club/snow-shoeing-trail-map/" class="elementor-sub-item" tabindex="-1">Snow Shoeing Trail Map</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2170"><a href="https://theheights.ski/our-club/gallery/" class="elementor-sub-item" tabindex="-1">Gallery</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2174"><a href="https://theheights.ski/our-club/testimonials/" class="elementor-sub-item" tabindex="-1">Testimonials</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-menu-ancestor current-menu-parent current-page-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-2177"><a href="https://theheights.ski/programs/" class="elementor-item" tabindex="-1">Programs<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2180"><a href="https://theheights.ski/programs/competitive-programs/" class="elementor-sub-item" tabindex="-1">Competitive Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2179"><a href="https://theheights.ski/programs/development-programs/" class="elementor-sub-item" tabindex="-1">All Mountain Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2181"><a href="https://theheights.ski/programs/adult-programs/" class="elementor-sub-item" tabindex="-1">Adult Programs</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2182"><a href="https://theheights.ski/programs/private-lessons/" class="elementor-sub-item" tabindex="-1">Private Lessons</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2183"><a href="https://theheights.ski/programs/become-a-coach-instructor/" class="elementor-sub-item" tabindex="-1">Become a Coach/Instructor</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-926 current_page_item menu-item-2178"><a href="https://theheights.ski/programs/snow-stars/" aria-current="page" class="elementor-sub-item elementor-item-active" tabindex="-1">Snow Stars @ The Heights</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3063"><a target="_blank" href="https://skianywhere.com/theheights/booking/" class="elementor-sub-item" tabindex="-1">Friday Training and Invitationals</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-2184"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Weddings &#038; Events<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2186"><a href="https://theheights.ski/corporate-events/" class="elementor-sub-item" tabindex="-1">Corporate Events</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2185"><a href="https://theheights.ski/weddings/" class="elementor-sub-item" tabindex="-1">Weddings</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3656"><a href="https://theheights.ski/events" class="elementor-item" tabindex="-1">Public Dining</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2187"><a href="https://theheights.ski/contact-us/" class="elementor-item" tabindex="-1">Contact</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2188"><a target="_blank" href="https://hoh20.clubhouseonline-e3.com/login.aspx" class="elementor-item" tabindex="-1">Member Login</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2947"><a target="_blank" href="https://theheightsmerch.com/" class="elementor-item" tabindex="-1">Shop Merch</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-b795943 elementor-view-default elementor-widget elementor-widget-icon" data-id="b795943" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="tel:+17058357887">
+			<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 30 30" style="enable-background:new 0 0 30 30;" xml:space="preserve"><style type="text/css">	.st0{fill:none;}	.st1{fill:#231F20;}</style><rect x="0" class="st0" width="30" height="30"></rect><g>	<g>		<path class="st1" d="M22.5,30c-1.4-0.1-2.7-0.5-3.9-0.9c-2.9-1.1-5.5-2.7-7.9-4.7c-3.3-2.7-6.1-6-8.2-9.7c-1.1-2-1.9-4.1-2.3-6.3   C0,7.7,0,7.1,0.4,6.6c1.4-2.2,3-4.2,5-5.9c0.1-0.1,0.3-0.2,0.4-0.3C6.6-0.2,7.2-0.1,8,0.5c0.1,0.1,0.3,0.3,0.4,0.4   c1.3,1.8,2.5,3.7,3.5,5.7c0.2,0.4,0.4,0.9,0.5,1.4c0.2,0.6,0.1,1.1-0.3,1.5c-0.5,0.5-1,1-1.5,1.4c-0.7,0.6-0.7,0.6-0.3,1.4   c1.6,3.7,4.2,6.2,7.9,7.7c0.3,0.1,0.5,0.1,0.7-0.2c0.4-0.6,0.9-1.1,1.4-1.6c0.6-0.7,1.4-0.9,2.2-0.5c1.1,0.5,2.1,1,3.1,1.6   c1.2,0.7,2.3,1.5,3.5,2.3c0.5,0.3,0.8,0.8,0.9,1.4c0.1,0.3,0.1,0.6-0.1,0.9c-0.2,0.3-0.4,0.7-0.7,1c-1.7,1.9-3.7,3.6-5.9,4.9   C22.9,29.9,22.6,29.9,22.5,30z"></path>	</g></g></svg>			</a>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-865985a elementor-view-default elementor-widget elementor-widget-icon" data-id="865985a" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="#">
+			<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 30 30" style="enable-background:new 0 0 30 30;" xml:space="preserve"><style type="text/css">	.st0{fill:none;}	.st1{fill:#231F20;}</style><rect x="0" class="st0" width="30" height="30"></rect><g>	<g>		<path class="st1" d="M16.2,0.1c0.1,0,0.3,0.1,0.4,0.1c2.7,0.6,4.9,3.2,5.3,5.9c0.2,1.8,0,3.5-1,5c-1.3,2-3.2,3.2-5.7,3.3   c-3.2,0.2-5.9-1.7-7.1-4.2C7.1,7.8,7.5,4.6,9.3,2.6c1.1-1.2,2.4-2.1,4-2.4l0,0C14.3,0,15.3-0.1,16.2,0.1z"></path>	</g>	<g>		<path class="st1" d="M15,30c-2.4,0-4.8,0-7.2,0c-1.2,0-2.4-0.2-3.4-1c-1.1-0.8-1.8-1.9-1.9-3.3c-0.2-2.5,0.1-5,1-7.3   c0.6-1.4,1.4-2.6,2.8-3.3c0.9-0.5,1.8-0.7,2.7-0.6c0.3,0,0.6,0.2,0.9,0.3c0.5,0.2,0.9,0.6,1.3,0.8c2.5,1.5,5,1.5,7.5,0   c0.3-0.2,0.6-0.4,0.9-0.6c0.8-0.6,1.6-0.6,2.5-0.4c1.8,0.4,3,1.4,3.9,3c0.8,1.5,1.2,3.2,1.3,4.8c0.1,0.9,0.1,1.7,0.1,2.6   c0,2.6-1.8,4.6-4.5,4.9c-0.3,0-0.7,0.1-1,0.1C19.7,30,17.4,30,15,30z"></path>	</g></g></svg>			</a>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				</header>
+				<div data-elementor-type="wp-page" data-elementor-id="926" class="elementor elementor-926" data-elementor-post-type="page">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-ea85c29 elementor-section-height-min-height elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="ea85c29" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-d33a34c" data-id="d33a34c" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-9931e37 elementor-reverse-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="9931e37" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-4477460" data-id="4477460" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-42471c8 elementor-widget elementor-widget-heading" data-id="42471c8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h1 class="elementor-heading-title elementor-size-default">Snow Stars @ The Heights</h1>				</div>
+				</div>
+				<div class="elementor-element elementor-element-0234f85 elementor-widget elementor-widget-text-editor" data-id="0234f85" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Snow Stars is a seven-step skill development guide that offers coaching education, evaluation resources and an <a href="http://snowstars.ca/skills-assessment/assessment" target="_blank" rel="noopener">assessment tool</a> for alpine, ski cross and para-alpine skiers. Originally created in 2001, the success of this program is built on its role as an accessible education and planning guide for coaches and families. Our &#8220;Heights specific&#8221; version of Snow Stars incorporates many of these goals and competencies while also providing &#8220;quantifiable&#8221; skill assessments that are appropriate for each age range. You can view our assessment pages and the &#8220;understanding your report&#8221; document below.</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-e13afbb elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="e13afbb" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-c230db6" data-id="c230db6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-bfefb97 elementor-widget elementor-widget-image" data-id="bfefb97" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img fetchpriority="high" decoding="async" alt="Young skier practising on a skills course" class="attachment-large size-large wp-image-3142" height="673" sizes="(max-width: 800px) 100vw, 800px" src="https://theheights.ski/wp-content/uploads/2025/05/skills-1024x861.jpg" srcset="https://theheights.ski/wp-content/uploads/2025/05/skills-1024x861.jpg 1024w, https://theheights.ski/wp-content/uploads/2025/05/skills-300x252.jpg 300w, https://theheights.ski/wp-content/uploads/2025/05/skills-768x646.jpg 768w, https://theheights.ski/wp-content/uploads/2025/05/skills-1536x1291.jpg 1536w, https://theheights.ski/wp-content/uploads/2025/05/skills-2048x1722.jpg 2048w" width="800">															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-bbdb1ef" data-id="bbdb1ef" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-02c48eb elementor-widget elementor-widget-heading" data-id="02c48eb" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Progress reports</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-b75a5a1 elementor-widget elementor-widget-text-editor" data-id="b75a5a1" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><strong>U6 Report <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:06c80fec-9c7d-4a8d-a455-549fd386a3a0">All Mountain</a></strong></p><p><strong>U8 Report <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:93fc8d8d-7565-4232-8014-8ee41b10c00a">All Mountain</a></strong></p><p><strong>U10 Reports <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:05cf6da8-3458-4351-9200-cda4df98284b">All Mountain</a>   <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:cf583e74-919a-48d0-a233-b023b2de4914">Race</a></strong></p><p><strong>U12 Reports <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:41cb30c0-e6f3-4bbf-9194-41b46e5b60fc">All Mountain</a>   <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:7d158514-f958-41a9-8e1d-7f506c2f06ab">Race</a></strong></p><p><strong>U14 Reports <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:a28bca39-5da3-4de6-98ef-dc641a12bf32">All Mountain</a>   <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:76555fa8-7c44-4ddc-bfc9-91de39f78b2c">Race</a></strong></p><p><strong>U16+ Reports <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:a28bca39-5da3-4de6-98ef-dc641a12bf32">All Mountain</a>   <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:e54c57e2-564d-45e3-aed9-5f0f32d06846">Race</a></strong></p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-0ea19e0 elementor-reverse-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="0ea19e0" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-0c1cf29" data-id="0c1cf29" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d8cb77b elementor-widget elementor-widget-heading" data-id="d8cb77b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Materials For Parents</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-9cb4069 elementor-widget elementor-widget-text-editor" data-id="9cb4069" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Many parents are looking for answers to explain what is right for their child when it comes to athletic development. As a coach, you need something that will help explain the facts in an easy, accurate, and user-friendly manner. Along with our <a href="https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:cd02d530-056b-403e-87c5-e8d45679a82f">&#8220;Understanding your Report&#8221;</a> Document, <a href="https://www.coach.ca/who-we-are-s16630" target="_blank" rel="noopener">The Coaching Association of Canada</a>, in coordination with Canadian Sport for Life, has created the following document: <a href="http://sportforlife.ca/qualitysport/long-term-athlete-development/" target="_blank" rel="noopener">&#8220;Long-Term Athlete Development Information for Parents&#8221;</a> to help coaches educate the parents of the children in their programs.</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-c3707d6" data-id="c3707d6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-e2b1a19 elementor-widget elementor-widget-image" data-id="e2b1a19" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" alt="Young Snow Stars skier with poles on the hill" class="attachment-large size-large wp-image-931" height="449" sizes="(max-width: 665px) 100vw, 665px" src="https://theheights.ski/wp-content/uploads/2023/07/snow-stars-materials-for-parents.jpg" srcset="https://theheights.ski/wp-content/uploads/2023/07/snow-stars-materials-for-parents.jpg 665w, https://theheights.ski/wp-content/uploads/2023/07/snow-stars-materials-for-parents-300x203.jpg 300w" width="665">															</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+				<footer data-elementor-type="footer" data-elementor-id="191" class="elementor elementor-191 elementor-location-footer" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-25dae9c elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="25dae9c" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-301b995" data-id="301b995" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-359b317 elementor-view-default elementor-widget elementor-widget-icon" data-id="359b317" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<div class="elementor-icon">
+			<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 191 74.2" style="enable-background:new 0 0 191 74.2;" xml:space="preserve"><style type="text/css">	.hlwi0{fill:#FFFFFF;}</style><path class="hlwi0" d="M177,33.6c0,1,0.8,2.4,2.5,4.4c4.4,3.4,6.5,5.4,6.5,6c0,1.3-0.9,2.2-2.7,2.7c-1.8,0-2.8-0.6-3-1.9H180l-0.8,0.8 v0.5c0,1.7,1.1,2.8,3.3,3.3h0.8c3.6-0.7,5.5-2.3,5.5-4.6V44c0-0.8-0.4-1.8-1.1-3c-3.9-2.9-6.5-5.3-7.6-7.1c0.2-0.9,1.7-1.4,4.4-1.6 l0.3,0.3l0.8-0.8v-0.5c-0.7-1.1-1.5-1.6-2.5-1.6C179,30.3,177,31.7,177,33.6 M170.8,12.9l0.3,2.5v5.7c-7.1,1.6-10.6,2.8-10.6,3.5 l1.1,1.1h1.6l7.4-1.4h0.3c-1.6,11.6-2.5,19.7-2.5,24.3v2.5c0,1.3,0.6,2.2,1.9,2.7c1.1,0,1.6-0.6,1.6-1.9V50h-0.5v0.8h-0.3v-1.1 c0-4,0.8-12.5,2.5-25.4c0-1.5,4-2.7,12-3.5c1.7,0,3.5,0.7,5.2,2.2h0.3v-0.5c-1.8-2.7-3.8-4.1-6-4.1h-3l-7.6,1.6h-0.3v-1.9 c0-4.7-0.5-7.1-1.4-7.1h-0.8C171.5,11,171.1,11.6,170.8,12.9 M151.5,42.2c0.2,4.5,1.2,6.8,3,6.8c0.9,0,1.6-0.5,2.2-1.6 c0.8-5.4,1.9-8.7,3.3-10.1h0.3l0.3,0.3l0.3,1.1c0.2,5.6,0.9,8.5,2.2,8.5l1.4-0.8c0-8-1.4-12-4.1-12l-0.8,0.3c-2.1,0-3.6,2.9-4.6,8.7 h-0.3v-2.5c0-3.4,0.6-9.5,1.9-18.5c0-0.3-0.4-0.5-1.1-0.8C153.5,21.5,152.2,28.4,151.5,42.2 M142,60.6h0.3l0.5,9.8v0.3l-1.9-0.5 c0-1-5.7-2.1-17.2-3.5v-0.3C127.7,65.4,133.8,63.5,142,60.6 M137.9,34.2c2.2,0.5,3.3,1,3.3,1.6v0.5c-2.4,4.2-4.5,6.3-6.3,6.3 c-0.9-0.3-1.4-0.9-1.4-1.6C133.5,37.8,135,35.5,137.9,34.2 M144.4,26.5c-1.5,0-2.4,2.1-2.7,6.3h-0.3c-1-0.9-2.1-1.4-3.3-1.4h-0.3 c-3.3,0-5.7,2.7-7.1,8.2v2.2c0,1.7,1.3,2.9,3.8,3.5h0.5c1.5,0,3.5-1.2,6-3.5h0.3l0.5,16.6v0.8l-17.7,4.6c-7.8,0.3-11.7,0.8-11.7,1.6 v1.1c0,0.9,2.3,1.7,6.8,2.5c8.6,0.2,16.9,2,24.8,5.2h0.8l0.8-0.5L145,59.8c0.7-0.6,4-1.6,9.8-3v-0.5l-9.8,2.5l-0.8-19.6V38 c1.6-3.7,2.5-6.5,2.5-8.5c-0.4-2-1-3-1.9-3H144.4z M123.7,22.6v1.1c0,1.4,0.9,2.2,2.7,2.5h0.8c1.3-0.8,1.9-1.7,1.9-2.7V22 c-0.9-1.6-1.9-2.5-3-2.5h-0.5C124.3,20.5,123.7,21.5,123.7,22.6 M121.9,42.3v2.5c0,2.5,0.8,4.1,2.5,4.6l0.8-0.3l-0.5-6l1.1-11.5 v-0.3l-1.1-1.1h-0.3C123.2,30.3,122.4,34.3,121.9,42.3 M105,41.2c2.5-4.9,5.1-7.4,7.9-7.4l0.5,0.5v0.8c-2.3,3.3-5,5.3-8.2,6H105z  M108,32.7c-4.7,4.6-7.1,8.3-7.1,11.2V45c0,2.5,2.1,3.8,6.3,3.8c5.3,0,10.7-2,16.4-6c-7.9,2-13.1,3-15.8,3h-1.6 c-1.6,0-2.5-0.6-2.5-1.9h1.9l1.6-0.3c6-2.7,9-5.7,9-9v-0.8c0-1.5-0.9-2.4-2.7-2.7h-1.4C111,31.1,109.7,31.6,108,32.7 M82.2,1.9v0.5 h0.3l0.3-0.3L83,6c-0.5,7.5-1.6,16.5-3.3,26.7c0,0.5-1.3,1.3-3.8,2.2c0,1,0.6,1.5,1.9,1.6l1.1-0.3h0.3l-0.5,8.2 c0,4.9,0.5,7.4,1.6,7.4h1.4c0.5-0.1,0.8-0.7,0.8-1.6v-0.8c-0.5,0-0.8-0.2-0.8-0.5v-5.5l0.5-7.6c3.8-1.6,7.8-3,12-4.1h0.3L92,52.1 c0,2.8,0.6,4.5,1.9,5.2l1.1-1.1v-4.4c0-2.3,0.8-9.3,2.5-21c5.6-1.6,10.4-2.5,14.5-2.5l9.5,0.3c0.5,0,1.4,0.5,2.5,1.4v-0.3 c-2-2.7-5.4-4.1-10.1-4.1h-1.6c-4.1,0-8.8,0.6-13.9,1.9H98l2.5-18c0-1.5-0.5-2.8-1.4-3.8h-0.3c-0.4,0-1.6,7.5-3.8,22.6l-12.3,4.1 c2-13.9,3-22.6,3-26.2V5.5c0-1.8-0.7-3.3-2.2-4.4H83L82.2,1.9z M57.5,41.2c2.5-4.9,5.1-7.4,7.9-7.4l0.5,0.5v0.8 c-2.3,3.3-5,5.3-8.2,6H57.5z M60.5,32.7c-4.7,4.6-7.1,8.3-7.1,11.2V45c0,2.5,2.1,3.8,6.3,3.8c5.3,0,10.7-2,16.4-6 c-7.9,2-13.1,3-15.8,3h-1.6c-1.6,0-2.5-0.6-2.5-1.9H58l1.6-0.3c6-2.7,9-5.7,9-9v-0.8c0-1.5-0.9-2.4-2.7-2.7h-1.4 C63.5,31.1,62.1,31.6,60.5,32.7 M38.9,42.2c0.2,4.5,1.2,6.8,3,6.8c0.9,0,1.6-0.5,2.2-1.6c0.8-5.4,1.9-8.7,3.3-10.1h0.3l0.3,0.3 l0.3,1.1c0.2,5.6,0.9,8.5,2.2,8.5l1.4-0.8c0-8-1.4-12-4.1-12l-0.8,0.3c-2.1,0-3.6,2.9-4.6,8.7h-0.3v-2.5c0-3.4,0.6-9.5,1.9-18.5 c0-0.3-0.4-0.5-1.1-0.8C40.8,21.5,39.5,28.4,38.9,42.2 M0,4.9v0.3C0,6,1.9,6.5,5.7,6.8V6.3L1.6,5.5V5.2C4,3.5,6.9,2.7,10.4,2.7 c4,0,11.1,0.5,21.3,1.6c0.4,0,0.5,0.9,0.5,2.7v5.7L30.5,54c0,6.5,0.7,9.8,2.2,9.8l1.1-0.5l-0.3-7.4v-6l1.6-39.5l-0.3-5.7 C49.6,5.7,59,6.3,63,6.3l9-0.5V5.2l-3-0.5c0-0.5-11.7-1.5-35.2-3c-0.6-0.9-1.3-1.4-2.2-1.4c-0.5,0-0.7,0.4-0.8,1.1h-0.3 C21.7,0.5,14.8,0,9.8,0C4.4,0,1.1,1.6,0,4.9"></path><path class="hlwi0" d="M168.5,65.6c-1.2,0-2.1-0.9-2.1-2.2c0-1.3,0.8-2.2,2.1-2.2c0.6,0,1.1,0.2,1.5,0.6l0.8-0.8 c-0.6-0.6-1.4-0.9-2.3-0.9c-1.9,0-3.2,1.4-3.2,3.3c0,2,1.4,3.3,3.2,3.3c0.9,0,1.7-0.4,2.3-0.9L170,65 C169.7,65.3,169.1,65.6,168.5,65.6 M162.2,65.6c-1.2,0-2.1-0.9-2.1-2.2c0-1.3,0.8-2.2,2.1-2.2c0.6,0,1.1,0.2,1.5,0.6l0.8-0.8 c-0.6-0.6-1.4-0.9-2.3-0.9c-1.9,0-3.2,1.4-3.2,3.3c0,2,1.4,3.3,3.2,3.3c0.9,0,1.7-0.4,2.3-0.9l-0.8-0.8 C163.3,65.3,162.8,65.6,162.2,65.6 M156,66.6c1,0,2-0.7,2-1.9c0-0.8-0.4-1.4-1-1.7c-0.5-0.2-0.9-0.2-1-0.2c-0.5,0-0.9-0.3-0.9-0.8 c0-0.6,0.4-0.9,0.9-0.9c0.5,0,0.9,0.2,0.9,0.8h1.1c0-1.1-0.9-1.8-2-1.8c-1,0-2,0.7-2,2c0,0.8,0.4,1.3,1,1.6c0.5,0.2,0.9,0.2,1,0.2 c0.4,0,0.9,0.3,0.9,0.9c0,0.5-0.4,0.8-0.9,0.8c-0.5,0-0.9-0.3-0.9-0.8H154C154,66,154.9,66.6,156,66.6"></path></svg>			</div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-554c066 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="554c066" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">1106 Horseshoe Valley Road West</span>
+									</li>
+								<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">RR#1 Barrie, Ontario L4M 4Y8</span>
+									</li>
+						</ul>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-242925c elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="242925c" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="tel:+17058357887">
+
+											<span class="elementor-icon-list-text">705.835.7887</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="mailto:events@theheightsscc.com">
+
+											<span class="elementor-icon-list-text">events@theheightsscc.com</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-cf55614 elementor-widget elementor-widget-button" data-id="cf55614" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://goo.gl/maps/nsoF4SXYnhBvSXEk7" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Get Directions</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-7ba523d" data-id="7ba523d" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2e3392b elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="2e3392b" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/about-us/">
+
+											<span class="elementor-icon-list-text">About Us</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/our-club/membership/">
+
+											<span class="elementor-icon-list-text">Our Club</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/programs/">
+
+											<span class="elementor-icon-list-text">Programs</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/events/">
+
+											<span class="elementor-icon-list-text">Public Dining</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/corporate-events/">
+
+											<span class="elementor-icon-list-text">Weddings &amp; Events</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/our-club/trail-report/">
+
+											<span class="elementor-icon-list-text">Trail Report / Live Webcam</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-1917f3b" data-id="1917f3b" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-ad6542a elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="ad6542a" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/contact-us/">
+
+											<span class="elementor-icon-list-text">Contact Us</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://hoh20.clubhouseonline-e3.com/login.aspx" target="_blank">
+
+											<span class="elementor-icon-list-text">Member Login</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/privacy-policy/">
+
+											<span class="elementor-icon-list-text">Privacy Policy</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://theheights.ski/terms-of-use/">
+
+											<span class="elementor-icon-list-text">Terms of Use</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-d587639" data-id="d587639" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-e28a547 elementor-hidden-desktop elementor-hidden-tablet_extra elementor-hidden-tablet elementor-hidden-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="e28a547" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-5e7987e" data-id="5e7987e" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-a14e389 elementor-widget elementor-widget-heading" data-id="a14e389" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h4 class="elementor-heading-title elementor-size-default">Stay in the Know</h4>				</div>
+				</div>
+				<div class="elementor-element elementor-element-663ea1d elementor-widget elementor-widget-text-editor" data-id="663ea1d" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									Sign up to receive news and updates from our club.								</div>
+				</div>
+				<div class="elementor-element elementor-element-02cf85f elementor-button-align-stretch elementor-widget elementor-widget-form" data-id="02cf85f" data-element_type="widget" data-e-type="widget" data-settings="{&quot;button_width&quot;:&quot;20&quot;,&quot;step_next_label&quot;:&quot;Next&quot;,&quot;step_previous_label&quot;:&quot;Previous&quot;,&quot;step_type&quot;:&quot;number_text&quot;,&quot;step_icon_shape&quot;:&quot;circle&quot;}" data-widget_type="form.default">
+				<div class="elementor-widget-container">
+							<form class="elementor-form" method="post" name="Footer Newsletter" aria-label="Footer Newsletter">
+			<input type="hidden" name="post_id" value="191"/>
+			<input type="hidden" name="form_id" value="02cf85f"/>
+			<input type="hidden" name="referer_title" value="The Heights Ski &amp; Country Club: Member-Owned Ski Club near Barrie" />
+
+							<input type="hidden" name="queried_id" value="6"/>
+			
+			<div class="elementor-form-fields-wrapper elementor-labels-">
+								<div class="elementor-field-type-email elementor-field-group elementor-column elementor-field-group-name elementor-col-80 elementor-field-required">
+												<label for="form-field-name" class="elementor-field-label elementor-screen-only">
+								Email							</label>
+														<input size="1" type="email" name="form_fields[name]" id="form-field-name" class="elementor-field elementor-size-sm  elementor-field-textual" placeholder="Email*" required="required">
+											</div>
+								<div class="elementor-field-type-acceptance elementor-field-group elementor-column elementor-field-group-field_84c030c elementor-col-100 elementor-field-required">
+							<div class="elementor-field-subgroup">
+			<span class="elementor-field-option">
+				<input type="checkbox" name="form_fields[field_84c030c]" id="form-field-field_84c030c" class="elementor-field elementor-size-sm  elementor-acceptance-field" required="required">
+				<label for="form-field-field_84c030c">I agree to the <a href="#">Terms of Use</a> & accept the <a href="#">Privacy Policy</a>.</label>			</span>
+		</div>
+						</div>
+								<div class="elementor-field-type-recaptcha_v3 elementor-field-group elementor-column elementor-field-group-field_615d476 elementor-col-100 recaptcha_v3-bottomleft">
+					<div class="elementor-field" id="form-field-field_615d476"><div class="elementor-g-recaptcha" data-sitekey="6Lfj6zcpAAAAAL0nYrbvzLLB_7deYetTNb7xQDgc" data-type="v3" data-action="Form" data-badge="bottomleft" data-size="invisible"></div></div>				</div>
+								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-20 e-form__buttons">
+					<button class="elementor-button elementor-size-sm" type="submit">
+						<span class="elementor-button-content-wrapper">
+															<span class="elementor-button-icon">
+									<i aria-hidden="true" class="fas fa-chevron-right"></i>																			<span class="elementor-screen-only">Submit</span>
+																	</span>
+																				</span>
+					</button>
+				</div>
+			</div>
+		</form>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-8d53415 elementor-hidden-desktop elementor-hidden-tablet_extra elementor-hidden-tablet elementor-hidden-mobile elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="8d53415" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">Ski Operations Hours:<br><span>December - March | Fridays, Weekends &amp; Holidays<br>8:30 am - 4:30 pm</span></span>
+									</li>
+								<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">Winter Office Hours:<br><span>December - March | Wednesday - Monday<br>8:30 am - 3:30 pm</span></span>
+									</li>
+								<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">Closed:<br><span>Christmas Eve (Dec 24) &amp; Christmas Day (Dec 25)</span></span>
+									</li>
+						</ul>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-df8a46f elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="df8a46f" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">Summer Office Hours:<br><span>Monday - Friday | 9:00 am - 4:00 pm</span></span>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-aa6905d elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="aa6905d" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-3a2d239" data-id="3a2d239" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-01dea43 elementor-mobile-align-center elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="01dea43" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+										<span class="elementor-icon-list-text">© The Heights Ski &amp; Country Club</span>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-f74a0a6" data-id="f74a0a6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-ab12bb0 elementor-icon-list--layout-inline elementor-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="ab12bb0" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.facebook.com/theheightsscc/" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 30 30" style="enable-background:new 0 0 30 30;" xml:space="preserve"><style type="text/css">	.facebooki0{fill:#26AAEA;}	.facebooki1{fill:#FFFFFF;}</style><circle class="facebooki0" cx="15" cy="15" r="15"></circle><g>	<path class="facebooki1" d="M10.9,11.9c0.6,0,1.1,0,1.7,0c0-0.7,0-1.3,0-1.9c0-0.6,0.1-1.2,0.3-1.7c0.4-1.1,1.2-1.8,2.3-2  c1.3-0.3,2.6-0.1,3.9-0.1c0,1,0,2,0,3.1c-0.4,0-0.8,0-1.1,0c-0.3,0-0.6,0-0.9,0c-0.4,0-0.7,0.3-0.7,0.7c0,0.6,0,1.3,0,2  c0.9,0,1.9,0,2.8,0C19,12.9,18.9,14,18.8,15c-0.8,0-1.6,0-2.5,0c0,3,0,5.9,0,8.9c-1.2,0-2.5,0-3.7,0c0-3,0-5.9,0-8.9  c-0.6,0-1.2,0-1.7,0C10.9,14,10.9,12.9,10.9,11.9z"></path></g></svg>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://twitter.com/theheightsclub" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" id="uuid-c213fb24-2441-4b9f-8cea-d0225891eb71" data-name="Layer 1" viewBox="0 0 30 30"><defs><style>      .uuid-b754c5b7-af38-4359-8a0d-58af03d09bdd {        fill: #26aaea;      }      .uuid-b754c5b7-af38-4359-8a0d-58af03d09bdd, .uuid-4b284d16-7056-4e19-aa65-59d65e7afa33 {        stroke-width: 0px;      }      .uuid-4b284d16-7056-4e19-aa65-59d65e7afa33 {        fill: #fff;      }    </style></defs><circle class="uuid-b754c5b7-af38-4359-8a0d-58af03d09bdd" cx="15" cy="15" r="15"></circle><g><path class="uuid-4b284d16-7056-4e19-aa65-59d65e7afa33" d="M16.68,13.93l-.68-.98-4.45-6.44h-4.83l6.57,9.62.68.99,4.37,6.39h4.94l-6.6-9.57ZM14.7,16.26l-.68-.99-5.26-7.69h2.23l4.29,6.22.68.99,5.27,7.65h-2.32l-4.21-6.16Z"></path><g><polygon class="uuid-4b284d16-7056-4e19-aa65-59d65e7afa33" points="14.02 15.27 14.7 16.26 13.97 17.11 8.54 23.5 7.01 23.5 13.29 16.12 14.02 15.27"></polygon><polygon class="uuid-4b284d16-7056-4e19-aa65-59d65e7afa33" points="22.99 6.5 16.68 13.93 15.96 14.78 15.28 13.79 16 12.94 21.49 6.5 22.99 6.5"></polygon></g></g></svg>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.instagram.com/heightsski_" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 30 30" style="enable-background:new 0 0 30 30;" xml:space="preserve"><style type="text/css">	.instai0{fill:#26AAEA;}	.instai1{fill:#FFFFFF;}</style><circle class="instai0" cx="15" cy="15" r="15"></circle><g>	<path class="instai1" d="M17.7,23.9c-1.8,0-3.6,0-5.3,0c-0.1,0-0.2,0-0.3,0c-0.7,0-1.4,0-2.1-0.2c-1.5-0.4-2.6-1.2-3.2-2.6  c-0.4-0.8-0.5-1.8-0.5-2.7c0-1.9,0-3.9,0-5.8c0-0.8,0.1-1.6,0.2-2.4c0.2-1.2,0.8-2.3,1.8-3c0.9-0.7,1.9-0.9,2.9-1  c0.4,0,0.9,0,1.3-0.1c1.8,0,3.5,0,5.3,0c0.4,0,0.8,0,1.2,0.1c0.7,0,1.4,0.2,2.1,0.5c1.6,0.7,2.5,2,2.8,3.8c0,0.3,0.1,0.6,0.1,0.9  c0,2.4,0,4.8,0,7.2c0,0.1,0,0.1,0,0.2c0,0.4-0.1,0.7-0.1,1.1c-0.2,1.1-0.7,2.1-1.5,2.8c-0.9,0.8-2,1.2-3.3,1.2  C18.5,23.9,18.1,23.9,17.7,23.9z M15,22.3C15,22.3,15,22.3,15,22.3c0.5,0,0.9,0,1.4,0c1,0,2,0,3-0.1c1.4-0.2,2.3-1,2.6-2.3  c0.1-0.5,0.2-1.1,0.2-1.7c0-1.8,0-3.6,0-5.4c0-0.7,0-1.4-0.1-2.1c-0.2-1.4-1.1-2.4-2.5-2.7c-0.6-0.1-1.2-0.2-1.9-0.2  c-1.6,0-3.1,0-4.7,0c-0.9,0-1.8,0-2.7,0.1c-1.3,0.3-2.2,1-2.5,2.4c-0.1,0.6-0.2,1.2-0.2,1.9c0,1.4,0,2.9,0,4.3c0,1,0,2,0.1,3  c0.1,1,0.6,1.8,1.4,2.3c0.6,0.4,1.2,0.5,1.9,0.5C12.5,22.3,13.7,22.3,15,22.3z"></path>	<path class="instai1" d="M10.4,15c0-2.5,2.1-4.6,4.6-4.6c2.5,0,4.5,2,4.6,4.6c0,2.5-2,4.6-4.6,4.6C12.5,19.6,10.4,17.5,10.4,15z   M12.1,15c0,1.6,1.3,3,3,3c1.6,0,3-1.3,3-3c0-1.6-1.3-3-3-3C13.4,12,12.1,13.4,12.1,15z"></path>	<path class="instai1" d="M19.8,9.2c0.6,0,1.1,0.5,1,1.1c0,0.6-0.5,1-1.1,1c-0.6,0-1.1-0.5-1-1.1C18.7,9.6,19.2,9.2,19.8,9.2z"></path></g></svg>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://ca.linkedin.com/company/the-heights-of-horseshoe" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 30 30" style="enable-background:new 0 0 30 30;" xml:space="preserve"><style type="text/css">	.lii0{fill:#26AAEA;}	.lii1{fill:#FFFFFF;}</style><circle class="lii0" cx="15" cy="15" r="15"></circle><g>	<path class="lii1" d="M21.8,21.6c-0.9,0-1.9,0-2.8,0c0-0.1,0-0.1,0-0.2c0-1.5,0-3,0-4.6c0-0.3,0-0.6-0.1-0.9  c-0.2-0.9-0.7-1.2-1.6-1.1c-0.8,0.1-1.2,0.5-1.4,1.3c-0.1,0.3-0.1,0.7-0.1,1c0,1.4,0,2.8,0,4.3c0,0.1,0,0.1,0,0.2  c-0.9,0-1.9,0-2.8,0c0-3,0-6,0-9c0.9,0,1.8,0,2.7,0c0,0.4,0,0.8,0,1.3c0,0,0.1-0.1,0.1-0.1c0.5-0.8,1.2-1.2,2.1-1.4  c0.7-0.1,1.5-0.1,2.2,0.2c0.8,0.3,1.3,1,1.5,1.8c0.2,0.6,0.3,1.2,0.3,1.8C21.8,18,21.8,19.8,21.8,21.6  C21.8,21.6,21.8,21.6,21.8,21.6z"></path>	<path class="lii1" d="M8.5,12.6c0.9,0,1.9,0,2.8,0c0,3,0,6,0,9c-0.9,0-1.9,0-2.8,0C8.5,18.6,8.5,15.6,8.5,12.6z"></path>	<circle class="lii1" cx="9.7" cy="9.9" r="1.5"></circle></g></svg>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-5167a92" data-id="5167a92" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-bcae4fb elementor-align-end elementor-mobile-align-center elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="bcae4fb" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://tcco.ca/" target="_blank">
+
+											<span class="elementor-icon-list-text">Contact Web Developer</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</footer>
+		
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hello-theme-child-master/*","/wp-content/themes/hello-elementor/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				const registerAllyAction = () => {
+					if ( ! window?.ElementorProFrontendConfig || ! window?.elementorFrontend?.utils?.urlActions ) {
+						return;
+					}
+
+					elementorFrontend.utils.urlActions.addAction( 'allyWidget:open', () => {
+						if (window?.ea11yWidget?.widget?.open) {
+							return window.ea11yWidget.widget.isOpen()
+								? window.ea11yWidget.widget.close()
+								: window.ea11yWidget.widget.open();
+						}
+					} );
+				};
+
+				const waitingLimit = 30;
+				let retryCounter = 0;
+
+				const waitForElementorPro = () => {
+					return new Promise( ( resolve ) => {
+						const intervalId = setInterval( () => {
+							if ( retryCounter === waitingLimit ) {
+								resolve( null );
+							}
+
+							retryCounter++;
+
+							if ( window.elementorFrontend && window?.elementorFrontend?.utils?.urlActions ) {
+								clearInterval( intervalId );
+								resolve( window.elementorFrontend );
+							}
+								}, 100 ); // Check every 100 milliseconds for availability of elementorFrontend
+					});
+				};
+
+				waitForElementorPro().then( () => { registerAllyAction(); });
+			</script>
+					<div data-elementor-type="popup" data-elementor-id="2549" class="elementor elementor-2549 elementor-location-popup" data-elementor-settings="{&quot;entrance_animation&quot;:&quot;fadeIn&quot;,&quot;exit_animation&quot;:&quot;fadeIn&quot;,&quot;entrance_animation_duration&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:1,&quot;sizes&quot;:[]},&quot;a11y_navigation&quot;:&quot;yes&quot;,&quot;triggers&quot;:{&quot;page_load_delay&quot;:0.5,&quot;page_load&quot;:&quot;yes&quot;},&quot;timing&quot;:{&quot;times_times&quot;:2,&quot;times_period&quot;:&quot;session&quot;,&quot;times&quot;:&quot;yes&quot;,&quot;schedule_end_date&quot;:&quot;2026-03-22 16:00&quot;,&quot;schedule&quot;:&quot;yes&quot;,&quot;schedule_timezone&quot;:&quot;site&quot;,&quot;schedule_server_datetime&quot;:&quot;2026-12-09 16:28:46&quot;}}" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-8acaa34 e-flex e-con-boxed e-con e-parent" data-id="8acaa34" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-818b372 elementor-widget elementor-widget-image" data-id="818b372" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://theheights.ski/events/march-break-2026/">
+							<img alt="March Break ski deals, March 15 to 22 at The Heights Ski &amp; Country Club" class="attachment-full size-full wp-image-3630" height="1281" sizes="(max-width: 905px) 100vw, 905px" src="https://theheights.ski/wp-content/uploads/2026/03/thscc-march-break-2026.jpg" srcset="https://theheights.ski/wp-content/uploads/2026/03/thscc-march-break-2026.jpg 905w, https://theheights.ski/wp-content/uploads/2026/03/thscc-march-break-2026-212x300.jpg 212w, https://theheights.ski/wp-content/uploads/2026/03/thscc-march-break-2026-723x1024.jpg 723w, https://theheights.ski/wp-content/uploads/2026/03/thscc-march-break-2026-768x1087.jpg 768w" width="905">								</a>
+															</div>
+				</div>
+					</div>
+				</div>
+				</div>
+					<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<link rel='stylesheet' id='jet-elements-css' href='https://theheights.ski/wp-content/plugins/jet-elements/assets/css/jet-elements.css?ver=2.9.2.8' media='all' />
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://theheights.ski/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js" src="https://theheights.ski/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js-after">
+jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":1,"isRTL":false});});
+//# sourceURL=jquery-ui-datepicker-js-after
+</script>
+<script id="mec-typekit-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/js/jquery.typewatch.js?ver=7.37.0.1794406162"></script>
+<script id="featherlight-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/featherlight/featherlight.js?ver=7.37.0.1794406162"></script>
+<script id="mec-select2-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/select2/select2.full.min.js?ver=7.37.0.1794406162"></script>
+<script id="mec-general-calendar-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/js/mec-general-calendar.js?ver=7.37.0.1794406162"></script>
+<script id="mec-tooltip-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltip.js?ver=7.37.0.1794406162"></script>
+<script id="mec-frontend-script-js-extra">
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"","ajax_url":"https://theheights.ski/wp-admin/admin-ajax.php","fes_nonce":"2a3d18e253","fes_thankyou_page_time":"2000","fes_upload_nonce":"005ce9ae3c","current_year":"2026","current_month":"12","datepicker_format":"yy-mm-dd&Y-m-d","sf_update_url":"0","a11y_search_results":"Search updated. %1$s events found%2$s.","a11y_search_result":"Search updated. %1$s event found%2$s.","a11y_search_query":" for \"%s\"","a11y_search_address":" near \"%s\"","a11y_calendar_dialog":"Calendar date picker"};
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"","ajax_url":"https://theheights.ski/wp-admin/admin-ajax.php","fes_nonce":"2a3d18e253","fes_thankyou_page_time":"2000","fes_upload_nonce":"005ce9ae3c","current_year":"2026","current_month":"12","datepicker_format":"yy-mm-dd&Y-m-d","sf_update_url":"0","a11y_search_results":"Search updated. %1$s events found%2$s.","a11y_search_result":"Search updated. %1$s event found%2$s.","a11y_search_query":" for \"%s\"","a11y_search_address":" near \"%s\"","a11y_calendar_dialog":"Calendar date picker","interval_units":{"daily":"days","weekly":"weeks","monthly":"months","yearly":"years"}};
+//# sourceURL=mec-frontend-script-js-extra
+</script>
+<script id="mec-frontend-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/js/frontend.js?ver=7.37.0.1794406162"></script>
+<script id="mec-tracking-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/js/tracking.js?ver=7.37.0.1794406162"></script>
+<script id="mec-events-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/js/events.js?ver=7.37.0.1794406162"></script>
+<script id="mec-lity-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/lity/lity.min.js?ver=7.37.0.1794406162"></script>
+<script id="mec-colorbrightness-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/colorbrightness/colorbrightness.min.js?ver=7.37.0.1794406162"></script>
+<script id="mec-owl-carousel-script-js" src="https://theheights.ski/wp-content/plugins/modern-events-calendar/assets/packages/owl-carousel/owl.carousel.min.js?ver=7.37.0.1794406162"></script>
+<script id="wp-hooks-js" src="https://theheights.ski/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://theheights.ski/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="underscore-js" src="https://theheights.ski/wp-includes/js/underscore.min.js?ver=1.13.8"></script>
+<script id="wp-util-js-extra">
+var _wpUtilSettings = {"ajax":{"url":"/wp-admin/admin-ajax.php"}};
+//# sourceURL=wp-util-js-extra
+</script>
+<script id="wp-util-js" src="https://theheights.ski/wp-includes/js/wp-util.min.js?ver=7.2"></script>
+<script id="banner-js-extra">
+var cookiezBannerSettings = {"isDevelopment":"","isRTL":"","language":"en","publicApiKey":"ecookiez-d7f4ff8f-1d56-454e-89d4-fa62b5476e6b","url":"https://theheights.ski/programs/snow-stars","serviceUrl":"https://my.elementor.com/apps/api/v1/cookiez-consent","settings":{"templateType":"opt-in","onboardingCurrentStep":"step_three","bannerType":"box","isOnboardingCompleted":true,"bannerPositionDesktop":"bottom","bannerPositionMobile":"bottom","bannerCornerRadius":12,"bannerBackgroundColor":"#ffffff","bannerTextColor":"#0C0D0E","bannerLinkColor":"#26aaea","buttonsAndTogglesColor":"#26aaea","titleTextSize":20,"bodyTextSize":14,"buttonSize":"medium","buttonsCornerRadius":8,"hidePoweredBy":true,"customPositionDesktopEnabled":false,"customPositionDesktopHorizontalOffset":0,"customPositionDesktopHorizontalDirection":"left","customPositionDesktopVerticalOffset":0,"customPositionDesktopVerticalDirection":"higher","customPositionMobileEnabled":false,"customPositionMobileHorizontalOffset":0,"customPositionMobileHorizontalDirection":"left","customPositionMobileVerticalOffset":0,"customPositionMobileVerticalDirection":"higher","boxPositionDesktop":"bottom-left","boxPositionMobile":"bottom","customPositionBoxDesktopEnabled":false,"customPositionBoxDesktopHorizontalOffset":0,"customPositionBoxDesktopHorizontalDirection":"left","customPositionBoxDesktopVerticalOffset":0,"customPositionBoxDesktopVerticalDirection":"higher","customPositionBoxMobileEnabled":false,"customPositionBoxMobileHorizontalOffset":0,"customPositionBoxMobileHorizontalDirection":"left","customPositionBoxMobileVerticalOffset":0,"customPositionBoxMobileVerticalDirection":"higher","consentIconActivation":false,"consentIconType":"cookie","consentIconSize":"medium","consentIconColor":"#26aaea","consentIconCornerRadius":100,"consentIconPositionDesktop":"bottom-left","consentIconPositionMobile":"bottom-right","customPositionIconDesktopEnabled":false,"customPositionIconDesktopHorizontalOffset":0,"customPositionIconDesktopHorizontalDirection":"left","customPositionIconDesktopVerticalOffset":0,"customPositionIconDesktopVerticalDirection":"higher","customPositionIconMobileEnabled":false,"customPositionIconMobileHorizontalOffset":0,"customPositionIconMobileHorizontalDirection":"left","customPositionIconMobileVerticalOffset":0,"customPositionIconMobileVerticalDirection":"higher"},"content":[],"cookies":[{"id":"11","scan_id":"11","name":"__cf_bm","domain":"elementor.com","duration":"1791","category":"functional","description":"Cloudflare's bot products identify and mitigate automated traffic to protect your site from bad bots. Cloudflare places the __cf_bm cookie on End User devices that access Customer sites that are protected by Bot Management or Bot Fight Mode. The __cf_bm cookie is necessary for the proper functioning of these bot solutions.","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"20","scan_id":"11","name":"__cf_bm","domain":".elementor.com","duration":"1791","category":"functional","description":"Cloudflare's bot products identify and mitigate automated traffic to protect your site from bad bots. Cloudflare places the __cf_bm cookie on End User devices that access Customer sites that are protected by Bot Management or Bot Fight Mode. The __cf_bm cookie is necessary for the proper functioning of these bot solutions.","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"14","scan_id":"11","name":"__Secure-ROLLOUT_TOKEN","domain":"youtube.com","duration":"15551998","category":"advertising","description":"\tRegisters a unique ID to keep statistics of what videos from YouTube the user has seen.","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"23","scan_id":"11","name":"__Secure-ROLLOUT_TOKEN","domain":".youtube.com","duration":"15551998","category":"advertising","description":"\tRegisters a unique ID to keep statistics of what videos from YouTube the user has seen.","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"15","scan_id":"11","name":"__Secure-YEC","domain":".youtube.com","duration":null,"category":"analytics","description":"","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"12","scan_id":"11","name":"__Secure-YNID","domain":".youtube.com","duration":"15551998","category":"functional","description":"It's a YouTube cookie used to enhance user experience by storing video player preferences and aiding in secure log-ins and spam detectio","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"19","scan_id":"11","name":"_ga","domain":"theheights.ski","duration":"63071994","category":"analytics","description":"ID used to identify users","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"22","scan_id":"11","name":"_ga","domain":".theheights.ski","duration":"34559995","category":"analytics","description":"ID used to identify users","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"18","scan_id":"11","name":"_ga_8HN59J4104","domain":"theheights.ski","duration":"63071994","category":"analytics","description":"ID used to identify users","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"21","scan_id":"11","name":"_ga_8HN59J4104","domain":".theheights.ski","duration":"34559995","category":"analytics","description":"ID used to identify users","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"16","scan_id":"11","name":"VISITOR_INFO1_LIVE","domain":".youtube.com","duration":"15551998","category":"advertising","description":"Tries to estimate the users' bandwidth on pages with integrated YouTube videos. Also used for marketing","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"17","scan_id":"11","name":"VISITOR_PRIVACY_METADATA","domain":".youtube.com","duration":"15551998","category":"advertising","description":"Youtube visitor privacy metadata cookie","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"},{"id":"13","scan_id":"11","name":"YSC","domain":".youtube.com","duration":null,"category":"functional","description":"Registers a unique ID to keep statistics of what videos from YouTube the user has seen.","type":"scan","created_at":"2026-06-05 14:56:35","updated_at":"2026-06-05 14:56:35"}],"translations":{"cookiez":"Cookie Consent","cookies":"Cookies","close":"Close","cookie":"Cookie:","duration":"Duration:","description":"Description:","noCookiesInCategory":"No cookies currently in this category.","enableCategoryCookies":"Enable %s cookies","alwaysActive":"Always active"},"integrations":{"wpConsentApiActive":false,"siteKitConsentMode":false,"delegateGcmToSiteKit":false},"cookiesHash":"4ade58c7ef78161aa2e4535ed6359614","geoEndpoint":"https://theheights.ski/wp-json/cookiez/v1/banner/geo","wpRestNonce":"58fcfba6c7"};
+//# sourceURL=banner-js-extra
+</script>
+<script id="banner-js" src="https://theheights.ski/wp-content/plugins/cookiez/assets/build/banner.js?ver=6b562b9aa0a8cbe0378b"></script>
+<script id="banner-js-after">
+			(function() {
+				const registerCookiezPreferencesAction = () => {
+					if ( ! window?.ElementorProFrontendConfig || ! window?.elementorFrontend?.utils?.urlActions ) {
+						return;
+					}
+
+					elementorFrontend.utils.urlActions.addAction( 'cookiezBanner:openPreferences', () => {
+						window?.cookiezBanner?.screenManager?.openPreferences?.();
+					} );
+				};
+
+				const waitingLimit = 30;
+				let retryCounter = 0;
+
+				const waitForElementorPro = () => {
+					return new Promise( ( resolve ) => {
+						const intervalId = setInterval( () => {
+							if ( retryCounter === waitingLimit ) {
+								resolve( null );
+							}
+
+							retryCounter++;
+
+							if ( window.elementorFrontend && window?.elementorFrontend?.utils?.urlActions ) {
+								clearInterval( intervalId );
+								resolve( window.elementorFrontend );
+							}
+						}, 100 );
+					});
+				};
+
+				waitForElementorPro().then( () => { registerCookiezPreferencesAction(); } );
+			}());
+		
+//# sourceURL=banner-js-after
+</script>
+<script id="ea11y-widget-js-extra">
+var ea11yWidget = {"iconSettings":{"style":{"icon":"person","size":"small","color":"#26aaea","cornerRadius":{"radius":32,"unit":"px"}},"position":{"desktop":{"hidden":false,"enableExactPosition":false,"exactPosition":{"horizontal":{"direction":"right","value":10,"unit":"px"},"vertical":{"direction":"bottom","value":10,"unit":"px"}},"position":"bottom-right"},"mobile":{"hidden":false,"enableExactPosition":false,"exactPosition":{"horizontal":{"direction":"right","value":10,"unit":"px"},"vertical":{"direction":"bottom","value":10,"unit":"px"}},"position":"bottom-right"}}},"toolsSettings":{"bigger-text":{"enabled":true},"bigger-line-height":{"enabled":true},"text-align":{"enabled":true},"readable-font":{"enabled":true},"grayscale":{"enabled":true},"contrast":{"enabled":true},"page-structure":{"enabled":true},"sitemap":{"enabled":false,"url":"https://theheights.ski/wp-sitemap.xml"},"reading-mask":{"enabled":true},"hide-images":{"enabled":true},"pause-animations":{"enabled":true},"highlight-links":{"enabled":true},"focus-outline":{"enabled":true}},"accessibilityStatementURL":"","analytics":{"enabled":false,"url":null}};
+//# sourceURL=ea11y-widget-js-extra
+</script>
+<script id="ea11y-widget-js" src="https://cdn.elementor.com/a11y/widget.js?api_key=ea11y-88e948e0-ff98-480b-9ffe-285fa1ef865a&#038;ver=4.1.4"referrerPolicy="origin"></script>
+<script id="ea11y-remediation-module-chunk-lib-postcss-js" src="https://theheights.ski/wp-content/plugins/pojo-accessibility/assets/build/lib-postcss.js?ver=dd3d6ae95e727956a431"></script>
+<script id="remediation-module-js" src="https://theheights.ski/wp-content/plugins/pojo-accessibility/assets/build/remediation-module.js?ver=dd3d6ae95e727956a431"></script>
+<script id="jquery-ui-mouse-js" src="https://theheights.ski/wp-includes/js/jquery/ui/mouse.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-slider-js" src="https://theheights.ski/wp-includes/js/jquery/ui/slider.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-draggable-js" src="https://theheights.ski/wp-includes/js/jquery/ui/draggable.min.js?ver=1.14.2"></script>
+<script id="jquery-touch-punch-js" src="https://theheights.ski/wp-includes/js/jquery/jquery.ui.touch-punch.js?ver=0.2.2"></script>
+<script id="hello-theme-frontend-js" src="https://theheights.ski/wp-content/themes/hello-elementor/assets/js/hello-frontend.js?ver=3.5.2"></script>
+<script id="elementor-webpack-runtime-js" src="https://theheights.ski/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-modules-js" src="https://theheights.ski/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":true},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":true},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":true},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":true}},"hasCustomBreakpoints":true},"version":"4.4.2","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/theheights.ski\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/theheights.ski\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/theheights.ski\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"634c744d42","atomicFormsSendForm":"e9b5eb8b76"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_mobile_extra","viewport_tablet","viewport_tablet_extra","viewport_laptop","viewport_widescreen"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"logo","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":926,"title":"Snow%20Stars%20Ski%20Program%20for%20Kids%20%7C%20The%20Heights%2C%20Barrie","excerpt":"","featuredImage":"https:\/\/theheights.ski\/wp-content\/uploads\/2023\/05\/snow-stars.jpg"}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://theheights.ski/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="smartmenus-js" src="https://theheights.ski/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1"></script>
+<script id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":926,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script id="googlesitekit-events-provider-content-events-js" src="https://theheights.ski/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
+<script id="elementor-recaptcha_v3-api-js" src="https://www.google.com/recaptcha/api.js?render=explicit&#038;ver=4.4.2"></script>
+<script id="jet-tween-js-js" src="https://theheights.ski/wp-content/plugins/jet-elements/assets/js/lib/tweenjs/tweenjs.min.js?ver=2.0.2"></script>
+<script id="jet-elements-js-extra">
+var jetElements = {"ajaxUrl":"https://theheights.ski/wp-admin/admin-ajax.php","isMobile":"false","templateApiUrl":"https://theheights.ski/wp-json/jet-elements-api/v1/elementor-template","devMode":"false","mapboxToken":"","messages":{"invalidMail":"Please specify a valid e-mail"}};
+//# sourceURL=jet-elements-js-extra
+</script>
+<script id="jet-elements-js" src="https://theheights.ski/wp-content/plugins/jet-elements/assets/js/jet-elements.min.js?ver=2.9.2.8"></script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/theheights.ski\/wp-admin\/admin-ajax.php","nonce":"a1d7d6fb1f","urls":{"assets":"https:\/\/theheights.ski\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/theheights.ski\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":true},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/theheights.ski\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://theheights.ski/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="pro-elements-handlers-js" src="https://theheights.ski/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://theheights.ski/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://theheights.ski/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+</body>
+</html>

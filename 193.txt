@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html data-inn-i18n="de" data-inn-i18n-source="de" lang="de">
+<head>
+<meta charset="UTF-8"><script id="inn-cb-head">(function (h, w) {
+function set(on) { h.classList.toggle('inn-cb-layer', !!on); }
+function on(n, f) { w.addEventListener(n, f); }
+on('UC_UI_VIEW_CHANGED', function (e) { var v = e.detail && e.detail.view; set(v === 'FIRST_LAYER' || v === 'SECOND_LAYER'); });
+on('UC_UI_CMP_EVENT', function (e) { var t = e.detail && e.detail.type; if (t === 'CMP_SHOWN') set(1); else if (t === 'ACCEPT_ALL' || t === 'DENY_ALL' || t === 'SAVE') set(0); });
+on('UC_UI_INITIALIZED', function () { w.innCbUcInit = 1; });
+on('consent:view', function (e) { set(e.detail && e.detail.open); });
+on('inn-consent:view', function (e) { set(e.detail && e.detail.open); });   // veraltet (consent-bundle 1.x)
+on('CookiebotOnDialogDisplay', function () { set(1); });
+on('CookiebotOnAccept', function () { set(0); });
+on('CookiebotOnDecline', function () { set(0); });
+on('ccm19WidgetOpened', function () { set(1); });
+on('ccm19WidgetClosed', function () { set(0); });
+})(document.documentElement, window);</script><script data-consent-keep>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});</script><link rel="stylesheet" id="consent-css" href="/_consent/style?v=tnofpr"><script type="application/json" id="consent-config">{"v":"2b37d140c2","cookie":"cookie_consent","tage":365,"log":"/_consent/log","kategorien":["marketing","externe_medien"],"services":{"gtm":{"name":"Google Tag Manager","kat":"marketing","anbieter":"Google Ireland Limited","adresse":"Gordon House, Barrow Street, Dublin 4, Irland (Muttergesellschaft: Google LLC, USA)","zweck":"Verwaltung und Auslieferung von Mess- und Marketing-Skripten über einen Container. Der Tag Manager selbst setzt keine Cookies; welche weiteren Dienste geladen werden, richtet sich nach der Konfiguration des Containers.","cookies":"Der Tag Manager setzt selbst keine Cookies. Die über ihn geladenen Dienste können eigene Cookies setzen.","dauer":"abhängig von den über den Container geladenen Diensten","drittland":true,"grundlage":"Daten können an Google LLC in die USA übermittelt werden. Grundlage lt. Anbieter: EU-US Data Privacy Framework (Angemessenheitsbeschluss) bzw. Standardvertragsklauseln.","datenschutz":"https://policies.google.com/privacy","cm":true,"loeschen":[]},"lightwidget":{"name":"LightWidget (Instagram-Beiträge)","kat":"externe_medien","anbieter":"LightWidget, betrieben von Black Sail Division","adresse":"Mołczyn 17, Leszna Górna, 43-445 Dzięgielów, Polen","zweck":"Anzeige unserer Instagram-Beiträge auf der Startseite. Beim Laden werden Ihre IP-Adresse, Browser- und Geräteangaben, Datum, Uhrzeit und die aufrufende Seite an LightWidget übermittelt und dort zum Schutz vor Missbrauch protokolliert.","cookies":"LightWidget setzt im Widget nach eigenen Angaben keine Cookies.","dauer":"Protokolldaten laut Anbieter bis zu 30 Tage","drittland":false,"grundlage":"Anbieter mit Sitz in der EU (Polen), Hosting bei Hetzner Online; für einzelne Zusatzdienste nutzt der Anbieter Cloudflare und Amazon Web Services.","datenschutz":"https://lightwidget.com/privacy","cm":false,"loeschen":[]},"google_translate":{"name":"Google Übersetzer","kat":"externe_medien","anbieter":"Google Ireland Limited","adresse":"Gordon House, Barrow Street, Dublin 4, Irland (Muttergesellschaft Google LLC, USA)","zweck":"Übersetzung der Seiteninhalte in eine andere Sprache. Der Dienst lädt erst, wenn Sie oben auf der Seite eine andere Sprache wählen; dabei werden Ihre IP-Adresse und die Inhalte der Seite an Google übermittelt.","cookies":"Cookie „googtrans“ der eigenen Domain (gewählte Sprache); Google kann beim Laden eigene Cookies setzen.","dauer":"googtrans bis zum Ende der Sitzung","drittland":true,"grundlage":"Daten können an Google LLC in die USA übermittelt werden. Grundlage lt. Anbieter EU-US Data Privacy Framework (Angemessenheitsbeschluss) bzw. Standardvertragsklauseln.","datenschutz":"https://policies.google.com/privacy","cm":false,"loeschen":["googtrans"]}},"q":{"gtm":"7c7d4e13","lightwidget":"10590671","google_translate":"0dda9854"},"texte":{"headline":"Ihre Privatsphäre, Ihre Wahl","intro":"Wir setzen auf dieser Website Dienste ein, die Cookies oder ähnliche Technologien nutzen, z. B. für Statistik, Werbung oder eingebettete Inhalte. Technisch notwendige Funktionen sind immer aktiv. Alle anderen Dienste starten erst, wenn Sie zustimmen. Ihre Wahl können Sie jederzeit ändern.","acceptAll":"Alle akzeptieren","rejectAll":"Nur notwendige","settings":"Einstellungen","save":"Auswahl speichern","close":"Schließen","settingsTitle":"Einstellungen zur Einwilligung","settingsIntro":"Hier legen Sie fest, welche Kategorien von Diensten Sie zulassen. Nichts ist vorausgewählt. Die Einwilligung ist freiwillig und kann jederzeit mit Wirkung für die Zukunft widerrufen werden.","imprint":"Impressum","privacy":"Datenschutzerklärung","links":"Rechtliche Hinweise","always":"Immer aktiv","details":"Dienste anzeigen","detailsHide":"Dienste ausblenden","provider":"Anbieter","purpose":"Zweck","cookies":"Cookies und Speicherdauer","thirdCountry":"Drittlandübermittlung","yes":"Ja","no":"Nein","unclear":"Nicht abschließend geklärt – bitte beim Anbieter erfragen","policy":"Datenschutzerklärung des Anbieters","newWindow":"(öffnet in neuem Fenster)","cat_notwendig":"Notwendig","cat_notwendig_text":"Diese Funktionen sind für den Betrieb der Website erforderlich (z. B. Speicherung Ihrer Auswahl, Sicherheit, Formulare). Sie benötigen keine Einwilligung.","cat_statistik":"Statistik","cat_statistik_text":"Hilft uns zu verstehen, wie die Website genutzt wird, damit wir sie verbessern können.","cat_marketing":"Marketing","cat_marketing_text":"Dient der Messung und Steuerung von Werbung und der Ansprache mit passenden Angeboten.","cat_externe_medien":"Externe Medien","cat_externe_medien_text":"Eingebettete Inhalte von Drittanbietern, z. B. Videos, Karten oder Buchungstools. Dabei wird u. a. Ihre IP-Adresse an den Anbieter übermittelt.","consentCookie":"Speichert Ihre Entscheidung in diesem Banner (Cookie „cookie_consent“ der eigenen Domain, 12 Monate). Weitere technisch notwendige Cookies (z. B. für Sitzung oder Formularschutz) sind abhängig von den genutzten Funktionen.","dialogLabel":"Einwilligung zu Cookies und Diensten"},"impressum":{"url":"/impressum","title":"Impressum"},"datenschutz":{"url":"/datenschutz","title":"Datenschutzbestimmungen"},"pos":"ul","sprache":"de"}</script><script defer id="consent-js" src="/_consent/script?v=tnofpr"></script>
+<title>Lifte &amp; Pisten: Zeiten &amp; Skipass – Gschwandtkopf Lifte</title>
+<base href="https://skigebiet-seefeld.at/">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="index,follow">
+<meta name="description" content="Alle Lifte und Pisten am Gschwandtkopf in Seefeld in Tirol: Betriebszeiten, Skipass-Preise für den Winter 2026/27 und ideale Hänge für Familien und Einsteiger.">
+<meta name="generator" content="Contao Open Source CMS">
+<link rel="canonical" href="https://skigebiet-seefeld.at/lifte-pisten">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, shrink-to-fit=no">
+<link rel="stylesheet" href="/assets/css/inn-gsu.css,gschwandtkopf.css,inn-consent.css,inn-ergaenzungen.c...-abc4d5ef.css">				<meta property="og:title" content="Lifte & Pisten: Zeiten & Skipass"><meta property="og:type" content="website"><meta property="og:image" content="https://skigebiet-seefeld.at/assets/images/s/gschwandtkopf-lifte-lifte-winter-hero-hcqky47nmwnypmn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:description" content="Alle Lifte und Pisten am Gschwandtkopf in Seefeld in Tirol: Betriebszeiten, Skipass-Preise für den Winter 2026/27 und ideale Hänge für Familien und Einsteiger."><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="de_DE"><meta property="og:url" content="https://skigebiet-seefeld.at/lifte-pisten"><script async type="text/plain" data-src="https://www.googletagmanager.com/gtm.js?id=GTM-WJLDMDP5" data-consent="gtm"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date())</script>
+<link rel="icon" href="/files/theme/images/favicon.png" sizes="256x256">
+<link rel="icon" href="/files/theme/images/favicon.ico" sizes="256x256">
+<link rel="apple-touch-icon" href="/files/theme/images/apple-touch-icon.png">
+<style>:root{--clr-theme:var(--clr-blue);--switch-position:flex-start;--translate-knob:translateX(0.75rem)}</style>
+<meta name="theme-color" content="var(--clr-theme)">
+<meta property="og:site_name" content="Happy Gschwandtkopf Lifte">
+  <script type="application/json" id="inn-i18n-alternates">{"de":"https://skigebiet-seefeld.at/lifte-pisten","en":"https://skigebiet-seefeld.at/en/lifts-slopes"}</script>
+<style id="inn-cb-style">html{--inn-cb-size:52px;--inn-cb-seite-basis:calc(20px + env(safe-area-inset-left, 0px));--inn-cb-seite-basis-g:calc(20px + env(safe-area-inset-right, 0px));--inn-cb-unten-basis:calc(20px + env(safe-area-inset-bottom, 0px));--inn-cb-bg:var(--clr-theme);--inn-cb-fg:#ffffff;--inn-cb-rand:#ffffff}@media (max-width:767px){html{--inn-cb-size:46px;--inn-cb-seite-basis:calc(16px + env(safe-area-inset-left, 0px));--inn-cb-seite-basis-g:calc(16px + env(safe-area-inset-right, 0px));--inn-cb-unten-basis:calc(16px + env(safe-area-inset-bottom, 0px))}}html{--inn-cb-unten:var(--inn-cb-unten-leiste,var(--inn-cb-unten-basis));--inn-cb-seite:var(--inn-cb-seite-leiste,var(--inn-cb-seite-basis));--inn-cb-seite-g:var(--inn-cb-seite-leiste-g,var(--inn-cb-seite-basis-g))}.inn-cb-btn{position:fixed;left:var(--inn-cb-seite);bottom:var(--inn-cb-unten);z-index:999;display:none;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:var(--inn-cb-size);height:var(--inn-cb-size);min-width:44px;min-height:44px;margin:0;padding:0;border:2px solid var(--inn-cb-rand);border-radius:50%;background:var(--inn-cb-bg);color:var(--inn-cb-fg);box-shadow:0 0 12px rgba(0,0,0,.4);font:inherit;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background-color .2s ease}html.inn-cb-ready .inn-cb-btn{display:flex}.inn-cb-btn svg{display:block;flex:none;width:calc((var(--inn-cb-size) - 4px) * .56);height:calc((var(--inn-cb-size) - 4px) * .56)}.inn-cb-btn:hover{background:var(--inn-cb-hover,color-mix(in srgb,var(--inn-cb-bg) 86%,#000))}.inn-cb-btn:focus-visible{outline:3px solid var(--inn-cb-fokus,var(--inn-cb-bg));outline-offset:3px}html.inn-cb-layer .inn-cb-btn{visibility:hidden}@media (prefers-reduced-motion:reduce){.inn-cb-btn{transition:none}}@media print{html.inn-cb-ready .inn-cb-btn{display:none}}body.navOpen .inn-cb-btn{visibility:hidden}</style></head>
+<body id="top" class="lifte-pisten">
+<a class="inn-skip" href="/lifte-pisten#inhalt">Zum Inhalt springen</a>
+<div id="headerScrolled" class="intersectionobserver" style="top:0"></div>
+<div class="wrapper">
+<header>
+<div class="inside">
+<a class="logobox" href="/" aria-label="Zur Startseite">
+<img src="/files/theme/images/Gschwandtkopf_Lifte_Logo.svg" alt="Gschwandtkopf Lifte Logo" width="166" height="67">
+</a>
+<div class="gsu notranslate ce_rsce_gsu" translate="no" role="group" aria-label="Sprache / Language" data-inn-gt="de" data-consent="google_translate" data-inn-gt-keep="Happy Gschwandtkopf Lifte|Gschwandtkopf Lifte|Gschwandtkopf|Sonnenalm|Seefeld in Tirol|Schneider GmbH &amp; Co. KG|Tirol Snow Card|Tirol Regio Card">
+<button type="button" class="gsu__btn" lang="de" data-inn-gt-lang="de" aria-pressed="true" aria-label="DE – Deutsch">DE</button>
+<button type="button" class="gsu__btn" lang="en" data-inn-gt-lang="en" aria-pressed="false" aria-label="EN – English">EN</button>
+</div>
+<a href="/sommer/" class="season-switch">
+<span class="active">Winter</span>
+<span class="switch"></span>
+<span>Sommer</span>
+</a>
+<div class="small content-hyperlink">
+<a href="https://bookingengine.casablanca.at/de/a_6100_gschw/homepage" target="_blank" rel="noreferrer noopener">Appartement buchen</a>            </div>
+<!-- indexer::stop -->
+<button class="burger" aria-haspopup="menu" aria-expanded="false" aria-label="Mobile Navigation öffnen">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<!-- indexer::continue -->
+</div>
+</header>
+<div class="container">
+<main id="inhalt" tabindex="-1">
+<section class="aufmacher">
+<div class="content">
+<p class="eyebrow">Pistenspaß</p>
+<h1>Lifte & Pisten am Gschwandtkopf</h1>
+<p class="subline">Aktueller Betrieb & Tarife</p>
+</div>
+<div class="image" aria-hidden="true">
+<picture>
+<source srcset="/assets/images/f/gschwandtkopf-lifte-lifte-winter-hero-fws97y7v9v4zazw.webp 600w, /assets/images/j/gschwandtkopf-lifte-lifte-winter-hero-t48vw8ahxsn3akc.webp 1200w" sizes="100vw" media="(max-width: 1299px)" type="image/webp" width="600" height="288">
+<source srcset="/assets/images/d/gschwandtkopf-lifte-lifte-winter-hero-5bhxzcezf5ge33j.jpg 600w, /assets/images/5/gschwandtkopf-lifte-lifte-winter-hero-6jffp5rj875c2d6.jpg 1200w" sizes="100vw" media="(max-width: 1299px)" width="600" height="288">
+<source srcset="/assets/images/a/gschwandtkopf-lifte-lifte-winter-hero-6n7ya64092wsme7.webp 1600w" sizes="100vw" media="(min-width: 1300px)" type="image/webp" width="1600" height="338">
+<source srcset="/assets/images/v/gschwandtkopf-lifte-lifte-winter-hero-sfr51fhn2bpsm9t.jpg 1600w" sizes="100vw" media="(min-width: 1300px)" width="1600" height="338">
+<source srcset="/assets/images/r/gschwandtkopf-lifte-lifte-winter-hero-308yzep0ffmkyzd.webp 1600w" sizes="100vw" type="image/webp" width="1600" height="590">
+<img src="/assets/images/9/gschwandtkopf-lifte-lifte-winter-hero-7htj5xr8jvj8570.jpg" srcset="/assets/images/9/gschwandtkopf-lifte-lifte-winter-hero-7htj5xr8jvj8570.jpg 1600w" sizes="100vw" width="1600" height="590" alt="Sessellift über frisch präparierter Skipiste bei Sonnenschein">
+</picture>
+</div>
+</section>
+<div class="inpage-season-switch">
+<span class="winter active button">Winter</span>
+<a href="/gschwandtkopf-lifte" class="sommer season-switch button">Sommer</a>
+</div>
+<section class="text-mit-features">
+<div class="content">
+<h2 class="h4">Die Lifte</h2>
+<p>Der Gschwandtkopf ist das Familien- und Einsteigerskigebiet in Seefeld in Tirol: Neun Liftanlagen – vom Vierersessellift auf den 1.495 Meter hohen Gipfel bis zum Zauberteppich am Übungshang – erschließen täglich frisch präparierte Abfahrten mitten in der Olympiaregion Seefeld.</p>
+<p>Hier finden Sie alle Liftanlagen, Öffnungszeiten und Skipass-Preise für den Winter 2026/27 im Überblick.</p>			</div>
+<div class="greenbox"><h3 class="h4">Öffnungszeiten</h3>
+<table role="presentation">
+<tbody>
+<tr>
+<td>
+<p><strong>Wintersaison</strong></p>
+<p>11. Dezember 2026–21. März 2027</p>
+</td>
+<td>
+<p><strong>Betriebszeiten</strong></p>
+<p>Täglich von 09:00–16:00 Uhr</p>
+<p>Letzte Talfahrt um 16:00 Uhr</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<div class="content-text">
+<h2>Skigebiet Gschwandtkopf</h2>
+<p class="subline">Alle Pisten &amp; Lifte im Überblick</p>
+</div>
+<section class="text-mit-features">
+<div class="content">
+<ul class="features">
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="16.147" height="18.299" viewBox="0 0 16.147 18.299">
+<g transform="translate(-30.115 0)">
+<g transform="translate(30.115 0)">
+<path d="M44.538.281A2.983,2.983,0,0,0,40.3,2.743a1.776,1.776,0,0,0-.98.069,46.24,46.24,0,0,0-3.792,2.924l-1.722-.8.252-.541a.6.6,0,1,0-1.082-.5l-.252.541-.541-.252a.6.6,0,1,0-.5,1.082l.541.252-.252.541a.6.6,0,1,0,1.082.5l.252-.541,1.178.549a1.776,1.776,0,0,0-.128,2.36l2.629,3.32-.792,1.7-5.227-2.438a.6.6,0,0,0-.5,1.082c9.607,4.48,6.911,3.211,11.791,5.541l0,0a1.792,1.792,0,0,0,2.379-.866.6.6,0,0,0-1.082-.5.6.6,0,0,1-.791.29l-3.329-1.589,1.261-2.7,0,0a1.774,1.774,0,0,0-.219-1.863L39.056,9.1l.318-.254L42.5,10.3a1.79,1.79,0,1,0,1.513-3.245l-1.485-.692-.2-.553A2.984,2.984,0,0,0,44.538.281Zm-5,11.352a.587.587,0,0,1,.073.617l-1.261,2.7-1.082-.5.948-2.033a.6.6,0,0,0-.073-.622L35.286,8.178a.588.588,0,0,1,.107-.829c.027-.021.132-.1.291-.224l2.483,1.158-.32.256a.6.6,0,0,0-.095.837Zm3.964-3.493a.6.6,0,0,1,.289.793h0A.6.6,0,0,1,43,9.22L40.84,8.212a.626.626,0,0,1-.316-.343l-.13-.356a.6.6,0,0,0-.932-.263l-.255.2L36.74,6.3c.916-.732,2.688-2.163,3.025-2.377a.607.607,0,0,1,.737.371l.987,2.712a.6.6,0,0,0,.309.337Zm1.392-4.4h0a1.79,1.79,0,1,1-.866-2.379A1.789,1.789,0,0,1,44.9,3.741Z" transform="translate(-30.115 0)"/>
+</g>
+</g>
+</svg>
+<span>5 Pistenkilometer</span>					</li>
+<li>
+<svg width="100%" height="100%" viewBox="0 0 69 54" version="1.1" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.072,9.87l-0.782,-0l-0,2.93l0.534,-0c2.344,-0 4.272,1.928 4.272,4.272l-0,2.135c0,1.168 -0.96,2.131 -2.128,2.134l-6.932,-0c-3.804,0.004 -6.932,3.132 -6.936,6.936l0,13.336c0.008,5.263 4.337,9.592 9.6,9.6l8,-0c0.878,-0 1.6,-0.722 1.6,-1.6l-0,-0.532l-8.539,-0c-4.681,-0.005 -8.532,-3.856 -8.537,-8.537l-0,-13.871c-0,-0.584 0.481,-1.065 1.065,-1.065c2.926,0.003 5.333,2.41 5.335,5.336l0,9.068c-0.024,2.47 0.312,2.67 2.668,2.67l6.4,-0c2.048,0.003 3.732,1.687 3.735,3.735l0,3.2c-0.003,2.048 -1.687,3.732 -3.735,3.735l-8,-0c-6.436,-0.007 -11.73,-5.301 -11.738,-11.737l-0,-13.335c0.005,-3.983 2.63,-7.52 6.441,-8.678c-0.025,-0.129 -0.038,-0.26 -0.039,-0.392l-0,-2.133c0.002,-2.341 1.927,-4.267 4.268,-4.269l0.532,-0l0,-2.935l-0.78,-0c-0.381,0.001 -0.735,-0.203 -0.925,-0.533l-1.059,-1.833l-29.095,4.224c-0.051,0.008 -0.102,0.012 -0.154,0.012c-0.034,0.003 -0.068,0.005 -0.102,0.005c-0.585,-0 -1.067,-0.482 -1.067,-1.067c0,-0.567 0.452,-1.04 1.018,-1.066l28.481,-4.137c0.014,-0.144 0.057,-0.284 0.127,-0.411l1.851,-3.201c0.19,-0.33 0.544,-0.533 0.925,-0.532l3.694,-0c0.381,-0.001 0.735,0.202 0.925,0.532l1.343,2.327l28.811,-4.181c0.051,-0.007 0.102,-0.011 0.153,-0.011c0.585,-0 1.067,0.482 1.067,1.067c0,0.528 -0.392,0.98 -0.914,1.056l-28.7,4.166l-1.755,3.047c-0.191,0.331 -0.546,0.535 -0.928,0.533Zm-0.636,37.402l7.189,-0.001l0.782,0.001l0,-1.383c0,-0.863 -0.71,-1.574 -1.574,-1.575l-6.634,-0c-1.101,-0.03 -2.194,-0.196 -3.254,-0.495c-0.695,-0.328 -1.179,-0.987 -1.284,-1.749l0,-11.414c0,-1.959 -1.221,-3.546 -2.721,-3.546l-0,14.048l-0.001,0.529c0.011,0.712 0.189,1.411 0.52,2.041c0.522,1.159 1.407,2.118 2.521,2.73c1.4,0.621 2.927,0.901 4.456,0.814Zm-0.975,-1.983l0.057,-0.017l0.003,0.022l-0.06,-0.005Zm-1.469,-37.553l2.463,0l1.229,-2.136l-1.227,-2.133l-2.465,0l-1.231,2.133l1.231,2.136Zm2.707,6.977l-2.967,-0c-1.137,-0 -2.072,0.936 -2.072,2.072l-0,2.734l7.112,0l0,-2.733c0,-1.137 -0.936,-2.073 -2.073,-2.073Z"/>
+</svg>
+<span>9 Lifte</span>					</li>
+<li>
+<svg xmlns="http://www.w3.org/2000/svg" width="21.588" height="12.318" viewBox="0 0 21.588 12.318">
+<path d="M21.456,63.988l-8.249-11a.659.659,0,0,0-1.055,0l-3.42,4.56L7.374,55.738a.659.659,0,0,0-1.055,0L.132,63.988A.659.659,0,0,0,.66,65.042H20.929a.659.659,0,0,0,.527-1.055ZM1.978,63.724l4.868-6.491L8.2,59.043a.659.659,0,0,0,1.055,0l3.42-4.56,6.931,9.241Z" transform="translate(0 -52.725)"/>
+</svg>
+<span>Auf ca. 1.500 Metern</span>					</li>
+</ul>
+<p>Die Abfahrten am Gschwandtkopf sind überwiegend blau und rot markiert – breite, übersichtliche Hänge, ideal zum Skifahren mit Kindern, für Einsteiger und Genussfahrer.</p>
+<p>Wer die ersten Schwünge wagt, findet am Zauberteppich Pfarrhügel und den Übungsliften das perfekte Gelände.</p>			</div>
+</section>
+<figure class="lifte-winter">
+<video autoplay muted loop playsinline aria-label="Animierter Pistenplan Winter: Lifte und Abfahrten am Gschwandtkopf und in Seefeld, Nummern wie in der Legende">
+<source src="/files/inhalte/pisten/gschwandtkopf-piste-winter.mp4" type="video/mp4">
+</video>
+</figure>
+<figcaption>
+<img class="desktop" src="/files/inhalte/pisten/lifte-legende-desktop.jpg" alt="Legende: 1 Vierersessellift Gschwandtkopf (4 Punkte), 2 Tellerlift Happy Schleppi (1), 3 Schlepplift Brunnental (2), 4 Schlepplift Olympia (2), 5 Zauberteppich Pfarrhügel (1), 6 Übungslift Sportalm (1), 7 Schlepplift Brennerköpfl (1), 8 Schlepplift Seewald I (2), 9 Schlepplift Seewald II (2); Hütten: Sonnenalm, Sportalm, Seewaldalm. Die Punkte gelten für die Happy Ski Card Punktekarte.">
+<img class="mobil" src="/files/inhalte/pisten/lifte-legende-mobil.jpg" alt="Legende: 1 Vierersessellift Gschwandtkopf (4 Punkte), 2 Tellerlift Happy Schleppi (1), 3 Schlepplift Brunnental (2), 4 Schlepplift Olympia (2), 5 Zauberteppich Pfarrhügel (1), 6 Übungslift Sportalm (1), 7 Schlepplift Brennerköpfl (1), 8 Schlepplift Seewald I (2), 9 Schlepplift Seewald II (2); Hütten: Sonnenalm, Sportalm, Seewaldalm. Die Punkte gelten für die Happy Ski Card Punktekarte.">
+</figcaption>
+<div id="tarife" class="fond content-element-group">
+<div class="content-text">
+<h2>Preislisten für die Wintersaison</h2>
+<p class="subline">Alle Tarife für den Winter</p>
+<p>Alle Skikarten sowie die Tirol Snow Card und die Tirol Regio Card erhalten Sie an der Kasse des Happy Gschwandtkopf Lifts. Kinder unter 6 Jahren fahren in Begleitung der Eltern gratis.</p>
+<p class="info">Auf jede Skikarte werden <strong>€ 4,– Pfand</strong> verrechnet. Diese erhalten Sie nach Rückgabe der unbeschädigten Karte an der Liftkasse oder an den Automaten zurück.</p>
+<p>&nbsp;</p>
+<h3>Wintertarife 2026/2027</h3>
+<p>Alle Preise vorbehaltlich Änderungen, Irrtümer und Druckfehler.</p>
+<p>&nbsp;</p>
+</div>
+<section class="preisliste lang">
+<details>
+<summary><h3>Skipass für den Gschwandtkopf</h3>
+<p>Gültig auf allen Anlagen der Gschwandtkopflifte in Seefeld und Mösern — von der Tageskarte bis zur Nachmittagskarte ab 15 Uhr. Inklusive <strong>ca. 15 % Ermäßigung</strong> im Olympiabad in Seefeld.</p></summary>
+<h3>Preise in der Wintersaison</h3>
+<table>
+<tbody>
+<tr>
+<th scope="col"><p><strong>Wintertarife</strong></p></th>
+<th scope="col"><p><strong>Erwachsene<br></strong>Ab 19 Jahren</p></th>
+<th scope="col"><p><strong>Jugendliche</strong><br>16–18 Jahre</p></th>
+<th scope="col"><p><strong>Kinder</strong><br>6–15 Jahre</p></th>
+<th scope="col"><p><strong>Senioren</strong><br>ab 70 Jahre</p></th>
+</tr>
+<tr>
+<th scope="row"><p><strong>1 Tag</strong></p></th>
+<td><p>58,50 €</p></td>
+<td><p>55,00 €</p></td>
+<td><p>39,00 €</p></td>
+<td><p>55,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>ab 11:00 Uhr</strong></p></th>
+<td><p>55,00 €</p></td>
+<td><p>51,50 €</p></td>
+<td><p>36,50 €</p></td>
+<td><p>51,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>ab/bis 13.00 Uhr</strong></p></th>
+<td><p>45,50 €</p></td>
+<td><p>43,00 €</p></td>
+<td><p>30,50 €</p></td>
+<td><p>43,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>ab 15.00 Uhr</strong></p></th>
+<td><p>31,00 €</p></td>
+<td><p>29,00 €</p></td>
+<td><p>20,50 €</p></td>
+<td><p>29,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>Bergfahrt</strong></p></th>
+<td><p>23,50 €</p></td>
+<td><p>23,50 €</p></td>
+<td><p>16,00 €</p></td>
+<td><p>23,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>Berg- &amp; Talfahrt</strong></p></th>
+<td><p>25,50 €</p></td>
+<td><p>25,50 €</p></td>
+<td><p>18,50 €</p></td>
+<td><p>25,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>Sonnenpaket</strong></p></th>
+<td><p>29,50 €</p></td>
+<td><p>29,50 €</p></td>
+<td><p>22,50 €</p></td>
+<td><p>29,50 €</p></td>
+</tr>
+<tr>
+<td colspan="5" class="noBorder">
+<p>Berg- &amp; Talfahrt sowie eine Tasse Kaffee und ein Stück Kuchen in der Sonnenalm</p>							</td>
+</tr>
+<tr>
+<td colspan="5">
+<div class="info">
+<svg width="100%" height="100%" viewbox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M50,0c27.596,0 50,22.404 50,50c0,27.596 -22.404,50 -50,50c-27.596,0 -50,-22.404 -50,-50c0,-27.596 22.404,-50 50,-50Zm-5.955,82.167l11.923,-0l-0,-47.289l-11.923,0l-0,47.289Zm-0,-53.846l11.923,-0l-0,-10.507l-11.923,0l-0,10.507Z"></path>
+</svg>
+<p>Kinder unter 6 Jahren fahren in Begleitung der Eltern kostenlos.</p>								</div>
+</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="preisliste lang">
+<details>
+<summary><h3>Happy Ski Card</h3>
+<p>Ein Pass für vier Skigebiete: Gschwandtkopf, Rosshütte, Birkenlift und Geigenbühel. Erhältlich von der Tages- bis zur 14-Tages-Karte — je länger die Laufzeit, desto günstiger der Skitag.</p></summary>
+<h3>Preise in der Wintersaison</h3>
+<table>
+<tbody>
+<tr>
+<th scope="col"><p><strong>Wintertarife</strong></p></th>
+<th scope="col"><p><strong>Erwachsene<br></strong>Ab 19 Jahren</p></th>
+<th scope="col"><p><strong>Jugendliche</strong><br>16–18 Jahre</p></th>
+<th scope="col"><p><strong>Kinder</strong><br>6–15 Jahre</p></th>
+</tr>
+<tr>
+<th scope="row"><p><strong>1 Tag</strong></p></th>
+<td><p>64,50 €</p></td>
+<td><p>61,50 €</p></td>
+<td><p>45,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>1,5 Tage</strong></p></th>
+<td><p>103,50 €</p></td>
+<td><p>97,00 €</p></td>
+<td><p>64,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>2 Tage</strong></p></th>
+<td><p>125,00 €</p></td>
+<td><p>115,00 €</p></td>
+<td><p>75,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>3 Tage</strong></p></th>
+<td><p>179,50 €</p></td>
+<td><p>165,50 €</p></td>
+<td><p>107,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>4 Tage</strong></p></th>
+<td><p>238,00 €</p></td>
+<td><p>218,50 €</p></td>
+<td><p>143,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>5 Tage</strong></p></th>
+<td><p>294,50 €</p></td>
+<td><p>271,00 €</p></td>
+<td><p>177,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>6 Tage</strong></p></th>
+<td><p>335,50 €</p></td>
+<td><p>308,50 €</p></td>
+<td><p>201,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>7 Tage</strong></p></th>
+<td><p>375,00 €</p></td>
+<td><p>345,00 €</p></td>
+<td><p>224,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>8 Tage</strong></p></th>
+<td><p>411,00 €</p></td>
+<td><p>378,50 €</p></td>
+<td><p>246,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>9 Tage</strong></p></th>
+<td><p>445,50 €</p></td>
+<td><p>410,00 €</p></td>
+<td><p>267,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>10 Tage</strong></p></th>
+<td><p>477,50 €</p></td>
+<td><p>439,50 €</p></td>
+<td><p>286,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>11 Tage</strong></p></th>
+<td><p>508,00 €</p></td>
+<td><p>468,00 €</p></td>
+<td><p>305,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>12 Tage</strong></p></th>
+<td><p>537,00 €</p></td>
+<td><p>494,00 €</p></td>
+<td><p>322,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>13 Tage</strong></p></th>
+<td><p>564,50 €</p></td>
+<td><p>519,50 €</p></td>
+<td><p>338,50 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>14 Tage</strong></p></th>
+<td><p>590,50 €</p></td>
+<td><p>543,50 €</p></td>
+<td><p>354,50 €</p></td>
+</tr>
+<tr>
+<td colspan="4">
+<div class="info">
+<svg width="100%" height="100%" viewbox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M50,0c27.596,0 50,22.404 50,50c0,27.596 -22.404,50 -50,50c-27.596,0 -50,-22.404 -50,-50c0,-27.596 22.404,-50 50,-50Zm-5.955,82.167l11.923,-0l-0,-47.289l-11.923,0l-0,47.289Zm-0,-53.846l11.923,-0l-0,-10.507l-11.923,0l-0,10.507Z"></path>
+</svg>
+<p>Kinder unter 6 Jahre fahren in Begleitung der Eltern kostenfrei</p>								</div>
+</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="preisliste lang">
+<details>
+<summary><h3>Happy Ski Card - Punktekarte</h3>
+<p>Nur zahlen, was du fährst — jede Anlage kostet 1 bis 4 Punkte pro Fahrt. Gilt für die Skigebiete Gschwandtkopf, Rosshütte, Birkenlift und Geigenbühel und ist innerhalb der Familie übertragbar.</p></summary>
+<h3>Preise in der Wintersaison</h3>
+<table>
+<tbody>
+<tr>
+<th scope="col"><p><strong>Wintertarife</strong></p></th>
+<th scope="col"><p><strong>Erwachsene<br></strong>Ab 19 Jahren</p></th>
+<th scope="col"><p><strong>Jugendliche</strong><br>16–18 Jahre</p></th>
+<th scope="col"><p><strong>Kinder</strong><br>6–15 Jahre</p></th>
+</tr>
+<tr>
+<th scope="row"><p><strong>20 Punkte</strong></p></th>
+<td><p>46,00 €</p></td>
+<td><p>41,50 €</p></td>
+<td><p>29,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>40 Punkte</strong></p></th>
+<td><p>77,50 €</p></td>
+<td><p>71,00 €</p></td>
+<td><p>50,50 €</p></td>
+</tr>
+<tr>
+<td colspan="4">
+<div class="info">
+<svg width="100%" height="100%" viewbox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M50,0c27.596,0 50,22.404 50,50c0,27.596 -22.404,50 -50,50c-27.596,0 -50,-22.404 -50,-50c0,-27.596 22.404,-50 50,-50Zm-5.955,82.167l11.923,-0l-0,-47.289l-11.923,0l-0,47.289Zm-0,-53.846l11.923,-0l-0,-10.507l-11.923,0l-0,10.507Z"></path>
+</svg>
+<p>Kinder unter 6 Jahre fahren in Begleitung der Eltern kostenfrei</p>								</div>
+</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="preisliste lang">
+<details>
+<summary><h3>Happy Ski Card - Wahlabo</h3>
+<p><strong>4 von 6 oder 5 von 10 Tagen</strong> fahren — welche, entscheidest du spontan. Kein Skizwang, keine verfallenden Tage. Es bleibt Zeit für Loipe, Rodel und Liegestuhl.</p></summary>
+<h3>Preise in der Wintersaison</h3>
+<table>
+<tbody>
+<tr>
+<th scope="col"><p><strong>WIntertarife</strong></p></th>
+<th scope="col"><p><strong>Erwachsene<br></strong>Ab 19 Jahren</p></th>
+<th scope="col"><p><strong>Jugendliche</strong><br>16–18 Jahre</p></th>
+<th scope="col"><p><strong>Kinder</strong><br>6–15 Jahre</p></th>
+</tr>
+<tr>
+<th scope="row"><p><strong>4 aus 6 Tagen</strong></p></th>
+<td><p>230,00 €</p></td>
+<td><p>211,50 €</p></td>
+<td><p>138,00 €</p></td>
+</tr>
+<tr>
+<th scope="row"><p><strong>5 aus 10 Tagen</strong></p></th>
+<td><p>290,00 €</p></td>
+<td><p>267,00 €</p></td>
+<td><p>174,00 €</p></td>
+</tr>
+<tr>
+<td colspan="4">
+<div class="info">
+<svg width="100%" height="100%" viewbox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M50,0c27.596,0 50,22.404 50,50c0,27.596 -22.404,50 -50,50c-27.596,0 -50,-22.404 -50,-50c0,-27.596 22.404,-50 50,-50Zm-5.955,82.167l11.923,-0l-0,-47.289l-11.923,0l-0,47.289Zm-0,-53.846l11.923,-0l-0,-10.507l-11.923,0l-0,10.507Z"></path>
+</svg>
+<p>Kinder unter 6 Jahre fahren in Begleitung der Eltern kostenfrei</p>								</div>
+</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<div class="cols-2 content-element-group">
+<h3>Offizielle Verkaufsstelle</h3>
+<div class="content-text media media--left">
+<figure>
+<img src="/assets/images/z/tirol-regiocard-yykkgydjmn5xwge.svg" alt="Logo Tirol Regio Card" width="129" height="91" loading="lazy">
+</figure>
+<div>
+<p><strong>Die Tirol Regio Card: </strong></p>
+<p>Mit der Tiroler Regio Card genießen Sie Zugang zu über 30 Top-Skigebieten, Sommerbergbahnen und Badeseen im Tiroler Oberland, im Außerfern und in angrenzenden Regionen. Im Winter fahren Sie damit regelmäßig und flexibel in den Skigebieten rund um Seefeld und der weiteren Umgebung – ideal für alle, die die Region aktiv erleben möchten.</p>
+</div>
+</div>
+<div class="content-text media media--left">
+<figure>
+<img src="/assets/images/t/snow-card-tirol-ppz3379ypza3nc5.svg" alt="Logo Snow Card Tirol" width="129" height="92" loading="lazy">
+</figure>
+<div>
+<p><strong>Die Tirol Snow Card:</strong></p>
+<p>Ein Winter in ganz Tirol: Die Snow Card Tirol bietet Ihnen eine ganze Saison lang Zugang zu mehr als 90 Skigebieten mit über 1.100 Liftanlagen im gesamten Land.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="content-text">
+<h2>Wissenswertes zu den Liften</h2>
+<p class="subline">Alles Wichtige vor Ihrer Fahrt</p>
+</div>
+<div class="faq-accordion accordion accordion9460">
+<input
+type="radio"
+name="accordion-9460"
+id="reset-9460"
+tabindex="-1"
+aria-hidden="true"
+>
+<div class="left">
+<div>
+<div class="target" id="scrolltoaccitem9460-1" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-1"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-1"
+data-for="accitem9460-1"
+data-panel="accpanel9460-1"
+>
+<span>Welche Skipässe sind am Gschwandtkopf gültig?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-1"
+role="region"
+aria-labelledby="trigger9460-1"
+>
+<div class="content">
+Die Gschwandtkopf-Tageskarte gilt für alle Liftanlagen am Gschwandtkopf in Seefeld und Mösern.
+Darüber hinaus bieten wir verschiedene weitere Skikarten an:
+- Happy Ski Card:Gültig am Gschwandtkopf, auf der Rosshütte sowie beim Birkenlift und Geigenbühel.
+- Punktekarte: Flexible Nutzung über mehrer Tage der Liftanlagen nach Punkten.
+- Wahlabos: Zum Beispiel 4 Skitage innerhalb von 6 Tagen.
+- Einzelfahrten: Bergfahrt, Berg- und Talfahrt sowie Sonnenpaket.
+Zusätzlich sind am Gschwandtkopf auch die PlateauCard, Tirol Snow Card und Tirol Regio Card gültig.								</div>
+</div>
+</div>
+<div>
+<div class="target" id="scrolltoaccitem9460-2" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-2"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-2"
+data-for="accitem9460-2"
+data-panel="accpanel9460-2"
+>
+<span>Wo kann ich meine Skiausrüstung ausleihen?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-2"
+role="region"
+aria-labelledby="trigger9460-2"
+>
+<div class="content">
+Direkt bei uns im Haus finden Sie Schimeier – alles, was Sie für einen perfekten Skitag brauchen! Vom Ski- und Snowboardverleih über den professionellen Service bis hin zur persönlichen und kompetenten Beratung sind Sie hier bestens aufgehoben.								</div>
+</div>
+</div>
+<div>
+<div class="target" id="scrolltoaccitem9460-3" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-3"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-3"
+data-for="accitem9460-3"
+data-panel="accpanel9460-3"
+>
+<span>Gibt es eine Skischule direkt am Gschwandtkopf?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-3"
+role="region"
+aria-labelledby="trigger9460-3"
+>
+<div class="content">
+Ja, direkt bei uns im Haus befindet sich die Skischule Sport Aktiv, die Skiunterricht für Anfänger und Fortgeschrittene anbietet.
+Alternativ steht Ihnen auch die Skischule Mösern zur Verfügung. Diese hat ihren Standort in Mösern, bietet jedoch ebenfalls einen Treffpunkt direkt bei uns am Gschwandtkopf an.								</div>
+</div>
+</div>
+<div>
+<div class="target" id="scrolltoaccitem9460-4" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-4"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-4"
+data-for="accitem9460-4"
+data-panel="accpanel9460-4"
+>
+<span>Wo kann ich parken und ist das Parken kostenlos?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-4"
+role="region"
+aria-labelledby="trigger9460-4"
+>
+<div class="content">
+Für unsere Gäste stehen sowohl in Seefeld als auch in Mösern Parkplätze direkt bei den Liftanlagen zur Verfügung. Die Nutzung der Parkplätze ist für unsere Liftgäste kostenlos.								</div>
+</div>
+</div>
+</div>
+<div class="right">
+<div>
+<div class="target" id="scrolltoaccitem9460-5" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-5"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-5"
+data-for="accitem9460-5"
+data-panel="accpanel9460-5"
+>
+<span>Ist der Gschwandtkopf für Anfänger geeignet?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-5"
+role="region"
+aria-labelledby="trigger9460-5"
+>
+<div class="content">
+Ja, der Gschwandtkopf bietet für jedes Können die passende Abfahrt – vom Anfänger bis zum Profi. Breite, übersichtliche Pisten und Übungsgelände sind ideal für die ersten Schwünge, während abwechslungsreiche Abfahrten auch fortgeschrittene Skifahrer und Könner begeistern.								</div>
+</div>
+</div>
+<div>
+<div class="target" id="scrolltoaccitem9460-6" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-6"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-6"
+data-for="accitem9460-6"
+data-panel="accpanel9460-6"
+>
+<span>Ist der Gschwandtkopf für Familien mit Kindern geeignet?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-6"
+role="region"
+aria-labelledby="trigger9460-6"
+>
+<div class="content">
+Ja, absolut! Der Gschwandtkopf ist mit seinem überschaubaren, familiären Skigebiet ideal für Familien mit Kindern. Breite Pisten, anfängerfreundliche Übungsgelände und abwechslungsreiche Abfahrten bieten beste Voraussetzungen für einen entspannten Skitag mit der ganzen Familie.								</div>
+</div>
+</div>
+<div>
+<div class="target" id="scrolltoaccitem9460-7" aria-hidden="true"></div>
+<input
+type="radio"
+name="accordion-9460"
+id="accitem9460-7"
+tabindex="-1"
+aria-hidden="true"
+>
+<h3 class="accHeader">
+<span
+class="accTrigger"
+id="trigger9460-7"
+data-for="accitem9460-7"
+data-panel="accpanel9460-7"
+>
+<span>Wo kann ich während meines Skitages einkehren?</span>
+<svg class="icon" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<path d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Zm41.365,-15.373l15.373,15.374l-15.373,15.372l5.893,5.893l21.265,-21.265l-21.265,-21.266l-5.893,5.892Z"/>
+</svg>
+</span>
+</h3>
+<div
+class="accContent"
+id="accpanel9460-7"
+role="region"
+aria-labelledby="trigger9460-7"
+>
+<div class="content">
+Für eine gemütliche Einkehr während Ihres Skitages lädt unsere Sonnenalm direkt am Gipfel des Gschwandtkopfs ein. Genießen Sie Tiroler Schmankerl, erfrischende Getränke und eine traumhafte Aussicht auf die umliegende Bergwelt.
+Alternativ bieten auch die Sportalm in Seefeld und die Seewaldalm in Mösern die Möglichkeit, sich bei einer gemütlichen Pause zu stärken.
+Ob zum Mittagessen, für eine kleine Stärkung zwischendurch oder einen gemütlichen Einkehrschwung – am Gschwandtkopf ist für das leibliche Wohl bestens gesorgt.								</div>
+</div>
+</div>
+</div>
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){(function(){const accordion=document.querySelector('.accordion9460');if(!accordion){return}
+const reset=document.getElementById('reset-9460');const animDuration=500;const buttons=[];accordion.querySelectorAll('.accHeader .accTrigger').forEach(function(span){const button=document.createElement('button');button.type='button';button.className='accTrigger';button.id=span.id;button.dataset.for=span.dataset.for;button.setAttribute('aria-expanded','false');const panel=document.getElementById(span.dataset.panel);if(panel){button.setAttribute('aria-controls',panel.id);panel.inert=!0}
+while(span.firstChild){button.appendChild(span.firstChild)}
+span.replaceWith(button);buttons.push(button)});function setze(aktiv){buttons.forEach(function(button){const offen=button===aktiv;const panel=document.getElementById(button.getAttribute('aria-controls'));button.setAttribute('aria-expanded',offen?'true':'false');if(panel){panel.inert=!offen}})}
+buttons.forEach(function(button){button.addEventListener('click',function(){const input=document.getElementById(button.dataset.for);if(!input){return}
+if(input.checked){if(reset){reset.checked=!0}
+setze(null);return}
+input.checked=!0;setze(button);window.setTimeout(function(){const pos=button.getBoundingClientRect().top;const threshold=(window.innerHeight/3)*2;if(pos<100||pos>threshold){const hash='scrollto'+button.dataset.for;window.location.hash=hash;history.replaceState(null,null,'#'+hash);button.focus({preventScroll:!0})}},animDuration)})})}())}</script>
+</div>
+<section class="text-bild-teaserblock">
+<h2>Mehr entdecken</h2>
+<p class="subline">Der Gschwandtkopf auf einen Blick</p>
+<div class="content">
+<div class="teasers">
+<a class="teaser" href="/sonnenalm-2">
+<span>Die Sonnenalm</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="/appartements-2">
+<span>Appartements</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="/webcam-2">
+<span>Webcam</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+<a class="teaser" href="/kontakt-2#anfahrt">
+<span>Anfahrt</span>
+<svg width="100%" height="100%" viewBox="0 0 100 100">
+<path class="circle" d="M0,50c0,-3.283 0.32,-6.535 0.961,-9.755c0.64,-3.219 1.589,-6.346 2.845,-9.379c1.256,-3.033 2.797,-5.915 4.621,-8.645c1.823,-2.729 3.896,-5.255 6.218,-7.576c2.321,-2.322 4.847,-4.395 7.576,-6.218c2.73,-1.824 5.612,-3.365 8.645,-4.621c3.033,-1.256 6.16,-2.205 9.379,-2.845c3.22,-0.641 6.472,-0.961 9.755,-0.961c3.283,0 6.535,0.32 9.755,0.961c3.219,0.64 6.346,1.589 9.379,2.845c3.033,1.256 5.915,2.797 8.645,4.621c2.729,1.823 5.255,3.896 7.576,6.218c2.322,2.321 4.395,4.847 6.218,7.576c1.824,2.73 3.365,5.612 4.621,8.645c1.256,3.033 2.205,6.16 2.845,9.379c0.641,3.22 0.961,6.472 0.961,9.755c0,3.283 -0.32,6.535 -0.961,9.755c-0.64,3.219 -1.589,6.346 -2.845,9.379c-1.256,3.033 -2.797,5.915 -4.621,8.645c-1.823,2.729 -3.896,5.255 -6.218,7.576c-2.321,2.322 -4.847,4.395 -7.576,6.218c-2.73,1.824 -5.612,3.365 -8.645,4.621c-3.033,1.256 -6.16,2.205 -9.379,2.845c-3.22,0.641 -6.472,0.961 -9.755,0.961c-3.283,0 -6.535,-0.32 -9.755,-0.961c-3.219,-0.64 -6.346,-1.589 -9.379,-2.845c-3.033,-1.256 -5.915,-2.797 -8.645,-4.621c-2.729,-1.823 -5.255,-3.896 -7.576,-6.218c-2.322,-2.321 -4.395,-4.847 -6.218,-7.576c-1.824,-2.73 -3.365,-5.612 -4.621,-8.645c-1.256,-3.033 -2.205,-6.16 -2.845,-9.379c-0.641,-3.22 -0.961,-6.472 -0.961,-9.755Z"/>
+<path class="arrow" d="M41.365,34.627l5.893,-5.892l21.265,21.266l-21.265,21.265l-5.893,-5.893l15.373,-15.372l-15.373,-15.374Z"/>
+</svg>
+</a>
+</div>
+</div>
+<figure>
+<picture>
+<source srcset="/assets/images/j/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-gc53szsgg33h8sf.webp 1190w, /assets/images/y/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-vyc5a84tzzzrvhc.webp 2380w" sizes="50vw" media="(min-width: 1000px)" type="image/webp" width="1190" height="670">
+<source srcset="/assets/images/b/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-w0evcr18wdfw8yf.jpeg 1190w, /assets/images/r/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-y6caw5v20gease0.jpeg 2380w" sizes="50vw" media="(min-width: 1000px)" width="1190" height="670">
+<source srcset="/assets/images/m/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-hayv74cmmxtm0kv.webp 550w, /assets/images/w/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-dns90bwfcyaba8v.webp 1100w" sizes="88vw" type="image/webp" width="550" height="745">
+<source srcset="/assets/images/n/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-mtkks2ncjz1e3t0.jpeg 550w, /assets/images/m/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-nfh5882qgkc15bw.jpeg 1100w" sizes="88vw" width="550" height="745">
+<source srcset="/assets/images/t/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-52r2xjs3p1329a3.webp" type="image/webp" width="2882" height="2306">
+<img src="/assets/images/5/gschwandtkopf-lifte-lifte-winter-mehr-entdecken-ga3a8b9jjsxq02n.jpeg" width="2882" height="2306" alt="Zwei Gäste in Winterkleidung essen auf der sonnigen Holzterrasse einer Hütte" loading="lazy">
+</picture>
+</figure>
+</section>
+</main>
+</div>
+<footer>
+<section class="footer-image">
+<picture>
+<source srcset="/assets/images/g/gschwandtkopf-lifte-winter-footer-508655nbwt79k8f.webp 540w, /assets/images/7/gschwandtkopf-lifte-winter-footer-rej3eexe33ve0g4.webp 1080w" sizes="100vw" media="(max-width: 599px)" type="image/webp" width="540" height="840">
+<source srcset="/assets/images/r/gschwandtkopf-lifte-winter-footer-v8dqkeg9s285ack.png 540w, /assets/images/h/gschwandtkopf-lifte-winter-footer-edt1ts47r5j8wyh.png 1080w" sizes="100vw" media="(max-width: 599px)" width="540" height="840">
+<source srcset="/assets/images/6/gschwandtkopf-lifte-winter-footer-argw2049ds4typ2.webp 1400w, /assets/images/v/gschwandtkopf-lifte-winter-footer-7srqh6envvz8ddh.webp 2800w" sizes="100vw" media="(min-width: 600px)" type="image/webp" width="1400" height="397">
+<source srcset="/assets/images/p/gschwandtkopf-lifte-winter-footer-8kygm4wp1h48mjq.png 1400w, /assets/images/b/gschwandtkopf-lifte-winter-footer-e1r65jzgvee77jf.png 2800w" sizes="100vw" media="(min-width: 600px)" width="1400" height="397">
+<source srcset="/assets/images/5/gschwandtkopf-lifte-winter-footer-y1191bvmjwedjnt.webp" type="image/webp" width="5272" height="2962">
+<img src="/assets/images/9/gschwandtkopf-lifte-winter-footer-mqeyex7gfe4pztw.png" width="5272" height="2962" alt="Verschneites Seefeld mit Skipiste am Gschwandtkopf aus der Luft" loading="lazy">
+</picture>
+<div class="inside">
+<div class="firma">Schneider GmbH & Co. KG</div>
+<a class="button location" href="https://www.google.de/maps/dir//Gschwandtkopf+702,+6100+Seefeld+in+Tirol,+Österreich" target="_blank">Gschwandtkopf 702, 6100 Seefeld in Tirol</a>
+<a class="button mail" href="mailto:info@gschwandtkopf.com">info@gschwandtkopf.com</a>
+<a class="button phone" href="tel:004352122490">+43 5212 2490</a>
+</div>
+</section>
+<div class="top content-element-group">
+<div class="logo content-image">
+<figure>
+<a href="/">                                                                                    <img src="/assets/images/y/Gschwandtkopf_Lifte_Logo-grazvgpxbzgnfpd.svg" alt="Gschwandtkopf Lifte – zur Startseite" title="Zur Startseite" width="510" height="206" loading="lazy">
+</a>
+</figure>
+</div>
+<div class="content-text">
+<h2>Skigebiet</h2>
+<ul>
+<li><a href="/lifte-pisten">Pistenplan</a></li>
+<li><a href="/lifte-pisten">Lifte &amp; Bahnen</a></li>
+<li><a href="/lifte-pisten#tarife">Tarife</a></li>
+<li>Webcam</li>
+<li><a href="/sonnenalm-2">Sonnenalm</a></li>
+</ul>
+</div>
+<div class="content-text">
+<h2>Appartements</h2>
+<ul>
+<li><a href="/appartements-2">Übersicht</a></li>
+<li><a href="https://bookingengine.casablanca.at/de/a_6100_gschw/homepage" target="_blank" rel="noopener">Buchen</a></li>
+</ul>
+</div>
+<div class="content-text">
+<h2>Allgemeines</h2>
+<ul>
+<li><a href="/kontakt-2#anfahrt">Anfahrt</a></li>
+<li><a href="/faqs">FAQ</a></li>
+<li><a href="/kontakt-2">Kontaktformular</a></li>
+<li><a href="/feste-feiern-2">Feste feiern</a></li>
+</ul>
+</div>
+<div class="content-text">
+<h2>Soziale Medien</h2>
+<ul>
+<li><a href="https://www.instagram.com/gschwandtkopf/">Instagram</a></li>
+<li><a href="https://www.facebook.com/Gschwandtkopf">Facebook</a></li>
+</ul>
+</div>
+</div>
+<section class="bottom">
+<!-- indexer::stop -->
+<nav class="mod_navigation block" aria-label="Rechtliches Navigation">
+<a href="/lifte-pisten#skipNavigation30" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li><a href="/impressum">Impressum</a></li>
+<li><a href="/datenschutz">Datenschutzbestimmungen</a></li>
+<li><a href="/barrierefreiheit">Barrierefreiheitserklärung</a></li>
+<li><a href="#cookie-einstellungen" class="consent-link" data-consent-open aria-haspopup="dialog" hidden>Cookie-Einstellungen</a></li>
+</ul>
+<span id="skipNavigation30" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<span>2026&nbsp;&copy; <a href="https://www.ik2d.de">IK2D Werbeagentur</a></span>
+</section>
+</footer>
+</div>
+<div class="clickCover"></div>
+<div id="mobile-navigation">
+<div class="scrollContainer">
+<!-- indexer::stop -->
+<nav class="mod_navigation block">
+<h4>Ein Berg – drei Bereiche</h4>
+<a href="/lifte-pisten#skipNavigation36" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li class="active"><strong class="active" aria-current="page">Lifte &amp; Pisten</strong></li>
+<li class="sibling">
+<a href="/appartements-2" class="sibling">Appartements</a></li>
+<li class="sibling">
+<a href="/sonnenalm-2" class="sibling">Sonnenalm</a></li>
+</ul>
+<span id="skipNavigation36" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<!-- indexer::stop -->
+<nav class="mod_navigation block">
+<h4>Betreiber</h4>
+<a href="/lifte-pisten#skipNavigation33" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li>
+<a href="/ueber-uns">Über uns</a></li>
+<li>
+<a href="/karriere">Karriere</a></li>
+</ul>
+<span id="skipNavigation33" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<!-- indexer::stop -->
+<nav class="mod_navigation block">
+<h4>Allgemeines</h4>
+<a href="/lifte-pisten#skipNavigation35" class="invisible">Navigation überspringen</a>
+<ul class="level_1">
+<li>
+<a href="/feste-feiern-2">Feste feiern</a></li>
+<li>
+<a href="/faqs">FAQs</a></li>
+<li>
+<a href="/kontakt-2">Kontakt</a></li>
+<li>
+<a href="https://skigebiet-seefeld.at/kontakt-2#anfahrt">Anfahrt</a></li>
+</ul>
+<span id="skipNavigation35" class="invisible"></span>
+</nav>
+<!-- indexer::continue -->
+<div class="dashboard">
+<div>
+<span class="label">Gschwandtkopf Lifte</span>
+<span class="status closed">Geschlossen</span>
+</div>
+<div>
+<span class="label">Sonnenalm</span>
+<span class="status closed">
+Geschlossen		</span>
+</div>
+<div>
+<span class="label">Wetter</span>
+<div class="wetter">
+<span class="wetter__wert">
+<span class="wetter__icon" style="--icon: url('/files/theme/images/wetter/13n.png')" aria-hidden="true"></span>
+Schnee				</span>
+<span class="wetter__wert">
+<span class="wetter__icon" style="--icon: url('/files/theme/images/wetter/thermometer.svg')" aria-hidden="true"></span>
+0&nbsp;°C
+</span>
+</div>
+</div>
+<div class="webcam">
+<span class="label">Live-Webcam</span>
+<a class="button simple" href="https://www.bergfex.at/seefeld-gschwandtkopf/webcams/c25770/" target="_blank" rel="noopener" aria-label="Live-Webcam ansehen (öffnet in neuem Tab)">
+Ansehen
+</a>
+</div>
+<div class="fruehbucher-badge content-image">
+<figure>
+<a target="_blank" href="https://www.seefeld.com/de/frueh-buchen-echt-sparen.html" rel="noreferrer noopener">                                            <picture>
+<source srcset="/assets/images/w/stoerer_skipassfruehbuecher-p521gyym2w7436v.webp" type="image/webp" width="436" height="494">
+<img src="/assets/images/r/stoerer_skipassfruehbuecher-9y51w7ar2gsarp7.png" alt="Früh buchen – echt sparen: 25 % Ermäßigung auf die Happy Ski Card ab zwei Tagen" width="436" height="494" loading="lazy">
+</picture>
+</a>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<script src="/files/theme/js/inn-gtranslate.js" defer></script><script src="/files/theme/js/main.js?v=6171e2de"></script><script src="/files/theme/js/swiper-bundle.min.js?v=5b1d5bbd"></script>
+<script src="https://cdn.barrigo.de/widget.js?key=PRJ-MX7ELXRM-0RCB5"></script>
+<script>BarrigoWidget.init({"language":"de","serialNo":"PRJ-MX7ELXRM-0RCB5"})</script>
+<script type="application/ld+json">
+{
+    "@context": "https:\/\/schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage"
+        },
+        {
+            "@id": "#\/schema\/image\/dff1cef4-c728-11f1-afea-d5fd4402ae60",
+            "@type": "ImageObject",
+            "contentUrl": "\/assets\/images\/z\/tirol-regiocard-yykkgydjmn5xwge.svg"
+        },
+        {
+            "@id": "#\/schema\/image\/dff1cfda-c728-11f1-b336-d5fd4402ae60",
+            "@type": "ImageObject",
+            "contentUrl": "\/assets\/images\/t\/snow-card-tirol-ppz3379ypza3nc5.svg"
+        },
+        {
+            "@id": "#\/schema\/image\/81336338-d69f-11f1-b0d2-dbe69606650e",
+            "@type": "ImageObject",
+            "contentUrl": "\/assets\/images\/r\/stoerer_skipassfruehbuecher-9y51w7ar2gsarp7.png"
+        },
+        {
+            "@id": "https:\/\/skigebiet-seefeld.at\/sommer#betrieb",
+            "@type": "SportsActivityLocation",
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "AT",
+                "addressLocality": "Seefeld in Tirol",
+                "addressRegion": "Tirol",
+                "postalCode": "6100",
+                "streetAddress": "Gschwandtkopf 702"
+            },
+            "alternateName": "Gschwandtkopf Lifte",
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "availableLanguage": [
+                        "de"
+                    ],
+                    "contactType": "Rezeption Appartementhaus",
+                    "email": "info@gschwandtkopf.com",
+                    "telephone": "+4352122490"
+                }
+            ],
+            "description": "Familiengeführtes Familien- und Einsteigerskigebiet am Gschwandtkopf in Seefeld in Tirol mit Vierersessellift, Appartementhaus direkt an der Talstation und der Sonnenalm an der Bergstation – im Winter Skifahren, im Sommer Wandern, Biken und Feiern.",
+            "email": "info@gschwandtkopf.com",
+            "foundingDate": "1961",
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 47.3247757,
+                "longitude": 11.1797476
+            },
+            "hasMap": "https:\/\/www.openstreetmap.org\/?mlat=47.3247757&mlon=11.1797476#map=19\/47.3247757\/11.1797476",
+            "image": [
+                "https:\/\/skigebiet-seefeld.at\/files\/inhalte\/winter\/startseite\/gschwandtkopf-lifte-startseite-winter-liftinformation.JPEG",
+                "https:\/\/skigebiet-seefeld.at\/files\/inhalte\/sommer\/startseite\/gschwandtkopf-lifte-startseite-sommer-lifte.jpg",
+                "https:\/\/skigebiet-seefeld.at\/files\/inhalte\/sommer\/startseite\/gschwandtkopf-lifte-startseite-sommer-sonnenalm.jpeg"
+            ],
+            "legalName": "Schneider GmbH & Co. KG",
+            "logo": "https:\/\/skigebiet-seefeld.at\/files\/theme\/images\/Gschwandtkopf_Lifte_Logo.svg",
+            "name": "Happy Gschwandtkopf Lifte",
+            "sameAs": [
+                "https:\/\/www.facebook.com\/Gschwandtkopf",
+                "https:\/\/www.instagram.com\/gschwandtkopf\/"
+            ],
+            "telephone": "+4352122490",
+            "url": "https:\/\/skigebiet-seefeld.at\/sommer"
+        },
+        {
+            "@id": "https:\/\/skigebiet-seefeld.at\/sommer#website",
+            "@type": "WebSite",
+            "inLanguage": "de",
+            "name": "Happy Gschwandtkopf Lifte",
+            "publisher": {
+                "@id": "https:\/\/skigebiet-seefeld.at\/sommer#betrieb",
+                "@type": "SportsActivityLocation",
+                "name": "Happy Gschwandtkopf Lifte"
+            },
+            "url": "https:\/\/skigebiet-seefeld.at\/sommer"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "item": "https:\/\/skigebiet-seefeld.at\/sommer",
+                    "name": "Sommer",
+                    "position": 1
+                },
+                {
+                    "@type": "ListItem",
+                    "item": "https:\/\/skigebiet-seefeld.at\/winter",
+                    "name": "Winter",
+                    "position": 2
+                },
+                {
+                    "@type": "ListItem",
+                    "item": "https:\/\/skigebiet-seefeld.at\/lifte-pisten",
+                    "name": "Lifte & Pisten",
+                    "position": 3
+                }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Die Gschwandtkopf-Tageskarte gilt für alle Liftanlagen am Gschwandtkopf in Seefeld und Mösern.\n\nDarüber hinaus bieten wir verschiedene weitere Skikarten an:\n\n- Happy Ski Card:Gültig am Gschwandtkopf, auf der Rosshütte sowie beim Birkenlift und Geigenbühel.\n- Punktekarte: Flexible Nutzung über mehrer Tage der Liftanlagen nach Punkten.\n- Wahlabos: Zum Beispiel 4 Skitage innerhalb von 6 Tagen.\n- Einzelfahrten: Bergfahrt, Berg- und Talfahrt sowie Sonnenpaket.\n\nZusätzlich sind am Gschwandtkopf auch die PlateauCard, Tirol Snow Card und Tirol Regio Card gültig."
+                    },
+                    "name": "Welche Skipässe sind am Gschwandtkopf gültig?"
+                },
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Direkt bei uns im Haus finden Sie Schimeier – alles, was Sie für einen perfekten Skitag brauchen! Vom Ski- und Snowboardverleih über den professionellen Service bis hin zur persönlichen und kompetenten Beratung sind Sie hier bestens aufgehoben."
+                    },
+                    "name": "Wo kann ich meine Skiausrüstung ausleihen?"
+                },
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Ja, direkt bei uns im Haus befindet sich die Skischule Sport Aktiv, die Skiunterricht für Anfänger und Fortgeschrittene anbietet.\n\nAlternativ steht Ihnen auch die Skischule Mösern zur Verfügung. Diese hat ihren Standort in Mösern, bietet jedoch ebenfalls einen Treffpunkt direkt bei uns am Gschwandtkopf an."
+                    },
+                    "name": "Gibt es eine Skischule direkt am Gschwandtkopf?"
+                },
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Für unsere Gäste stehen sowohl in Seefeld als auch in Mösern Parkplätze direkt bei den Liftanlagen zur Verfügung. Die Nutzung der Parkplätze ist für unsere Liftgäste kostenlos."
+                    },
+                    "name": "Wo kann ich parken und ist das Parken kostenlos?"
+                },
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Ja, der Gschwandtkopf bietet für jedes Können die passende Abfahrt – vom Anfänger bis zum Profi. Breite, übersichtliche Pisten und Übungsgelände sind ideal für die ersten Schwünge, während abwechslungsreiche Abfahrten auch fortgeschrittene Skifahrer und Könner begeistern."
+                    },
+                    "name": "Ist der Gschwandtkopf für Anfänger geeignet?"
+                },
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Ja, absolut! Der Gschwandtkopf ist mit seinem überschaubaren, familiären Skigebiet ideal für Familien mit Kindern. Breite Pisten, anfängerfreundliche Übungsgelände und abwechslungsreiche Abfahrten bieten beste Voraussetzungen für einen entspannten Skitag mit der ganzen Familie."
+                    },
+                    "name": "Ist der Gschwandtkopf für Familien mit Kindern geeignet?"
+                },
+                {
+                    "@type": "Question",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Für eine gemütliche Einkehr während Ihres Skitages lädt unsere Sonnenalm direkt am Gipfel des Gschwandtkopfs ein. Genießen Sie Tiroler Schmankerl, erfrischende Getränke und eine traumhafte Aussicht auf die umliegende Bergwelt.\n\nAlternativ bieten auch die Sportalm in Seefeld und die Seewaldalm in Mösern die Möglichkeit, sich bei einer gemütlichen Pause zu stärken.\n\nOb zum Mittagessen, für eine kleine Stärkung zwischendurch oder einen gemütlichen Einkehrschwung – am Gschwandtkopf ist für das leibliche Wohl bestens gesorgt."
+                    },
+                    "name": "Wo kann ich während meines Skitages einkehren?"
+                }
+            ]
+        }
+    ]
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https:\/\/schema.contao.org",
+    "@graph": [
+        {
+            "@type": "Page",
+            "fePreview": false,
+            "groups": [],
+            "memberGroups": [],
+            "noSearch": false,
+            "pageId": 635,
+            "protected": false,
+            "searchIndexer": "",
+            "title": "Lifte & Pisten: Zeiten & Skipass"
+        }
+    ]
+}
+</script><script id="inn-cb-script">(function (c) {
+var d = document, h = d.documentElement, w = window;
+if (h.classList.contains('inn-cb-init')) return;
+h.classList.add('inn-cb-init');
+function ucRoot(id) { var e = d.getElementById(id); return e && e.shadowRoot; }
+var ucV3 = null;
+var A = {
+usercentrics: {
+api: function () {
+var u = w.UC_UI, v = w.__ucCmp;
+if (u && typeof u.showSecondLayer === 'function') {
+if (typeof u.isInitialized === 'function' && !u.isInitialized()) return null;
+return { open: function () { u.showSecondLayer(); } };
+}
+if (v && typeof v.showSecondLayer === 'function') {
+if (!w.innCbUcInit && ucV3 !== true) {
+if (ucV3 === null && typeof v.isInitialized === 'function') {
+ucV3 = false;
+try {
+Promise.resolve(v.isInitialized()).then(function (ok) { if (ok) { ucV3 = true; bereit(); } else ucV3 = null; }, function () { ucV3 = null; });
+} catch (e) { ucV3 = null; }
+}
+return null;
+}
+return { open: function () { v.showSecondLayer(); } };
+}
+return null;
+},
+hide: function () {
+['usercentrics-root', 'usercentrics-cmp-ui'].forEach(function (id) {
+var root = ucRoot(id);
+if (!root) return;
+if (!root.getElementById('inn-cb-hide')) {
+var st = d.createElement('style');
+st.id = 'inn-cb-hide';
+st.textContent = '[data-testid="uc-privacy-button"][data-testid],#uc-privacy-button,div.privacyButton{display:none}';
+root.appendChild(st);
+}
+if (!root.innCbMo && typeof w.MutationObserver === 'function') {
+root.innCbMo = new w.MutationObserver(verstecken);
+root.innCbMo.observe(root, { childList: true });
+}
+});
+},
+offen: function () {
+var r = ucRoot('usercentrics-cmp-ui');
+if (!r || w.UC_UI) return null;
+var el = r.querySelector('.cmp-wrapper');
+return !!el && el.getBoundingClientRect().height > 0;
+},
+ev: ['UC_UI_INITIALIZED', 'UC_UI_VIEW_CHANGED', 'UC_UI_CMP_EVENT']
+},
+innconsent: {
+api: function () {
+var c = (w.siteConsent || w.innConsent);
+return c && typeof c.open === 'function' ? { open: function () { c.open(); } } : null;
+},
+offen: function () {
+var c = (w.siteConsent || w.innConsent);
+return c && typeof c.isOpen === 'function' ? !!c.isOpen() : null;
+},
+ev: ['consent:ready', 'consent:view', 'inn-consent:ready', 'inn-consent:view']
+},
+cookiebot: {
+api: function () {
+var b = w.Cookiebot;
+return b && typeof b.renew === 'function' ? { open: function () { b.renew(); } } : null;
+},
+offen: function () {
+var el = d.getElementById('CybotCookiebotDialog');
+if (!el) return null;
+var cs = getComputedStyle(el);
+return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getBoundingClientRect().height > 0;
+},
+ev: ['CookiebotOnLoad', 'CookiebotOnDialogInit', 'CookiebotOnConsentReady']
+},
+ccm19: {
+api: function () {
+var m = w.CCM;
+return m && typeof m.openWidget === 'function' ? { open: function () { m.openWidget(); } } : null;
+},
+offen: function () {
+if (!d.querySelector('.ccm-root')) return null;
+return !!d.querySelector('.ccm-root .ccm-modal.ccm-show');
+},
+ev: ['ccm19WidgetLoaded', 'ccm19WidgetClosed']
+}
+};
+var btn = null, aktiv = null;
+function finden() {
+for (var i = 0; i < c.tools.length; i++) {
+var a = A[c.tools[i]], api = a && a.api();
+if (api) return { a: a, api: api };
+}
+return null;
+}
+function verstecken() {
+if (c.originalAus && aktiv && aktiv.a.hide) aktiv.a.hide();
+}
+function bereit() {
+if (btn) { verstecken(); return true; }
+aktiv = finden();
+if (!aktiv || !d.body) return false;
+btn = d.createElement('button');
+btn.type = 'button';
+btn.className = 'inn-cb-btn' + (c.text ? ' inn-cb-btn--text' : '');
+btn.setAttribute('aria-label', c.label);
+btn.setAttribute('aria-haspopup', 'dialog');
+btn.title = c.label;
+btn.innerHTML = c.icon + (c.text ? '<span class="inn-cb-text"></span>' : '');
+if (c.text) btn.lastChild.textContent = c.text;
+btn.addEventListener('click', function () {
+var api = aktiv.a.api() || aktiv.api;
+vonUns = true;
+try { api.open(); } catch (e) { vonUns = false; }
+});
+d.body.appendChild(btn);
+verstecken();
+h.classList.add('inn-cb-ready');
+leiste();
+zustand();
+return true;
+}
+var vonUns = false, warLayer = h.classList.contains('inn-cb-layer'), abweichung = 0;
+function zustand() {
+if (typeof w.MutationObserver === 'function') {
+new w.MutationObserver(function () {
+var jetzt = h.classList.contains('inn-cb-layer');
+if (jetzt === warLayer) return;
+warLayer = jetzt;
+if (!jetzt && vonUns) {
+vonUns = false;
+w.setTimeout(function () {
+var f = d.activeElement;
+if (btn && (!f || f === d.body || f === h || (f.id && /usercentrics|ccm|Cybot/i.test(f.id)))) btn.focus({ preventScroll: true });
+}, 60);
+}
+}).observe(h, { attributes: true, attributeFilter: ['class'] });
+if (d.body) new w.MutationObserver(verstecken).observe(d.body, { childList: true });
+}
+if (aktiv.a.offen) {
+w.setInterval(function () {
+var o = null;
+try { o = aktiv.a.offen(); } catch (e) { /* Tool-DOM unerwartet: nichts korrigieren */ }
+if (o === null || o === h.classList.contains('inn-cb-layer')) { abweichung = 0; return; }
+if (++abweichung >= 2) { abweichung = 0; h.classList.toggle('inn-cb-layer', o); }
+}, 600);
+}
+}
+var bar = null, ro = null, mo = null, raf = 0;
+function setze(n, v) { if (v === null) h.style.removeProperty(n); else h.style.setProperty(n, v); }
+function messen() {
+raf = 0;
+var el = null, ok = false;
+try { el = d.querySelector(c.leiste.sel); } catch (e) { return; }
+if (el && el !== bar) {
+if (ro) { if (bar) ro.unobserve(bar); ro.observe(el); }
+if (mo) { mo.disconnect(); mo.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); }
+}
+bar = el;
+if (el) {
+var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0) {
+var b = parseFloat(cs.bottom);
+var oben = cs.position === 'fixed' && !isNaN(b) ? b + r.height : w.innerHeight - r.top;
+ok = true;
+setze('--inn-cb-unten-leiste', (oben + c.leiste.abstand) + 'px');
+if (c.leiste.buendig) {
+var W = h.clientWidth, links = r.left, rechts = W - r.right;
+setze('--inn-cb-seite-leiste', (c.rechts ? rechts : links) + 'px');
+setze('--inn-cb-seite-leiste-g', (c.rechts ? links : rechts) + 'px');
+}
+}
+}
+if (!ok) {
+setze('--inn-cb-unten-leiste', null);
+setze('--inn-cb-seite-leiste', null);
+setze('--inn-cb-seite-leiste-g', null);
+}
+}
+function leiste() {
+if (!c.leiste || raf) return;
+raf = w.requestAnimationFrame(messen);
+}
+if (c.leiste) {
+if (typeof w.ResizeObserver === 'function') ro = new w.ResizeObserver(leiste);
+if (typeof w.MutationObserver === 'function') mo = new w.MutationObserver(leiste);
+['transitionend', 'transitioncancel'].forEach(function (n) {
+d.addEventListener(n, function (e) { if (bar && e.target === bar) leiste(); }, true);
+});
+w.addEventListener('resize', leiste);
+w.addEventListener('orientationchange', leiste);
+w.addEventListener('load', leiste);
+if (typeof w.MutationObserver === 'function') {
+new w.MutationObserver(leiste).observe(h, { attributes: true, attributeFilter: ['class'] });
+if (d.body) new w.MutationObserver(leiste).observe(d.body, { childList: true });
+}
+leiste();
+}
+c.tools.forEach(function (t) {
+(A[t] ? A[t].ev : []).forEach(function (n) { w.addEventListener(n, bereit); });
+});
+if (!bereit()) {
+var n = 0, timer = w.setInterval(function () { if (bereit() || ++n > 80) w.clearInterval(timer); }, 250);
+}
+})({"tools":["innconsent"],"label":"Datenschutz-Einstellungen","text":"","icon":"\u003Csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"\u003E\u003Cpath d=\"M12 2.75 19.25 5.5v5.75c0 4.6-3.05 8.45-7.25 9.95-4.2-1.5-7.25-5.35-7.25-9.95V5.5Z\"/\u003E\u003Cpath d=\"m8.75 12.25 2.25 2.25 4.25-4.5\"/\u003E\u003C/svg\u003E","originalAus":true,"rechts":false,"leiste":null});</script></body>
+</html>

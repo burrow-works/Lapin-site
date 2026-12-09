@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr-CA" class="js_active" class="no-js">
+
+<head>
+	<!-- Google Tag Manager -->
+	<script type="text/plain" data-category="statistics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T2T97HF');</script>
+	<!-- End Google Tag Manager -->
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-2721574-8" type="text/plain" data-category="statistics"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-2721574-8');
+	</script>
+
+	<!-- Clarity -->
+	<script type="text/javascript">
+		(function(c, l, a, r, i, t, y) {
+			c[a] = c[a] || function() {
+				(c[a].q = c[a].q || []).push(arguments)
+			};
+			t = l.createElement(r);
+			t.async = 1;
+			t.src = "https://www.clarity.ms/tag/" + i;
+			y = l.getElementsByTagName(r)[0];
+			y.parentNode.insertBefore(t, y);
+		})(window, document, "clarity", "script", "qbu80kx5r5");
+	</script>
+	<!-- Clarity -->
+
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta charset="UTF-8"><script type="text/javascript">(window.NREUM||(NREUM={})).init={"ajax":{"deny_list":["bam.nr-data.net"]},"feature_flags":["rum_v2"]};(window.NREUM||(NREUM={})).loader_config={"licenseKey":"NRJS-ec0370872d576634057","applicationID":"807897150","browserID":"807897261"};;/*! For license information please see nr-loader-rum-1.324.1.min.js.LICENSE.txt */
+(()=>{var e={8122(e,t,r){"use strict";r.d(t,{a:()=>i});var n=r(944);function i(e,t){try{if(!e||"object"!=typeof e)return(0,n.R)(3);if(!t||"object"!=typeof t)return(0,n.R)(4);const r=Object.create(Object.getPrototypeOf(t),Object.getOwnPropertyDescriptors(t)),a=0===Object.keys(r).length?e:r;for(let s in a)if(void 0!==e[s])try{if(null===e[s]){r[s]=null;continue}Array.isArray(e[s])&&Array.isArray(t[s])?r[s]=Array.from(new Set([...e[s],...t[s]])):e[s]instanceof Map||e[s]instanceof Set||e[s]instanceof Date||e[s]instanceof RegExp?r[s]=e[s]:"object"==typeof e[s]&&null!==t[s]&&"object"==typeof t[s]?r[s]=i(e[s],t[s]):r[s]=e[s]}catch(e){r[s]||(0,n.R)(1,e)}return r}catch(e){(0,n.R)(2,e)}}},2555(e,t,r){"use strict";r.d(t,{f:()=>s});var n=r(384),i=r(8122);const a={beacon:n.NT.beacon,errorBeacon:n.NT.errorBeacon,licenseKey:void 0,applicationID:void 0,sa:void 0,queueTime:void 0,applicationTime:void 0,ttGuid:void 0,user:void 0,account:void 0,product:void 0,extra:void 0,jsAttributes:{},userAttributes:void 0,atts:void 0,transactionName:void 0,tNamePlain:void 0};function s(e){try{return!!e.licenseKey&&!!e.errorBeacon&&!!e.applicationID}catch(e){return!1}}r.d(t,["D",0,e=>(0,i.a)(e,a)])},7699(e,t,r){"use strict";var n=r(860);const i=1e6,a={[n.K7.logging]:!0,[n.K7.genericEvents]:!0,[n.K7.jserrors]:!0,[n.K7.ajax]:!0};r.d(t,["It",0,i,"KC",0,a,"qh",0,"SESSION_ERROR","zd",0,5e5])},9324(e,t,r){"use strict";r.d(t,["xv",0,"1.324.1"])},981(e,t,r){"use strict";r.d(t,["R",0,{AJAX:"AjaxRequest",PA:"PageAction",UA:"UserAction",BP:"BrowserPerformance",WS:"WebSocket",SPV:"SecurityPolicyViolation",JSE:"JavaScriptError",LOG:"Log",PVE:"PageView",PVT:"PageViewTiming",SR:"SessionReplay",ST:"SessionTrace",BI:"BrowserInteraction"}])},6154(e,t,r){"use strict";var n=r(1863);const i="undefined"!=typeof window&&!!window.document,a="undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self.navigator instanceof WorkerNavigator||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis.navigator instanceof WorkerNavigator),s=i?window:"undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis),o=Boolean("hidden"===s?.document?.visibilityState),c=""+s?.location,u=/iPad|iPhone|iPod/.test(s.navigator?.userAgent),d=u&&"undefined"==typeof SharedWorker,l=((()=>{const e=s.navigator?.userAgent?.match(/Firefox[/\s](\d+\.\d+)/);Array.isArray(e)&&e.length>=2&&e[1]})(),Date.now()-(0,n.t)());r.d(t,["OF",0,u,"RI",0,i,"WN",0,l,"bv",0,a,"gm",0,s,"m",0,c,"mw",0,o,"sb",0,d,"zk",0,()=>{const e=s?.performance?.getEntriesByType?.("navigation")?.[0];if(e&&e.responseStart>0&&e.responseStart<s.performance.now())return e}])},3241(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(6154);function i(e={}){try{n.gm.dispatchEvent(new CustomEvent("newrelic",{detail:e}))}catch(e){}}},1687(e,t,r){"use strict";r.d(t,{Ak:()=>o,Ze:()=>u,x3:()=>c});var n=r(3241),i=r(3606),a=r(860),s=r(2646);function o(e,t){if(!e)return;const r={staged:!1,priority:a.P3[t]||0};e.runtime.drainRegistry.get(t)||e.runtime.drainRegistry.set(t,r)}function c(e,t){if(!e)return;const r=e.runtime.drainRegistry;r&&(r.get(t)&&r.delete(t),l(e,t,!1),r.size&&d(e))}function u(e,t="feature",r=!1){if(e){if(!e.runtime.drainRegistry.get(t)||r)return l(e,t);e.runtime.drainRegistry.get(t).staged=!0,d(e)}}function d(e){if(!e)return;const t=Array.from(e.runtime.drainRegistry);t.every(([e,t])=>t.staged)&&(t.sort((e,t)=>e[1].priority-t[1].priority),t.forEach(([t])=>{e.runtime.drainRegistry.delete(t),l(e,t)}))}function l(e,t,r=!0){if(!e)return;const a=e.ee,o=i.i.handlers;if(a&&!a.aborted&&a.backlog&&o){if((0,n.W)({type:"lifecycle",name:"drain",feature:t}),r){const e=a.backlog[t],r=o[t];if(r){for(let t=0;e&&t<e.length;++t)f(e[t],r);Object.entries(r).forEach(([e,t])=>{Object.values(t||{}).forEach(t=>{t[0]?.on&&t[0].context()instanceof s.y&&!t[0].listeners(e).includes(t[1])&&t[0].on(e,t[1])})})}}a.isolatedBacklog||delete o[t],a.backlog[t]=null,a.emit("drain-"+t,[])}}function f(e,t){var r=e[1];Object.values(t[r]||{}).forEach(t=>{var r=e[0];if(t[0]===r){var n=t[1],i=e[3],a=e[2];n.apply(i,a)}})}},7836(e,t,r){"use strict";var n=r(384),i=r(8990),a=r(2646),s=r(5607);const o="nr@context:".concat(s.W),c=function e(t,r){var n={},s={},d={},l=!1;try{l=16===r.length&&u.initializedAgents?.[r]?.runtime.isolatedBacklog}catch(e){}var f={on:p,addEventListener:p,removeEventListener:function(e,t){var r=n[e];if(!r)return;for(var i=0;i<r.length;i++)r[i]===t&&r.splice(i,1)},emit:function(e,r,n,i,a){!1!==a&&(a=!0);if(c.aborted&&!i)return;t&&a&&t.emit(e,r,n);var o=g(n);m(e).forEach(e=>{e.apply(o,r)});var u=v()[s[e]];u&&u.push([f,e,r,o]);return o},get:h,listeners:m,context:g,buffer:function(e,t){const r=v();if(t=t||"feature",f.aborted)return;Object.entries(e||{}).forEach(([e,n])=>{s[n]=t,t in r||(r[t]=[])})},abort:function(){f._aborted=!0,Object.keys(f.backlog).forEach(e=>{delete f.backlog[e]})},isBuffering:function(e){return!!v()[s[e]]},debugId:r,backlog:l?{}:t&&"object"==typeof t.backlog?t.backlog:{},isolatedBacklog:l};return Object.defineProperty(f,"aborted",{get:()=>{let e=f._aborted||!1;return e||(t&&(e=t.aborted),e)}}),f;function g(e){return e&&e instanceof a.y?e:e?(0,i.I)(e,o,()=>new a.y(o)):new a.y(o)}function p(e,t){n[e]=m(e).concat(t)}function m(e){return n[e]||[]}function h(t){return d[t]=d[t]||e(f,t)}function v(){return f.backlog}}(void 0,"globalEE"),u=(0,n.Zm)();u.ee||(u.ee=c),r.d(t,["P",0,o,"ee",0,c])},2646(e,t,r){"use strict";r.d(t,{y:()=>n});class n{constructor(e){this.contextId=e}}},9908(e,t,r){"use strict";r.d(t,{d:()=>n,p:()=>i});var n=r(7836).ee.get("handle");function i(e,t,r,i,a){a?(a.buffer([e],i),a.emit(e,t,r)):(n.buffer([e],i),n.emit(e,t,r))}},3606(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(9908);a.on=s;var i=a.handlers={};function a(e,t,r,a){s(a||n.d,i,e,t,r)}function s(e,t,r,i,a){a||(a="feature"),e||(e=n.d);var s=t[a]=t[a]||{};(s[r]=s[r]||[]).push([e,i])}},3878(e,t,r){"use strict";function n(e,t){return{capture:e,passive:!1,signal:t}}function i(e,t,r=!1,i){window.addEventListener(e,t,n(r,i))}function a(e,t,r=!1,i){document.addEventListener(e,t,n(r,i))}r.d(t,{DD:()=>a,jT:()=>n,sp:()=>i})},5607(e,t,r){"use strict";const n=(0,r(9566).bz)();r.d(t,["W",0,n])},9566(e,t,r){"use strict";r.d(t,{LA:()=>s,bz:()=>a});var n=r(6154);function i(e,t){return e?15&e[t]:16*Math.random()|0}function a(){const e=n.gm?.crypto||n.gm?.msCrypto;let t,r=0;return e&&e.getRandomValues&&(t=e.getRandomValues(new Uint8Array(30))),"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split("").map(e=>"x"===e?i(t,r++).toString(16):"y"===e?(3&i()|8).toString(16):e).join("")}function s(e){const t=n.gm?.crypto||n.gm?.msCrypto;let r,a=0;t&&t.getRandomValues&&(r=t.getRandomValues(new Uint8Array(e)));const s=[];for(var o=0;o<e;o++)s.push(i(r,a++).toString(16));return s.join("")}},2614(e,t,r){"use strict";r.d(t,["BB",0,18e5,"Wt",0,"NRBA_SESSION::","iL",0,{SAME_TAB:"same-tab",CROSS_TAB:"cross-tab"},"tS",0,{STARTED:"session-started",PAUSE:"session-pause",RESET:"session-reset",RESUME:"session-resume",UPDATE:"session-update"},"wk",0,144e5])},1863(e,t,r){"use strict";function n(){return Math.floor(performance.now())}r.d(t,{t:()=>n})},944(e,t,r){"use strict";r.d(t,{R:()=>i});var n=r(3241);function i(e,t){"function"==typeof console.debug&&(console.debug("New Relic Warning: https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#".concat(e),t),(0,n.W)({drained:null,type:"data",name:"warn",feature:"warn",data:{code:e,secondary:t}}))}},8990(e,t,r){"use strict";r.d(t,{I:()=>i});var n=Object.prototype.hasOwnProperty;function i(e,t,r){if(n.call(e,t))return e[t];var i=r();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:i,writable:!0,enumerable:!1}),i}catch(e){}return e[t]=i,i}},6389(e,t,r){"use strict";function n(e,t=500,r={}){const n=r?.leading||!1;let i;return(...r)=>{n&&void 0===i&&(e.apply(this,r),i=setTimeout(()=>{i=clearTimeout(i)},t)),n||(clearTimeout(i),i=setTimeout(()=>{e.apply(this,r)},t))}}function i(e){let t=!1;return(...r)=>{t||(t=!0,e.apply(this,r))}}r.d(t,{J:()=>i,s:()=>n})},1910(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(944);const i=new Map;function a(...e){return e.every(e=>{if(i.has(e))return i.get(e);const t="function"==typeof e?e.toString():"",r=t.includes("[native code]"),a=t.includes("nrWrapper");return r||a||(0,n.R)(64,e?.name||t),i.set(e,r),r})}},5289(e,t,r){"use strict";r.d(t,{GG:()=>s,Qr:()=>c,sB:()=>o});var n=r(3878),i=r(6389);function a(){return"undefined"==typeof document||"complete"===document.readyState}function s(e,t){if(a())return e();const r=(0,i.J)(e),s=setInterval(()=>{a()&&(clearInterval(s),r())},500);(0,n.sp)("load",r,t)}function o(e){if(a())return e();(0,n.DD)("DOMContentLoaded",e)}function c(e){if(a())return e();(0,n.sp)("popstate",e)}},384(e,t,r){"use strict";r.d(t,{Zm:()=>c,bQ:()=>d,dV:()=>u,pV:()=>l});var n=r(6154),i=r(1863),a=r(944),s=r(1910);const o={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net"};function c(){return n.gm.NREUM||(n.gm.NREUM={}),void 0===n.gm.newrelic&&(n.gm.newrelic=n.gm.NREUM),n.gm.NREUM}function u(){let e=c();return e.o||(e.o={ST:n.gm.setTimeout,SI:n.gm.setImmediate||n.gm.setInterval,CT:n.gm.clearTimeout,XHR:n.gm.XMLHttpRequest,REQ:n.gm.Request,EV:n.gm.Event,PR:n.gm.Promise,MO:n.gm.MutationObserver,FETCH:n.gm.fetch,WS:n.gm.WebSocket},(0,s.i)(...Object.values(e.o))),e}function d(e,t){let r=c();r.initializedAgents??={},t.initializedAt={ms:(0,i.t)(),date:new Date},r.initializedAgents[e]=t,2===Object.keys(r.initializedAgents).length&&(0,a.R)(69)}function l(){return function(){let e=c();const t=e.info||{};e.info={beacon:o.beacon,errorBeacon:o.errorBeacon,...t}}(),function(){let e=c();const t=e.init||{};e.init={...t}}(),u(),function(){let e=c();const t=e.loader_config||{};e.loader_config={...t}}(),c()}r.d(t,["NT",0,o])},2843(e,t,r){"use strict";r.d(t,{G:()=>a,u:()=>i});var n=r(3878);function i(e,t=!1,r,i){(0,n.DD)("visibilitychange",function(){if(t)return void("hidden"===document.visibilityState&&e());e(document.visibilityState)},r,i)}function a(e,t,r){(0,n.sp)("pagehide",e,t,r)}},9300(e,t,r){"use strict";r(860).K7.ajax;r.d(t,["mo",0,{NONE:"none",FAILURES:"failures",ALL:"all"}])},3969(e,t,r){"use strict";const n=r(860).K7.metrics;r.d(t,["TZ",0,n,"XG",0,"storeEventMetrics","xV",0,"storeSupportabilityMetrics"])},6630(e,t,r){"use strict";const n=r(860).K7.pageViewEvent;r.d(t,["T",0,n])},782(e,t,r){"use strict";const n=r(860).K7.pageViewTiming;r.d(t,["T",0,n])},4234(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(1687);class i{constructor(e,t){this.agentRef=e,this.ee=e?.ee,this.featureName=t,this.blocked=!1}deregisterDrain(){(0,n.x3)(this.agentRef,this.featureName)}}},7767(e,t,r){"use strict";var n=r(6154);r.d(t,["V",0,e=>n.RI&&!0===e?.privacy.cookies_enabled])},8362(e,t,r){"use strict";r.d(t,{d:()=>a});var n=r(9566),i=r(1741);class a extends i.W{agentIdentifier=(0,n.LA)(16)}},1741(e,t,r){"use strict";r.d(t,{W:()=>a});var n=r(944),i=r(4261);class a{#e(e,...t){if(this[e]!==a.prototype[e])return this[e](...t);(0,n.R)(35,e)}addPageAction(e,t){return this.#e(i.hG,e,t)}register(e){return this.#e(i.eY,e)}recordCustomEvent(e,t){return this.#e(i.fF,e,t)}setPageViewName(e,t){return this.#e(i.Fw,e,t)}setCustomAttribute(e,t,r){return this.#e(i.cD,e,t,r)}noticeError(e,t){return this.#e(i.o5,e,t)}setUserId(e,t=!1){return this.#e(i.Dl,e,t)}setApplicationVersion(e){return this.#e(i.nb,e)}setErrorHandler(e){return this.#e(i.bt,e)}addRelease(e,t){return this.#e(i.k6,e,t)}log(e,t){return this.#e("log",e,t)}start(){return this.#e("start")}finished(e){return this.#e(i.BL,e)}recordReplay(){return this.#e(i.CH)}pauseReplay(){return this.#e(i.Tb)}addToTrace(e){return this.#e(i.U2,e)}setCurrentRouteName(e){return this.#e(i.PA,e)}interaction(e){return this.#e(i.dT,e)}wrapLogger(e,t,r){return this.#e(i.Wb,e,t,r)}measure(e,t){return this.#e(i.V1,e,t)}consent(e){return this.#e(i.Pv,e)}}},4261(e,t,r){"use strict";r.d(t,["BL",0,"finished","CH",0,"recordReplay","Dl",0,"setUserId","Fw",0,"setPageViewName","PA",0,"setCurrentRouteName","Pv",0,"consent","Tb",0,"pauseReplay","U2",0,"addToTrace","V1",0,"measure","Wb",0,"wrapLogger","bt",0,"setErrorHandler","cD",0,"setCustomAttribute","dT",0,"interaction","eY",0,"register","fF",0,"recordCustomEvent","hG",0,"addPageAction","k6",0,"addRelease","nb",0,"setApplicationVersion","o5",0,"noticeError"])},1738(e,t,r){"use strict";r.d(t,{U:()=>l,Y:()=>d});var n=r(3241),i=r(9908),a=r(1863),s=r(944),o=r(3969),c=r(8362),u=r(860);function d(e,t,r,a){const d=a||r;!d||d[e]&&d[e]!==c.d.prototype[e]||(d[e]=function(){(0,i.p)(o.xV,["API/"+e+"/called"],void 0,u.K7.metrics,r.ee),(0,n.W)({drained:!!r.runtime?.activatedFeatures,type:"data",name:"api",feature:"api-"+e,data:{}});try{return t.apply(this,arguments)}catch(e){(0,s.R)(23,e)}})}function l(e,t,r,n,s){const o=e.info;null===r?delete o.jsAttributes[t]:o.jsAttributes[t]=r,(s||null===r)&&(0,i.p)("api-"+n,[(0,a.t)(),t,r],void 0,"session",e.ee)}},8374(e,t,r){r.nc=(()=>{try{return document?.currentScript?.nonce}catch(e){}return""})()},860(e,t,r){"use strict";const n="events",i="jserrors",a="browser/blobs",s="browser/logs",o={ajax:"ajax",genericEvents:"generic_events",jserrors:i,logging:"logging",metrics:"metrics",pageAction:"page_action",pageViewEvent:"page_view_event",pageViewTiming:"page_view_timing",sessionReplay:"session_replay",sessionTrace:"session_trace",softNav:"soft_navigations"},c={[o.pageViewEvent]:1,[o.pageViewTiming]:2,[o.metrics]:3,[o.jserrors]:4,[o.softNav]:5,[o.ajax]:6,[o.sessionTrace]:7,[o.sessionReplay]:8,[o.logging]:9,[o.genericEvents]:10},u={[o.pageViewEvent]:"rum",[o.pageViewTiming]:n,[o.ajax]:n,[o.softNav]:n,[o.metrics]:i,[o.jserrors]:i,[o.sessionTrace]:a,[o.sessionReplay]:a,[o.logging]:s,[o.genericEvents]:"ins"};r.d(t,["$J",0,u,"K7",0,o,"P3",0,c,"XX",0,i,"Yy",0,s,"df",0,a,"hg",0,"connect"])}};const t={};function r(n){const i=t[n];if(void 0!==i)return i.exports;const a=t[n]={exports:{}};return e[n](a,a.exports,r),a.exports}r.m=e,r.d=(e,t)=>{if(Array.isArray(t))for(var n=0;n<t.length;){var i=t[n++],a=t[n++];r.o(e,i)?0===a&&n++:0===a?Object.defineProperty(e,i,{enumerable:!0,value:t[n++]}):Object.defineProperty(e,i,{enumerable:!0,get:a})}else for(var i in t)r.o(t,i)&&!r.o(e,i)&&Object.defineProperty(e,i,{enumerable:!0,get:t[i]})},r.f={},r.e=e=>Promise.all(Object.keys(r.f).reduce((t,n)=>(r.f[n](e,t),t),[])),r.u=e=>"nr-rum-1.324.1.min.js",r.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{const e={},t="NRBA-1.324.1.PROD:";r.l=(n,i,a,s)=>{if(e[n])return void e[n].push(i);let o,c;if(void 0!==a){const e=document.getElementsByTagName("script");for(var u=0;u<e.length;u++){const r=e[u];if(r.getAttribute("src")==n||r.getAttribute("data-webpack")==t+a){o=r;break}}}if(!o){c=!0;var d={296:"sha512-zuv39xzZ8AH/HwpVrtkixvcBuOFo2ydcFzMtXjx+3Iwr5g++inX+6YDH7J/8fOCAtBetz8aDyaYCRkGy2nnG/w=="};o=document.createElement("script"),o.charset="utf-8",r.nc&&o.setAttribute("nonce",r.nc),o.setAttribute("data-webpack",t+a),o.src=n,0!==o.src.indexOf(window.location.origin+"/")&&(o.crossOrigin="anonymous"),d[s]&&(o.integrity=d[s])}e[n]=[i];const l=(t,r)=>{o.onerror=o.onload=null,clearTimeout(f);const i=e[n];if(delete e[n],o.parentNode?.removeChild(o),i?.forEach(e=>e(r)),t)return t(r)},f=setTimeout(l.bind(null,void 0,{type:"timeout",target:o}),12e4);o.onerror=l.bind(null,o.onerror),o.onload=l.bind(null,o.onload),c&&document.head.appendChild(o)}})(),r.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},r.p="https://js-agent.newrelic.com/",(()=>{const e={374:0,840:0};r.f.j=(t,n)=>{let i=r.o(e,t)?e[t]:void 0;if(0!==i)if(i)n.push(i[2]);else{const a=new Promise((r,n)=>i=e[t]=[r,n]);n.push(i[2]=a);const s=r.p+r.u(t),o=new Error,c=n=>{if(r.o(e,t)&&(i=e[t],0!==i&&(e[t]=void 0),i)){const e=n&&("load"===n.type?"missing":n.type),r=n&&n.target&&n.target.src;o.message="Loading chunk "+t+" failed: ("+e+": "+r+")",o.name="ChunkLoadError",o.type=e,o.request=r,i[1](o)}};r.l(s,c,"chunk-"+t,t)}};const t=(t,n)=>{let[i,a,s]=n;var o,c,u=0;if(i.some(t=>0!==e[t])){for(o in a)r.o(a,o)&&(r.m[o]=a[o]);if(s)s(r)}for(t&&t(n);u<i.length;u++)c=i[u],r.o(e,c)&&e[c]&&e[c][0](),e[c]=0},n=self["webpackChunk:NRBA-1.324.1.PROD"]=self["webpackChunk:NRBA-1.324.1.PROD"]||[];n.forEach(t.bind(null,0)),n.push=t.bind(null,n.push.bind(n))})(),(()=>{"use strict";r(8374);var e=r(8362),t=r(860);const n=Object.values(t.K7);var i=r(384),a=r(1741);var s=r(2555),o=r(981);t.K7.genericEvents,o.R.PA,o.R.UA,o.R.BP;const c={RESOURCES:"experimental.resources",REGISTER:"register"};var u=r(9300);const d=e=>{if(!e||"string"!=typeof e)return!1;try{document.createDocumentFragment().querySelector(e)}catch{return!1}return!0};var l=r(2614),f=r(944),g=r(8122);const p="[data-nr-mask]",m=e=>(0,g.a)(e,(()=>{const e={feature_flags:[],experimental:{register:!1,resources:!1,iframe_bridge:!1,iframe_domains:[]},mask_selector:"*",block_selector:"[data-nr-block]",mask_input_options:{color:!1,date:!1,"datetime-local":!1,email:!1,month:!1,number:!1,range:!1,search:!1,tel:!1,text:!1,time:!1,url:!1,week:!1,textarea:!1,select:!1,password:!0}};return{ajax:{deny_list:void 0,block_internal:!0,enabled:!0,autoStart:!0,capture_payloads:u.mo.NONE},api:{register:{get enabled(){return e.feature_flags.includes(c.REGISTER)||e.experimental.register},set enabled(t){e.experimental.register=t},duplicate_data_to_container:!1,get allow_iframe_bridge(){return e.feature_flags.includes(c.IFRAME_BRIDGE)||e.experimental.iframe_bridge},set allow_iframe_bridge(t){e.experimental.iframe_bridge=t},get iframe_domains(){return e.experimental.iframe_domains},set iframe_domains(t){Array.isArray(t)?e.experimental.iframe_domains=t:(0,f.R)(1,t)}}},browser_consent_mode:{enabled:!1},distributed_tracing:{enabled:void 0,exclude_newrelic_header:void 0,cors_use_newrelic_header:void 0,cors_use_tracecontext_headers:void 0,allowed_origins:void 0},get feature_flags(){return e.feature_flags},set feature_flags(t){e.feature_flags=t},generic_events:{enabled:!0,autoStart:!0},harvest:{interval:30},jserrors:{enabled:!0,autoStart:!0},logging:{enabled:!0,autoStart:!0},metrics:{enabled:!0,autoStart:!0},obfuscate:void 0,page_action:{enabled:!0},page_view_event:{enabled:!0,autoStart:!0},page_view_timing:{enabled:!0,autoStart:!0},performance:{capture_marks:!1,capture_measures:!1,capture_detail:!0,resources:{get enabled(){return e.feature_flags.includes(c.RESOURCES)||e.experimental.resources},set enabled(t){e.experimental.resources=t},asset_types:[],first_party_domains:[],ignore_newrelic:!0}},privacy:{cookies_enabled:!0},proxy:{assets:void 0,beacon:void 0},session:{expiresMs:l.wk,inactiveMs:l.BB},session_replay:{autoStart:!0,enabled:!1,preload:!1,collect_fonts:!1,inline_images:!1,fix_stylesheets:!0,mask_all_inputs:!0,get mask_text_selector(){return e.mask_selector},set mask_text_selector(t){d(t)?e.mask_selector="".concat(t,",").concat(p):""===t||null===t?e.mask_selector=p:(0,f.R)(5,t)},get block_class(){return"nr-block"},get ignore_class(){return"nr-ignore"},get mask_text_class(){return"nr-mask"},get block_selector(){return e.block_selector},set block_selector(t){d(t)?e.block_selector+=",".concat(t):""!==t&&(0,f.R)(6,t)},get mask_input_options(){return e.mask_input_options},set mask_input_options(t){t&&"object"==typeof t?e.mask_input_options={...t,password:!0}:(0,f.R)(7,t)}},session_trace:{enabled:!0,autoStart:!0},soft_navigations:{enabled:!0,autoStart:!0},ssl:void 0,user_actions:{enabled:!0,elementAttributes:["id","className","tagName","type"]},web_sockets:{enabled:!1}}})());var h=r(6154),v=r(9324);let b=0;const y={buildEnv:"PROD",distMethod:"CDN",version:v.xv,originTime:h.WN},_={consented:!1},w={activatedFeatures:void 0,appMetadata:{},configured:!1,get consented(){return this.session?.state?.consent||_.consented},set consented(e){_.consented=e},customTransaction:void 0,denyList:[],disabled:!1,drainRegistry:new Map,connector:void 0,harvester:void 0,v2Target:void 0,isolatedBacklog:!1,isRecording:!1,loaderType:void 0,maxBytes:3e4,obfuscator:void 0,onerror:void 0,ptid:void 0,releaseIds:{},session:void 0,timeKeeper:void 0,registeredEntities:[],jsAttributesMetadata:{bytes:0},get harvestCount(){return++b},listeningForIframeMessages:!1},R="BA";var A=r(7836),x=r(3241);const E={accountID:void 0,trustKey:void 0,agentID:void 0,licenseKey:void 0,applicationID:void 0,xpid:void 0};var S=r(9908);const k="newrelic-iframe-";function T(e,t={},n,o){let{init:c,info:u,loader_config:d,runtime:l={},exposed:f=!0}=t;if(!u){const e=(0,i.pV)();c=e.init,u=e.info,d=e.loader_config}var p;e.init=m(c||{}),e.loader_config=(p=d||{},(0,g.a)(p,E)),u.jsAttributes??={},h.bv&&(u.jsAttributes.isWorker=!0),e.info=(0,s.D)(u);const v=e.init;e.runtime??=(e=>{const t=(0,g.a)(e,w),r=Object.keys(y).reduce((e,t)=>(e[t]={value:y[t],writable:!1,configurable:!0,enumerable:!0},e),{});return Object.defineProperties(t,r)})(l),e.runtime.v2Target??={type:R,instance:e.agentIdentifier,get id(){return e.runtime.appMetadata?.agents?.[0]?.entityGuid},get attributes(){return{"entity.guid":this.id,appId:e.info.applicationID}}},v.proxy.assets&&(e=>{const t=e.startsWith("http");e+="/",r.p=t?e:"https://"+e})(v.proxy.assets),e.runtime.configured||(Object.defineProperty(e,"beacons",{get:()=>[e.info.beacon,e.info.errorBeacon,e.init.proxy.assets,e.init.proxy.beacon].filter(Boolean)}),Object.defineProperty(e.runtime,"denyList",{get:()=>[...e.init.ajax.deny_list||[],...e.init.ajax.block_internal?e.beacons:[]]}),e.runtime.ptid=e.agentIdentifier,function(e){const t=(0,i.pV)();Object.getOwnPropertyNames(a.W.prototype).forEach(r=>{const n=a.W.prototype[r];if("function"!=typeof n||"constructor"===n)return;let i=t[r];e[r]&&!1!==e.exposed&&"micro-agent"!==e.runtime?.loaderType&&(t[r]=(...t)=>{const n=e[r](...t);return i?i(...t):n})})}(e),e.runtime.loaderType=n,e.ee=A.ee.get(e.agentIdentifier),e.exposed=f,(0,x.W)({drained:!!e.runtime.activatedFeatures,type:"lifecycle",name:"initialize",feature:void 0,data:e.config}),e.init.api.register.allow_iframe_bridge&&h.gm.addEventListener("message",t=>{"string"==typeof t.data?.type&&t.data.type.startsWith(k)&&(0,S.p)("iframe-message",[t],void 0,"IFRAME",e.ee)}),e.runtime.configured=!0)}var j=r(1863),P=r(4261),N=r(1738);var O=r(1687),M=r(4234),I=r(5289),D=r(7767);function V(e){return!!(0,i.dV)().o.MO&&(0,D.V)(e)&&!0===e?.session_trace.enabled}var W=r(6389),B=r(7699);const C=new WeakSet,K=new WeakMap;class U extends M.W{constructor(e,t){super(e,t),this.abortHandler=void 0,this.featAggregate=void 0,this.loadedSuccessfully=void 0,this.onAggregateImported=new Promise(e=>{this.loadedSuccessfully=e}),this.deferred=Promise.resolve(),!1===e.init[this.featureName].autoStart?this.deferred=new Promise((t,r)=>{this.ee.on("manual-start-all",(0,W.J)(()=>{(0,O.Ak)(e,this.featureName),t()}))}):(0,O.Ak)(e,t)}importAggregator(e,t,n={}){if(this.featAggregate)return;const i=async()=>{if(await this.deferred,this.#t(e),!(0,s.f)(e.info))return(0,f.R)(43),e.ee.abort(),void this.loadedSuccessfully(!1);try{await async function(e,t,n){if(K.has(e))return K.get(e);const i=(async()=>{if((0,D.V)(e.init))try{const{setupAgentSession:t}=await r.e(296).then(r.bind(r,1768));t(e)}catch(e){(0,f.R)(20,e),t.emit("internal-error",[e]),(0,S.p)(B.qh,[e],void 0,n,t)}if(e.init.api.register.allow_iframe_bridge)try{const{setupIframeMFEMessageListener:t}=await Promise.resolve().then(function(){const e=new Error("Cannot find module '../../loaders/configure/iframe-message-handler'");throw e.code="MODULE_NOT_FOUND",e});t(e)}catch(e){(0,f.R)(23,e)}const[{Connector:i},{Harvester:a}]=await Promise.all([r.e(296).then(r.bind(r,6589)),r.e(296).then(r.bind(r,5237))]);e.runtime.connector=new i(e),e.runtime.harvester=new a(e);const s=Object.values(e.features).filter(t=>e.runtime.drainRegistry.has(t.featureName));Promise.all(s.map(e=>e.onAggregateImported)).then(()=>e.runtime.harvester.startTimer())})();K.set(e,i),await i}(e,this.ee,this.featureName)}catch(e){return(0,f.R)(79,e),this.ee.abort(),void this.loadedSuccessfully(!1)}try{if(!this.#r(this.featureName,e.runtime.session,e.init))return this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName),void this.loadedSuccessfully(!1);const{Aggregate:r}=await t();this.featAggregate=new r(e,n),e.runtime.harvester.initializedAggregates.push(this.featAggregate),this.loadedSuccessfully(!0)}catch(e){(0,f.R)(34,e),this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName,!0),this.loadedSuccessfully(!1)}};h.RI?(0,I.GG)(()=>i(),!0):i()}#r(e,r,n){if(this.blocked)return!1;switch(e){case t.K7.sessionReplay:return V(n)&&!!r;case t.K7.sessionTrace:return!!r;default:return!0}}#t(e){if(!C.has(e)&&(C.add(e),!(0,s.f)(e.info))){const t=(0,i.pV)();let r={...t.info?.jsAttributes};try{r={...r,...e.info?.jsAttributes}}catch(e){}T(e,{...t,info:{...t.info,jsAttributes:r},runtime:e.runtime},e.runtime.loaderType)}}}var L=r(6630);class F extends U{static featureName=L.T;constructor(e){var t;super(e,L.T),this.setupInspectionEvents(),t=e,(0,N.Y)(P.Fw,function(e,r){"string"==typeof e&&("/"!==e.charAt(0)&&(e="/"+e),t.runtime.customTransaction=(r||"http://custom.transaction")+e,(0,S.p)("api-"+P.Fw,[(0,j.t)()],void 0,void 0,t.ee))},t),this.importAggregator(e,()=>e.init.feature_flags.includes("rum_v2")?r.e(296).then(r.bind(r,908)):r.e(296).then(r.bind(r,7927)))}setupInspectionEvents(){const e=(e,t)=>{e&&(0,x.W)({timeStamp:e.timeStamp,loaded:"complete"===e.target.readyState,type:"window",name:t,data:e.target.location+""})};(0,I.sB)(t=>{e(t,"DOMContentLoaded")}),(0,I.GG)(t=>{e(t,"load")}),(0,I.Qr)(t=>{e(t,"navigate")}),this.ee.on(l.tS.UPDATE,(e,t)=>{(0,x.W)({type:"lifecycle",name:"session",data:t})})}}class G extends e.d{constructor(e){var t;(super(),h.gm)?(this.features={},(0,i.bQ)(this.agentIdentifier,this),this.desiredFeatures=new Set(e.features||[]),this.desiredFeatures.add(F),T(this,e,e.loaderType||"agent"),t=this,(0,N.Y)(P.cD,function(e,r,n=!1){if("string"==typeof e){if(["string","number","boolean"].includes(typeof r)||null===r)return(0,N.U)(t,e,r,P.cD,n);(0,f.R)(40,typeof r)}else(0,f.R)(39,typeof e)},t),function(e){(0,N.Y)(P.Dl,function(t,r=!1){if("string"!=typeof t&&null!==t)return void(0,f.R)(41,typeof t);const n=e.info.jsAttributes["enduser.id"];r&&null!=n&&n!==t?(0,S.p)("api-setUserIdAndResetSession",[t],void 0,"session",e.ee):(0,N.U)(e,"enduser.id",t,P.Dl,!0)},e)}(this),function(e){(0,N.Y)(P.nb,function(t){if("string"==typeof t||null===t)return(0,N.U)(e,"application.version",t,P.nb,!1);(0,f.R)(42,typeof t)},e)}(this),function(e){(0,N.Y)("start",function(){e.ee.emit("manual-start-all")},e)}(this),function(e){(0,N.Y)(P.Pv,function(t=!0){if("boolean"==typeof t){if((0,S.p)("api-"+P.Pv,[t],void 0,"session",e.ee),e.runtime.consented=t,t){const t=e.features.page_view_event;t.onAggregateImported.then(e=>{const r=t.featAggregate;e&&!r.sentRum&&r.sendRum?.()})}}else(0,f.R)(65,typeof t)},e)}(this),this.run()):(0,f.R)(21)}get config(){return{info:this.info,init:this.init,loader_config:this.loader_config,runtime:this.runtime}}get api(){return this}run(){try{const e=function(e){const t={};return n.forEach(r=>{t[r]=!!e[r]?.enabled}),t}(this.init),r=[...this.desiredFeatures],i=this.init.feature_flags.includes("rum_v2");r.sort((e,r)=>t.P3[e.featureName]-t.P3[r.featureName]),r.forEach(r=>{if(!e[r.featureName]&&(i||r.featureName!==t.K7.pageViewEvent))return;const n=function(e){switch(e){case t.K7.ajax:return[t.K7.jserrors];case t.K7.sessionTrace:return[t.K7.ajax,t.K7.pageViewEvent];case t.K7.sessionReplay:return[t.K7.sessionTrace];case t.K7.pageViewTiming:return[t.K7.pageViewEvent];default:return[]}}(r.featureName).filter(e=>!(e in this.features));n.length>0&&(0,f.R)(36,{targetFeature:r.featureName,missingDependencies:n}),this.features[r.featureName]=new r(this)})}catch(e){(0,f.R)(22,e);for(const e in this.features)this.features[e].abortHandler?.();const t=(0,i.Zm)();delete t.initializedAgents[this.agentIdentifier]?.features,delete this.sharedAggregator;return t.ee.get(this.agentIdentifier).abort(),!1}}}var H=r(2843),z=r(782);class Y extends U{static featureName=z.T;constructor(e){super(e,z.T),h.RI&&((0,H.u)(()=>(0,S.p)("docHidden",[(0,j.t)()],void 0,z.T,this.ee),!0),(0,H.G)(()=>(0,S.p)("winPagehide",[(0,j.t)()],void 0,z.T,this.ee)),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9981))))}}var Z=r(3969);class q extends U{static featureName=Z.TZ;constructor(e){super(e,Z.TZ),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9623)))}}new G({features:[F,Y,q],loaderType:"lite"})})()})();</script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0">
+	<meta name="format-detection" content="telephone=no">
+
+
+
+	
+
+	<link rel="profile" href="http://gmpg.org/xfn/11">
+	<link rel="pingback" href="https://www.bromontmontagne.com/xmlrpc.php">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Conditions d&#039;utilisations - Bromont, montagne d&#039;expériences</title>
+	<link rel="canonical" href="https://www.bromontmontagne.com/conditions-dutilisations/" />
+	<meta property="og:locale" content="fr_CA" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Conditions d&#039;utilisations - Bromont, montagne d&#039;expériences" />
+	<meta property="og:url" content="https://www.bromontmontagne.com/conditions-dutilisations/" />
+	<meta property="og:site_name" content="Bromont, montagne d&#039;expériences" />
+	<meta property="article:modified_time" content="2021-07-29T17:54:38+00:00" />
+	<meta property="og:image" content="https://www.bromontmontagne.com/wp-content/uploads/2020/08/BME-partage_FB.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="17 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.bromontmontagne.com\/conditions-dutilisations\/","url":"https:\/\/www.bromontmontagne.com\/conditions-dutilisations\/","name":"Conditions d'utilisations - Bromont, montagne d&#039;expériences","isPartOf":{"@id":"https:\/\/www.bromontmontagne.com\/#website"},"datePublished":"2020-10-09T13:30:28+00:00","dateModified":"2021-07-29T17:54:38+00:00","breadcrumb":{"@id":"https:\/\/www.bromontmontagne.com\/conditions-dutilisations\/#breadcrumb"},"inLanguage":"fr-CA","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.bromontmontagne.com\/conditions-dutilisations\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.bromontmontagne.com\/conditions-dutilisations\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https:\/\/www.bromontmontagne.com\/"},{"@type":"ListItem","position":2,"name":"Conditions d&#8217;utilisations"}]},{"@type":"WebSite","@id":"https:\/\/www.bromontmontagne.com\/#website","url":"https:\/\/www.bromontmontagne.com\/","name":"Bromont, montagne d&#039;expériences","description":"","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.bromontmontagne.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"fr-CA"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//platform-api.sharethis.com' />
+<link rel='dns-prefetch' href='//cdn.jsdelivr.net' />
+<link rel='dns-prefetch' href='//cdn.plyr.io' />
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Bromont, montagne d&#039;expériences &raquo; Feed" href="https://www.bromontmontagne.com/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.bromontmontagne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bromontmontagne.com%2Fconditions-dutilisations%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.bromontmontagne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bromontmontagne.com%2Fconditions-dutilisations%2F&#038;format=xml" />
+		<style>
+			.lazyload,
+			.lazyloading {
+				max-width: 100%;
+			}
+		</style>
+		<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*wp_block_styles_on_demand_placeholder:6b19c7f112f94*/
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='sr7css-css' href='//www.bromontmontagne.com/wp-content/plugins/revslider/public/css/sr7.css?ver=6.7.58' media='all' />
+<link rel='stylesheet' id='cmplz-general-css' href='https://www.bromontmontagne.com/wp-content/plugins/complianz-gdpr-premium/assets/css/cookieblocker.min.css?ver=1796025505' media='all' />
+<link rel='stylesheet' id='theme-style-css' href='https://www.bromontmontagne.com/wp-content/themes/Bromont/style.css?ver=7.1.4' media='all' />
+<link rel='stylesheet' id='wpb-google-font-worksans-css' href='https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&#038;display=swap&#038;ver=7.1.4' media='all' />
+<link rel='stylesheet' id='css-slick-css' href='//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css?ver=7.1.4' media='all' />
+<link rel='stylesheet' id='css-plyr-css' href='https://cdn.plyr.io/3.6.1/plyr.css?ver=7.1.4' media='all' />
+<link rel='stylesheet' id='theme-style-global-css' href='https://www.bromontmontagne.com/wp-content/themes/Bromont/css/style-min.css?ver=1796025508' media='all' />
+<link rel='stylesheet' id='theme-style-responsive-css' href='https://www.bromontmontagne.com/wp-content/themes/Bromont/css/responsive-min.css?ver=1796025508' media='all' />
+<link rel='stylesheet' id='js_composer_front-css' href='//www.bromontmontagne.com/wp-content/uploads/js_composer/js_composer_front_custom.css?ver=9.2' media='all' />
+<style id="js_composer_front-inline-css">
+@media (min-width: 1200px){.vc_hidden-xl{display:none!important}}@media (min-width: 1024px) and (max-width: 1199px){.vc_hidden-lg{display:none!important}}@media (min-width: 768px) and (max-width: 1023px){.vc_hidden-md{display:none!important}}@media (min-width: 640px) and (max-width: 767px){.vc_hidden-sm{display:none!important}}@media (max-width: 639px){.vc_hidden-xs{display:none!important}}
+/*# sourceURL=js_composer_front-inline-css */
+</style>
+<link rel='stylesheet' id='cmplz-banner-1-optin-css' href='https://www.bromontmontagne.com/wp-content/uploads/complianz/css/banner-1-optin.css?ver=1796661511' media='all' />
+<script async data-wp-strategy="async" id="tp-tools-js" src="//www.bromontmontagne.com/wp-content/plugins/revslider/public/js/libs/tptools.js?ver=6.7.58"></script>
+<script async data-wp-strategy="async" id="sr7-js" src="//www.bromontmontagne.com/wp-content/plugins/revslider/public/js/sr7.js?ver=6.7.58"></script>
+<script id="simple-share-buttons-adder-mu-js" src="//platform-api.sharethis.com/js/sharethis.js?ver=8.7.2#property=664cf69c6e97910019e3aaea&#038;product=gdpr-compliance-tool-v2&#038;source=simple-share-buttons-adder-wordpress"></script>
+<script id="jquery-core-js" src="https://www.bromontmontagne.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.bromontmontagne.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="js-plyr-js" src="https://cdn.plyr.io/3.6.1/plyr.js?ver=6"></script>
+<script id="afterresize-js" src="https://www.bromontmontagne.com/wp-content/themes/Bromont/js/jquery.afterresize.min.js?ver=6"></script>
+<script></script><link rel="https://api.w.org/" href="https://www.bromontmontagne.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.bromontmontagne.com/wp-json/wp/v2/pages/11160" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.bromontmontagne.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.4" />
+<link rel='shortlink' href='https://www.bromontmontagne.com/?p=11160' />
+<meta name="generator" content="WPML ver:5.4.2 stt:1,4;" />
+			<style>.cmplz-hidden {
+					display: none !important;
+				}
+
+				/* Sizes the close icon before the banner stylesheet arrives. The
+					same rule is in the generated sheet, and the template carries
+					width/height attributes — but templates/cookiebanner.php is
+					theme-overridable, so a copied template only gets it here. */
+				.cmplz-cookiebanner .cmplz-close svg {
+					width: 20px;
+					height: 20px;
+				}</style>
+				<link rel="apple-touch-icon" sizes="180x180" href="/wp-content/uploads/fbrfg/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/wp-content/uploads/fbrfg/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/wp-content/uploads/fbrfg/favicon-16x16.png">
+<link rel="manifest" href="/wp-content/uploads/fbrfg/site.webmanifest">
+<link rel="mask-icon" href="/wp-content/uploads/fbrfg/safari-pinned-tab.svg" color="#17273e">
+<link rel="shortcut icon" href="/wp-content/uploads/fbrfg/favicon.ico">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-config" content="/wp-content/uploads/fbrfg/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+		<script>
+		(function(h,o,t,j,a,r){
+			h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+			h._hjSettings={hjid:3316996,hjsv:5};
+			a=o.getElementsByTagName('head')[0];
+			r=o.createElement('script');r.async=1;
+			r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+			a.appendChild(r);
+		})(window,document,'//static.hotjar.com/c/hotjar-','.js?sv=');
+		</script>
+				<script>
+			document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+		</script>
+				<style>
+			.no-js img.lazyload {
+				display: none;
+			}
+
+			figure.wp-block-image img.lazyloading {
+				min-width: 150px;
+			}
+
+			.lazyload,
+			.lazyloading {
+				--smush-placeholder-width: 100px;
+				--smush-placeholder-bg-max-width: 120px;
+				--smush-placeholder-aspect-ratio: 1/1;
+				width: var(--smush-image-width, var(--smush-placeholder-width)) !important;
+				aspect-ratio: var(--smush-image-aspect-ratio, var(--smush-placeholder-aspect-ratio)) !important;
+			}
+
+						.lazyload, .lazyloading {
+				opacity: 0;
+			}
+
+			.lazyloaded {
+				opacity: 1;
+				transition: opacity 400ms;
+				transition-delay: 0ms;
+			}
+
+					</style>
+		<meta name="generator" content="Powered by WPBakery Page Builder - drag and drop page builder for WordPress."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<meta name="generator" content="Powered by Slider Revolution 6.7.58 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface." />
+	<script src="https://static.skitude.com/applications/218b8a6bdcb96882784ad8367bbe95d2585eb9f2ab02aeaa0b071c719de3aa12/smartbanner/smartbanner_fr.js"></script><meta name="apple-itunes-app" content="app-id=6695745544"> 
+<script>
+	window._tpt			??= {};
+	window.SR7			??= {};
+	_tpt.R				??= {};
+	_tpt.R.fonts		??= {};
+	_tpt.R.fonts.customFonts??= {};
+	SR7.devMode			=  false;
+	SR7.F 				??= {};
+	SR7.G				??= {};
+	SR7.LIB				??= {};
+	SR7.E				??= {};
+	SR7.E.gAddons		??= {};
+	SR7.E.php 			??= {};
+	SR7.E.nonce			= '39f5bef981';
+	SR7.E.ajaxurl		= 'https://www.bromontmontagne.com/wp-admin/admin-ajax.php';
+	SR7.E.resturl		= 'https://www.bromontmontagne.com/wp-json/';
+	SR7.E.slug_path		= 'revslider/revslider.php';
+	SR7.E.slug			= 'revslider';
+	SR7.E.plugin_url	= 'https://www.bromontmontagne.com/wp-content/plugins/revslider/';
+	SR7.E.wp_plugin_url = 'https://www.bromontmontagne.com/wp-content/plugins/';
+	SR7.E.revision		= '6.7.58';
+	SR7.E.fontBaseUrl	= '//fonts.googleapis.com/css2?family=';
+	SR7.G.breakPoints 	= [1240,1024,778,480];
+	SR7.G.fSUVW 		= false;
+	SR7.E.modules 		= ['module','page','slide','layer','draw','animate','srtools','canvas','defaults','carousel','navigation','media','modifiers','migration'];
+	SR7.E.libs 			= ['WEBGL'];
+	SR7.E.css 			= ['csslp','cssbtns','cssfilters','cssnav','cssmedia'];
+	SR7.E.resources		= {};
+	SR7.E.ytnc			= false;
+	SR7.E.wpml			??= {};
+	SR7.E.wpml.lang		= 'fr';
+	SR7.JSON			??= {};
+/*! Slider Revolution 7.0 - Page Processor */
+!function(){"use strict";window.SR7??={},window._tpt??={},SR7.version="Slider Revolution 6.7.40",_tpt.getMobileZoom=()=>_tpt.is_mobile?document.documentElement.clientWidth/window.innerWidth:1,_tpt.getWinDim=function(t){_tpt.screenHeightWithUrlBar??=window.innerHeight;let e=SR7.F?.modal?.visible&&SR7.M[SR7.F.module.getIdByAlias(SR7.F.modal.requested)];_tpt.scrollBar=window.innerWidth!==document.documentElement.clientWidth||e&&window.innerWidth!==e.c.module.clientWidth,_tpt.winW=_tpt.getMobileZoom()*window.innerWidth-(_tpt.scrollBar||"prepare"==t?_tpt.scrollBarW??_tpt.mesureScrollBar():0),_tpt.winH=_tpt.getMobileZoom()*window.innerHeight,_tpt.winWAll=document.documentElement.clientWidth},_tpt.getResponsiveLevel=function(t,e){return SR7.G.fSUVW?_tpt.closestGE(t,window.innerWidth):_tpt.closestGE(t,_tpt.winWAll)},_tpt.mesureScrollBar=function(){let t=document.createElement("div");return t.className="RSscrollbar-measure",t.style.width="100px",t.style.height="100px",t.style.overflow="scroll",t.style.position="absolute",t.style.top="-9999px",document.body.appendChild(t),_tpt.scrollBarW=t.offsetWidth-t.clientWidth,document.body.removeChild(t),_tpt.scrollBarW},_tpt.loadCSS=async function(t,e,s){return s?_tpt.R.fonts.required[e].status=1:(_tpt.R[e]??={},_tpt.R[e].status=1),new Promise((i,n)=>{if(_tpt.isStylesheetLoaded(t))s?_tpt.R.fonts.required[e].status=2:_tpt.R[e].status=2,i();else{const o=document.createElement("link");o.rel="stylesheet";let l="text",r="css";o["type"]=l+"/"+r,o.href=t,o.onload=()=>{s?_tpt.R.fonts.required[e].status=2:_tpt.R[e].status=2,i()},o.onerror=()=>{s?_tpt.R.fonts.required[e].status=3:_tpt.R[e].status=3,n(new Error(`Failed to load CSS: ${t}`))},document.head.appendChild(o)}})},_tpt.addContainer=function(t){const{tag:e="div",id:s,class:i,datas:n,textContent:o,iHTML:l}=t,r=document.createElement(e);if(s&&""!==s&&(r.id=s),i&&""!==i&&(r.className=i),n)for(const[t,e]of Object.entries(n))"style"==t?r.style.cssText=e:r.setAttribute(`data-${t}`,e);return o&&(r.textContent=o),l&&(r.innerHTML=l),r},_tpt.collector=function(){return{fragment:new DocumentFragment,add(t){var e=_tpt.addContainer(t);return this.fragment.appendChild(e),e},append(t){t.appendChild(this.fragment)}}},_tpt.isStylesheetLoaded=function(t){let e=t.split("?")[0];return Array.from(document.querySelectorAll('link[rel="stylesheet"], link[rel="preload"]')).some(t=>t.href.split("?")[0]===e)},_tpt.preloader={requests:new Map,preloaderTemplates:new Map,show:function(t,e){if(!e||!t)return;const{type:s,color:i}=e;if(s<0||"off"==s)return;const n=`preloader_${s}`;let o=this.preloaderTemplates.get(n);o||(o=this.build(s,i),this.preloaderTemplates.set(n,o)),this.requests.has(t)||this.requests.set(t,{count:0});const l=this.requests.get(t);clearTimeout(l.timer),l.count++,1===l.count&&(l.timer=setTimeout(()=>{l.preloaderClone=o.cloneNode(!0),l.anim&&l.anim.kill(),void 0!==_tpt.gsap?l.anim=_tpt.gsap.fromTo(l.preloaderClone,1,{opacity:0},{opacity:1}):l.preloaderClone.classList.add("sr7-fade-in"),t.appendChild(l.preloaderClone)},150))},hide:function(t){if(!this.requests.has(t))return;const e=this.requests.get(t);e.count--,e.count<0&&(e.count=0),e.anim&&e.anim.kill(),0===e.count&&(clearTimeout(e.timer),e.preloaderClone&&(e.preloaderClone.classList.remove("sr7-fade-in"),e.anim=_tpt.gsap.to(e.preloaderClone,.3,{opacity:0,onComplete:function(){e.preloaderClone.remove()}})))},state:function(t){if(!this.requests.has(t))return!1;return this.requests.get(t).count>0},build:(t,e="#ffffff",s="")=>{if(t<0||"off"===t)return null;const i=parseInt(t);if(t="prlt"+i,isNaN(i))return null;if(_tpt.loadCSS(SR7.E.plugin_url+"public/css/preloaders/t"+i+".css","preloader_"+t),isNaN(i)||i<6){const n=`background-color:${e}`,o=1===i||2==i?n:"",l=3===i||4==i?n:"",r=_tpt.collector();["dot1","dot2","bounce1","bounce2","bounce3"].forEach(t=>r.add({tag:"div",class:t,datas:{style:l}}));const d=_tpt.addContainer({tag:"sr7-prl",class:`${t} ${s}`,datas:{style:o}});return r.append(d),d}{let n={};if(7===i){let t;e.startsWith("#")?(t=e.replace("#",""),t=`rgba(${parseInt(t.substring(0,2),16)}, ${parseInt(t.substring(2,4),16)}, ${parseInt(t.substring(4,6),16)}, `):e.startsWith("rgb")&&(t=e.slice(e.indexOf("(")+1,e.lastIndexOf(")")).split(",").map(t=>t.trim()),t=`rgba(${t[0]}, ${t[1]}, ${t[2]}, `),t&&(n.style=`border-top-color: ${t}0.65); border-bottom-color: ${t}0.15); border-left-color: ${t}0.65); border-right-color: ${t}0.15)`)}else 12===i&&(n.style=`background:${e}`);const o=[10,0,4,2,5,9,0,4,4,2][i-6],l=_tpt.collector(),r=l.add({tag:"div",class:"sr7-prl-inner",datas:n});Array.from({length:o}).forEach(()=>r.appendChild(l.add({tag:"span",datas:{style:`background:${e}`}})));const d=_tpt.addContainer({tag:"sr7-prl",class:`${t} ${s}`});return l.append(d),d}}},SR7.preLoader={show:(t,e)=>{"off"!==(SR7.M[t]?.settings?.pLoader?.type??"off")&&_tpt.preloader.show(e||SR7.M[t].c.module,SR7.M[t]?.settings?.pLoader??{color:"#fff",type:10})},hide:(t,e)=>{"off"!==(SR7.M[t]?.settings?.pLoader?.type??"off")&&_tpt.preloader.hide(e||SR7.M[t].c.module)},state:(t,e)=>_tpt.preloader.state(e||SR7.M[t].c.module)},_tpt.prepareModuleHeight=function(t){window.SR7.M??={},window.SR7.M[t.id]??={},"ignore"==t.googleFont&&(SR7.E.ignoreGoogleFont=!0);let e=window.SR7.M[t.id];if(null==_tpt.scrollBarW&&_tpt.mesureScrollBar(),e.c??={},e.states??={},e.settings??={},e.settings.size??={},t.fixed&&(e.settings.fixed=!0),e.c.module=document.querySelector("sr7-module#"+t.id),e.c.adjuster=e.c.module.getElementsByTagName("sr7-adjuster")[0],e.c.content=e.c.module.getElementsByTagName("sr7-content")[0],"carousel"==t.type&&(e.c.carousel=e.c.content.getElementsByTagName("sr7-carousel")[0]),null==e.c.module||null==e.c.module)return;t.plType&&t.plColor&&(e.settings.pLoader={type:t.plType,color:t.plColor}),void 0===t.plType||"off"===t.plType||SR7.preLoader.state(t.id)&&SR7.preLoader.state(t.id,e.c.module)||SR7.preLoader.show(t.id,e.c.module),_tpt.winW||_tpt.getWinDim("prepare"),_tpt.getWinDim();let s=""+e.c.module.dataset?.modal;"modal"==s||"true"==s||"undefined"!==s&&"false"!==s||(e.settings.size.fullWidth=t.size.fullWidth,e.LEV??=_tpt.getResponsiveLevel(window.SR7.G.breakPoints,t.id),t.vpt=_tpt.fillArray(t.vpt,5),e.settings.vPort=t.vpt[e.LEV],void 0!==t.el&&"720"==t.el[4]&&t.gh[4]!==t.el[4]&&"960"==t.el[3]&&t.gh[3]!==t.el[3]&&"768"==t.el[2]&&t.gh[2]!==t.el[2]&&delete t.el,e.settings.size.height=null==t.el||null==t.el[e.LEV]||0==t.el[e.LEV]||"auto"==t.el[e.LEV]?_tpt.fillArray(t.gh,5,-1):_tpt.fillArray(t.el,5,-1),e.settings.size.width=_tpt.fillArray(t.gw,5,-1),e.settings.size.minHeight=_tpt.fillArray(t.mh??[0],5,-1),e.cacheSize={fullWidth:e.settings.size?.fullWidth,fullHeight:e.settings.size?.fullHeight},void 0!==t.off&&(t.off?.t&&(e.settings.size.m??={})&&(e.settings.size.m.t=t.off.t),t.off?.b&&(e.settings.size.m??={})&&(e.settings.size.m.b=t.off.b),t.off?.l&&(e.settings.size.p??={})&&(e.settings.size.p.l=t.off.l),t.off?.r&&(e.settings.size.p??={})&&(e.settings.size.p.r=t.off.r),e.offsetPrepared=!0),_tpt.updatePMHeight(t.id,t,!0))},_tpt.updatePMHeight=(t,e,s)=>{let i=SR7.M[t];var n=i.settings.size.fullWidth?_tpt.winW:i.c.module.parentNode.offsetWidth;n=0===n||isNaN(n)?_tpt.winW:n;let o=i.settings.size.width[i.LEV]||i.settings.size.width[i.LEV++]||i.settings.size.width[i.LEV--]||n,l=i.settings.size.height[i.LEV]||i.settings.size.height[i.LEV++]||i.settings.size.height[i.LEV--]||0,r=i.settings.size.minHeight[i.LEV]||i.settings.size.minHeight[i.LEV++]||i.settings.size.minHeight[i.LEV--]||0;if(l="auto"==l?0:l,l=parseInt(l),"carousel"!==e.type&&(n-=parseInt(e.onw??0)||0),i.MP=!i.settings.size.fullWidth&&n<o||_tpt.winW<o?Math.min(1,n/o):1,e.size.fullScreen||e.size.fullHeight){let t=parseInt(e.fho)||0,s=(""+e.fho).indexOf("%")>-1;e.newh=_tpt.winH-(s?_tpt.winH*t/100:t)}else e.newh=i.MP*Math.max(l,r);if(e.newh+=(parseInt(e.onh??0)||0)+(parseInt(e.carousel?.pt)||0)+(parseInt(e.carousel?.pb)||0),void 0!==e.slideduration&&(e.newh=Math.max(e.newh,parseInt(e.slideduration)/3)),e.shdw&&_tpt.buildShadow(e.id,e),i.c.adjuster.style.height=e.newh+"px",i.c.module.style.height=e.newh+"px",i.c.content.style.height=e.newh+"px",i.states.heightPrepared=!0,i.dims??={},i.dims.moduleRect=i.c.module.getBoundingClientRect(),i.c.content.style.left="-"+i.dims.moduleRect.left+"px",!i.settings.size.fullWidth)return s&&requestAnimationFrame(()=>{n!==i.c.module.parentNode.offsetWidth&&_tpt.updatePMHeight(e.id,e)}),void _tpt.bgStyle(e.id,e,window.innerWidth==_tpt.winW,!0);_tpt.bgStyle(e.id,e,window.innerWidth==_tpt.winW,!0),requestAnimationFrame(function(){s&&requestAnimationFrame(()=>{n!==i.c.module.parentNode.offsetWidth&&_tpt.updatePMHeight(e.id,e)})}),i.earlyResizerFunction||(i.earlyResizerFunction=function(){requestAnimationFrame(function(){_tpt.getWinDim(),_tpt.moduleDefaults(e.id,e),_tpt.updateSlideBg(t,!0)})},window.addEventListener("resize",i.earlyResizerFunction))},_tpt.buildShadow=function(t,e){let s=SR7.M[t];null==s.c.shadow&&(s.c.shadow=document.createElement("sr7-module-shadow"),s.c.shadow.classList.add("sr7-shdw-"+e.shdw),s.c.content.appendChild(s.c.shadow))},_tpt.bgStyle=async(t,e,s,i,n)=>{const o=SR7.M[t];if((e=e??o.settings).fixed&&!o.c.module.classList.contains("sr7-top-fixed")&&(o.c.module.classList.add("sr7-top-fixed"),o.c.module.style.position="fixed",o.c.module.style.width="100%",o.c.module.style.top="0px",o.c.module.style.left="0px",o.c.module.style.pointerEvents="none",o.c.module.style.zIndex=5e3,o.c.content.style.pointerEvents="none"),null==o.c.bgcanvas){let t=document.createElement("sr7-module-bg"),l=!1;if("string"==typeof e?.bg?.color&&e?.bg?.color.includes("{"))if(_tpt.gradient&&_tpt.gsap)e.bg.color=_tpt.gradient.convert(e.bg.color);else try{let t=JSON.parse(e.bg.color);(t?.orig||t?.string)&&(e.bg.color=JSON.parse(e.bg.color))}catch(t){return}let r="string"==typeof e?.bg?.color?e?.bg?.color||"transparent":e?.bg?.color?.string??e?.bg?.color?.orig??e?.bg?.color?.color??"transparent";if(t.style["background"+(String(r).includes("grad")?"":"Color")]=r,("transparent"!==r||n)&&(l=!0),o.offsetPrepared&&(t.style.visibility="hidden"),e?.bg?.image?.src&&(t.style.backgroundImage=`url(${e?.bg?.image.src})`,t.style.backgroundSize=""==(e.bg.image?.size??"")?"cover":e.bg.image.size,t.style.backgroundPosition=e.bg.image.position,t.style.backgroundRepeat=""==e.bg.image.repeat||null==e.bg.image.repeat?"no-repeat":e.bg.image.repeat,l=!0),!l)return;o.c.bgcanvas=t,e.size.fullWidth?t.style.width=_tpt.winW-(s&&_tpt.winH<document.body.offsetHeight?_tpt.scrollBarW:0)+"px":i&&(t.style.width=o.c.module.offsetWidth+"px"),e.sbt?.use?o.c.content.appendChild(o.c.bgcanvas):o.c.module.appendChild(o.c.bgcanvas)}o.c.bgcanvas.style.height=void 0!==e.newh?e.newh+"px":("carousel"==e.type?o.dims.module.h:o.dims.content.h)+"px",o.c.bgcanvas.style.left=!s&&e.sbt?.use||o.c.bgcanvas.closest("SR7-CONTENT")?"0px":"-"+(o?.dims?.moduleRect?.left??0)+"px"},_tpt.updateSlideBg=function(t,e){const s=SR7.M[t];let i=s.settings;s?.c?.bgcanvas&&(i.size.fullWidth?s.c.bgcanvas.style.width=_tpt.winW-(e&&_tpt.winH<document.body.offsetHeight?_tpt.scrollBarW:0)+"px":preparing&&(s.c.bgcanvas.style.width=s.c.module.offsetWidth+"px"))},_tpt.moduleDefaults=(t,e)=>{let s=SR7.M[t];null!=s&&null!=s.c&&null!=s.c.module&&(s.dims??={},s.dims.moduleRect=s.c.module.getBoundingClientRect(),s.c.content.style.left="-"+s.dims.moduleRect.left+"px",s.c.content.style.width=_tpt.winW-_tpt.scrollBarW+"px","carousel"==e.type&&(s.c.module.style.overflow="visible"),_tpt.bgStyle(t,e,window.innerWidth==_tpt.winW))},_tpt.getOffset=t=>{var e=t.getBoundingClientRect(),s=window.pageXOffset||document.documentElement.scrollLeft,i=window.pageYOffset||document.documentElement.scrollTop;return{top:e.top+i,left:e.left+s}},_tpt.fillArray=function(t,e){let s,i;t=Array.isArray(t)?t:[t];let n=Array(e),o=t.length;for(i=0;i<t.length;i++)n[i+(e-o)]=t[i],null==s&&"#"!==t[i]&&(s=t[i]);for(let t=0;t<e;t++)void 0!==n[t]&&"#"!=n[t]||(n[t]=s),s=n[t];return n},_tpt.closestGE=function(t,e){let s=Number.MAX_VALUE,i=-1;for(let n=0;n<t.length;n++)t[n]-1>=e&&t[n]-1-e<s&&(s=t[n]-1-e,i=n);return++i}}();</script>
+<noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript>	
+
+	</head>
+
+<body class="wp-singular page-template-default page page-id-11160 wp-theme-Bromont wpb-js-composer js-comp-ver-9.2 vc_responsive">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe data-src="https://www.googletagmanager.com/ns.html?id=GTM-T2T97HF"
+			height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==" class="lazyload" data-load-mode="0"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+	
+<!--  Mini Dashboard -->
+<div class="wrap_conditions">
+	<div class="fond_conditions"></div>
+	<div class="right_conditions">
+		<div class="step_menu ">
+
+
+			<h4 class="date_encours">
+				Aujourd’hui, Mercredi 9 Décembre			</h4>
+						<div id="liste_not-event" class="box-dash">
+
+				
+						<div class="recap-event">
+							<span class="titre_petit">
+								Téléchargez l’application!</span>
+							<p>
+								Soyez branché en direct sur la montagne avec notre nouvelle application Bromont. Conçue pour vous offrir une expérience enrichie avant, pendant, et après vos journéee sur les pistes.
+																	<a href="https://www.bromontmontagne.com/informations-generales/lappli-mobile-pour-etre-branche-en-direct-sur-la-montagne/" target="_self" ">En savoir plus </a>
+          
+          </p>
+        </div>
+      
+						<div class="recap-event">
+							<span class="titre_petit">
+								Boutique Hors-Piste</span>
+							<p>
+								La Boutique Hors-Piste est prête pour l’hiver! Découvrez les nouveautés de la saison et équipez-vous pour vos prochaines journées sur les pistes. Rendez-vous au pied de l’hôtel pour découvrir notre sélection. 
+																	<a href="https://www.bromontmontagne.com/boutique/" target="_self" ">En savoir plus</a>
+          
+          </p>
+        </div>
+      
+    </div>
+
+    <div class=" box-dash clearfix" id="recap-conditions">
+										<div class="toggle_mesure" id="mesure_recap">
+											<span id="metric">Cm<!--°C--></span>
+											<span id="imperial">Po <!--°F--></span>
+										</div>
+
+
+										<div class="recap col3">
+											<strong class="accumulation-title">
+												<span class="titre_petit">Accumulation</span>
+												<span>24&nbsp;hrs</span>
+											</strong>
+											<div></div><i class="flocon-bleu"></i>
+											<div class="data_metric infos-contitions txt-data">
+												1 cm
+												<span class="txt-data-label">
+											</div>
+											<div class="data_imp infos-contitions txt-data">
+												0												po
+											</div>
+
+										</div>
+
+
+										<div class="recap col2">
+											
+											<strong class="titre_petit">Surface</strong>
+											<div class="detailConditions ">
+												--											</div>
+											<strong class="titre_petit">Base</strong>
+											<div class="detailConditions">
+												--											</div>
+											<strong class="titre_petit">Couverture</strong>
+											<div class="detailConditions">
+												--											</div>
+
+
+										</div>
+
+																				<div class="clearfix"></div>
+										<a href="https://www.bromontmontagne.com/conditions-detaillees/" class="plus_details">
+										Conditions détaillées</a>
+						</div>
+
+						<div id="recap-horaire" class="box-dash ">
+							<div class="horaire">
+								<span class="titre_petit">
+									Horaire</span>
+
+								<span class="txt-data">
+									Fermé </span>
+							</div>
+							<div class="clearfix"></div>
+							<a href="https://www.bromontmontagne.com/horaire-detaille/" class="plus_details">
+							Horaire versants</a>
+
+						</div>
+
+						
+						<div id="recap-pistes" class="box-dash ">
+
+							<div class="recap col3">
+								<div class="titre_petit">
+									Pistes ouvertes								</div>
+								<div class="col2"><i class="ico-jour"></i><span class="txt-data">0</span></div>
+								<div class="col2"><i class="ico-soir"></i><span class="txt-data">0</span></div>
+							</div>
+							<div class="recap col3">
+								<div class="titre_petit">
+									Versants ouverts								</div>
+								<div class="col2 "><i class="ico-jour"></i><span class="txt-data">0</span></div>
+								<div class="col2"><i class="ico-soir"></i><span class="txt-data">0</span></div>
+							</div>
+							<div class="clearfix"></div>
+							
+							<a href="https://www.bromontmontagne.com/conditions-detaillees/" class="plus_details">
+							Détails</a>
+						</div>
+
+						<div class="maj-time">
+							Mise à jour le 							09-12-2026 13:16:51						</div>
+
+						<a href="https://www.bromontmontagne.com/webcams/" class="button outline-blue">
+						webcams</a>
+			</div>
+			<div class="close_conditions step_menu">
+				Fermer			</div>
+		</div>
+
+	</div>
+		<!--  .wrap_menu -->
+	<div class="wrap_menu">
+		<div class="fond_menu"></div>
+		<div class="right_menu">
+
+			<div class="top-wrap">
+				<div class="search-btn step_menu">
+					Rechercher				</div>
+				<a href="https://www.bromontmontagne.com/en/terms-conditions/" class="lang step_menu" data-lang="en">English</a>									<a href="https://bromont-montagne.secure-cdn.na2.accessoticketing.com/profile-login/signin?l=fr-ca" target="_blank" class="btn-connect step_menu">Se connecter</a>
+					
+									<a href="https://www.bromontmontagne.com/emplois/" class="btn-connect step_menu">Emplois</a>
+							</div>
+
+			
+			<div class="zone_menu step_menu">
+									
+					<a id="btn-achat-menu" href="#"  data-accesso-launch
+						class="button outline-blanc">
+						Achat</a>
+								<div class="close_menu step_menu">
+					Fermer				</div>
+			</div>
+
+			<div class="clearfix"></div>
+			<form role="search" method="get" class="search-form" action="https://www.bromontmontagne.com/">
+
+	<input type=text class="search-field" required
+				 placeholder="Écrire ici…"
+				 value="" name="s"
+				 title="Recherche pour :" />
+
+	<input type="submit" class="search-submit screen-reader-text"
+				 value="Rechercher" />
+</form>
+							<div class="menu-saison active step_menu">
+					<div class="titre_saison ">
+						Hiver					</div>
+					<nav id="site-navigation-hiver" class="main-navigation ">
+												<div class="menu-menu-hiver-container"><ul id="menu-menu-hiver" class="nav-menu"><li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Quoi faire</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/ski-planche-neige/" class="mainMenu menu-link sub-menu-link " data-titre="Ski et planche à neige" >Ski et planche à neige</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/randonnee-alpine/" class="mainMenu menu-link sub-menu-link " data-titre="Randonnée alpine" >Randonnée alpine</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/snowprks/" class="mainMenu menu-link sub-menu-link " data-titre="Parcs à neige" >Parcs à neige</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/balade-en-telecabine-hiver/" class="mainMenu menu-link sub-menu-link " data-titre="Balade en télécabine" >Balade en télécabine</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/randonnee-alpine/" class="mainMenu menu-link sub-menu-link " data-titre="Raquette" >Raquette</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/affaires-groupes-et-celebrations/" class="mainMenu menu-link sub-menu-link " data-titre="Affaires, groupes et célébrations" >Affaires, groupes et célébrations</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Billets et abonnements</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/abonnements-ski/" class="mainMenu menu-link sub-menu-link " data-titre="Abonnements ski" >Abonnements ski</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/billets-ski/" class="mainMenu menu-link sub-menu-link " data-titre="Billets ski" >Billets ski</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="https://www.bromontmontagne.com/billets-ski/#Billetsmultijours" class="mainMenu menu-link sub-menu-link " data-titre="Billets multi-jours Apex" >Billets multi-jours Apex</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="https://www.lestgo.ca/fr" class="mainMenu menu-link sub-menu-link " data-titre="Billets multi-jours L&#8217;Est Go" >Billets multi-jours L&#8217;Est Go</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/mountain_collective/" class="mainMenu menu-link sub-menu-link " data-titre="Mountain Collective" >Mountain Collective</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Planifier votre visite</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/decouvrir-la-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Découvrir la montagne" >Découvrir la montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/horaire-detaille/?act=1" class="mainMenu menu-link sub-menu-link " data-titre="Horaire détaillé" >Horaire détaillé</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/premiers-virages/" class="mainMenu menu-link sub-menu-link " data-titre="Premiers virages" >Premiers virages</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/hebergement/" class="mainMenu menu-link sub-menu-link " data-titre="Hébergement" >Hébergement</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/cartes-de-la-montagne/?act=1" class="mainMenu menu-link sub-menu-link " data-titre="Cartes de la montagne" >Cartes de la montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/stationnements-et-navette/" class="mainMenu menu-link sub-menu-link " data-titre="Stationnements et navette" >Stationnements et navette</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="/evenements/" class="mainMenu menu-link sub-menu-link " data-titre="Événements" >Événements</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/snowprks/" class="mainMenu menu-link sub-menu-link " data-titre="SnowPrks" >SnowPrks</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Services</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/ecole-sur-neige/" class="mainMenu menu-link sub-menu-link " data-titre="École sur neige" >École sur neige</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/atelier/?act=1" class="mainMenu menu-link sub-menu-link " data-titre="Atelier" >Atelier</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/location-equipement/?act=1" class="mainMenu menu-link sub-menu-link " data-titre="Location" >Location</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/boutique/?act=1" class="mainMenu menu-link sub-menu-link " data-titre="Boutiques" >Boutiques</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/restauration/?act=1" class="mainMenu menu-link sub-menu-link " data-titre="Restauration" >Restauration</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Liens utiles</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/webcams/" class="mainMenu menu-link sub-menu-link " data-titre="Webcams" >Webcams</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/conditions-detaillees/" class="mainMenu menu-link sub-menu-link " data-titre="Conditions" >Conditions</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/validite-des-abonnements/" class="mainMenu menu-link sub-menu-link " data-titre="Validité des abonnements" >Validité des abonnements</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="/decouvrir-la-montage/rabais-privileges/" class="mainMenu menu-link sub-menu-link " data-titre="Rabais privilèges" >Rabais privilèges</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/commandites-dons/" class="mainMenu menu-link sub-menu-link " data-titre="Commandites sociales et dons" >Commandites sociales et dons</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/blogue/" class="mainMenu menu-link sub-menu-link " data-titre="Blogue" >Blogue</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/emplois/" class="mainMenu menu-link sub-menu-link " data-titre="Emplois" >Emplois</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/nous-joindre/" class="mainMenu menu-link sub-menu-link " data-titre="Nous joindre" >Nous joindre</a></li>
+</ul>
+</div></li>
+</ul></div>					</nav><!-- Fin Menu principal -->
+				</div> <!--  Fin menu hiver -->
+				<div class="menu-saison step_menu">
+					<div class="titre_saison ">
+						Été					</div>
+					<nav id="site-navigation-ete" class="main-navigation ">
+
+						<div class="menu-menu-ete-container"><ul id="menu-menu-ete" class="nav-menu"><li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Quoi faire</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/abonnements-et-billets-parc-aquatique/" class="mainMenu menu-link sub-menu-link " data-titre="Parc aquatique" >Parc aquatique</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/abonnements-et-billets-velo-de-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Vélo de montagne" >Vélo de montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/activites-en-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Randonnée pédestre" >Randonnée pédestre</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/activites-en-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Balade en télécabine" >Balade en télécabine</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/activites-en-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Luge de montagne" >Luge de montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/combos-activites/" class="mainMenu menu-link sub-menu-link " data-titre="Combos d’activités" >Combos d’activités</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/activites-dautomne/" class="mainMenu menu-link sub-menu-link " data-titre="Activités d’automne" >Activités d’automne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/affaires-groupes-et-celebrations/" class="mainMenu menu-link sub-menu-link " data-titre="Affaires, Groupes et célébrations" >Affaires, Groupes et célébrations</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Planifier votre visite</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/decouvrir-la-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Découvrir la montagne" >Découvrir la montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/horaire-detaille/" class="mainMenu menu-link sub-menu-link " data-titre="Horaire détaillé" >Horaire détaillé</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/premiere-visite/" class="mainMenu menu-link sub-menu-link " data-titre="Première visite" >Première visite</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/hebergement/" class="mainMenu menu-link sub-menu-link " data-titre="Hébergement" >Hébergement</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/camping-nomade-vanlife/" class="mainMenu menu-link sub-menu-link " data-titre="Camping nomade" >Camping nomade</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/cartes-de-la-montagne/" class="mainMenu menu-link sub-menu-link " data-titre="Cartes de la montagne" >Cartes de la montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/stationnements-et-navette/" class="mainMenu menu-link sub-menu-link " data-titre="Stationnements et navette" >Stationnements et navette</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="/evenements/" class="mainMenu menu-link sub-menu-link " data-titre="Événements" >Événements</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Services</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/camp-mille-aventures/" class="mainMenu menu-link sub-menu-link " data-titre="Camp mille aventures" >Camp mille aventures</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="/location-equipement/?act=3" class="mainMenu menu-link sub-menu-link " data-titre="Location vélo" >Location vélo</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/ecole-de-velo/" class="mainMenu menu-link sub-menu-link " data-titre="École de vélo" >École de vélo</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/atelier/" class="mainMenu menu-link sub-menu-link " data-titre="Atelier" >Atelier</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/location-equipement/" class="mainMenu menu-link sub-menu-link " data-titre="Location cabana/casier" >Location cabana/casier</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/restauration/" class="mainMenu menu-link sub-menu-link " data-titre="Restauration" >Restauration</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/boutique/" class="mainMenu menu-link sub-menu-link " data-titre="Boutiques" >Boutiques</a></li>
+</ul>
+</div></li>
+<li class="main-menu-item  menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children  "><span class="head_submenu "><span class="text">Liens utiles</span></span>
+<div class="wrap-sub-menu"><ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/conditions-detaillees/" class="mainMenu menu-link sub-menu-link " data-titre="Conditions" >Conditions</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/webcams/" class="mainMenu menu-link sub-menu-link " data-titre="Webcams" >Webcams</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom  "><a href="/decouvrir-la-montage/rabais-privileges/?act=2" class="mainMenu menu-link sub-menu-link " data-titre="Rabais privilèges" >Rabais privilèges</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/commandites-dons/" class="mainMenu menu-link sub-menu-link " data-titre="Commandites sociales et dons" >Commandites sociales et dons</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/blogue/" class="mainMenu menu-link sub-menu-link " data-titre="Blogue" >Blogue</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/emplois/" class="mainMenu menu-link sub-menu-link " data-titre="Emplois" >Emplois</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page  "><a href="https://www.bromontmontagne.com/nous-joindre/" class="mainMenu menu-link sub-menu-link " data-titre="Nous joindre" >Nous joindre</a></li>
+</ul>
+</div></li>
+</ul></div>					</nav><!-- Fin Menu principal -->
+				</div> <!-- Fin menu ete -->
+					</div>
+
+
+
+	</div>
+	<!--  END .wrap_menu -->
+
+		<div id="page"
+		class="hfeed site has_notification ">
+		
+		<header id="masthead" class="site-header clearfix no_header">
+			<!--  .toggle_conditions ---->
+							<div class="toggle_conditions">
+					<!--  .recap-menu-mobile  -->
+					<div class="recap-menu-mobile clearfix">
+												
+													<span class="menu-acc"><i class="flocon-bleu"></i>1cm</span>
+						
+						<span class="cta">
+							Conditions</span>
+					</div>
+					<!--  END .recap-menu-mobile  -->
+				</div>
+						<!--  END .toggle_conditions -->
+
+			<a href="https://www.bromontmontagne.com/" rel="home" class="home_link">
+								<img
+					src="https://www.bromontmontagne.com/wp-content/themes/Bromont/images/logo-bromont-full.svg"
+					width="200" height="40" alt="Bromon" class="logo-desk nolazy" />
+				<img src="https://www.bromontmontagne.com/wp-content/themes/Bromont/images/logo-bromont-full.svg" width="200"
+					height="40"
+					alt="Bromont" class="logo-mobile nolazy" />
+			</a>
+
+			<div class="header_wrap  bg_blanc   clearfix"
+				id="headerwrap">
+				<!-- Logo  -->
+				<a href="https://www.bromontmontagne.com/" rel="home" class="logo_fixe">
+					<img src="https://www.bromontmontagne.com/wp-content/themes/Bromont/images/logo-mini.svg" width="26" height="17"
+						alt=""
+						class="nolazy" /></a>
+
+				<div class="zone_menu ">
+
+					
+											<a href="https://www.bromontmontagne.com/emplois/" id="btn-emplois-menu" class="button">Emplois</a>
+																				<a id="btn-achat-header" href="#"  data-accesso-launch class="button">Achat</a>
+																<div class="toggle_menu">Menu</div>
+				</div>
+			</div><!-- header_wrap -->
+
+
+			<!--  END .wrap_menu -->
+
+		</header><!-- .site-header -->
+
+		<div id="content" class="site-content plr-site">
+<div id="primary" class="content-area">
+  <main id="main" class="site-main">
+
+  <!-- START Header titre -->
+  <header class="header_page header_base mb65_s1">
+
+
+
+			<div class="titre_wrapper_header ">
+						<h1 class="">
+				Conditions d&#8217;utilisations			</h1>
+			
+			
+		</div>
+</header>
+<!-- END switch -->
+  <!-- END Header titre -->
+
+  
+    <div class="wrap_row plr">
+
+          <article id="page-11160" class="post-11160 page type-page status-publish hentry">
+
+    <div class="wpb-content-wrapper" id="wpb-content-root"><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<!-- Spacer -->
+<div class=" pb30_s1" style="position: relative; width: 100%;">
+
+</div><!-- Spacer -->
+
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>Vous pouvez accéder à notre Site Web (« Site ») depuis un ordinateur ou via un appareil mobile et les présentes conditions d&#8217;utilisation régiront votre utilisation de notre Site, indépendamment des moyens d&#8217;accès utilisés. Ces conditions d’utilisation contiennent des conditions obligatoires pour l’utilisation du site. Votre utilisation du site confirme votre consentement aux présentes conditions, incluant pour tout achat effectué par l’intermédiaire de ce site. Ces conditions s’appliquent à tous les utilisateurs du site quels qu’ils soient et à tout utilisateur qui contribue au contenu.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Votre compte		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>1. Lorsque vous ouvrez un Compte, il vous est demandé de fournir votre nom et votre adresse électronique et de sélectionner un mot de passe (collectivement, vos « Informations de compte »), que vous ne pouvez pas transférer à, ou partager avec tout tiers. Si quelqu&#8217;un accède à notre Site ou nos Services avec vos Informations de compte, Nous nous fions à ces Informations de compte et Nous supposons que c&#8217;est bien vous ou votre représentant qui accède au Site et aux Services. Vous êtes entièrement responsable de toute utilisation de vos Informations de compte et de toutes les Commandes et activités qui se produisent sous ou sont liées à ce Compte. Sans limiter aucun droit que Nous pouvons détenir autrement, Nous nous réservons le droit d&#8217;entreprendre toute action que Nous jugeons raisonnable et nécessaire pour garantir la sécurité du Site et de votre Compte, incluant, mais sans s&#8217;y limiter, la clôture de votre Compte, le changement de votre mot de passe ou la demande d&#8217;informations supplémentaires pour autoriser les transactions sur votre Compte. Vous acceptez d&#8217;être responsable de tous actes ou toutes omissions commis par tout utilisateur accédant au Site ou aux Services avec vos Informations de compte qui, s&#8217;ils étaient de votre fait, seraient considérés comme une violation des présentes Conditions d&#8217;utilisation. En aucun cas Nous ne pouvons être tenus responsables envers vous pour tous dommages résultants ou provenant de (i) toute action ou inaction de Notre part en vertu de cette disposition, (ii) toute violation de la confidentialité de votre Compte ou de votre mot de passe, et (iii) tout accès non autorisé à votre Compte ou utilisation non autorisée de votre mot de passe. À aucun moment vous ne pouvez utiliser le Compte de qui que ce soit d&#8217;autre sans la permission du titulaire dudit Compte. Veuillez Nous avertir immédiatement dès que vous constatez que vos Informations de compte sont utilisées sans votre autorisation. Vous acceptez de ne pas vous enregistrer avec plus d&#8217;un Compte, de ne pas enregistrer de Compte au nom d&#8217;un individu autre que vous sans l&#8217;autorisation dudit individu, ni d&#8217;enregistrer un Compte au nom d&#8217;un groupe ou d&#8217;une entité quelconque.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Suspension de votre compte		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>2. Nous pouvons mettre fin ou suspendre votre accès au Site, supprimer votre profil et tout contenu ou information que vous avez publiés sur le Site et/ou vous interdire d&#8217;utiliser ou d&#8217;accéder au Site (ou à toute partie, aspect ou fonctionnalité de ce dernier) pour quelque raison que ce soit, à tout moment et à Notre entière discrétion, avec ou sans préavis et avec effet immédiat, ce qui peut entraîner la confiscation et la destruction de toute information étant associée à vous et à vos activités liées au Site. Si vous souhaitez fermer votre compte, vous pouvez le faire en contactant notre équipe de service à la clientèle. Tous les frais payés aux termes des présentes ne sont pas remboursables. En cas de fermeture du compte, vous restez lié à vos obligations en vertu des présentes Conditions d&#8217;utilisation, y compris par les garanties que vous avez offertes, les clauses de non-responsabilité et les limitations de responsabilité. En outre, Nous ne sommes pas responsables vis-à-vis de vous ou de tout tiers pour une quelconque résiliation de votre accès au Site.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Contenu du site		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>3. À moins d’indication contraire, le Site et tout son contenu, y compris, mais sans s’y limiter, les interfaces visuelles, les fonctions interactives, les éléments graphiques, la conception, la compilation, le code informatique, les produits, le logiciel, les cotes globales des avis des utilisateurs et tous les autres éléments et composantes de ce site web, y compris le texte, les images, les illustrations, les conceptions, les icônes, les photographies, les clips et autres, et les droits d’auteurs, les marques de commerce, les présentations et autres éléments de propriété intellectuelle inclus dans ce contenu (collectivement le « contenu  Bromont, montagne d’expériences ») sont la propriété de Ski Bromont.com S.E.C. ou utilisés avec autorisation par Ski Bromont.com S.E.C.</p>
+<p>&nbsp;</p>
+<p>4. Le Site et le contenu Bromont, montagne d’expériences sont conçus uniquement à des fins d’usage personnel et non commercial. Vous pouvez télécharger ou copier le contenu et autres éléments téléchargeables affichés sur le site web pour votre usage personnel uniquement. Aucun droit, titre ou intérêt inclus dans tout élément du contenu téléchargé ne vous est transféré du fait de ce téléchargement ou de cette copie. Vous ne pouvez reproduire (excepté comme stipulé ci-dessus), publier, transmettre, distribuer, afficher, modifier, créer des œuvres dérivées, copier ou créer des présentations similaires, vendre ou exploiter d’aucune manière tout élément du Site ou du contenu Ski Bromont.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Contenu du site - Avertissement		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>5. Le Site et tout son contenu, y compris le contenu Bromont, montagne d’expériencesest mis à votre disposition « tel quel ». Ski Bromont.com S.E.C. n’offre aucune garantie, représentation ou condition, explicite, statutaire ou implicite en ce qui concerne (1) le fonctionnement et la fonctionnalité du Site, (2) l’exactitude, l’intégrité, l’intégralité, la qualité, la légalité, l’utilité, la sécurité et les droits de propriété intellectuelle de tout élément du contenu du Site et (3) les produits et les services associés au site web et à son contenu, y compris, mais sans s’y limiter, les produits et les services vendus par les entreprises figurant sur le Site. De plus, Ski Bromont.com S.E.C. réfute toute garantie explicite, statutaire ou implicite, y compris, mais sans s’y limiter, les garanties implicites de valeur marchande, de qualité marchande, de durabilité, d’adaptation à un usage particulier et d’absence de contrefaçon. Aucun avis ou renseignement, qu’il soit verbal ou écrit, que vous obtenez de Ski Bromont.com S.E.C. ou du Site ne saurait constituer une garantie, une représentation ou une condition non expressément stipulée aux présentes.</p>
+<p>&nbsp;</p>
+<p>6. Les visiteurs du Site conviennent que leur utilisation et leur confiance en tout conseil ou information obtenus à partir ou via le site est à leurs propres risques. Nous ne garantissons ni ne faisons aucune représentation concernant l&#8217;utilisation ou les résultats de l&#8217;utilisation des matériaux disponibles sur le site. Vous (et non nous ou l&#8217;un de nos affiliés) assumez l&#8217;intégralité du coût de tout entretien, réparation ou correction nécessaire.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Confidentialité		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>7. La collecte, l’utilisation et la divulgation de vos renseignements personnels provenant de votre utilisation du Site sont effectuées conformément à la politique de confidentialité de Ski Bromont.com S.E.C. (« Politique de Confidentialité »), qui se trouve au <a href="https://www.bromontmontagne.com/politique-confidentialite/">bromontmontagne.com</a> encourage à lire cette politique et à consulter ce lien régulièrement, car la politique peut être modifiée sans préavis.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Contenu d'utilisateur		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>8. Sujet à Notre Politique de Confidentialité, tout Contenu d&#8217;utilisateur que vous publiez sur ce Site, incluant tout commentaire le cas échéant, est considéré comme non confidentiel et non exclusif et peut être vu par vous et/ou par les autres utilisateurs de ce Site.</p>
+<p>&nbsp;</p>
+<p>9. Vous acceptez également que nous, nos affiliés et nos concessionnaires soyons libres d&#8217;utiliser toutes idées, concepts, savoir-faire ou techniques intégrés dans tout Contenu d&#8217;utilisateur que vous Nous envoyez à quelque fin que ce soit, y compris, mais sans s&#8217;y limiter, le développement, la fabrication et le marketing de produits, services et contenus utilisant de telles informations, sans vous en donner crédit, préavis, ou compensation ni vous demander votre approbation.</p>
+<p>&nbsp;</p>
+<p>10. Nous ne pouvons garantir que les autres utilisateurs ne copieront pas, ne modifieront pas, ne distribueront pas ou n&#8217;utiliseront pas de quelque autre manière que ce soit le Contenu d&#8217;utilisateur que vous partagez. En conséquence, si vous avez une idée ou une information que vous souhaitez garder confidentielle et/ou ne souhaitez pas voir d&#8217;autres personnes utiliser, ne la publiez pas sur le Site. Nous et nos affiliés ne sommes pas responsables de la mauvaise utilisation ou du détournement de tout Contenu d&#8217;utilisateur que vous publiez sur le Site.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Contenu d'utilisateur et votre responsabilité		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>11. Tout Contenu d’utilisateur que vous publiez sur ce Site sera choisi par vous et sera sous votre seule responsabilité. Cependant, Nous vous rappelons que le Contenu d’utilisateur ne doit pas être en conflit avec la législation applicable, les normes de moralité acceptées ou les principes énoncés dans les présentes. À cet égard, Nous Nous réservons le droit de supprimer à tout moment tout Contenu d’Utilisateur susceptible de ne pas être conforme aux présentes Conditions d&#8217;Utilisation, y compris le comportement de l&#8217;utilisateur.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Révision des soumissions		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>12. Nous n&#8217;avons aucune obligation de vérifier l&#8217;identité de tout utilisateur connecté au Site ou de superviser le Contenu d&#8217;utilisateur qui a été fourni par les utilisateurs. Vous reconnaissez que Nous pouvons ou non vérifier, surveiller, réviser, éditer ou supprimer un Contenu d&#8217;utilisateur publié par vous ou tout autre utilisateur sur le Site. Nous et nos délégués conservons le droit de modifier, déplacer, refuser, bloquer ou supprimer tout Contenu d&#8217;utilisateur, en tout ou en partie, avec ou sans raison, avec ou sans préavis. Nous et nos délégués Nous réservons aussi le droit d&#8217;accéder, lire, préserver et divulguer toute information que Nous avons des raisons raisonnables de croire nécessaire pour (i) répondre à toute loi, règlement, procédure légale ou requête gouvernementale ; (ii) appliquer les présentes Conditions d&#8217;utilisation, y compris pour enquêter sur toute violation potentielle de ces dernières ; (iii) détecter, prévenir ou résoudre les problèmes de fraude, de sécurité ou techniques ; (iv) répondre aux demandes d&#8217;assistance des utilisateurs ; ou (v) protéger nos droits, Notre propriété ou Notre sécurité, les utilisateurs du Site et le public. Dans tous les cas, Nous ne pouvons être tenus responsables des dommages de quelque nature qu&#8217;ils soient découlant de tout manquement, non-manquement ou retard dans la suppression d&#8217;un tel Contenu d&#8217;utilisateur, même lorsque Nous sommes avisés de la possibilité de tels dommages.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Non-approbation		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>13. Nous ne contrôlons pas le Contenu d&#8217;utilisateur publié sur le Site et par conséquent, Nous nous dégageons de toute responsabilité et n&#8217;offrons aucune garantie concernant ledit Contenu d&#8217;utilisateur, sa véracité, son exactitude, sa fiabilité, son intégrité ou sa qualité. Il ne ressort pas de Notre décision de déterminer si un Contenu d&#8217;utilisateur viole les droits d&#8217;autrui, et Nous n&#8217;avons aucun contrôle sur le fait que vous, ou d&#8217;autres personnes, puissiez trouver un Contenu d&#8217;utilisateur de nature offensante. Le Contenu d&#8217;utilisateur inclut les opinions, déclarations et contenus de parties tierces, pas les nôtres. Vous reconnaissez et acceptez que les informations et opinions exprimées par vous et d&#8217;autres utilisateurs dans le Contenu d&#8217;utilisateur apparaissant sur le Site ne reflètent pas nécessairement nos opinions ou celles de nos fournisseurs de contenus, conseillers, parraineurs, affiliés ou entités apparentées, et que Nous ne soutenons ni ne recommandons aucun Contenu d&#8217;utilisateur ou aucun autre contenu publié par vous ou par tout autre utilisateur, ou accessible de quelque autre manière que ce soit sur le Site. Nous déclinons expressément toute obligation ou responsabilité par rapport au Contenu d&#8217;utilisateur, et aucune relation ni aucun accord confidentiel ou fiduciaire n&#8217;est établi par Notre réception ou Notre acceptation de tels matériels.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Transmission de matériel		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>14. Vous comprenez que la transmission et le traitement technique du Site peuvent impliquer (a) des transmissions entre divers réseaux et (b) des modifications pour se conformer et s&#8217;adapter aux exigences techniques de connexion aux réseaux ou dispositifs. Nous n&#8217;assumons aucune responsabilité pour la suppression ou l&#8217;incapacité de stocker des publications ou autres informations soumises par vous ou par d&#8217;autres utilisateurs du Site.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Propriété intellectuelle		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>15.  Ce Site et tous ses contenus, incluant, mais sans s&#8217;y limiter, les articles, autres textes, photographies, images, illustrations, graphiques, matériel vidéo, matériel audio, y compris les compositions musicales et les enregistrements sonores, logiciels, logos, titres, caractères, noms, graphismes et boutons icônes, et à l&#8217;exclusion du Contenu d&#8217;utilisateur (collectivement, le « Contenu du Site »), sont protégés par la loi sur le droit d&#8217;auteur, la loi sur le droit des marques et toutes autres lois du Canada, ainsi que par les conventions internationales et les lois d&#8217;autres pays. Le Contenu du Site appartient à, ou est contrôlé par Nous ou par d&#8217;autres parties qui Nous ont conféré leurs droits s&#8217;y rapportant.</p>
+<p>&nbsp;</p>
+<p>16. Sauf dispositions contraires dans les présentes Conditions d&#8217;utilisation, ou sans Notre autorisation préalable écrite expresse, vous ne pouvez pas, et vous acceptez de ne pas, utiliser, publier, reproduire, afficher, présenter en public, créer des œuvres dérivant de, faire de l&#8217;ingénierie inverse avec, décompiler, désassembler, distribuer, autoriser, transférer, vendre, copier, publier, intégrer à une base de données, télécharger, transmettre ou modifier le Contenu du Site ou toute partie de ce dernier, à toutes fins et par quelque moyen, méthode ou procédé que ce soit, déjà connu ou créé ultérieurement. La modification du matériel apparaissant sur le Site ou l&#8217;utilisation de tel matériel à toute autre fin constitue une violation de Notre droit d&#8217;auteur et de nos autres droits de propriété.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Liens vers d'autres sites		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>17. Nous ne sommes pas responsables du contenu, de la disponibilité, de la publicité des produits, des services ou d&#8217;autres éléments de sites tiers publiés sur notre Site, ou de tout lien supplémentaire qui y est contenu, et notre inclusion de liens vers d’autres sites n&#8217;implique pas que nous approuvons le matériel contenu ou accessible via ces sites tiers. Nous ne serons responsables en aucun cas, directement ou indirectement, envers vous ou toute autre personne ou entité, pour toute perte ou dommage découlant de ou occasionné par la création ou l&#8217;utilisation des sites liés ou des informations ou du matériel accessible via ces sites liés.</p>
+<p>&nbsp;</p>
+<p>18. Les liens vers les sites web de tiers présents sur ce site web vous sont fournis seulement pour votre convenance. Si vous utilisez ces liens, vous quitterez ce Site. Ski Bromont.com S.E.C. n’a pas examiné tous ces sites web de tiers et ne contrôle pas ni n’est responsable d’aucun de ces sites web et de leurs contenus. Ainsi, Ski Bromont.com S.E.C. n’approuve ni ne fait aucune représentation les concernant ou concernant toute information ou tout autre produit ou contenu y figurant ou tout résultat pouvant provenir de leur utilisation. Si vous décidez d’accéder à l’un de ces sites web de tiers liés au présent site web, vous en assumez entièrement le risque.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Commerçants tiers		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>19. Le Site peut vous permettre de commander et de recevoir des produits, des informations et des services de la part d&#8217;entreprises qui ne Nous appartiennent pas et que Nous n&#8217;exploitons pas. L&#8217;achat, le paiement, la garantie, la livraison, l&#8217;entretien et tout ce qui se rapporte à la marchandise, aux services ou aux informations, opinions ou conseils commandés auprès ou reçus de telles entreprises ne concernent que vous et lesdites entreprises. Nous n&#8217;endossons ni ne garantissons de tels produits, informations ou services et ne sommes pas responsables de l&#8217;exactitude, l&#8217;exhaustivité ou l&#8217;utilité de telles informations ou de la qualité ou de la disponibilité de ces produits et services, quels qu&#8217;ils soient. Nous ne sommes pas parties et en aucun cas responsables de surveiller les transactions de produits, services ou informations qui ont lieu entre vous et des fournisseurs tiers, ou de garantir la confidentialité de telles transactions.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Publicité, co-promotions et partenariats		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>20. Nous pouvons afficher des publicités pour les biens et les services d&#8217;un tiers sur le Site, y compris concernant des co-promotions, parrainages et autres accords de partenariat de même nature. Nous n&#8217;endossons pas, ne déclarons pas et ne sommes pas responsables de la sécurité, la qualité, l&#8217;exactitude, la fiabilité, l&#8217;intégrité ou la légalité de tels biens et services faisant l&#8217;objet d&#8217;une publicité, quels qu&#8217;ils soient.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Indemnisation		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>21. En utilisant le Site, vous acceptez de Nous défendre, dédommager et tenir indemnes, Nous et nos sociétés mères, sociétés filiales et affiliées, ainsi que leurs dirigeants, directeurs, employés, contractants et fournisseurs respectifs, pour toutes réclamations, dommages, responsabilités, pertes, frais et dépenses, y compris, mais sans s&#8217;y limiter, les honoraires d&#8217;avocats, découlant de quelque manière que ce soit ou en rapport avec votre utilisation du Site ou de tout service mis à disposition sur ou par l&#8217;intermédiaire du Site, le téléchargement, la publication, l&#8217;envoi de courriel ou la transmission de tout Contenu d&#8217;utilisateur ou de tout autre matériel par vous ou par les utilisateurs auxquels vous en avez donné l&#8217;autorisation, la violation de toute propriété intellectuelle rattachée au Contenu du Site, ou toute violation de votre part des présentes Conditions d&#8217;utilisation, de Notre Politique de confidentialité ou de toute autre politique publiée de manière ponctuelle sur le Site et applicable à votre utilisation du Site. Nous nous réservons le droit d&#8217;assurer la défense et le contrôle exclusifs de toute question qui ferait autrement l&#8217;objet d&#8217;une indemnisation de votre part, auquel cas vous acceptez de Nous aider et de collaborer avec Nous afin de faire valoir toutes les défenses disponibles.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Limitation de responsabilité		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>22. QUELLE QUE SOIT LA FORME D&#8217;ACTION, QU&#8217;ELLE SOIT NOTAMMENT EN MATIÈRE DE RESPONSABILITÉ CONTRACTUELLE, DÉLICTUELLE, DE RESPONSABILITÉ SANS FAUTE OU LÉGALE, EN AUCUN CAS NOUS ET NOS AFFILIÉS, Y COMPRIS, MAIS SANS S&#8217;Y LIMITER, NOS OU LEURS DIRIGEANTS, DIRECTEURS, EMPLOYÉS, AGENTS, PARTENAIRES, FOURNISSEURS, FOURNISSEURS DE CONTENUS, SUCCESSEURS ET AYANTS DROIT RESPECTIFS, NE POUVONS ÊTRE TENUS RESPONSABLES D’UNE QUELCONQUE PARTIE DES DOMMAGES DIRECTS, INDIRECTS, PARTICULIERS, EXEMPLAIRES, PUNITIFS, ACCESSOIRES, CONSÉQUENTIELS (Y COMPRIS, MAIS SANS S&#8217;Y LIMITER, LES DOMMAGES POUR PERTE D&#8217;EXPLOITATION, DÉPENSES INUTILES, PERTES DE PROFITS, PERTE DE PROFITS ANTICIPÉS, PERTE DE PROGRAMMES, LE COÛT DE REMPLACEMENT D&#8217;ÉQUIPEMENTS, LOGICIELS OU AUTRES BIENS ET SERVICES, OU LA PERTE D&#8217;ARCHIVES, INFORMATIONS OU DONNÉES), OU TOUS AUTRES DOMMAGES DÉCOULANT DE OU LIÉS À : (i) LA DISPONIBILITÉ DU, L&#8217;UTILISATION DU, LA DÉPENDANCE À, OU L&#8217;INCAPACITÉ D&#8217;UTILISER LE SITE, TOUTE APPLICATION OU TOUT CONTENU OU TOUT AUTRE MATÉRIEL SUR, OU ACCESSIBLE PAR L&#8217;INTERMÉDIAIRE DE, OU LE TÉLÉCHARGEMENT DEPUIS LE SITE ; (ii) TOUTE RÉCLAMATION (Y COMPRIS POUR LES DÉGÂTS MATÉRIELS SUBIS PAR VOTRE APPAREIL OU SYSTÈME INFORMATIQUE) ATTRIBUABLE À DES ERREURS, OMISSIONS OU AUTRES INEXACTITUDES TECHNIQUES, OU LES PROPRIÉTÉS DESTRUCTIVES DU SITE OU DES SITES LIÉS, OU À TOUTE INFORMATION, LOGICIEL, PRODUIT, SERVICE OU AUTRES MATÉRIELS DISPONIBLES SUR OU PAR L&#8217;INTERMÉDIAIRE DU SITE OU DES SITES LIÉS, MÊME SI NOUS OU NOS AFFILIÉS, OU NOS DIRIGEANTS, DIRECTEURS, EMPLOYÉS, AGENTS, PARTENAIRES, FOURNISSEURS, FOURNISSEURS DE CONTENUS, SUCCESSEURS ET AYANTS DROIT RESPECTIFS ONT CONNAISSANCE DE OU ONT ÉTÉ AVISÉS DE LA POSSIBILITÉ DE TELS DOMMAGES.</p>
+<p>&nbsp;</p>
+<p>23.  EN AUCUN CAS SKI BROMONT.COM S.E.C. NE SERA TENUE RESPONSABLE DE : (A) TOUT DOMMAGE INDIRECT, PARTICULIER, CONSÉQUENTIEL, PUNITIF, EXEMPLAIRE OU ACCESSOIRE ; (B) TOUTE PERTE DE PROFITS ; (C) TOUTE INTERRUPTION DES ACTIVITÉS ; (D) TOUTE PERTE OU TOUTE ATTEINTE À LA RÉPUTATION DE SKI BROMONT.COM S.E.C.. ; (E) TOUTE PERTE DE RENSEIGNEMENTS OU DE DONNÉES ; OU (F) TOUT DOMMAGE DIRECT QUELLE QUE SOIT LA FORME D’ACTION ; (QU’UNE TELLE RESPONSABILITÉ SOIT DUE À LA NÉGLIGENCE, UNE RUPTURE DE CONTRACT, UNE FAUSSE DÉCLARATION OU TOUTE AUTRE RAISON) AYANT RAPPORT À VOTRE UTILISATION DU SITE WEB OU À LA SUITE D’UNE TELLE UTILISATION, DE LA CONFIANCE RELATIVEMENT AU CONTENU DE CE SITE OU À TOUTE RÉSERVATION OU TOUT PRODUIT OU TOUT SERVICE ACHETÉS PAR L’INTERMÉDIAIRE DU SITE.</p>
+<p>&nbsp;</p>
+<p>24. VOUS RECONNAISSEZ EXPRESSÉMENT QUE NOUS NE SOMMES PAS RESPONSABLES DES SOUMISSIONS D&#8217;UTILISATEURS OU DE LA CONDUITE DIFFAMATOIRE, OFFENSANTE OU ILLÉGALE DE TOUTE TIERCE PARTIE ET QUE LES RISQUES D&#8217;ATTEINTE OU DE DOMMAGES DÉCOULANT DE CE QUI PRÉCÈDE VOUS INCOMBENT EXCLUSIVEMENT. VOTRE SEUL ET UNIQUE RECOURS POUR UNE QUELCONQUE DES RÉCLAMATIONS SUSMENTIONNÉES OU EN CAS DE LITIGE CONTRE NOUS OU UN DE NOS AFFILIÉS, QUEL QU&#8217;IL SOIT, EST DE CESSER D&#8217;UTILISER LE SITE.</p>
+<p>&nbsp;</p>
+<p>25. RIEN DANS CES CONDITIONS D&#8217;UTILISATION N&#8217;EXCLUT OU NE LIMITE VOTRE RESPONSABILITÉ À L&#8217;ÉGARD DE TOUTE INDEMNISATION QUE VOUS NOUS AVEZ OCTROYÉE EN VERTU DES PRÉSENTES CONDITIONS D&#8217;UTILISATION.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Droit &amp; juridiction applicable		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>26. Cette entente sera interprétée conformément aux lois de la province de Québec, sans égard à d’éventuels conflits avec les dispositions de la loi. Toute dispute dans le cadre de cette entente sera exclusivement résolue par les tribunaux du Québec, district de Bedford, Canada. Vous renoncez par la présente à toute objection en matière de compétence, d’emplacement ou d’inconvenance de ces tribunaux.</p>
+<p>&nbsp;</p>
+<p>27. Vous acceptez que les lois de la province de Québec, les présentes Conditions d&#8217;utilisation, Notre Politique de Confidentialité et toute autre politique publiée de temps en temps sur le Site et qui sont applicables à votre utilisation du Site régissent votre utilisation du Site. Vous acceptez expressément que pour toute réclamation ou litige en rapport avec Nous (ou un quelconque de nos affiliés) ou relatifs de quelque manière que ce soit à votre utilisation du Site, la juridiction exclusive est celle des tribunaux du district de Bedford, Québec, et vous acceptez également et consentez expressément à la compétence des tribunaux du district de Bedford, Québec, en ce qui concerne tout litige de cette nature, y compris toute réclamation Nous impliquant Nous ou nos sociétés affiliées, filiales, employés, contractants, dirigeants, directeurs, fournisseurs de télécommunications et fournisseurs de contenus.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Avis		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>28. Sauf indication contraire dans les présentes Conditions d&#8217;utilisation, tous les avis prévus aux présentes sont écrits et réputés avoir été effectivement transmis s&#8217;ils ont été reçus, remis en mains propres ou envoyés par courrier recommandé ou courriel avec accusé de réception; si l&#8217;accusé de réception est confirmé électroniquement, transmis par télécopie ou courriel; ou le jour suivant son envoi, s&#8217;il a été envoyé pour livraison le jour suivant par un service reconnu de livraison en 24 heures.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div><div class="vc_row wpb_row vc_row-fluid"> <div class="wrap_row clearfix vc_row_base "><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+<div class="bloc_titre   ">
+
+			<h4 class=" pt65_s1 gauche pb20_s1">
+			Dispositions générales		</h4>
+	
+	
+	
+	
+	
+</div><!-- bloc_titre -->
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p>29. Nous nous réservons le droit de modifier cette entente à tout moment à notre seule discrétion sans avis préalable et, en continuant d’accéder et d’utiliser ce site web, vous signifiez que vous acceptez la version modifiée ou mise à jour de la présente entente.</p>
+<p>&nbsp;</p>
+<p>30. La présente entente, ainsi que toutes les autres conditions que vous acceptez en rapport avec l’utilisation de notre site web, contiennent la totalité de l’entente entre vous et Ski Bromont.com S.E.C. concernant l’utilisation du site web et remplacent toute entente antérieure entre vous et Ski Bromont.com S.E.C. en la matière. Les partis reconnaissent qu’aucune valeur n’est accordée à toute représentation faite qui n’est pas explicitement contenue dans cette entente.</p>
+<p>&nbsp;</p>
+<p>31. Le manquement de Ski Bromont.com S.E.C. à exercer ou appliquer tout droit ou toute disposition de cette entente ne constitue en aucun cas une renonciation à un tel droit ou une telle disposition. L’incapacité de l’une ou l’autre partie à exercer ou à faire valoir un droit fourni par les présentes ne sera en aucun cas considérée comme une renonciation à tout autre droit aux termes des présentes.</p>
+<p>&nbsp;</p>
+<p>32. Si l’une ou l’autre des dispositions de cette entente s’avère inapplicable ou non valide, cette disposition sera limitée ou éliminée dans la mesure minimale nécessaire de sorte que le reste de cette entente demeure valide, en vigueur et applicable.</p>
+<p>&nbsp;</p>
+<p>33. La présente convention bénéficiera et liera les parties et leurs héritiers, exécuteurs testamentaires, administrateurs et successeurs et ayants droit autorisés respectifs.</p>
+<p>&nbsp;</p>
+<p>34. Les mots au singulier signifient et incluent le pluriel et vice versa. Les mots au masculin signifient et incluent le féminin et vice versa.</p>
+<p>&nbsp;</p>
+<p>35. Le titre des sections de cette entente est fourni pour votre commodité uniquement et n’a aucun effet juridique ou contractuel.</p>
+
+		</div>
+	</div>
+</div></div></div> </div></div>
+</div>
+    </article><!-- #page-## -->
+    </div>
+  
+  </main><!-- .site-main -->
+</div><!-- .content-area -->
+
+
+<!-- Début bloc .info -->
+<section class="info_reseaux mt_s2 mb_s2" id="infolettre">
+	<div class="wrap_row plr">
+		<h3 class="titre">
+			Restez informé sur ce qui se passe		</h3>
+
+				<a class="icone-cta" target="_blank" href="/infolettre/">
+			S’abonner à l’infolettre</a></br></br>
+
+
+			
+
+
+		<ul class="reseaux_sociaux">
+						<li><a href="https://www.facebook.com/Bromontmontagnedexperiences" target="_blank"><i class="ico-fb"></i></a></li>
+									<li><a href="https://www.instagram.com/bromont_montagne/" target="_blank"><i class="ico-insta"></i></a></li>
+															<li><a href="https://www.tiktok.com/@bromontmontagne" target="_blank"><i class="ico-tiktok"></i></a></li>
+									<li><a href="https://www.youtube.com/c/Bromontmontagnedexp%C3%A9riences" target="_blank"><i class="ico-youtube"></i></a></li>
+									<li><a href="https://www.linkedin.com/company/bromontmontagne/" target="_blank"><i class="ico-linkedin"></i></a></li>
+					</ul>
+	</div>
+</section>
+<!-- Fin bloc .info -->
+
+<!-- is_404 -->
+
+
+</div><!-- .site-content -->
+<footer id="colophon" class="site-footer plr">
+	<div class="footer_wrap ">
+		<div class="wrap-bdp-haut"><ul id="menu-footer-bas-de-page" class="menu-bdp principal"><li id="menu-item-690" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-690"><a href="https://www.bromontmontagne.com/cartes-de-la-montagne/">Cartes de <br>la montagne</a></li>
+<li id="menu-item-692" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-692"><a href="https://www.bromontmontagne.com/conditions-detaillees/">Conditions <br>détaillées</a></li>
+<li id="menu-item-51406" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51406"><a href="https://www.bromontmontagne.com/horaire-detaille/">Horaire <br>détaillé</a></li>
+<li id="menu-item-1973" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1973"><a href="https://www.bromontmontagne.com/location-equipement/">Location <br>d’équipement</a></li>
+<li id="menu-item-47868" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-47868"><a href="https://www.bromontmontagne.com/ecole-sur-neige/">École <br>sur neige</a></li>
+<li id="menu-item-13554" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13554"><a href="/evenements/">Les événements</a></li>
+<li id="menu-item-6394" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6394"><a target="_blank" href="/emplois/">Travailler à la montagne</a></li>
+</ul></div>
+		<div class="wrap-bdp-centre"><ul id="menu-footer-bas-de-page-centre" class="menu-bdp principal"><li class="main-menu-item  abonnement menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children "><span class="label_mobile">Abonnements</span>
+<ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/abonnements-ski/" class="menu-link sub-menu-link " data-titre="Abonnements ski alpin" >Abonnements ski alpin</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/mountain_collective/" class="menu-link sub-menu-link " data-titre="Abonnement Mountain Collective" >Abonnement Mountain Collective</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/abonnements-et-billets-velo-de-montagne/" class="menu-link sub-menu-link " data-titre="Abonnements Vélo de montagne" >Abonnements Vélo de montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/abonnements-et-billets-parc-aquatique/" class="menu-link sub-menu-link " data-titre="Abonnements Parc aquatique" >Abonnements Parc aquatique</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/billets-et-abonnement-corporatif/" class="menu-link sub-menu-link " data-titre="Abonnement corporatif" >Abonnement corporatif</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/validite-des-abonnements/" class="menu-link sub-menu-link " data-titre="Validité des abonnements" >Validité des abonnements</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/decouvrir-la-montagne/rabais-privileges/" class="menu-link sub-menu-link " data-titre="Rabais Privilèges" >Rabais Privilèges</a></li>
+</ul>
+</li>
+<li class="main-menu-item  billet menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children "><span class="label_mobile">Billets</span>
+<ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/billets-ski/" class="menu-link sub-menu-link " data-titre="Billets ski alpin" >Billets ski alpin</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/randonnee-alpine/" class="menu-link sub-menu-link " data-titre="Billets Randonnée alpine" >Billets Randonnée alpine</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/randonnee-alpine/" class="menu-link sub-menu-link " data-titre="Billets Raquette" >Billets Raquette</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a href="/abonnements-et-billets-velo-de-montagne/#billets" class="menu-link sub-menu-link " data-titre="Billets Vélo de montagne" >Billets Vélo de montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a href="/abonnements-et-billets-parc-aquatique/#billets" class="menu-link sub-menu-link " data-titre="Billets Parc aquatique" >Billets Parc aquatique</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a href="https://www.bromontmontagne.com/randonnee-telecabine/" class="menu-link sub-menu-link " data-titre="Billets randonnée pédestre" >Billets randonnée pédestre</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/randonnee-telecabine/" class="menu-link sub-menu-link " data-titre="Billets balade en télécabine" >Billets balade en télécabine</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/combos-activites/" class="menu-link sub-menu-link " data-titre="Combos d’activités" >Combos d’activités</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/billets-et-abonnement-corporatif/" class="menu-link sub-menu-link " data-titre="Billets corporatifs" >Billets corporatifs</a></li>
+</ul>
+</li>
+<li class="main-menu-item  planifier menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children "><span class="label_mobile">Planifier</span>
+<ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/decouvrir-la-montagne/" class="menu-link sub-menu-link " data-titre="Découvrir la montagne" >Découvrir la montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/premiers-virages/" class="menu-link sub-menu-link " data-titre="Premiers virages" >Premiers virages</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/premiere-visite/" class="menu-link sub-menu-link " data-titre="Première visite" >Première visite</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/hebergement/" class="menu-link sub-menu-link " data-titre="Hébergement" >Hébergement</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/location-equipement/" class="menu-link sub-menu-link " data-titre="Location ski/planche" >Location ski/planche</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/location-equipement/" class="menu-link sub-menu-link " data-titre="Location vélo de montagne" >Location vélo de montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/location-equipement/cabanas-parc-aquatique/" class="menu-link sub-menu-link " data-titre="Location cabana/casiers" >Location cabana/casiers</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/horaire-detaille/" class="menu-link sub-menu-link " data-titre="Horaire détaillé" >Horaire détaillé</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/ecole-sur-neige/" class="menu-link sub-menu-link " data-titre="École sur neige" >École sur neige</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/ecole-de-velo/" class="menu-link sub-menu-link " data-titre="École de vélo" >École de vélo</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/restauration/" class="menu-link sub-menu-link " data-titre="Restauration" >Restauration</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/boutique/" class="menu-link sub-menu-link " data-titre="Boutiques" >Boutiques</a></li>
+</ul>
+</li>
+<li class="main-menu-item  decouvrir menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children "><span class="label_mobile">La montagne</span>
+<ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/horaire-detaille/" class="menu-link sub-menu-link " data-titre="Horaire détaillé" >Horaire détaillé</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/cartes-de-la-montagne/" class="menu-link sub-menu-link " data-titre="Cartes de la montagne" >Cartes de la montagne</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/webcams/" class="menu-link sub-menu-link " data-titre="Webcams" >Webcams</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/stationnements-et-navette/" class="menu-link sub-menu-link " data-titre="Stationnements et navette" >Stationnements et navette</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/snowprks/" class="menu-link sub-menu-link " data-titre="SnowPrks" >SnowPrks</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/les-chalets/" class="menu-link sub-menu-link " data-titre="Les chalets" >Les chalets</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/projet-altitude/" class="menu-link sub-menu-link " data-titre="Projet Altitude" >Projet Altitude</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/questions-frequentes/" class="menu-link sub-menu-link " data-titre="Questions fréquentes" >Questions fréquentes</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/developpement-durable/" class="menu-link sub-menu-link " data-titre="Développement durable" >Développement durable</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/camping-nomade-vanlife/" class="menu-link sub-menu-link " data-titre="Camping nomade (Vanlife)" >Camping nomade (Vanlife)</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/guides-ambassadeurs/" class="menu-link sub-menu-link " data-titre="Guides ambassadeurs" >Guides ambassadeurs</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/blogue/" class="menu-link sub-menu-link " data-titre="Blogue" >Blogue</a></li>
+</ul>
+</li>
+<li class="main-menu-item  groupes menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children "><span class="label_mobile">Groupes</span>
+<ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/affaires-groupes-et-celebrations/ecoles-et-camps-de-jour/" class="menu-link sub-menu-link " data-titre="Écoles et camps de jour" >Écoles et camps de jour</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/affaires-groupes-et-celebrations/affaires-et-evenements-corporatifs/" class="menu-link sub-menu-link " data-titre="Affaires et événements corporatifs" >Affaires et événements corporatifs</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/affaires-groupes-et-celebrations/mariages-celebrations-et-sorties-de-groupe/" class="menu-link sub-menu-link " data-titre="Mariages, célébrations et sorties de groupe" >Mariages, célébrations et sorties de groupe</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/affaires-groupes-et-celebrations/les-salles/" class="menu-link sub-menu-link " data-titre="Location de salles" >Location de salles</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/camp-mille-aventures/" class="menu-link sub-menu-link " data-titre="Camp mille aventures" >Camp mille aventures</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/programme-privileges/" class="menu-link sub-menu-link " data-titre="Programme privilèges" >Programme privilèges</a></li>
+</ul>
+</li>
+<li class="main-menu-item  apropos menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children "><span class="label_mobile">Liens utiles</span>
+<ul class="sub-menu">
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a href="/nous-joindre/" class="menu-link sub-menu-link " data-titre="Nous joindre" >Nous joindre</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/a-propos-de-nous/" class="menu-link sub-menu-link " data-titre="À propos de nous" >À propos de nous</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/emplois/" class="menu-link sub-menu-link " data-titre="Emplois" >Emplois</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a target="_blank" href="https://cimeagence.com/" class="menu-link sub-menu-link " data-titre="Cime agence immobilière" >Cime agence immobilière</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a href="https://tourismebromont.com/" class="menu-link sub-menu-link " data-titre="Tourisme Bromont" >Tourisme Bromont</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-custom menu-item-object-custom "><a href="/salle-de-presse/" class="menu-link sub-menu-link " data-titre="Salle de presse" >Salle de presse</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/partenaires/" class="menu-link sub-menu-link " data-titre="Partenaires" >Partenaires</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/commandites-dons/" class="menu-link sub-menu-link " data-titre="Commandites sociales et dons" >Commandites sociales et dons</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/politiques-et-conditions/" class="menu-link sub-menu-link " data-titre="Politiques et conditions générales" >Politiques et conditions générales</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page "><a href="https://www.bromontmontagne.com/politique-confidentialite/" class="menu-link sub-menu-link " data-titre="Politique de confidentialité" >Politique de confidentialité</a></li>
+	<li class="sub-menu-item  menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-11160 current_page_item "><a href="https://www.bromontmontagne.com/conditions-dutilisations/" class="menu-link sub-menu-link " data-titre="Conditions d’utilisation" >Conditions d’utilisation</a></li>
+	<li class="sub-menu-item  cmplz-show-banner menu-item menu-item-type-custom menu-item-object-custom "><a href="#" class="menu-link sub-menu-link " data-titre="Personnaliser les témoins" >Personnaliser les témoins</a></li>
+</ul>
+</li>
+</ul></div>		<div class="wrap-bdp-bas">
+			<span class="service">
+				Service clients</span>
+
+			<div class="adresse-info">
+
+				<div class="info_wrapper">
+					<div class="adresse">
+						150, rue Champlain, Bromont (Québec) J2L 1A2, Canada
+					</div>
+
+					<span class="sansfrais">
+						Sans frais : <a href="tel:1 866 276-6668">
+							1 866 276-6668</a>
+					</span>
+
+					<span class="telephone">
+						T. : <a href="tel:450 534-2200">
+							450 534-2200</a>
+					</span>
+				</div>
+
+				<div class="horaire"> 
+
+				<div class="gauche"><span>
+							9:00-16:00</span>
+							Lundi au dimanche					</div>
+					<div class="gauche"><span>
+					</span>
+												</div>
+					<div class="gauche"><span>
+					</span>
+												</div>
+
+														</div>
+ 
+			</div>
+
+
+			<a class="button outline-blanc" href="https://bromontmontagne.atlassian.net/servicedesk/customer/portals" target="_blank">
+				Écrivez-nous</a>
+		</div>
+		<div class="legal_footer">
+			<div class="back-to-top btn_fleche haut blanc">
+				Haut de page			</div>
+			<span class="info">@2026				Bromont, montagne d'expériences</span>
+			<span class="credit">
+				Crédit : <a target="_blank" href="https://www.zenbranding.ca/">Zen Branding,
+					Design
+					& Com</a></span>
+		</div>
+	</div>
+
+
+	<!-- .site-info -->
+</footer><!-- .site-footer -->
+</div><!-- .wrap_site -->
+</div><!-- .site -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/Bromont/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+<!-- Consent Management powered by Complianz | GDPR/CCPA Cookie Consent https://wordpress.org/plugins/complianz-gdpr -->
+<div id="cmplz-cookiebanner-container"><div id="cmplz-cookiebanner-1-optin" class="cmplz-cookiebanner cmplz-hidden banner-1 banniere-a optin cmplz-bottom-right cmplz-categories-type-view-preferences" aria-modal="true" data-nosnippet="true" role="dialog" aria-live="polite" aria-labelledby="cmplz-header-1-optin" aria-describedby="cmplz-message-1-optin">
+	<div class="cmplz-header">
+		<div class="cmplz-logo"></div>
+		<div class="cmplz-title" id="cmplz-header-1-optin">Consentement d'utilisation de témoins (cookies)</div>
+		<div class="cmplz-close" tabindex="0" role="button" aria-label="close-dialog">
+			<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="times" class="svg-inline--fa fa-times fa-w-11" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512" width="20" height="20"><path fill="currentColor" d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"></path></svg>
+		</div>
+	</div>
+
+	<div class="cmplz-divider cmplz-divider-header"></div>
+	<div class="cmplz-body">
+		<div class="cmplz-message" id="cmplz-message-1-optin"><p>Notre site utilise des témoins (cookies) pour améliorer votre expérience de navigation, mesurer et analyser l’utilisation de notre site et soutenir nos efforts marketing. Les témoins (cookies) permettent à notre site de se souvenir de vous et de personnaliser votre expérience. Le fait de refuser ou de retirer son consentement peut impacter négativement les fonctionnalités du site internet.</p><p>En cliquant sur "Accepter", vous consentez à l’utilisation des témoins (cookies) décrits ci-dessus. Vous pouvez également choisir de configurer vos préférences en matière de témoins (cookies) en cliquant sur "Voir les préférences".<br><br>Pour plus d'informations sur notre utilisation des témoins (cookies) et sur la manière dont nous respectons votre vie privée, veuillez consulter notre politique de confidentialité.</p></div>
+		<!-- categories start -->
+		<div class="cmplz-categories">
+			<div class="cmplz-category cmplz-functional">
+				<div class="cmplz-category-header">
+					<span class="cmplz-category-title" id="cmplz-title-functional-1-optin">Fonctionnel</span>
+					<span class='cmplz-always-active'>
+						<span class="cmplz-banner-checkbox">
+							<input type="checkbox"
+									id="cmplz-functional-optin"
+									data-category="cmplz_functional"
+									class="cmplz-consent-checkbox cmplz-functional"
+									size="40"
+									value="1"/>
+							<label class="cmplz-label" for="cmplz-functional-optin"><span class="screen-reader-text">Fonctionnel</span></label>
+						</span>
+						Toujours activé					</span>
+					<button class="cmplz-category-toggle"
+							aria-expanded="false"
+							aria-controls="cmplz-desc-functional-1-optin"
+							aria-labelledby="cmplz-title-functional-1-optin">
+						<span class="cmplz-icon cmplz-open">
+							<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"/></svg>
+						</span>
+					</button>
+				</div>
+				<div class="cmplz-description" id="cmplz-desc-functional-1-optin" hidden>
+					<span class="cmplz-description-functional">Le stockage ou l’accès technique est strictement nécessaire dans la finalité d’intérêt légitime de permettre l’utilisation d’un service spécifique explicitement demandé par l’abonné ou l’utilisateur, ou dans le seul but d’effectuer la transmission d’une communication sur un réseau de communications électroniques.</span>
+				</div>
+			</div>
+
+			<div class="cmplz-category cmplz-preferences">
+				<div class="cmplz-category-header">
+					<span class="cmplz-category-title" id="cmplz-title-preferences-1-optin">Préférences</span>
+					<span class="cmplz-banner-checkbox">
+						<input type="checkbox"
+								id="cmplz-preferences-optin"
+								data-category="cmplz_preferences"
+								class="cmplz-consent-checkbox cmplz-preferences"
+								size="40"
+								value="1"/>
+						<label class="cmplz-label" for="cmplz-preferences-optin"><span class="screen-reader-text">Préférences</span></label>
+					</span>
+					<button class="cmplz-category-toggle"
+							aria-expanded="false"
+							aria-controls="cmplz-desc-preferences-1-optin"
+							aria-labelledby="cmplz-title-preferences-1-optin">
+						<span class="cmplz-icon cmplz-open">
+							<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"/></svg>
+						</span>
+					</button>
+				</div>
+				<div class="cmplz-description" id="cmplz-desc-preferences-1-optin" hidden>
+					<span class="cmplz-description-preferences">Le stockage ou l’accès technique est nécessaire dans la finalité d’intérêt légitime de stocker des préférences qui ne sont pas demandées par l’abonné ou l’utilisateur.</span>
+				</div>
+			</div>
+
+			<div class="cmplz-category cmplz-statistics">
+				<div class="cmplz-category-header">
+					<span class="cmplz-category-title" id="cmplz-title-statistics-1-optin">Statistiques</span>
+					<span class="cmplz-banner-checkbox">
+						<input type="checkbox"
+								id="cmplz-statistics-optin"
+								data-category="cmplz_statistics"
+								class="cmplz-consent-checkbox cmplz-statistics"
+								size="40"
+								value="1"/>
+						<label class="cmplz-label" for="cmplz-statistics-optin"><span class="screen-reader-text">Statistiques</span></label>
+					</span>
+					<button class="cmplz-category-toggle"
+							aria-expanded="false"
+							aria-controls="cmplz-desc-statistics-1-optin"
+							aria-labelledby="cmplz-title-statistics-1-optin">
+						<span class="cmplz-icon cmplz-open">
+							<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"/></svg>
+						</span>
+					</button>
+				</div>
+				<div class="cmplz-description" id="cmplz-desc-statistics-1-optin" hidden>
+					<span class="cmplz-description-statistics">Le stockage ou l’accès technique qui est utilisé exclusivement à des fins statistiques.</span>
+					<span class="cmplz-description-statistics-anonymous">Le stockage ou l’accès technique qui est utilisé exclusivement dans des finalités statistiques anonymes. En l’absence d’une assignation à comparaître, d’une conformité volontaire de la part de votre fournisseur d’accès à internet ou d’enregistrements supplémentaires provenant d’une tierce partie, les informations stockées ou extraites à cette seule fin ne peuvent généralement pas être utilisées pour vous identifier.</span>
+				</div>
+			</div>
+
+			<div class="cmplz-category cmplz-marketing">
+				<div class="cmplz-category-header">
+					<span class="cmplz-category-title" id="cmplz-title-marketing-1-optin">Marketing</span>
+					<span class="cmplz-banner-checkbox">
+						<input type="checkbox"
+								id="cmplz-marketing-optin"
+								data-category="cmplz_marketing"
+								class="cmplz-consent-checkbox cmplz-marketing"
+								size="40"
+								value="1"/>
+						<label class="cmplz-label" for="cmplz-marketing-optin"><span class="screen-reader-text">Marketing</span></label>
+					</span>
+					<button class="cmplz-category-toggle"
+							aria-expanded="false"
+							aria-controls="cmplz-desc-marketing-1-optin"
+							aria-labelledby="cmplz-title-marketing-1-optin">
+						<span class="cmplz-icon cmplz-open">
+							<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="18"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"/></svg>
+						</span>
+					</button>
+				</div>
+				<div class="cmplz-description" id="cmplz-desc-marketing-1-optin" hidden>
+					<span class="cmplz-description-marketing">Le stockage ou l’accès technique est nécessaire pour créer des profils d’utilisateurs afin d’envoyer des publicités, ou pour suivre l’utilisateur sur un site web ou sur plusieurs sites web ayant des finalités marketing similaires.</span>
+				</div>
+			</div>
+		</div><!-- categories end -->
+			</div>
+
+	<div class="cmplz-links cmplz-information">
+		<ul>
+			<li><a class="cmplz-link cmplz-manage-options cookie-statement" href="#" data-relative_url="#cmplz-manage-consent-container">Gérer les options</a></li>
+			<li><a class="cmplz-link cmplz-manage-third-parties cookie-statement" href="#" data-relative_url="#cmplz-cookies-overview">Gérer les services</a></li>
+			<li><a class="cmplz-link cmplz-manage-vendors tcf cookie-statement" href="#" data-relative_url="#cmplz-tcf-wrapper">Gérer {vendor_count} fournisseurs</a></li>
+			<li><a class="cmplz-link cmplz-external cmplz-read-more-purposes tcf" target="_blank" rel="noopener noreferrer nofollow" href="https://cookiedatabase.org/tcf/purposes/" aria-label="Read more about TCF purposes on Cookie Database">En savoir plus sur ces finalités</a></li>
+		</ul>
+			</div>
+
+	<div class="cmplz-divider cmplz-footer"></div>
+
+	<div class="cmplz-buttons">
+		<button class="cmplz-btn cmplz-accept">Accepter</button>
+		<button class="cmplz-btn cmplz-deny">Refuser</button>
+		<button class="cmplz-btn cmplz-view-preferences">Voir les préférences</button>
+		<button class="cmplz-btn cmplz-save-preferences">Enregistrer les préférences</button>
+		<a class="cmplz-btn cmplz-manage-options tcf cookie-statement" href="#" data-relative_url="#cmplz-manage-consent-container">Voir les préférences</a>
+			</div>
+
+
+	<div class="cmplz-documents cmplz-links">
+		<ul>
+			<li><a class="cmplz-link cookie-statement" href="#" data-relative_url="">{title}</a></li>
+			<li><a class="cmplz-link privacy-statement" href="#" data-relative_url="">{title}</a></li>
+			<li><a class="cmplz-link impressum" href="#" data-relative_url="">{title}</a></li>
+		</ul>
+			</div>
+</div>
+</div>
+					<div id="cmplz-manage-consent" data-nosnippet="true"><button class="cmplz-btn cmplz-hidden cmplz-manage-consent manage-consent-1" aria-haspopup="dialog" aria-controls="cmplz-cookiebanner-1-optin">Consentement</button>
+
+</div>	<script>
+		function addEvent(event, selector, callback, context) {
+			document.addEventListener(event, e => {
+				if (e.target.closest(selector)) {
+					callback(e);
+				}
+			});
+		}
+		addEvent('click', '.cmplz-show-banner a', function() {
+			document.querySelectorAll('.cmplz-manage-consent').forEach(obj => {
+				obj.click();
+
+			});
+		});
+	</script>
+	<script type="text/html" id="wpb-modifications"> window.wpbCustomElement = 1; </script><script id="simple-share-buttons-adder-ssba-js" src="https://www.bromontmontagne.com/wp-content/plugins/simple-share-buttons-adder/js/ssba.js?ver=1796025506"></script>
+<script id="simple-share-buttons-adder-ssba-js-after">
+Main.boot( [] );
+//# sourceURL=simple-share-buttons-adder-ssba-js-after
+</script>
+<script id="validationsJS-js" src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.1/dist/jquery.validate.min.js?ver=7.1.4"></script>
+<script id="slickjs-js" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js?ver=6"></script>
+<script id="Cookie-js" src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js?ver=7.1.4"></script>
+<script id="tweenmax-js" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js?ver=6"></script>
+<script id="scrollmagic-js" src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.js?ver=6"></script>
+<script id="animation-gsap-js" src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.min.js?ver=6"></script>
+<script id="debug-js" src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.js?ver=6"></script>
+<script id="animjs-js" src="https://www.bromontmontagne.com/wp-content/themes/Bromont/js/anime.min.js?ver=6"></script>
+<script id="theme-script-js" defer="defer" src="https://www.bromontmontagne.com/wp-content/themes/Bromont/js/functions-min.js?ver=6.0.1"></script>
+<script id="newsletter-script-js" src="https://www.bromontmontagne.com/wp-content/themes/Bromont/js/newsletter-min.js?ver=6"></script>
+<script id="smush-lazy-load-js-before">
+var smushLazyLoadOptions = {"autoResizingEnabled":false,"autoResizeOptions":{"precision":5,"skipAutoWidth":true,"cdnBaseURL":""}};
+//# sourceURL=smush-lazy-load-js-before
+</script>
+<script id="smush-lazy-load-js" src="https://www.bromontmontagne.com/wp-content/plugins/wp-smushit/app/assets/js/smush-lazy-load.min.js?ver=4.3.7"></script>
+<script id="cmplz-cookiebanner-js-extra">
+var complianz = {"prefix":"cmplz_","debug":"","user_banner_id":"1","set_cookies":[],"block_ajax_content":"","banner_version":"21","version":"7.6.9","store_consent":"1","do_not_track_enabled":"","consenttype":"optin","region":"ca","geoip":"1","dismiss_timeout":"","disable_cookiebanner":"","soft_cookiewall":"","dismiss_on_scroll":"","cookie_expiry":"365","url":"https://www.bromontmontagne.com/wp-json/complianz/v1/","locale":"lang=fr&locale=fr_CA","set_cookies_on_root":"","cookie_domain":"","current_policy_id":"35","cookie_path":"/","categories":{"statistics":"statistiques","marketing":"marketing"},"tcf_active":"","placeholdertext":"Cliquez pour accepter les cookies {category} et activer ce contenu","css_file":"https://www.bromontmontagne.com/wp-content/uploads/complianz/css/banner-1-optin.css?v=21","page_links":{"ca":{"cookie-statement":{"title":"Politique de confidentialit\u00e9","url":"https://www.bromontmontagne.com/politique-confidentialite/"}}},"tm_categories":"","forceEnableStats":"","preview":"","clean_cookies":"","aria_label":"Cliquez pour accepter les cookies {category} et activer ce contenu","iapi_nav":"fallback","is_cookiepolicy_page":""};
+//# sourceURL=cmplz-cookiebanner-js-extra
+</script>
+<script defer id="cmplz-cookiebanner-js" src="https://www.bromontmontagne.com/wp-content/plugins/complianz-gdpr-premium/cookiebanner/js/complianz.min.js?ver=1796793385"></script>
+<script id="wpb_composer_front_js-js" src="https://www.bromontmontagne.com/wp-content/plugins/js_composer/assets/js/dist/js_composer_front.min.js?ver=9.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.bromontmontagne.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.4"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://www.bromontmontagne.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<script></script>
+<!-- Script Ecom Acesso -->
+	<script type="text/javascript" src="https://bromont-montagne.secure-cdn.na2.accessoticketing.com/embed/accesso.js" data-accesso="l=fr-ca"></script>
+<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"NRJS-ec0370872d576634057","applicationID":"807897150","transactionName":"ZAFRbBNYWhECBhVeDl1LclsVUFsMTBUAUAQ=","queueTime":0,"applicationTime":2797,"atts":"SEZSGltCSR8=","errorBeacon":"bam.nr-data.net","agent":""}</script></body></html>

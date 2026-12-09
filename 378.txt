@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Steilste Piste | Schilthorn - Piz Gloria</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Adrenalin ist auf der Piste Nr. 9, der Direttissima garantiert! Mit einer Neigung von 88% ist sie die steilste Piste im Jungfrau-Gebiet. Die Abfahrt startet b" >
+    <meta name="keywords" content="" >
+    <meta name="copyright" content="All Rights Reserved. Content and Images: www.schilthorn.ch / artasio.com" >
+    <meta name="author" content="www.artasio.com" >
+    <meta property="og:title" content="Steilste Piste | Schilthorn - Piz Gloria">
+    <meta property="og:description" content="Adrenalin ist auf der Piste Nr. 9, der Direttissima garantiert! Mit einer Neigung von 88% ist sie die steilste Piste im Jungfrau-Gebiet. Die Abfahrt startet b">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://schilthorn.ch">
+    <meta property="og:image" content="https://schilthorn.ch/daten/logo/schilthorn_social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="revisit-after" content="7 days" >
+    <meta name="robots" content="all" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" >
+    <meta name="p:domain_verify" content="87c826ecfa9e38f6f723411aa86aa902">
+    <meta name="facebook-domain-verification" content="4hifkwrhaytlc2l9wjt3yd8hechzav" >
+    <meta name="seobility" content="34557e229ec4567bbbf8bb9ee0dd414b">
+    <!-- Critical Webfont Preload -->
+    <link rel="preload" href="/css/fonts/klarheit-grotesk/ESKlarheitGrotesk-Bk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/css/fonts/klarheit-grotesk/ESKlarheitGrotesk-Xbd.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="/css/fonts.css?v=1" media="all" >
+    <link rel="stylesheet" type="text/css" href="/css/screen-layout.min.css?v=2" media="all" >
+    <link rel="stylesheet" type="text/css" href="util/slider/slick/slick.css">
+    <link rel="stylesheet" type="text/css" href="util/slider/slick/slick-theme.css">
+    <link rel="stylesheet" type="text/css" href="css/eintraege/eintraege.css" media="all" >
+    <link rel="stylesheet" type="text/css" href="/css/eintraege/themes/schilthorn.css" media="all" >
+        <link rel="stylesheet" type="text/css" href="css/gallery/responsiveslides/responsiveslides.css" media="all" >
+    <link rel="stylesheet" type="text/css" href="css/gallery/responsiveslides/themes/themes.css" media="all" >
+    <link href="/daten/logo/logo.ico" rel="shortcut icon" >
+    <link href="https://mytools.aleno.me/reservations/v2.0/reservations.css" rel="stylesheet">
+    <script>ALENO_PUBLIC_KEY='eyJrIjoid2l2dTVrM2lsNm15cnBiOWlwdzZ4bmViajhycnVkaWRpZ280bGZwODBsbzlhNGlweTEiLCJsIjoiZGUiLCJyIjoiYnhkN2o0cnRrZ05uTGh3ekoiLCJzIjoiaHR0cHM6Ly9teXRvb2xzLmFsZW5vLm1lLyJ9';</script>
+    <script src="https://mytools.aleno.me/reservations/v2.0/reservations.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        if (typeof jQuery === "undefined") {
+            document.write('<script src="/scripts/jquery/jquery-3.7.1.min.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript" src="scripts/gallery/responsiveslides.min.js"></script>
+    <script type="text/javascript" src="scripts/touchSwipe/jquery.touchSwipe.min.js"></script>
+    <script type="text/javascript" src="scripts/fullscreen/jquery.backstretch.v2.04.min.js"></script>
+    <script type="text/javascript" src="util/slider/slick/slick.min.js" type="text/javascript" charset="utf-8"></script>
+    <script>
+        //var mobile_nav_is_visible;
+        var	is_resized = true;
+
+        var content_cols_2_with 	= [];
+        var content_cols_3_with 	= [];
+        var content_cols_4_with 	= [];
+        var content_cols_5_with 	= [];
+
+        var start_page		= false;
+        var welcome_page 	= false;
+
+        
+        //Prepare highlight gallery
+        var highlights	 				= ["https://schilthorn.ch/daten/background/schilthorn26.jpg"];
+        var highlights_title 			= ["<a  href=\"https:\/\/\" target=\"_self\"><\/a>"];
+
+
+        $(document).ready(function() {
+            $('.modal').css('display','block');
+            $('.close,.modal').click(function(){
+                $('.modal').css('display','none');
+            });
+            //Clone header
+                        $(".bar-header").before($(".bar-header").clone().addClass("animateIt"));
+
+                                    
+            $("#xl-gallery-next").click(function(){
+                $("#xl-gallery").backstretch("next");
+            });
+
+            $("#xl-gallery-prev").click(function(){
+                $("#xl-gallery").backstretch("prev");
+            });
+
+            $("#close-xl-gallery").click(function() {
+                close_xl_gallery();
+            });
+
+            adjustContentHeight();
+        });
+
+        $(window).on("backstretch.before", function (e, instance, index) {
+            $('div#highlights-title-welcome').html("");
+
+        });
+        $(window).on("backstretch.after", function (e, instance, index){
+            $('div#highlights-title-welcome').html(highlights_title[index]);
+        });
+
+        /* Anchor Links */
+        $(document).ready(function(){
+            $(window).on('load', function() {
+                $(window).on('hashchange load', adjustAnchor(""));
+            });
+        });
+
+        $(function () {
+            $('a[href*="#"]').on('click', function (event) {
+
+                const hash = this.hash;
+
+                if (!hash) {
+                    return;
+                }
+
+                const targetId = hash.substring(1);
+
+                const $target = $('#' + $.escapeSelector(targetId));
+
+                if ($target.length) {
+                    event.preventDefault();
+                    adjustAnchor(targetId);
+                }
+            });
+        });
+
+        function adjustAnchor(el){
+
+            if( el != "" ){
+                anchor = $('#'+el);
+            }else{
+                anchor = $(':target');
+            }
+
+            fixedElementHeight = (parseInt($(".bar-header").css('height')) - 70 ); //.bar-header.height() - body.down .bar-header.animateIt.top()
+
+            if( anchor.parent().closest('div').attr('class') == "content-padding" ){
+                if( parseInt( anchor.closest('div[class^="content-extra-margin"]').css('padding-top'), 10 ) > 0 ){
+                    fixedElementHeight += parseInt( anchor.closest('div[class^="content-extra-margin"]').css('padding-top'), 10 );
+                }
+            }
+
+            if(anchor.length > 0){
+                hide_nav(0);
+                setTimeout(
+                    function() {
+                        window.scrollTo(0, anchor.offset().top - fixedElementHeight);
+                    }, 200);
+
+            }
+        }
+        /* End Anchor Links */
+
+        //Add content gap if banner height and content height smaller than window height
+        function adjustContentHeight(){
+            var wh = $(window).height();
+            var ch = $('#content').height();
+            var gh = $('.content-top-gap').height();
+
+            /*if( wh > (ch+gh) ){*/
+            if( wh > ch ){
+
+                /*var h = wh - ch - gh;*/
+                var h = wh - ch;
+
+                $('#content-gap').css({'height': h + 'px', 'display':'block'});
+            }
+        }
+
+        var gallery_el = "";
+
+        function open_xl_gallery(i, images, el, galleryId, lang) {
+            $html = $('html');
+            var scrollPosition = [
+                self.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
+            ];
+            $html.data('scroll-position', scrollPosition);
+            gallery_el = el;
+            var image = new Image();
+            $(images).each(function(){
+                image.src = this;
+            });
+            image.onload = function () {
+                $(".loader").hide();
+            }
+            if( images.length < 2 ){
+                $("#xl-gallery-prev").hide();
+                $("#xl-gallery-next").hide();
+            }else{
+                $("#xl-gallery-prev").show();
+                $("#xl-gallery-next").show();
+            }
+            $("#xl-gallery").backstretch(images, {fade: 750, duration: 8000});
+            $("#xl-gallery").backstretch("show", i);
+            $("#xl-gallery").css({'display': 'block'});
+            $('.wrap-body, #highlights-welcome, #wrap-navigation, #wrap-footer, #wrap-live-module, .shop-nav-desktop').css({'display': 'none'});
+            $('html, body').css({'overflow': 'hidden'});
+        }
+
+        $(window).on("backstretch.before", function (e, instance, index) {
+            if(  gallery_el != "" ){
+                t = getFilename(instance.images[index]);
+                u = instance.images[index].replace(t.filename+'.'+t.ext,'');
+                f = t.filename;
+                f = f.replace('_gall','');
+                p = (u  + f + "_print." + t.ext);
+                $("#download-xl-gallery").attr('href', p);
+            }
+        });
+
+        function getFilename(url){
+            // returns an object with {filename, ext} from url
+            // get the part after last /, then replace any query and hash part
+            url = url.split('/').pop().replace(/\#(.*?)$/, '').replace(/\?(.*?)$/, '');
+            url = url.split('.'); // separates filename and extension
+            return {filename: (url[0] || ''), ext: (url[1] || '')}
+        }
+
+        function close_xl_gallery() {
+            var scrollPosition = $html.data('scroll-position');
+            $('html, body').css({'overflow': ''});
+            $('.wrap-body, #highlights-welcome, #wrap-footer').css({'display': 'block'});
+            $('#wrap-live-module, .shop-nav-desktop').css({'display': ''});
+            $("#xl-gallery").css({'display': 'none'});
+            gallery_el = "";
+            $(".loader").show();
+            $("#xl-gallery").backstretch("destroy");
+            highlights_welcome_height();
+            setContentBox(function () {
+            });
+            $('html, body').animate({
+                scrollTop: scrollPosition[0]
+            }, 0);
+            if ($(".bar-header").data('backstretch')) {
+                $(".bar-header").backstretch("resize");
+            }
+        }
+
+        
+        var youstyTitles = {};
+        youstyTitles[0] = {old:"Mechaniker-Jobs",       new:"Technik/Bahn"};
+        youstyTitles[1] = {old:"Kaufmännische Jobs",    new:"Kasse"};
+        youstyTitles[2] = {old:"Gastro-Jobs",           new:"Gastronomie"};
+        youstyTitles[3] = {old:"Sekretariats-Jobs",     new:"Administration"};
+        youstyTitles[4] = {old:"Marketing-Jobs",        new:"Marketing"};
+        youstyTitles[5] = {old:"Sport-Jobs",            new:"Wintersport"};
+        youstyTitles[6] = {old:"Verkaufs-Jobs",         new:"Shop-Betriebe"};
+
+        function checkForYousty() {
+
+            setTimeout(function() {
+
+                if($('.MuiTypography-body1').length){
+
+                    $('.MuiTypography-body1').each(function( index ) {
+
+                        var $obj   = $(this);
+                        var $title = $obj.text();
+
+                        $.each( youstyTitles, function( key, value ) {
+                            if( $title == value["old"] ){
+                                $obj.text( value["new"] );
+                            }
+                        });
+                    });
+                }else{
+                    checkForYousty();
+                }
+
+            }, 100);
+        }
+
+        $(window).on('load', function() {
+            if( $('#yousty-app').length ){
+                checkForYousty();
+            }
+    });
+
+    const interval = setInterval(() => {
+        const iframe = document.querySelector("iframe");
+
+        if (!iframe) return;
+
+        const doc = iframe.contentDocument;
+        if (!doc) return;
+
+        const el = doc.querySelector(".reSoX8I7MpujTLSof4et");
+
+        if (el) {
+            el.style.setProperty("border", "none", "important");
+            el.style.setProperty("background", "none", "important");
+            clearInterval(interval);
+        }
+    }, 300);
+    </script>
+    <script type="text/javascript" src="scripts/common.v4.js?v=1"></script>
+        <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-MQH572W');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Pinterest Tag -->
+    <script>
+        !function(e){if(!window.pintrk){window.pintrk = function () {
+            window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+            n=window.pintrk;n.queue=[],n.version="3.0";var
+            t=document.createElement("script");t.async=!0,t.src=e;var
+            r=document.getElementsByTagName("script")[0];
+            r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+        pintrk('load', '2614404018813', {em: '<user_email_address>'});
+        pintrk('page');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none;" alt="pinterest"
+             src="https://ct.pinterest.com/v3/?event=init&tid=2614404018813&pd[em]=<hashed_email_address>&noscript=1" >
+    </noscript>
+    <!-- end Pinterest Tag -->
+    <!-- Pinterest Page Visit Tag -->
+    <script>
+        pintrk('track', 'pagevisit');
+    </script>
+    <style>
+        /* Super Chat Widget */
+        .UDyn95acQTIhmjlLPUzA {
+            margin-left: 100px!important;
+        }
+    </style>
+    <!-- end Pinterest Page Visit Tag -->
+    </head>
+<body class="down content" onload="try { load();} catch(e){}" onunload="try { GUnload();} catch(e){}">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQH572W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <!-- Notfall -->
+        <!-- Notfall -->
+    <!-- Gallery -->
+    <div id="xl-gallery">
+        <div class="loader">Loading...</div>
+        <div class="bg-flow-top"></div>
+        <div class="bg-flow-bottom"></div>
+        <img id="xl-gallery-prev" src="https://schilthorn.ch/daten/elemente/prev_highlights_1.png" width="50" height="50" alt="prev" border="0" >
+        <img id="xl-gallery-next" src="https://schilthorn.ch/daten/elemente/next_highlights_1.png" width="50" height="50" alt="next" border="0" >
+        <img id="close-xl-gallery" src="https://schilthorn.ch/daten/elemente/close.png" width="50" height="50" alt="close" border="0" >
+        <a id="download-xl-gallery" href="#" target="_blank">
+            <div style="position: absolute; display: block; left: 10px; bottom: 10px; margin: 0; padding: 0; width: 50px; height: 40px; background-image: url(daten/elemente/printresolution.png);"></div>
+        </a>
+    </div>
+    <!-- //Gallery -->
+        <!-- Live Module  -->
+            <div id="wrap-live-module">
+                        <div id="wrap-live-module-outer">
+                <div id="wrap-live-module-inner">
+                    <div class="wrap-live-module-item">
+                        <a href="https://schilthorn.ch/de/Infos/Live"><img class="live-module-item-icon" src="https:/schilthorn.ch/daten/live/icons/wetter_icon.png"  alt="wetter-icon" border="0" /><span class="live-module-item-icon-title" >Meteo</span>
+</a>                    </div>
+                    <div class="wrap-live-module-item">
+                        <a href="https://schilthorn.ch/de/Infos/Live#livecam"><img class="live-module-item-icon" src="https://schilthorn.ch/daten/live/icons/livecam_icon.png" alt="livecam" border="0" ><span class="live-module-item-icon-title" >Livecam</span></a>
+                    </div>
+                    <div class="wrap-live-module-item">
+                        <a href="https://schilthorn.ch/de/Infos/Live#winter"><img class="live-module-item-icon" src="https://schilthorn.ch/daten/live/icons/gondola_icon.png" alt="gondola" border="0" ></a>
+                    </div>
+                    <div class="wrap-live-module-item">
+                        <a href="https://schilthorn.ch/de/Infos/Live#winter"><img class="live-module-item-icon" src="https://schilthorn.ch/daten/live/icons/pisten_icon.png"  alt="icon" border="0" ></a>
+                    </div>
+                    <div class="wrap-live-module-item" style="width:auto;">
+                        <a href="https://mytools.aleno.me/reservations/v2.0/reservations.html?k=eyJrIjoid2l2dTVrM2lsNm15cnBiOWlwdzZ4bmViajhycnVkaWRpZ280bGZwODBsbzlhNGlweTEiLCJyIjoiYnhkN2o0cnRrZ05uTGh3ekoiLCJzIjoiaHR0cHM6Ly9teXRvb2xzLmFsZW5vLm1lLyJ9&locale=de" class="open-reservation2"><img class="live-module-item-icon" src="https://schilthorn.ch/daten/live/icons/reservation_icon.png" alt="reservation" border="0" ><span class="live-module-item-icon-title" >Reservieren</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- //Live Module -->
+    <!-- Share Module -->
+    <div class="wrap-share-module">
+        <img class="header-share-close-btn" src="daten/socialmedia/share_close.png"  alt="share-close" border="0" >
+        <div class="wrap-share-content">
+            <span class="share-content">
+                <span class="share-title">Teilen</span><br>
+                <br>
+                schilthorn.ch<br><br>
+            </span>
+        </div>
+    </div>
+    <!-- //Share Module -->
+    <!-- Navigation -->
+    <div class="wrap-navigation" id="wrap-navigation">
+        <style>
+            .language-dropdown{
+                position:absolute;
+                top:95px;
+                list-style:none;
+                margin:0;
+                z-index:999;
+                direction:ltr
+            }
+            .language-selector{
+                text-align:right;
+                color:#000;
+                margin-top:0
+            }
+            .language-selector span{
+                cursor:pointer
+            }
+            .language-selector > .dropdown-toggle{
+                display:inline-block;
+                padding:7px;
+                -webkit-border-radius:3px;
+                -webkit-background-clip:padding-box;
+                -moz-border-radius:3px;
+                -moz-background-clip:padding;
+                border-radius:3px;
+                background-clip:padding-box
+            }
+            .language-selector > .dropdown-toggle div{
+                display:inline-block;
+                width:28px;
+                height:28px;
+                line-height:1;
+                vertical-align:middle;
+                background-image:url(/daten/elemente/globe.png);
+                background-size:28px 56px;
+                background-repeat:no-repeat;
+                background-position:0 -30px;
+                top:0;
+                float:none
+            }
+            .language-selector > .dropdown-toggle div.active{
+                background-position:0 -2px
+            }
+            .language-selector.open > .dropdown-toggle{
+                background:#eae1e8
+            }
+            .language-selector .dropdown-menu{
+                position:absolute;
+                right:0;
+                background:#eae1e8;
+                border:none;
+                margin:0;
+                padding:0;
+                width:175px;
+                overflow:hidden;
+                text-align:left;
+                display:none;
+                -webkit-border-radius:0 3px 3px 3px;
+                -webkit-background-clip:padding-box;
+                -moz-border-radius:0 3px 3px;
+                -moz-background-clip:padding;
+                border-radius:0 3px 3px 3px;
+                background-clip:padding-box
+            }
+            .language-selector .dropdown-menu.pull-right{
+                -webkit-border-radius:3px 0 3px 3px;
+                -webkit-background-clip:padding-box;
+                -moz-border-radius:3px 0 3px 3px;
+                -moz-background-clip:padding;
+                border-radius:3px 0 3px 3px;
+                background-clip:padding-box;
+                margin-right:0
+            }
+            .language-selector .dropdown-menu > li{
+                border-bottom:1px solid #eae1e8
+            }
+            .language-selector .dropdown-menu > li:hover{
+                background:#eae1e8
+            }
+            .language-selector .dropdown-menu > li a{
+                margin:0;
+                display:block;
+                -webkit-border-radius:0;
+                -webkit-background-clip:padding-box;
+                -moz-border-radius:0;
+                -moz-background-clip:padding;
+                border-radius:0;
+                background-clip:padding-box;
+                padding:10px 20px;
+                color:#000;
+                text-decoration:none;
+                -webkit-transition:all 300ms ease-in-out;
+                -moz-transition:all 300ms ease-in-out;
+                -o-transition:all 300ms ease-in-out;
+                transition:all 300ms ease-in-out
+            }
+            .language-selector .dropdown-menu > li a:hover{
+                background:#5e1042;
+                color:#fff
+            }
+            .language-selector .dropdown-menu > li:last-child{
+                border-bottom:0
+            }
+            .language-selector .dropdown-menu > li.active a{
+                background:#253943;
+                color:#fff
+            }
+            .language-selector.open > .dropdown-toggle{
+                -webkit-border-radius:3px 3px 0 0;
+                -webkit-background-clip:padding-box;
+                -moz-border-radius:3px 3px 0 0;
+                -moz-background-clip:padding;
+                border-radius:3px 3px 0 0;
+                background-clip:padding-box
+            }
+            @media only screen and (max-width: 768px){
+                .language-dropdown{
+                    top:65px
+                }
+                body.down .language-dropdown{
+                    top:65px
+                }
+            }
+        </style>
+                <!-- Language selector -->
+        <ul class="language-dropdown" style="border: 0px solid red;">
+            <li class="language-selector"><span>Language:&nbsp;</span><a href="javascript:void(0)" class="dropdown-toggle"><div></div></a>
+                <ul class="dropdown-menu pull-right">
+                    <li><a href="//schilthorn.ch/41/en/Steepest_ski_slope"><span>English</span></a></li><li><a href="//schilthorn.ch/41/fr/La_piste_la_plus_raide"><span>Français</span></a></li>                    <li><a href="https://it.schilthorn.swiss" data-link=""><span>Italiano</span></a></li>
+                    <li><a href="https://es.schilthorn.swiss" data-link=""><span>Español</span></a></li>
+                    <li><a href="https://pt.schilthorn.swiss" data-link=""><span>Português</span></a></li>
+                    <li><a href="https://schilthorn.jp"><span>日本語</span></a></li>
+                    <li><a href="https://schilthorn.swiss/?lang=cn"><span>中国</span></a></li>
+                    <li><a href="https://schilthorn.kr"><span>한국의</span></a></li>
+                    <li><a href="https://schilthorn.swiss/?lang=ar"><span>العربية</span></a></li>
+                    <li><a href="https://th.schilthorn.swiss" data-link=""><span>ไทย</span></a></li>
+                    <li><a href="https://id.schilthorn.swiss" data-link=""><span>Bahasa Indonesia</span></a></li>
+                    <li><a href="https://vi.schilthorn.swiss" data-link=""><span>Tiếng Việt</span></a></li>
+                </ul>
+            </li>
+        </ul>
+        <!-- Language selector -->
+        <div id="navigation-outer">
+            <div id="navigation-top-gap"></div>
+                            <div class="wrap-main-nav-desktop">
+                    <div style="height: 40px; width: 100%"></div>
+                                                <div class="main-nav-box-1 hyphenate">
+                                <div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Piz_Gloria_2970_m_._9744_ft">Piz Gloria 2970 m . 9744 ft</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/12/de/Piz_Gloria" class="nav-left-sublevel" >Piz Gloria</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/11/de/Skyline_View_Plattform" class="nav-left-sublevel" >Skyline View Plattform</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/5/de/360_deg_-Restaurant_Piz_Gloria" class="nav-left-sublevel" >360°-Restaurant Piz Gloria</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/13/de/Skyline_Take_Away" class="nav-left-sublevel" >Skyline Take Away</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/14/de/Skyline_Top_Shop" class="nav-left-sublevel" >Skyline Top Shop</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/165/de/Piz_Gloria_Frames?share=1" class="nav-left-sublevel" >Piz Gloria Frames</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/17/de/Walk_of_Fame" class="nav-left-sublevel" >Walk of Fame</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/18/de/Piz_Gloria_View" class="nav-left-sublevel" >Piz Gloria View</a></div><div class="main-nav-desktop"><a href="//schilthorn.ch/20/de/View_Lounges" class="nav-left-sublevel" >View Lounges</a></div>                            </div>
+                            <div class="main-nav-box-2 hyphenate">
+                                <div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Birg_2677_m_._8783_ft">Birg 2677 m . 8783 ft</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/7/de/Birg" class="nav-left-sublevel" >Birg</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/21/de/Bistro_Birg" class="nav-left-sublevel" >Bistro Birg</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/22/de/Skyline_Walk" class="nav-left-sublevel" >Skyline Walk</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/23/de/Thrill_Walk" class="nav-left-sublevel" >Thrill Walk</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/24/de/Birg-Grauseeli" class="nav-left-sublevel" >Birg-Grauseeli</a></div><div class="main-nav-desktop"></div><div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Allmendhubel_1907_m_._6257_ft">Allmendhubel 1907 m . 6257 ft</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/8/de/Allmendhubel" class="nav-left-sublevel" >Allmendhubel</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/25/de/Panorama_Restaurant_Allmendhubel" class="nav-left-sublevel" >Panorama Restaurant Allmendhubel</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/26/de/Abenteuerspielplatz_Flower_Park" class="nav-left-sublevel" >Abenteuerspielplatz Flower Park</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/27/de/Flower_Trail" class="nav-left-sublevel" >Flower Trail</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/63/de/Wasser_Labyrinth" class="nav-left-sublevel" >Wasser Labyrinth</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/28/de/Familienplausch" class="nav-left-sublevel" >Familienplausch</a></div><div class="main-nav-desktop"></div><div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Murren_1638_m_._5374_ft">M&uuml;rren 1638 m . 5374 ft</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/30/de/Murren_im_Winter" class="nav-left-sublevel" >Mürren im Winter</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/29/de/Murren_im_Sommer_" class="nav-left-sublevel" >Mürren im Sommer </a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/31/de/Hotel_Alpenruh" class="nav-left-sublevel" >Hotel Alpenruh</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/32/de/Hotel_Blumental" class="nav-left-sublevel" >Hotel Blumental</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/33/de/Skyline_Shop__und__Bar_" class="nav-left-sublevel" >Skyline Shop & Bar </a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/169/de/T-BAR__und__Sportshop" class="nav-left-sublevel" >T-BAR & Sportshop</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/137/de/Restaurant_Gimmelen" class="nav-left-sublevel" >Restaurant Gimmelen</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/138/de/Schiltgrathusi" class="nav-left-sublevel" >Schiltgrathüsi</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/34/de/Gimmelwald" class="nav-left-sublevel" >Gimmelwald</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/162/de/Steilste_Seilbahn_der_Welt_" class="nav-left-sublevel" >Steilste Seilbahn der Welt </a></div>                            </div>
+                            <div class="main-nav-box-3 hyphenate">
+                                <div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Winter">Winter</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/40/de/Skigebiet" class="nav-left-sublevel" >Skigebiet</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/41/de/Steilste_Piste" class="nav-left-sublevel" >Steilste Piste</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/67/de/Panda_Snowpark" class="nav-left-sublevel" >Pända Snowpark</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/43/de/Slalom_race" class="nav-left-sublevel" >Slalom race</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/45/de/Lillys_magische_Kidsslope" class="nav-left-sublevel" >Lilly's magische Kidsslope</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/46/de/Winterwandern" class="nav-left-sublevel" >Winterwandern</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/47/de/Schlittelsafari" class="nav-left-sublevel" >Schlittelsafari</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/48/de/Avalanche_Training_Center_(ATC)" class="nav-left-sublevel" >Avalanche Training Center (ATC)</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/49/de/Skischule_Murren-Schilthorn" class="nav-left-sublevel" >Skischule Mürren-Schilthorn</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/69/de/AlpsPass_Vorverkauf" class="nav-left-sublevel" >AlpsPass Vorverkauf</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/70/de/Schlittel-__und__Fondueplausch_Allmendhubel" class="nav-left-sublevel" >Schlittel- & Fondueplausch Allmendhubel</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/131/de/Laternenweg" class="nav-left-sublevel" >Laternenweg</a></div><div class="main-nav-desktop"></div><div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Sommer">Sommer</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/35/de/Wandern_" class="nav-left-sublevel" >Wandern </a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/38/de/Klettersteig_Via_Ferrata_(K3)" class="nav-left-sublevel" >Klettersteig Via Ferrata (K3)</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/39/de/Trummelbachfalle" class="nav-left-sublevel" >Trümmelbachfälle</a></div>                            </div>
+                            <div class="main-nav-box-4 hyphenate">
+                                <div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top" href="https://schilthorn.ch/de/Info/Angebote">Angebote</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/6/de/Schilthorn-Brunch" class="nav-left-sublevel" >Schilthorn-Brunch</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/58/de/Piz_Gloria_Zvieri" class="nav-left-sublevel" >Piz Gloria Zvieri</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/9/de/Happy_Birthday!" class="nav-left-sublevel" >Happy Birthday!</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/159/de/Geschenk-Idee" class="nav-left-sublevel" >Geschenk-Idee</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/28/de/Familienplausch" class="nav-left-sublevel" >Familienplausch</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/70/de/Schlittel-__und__Fondueplausch_Allmendhubel" class="nav-left-sublevel" >Schlittel- & Fondueplausch Allmendhubel</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/131/de/Laternenweg" class="nav-left-sublevel" >Laternenweg</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/53/de/Gruppenausfluge" class="nav-left-sublevel" >Gruppenausflüge</a></div><div class="main-nav-desktop" style="overflow: hidden;"><a href="//schilthorn.ch/166/de/Exklusiv-Angebot:_Backstage" class="nav-left-sublevel" >Exklusiv-Angebot: Backstage</a></div><div class="main-nav-desktop"></div><div class="main-nav-desktop border-default" style="margin-bottom: 10px;"><a class="nav-top"  href="https://schilthorn.ch/de/Info/Veranstaltungen/Winter">Veranstaltungen</a></div><div class="main-nav-desktop"><a class="nav-left-sublevel" href="https://schilthorn.ch/de/Info/Veranstaltungen/Winter">Winter</a></div><div class="main-nav-desktop"><a class="nav-left-sublevel" href="https://schilthorn.ch/de/Info/Veranstaltungen/Sommer">Sommer</a></div>                            </div>
+                                    </div>
+                        <div class="wrap-main-nav-mobile">
+                <div class="nav-mobile-shop-nav" style="white-space: nowrap"></div>
+                <div class="wrap-info-nav-mobile">
+                    <div class="left-nav-level1-bg"><div class="wrap-left-nav-level1"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Infos/Aktuell"><div class="left-nav-level1 1_11 ">Aktuell</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife"><div class="left-nav-level1 1_12 ">Fahrplan & Tarife</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Infos/Anreise"><div class="left-nav-level1 1_13 ">Anreise</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Infos/Kontakt"><div class="left-nav-level1 1_14 ">Kontakt</div></a>
+				</div></div>                </div>
+                <div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Piz_Gloria_2970_m_._9744_ft"><div class="left-nav-level1 1_32 ">Piz Gloria 2970 m . 9744 ft</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_32" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/12/de/Piz_Gloria"><div class="left-nav-level2-bgcolor 2_32_312 ">Piz Gloria</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/11/de/Skyline_View_Plattform"><div class="left-nav-level2-bgcolor 2_32_311 ">Skyline View Plattform</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/5/de/360_deg_-Restaurant_Piz_Gloria"><div class="left-nav-level2-bgcolor 2_32_35 ">360°-Restaurant Piz Gloria</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/13/de/Skyline_Take_Away"><div class="left-nav-level2-bgcolor 2_32_313 ">Skyline Take Away</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/14/de/Skyline_Top_Shop"><div class="left-nav-level2-bgcolor 2_32_314 ">Skyline Top Shop</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/165/de/Piz_Gloria_Frames?share=1"><div class="left-nav-level2-bgcolor 2_32_3165 ">Piz Gloria Frames</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/17/de/Walk_of_Fame"><div class="left-nav-level2-bgcolor 2_32_317 ">Walk of Fame</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/18/de/Piz_Gloria_View"><div class="left-nav-level2-bgcolor 2_32_318 ">Piz Gloria View</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/20/de/View_Lounges"><div class="left-nav-level2-bgcolor 2_32_320 ">View Lounges</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Birg_2677_m_._8783_ft"><div class="left-nav-level1 1_33 ">Birg 2677 m . 8783 ft</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_33" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/7/de/Birg"><div class="left-nav-level2-bgcolor 2_33_37 ">Birg</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/21/de/Bistro_Birg"><div class="left-nav-level2-bgcolor 2_33_321 ">Bistro Birg</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/22/de/Skyline_Walk"><div class="left-nav-level2-bgcolor 2_33_322 ">Skyline Walk</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/23/de/Thrill_Walk"><div class="left-nav-level2-bgcolor 2_33_323 ">Thrill Walk</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/24/de/Birg-Grauseeli"><div class="left-nav-level2-bgcolor 2_33_324 ">Birg-Grauseeli</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Allmendhubel_1907_m_._6257_ft"><div class="left-nav-level1 1_34 ">Allmendhubel 1907 m . 6257 ft</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_34" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/8/de/Allmendhubel"><div class="left-nav-level2-bgcolor 2_34_38 ">Allmendhubel</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/25/de/Panorama_Restaurant_Allmendhubel"><div class="left-nav-level2-bgcolor 2_34_325 ">Panorama Restaurant Allmendhubel</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/26/de/Abenteuerspielplatz_Flower_Park"><div class="left-nav-level2-bgcolor 2_34_326 ">Abenteuerspielplatz Flower Park</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/27/de/Flower_Trail"><div class="left-nav-level2-bgcolor 2_34_327 ">Flower Trail</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/63/de/Wasser_Labyrinth"><div class="left-nav-level2-bgcolor 2_34_363 ">Wasser Labyrinth</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/28/de/Familienplausch"><div class="left-nav-level2-bgcolor 2_34_328 ">Familienplausch</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Murren_1638_m_._5374_ft"><div class="left-nav-level1 1_35 ">M&uuml;rren 1638 m . 5374 ft</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_35" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/30/de/Murren_im_Winter"><div class="left-nav-level2-bgcolor 2_35_330 ">Mürren im Winter</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/29/de/Murren_im_Sommer_"><div class="left-nav-level2-bgcolor 2_35_329 ">Mürren im Sommer </div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/31/de/Hotel_Alpenruh"><div class="left-nav-level2-bgcolor 2_35_331 ">Hotel Alpenruh</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/32/de/Hotel_Blumental"><div class="left-nav-level2-bgcolor 2_35_332 ">Hotel Blumental</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/33/de/Skyline_Shop__und__Bar_"><div class="left-nav-level2-bgcolor 2_35_333 ">Skyline Shop & Bar </div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/169/de/T-BAR__und__Sportshop"><div class="left-nav-level2-bgcolor 2_35_3169 ">T-BAR & Sportshop</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/137/de/Restaurant_Gimmelen"><div class="left-nav-level2-bgcolor 2_35_3137 ">Restaurant Gimmelen</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/138/de/Schiltgrathusi"><div class="left-nav-level2-bgcolor 2_35_3138 ">Schiltgrathüsi</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/34/de/Gimmelwald"><div class="left-nav-level2-bgcolor 2_35_334 ">Gimmelwald</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/162/de/Steilste_Seilbahn_der_Welt_"><div class="left-nav-level2-bgcolor 2_35_3162 ">Steilste Seilbahn der Welt </div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Winter"><div class="left-nav-level1 1_36 ">Winter</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/40/de/Skigebiet"><div class="left-nav-level2-bgcolor 2_36_340 ">Skigebiet</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<div class="left-nav-level2-bgcolor 2_36_341  nav-left-sublevel-selected">Steilste Piste</div>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/67/de/Panda_Snowpark"><div class="left-nav-level2-bgcolor 2_36_367 ">Pända Snowpark</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/43/de/Slalom_race"><div class="left-nav-level2-bgcolor 2_36_343 ">Slalom race</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/45/de/Lillys_magische_Kidsslope"><div class="left-nav-level2-bgcolor 2_36_345 ">Lilly's magische Kidsslope</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/46/de/Winterwandern"><div class="left-nav-level2-bgcolor 2_36_346 ">Winterwandern</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/47/de/Schlittelsafari"><div class="left-nav-level2-bgcolor 2_36_347 ">Schlittelsafari</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/48/de/Avalanche_Training_Center_(ATC)"><div class="left-nav-level2-bgcolor 2_36_348 ">Avalanche Training Center (ATC)</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/49/de/Skischule_Murren-Schilthorn"><div class="left-nav-level2-bgcolor 2_36_349 ">Skischule Mürren-Schilthorn</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/69/de/AlpsPass_Vorverkauf"><div class="left-nav-level2-bgcolor 2_36_369 ">AlpsPass Vorverkauf</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/70/de/Schlittel-__und__Fondueplausch_Allmendhubel"><div class="left-nav-level2-bgcolor 2_36_370 ">Schlittel- & Fondueplausch Allmendhubel</div></a>
+				</div></div><div class="left-nav-level2-bg bgcolor"><div class="wrap-left-nav-level2 bgcolor"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/131/de/Laternenweg"><div class="left-nav-level2-bgcolor 2_36_3131 ">Laternenweg</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Sommer"><div class="left-nav-level1 1_37 ">Sommer</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_37" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/35/de/Wandern_"><div class="left-nav-level2-bgcolor 2_37_335 ">Wandern </div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/38/de/Klettersteig_Via_Ferrata_(K3)"><div class="left-nav-level2-bgcolor 2_37_338 ">Klettersteig Via Ferrata (K3)</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/39/de/Trummelbachfalle"><div class="left-nav-level2-bgcolor 2_37_339 ">Trümmelbachfälle</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left" href="https://schilthorn.ch/de/Info/Angebote"><div class="left-nav-level1 1_31 ">Angebote</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_31" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/6/de/Schilthorn-Brunch"><div class="left-nav-level2-bgcolor 2_31_36 ">Schilthorn-Brunch</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/58/de/Piz_Gloria_Zvieri"><div class="left-nav-level2-bgcolor 2_31_358 ">Piz Gloria Zvieri</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/9/de/Happy_Birthday!"><div class="left-nav-level2-bgcolor 2_31_39 ">Happy Birthday!</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/159/de/Geschenk-Idee"><div class="left-nav-level2-bgcolor 2_31_3159 ">Geschenk-Idee</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/28/de/Familienplausch"><div class="left-nav-level2-bgcolor 2_31_328 ">Familienplausch</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/70/de/Schlittel-__und__Fondueplausch_Allmendhubel"><div class="left-nav-level2-bgcolor 2_31_370 ">Schlittel- & Fondueplausch Allmendhubel</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/131/de/Laternenweg"><div class="left-nav-level2-bgcolor 2_31_3131 ">Laternenweg</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/53/de/Gruppenausfluge"><div class="left-nav-level2-bgcolor 2_31_353 ">Gruppenausflüge</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="//schilthorn.ch/166/de/Exklusiv-Angebot:_Backstage"><div class="left-nav-level2-bgcolor 2_31_3166 ">Exklusiv-Angebot: Backstage</div></a>
+				</div></div><div class="left-nav-level1-bg"><div class="wrap-left-nav-level1-margin"><hr class="upper-line-menu-level-1" />
+				<a class="nav-left"  href="https://schilthorn.ch/de/Info/Veranstaltungen/Winter"><div class="left-nav-level1 1_360 ">Veranstaltungen</div></a>
+				<div class="mobile-subnav-btn subnav_btn_1_360" style="background-position: 0px 0px;"></div></div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://schilthorn.ch/de/Info/Veranstaltungen/Winter"><div class="left-nav-level2-bgcolor 2_360_362 ">Winter</div></a>
+				</div></div><div class="left-nav-level2-bg"><div class="wrap-left-nav-level2"><hr class="upper-line-menu-level-2" />
+				<a class="nav-left-sublevel" href="https://schilthorn.ch/de/Info/Veranstaltungen/Sommer"><div class="left-nav-level2-bgcolor 2_360_361 ">Sommer</div></a>
+				</div></div>            </div>
+        </div>
+        <br>
+        <br>
+    </div>
+    <!-- //Navigation -->
+    <!-- Header -->
+    <div class="shop-nav-desktop"></div>
+    <!-- //Header -->
+                <!-- Body -->
+<div class="wrap-body">
+            <!-- Bar Header start -->
+        <div class="bar-header animateIt">
+            <div class="bar-header-nav-info-desktop">
+                <div class="nav-top-selected">
+                    <a class="nav-top" href="https://schilthorn.ch/de/Infos/Aktuell">Aktuell</a>&nbsp;&nbsp;.&nbsp;&nbsp;<a class="nav-top" href="https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife">Fahrplan & Tarife</a>&nbsp;&nbsp;.&nbsp;&nbsp;<a class="nav-top" href="https://schilthorn.ch/de/Infos/Anreise">Anreise</a>&nbsp;&nbsp;.&nbsp;&nbsp;<a class="nav-top" href="https://schilthorn.ch/de/Infos/Kontakt">Kontakt</a>                </div>
+            </div>
+            <div class="bar-header-nav-info-mobile">
+                <a href="tel:+41338260007"><img class="phone-btn-mobile" src="daten/icons/phone.svg" alt="Kontakt" border="0" ></a><div class="nav-top-selected"><a href="#" class="nav-top ">Kontakt</a></div>
+            </div>
+            <div class="bar-header-shop-nav-desktop"></div>
+            <div class="wrap-mobile-nav-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <a href="https://schilthorn.ch/" target="_top"><img class="schilthorn-header-logo-mobile" src="/daten/logo/schilthorn_icon.png" alt="Schilthorn Logo" border="0" ></a>
+            <a href="https://schilthorn.ch/" target="_top"><img class="schilthorn-header-logo" src="/daten/logo/schilthorn_header_logo.svg" alt="Schilthorn Logo" border="0" ></a>
+            <div class="online-shop-container">
+                <a href="https://mytools.aleno.me/reservations/v2.0/reservations.html?k=eyJrIjoid2l2dTVrM2lsNm15cnBiOWlwdzZ4bmViajhycnVkaWRpZ280bGZwODBsbzlhNGlweTEiLCJyIjoiYnhkN2o0cnRrZ05uTGh3ekoiLCJzIjoiaHR0cHM6Ly9teXRvb2xzLmFsZW5vLm1lLyJ9&locale=de" class="open-reservation2">
+                    <div class="wrap-header-tisch-reservation">
+                        <span>Tisch reservieren</span><span><img class="header-tisch-reservation" src="https://schilthorn.ch/daten/live/icons/reservation_icon.png" alt="Tisch reservation" border="0" ></span>
+                    </div>
+                </a>
+                <div class="dropdown header-drop mobile-drop online-shop">
+                    <span>Online Shop </span><img src="/daten/icons/cart.svg" alt="cart" class="cart">
+                    <div class="dropdown-content">
+                        <a href="https://schilthorn.ch/de/Tickets">Tickets</a><!--&nbsp;.&nbsp;--><a  href="https://shop.schilthorn.ch/gutscheine">Gutscheine</a><!--&nbsp;.&nbsp;--><a  href="https://shop.schilthorn.ch/souvenirs">Souvenirs</a>                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bar Header end -->
+        <!-- Content start -->
+            <div id="content">
+                                                <div class="content-top-gap" style="border: 0px solid green;"></div>
+                                <!-- Main content start -->
+                <div class="drop-mobile" style="padding-bottom: 30px;"><a href="https://schilthorn.ch/de/Tickets">Tickets</a><!--&nbsp;.&nbsp;--><a  href="https://shop.schilthorn.ch/gutscheine">Gutscheine</a><!--&nbsp;.&nbsp;--><a  href="https://shop.schilthorn.ch/souvenirs">Souvenirs</a></div>
+                                        <div style="position: relative; height: 0px;" id="start-gap"></div>
+            <script>
+                $(document).ready(function () {
+                    $("#start-gap").css({"background-color":$("#start-gap").next().css("background-color")});
+                });
+            </script>
+                        
+    <div class="content-col-bgcolor">
+        <div class="wrap-content">
+            <div class="content-extra-margin" style="padding-top: 20px;">
+                <div class="wrap-content-cols-1">
+                    <div style="width:100%;" class="col-content-1">
+                        <div class="content-padding" style="position: relative; min-height: 60px; padding: 0 80px 0 0;">
+                            <a href="https://schilthorn.ch/de/Info/Winter" target="_top"><img src="daten/elemente/kachel_pfeil_zurueck.png" alt="pfeil" border="0" width="60" height="60" style="position: absolute; top: 0; right: 0"></a>
+                            <h1 class="entry-breadcrumb-title"><div style="display: inline-block;">Steilste Piste</div></h1>                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-col-bgcolor">
+        <div class="wrap-content">
+            <div class="content-extra-margin" style="margin-top: 20px;">
+                <div class="wrap-content-cols-3">
+                    <div style="width:66%;" class="col-content-1">
+                        <div class="content-padding">
+                            <script>
+                           $(window).on('load', function() {
+    
+                            $("#slider9fa461").responsiveSlides({
+                                auto: false,
+                                pager: false,
+                                nav: true,
+                                maxwidth: 1060,
+                                speed: 500,
+                                after: function (i) {
+                                },
+                                namespace: "centered-btns",
+                                
+                            });
+            
+                            //Slide keyvisuals
+                            $("#slider9fa461").swipe( {
+                                swipe:function(event, direction, distance, duration, fingerCount) {
+                                    if(direction == "right"){
+                                        $('#slider9fa461').parents('.wrap-rslides').children('a.prev').click();
+                                    }else if(direction == "left"){
+                                        $('#slider9fa461').parents('.wrap-rslides').children('a.next').click();
+                                    }
+                                },
+                               threshold: 75
+                            });
+                                        
+                            $("#slider9fa461 li").click(function() {
+                                var i = $(this).data("number");
+                                var images = ["https://schilthorn.ch/cmsfiles/album/direttissima_170102185148_webalbum_gall.jpg","https://schilthorn.ch/cmsfiles/album/direttissima_170102190338_webalbum_gall.jpg","https://schilthorn.ch/cmsfiles/album/direttissima_170102181312_webalbum_gall.jpg","https://schilthorn.ch/cmsfiles/album/direttissima_170102193659_webalbum_gall.jpg"];
+                                open_xl_gallery(i, images, "#slider9fa461");
+                            });
+                        });
+                  </script><div class="wrap-rslides"><ul class="rslides plus" id="slider9fa461"><li data-number="0"><img src="https://schilthorn.ch/cmsfiles/album/direttissima_170102185148_webalbum.jpg" alt="direttissima_170102185148_webalbum"></li><li data-number="1"><img src="https://schilthorn.ch/cmsfiles/album/direttissima_170102190338_webalbum.jpg" alt="direttissima_170102190338_webalbum"></li><li data-number="2"><img src="https://schilthorn.ch/cmsfiles/album/direttissima_170102181312_webalbum.jpg" alt="direttissima_170102181312_webalbum"></li><li data-number="3"><img src="https://schilthorn.ch/cmsfiles/album/direttissima_170102193659_webalbum.jpg" alt="direttissima_170102193659_webalbum"></li></ul></div><div style="position: relative; height: 20px;"></div><div><p>Adrenalin ist auf der Piste Nr. 9, der Direttissima garantiert! Mit einer Neigung von 88% ist sie die steilste Piste im Jungfrau-Gebiet. Die Abfahrt startet bei der Station Birg und f&uuml;hrt direkt in der Falllinie hinunter ins Engetal.</p></div><div style="position: relative; height: 20px;"></div><div style="position: relative; height: 20px;"></div><div style="position: relative; height: 20px;"></div><div style="position: relative; height: 20px;"></div><div style="position: relative; height: 20px;"></div>                        </div>
+                    </div>
+                    <div style="width:2%;" class="col-content-2">
+                        <div class="content-padding"></div>
+                    </div>
+                    <div style="width:32%;" class="col-content-3">
+                        <div class="content-padding">
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            <div style="position: relative; height: 20px;" id="end-gap"></div>
+            <script>
+                $(document).ready(function () {
+                    $("#end-gap").css({"background-color":$("#end-gap").prev().css("background-color")});
+                });
+            </script>
+            <div id="content-gap"></div>                            <!-- Footer -->
+                <div class="wrap-footer" id="wrap-footer">
+                    <div class="content-col-bgcolor">
+                        <div class="wrap-content">
+                            <div class="content-extra-margin" style="padding-top:30px!important;">
+                                <div class="wrap-content-cols-5">
+                                    <div class="col-content-1" style="width:32%;">
+                                        <div class="content-padding"><h3 class="title">Schilthornbahn&nbsp;AG</h3>
+                                            <div class="spacing-medium"></div>
+                                            <div>Lengwald 301<br />CH-3824 Stechelberg<br />Schweiz</div>
+                                            <div><a class="text" href="javascript:linkTo_UnCryptMailto('nbjmup;jogpAtdijmuipso/di');">E-mail senden</a></div>
+                                            <div class="spacing-medium"></div>
+                                            <div>Gruppenreservationen<br />+41 33 856 21 50</div>
+                                            <div class="spacing-medium"></div>
+                                            <div>Information &amp; Verwaltung<br />+41 33 826 00 07</div>
+                                            <div class="spacing-large"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-content-2" style="width:2%;">
+                                        <div class="content-padding"></div>
+                                    </div>
+                                    <div class="col-content-3" style="width:32%;">
+                                        <div class="content-padding"><h3 class="title">Unternehmen</h3>
+                                            <div class="spacing-medium"></div>
+                                            <div><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Geschichte">Geschichte</a><br /><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Aktionare__Investoren">Aktion&auml;re / Investoren</a><br /><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Team">Team</a><br /><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Jobs">Jobs</a><br /><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Medien">Medien</a><br /><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Bildergalerie">Bildergalerie</a><br /><a class="nav-bottom" target="_blank" href="https://schilthornbahn20xx.ch/de/Willkommen">Schilthornbahn 20XX</a><br /><a class="nav-bottom" href="https://schilthorn.ch/de/Unternehmen/Links">Links</a></div>
+                                            <div class="spacing-large"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-content-4" style="width:2%;">
+                                        <div class="content-padding"></div>
+                                    </div>
+                                    <div class="col-content-5" style="width:32%;">
+                                        <div class="content-padding">
+                                            <div class="wrap-scroll-top"><h3 class="title">Anreise</h3>
+                                                <img id="scroll-top" alt="top" src="daten/elemente/top.png" border="0" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast')">
+                                            </div>
+                                            <div class="spacing-medium"></div>
+                                            <div class="image-info">
+                                                <img style="width:100%; height:auto;" alt="karte" src="daten/elemente/karte.png" border="0">
+                                            </div>
+                                            <div class="spacing-small"></div>
+                                            <div>
+                                                <table border="0" cellspacing="0" cellpadding="0">
+                                                    <tbody>
+                                                    <tr>
+                                                        <td valign="top" style="padding-right: 8px;"></td>
+                                                                                                                <td><a href="https://schilthorn.ch/de/Infos/Anreise" class="more-info-btn" target="_self"><img class="info-btn" src="daten/elemente/info_pfeile_weiss.png" alt="pfeil" border="0" >weitere Informationen</a></td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="spacing-large"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-col-bgcolor">
+                        <div class="wrap-content">
+                            <div class="content-extra-margin">
+                                <div class="wrap-content-cols-1">
+                                    <div class="col-content-1" style="width:100%;">
+                                        <div class="content-padding">
+                                            <hr class="line" style="width:100%;height:1px; background-color: #FFFFFF;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-col-bgcolor">
+                        <div class="wrap-content">
+                            <div class="content-extra-margin">
+                                <div class="wrap-content-cols-3">
+                                    <div class="col-content-1" style="width:63%;">
+                                        <div class="content-padding">
+                                            <div><a class="nav-bottom"  href="https://schilthorn.ch/de/Infos/Kontakt">Kontakt</a>&nbsp;&nbsp;.&nbsp; <a class="nav-bottom" href="https://schilthorn.ch/de/Service/Feedback">Feedback</a><br /><a class="nav-bottom" target="_blank" href="https://newsroom.de.schilthorn.ch">Newsroom</a>&nbsp;&nbsp;.&nbsp; <a class="nav-bottom" href="https://schilthorn.ch/de/Service/Sitemap">Sitemap</a>&nbsp;&nbsp;.&nbsp; <a class="nav-bottom" href="https://schilthorn.ch/de/Service/Datenschutz/cmsfiles/agb_datenschutz_de.pdf" target="_blank">Datenschutz</a>&nbsp;&nbsp;.&nbsp; <a class="nav-bottom" href="https://schilthorn.ch/de/Service/Impressum">Impressum</a></div>
+                                            <div class="spacing-large"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-content-2" style="width:5%;">
+                                        <div class="content-padding"></div>
+                                    </div>
+                                    <div class="col-content-3" style="width:32%;">
+                                        <div class="content-padding">
+                                            <a href="http://www.tripadvisor.de/Attraction_Review-g188084-d286295-Reviews-Schilthorn-Murren_Jungfrau_Region_Bernese_Oberland.html" target="_blank"><img class="socialmedia-btn tripadvisor" src="daten/socialmedia/tripadvisor.png" alt="tripadvisor" border="0"></a>
+                                            <a href="http://www.youtube.com/user/SchilthornPizGloria" target="_blank"><img class="socialmedia-btn" src="/daten/socialmedia/youtube.png" alt="youtube" border="0"></a>
+                                            <a href="https://www.instagram.com/schilthorn_pizgloria" target="_blank"><img class="socialmedia-btn" src="/daten/socialmedia/instagram.png" alt="instagram" border="0"></a>
+                                            <a href="http://www.facebook.com/Schilthorn.Piz.Gloria" target="_blank"><img class="socialmedia-btn" src="/daten/socialmedia/facebook.png" alt="facebook" border="0"></a>
+                                            <div class="spacing-large"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- //Footer -->
+                    <!-- Main content end -->
+                    <div class="content-bottom-gap"></div>
+                    <div align="center" class="print">Schilthornbahn&nbsp;AG                        <div class="wrap-bottom-spacer">
+                            <span class="bottem-adress-spacer">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+                        </div>
+                        +41 33 856 21 50<div class="wrap-bottom-spacer"><span class="bottem-adress-spacer"></span></div>
+                    </div>
+                </div>
+                    </div>
+        <!-- Content end -->
+    </div>
+<!-- //Body -->
+<div id="mobile-indicator"></div>
+<!-- Trigger/Open The Modal -->
+<!-- <button id="myBtn">Open Modal</button> -->
+<style>
+    ::part(trekksoft-booking-widget-button){
+        position: relative;
+        display: block;
+        width: 300px;
+        display: inline-block;
+        font-size: 17px;
+        line-height: 42px;
+        height: 40px;
+        font-family: 'ES Klarheit Grotesk', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: #ffffff;
+        background: #e6007e;
+        background-color: #e6007e;
+        font-weight: 800;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        display: block;
+        padding: 0 0 0 20px;
+        box-shadow: none;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        border-radius: 0;
+        border: 0;
+        text-align: left;
+        text-transform: none;
+    }
+    ::part(trekksoft-booking-widget-button):hover {
+        background-color: #e6007e;
+        background: #e6007e!;
+    }
+    .entry-btns.entry-btns-detail a:first-child,
+    .entry-btns.entry-btns-teaser a:first-child {
+        margin-top: 0;
+    }
+    .trekksoft-ticket-btn.ticket-btn-wide ::part(trekksoft-booking-widget-button){
+        width: 300px!important;
+        margin-top: 0px!important;
+        margin-bottom: 0px!important;
+    }
+</style>
+<script src='https://widget.superchat.de/snippet.js?applicationKey=WCaQ4yoZkP2rbzzPrYb50GemWd' referrerpolicy='no-referrer-when-downgrade'></script>
+</body>
+</html>

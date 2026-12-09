@@ -1,0 +1,777 @@
+<!DOCTYPE html><html lang="nb" data-astro-cid-sckkx6r4> <head><meta charset="UTF-8"><!-- Google-tag – headless. Consent Mode v2 koblet til vår egen cookie-banner
+		     (CookieBanner.astro): alt ikke-nødvendig nektet som standard, «grant» når
+		     bruker velger «Godta alle».
+		     ID = G-NSM6T683M0 = Google-tag-en «www.skimore.no», som fan-outer til
+		     destinasjonene GA4-property «Skimore.no - GA4» (353463600, som dashbordet
+		     leser) + Google Ads. (G-DNSGXPPWN5 var bare Measurement-ID-en til destinasjonen,
+		     ikke tag-en man installerer – den rutet feil.) --><script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){ dataLayer.push(arguments); }
+		  gtag('js', new Date());
+		  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+		  try { if (localStorage.getItem('sk-samtykke') === 'alle') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' }); } catch (e) {}
+		  window.addEventListener('sk-cookie:valgt', function(e){ var d = (e && e.detail) || {}; gtag('consent', 'update', { analytics_storage: d.analytics ? 'granted' : 'denied', ad_storage: d.advertising ? 'granted' : 'denied', ad_user_data: d.advertising ? 'granted' : 'denied', ad_personalization: d.advertising ? 'granted' : 'denied' }); });
+		  gtag('config', 'G-NSM6T683M0');
+		</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-NSM6T683M0"></script><!-- Destinasjons-egen Google Tag Manager (konfigureres per destinasjon i GTM_PER_DEST).
+		     Lastes KUN på destinasjoner som har en egen container, og kun på deres sider. Deler
+		     dataLayer + Consent Mode med Skimore-tagen over, så taggene følger samtykke – forutsatt
+		     at de er satt opp consent-bevisst i destinasjonens egen GTM. --><!-- Runde 60: restriktiv standard – ikke-nødvendige informasjonskapsler av til besøkende har valgt (opt-in). --><script>
+		(function(){
+		  function restriktiv(){
+		    var m = window.consentPolicyManager; if (!m || !m.getCurrentConsentPolicy) return;
+		    try { var p = m.getCurrentConsentPolicy(); if (p && p.defaultPolicy === true) m.setConsentPolicy({ essential: true, functional: false, analytics: false, advertising: false, dataToThirdParty: false }); } catch (e) {}
+		  }
+		  if (window.consentPolicyManager) restriktiv(); else document.addEventListener('consentPolicyManagerReady', restriktiv, { once: true });
+		})();
+		</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="generator" content="Astro v5.18.2"><!-- hreflang: norsk + engelsk utgave av samme side (x-default = norsk) --><link rel="alternate" hreflang="no" href="http://www.skimore.no/oslo/status"><link rel="alternate" hreflang="en" href="http://www.skimore.no/en/oslo/status"><link rel="alternate" hreflang="x-default" href="http://www.skimore.no/oslo/status"><title>Status – Oslo | Skimore</title><meta name="description" content="Se om Oslo er åpent nå – åpningstider, føre og status på heiser og bakker."><meta property="og:title" content="Status – Oslo | Skimore"><meta property="og:type" content="website"><meta property="og:site_name" content="Skimore"><meta property="og:description" content="Se om Oslo er åpent nå – åpningstider, føre og status på heiser og bakker."><meta property="og:image" content="https://static.wixstatic.com/media/64146b_8bfdc6fd322e4da88bd0554447ee3722~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/64146b_8bfdc6fd322e4da88bd0554447ee3722~mv2.jpg"><meta name="twitter:card" content="summary_large_image"><style>:root{--sk-navy:#1f2a44;--sk-navy-d:#16263f;--sk-navy-2:#2a3656;--sk-navy-3:#34425f;--sk-ice:#E8F3F6;--sk-ice-2:#9fd3de;--sk-pale:#e3edf1;--sk-mist:#f4f7f8;--sk-white:#fff;--sk-body:#3a4658;--sk-muted:#5b7a8a;--sk-sted:#A9B6C7;--sk-line:#dfe6ea;--sk-line-soft:#eef2f4;--sk-line-strong:#c9d5db;--sk-green:#5CC96F;--sk-closed:#8FA6BC;--sk-red:#b3413b;--sk-red-light:#f1a29d;--sk-display:"Wix Madefor Display",system-ui,-apple-system,sans-serif;--sk-text:"Wix Madefor Text",system-ui,-apple-system,sans-serif;--sk-wrap:1440px;--sk-pad:96px;--sk-measure:1120px;--sk-gap:120px;--sk-s-1:4px;--sk-s-2:8px;--sk-s-3:12px;--sk-s-4:16px;--sk-s-5:20px;--sk-s-6:24px;--sk-s-7:32px;--sk-s-8:40px;--sk-s-9:48px;--sk-s-10:64px;--sk-s-11:80px;--sk-s-12:96px;--sk-s-13:120px;--sk-r-sm:12px;--sk-r-md:16px;--sk-r-lg:20px;--sk-r-xl:24px;--sk-r-pill:999px;--sk-h1:56px;--sk-h2:40px;--sk-h3:22px;--sk-lbl:12px;--sk-crumbs:14px;--sk-header-h:72px}@media(max-width:1100px){:root{--sk-pad:48px;--sk-gap:96px}}@media(max-width:820px){:root{--sk-pad:24px;--sk-gap:72px;--sk-h1:44px;--sk-h2:32px;--sk-header-h:64px}}@media(max-width:520px){:root{--sk-pad:16px;--sk-gap:44px;--sk-h1:36px;--sk-h2:28px}}@media(max-width:380px){:root{--sk-h1:32px;--sk-h2:24px}}:root{--navy:var(--sk-navy);--navy-2:var(--sk-navy-2);--ice:var(--sk-ice-2);--ice-2:var(--sk-ice);--pale:var(--sk-pale);--mist:var(--sk-mist);--line:var(--sk-line);--muted:var(--sk-muted);--body:var(--sk-body);--white:var(--sk-white);--radius-lg:var(--sk-r-xl);--radius:var(--sk-r-md);--radius-sm:var(--sk-r-sm);--wrap:var(--sk-wrap);--pad:var(--sk-pad);--font:var(--sk-text);--font-display:var(--sk-display)}.footer .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}.sk-wrap{max-width:var(--sk-wrap);margin-inline:auto;padding-inline:var(--sk-pad)}.sk-measure{max-width:calc(var(--sk-measure) + 2 * var(--sk-pad));margin-inline:auto;padding-inline:var(--sk-pad)}
+.af{--af-navy:var(--sk-navy);--af-navy-d:var(--sk-navy-d);--af-ice:var(--sk-ice);--af-ice-2:var(--sk-ice-2);--af-pale:var(--sk-pale);--af-mist:var(--sk-mist);--af-line:var(--sk-line);--af-muted:var(--sk-muted);--af-body:var(--sk-body);--af-sted:var(--sk-sted);--af-green:var(--sk-green);--af-closed:var(--sk-closed);--af-pad:var(--sk-pad);--af-wrap:var(--sk-wrap);--af-gap:var(--sk-gap);--af-display:var(--sk-display);--af-text:var(--sk-text);display:flex;flex-direction:column;font-family:var(--af-text);color:var(--af-navy);-webkit-font-smoothing:antialiased}.af *,.af *:before,.af *:after{box-sizing:border-box}.af h1,.af h2,.af h3,.af p{margin:0}.af a{color:var(--af-navy);text-decoration:none}.af img{display:block;max-width:100%}.af-wrap{max-width:var(--af-wrap);margin:0 auto;padding:0 var(--af-pad)}.af-sec{padding-top:var(--af-gap)}.af-h2{font-family:var(--af-display);font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.af-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}.af-eyebrow{margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--af-muted)}.af-lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--af-muted)}.af-link{font-weight:600;font-size:15px;text-decoration:underline!important;text-underline-offset:4px}.af-ph{background:repeating-linear-gradient(135deg,#d3e0e5 0 10px,#dfe9ed 10px 20px) center/cover no-repeat}.af-mob{display:none!important}.af-clamp1,.af-clamp2,.af-clamp3{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.af-clamp1{-webkit-line-clamp:1}.af-clamp2{-webkit-line-clamp:2}.af-clamp3{-webkit-line-clamp:3}.af-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:background .15s,color .15s,border-color .15s;cursor:pointer}.af-btn--lg{min-height:60px;padding:0 30px;font-size:17px}.af-btn--ice{background:var(--af-ice);color:var(--af-navy)!important;font-weight:700}.af-btn--ice:hover{background:#fff}.af-btn--ghost{box-shadow:inset 0 0 0 1.5px #ffffff8c;color:#fff!important}.af-btn--ghost:hover{background:#ffffff1a}.af-btn--navy{background:var(--af-navy);color:#fff!important}.af-btn--navy:hover{background:var(--af-navy-d)}.af-btn--line{border:1px solid #c9d5db}.af-btn--line:hover{border-color:var(--af-navy)}.af-btn--block{display:flex;width:100%}.af-btn__arrow{display:inline-flex}.af-round{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer;transition:background .15s,color .15s}.af-round:hover{background:#fff;color:var(--af-navy)}.af-round--line{width:40px;height:40px;border-color:#c9d5db;color:var(--af-navy)}.af-round--line:hover{background:var(--af-navy);border-color:var(--af-navy);color:#fff}.af-tag{padding:4px 10px;border-radius:999px;background:var(--af-ice-2);color:var(--af-navy);font-size:12px;font-weight:700}.af-member,.af-app{padding-top:var(--af-gap)}.af-app{padding-bottom:96px}@media(max-width:1100px){.af{--af-pad:48px;--af-gap:96px}}@media(max-width:820px){.af{--af-pad:24px;--af-gap:72px}.af-h2{font-size:32px}}@media(max-width:520px){.af{--af-pad:16px;--af-gap:44px}.af-desk,.af-link--desk,.af-chip--desk{display:none!important}.af-mob{display:flex!important}.af-h2{font-size:24px}.af-head{margin-bottom:12px;align-items:baseline}.af-hero{order:1}.af-snar{order:2}.af-fn{order:3}.af-news{order:4}.af-member{order:5}.af-offer{order:6}.af-ev,.af-ov{order:7}.af-kb1{order:6}.af-kb2{order:7}.af-app{order:8}.af-app{padding-bottom:24px}}@media(prefers-reduced-motion:reduce){.af *{transition:none!important}}
+.bc{font-family:Wix Madefor Text,system-ui,sans-serif;font-size:12px;letter-spacing:.01em;line-height:1.4;color:#5b7a8a}.bc__list{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin:0;padding:0;list-style:none;min-width:0}.bc__item{display:flex;align-items:center;gap:6px;min-width:0}.bc__item+.bc__item:before{content:"/";opacity:.6}.bc__item a{color:inherit;text-decoration:none}.bc__item a:hover{color:#1f2a44}.bc__item [aria-current]{color:#1f2a44;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}.bc--lys{color:#fff}.bc--lys .bc__item a{color:#fff;opacity:.85}.bc--lys .bc__item a:hover,.bc--lys [aria-current]{color:#fff;opacity:1}nav.bc.bc--lys .bc__list .bc__item [aria-current],nav.bc.bc--lys .bc__list .bc__item a,nav.bc.bc--lys .bc__back{color:#fff!important}nav.bc.bc--lys .bc__list .bc__item a{opacity:.85}nav.bc.bc--lys .bc__list .bc__item a:hover{opacity:1}.bc__back{display:none;align-items:center;gap:6px;min-height:44px;color:inherit;text-decoration:none;font-size:12px;font-weight:600}.bc--hero{--bc-k:var(--bc-kant,var(--sk-pad,96px));position:absolute;z-index:2;top:20px;left:var(--bc-k);right:var(--bc-k)}.bc--hero:before{content:"";position:absolute;z-index:-1;left:calc(-1 * var(--bc-k));right:calc(-1 * var(--bc-k));top:-20px;height:120px;background:linear-gradient(180deg,#16263f8c,#16263f00);pointer-events:none}.bc--side{padding:20px 0 24px}@media(max-width:520px){.bc--hero{top:10px}.bc--side{padding:8px 0 12px}}@media(max-width:820px){.bc__item [aria-current]{max-width:280px}}@media(max-width:520px){.bc__list{display:none}.bc__back{display:inline-flex}}
+</style>
+<link rel="stylesheet" href="/_astro/astro-pages.BID8ovx0.css">
+<link rel="stylesheet" href="/_astro/status.BMlO3S3X.css">
+<style>.ft{padding:16px;background:#fff;font-family:Wix Madefor Text,sans-serif}.ft *{box-sizing:border-box}.ft ul{list-style:none;margin:0;padding:0}.ft a{color:#fff;text-decoration:none}.ft a:hover{color:#9fd3de}.ft a:focus-visible{outline:2px solid #9fd3de;outline-offset:3px;border-radius:6px}.ft__kort{max-width:1408px;margin:0 auto;border-radius:32px;overflow:hidden;color:#e8f3f6;padding:80px 80px 0;background-color:#16263f}.ft__topp{display:flex;flex-direction:column;align-items:center;gap:32px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.1)}.ft__logo img{height:48px;width:auto;display:block}.ft__kontakt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 48px;font-size:16px;line-height:24px}.ft__kontakt>a,.ft__tider{display:flex;align-items:center;gap:12px;font-weight:500;color:#fff}.ft__ik{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8f3f6;color:#1f2a44}.ft__ik svg{display:block}.ft__tider>span:last-child{display:flex;flex-wrap:wrap;gap:4px 20px}.ft__dag{color:#8fa6bc;font-weight:400}.ft__kol{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;column-gap:120px;padding-top:56px}.ft__kol>div{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}.ft__kol h3{margin:0;font-size:14px;line-height:20px;font-weight:400;color:#8fa6bc}.ft__kol ul{display:flex;flex-direction:column;align-items:center;gap:18px}.ft__kol a{font-size:16px;line-height:24px;font-weight:500}.ft__bunn{margin-top:72px;display:flex;align-items:center;justify-content:space-between;gap:24px 32px;padding:26px 32px;border-radius:24px 24px 0 0;background:#ffffff0f}.ft__bv{display:flex;align-items:center;gap:20px;flex:none}.ft__copy{font-size:14px;color:#8fa6bc;white-space:nowrap}.ft__soc{display:flex;flex-wrap:wrap;gap:10px}.ft__soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#16263f;transition:background .15s}.ft__soc a:hover{background:#9fd3de;color:#16263f}.ft__soc svg{width:16px;height:16px;fill:currentColor}.ft__vilkar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 28px}.ft__vilkar a{font-size:14px;font-weight:500}@media(max-width:1100px){.ft__kort{padding:64px 48px 0}.ft__kol{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 56px}.ft__bunn{flex-direction:column;align-items:flex-start}.ft__vilkar{justify-content:flex-start}}@media(max-width:820px){.ft__kol{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;row-gap:40px;column-gap:24px}.ft__kol[data-antall="1"]{grid-template-columns:1fr}.ft__kol>div:last-child:nth-child(odd){grid-column:1 / -1}}@media(max-width:520px){.ft{padding:8px}.ft__kort{border-radius:24px;padding:40px 20px 0}.ft__topp{gap:24px;padding-bottom:28px}.ft__logo img{height:36px}.ft__kontakt{flex-direction:column;gap:18px;font-size:15px;text-align:center}.ft__kontakt>a,.ft__tider{flex-direction:column;gap:8px}.ft__tider>span:last-child{justify-content:center;gap:2px 16px;font-size:14px}.ft__kol,.ft__kol[data-antall="1"]{display:flex;flex-direction:column;align-items:center;padding-top:32px;gap:28px}.ft__kol>div:last-child:nth-child(odd){grid-column:auto}.ft__kol>div{gap:14px}.ft__kol h3{font-size:13px}.ft__kol ul{gap:14px}.ft__kol a{font-size:15px}.ft__bunn{margin:40px -8px 0;padding:20px 20px 24px;border-radius:18px 18px 0 0;gap:16px;align-items:center;text-align:center}.ft__bv{order:2;flex-direction:column;align-items:center;gap:14px}.ft__soc{order:-1;justify-content:center}.ft__soc a{width:44px;height:44px}.ft__soc svg{width:17px;height:17px}.ft__vilkar{justify-content:center;gap:10px 18px}.ft__vilkar a{font-size:13px}.ft__copy{font-size:13px;white-space:normal}}@media(max-width:380px){.ft__kontakt{font-size:14px}}
+</style><script type="module" src="/_astro/page.Dm8f2bXn.js"></script><link rel="icon" href="https://static.wixstatic.com/media/
+/64146b_ef6b2616b53b43299f188175b2e7039c~mv2.png" type="image/jpeg">
+<link rel="shortcut icon" href="https://static.wixstatic.com/media/
+/64146b_ef6b2616b53b43299f188175b2e7039c~mv2.png" type="image/jpeg">
+<link rel="apple-touch-icon" href="https://static.wixstatic.com/media/
+/64146b_ef6b2616b53b43299f188175b2e7039c~mv2.png" type="image/jpeg">
+<script>window.commonConfig =
+            {
+  "locale": "en-US",
+  "language": "en"
+};</script>
+<script>window.essentials =
+            {
+  "locale": "en-US",
+  "language": "en",
+  "timeZone": "Europe/Oslo"
+};</script>
+<script>window.wixEmbedsAPI = {
+          registerToEvent: () => {},
+          getExternalBaseUrl: () => "https://www.wixapis.com",
+          getHtmlSiteId: () => "dummy-site-id",
+          getMetaSiteId: () => "730338ca-80ae-48e0-b253-101fbb629f3f",
+          getLanguage: () => "en",
+          isWixSite: () => false,
+          getAccessTokenFunction: function getAccessTokenFunction() { return () => window.__wix_context__?.client?.auth?.getAuthHeaders?.()?.then((res) =>  {  return res.headers.Authorization })}
+        };</script>
+<script id=site-bi-navigation>!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define("site-bi",[],t):"object"==typeof exports?exports["site-bi"]=t():e["site-bi"]=t()}("undefined"!=typeof self?self:this,(()=>(()=>{"use strict";var e={d:(t,o)=>{for(var n in o)e.o(o,n)&&!e.o(t,n)&&Object.defineProperty(t,n,{enumerable:!0,get:o[n]})},o:(e,t)=>Object.prototype.hasOwnProperty.call(e,t),r:e=>{"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})}},t={};e.r(t),e.d(t,{resetNavigation:()=>r});let o=1;const n=()=>++o;let i=new URL(document.location.href);const r=()=>{i=new URL(window.location.origin+"/__dummy__")},a=e=>{if(!e)return;let t=null;try{const o="string"==typeof e&&e.startsWith("/")?window.location.origin+e:e;t=new URL(o)}catch(e){}if(t&&t.origin===i.origin){if(t.pathname!==i.pathname){const e=n();setTimeout((()=>{window.dispatchEvent(new CustomEvent("wix:bi:navigation",{detail:{pageNumber:e}}))}))}i=t}};return["pushState","replaceState"].forEach((e=>{const t=window.history[e];window.history[e]=function(){for(var e=arguments.length,o=new Array(e),n=0;n<e;n++)o[n]=arguments[n];a(o[2]),t.apply(window.history,o)}})),window.addEventListener("popstate",(()=>a(window.location.href))),t})()));</script>
+<script src=https://static.parastorage.com/services/cookie-consent-policy-client/1.983.0/headlessApp.bundle.min.js defer=defer></script>
+<script id=site-consent-policy src=https://static.parastorage.com/services/site-consent-policy/1.10.0/site-consent-policy.umd.min.js defer=defer data-default-consent-policy=""></script>
+<title wix-seo-tag="true">Oslo | Skimore 2.0</title>
+<link wix-seo-tag="true" rel="canonical" href="https://www.skimore.no/oslo/status">
+
+<meta wix-seo-tag="true" property="og:url" content="https://www.skimore.no/oslo/status">
+
+
+<meta wix-seo-tag="true" name="twitter:card" content="summary_large_image">
+<meta wix-seo-tag="true" name="twitter:title" content="Oslo | Skimore 2.0"></head> <body data-astro-cid-sckkx6r4> <!-- GTM <noscript> – standard GTM-fallback, kun på destinasjoner med egen container. -->  <header class="sh sh--topplinje" id="sh">  <div class="st is-empty" id="st"> <div class="st__inner"> <div class="st__left" aria-live="polite"> <span class="st__name" id="stName"></span> <span class="st__sep" aria-hidden="true"></span> <div class="st__rot" id="stRot"></div> <button type="button" class="st__pick" id="stPick">Velg destinasjon for status og vær</button> </div> <nav class="st__acts" aria-label="Snarveier"> <a class="st__act" id="stStatus" href="/status"><img src="https://static.wixstatic.com/media/64146b_b8be810a24f34d9380a2cf2661e58d96~mv2.png" alt=""><span>Status</span></a> <a class="st__act" id="stLive" href="https://www.youtube.com/watch?v=6-V8dt887Fw" data-default="https://www.youtube.com/watch?v=6-V8dt887Fw"><img src="https://static.wixstatic.com/media/64146b_ca997acc9db8424abded44492da6f4c4~mv2.png" alt=""><span>Webkamera</span></a> <a class="st__act" id="stSupport" href="/kontakt"><img src="https://static.wixstatic.com/media/64146b_38b317a59a7e4868881641b9cc9d4c89~mv2.png" alt=""><span>Kundeservice</span></a>  <span class="st__lang-sep" aria-hidden="true"></span> <div class="st__lang" id="stLang"> <button type="button" class="st__lang-btn" id="stLangBtn" aria-haspopup="true" aria-expanded="false" aria-controls="stLangList" aria-label="Språk: Norsk"> <svg class="st__lang-ik" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M2 10h16M10 2c2.5 2.6 2.5 13.4 0 16M10 2c-2.5 2.6-2.5 13.4 0 16"></path></svg><span class="st__lang-navn">Norsk</span><span class="st__lang-kort">NO</span><svg class="st__lang-pil" width="10" height="7" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 5 5.5l4-4"></path></svg> </button> <ul class="st__lang-list" id="stLangList" hidden> <li><a href="/oslo/status" data-i18n-skip lang="nb" hreflang="nb" class="is-active" aria-current="true">Norsk<span aria-hidden="true">✓</span></a></li> <li><a href="/en/oslo/status" data-i18n-skip lang="en" hreflang="en">English<span aria-hidden="true"></span></a></li> </ul> </div> </nav> </div> </div> <div class="sh__bar"> <div class="sh__inner"> <div class="sh__left"> <a class="sh__logo" href="/" aria-label="Skimore – til forsiden"><img src="/Skimore_logo.png" alt="Skimore"></a> <button type="button" class="sh__resort" id="shResortBtn" aria-expanded="false" aria-controls="shResort"> <svg class="sh__pin" width="14" height="18" viewBox="0 0 11 14" aria-hidden="true"><path d="M5.5 0C2.5 0 0 2.4 0 5.3 0 9.3 5.5 14 5.5 14S11 9.3 11 5.3C11 2.4 8.5 0 5.5 0zm0 7.3a2 2 0 110-4 2 2 0 010 4z"></path></svg> <span class="sh__rtxt"><small id="shResortLabel" hidden>Valgt destinasjon</small><b id="shResortName">Velg destinasjon</b></span> <svg class="sh__chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 2 6 6.6 11 2" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg> </button> </div> <div class="sh__actions"> <button type="button" class="sh__menu" id="shMenuBtn" aria-expanded="false" aria-controls="shMenu" aria-label="Meny"> <span>Meny</span><span class="sh__burger" aria-hidden="true"><i></i><i></i></span> </button> <a class="sh__buy" id="shBuy" href="https://portal.skimore.no/">Kjøp</a> </div> </div> </div> <!-- Destinasjonsvelger --> <div class="sh__panel" id="shResort" role="dialog" aria-label="Velg destinasjon"> <div class="sh__pin-wrap"> <div class="rp__view" id="rpView"> <button type="button" aria-pressed="true" data-view="list">Liste</button> <button type="button" aria-pressed="false" data-view="map">Kart</button> </div> <div class="rp" id="rp"> <div class="rp__col"> <div class="rp__head"> <h2 class="rp__title">Velg destinasjon</h2> </div> <div class="rp__search"> <svg class="rp__lupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="M16 16l5 5"></path></svg> <input id="rpSearch" type="search" autocomplete="off" placeholder="Søk etter destinasjon eller sted" aria-label="Søk etter destinasjon eller sted"> <button type="button" class="rp__clear" id="rpClear" aria-label="Tøm søk"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" fill="none" stroke-linecap="round"></path></svg></button> </div> <p class="rp__msg" id="rpMsg" aria-live="polite"></p> <ul class="rp__list" id="rpList"></ul> </div> <div class="rp__mapcol"> <div class="rp__head rp__head--end"> <button type="button" class="sh__ghost rp__sokbtn" id="rpSokBtn" aria-label="Søk etter destinasjon" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="M16 16l5 5"></path></svg></button> <button type="button" class="sh__ghost" id="rpNear"> <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg> Finn nærmeste </button> <button type="button" class="sh__ghost" id="rpClose" aria-label="Lukk destinasjonsvelger"> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke-linecap="round"></path></svg> Lukk </button> </div> <div class="rp__mapbox" id="rpMapbox"> <div class="rp__flip"> <div class="rp__face rp__face--front"> <div class="rp__map" id="rpMap"></div> <div class="rp__mapmsg" id="rpMapMsg">Laster kart …</div> </div> <div class="rp__face rp__face--back" id="rpBack" aria-hidden="true"> <div class="rp__bk-img" id="rpBkImg"></div> <button type="button" class="rp__bk-back" id="rpBkBack"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>Vis kart</button> <div class="rp__bk-body"> <h3 class="rp__bk-name" id="rpBkName"></h3> <p class="rp__bk-by" id="rpBkBy"></p> <div class="rp__bk-grid"> <div class="rp__bk-tile"> <p class="rp__bk-lbl">Åpningstider</p> <div class="rp__bk-row"><span>I dag</span><b id="rpBkIdag">–</b></div> <div class="rp__bk-row"><span>I morgen</span><b id="rpBkImorgen">–</b></div> </div> <div class="rp__bk-tile"> <p class="rp__bk-lbl">I drift nå</p> <div class="rp__bk-drift"><span>Heiser</span><b id="rpBkHeis">–</b><i><em id="rpBkHeisBar"></em></i></div> <div class="rp__bk-drift"><span>Løyper</span><b id="rpBkLoype">–</b><i><em id="rpBkLoypeBar"></em></i></div> </div> <div class="rp__bk-tile"> <p class="rp__bk-lbl">Været nå</p> <div class="rp__bk-wx" id="rpBkWx"><span class="rp__bk-wxload">Henter vær …</span></div> </div> </div> <div class="rp__bk-foot"> <a class="rp__bk-buy" id="rpBkBuy" href="/kjop">Kjøp adgang</a> <a class="rp__bk-more" id="rpBkMore" href="#">Gå til destinasjonen</a> </div> </div> </div> </div> </div> </div> </div> </div> </div> <!-- Hovedmeny --> <div class="sh__panel" id="shMenu" role="dialog" aria-label="Meny"> <div class="sh__pin-wrap"> <button type="button" class="mm__close" id="mmClose" aria-label="Lukk meny"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>Lukk</button> <div class="mm__mob"> <button type="button" class="mm__card" id="mmResort"> <span><small id="mmResortLabel">Destinasjon</small><b id="mmResortName">Velg destinasjon</b></span> <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 2 6 6.6 11 2" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg> </button> <a class="mm__buy" id="mmBuy" href="https://portal.skimore.no/">Kjøp adgang</a> </div> <nav class="mm" aria-label="Hovedmeny"> <div class="mm__g" id="mmSkiG" hidden> <button type="button" class="mm__t" data-nav-t="ski">Ski &amp; priser</button> <div class="mm__body mm__links"> <span class="mm__ekstra" id="mmSkiEkstra"></span> </div> </div> <div class="mm__g" id="mmDestG"> <button type="button" class="mm__t" data-nav-t="dest">I destinasjonen</button> <div class="mm__body"> <p class="mm__here" id="mmHere" hidden></p> <div class="mm__links" id="mmHereLinks"></div> </div> </div> <div class="mm__g" id="mmPraktiskG" hidden> <button type="button" class="mm__t" data-nav-t="praktisk">Praktisk</button> <div class="mm__body mm__links"> <span class="mm__ekstra" id="mmPraktiskEkstra"></span> </div> </div> <div class="mm__g mm__help" id="mmMerG"> <h3 class="mm__t" data-nav-t="mer">Mer om Skimore</h3> <div class="mm__body mm__links" id="mmMerLinks"></div> <div class="mm__lang" role="group" aria-label="Språk / Language"> <a href="/oslo/status" data-i18n-skip class="mm__lang-a is-active" aria-current="true">Norsk</a> <span class="mm__lang-sep" aria-hidden="true">/</span> <a href="/en/oslo/status" data-i18n-skip class="mm__lang-a">English</a> </div> </div> </nav> </div> </div> </header> <div class="sh__scrim" id="shScrim"></div> <div class="yt" id="yt" role="dialog" aria-modal="true" aria-label="Video" hidden> <div class="yt__box"> <div class="yt__head"> <b class="yt__title" id="ytTitle"></b> <button type="button" class="yt__close" id="ytClose" aria-label="Lukk video"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>Lukk</button> </div> <div class="yt__frame" id="ytFrame"></div> </div> </div> <script id="headerAnleggData" type="application/json">[{"id":"29","navn":"Skimore Oslo","by":"Oslo","status":"stengt","tider":{"idag":"10:00 - 22:00","imorgen":"10:00 - 22:00"},"heiser":{"apne":3,"totalt":8},"loyper":{"apne":6,"totalt":35},"lat":59.992796200773,"lng":10.65847904572,"url":"/oslo","kjop":"https://portal.skimore.no/#/resort?id=29","bilde":"https://cdn.skimore.no/images/593e5f5824bcf5e3c6f30ba838fcacc7_29_06_2026_11_53_42.jpg","video":"https://www.youtube.com/embed/qyeyVNulaiU","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Priser","url":"/oslo/priser","gruppe":"ski"},{"navn":"Skiutleie","url":"/oslo/skiutleie","gruppe":"praktisk"},{"navn":"Lek og læring","url":"/oslo/lek-laering-og-mestring","gruppe":"dest"},{"navn":"Åpningstider","url":"/oslo/apningstider","gruppe":"ski"},{"navn":"Book utstyr","url":"https://www.skimore.no/oslo/booking","gruppe":"praktisk"},{"navn":"Skoletilbud","url":"/oslo/skolegrupper","gruppe":"dest"},{"navn":"Live og status","url":"/oslo/status","gruppe":"ski"},{"navn":"Terrengpark","url":"/oslo/norges-beste-parker","gruppe":"dest"},{"navn":"Skiverksted","url":"https://skiservice.no/","gruppe":"praktisk"},{"navn":"For hele familien","url":"/oslo/familiebesok","gruppe":"dest"},{"navn":"Sesong- og årsleie","url":"/oslo/sesongleie","gruppe":"praktisk"},{"navn":"Veibeskrivelse og parkering","url":"/oslo/komme-seg-hit","gruppe":"ski"},{"navn":"Leie av skap","url":"/oslo/leie-skap","gruppe":"praktisk"},{"navn":"Kollektivtilbud","url":"/oslo/kollektivtilbud","gruppe":"ski"},{"navn":"Kjelkeutleie","url":"/oslo/aking","gruppe":"dest"},{"navn":"Overnatting","url":"/oslo/overnatting","gruppe":"ski"},{"navn":"Spisesteder","url":"/oslo/spisesteder","gruppe":"praktisk"},{"navn":"Gruppearrangementer","url":"/oslo/event","gruppe":"dest"},{"navn":"Nyheter","url":"/oslo/nyheter","gruppe":"praktisk"},{"navn":"Lavvo","url":"/oslo/lavvo","gruppe":"dest"},{"navn":"Ledsagerbevis","url":"/oslo/ledsagerbevis","gruppe":"ski"},{"navn":"Skipatrulje","url":"/oslo/skipatrulje","gruppe":"ski"},{"navn":"Skibutikk","url":"/oslo/skibutikk","gruppe":"ski"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 10.00","tekstKort":"Stengt · i morgen 10.00","prikk":"#8FA6BC"},{"tekst":"−1° · Tåke","ver":"fog"}]},{"id":"31","navn":"Skimore Drammen","by":"Drammen","status":"stengt","tider":{"idag":"Stengt","imorgen":"Stengt"},"heiser":{"apne":0,"totalt":1},"loyper":{"apne":8,"totalt":12},"lat":59.762658916244,"lng":10.124506445044,"url":"/drammen","kjop":"https://portal.skimore.no/#/resort?id=31","bilde":"https://cdn.skimore.no/images/6464c7bb463e172f93313cc5c6b12e05_29_06_2026_11_54_07.jpg","video":"https://www.youtube.com/embed/6LiukKeHyBc","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Om Skimore Drammen","url":"/drammen/om-oss","gruppe":"dest"},{"navn":"Skiutleie og skishop","url":"/drammen/skiutleie","gruppe":"praktisk"},{"navn":"Priser","url":"/drammen/priser","gruppe":"ski"},{"navn":"Åpningstider","url":"/drammen/apningstider","gruppe":"ski"},{"navn":"Skiverksted","url":"/drammen/skiverksted","gruppe":"praktisk"},{"navn":"Skiskole","url":"/drammen/skiskolen","gruppe":"dest"},{"navn":"Live og status","url":"/drammen/status","gruppe":"ski"},{"navn":"Skoletilbud","url":"/drammen/skoletilbud","gruppe":"dest"},{"navn":"Sesong- og årsleie","url":"/drammen/sesongleie","gruppe":"praktisk"},{"navn":"Terrengpark","url":"/drammen/terrengpark","gruppe":"dest"},{"navn":"Kollektivtilbud","url":"/drammen/kollektivtilbud","gruppe":"ski"},{"navn":"Oppbevaringsskap","url":"/drammen/leie-skap","gruppe":"praktisk"},{"navn":"For hele familien","url":"/drammen/familiebesok","gruppe":"dest"},{"navn":"Overnatting","url":"/drammen/overnatting","gruppe":"ski"},{"navn":"Spisesteder","url":"/drammen/spisesteder","gruppe":"praktisk"},{"navn":"Opplevelser hele året","url":"/drammen/hele-aret","gruppe":"dest"},{"navn":"Nyheter","url":"/drammen/nyheter","gruppe":"praktisk"},{"navn":"Ledsagerbevis","url":"/drammen/ledsagerbevis","gruppe":"ski"}],"stripe":[{"tekst":"Stengt","tekstKort":"Stengt","prikk":"#8FA6BC"},{"tekst":"−3° · Delvis skyet","ver":"partlycloudy_night"}]},{"id":"32","navn":"Skimore Kongsberg","by":"Kongsberg","status":"stengt","tider":{"idag":"09:00 - 21:00","imorgen":"09:00 - 21:00"},"heiser":{"apne":3,"totalt":5},"loyper":{"apne":6,"totalt":9},"lat":59.66528640011,"lng":9.6120439090575,"url":"/kongsberg","kjop":"https://portal.skimore.no/#/resort?id=32","bilde":"https://cdn.skimore.no/images/d0fe49728b96b3bbe58f636c75a88cec_29_06_2026_11_54_14.jpg","video":"https://www.youtube.com/embed/-WkH_DfA8Q4","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Skiutleie og skishop","url":"/kongsberg/skiutleie","gruppe":"praktisk"},{"navn":"Priser","url":"/kongsberg/priser","gruppe":"ski"},{"navn":"Om Skimore Kongsberg","url":"/kongsberg/om-oss","gruppe":"dest"},{"navn":"Åpningstider","url":"/kongsberg/apningstider","gruppe":"ski"},{"navn":"Skiverksted","url":"/kongsberg/skiverksted","gruppe":"praktisk"},{"navn":"Skiskole","url":"/kongsberg/skiskole","gruppe":"dest"},{"navn":"Skoletilbud","url":"/kongsberg/skoletilbud","gruppe":"dest"},{"navn":"Live og status","url":"/kongsberg/status","gruppe":"ski"},{"navn":"Sesong- og årsleie","url":"/kongsberg/sesongleie","gruppe":"praktisk"},{"navn":"Terrengpark","url":"/kongsberg/terrengpark","gruppe":"dest"},{"navn":"Spisesteder","url":"/kongsberg/spisesteder","gruppe":"praktisk"},{"navn":"Kollektivtilbud","url":"/kongsberg/kollektivtilbud","gruppe":"ski"},{"navn":"Nyheter","url":"/kongsberg/nyheter","gruppe":"praktisk"},{"navn":"For hele familien","url":"/kongsberg/familiebesok","gruppe":"dest"},{"navn":"Overnatting","url":"/kongsberg/overnatting","gruppe":"ski"},{"navn":"Opplevelser hele året","url":"/kongsberg/hele-aret","gruppe":"dest"},{"navn":"Ledsagerbevis","url":"/kongsberg/ledsagerbevis","gruppe":"ski"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 09.00","tekstKort":"Stengt · i morgen 09.00","prikk":"#8FA6BC"},{"tekst":"−3° · Klart","ver":"clearsky_night"}]},{"id":"43","navn":"Skimore Uvdal","by":"Uvdal","status":"stengt","tider":{"idag":"Stengt","imorgen":"Stengt"},"heiser":{"apne":3,"totalt":5},"loyper":{"apne":7,"totalt":27},"lat":60.300906627337,"lng":8.5392713593306,"url":"/uvdal","kjop":"https://portal.skimore.no/#/resort?id=43","bilde":"https://cdn.skimore.no/images/bdc1a9af14b47d68d8c7f74c5aa1e59a_24_09_2026_18_47_59.jpg","video":"https://www.youtube.com/embed/3YXP6HDx5_U","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Skiutleie","url":"/uvdal/skiutleie","gruppe":"praktisk"},{"navn":"Åpningstider","url":"/uvdal/apningstider","gruppe":"ski"},{"navn":"Terrengpark","url":"/uvdal/terrengpark","gruppe":"dest"},{"navn":"Opplev Uvdal","url":"/uvdal/opplevelser","gruppe":"dest"},{"navn":"Epic Boardshop","url":"/uvdal/skishop","gruppe":"praktisk"},{"navn":"Priser","url":"https://portal.skimore.no/#/resort?id=43","gruppe":"ski"},{"navn":"Familiebesøk","url":"/uvdal/familiebesok","gruppe":"dest"},{"navn":"Skiskole","url":"/uvdal/skiskole","gruppe":"praktisk"},{"navn":"Live og status","url":"/uvdal/status","gruppe":"ski"},{"navn":"Spisesteder","url":"/uvdal/spisesteder","gruppe":"praktisk"},{"navn":"Kollektivtilbud","url":"/uvdal/kollektivtilbud","gruppe":"ski"},{"navn":"Lavvoen","url":"/uvdal/lavvo","gruppe":"dest"},{"navn":"Overnatting","url":"/uvdal/overnatting","gruppe":"ski"},{"navn":"Nyheter","url":"/uvdal/nyheter","gruppe":"praktisk"},{"navn":"Om anlegget","url":"/uvdal/om-oss","gruppe":"ski"}],"stripe":[{"tekst":"Stengt · åpner lørdag kl. 10.00","tekstKort":"Stengt · lørdag 10.00","prikk":"#8FA6BC"},{"tekst":"−1° · Delvis skyet","ver":"partlycloudy_night"}]},{"id":"41","navn":"SNØ","by":"Lørenskog","status":"stengt","tider":{"idag":"10:00 - 21:00","imorgen":"10:00 - 21:00"},"heiser":{"apne":2,"totalt":2},"loyper":{"apne":3,"totalt":4},"lat":59.947101466232,"lng":10.952106578946,"url":"/sno","kjop":"https://portal.skimore.no/#/resort?id=41","bilde":"https://cdn.skimore.no/images/4c9c43531376f81bc2105d207f70047f_02_11_2026_11_52_43.jpg","video":"https://www.youtube.com/embed/X1Vv9k1rik8","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Om SNØ","url":"/sno/om-oss","gruppe":"dest"},{"navn":"Privattimer","url":"/sno/privattimer","gruppe":"praktisk"},{"navn":"Åpningstider","url":"/sno/apningstider","gruppe":"ski"},{"navn":"Bursdag","url":"/sno/bursdag","gruppe":"praktisk"},{"navn":"Priser","url":"/sno/priser","gruppe":"ski"},{"navn":"SNØborgen","url":"/sno/snoborgen","gruppe":"dest"},{"navn":"Julebord","url":"/sno/julebord","gruppe":"praktisk"},{"navn":"SnowEye","url":"/sno/snoweye","gruppe":"dest"},{"navn":"Ditt første besøk","url":"/sno/forste-besok","gruppe":"ski"},{"navn":"Skiutleie","url":"/sno/skiutleie","gruppe":"ski"},{"navn":"Teambuilding","url":"/sno/teambuilding","gruppe":"praktisk"},{"navn":"Game Zone","url":"/sno/gamezone","gruppe":"dest"},{"navn":"Utdrikningslag","url":"/sno/utdrikningslag","gruppe":"praktisk"},{"navn":"Golfsimulator","url":"/sno/golfsimulator","gruppe":"dest"},{"navn":"Spisesteder","url":"/sno/spisesteder","gruppe":"ski"},{"navn":"Møter og events","url":"/sno/moter-og-events","gruppe":"praktisk"},{"navn":"Komme seg hit","url":"/sno/komme-seg-hit","gruppe":"ski"},{"navn":"Isklatring","url":"/sno/isklatring","gruppe":"dest"},{"navn":"Butikker","url":"/sno/butikker","gruppe":"ski"},{"navn":"Løypene","url":"/sno/loyper","gruppe":"dest"},{"navn":"Møte- & konferanserom","url":"/sno/mote-og-konferanserom","gruppe":"praktisk"},{"navn":"Overnatting","url":"/sno/overnatting","gruppe":"ski"},{"navn":"Trening","url":"/sno/trening","gruppe":"dest"},{"navn":"Klubber og lag","url":"/sno/klubber-og-lag","gruppe":"praktisk"}],"stripe":[{"tekst":"Alpint: Stengt · åpner i morgen kl. 10.00","tekstKort":"Alpint: Stengt · i morgen 10.00","prikk":"#8FA6BC"},{"tekst":"Langrenn: Stengt · åpner i morgen kl. 06.00","tekstKort":"Langrenn: Stengt · i morgen 06.00","prikk":"#8FA6BC"},{"tekst":"0° · Tåke","ver":"fog"}]},{"id":"35","navn":"Høyt & Lavt Vestfold","by":"Steinsholt","status":"stengt","tider":{"idag":"Stengt","imorgen":"Stengt"},"heiser":{"apne":0,"totalt":0},"loyper":{"apne":22,"totalt":22},"lat":59.342564753757,"lng":9.9104237910493,"url":"/hoyt-lavt-vestfold","kjop":"https://portal.skimore.no/#/resort?id=35","bilde":"https://cdn.skimore.no/images/6df98720c24721e93f756af16e50f720_29_06_2026_11_52_32.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Spisesteder","url":"/hoyt-lavt-vestfold/spisesteder","gruppe":"praktisk"},{"navn":"Klatreløypene","url":"/hoyt-lavt-vestfold/klatreloyper","gruppe":"dest"},{"navn":"Priser","url":"/hoyt-lavt-vestfold/priser","gruppe":"ski"},{"navn":"Himmelfallet","url":"/hoyt-lavt-vestfold/himmelfallet","gruppe":"dest"},{"navn":"Komme seg hit","url":"/hoyt-lavt-vestfold/komme-seg-hit","gruppe":"ski"},{"navn":"Overnatting","url":"/hoyt-lavt-vestfold/overnatting","gruppe":"praktisk"},{"navn":"Om oss","url":"/hoyt-lavt-vestfold/om-oss","gruppe":"praktisk"},{"navn":"Ziplines","url":"/hoyt-lavt-vestfold/ziplines","gruppe":"dest"},{"navn":"Praktisk info","url":"/hoyt-lavt-vestfold/praktisk-info","gruppe":"ski"},{"navn":"Spørsmål & svar","url":"/hoyt-lavt-vestfold/faq","gruppe":"ski"},{"navn":"Nett & Sprett","url":"/hoyt-lavt-vestfold/nett-og-sprett","gruppe":"dest"},{"navn":"Kontakt","url":"/hoyt-lavt-vestfold/kontakt","gruppe":"praktisk"},{"navn":"Andre aktiviteter","url":"/hoyt-lavt-vestfold/andre-aktiviteter","gruppe":"dest"},{"navn":"Grupper","url":"/hoyt-lavt-vestfold/grupper","gruppe":"dest"}],"stripe":[{"tekst":"Stengt","tekstKort":"Stengt","prikk":"#8FA6BC"},{"tekst":"−1° · Delvis skyet","ver":"partlycloudy_night"}]},{"id":"37","navn":"Skimore Ingierkollen","by":"Kolbotn","status":"stengt","tider":{"idag":"18:00 - 21:00","imorgen":"18:00 - 21:00"},"heiser":{"apne":2,"totalt":2},"loyper":{"apne":3,"totalt":3},"lat":59.804692344431,"lng":10.786836147308,"url":"/ingierkollen","kjop":"https://portal.skimore.no/#/resort?id=37","bilde":"https://cdn.skimore.no/images/201f0916b685b85e30129d1bfc47f3f7_29_06_2026_11_52_30.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Terrengpark","url":"/ingierkollen/terrengpark","gruppe":"dest"},{"navn":"Åpningstider","url":"/ingierkollen/apningstider","gruppe":"ski"},{"navn":"Skiutleie","url":"/ingierkollen/skiutleie","gruppe":"praktisk"},{"navn":"Priser","url":"https://portal.skimore.no/#/resort?id=37","gruppe":"ski"},{"navn":"Skiskole","url":"/ingierkollen/skiskole","gruppe":"dest"},{"navn":"Spisesteder","url":"/ingierkollen/spisesteder","gruppe":"praktisk"},{"navn":"Nyheter","url":"/ingierkollen/nyheter","gruppe":"praktisk"},{"navn":"Status","url":"/ingierkollen/status","gruppe":"ski"},{"navn":"Familiebesøk","url":"/ingierkollen/familiebesok","gruppe":"dest"},{"navn":"Komme seg hit","url":"/ingierkollen/komme-seg-hit","gruppe":"ski"},{"navn":"Skoletilbud","url":"/ingierkollen/skoletilbud","gruppe":"dest"},{"navn":"Om anlegget","url":"/ingierkollen/om-oss","gruppe":"ski"},{"navn":"Kontakt oss","url":"/ingierkollen/kontakt","gruppe":"ski"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 18.00","tekstKort":"Stengt · i morgen 18.00","prikk":"#8FA6BC"},{"tekst":"1° · Tåke","ver":"fog"}]},{"id":"39","navn":"Varingskollen","by":"Hakadal","status":"stengt","tider":{"idag":"16:30 - 21:00","imorgen":"16:30 - 21:00"},"heiser":{"apne":4,"totalt":5},"loyper":{"apne":3,"totalt":6},"lat":60.106308898622,"lng":10.835217438382,"url":"/varingskollen","kjop":"https://portal.skimore.no/#/resort?id=39","bilde":"https://cdn.skimore.no/images/aea56e83fe0d73bd78c3d459840c42aa_29_06_2026_11_55_17.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Skiutleie Og Skishop","url":"/varingskollen/skiutleie","gruppe":"praktisk"},{"navn":"Priser","url":"/varingskollen/priser","gruppe":"ski"},{"navn":"Terrengpark","url":"/varingskollen/terrengpark","gruppe":"dest"},{"navn":"Åpningstider","url":"/varingskollen/apningstider","gruppe":"ski"},{"navn":"Barnebakke","url":"/varingskollen/barnebakke","gruppe":"dest"},{"navn":"Skiskole","url":"https://skiskole.varingskollen.no/","gruppe":"praktisk"},{"navn":"Aking","url":"/varingskollen/aking","gruppe":"dest"},{"navn":"Om anlegget","url":"/varingskollen/om-oss","gruppe":"ski"},{"navn":"Spisesteder","url":"/varingskollen/spisesteder","gruppe":"praktisk"},{"navn":"Komme seg hit","url":"/varingskollen/komme-seg-hit","gruppe":"ski"},{"navn":"Overnatting","url":"/varingskollen/overnatting","gruppe":"praktisk"},{"navn":"Langrenn","url":"/varingskollen/langrenn","gruppe":"dest"},{"navn":"Skivettregler","url":"/varingskollen/skivettregler","gruppe":"ski"},{"navn":"Nyheter","url":"/varingskollen/nyheter","gruppe":"praktisk"},{"navn":"Randonée","url":"/varingskollen/randonee","gruppe":"dest"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 16.30","tekstKort":"Stengt · i morgen 16.30","prikk":"#8FA6BC"},{"tekst":"0° · Skyet","ver":"cloudy"}]},{"id":"34","navn":"Kirkerudbakken","by":"Vøyenenga","status":"stengt","tider":{"idag":"17:00 - 21:00","imorgen":"17:00 - 21:00"},"heiser":{"apne":4,"totalt":4},"loyper":{"apne":4,"totalt":7},"lat":59.90563366769,"lng":10.477978247228,"url":"/kirkerudbakken","kjop":"https://portal.skimore.no/#/resort?id=34","bilde":"https://cdn.skimore.no/images/14e2dbdf041b204ddebac18bba843af1_29_06_2026_11_52_30.jpg","video":"https://www.youtube.com/embed/8mt_V5KP_fU","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Om anlegget","url":"/kirkerudbakken/om-oss","gruppe":"dest"},{"navn":"Priser","url":"/kirkerudbakken/priser","gruppe":"ski"},{"navn":"Skiutleie","url":"/kirkerudbakken/skiutleie","gruppe":"praktisk"},{"navn":"Skoletilbud","url":"/kirkerudbakken/skoletilbud","gruppe":"dest"},{"navn":"Spisesteder","url":"/kirkerudbakken/spisesteder","gruppe":"praktisk"},{"navn":"Åpningstider","url":"/kirkerudbakken/apningstider","gruppe":"ski"},{"navn":"Nyheter","url":"/kirkerudbakken/nyheter","gruppe":"praktisk"},{"navn":"Terrengpark","url":"/kirkerudbakken/terrengpark","gruppe":"dest"},{"navn":"Live og status","url":"/kirkerudbakken/status","gruppe":"ski"},{"navn":"Kollektivtilbud","url":"/kirkerudbakken/kollektivtilbud","gruppe":"ski"},{"navn":"Familiebesøk","url":"/kirkerudbakken/familiebesok","gruppe":"dest"},{"navn":"Skiskole","url":"/kirkerudbakken/skiskole","gruppe":"dest"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 17.00","tekstKort":"Stengt · i morgen 17.00","prikk":"#8FA6BC"},{"tekst":"0° · Skyet","ver":"cloudy"}]},{"id":"45","navn":"Skimore Kjelkeutleie","by":"Oslo","status":"stengt","tider":{"idag":"Stengt","imorgen":"Stengt"},"heiser":{"apne":0,"totalt":0},"loyper":{"apne":0,"totalt":0},"lat":59.977530539405,"lng":10.675934939384,"url":"/kjelkeutleie","kjop":"https://portal.skimore.no/#/resort?id=45","bilde":"https://cdn.skimore.no/images/4e4d25a8de5d5024c14412d9304191e5_13_10_2026_14_26_47.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Priser","url":"/kjelkeutleie/priser","gruppe":"ski"},{"navn":"Utleie og priser","url":"/kjelkeutleie/utleie-og-priser","gruppe":"praktisk"},{"navn":"Korketrekkeren","url":"/kjelkeutleie/korketrekkeren","gruppe":"dest"},{"navn":"Åpningstider","url":"/kjelkeutleie/apningstider","gruppe":"ski"},{"navn":"Gruppearrangement","url":"/kjelkeutleie/grupper","gruppe":"dest"},{"navn":"Nyheter","url":"/kjelkeutleie/nyheter","gruppe":"praktisk"},{"navn":"Status","url":"/kjelkeutleie/status","gruppe":"ski"},{"navn":"Komme seg hit","url":"/kjelkeutleie/komme-seg-hit","gruppe":"ski"},{"navn":"Om Kjelkeutleie","url":"/kjelkeutleie/om-oss","gruppe":"ski"}],"stripe":[{"tekst":"Stengt","tekstKort":"Stengt","prikk":"#8FA6BC"},{"tekst":"−1° · Tåke","ver":"fog"}]},{"id":"46","navn":"HUT Letohallen","by":"Dal","status":"stengt","tider":{"idag":"12:00 - 22:00","imorgen":"12:00 - 22:00"},"heiser":{"apne":0,"totalt":0},"loyper":{"apne":0,"totalt":0},"lat":60.250556229842,"lng":11.1794257164,"url":"/hut-letohallen","kjop":"https://portal.skimore.no/#/resort?id=46","bilde":"https://cdn.skimore.no/images/e8e82a237483c7cc7c4434c5c53db5f7_20_10_2026_12_02_25.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Åpningstider","url":"https://www.skimore.no/hut-letohallen-fra-16-nov/apningstider","gruppe":"ski"},{"navn":"Familieaktiviteter","url":"/hut-letohallen-fra-16-nov/familieaktivitet","gruppe":"dest"},{"navn":"Bursdag","url":"/hut-letohallen-fra-16-nov/bursdag","gruppe":"praktisk"},{"navn":"Bedrift","url":"/hut-letohallen-fra-16-nov/bedrift","gruppe":"praktisk"},{"navn":"Første gang?","url":"/hut-letohallen-fra-16-nov/forste-gang","gruppe":"dest"},{"navn":"Priser","url":"/hut-letohallen-fra-16-nov/priser","gruppe":"ski"},{"navn":"Grupper","url":"/hut-letohallen-fra-16-nov/grupper","gruppe":"praktisk"},{"navn":"Klatring","url":"/hut-letohallen-fra-16-nov/klatring","gruppe":"dest"},{"navn":"Praktisk info","url":"/hut-letohallen-fra-16-nov/praktisk-info","gruppe":"ski"},{"navn":"Kontakt oss","url":"https://www.skimore.no/hut-letohallen-fra-16-nov/kontakt","gruppe":"ski"},{"navn":"Barn og Ungdom","url":"/hut-letohallen-fra-16-nov/barn-og-ungdom","gruppe":"dest"},{"navn":"Klatrekurs","url":"/hut-letohallen-fra-16-nov/klatrekurs","gruppe":"dest"},{"navn":"Nyheter","url":"https://www.skimore.no/hut-letohallen-fra-16-nov/nyheter","gruppe":"ski"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 12.00","tekstKort":"Stengt · i morgen 12.00","prikk":"#8FA6BC"},{"tekst":"0° · Skyet","ver":"cloudy"}]},{"id":"47","navn":"HUT Tønsberg","by":"Sem","status":"stengt","tider":{"idag":"12:00 - 22:00","imorgen":"12:00 - 22:00"},"heiser":{"apne":0,"totalt":0},"loyper":{"apne":0,"totalt":0},"lat":59.280254083535,"lng":10.316103100777,"url":"/hut-tonsberg","kjop":"https://portal.skimore.no/#/resort?id=47","bilde":"https://cdn.skimore.no/images/25f1bfd8d9e876f13d450ba7e01140b6_20_10_2026_12_02_11.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Åpningstider","url":"/hut-tonsberg-fra-16-nov/apningstider","gruppe":"ski"},{"navn":"Bursdag","url":"/hut-tonsberg-fra-16-nov/bursdag","gruppe":"praktisk"},{"navn":"Familieaktiviteter","url":"/hut-tonsberg-fra-16-nov/familieaktivitet","gruppe":"dest"},{"navn":"Første gang?","url":"/hut-tonsberg-fra-16-nov/forste-gang","gruppe":"dest"},{"navn":"Priser","url":"/hut-tonsberg-fra-16-nov/priser","gruppe":"ski"},{"navn":"Bedrifter","url":"/hut-tonsberg-fra-16-nov/bedrift","gruppe":"praktisk"},{"navn":"Praktisk info","url":"/hut-tonsberg-fra-16-nov/praktisk-info","gruppe":"ski"},{"navn":"Klatring","url":"/hut-tonsberg-fra-16-nov/klatring","gruppe":"dest"},{"navn":"Grupper","url":"/hut-tonsberg-fra-16-nov/grupper","gruppe":"praktisk"},{"navn":"Barn og Ungdom","url":"/hut-tonsberg-fra-16-nov/barn-og-ungdom","gruppe":"dest"},{"navn":"Kontakt oss","url":"/hut-tonsberg-fra-16-nov/kontakt","gruppe":"ski"},{"navn":"Nyheter","url":"/hut-tonsberg-fra-16-nov/nyheter","gruppe":"ski"},{"navn":"Klatrekurs","url":"/hut-tonsberg-fra-16-nov/klatrekurs","gruppe":"dest"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 12.00","tekstKort":"Stengt · i morgen 12.00","prikk":"#8FA6BC"},{"tekst":"1° · Skyet","ver":"cloudy"}]},{"id":"49","navn":"HUT Moss","by":"Moss","status":"stengt","tider":{"idag":"12:00 - 22:00","imorgen":"12:00 - 22:00"},"heiser":{"apne":0,"totalt":0},"loyper":{"apne":0,"totalt":0},"lat":59.416631492606,"lng":10.673172404941,"url":"/hut-moss","kjop":"https://portal.skimore.no/#/resort?id=49","bilde":"https://cdn.skimore.no/images/63b34387da9881efe985e3d72ba8a597_20_10_2026_12_02_20.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Familieaktiviter","url":"/hut-moss-fra-16-nov/familieaktiviteter","gruppe":"dest"},{"navn":"Åpningstider","url":"/hut-moss-fra-16-nov/apningstider","gruppe":"ski"},{"navn":"Bursdag","url":"/hut-moss-fra-16-nov/bursdag","gruppe":"praktisk"},{"navn":"Priser","url":"/hut-moss-fra-16-nov/priser","gruppe":"ski"},{"navn":"Første gang?","url":"/hut-moss-fra-16-nov/forste-gang","gruppe":"dest"},{"navn":"Bedrifter","url":"/hut-moss-fra-16-nov/bedrifter","gruppe":"praktisk"},{"navn":"Praktisk info","url":"/hut-moss-fra-16-nov/praktisk-info","gruppe":"ski"},{"navn":"Klatring","url":"/hut-moss-fra-16-nov/klatring","gruppe":"dest"},{"navn":"Grupper","url":"/hut-moss-fra-16-nov/grupper","gruppe":"praktisk"},{"navn":"Barn og Ungdom","url":"/hut-moss-fra-16-nov/barn-og-ungdom","gruppe":"dest"},{"navn":"Kontakt oss","url":"/hut-moss-fra-16-nov/kontakt","gruppe":"ski"},{"navn":"Klatrekurs","url":"/hut-moss-fra-16-nov/klatrekurs","gruppe":"dest"},{"navn":"Nyheter","url":"/hut-moss-fra-16-nov/nyheter","gruppe":"ski"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 12.00","tekstKort":"Stengt · i morgen 12.00","prikk":"#8FA6BC"},{"tekst":"2° · Skyet","ver":"cloudy"}]},{"id":"48","navn":"HUT Skien","by":"Skien","status":"stengt","tider":{"idag":"12:00 - 22:00","imorgen":"12:00 - 22:00"},"heiser":{"apne":0,"totalt":0},"loyper":{"apne":0,"totalt":0},"lat":59.198762253732,"lng":9.6126504833074,"url":"/hut-skien","kjop":"https://portal.skimore.no/#/resort?id=48","bilde":"https://cdn.skimore.no/images/0e857cd61ec09955660096233e7ac5db_20_10_2026_12_02_15.jpg","video":"","info":"Kort informasjon om anlegget kommer her.","lenker":[{"navn":"Åpningstider","url":"/hut-skien-fra-16-nov/apningstider","gruppe":"ski"},{"navn":"Bursdag","url":"/hut-skien-fra-16-nov/bursdag","gruppe":"praktisk"},{"navn":"Familieaktiviteter","url":"/hut-skien-fra-16-nov/familieaktiviteter","gruppe":"dest"},{"navn":"Første gang?","url":"/hut-skien-fra-16-nov/forste-gang","gruppe":"dest"},{"navn":"Bedrifter","url":"/hut-skien-fra-16-nov/bedrifter","gruppe":"praktisk"},{"navn":"Priser","url":"/hut-skien-fra-16-nov/priser","gruppe":"ski"},{"navn":"Praktisk info","url":"/hut-skien-fra-16-nov/praktisk-info","gruppe":"ski"},{"navn":"Klatring","url":"/hut-skien-fra-16-nov/klatring","gruppe":"dest"},{"navn":"Grupper","url":"/hut-skien-fra-16-nov/grupper","gruppe":"praktisk"},{"navn":"Barn og Ungdom","url":"/hut-skien-fra-16-nov/barn-og-ungdom","gruppe":"dest"},{"navn":"Kontakt oss","url":"/hut-skien-fra-16-nov/kontakt","gruppe":"ski"},{"navn":"Nyheter","url":"/hut-skien-fra-16-nov/nyheter","gruppe":"ski"},{"navn":"Klatrekurs","url":"/hut-skien-fra-16-nov/klatrekurs","gruppe":"dest"}],"stripe":[{"tekst":"Stengt · åpner i morgen kl. 12.00","tekstKort":"Stengt · i morgen 12.00","prikk":"#8FA6BC"},{"tekst":"−2° · Lettskyet","ver":"fair_night"}]}]</script> <script id="headerNav" type="application/json">{"skimore":[{"navn":"Åpningstider","url":"/apningstider","gruppe":"ski"},{"navn":"Medlemskap","url":"/medlemskap","gruppe":"dest"},{"navn":"Medlemskap","url":"/medlemskap","gruppe":"mer"},{"navn":"Historie","url":"/historie","gruppe":"praktisk"},{"navn":"Medlemsfordeler","url":"/medlemsfordeler","gruppe":"dest"},{"navn":"FAQ","url":"/faq","gruppe":"mer"},{"navn":"Visjon","url":"/visjon","gruppe":"praktisk"},{"navn":"Status","url":"/status","gruppe":"ski"},{"navn":"Medlemsvilkår","url":"/medlemsvilkar","gruppe":"dest"},{"navn":"Nyheter","url":"/nyheter","gruppe":"ski"},{"navn":"Kontakt oss","url":"/kontakt","gruppe":"mer"},{"navn":"Kontakt oss","url":"/kontakt","gruppe":"praktisk"},{"navn":"Oppgradere til medlemskap?","url":"/oppgradere","gruppe":"mer"}],"navn":{"29":{"meny.ski":"Planlegg besøket","meny.dest":"Opplevelser","meny.praktisk":"Utleie og fasiliteter"},"31":{"footer.ee407df4-b98f-4598-b2b4-3bdac0dc2c39":"SKIMORE-APPEN","footer.5b895358-cabd-448f-9f5b-80d98483ba26":"VILKÅR OG PERSONVERN","meny.ski":"Planlegg besøket","meny.praktisk":"Utleie og fasiliteter","meny.dest":"Opplevelser"},"32":{"meny.ski":"Planlegg besøket","meny.dest":"Opplevelser","meny.praktisk":"Utleie og fasiliteter"},"34":{"meny.praktisk":"Utleie og fasiliteter","meny.dest":"Opplevelser","meny.ski":"Planlegg besøket"},"35":{"meny.ski":"Planlegg besøket","meny.dest":"Opplevelser","meny.praktisk":"Mat & opphold"},"37":{"meny.dest":"Opplevelser","meny.ski":"Planlegg besøket","meny.praktisk":"Utleie & servering"},"39":{"meny.ski":"PLANLEGG BESØKET","meny.dest":"OPPLEVELSER","meny.praktisk":"UTLEIE OG FASILITETER"},"41":{"meny.ski":"Planlegg besøket","meny.dest":"Opplevelser","meny.praktisk":"Kurs & selskap"},"43":{"meny.dest":"Opplevelser","meny.ski":"Planlegg besøket","meny.praktisk":"Utleie & servering"},"45":{"meny.dest":"Opplevelser","meny.ski":"Planlegg besøket","meny.praktisk":"Utleie"},"46":{"meny.praktisk":"GRUPPER OG ARRANGEMENTER","meny.dest":"AKTIVITETER OG KURS","meny.ski":"PRAKTISK INFO"},"47":{"meny.dest":"AKTIVITETER OG KURS","meny.ski":"PRAKTISK INFO","meny.praktisk":"GRUPPER OG ARRANGEMENTER"},"48":{"meny.dest":"AKTIVITETER OG KURS","meny.ski":"PRAKTISK INFO","meny.praktisk":"GRUPPER OG ARRANGEMENTER"},"49":{"meny.ski":"PRAKTISK INFO","meny.dest":"AKTIVITETER OG KURS","meny.praktisk":"GRUPPER OG ARRANGEMENTER"},"skimore":{"meny.praktisk":"Om oss","meny.dest":"Medlemskap","meny.ski":"Besøk oss"}}}</script> <script id="headerTekster" type="application/json">{"driftsmelding.lukk":"Lukk melding","stripe.velg":"Velg destinasjon for status og vær","stripe.snarveier":"Snarveier","stripe.status":"Status","stripe.webkamera":"Webkamera","stripe.kundeservice":"Kundeservice","logo":"Skimore – til forsiden","valgt":"Valgt destinasjon","velg":"Velg destinasjon","meny":"Meny","kjop":"Kjøp","velger.liste":"Liste","velger.kart":"Kart","velger.sok":"Søk etter destinasjon eller sted","velger.tomSok":"Tøm søk","velger.sokKnapp":"Søk etter destinasjon","velger.finnNaermeste":"Finn nærmeste","velger.lukkLabel":"Lukk destinasjonsvelger","lukk":"Lukk","velger.lasterKart":"Laster kart …","velger.kartFeil":"Kartet kunne ikke lastes.","velger.visKart":"Vis kart","velger.apningstider":"Åpningstider","velger.iDag":"I dag","velger.iMorgen":"I morgen","velger.iDrift":"I drift nå","velger.heiser":"Heiser","velger.loyper":"Løyper","velger.vaerNa":"Været nå","velger.henterVaer":"Henter vær …","velger.vaerUtilgjengelig":"Værdata utilgjengelig","velger.kjopAdgang":"Kjøp adgang","velger.gaTil":"Gå til destinasjonen","velger.valgtMerke":"Valgt","velger.stengt":"Stengt","velger.apent":"Åpent","velger.seVideo":"Se video fra {navn}","velger.infoOm":"Info om {navn}","velger.ingenTreff":"Ingen treff på «{sok}»","velger.ingenTreffHint":"Prøv et stedsnavn, eller se alle destinasjoner i kartet.","velger.ikkePosisjon":"Nettleseren din støtter ikke posisjon.","velger.finnerPosisjon":"Finner posisjonen din …","velger.sortertAvstand":"Sortert etter avstand fra deg","velger.ingenTilgangPosisjon":"Fikk ikke tilgang til posisjonen din. Sjekk innstillingene i nettleseren.","video":"Video","videoFra":"Video fra {navn}","lukkVideo":"Lukk video","ingenVideo":"Ingen video er lagt inn for denne destinasjonen ennå.","meny.lukk":"Lukk meny","meny.destinasjon":"Destinasjon","meny.hovedmeny":"Hovedmeny","meny.skiPriser":"Ski & priser","meny.priserMedlemskap":"Priser & medlemskap","meny.apningstider":"Åpningstider","meny.kjopHeiskort":"Kjøp heiskort","meny.iDestinasjonen":"I destinasjonen","meny.velgHint":"Velg en destinasjon for å se spisesteder, utleie og mer.","meny.gaTil":"Gå til {navn}","meny.praktisk":"Praktisk","meny.veibeskrivelse":"Veibeskrivelse & parkering","meny.skap":"Leie skap","meny.nyheter":"Nyheter","meny.merOm":"Mer om Skimore","meny.grupper":"Grupper & bedrifter","meny.kontakt":"Kontakt oss / FAQ","meny.bliMedlem":"Bli medlem","meny.sprak":"Norsk"}</script> <script>
+/* Runde 75: språkvelger i stripa – åpne/lukke (klikk utenfor, Esc, piltaster) */
+(function(){
+  function start(){
+    var st = document.getElementById('st'), rot = document.getElementById('stLang'); if (!rot || rot.dataset.init) return; rot.dataset.init = '1';
+    var btn = document.getElementById('stLangBtn'), list = document.getElementById('stLangList'), lenker = list.querySelectorAll('a');
+    function sett(apen, fokus){
+      list.hidden = !apen; btn.setAttribute('aria-expanded', String(apen)); rot.classList.toggle('is-open', apen); if (st) st.classList.toggle('is-lang-open', apen);
+      if (apen && fokus) (list.querySelector('a.is-active') || lenker[0]).focus();
+    }
+    btn.addEventListener('click', function(){ sett(list.hidden, false); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown'){ e.preventDefault(); sett(true, true); } });
+    list.addEventListener('keydown', function(e){
+      var i = Array.prototype.indexOf.call(lenker, document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); lenker[(i + (e.key === 'ArrowDown' ? 1 : lenker.length - 1)) % lenker.length].focus(); }
+      if (e.key === 'Tab') sett(false);
+    });
+    document.addEventListener('click', function(e){ if (!list.hidden && !rot.contains(e.target)) sett(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !list.hidden){ sett(false); btn.focus(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script> <script>
+/* =========================================================
+   DATA – fyll fra API/CMS.  Kall Skimore.setAnlegg([...]) når data er klar.
+   { id, navn, by, type, status:'apent'|'stengt', lat, lng, url, kjop, bilde, lenker:[{navn,url}],
+     stripe:[ {tekst, prikk:'#5CC96F'} | {tekst, ver:'fair_day'} ] }   ← statusstripen (vær = MET/yr-kode)
+   ========================================================= */
+window.SKIMORE_ANLEGG = JSON.parse(document.getElementById("headerAnleggData").textContent);
+
+(function(){
+  /* ---------- Innstillinger ---------- */
+  var GOOGLE_MAPS_KEY = 'AIzaSyDl3j9BwrJOTfG7gEaLAiwIzFan8oyPMeo'; // legg inn egen nøkkel
+  var MAP_ID          = '7186edc3ebfb0c98c75b774d';
+  var DEMO            = false;  // true = lenker navigerer ikke (kun for forhåndsvisning)
+  var LAGRING         = 'skimore-valgt-anlegg';
+  var PIN = '#16263f';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var TX = {}; try { TX = JSON.parse((document.getElementById('headerTekster') || {}).textContent || '{}'); } catch(e){}
+  function tx(k, fb, v){ var s = TX[k] != null ? String(TX[k]) : fb; if (v) for (var n in v) s = s.split('{'+n+'}').join(v[n] == null ? '' : v[n]); return s; }
+  var anlegg = window.SKIMORE_ANLEGG.slice();
+  var valgt = null; // start alltid uten valgt anlegg
+  // Sett valgt basert på hvilken side vi er på (URL matcher et anleggs url)
+  try {
+    var sti = window.location.pathname.replace(/\/$/, '');  // f.eks. /oslo
+    for (var vi = 0; vi < window.SKIMORE_ANLEGG.length; vi++) {
+      var au = (window.SKIMORE_ANLEGG[vi].url || '').replace(/\/$/, '');
+      if (au && (au === sti || sti.indexOf(au + '/') === 0)) { valgt = String(window.SKIMORE_ANLEGG[vi].id); break; }
+    }
+  } catch(e){}
+  var pos = null, sok = '', aapen = null, infoApen = null;
+  var map = null, info = null, markers = {}, mapLaster = false, fitted = false;
+  var mqMob = matchMedia('(max-width:820px)'), mqSmal = matchMedia('(max-width:520px)');
+
+  var btnResort = $('shResortBtn'), btnMenu = $('shMenuBtn'), scrim = $('shScrim');
+  var pResort = $('shResort'), pMenu = $('shMenu');
+  var list = $('rpList'), search = $('rpSearch'), clear = $('rpClear'), msg = $('rpMsg'), near = $('rpNear');
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function norm(s){ return (s || '').toString().toLowerCase(); }
+  function finn(id){ for (var i=0;i<anlegg.length;i++) if (String(anlegg[i].id) === String(id)) return anlegg[i]; return null; }
+  function km(a){
+    if (!pos || !isFinite(a.lat)) return null;
+    var R=6371, r=Math.PI/180, dLa=(a.lat-pos.lat)*r, dLo=(a.lng-pos.lng)*r;
+    var x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(pos.lat*r)*Math.cos(a.lat*r)*Math.sin(dLo/2)*Math.sin(dLo/2);
+    return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+  }
+  function fmtKm(d){ return d.toFixed(d < 10 ? 1 : 0).replace('.', ',') + ' km'; }
+
+  function synlige(){
+    var q = norm(sok).trim();
+    var r = anlegg.filter(function(a){ return !q || norm(a.navn).indexOf(q) > -1 || norm(a.by).indexOf(q) > -1; });
+    if (pos) r.sort(function(a,b){ return (km(a)||1e9) - (km(b)||1e9); });
+    return r;
+  }
+
+  /* ---------- Paneler ---------- */
+  function open(navn){
+    if (aapen === navn) return close();
+    aapen = navn;
+    pResort.classList.toggle('is-open', navn === 'resort');
+    pMenu.classList.toggle('is-open', navn === 'menu');
+    btnResort.setAttribute('aria-expanded', navn === 'resort');
+    btnMenu.setAttribute('aria-expanded', navn === 'menu');
+    btnMenu.classList.toggle('is-open', navn === 'menu');
+    scrim.classList.add('is-open');
+    document.documentElement.style.overflow = 'hidden';
+    document.documentElement.style.setProperty('--sh-top', document.querySelector('.sh__bar').getBoundingClientRect().bottom + 'px');
+    if (navn === 'resort'){
+      lastKart();
+      if (map) setTimeout(tilpassKart, 60);
+      if (!mqMob.matches) setTimeout(function(){ search.focus({preventScroll:true}); }, 120);
+    }
+  }
+  function close(){
+    aapen = null;
+    pResort.classList.remove('is-open'); pMenu.classList.remove('is-open');
+    if (infoApen) visInfo(null);
+    btnResort.setAttribute('aria-expanded', 'false'); btnMenu.setAttribute('aria-expanded', 'false');
+    visValgt();
+    btnMenu.classList.remove('is-open');
+    scrim.classList.remove('is-open');
+    document.documentElement.style.overflow = '';
+  }
+  btnResort.addEventListener('click', function(){ aapen === 'resort' ? close() : open('resort'); });
+  btnMenu.addEventListener('click', function(){ (aapen === 'menu' || (aapen && mqSmal.matches)) ? close() : open('menu'); });
+  $('mmResort').addEventListener('click', function(){ aapen = null; open('resort'); });
+  $('mmClose').addEventListener('click', close);
+  $('rpClose').addEventListener('click', function(){ close(); btnResort.focus(); });
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !yt.hidden){ lukkVideo(); return; }
+    if (e.key !== 'Escape' || !aapen) return;
+    if (aapen === 'resort' && search.value){ search.value = ''; oppdaterSok(); return; }
+    var knapp = aapen === 'resort' ? btnResort : btnMenu; close(); knapp.focus();
+  });
+
+  /* ---------- Valgt anlegg ---------- */
+  function settValgt(id){
+    valgt = id ? String(id) : null;
+    try { valgt ? localStorage.setItem(LAGRING, valgt) : localStorage.removeItem(LAGRING); } catch(e){}
+    visValgt();
+  }
+  function visValgt(){
+    var a = finn(valgt);
+    $('shResortLabel').hidden = !a;
+    $('shResortName').textContent = a ? a.navn : tx('velg','Velg destinasjon');
+    $('mmResortLabel').textContent = a ? tx('valgt','Valgt destinasjon') : tx('meny.destinasjon','Destinasjon');
+    $('mmResortName').textContent = a ? a.navn : tx('velg','Velg destinasjon');
+    var kjop = a && a.kjop ? a.kjop : 'https://portal.skimore.no/';
+    $('shBuy').href = kjop; $('mmBuy').href = kjop;
+    var NAV = window.__skNav || (window.__skNav = (function(){ try { return JSON.parse((document.getElementById('headerNav') || {}).textContent || '{}'); } catch(e){ return {}; } })());
+    var skL = NAV.skimore || [], skN = (NAV.navn || {}).skimore || {}, dN = a ? ((NAV.navn || {})[a.id] || {}) : {};
+    // Runde 12: uten valgt destinasjon vises skimore.no-menyen; med valgt destinasjon dens egne lenker. «Mer om Skimore» alltid fra skimore.no.
+    var alle = a ? (a.lenker || []) : skL.filter(function(l){ return l.gruppe !== 'mer'; });
+    var merL = skL.filter(function(l){ return l.gruppe === 'mer'; });
+    $('mmMerLinks').innerHTML = merL.map(function(l){ return '<a href="'+esc(l.url||'#')+'">'+esc(l.navn)+'</a>'; }).join('');
+    // Bare det som ligger i admin: tom «Mer om Skimore» → bare overskrift skjules (språkvalget blir stående)
+    var merT = document.querySelector('[data-nav-t="mer"]'); if (merT) merT.hidden = !merL.length;
+    var stdT = { ski: tx('meny.skiPriser','Ski & priser'), dest: a ? tx('meny.iDestinasjonen','I destinasjonen') : (skN['meny.dest'] || tx('meny.iDestinasjonen','I destinasjonen')), praktisk: tx('meny.praktisk','Praktisk'), mer: tx('meny.merOm','Mer om Skimore') };
+    document.querySelectorAll('[data-nav-t]').forEach(function(el){ var g = el.getAttribute('data-nav-t'); el.textContent = (g !== 'mer' && dN['meny.' + g]) || skN['meny.' + g] || stdT[g]; });
+    var iGr = function(g){ return alle.filter(function(l){ return (l.gruppe || 'dest') === g; }); };
+    var lenke = function(l){ return '<a href="'+esc(l.url||'#')+'">'+esc(l.navn)+'</a>'; };
+    $('mmSkiEkstra').innerHTML = iGr('ski').map(lenke).join('');
+    $('mmPraktiskEkstra').innerHTML = iGr('praktisk').map(lenke).join('');
+    // Runde 11 A: Ski & priser og Praktisk har ingen faste lenker – vises bare når destinasjonen har egne
+    $('mmSkiG').hidden = !iGr('ski').length;
+    $('mmPraktiskG').hidden = !iGr('praktisk').length;
+    var lenker = iGr('dest');
+    $('mmHere').hidden = true;   // runde 12: destinasjonsnavnet står bare i «Velg destinasjon»
+    $('mmHere').textContent = a ? a.navn : '';
+    $('mmHereLinks').innerHTML = lenker.map(function(l){ return '<a href="'+esc(l.url||'#')+'">'+esc(l.navn)+'</a>'; }).join('');
+    if (a && !lenker.length) $('mmHereLinks').innerHTML = '<a href="'+esc(a.url||'#')+'">'+esc(tx('meny.gaTil','Gå til {navn}',{navn:a.navn}))+'</a>';
+    // Runde 12b: ingen «Velg destinasjon» i menyen. Gruppen vises når den har lenker, eller «Gå til {navn}» når en destinasjon er valgt.
+    $('mmDestG').hidden = !a && !lenker.length;
+    visStripe(a);
+    renderListe();
+  }
+
+  /* ---------- Statusstripe ---------- */
+  var IKON = 'https://static.wixstatic.com/shapes/64146b_';
+  function verIkon(k){
+    k = k || '';
+    if (/thunder/.test(k)) return IKON+'c98f89a05f1b4cc4899d62a2188fa003.svg';
+    if (/snow/.test(k)) return IKON+'f7e92a6c2d1d4f8f86483f859f1b156d.svg';
+    if (/rain|sleet/.test(k)) return IKON+'4bad82f664c24ef9974bc0831a20de7a.svg';
+    if (/partlycloudy/.test(k)) return IKON+'0ac399dc2c5e4f92a5143d52387e2592.svg';
+    if (/cloudy|fog/.test(k)) return IKON+'7e89eb507ea64acc8c9c793f59573990.svg';
+    return IKON+'cca08140bc1f46d7871c3a75723912ce.svg';
+  }
+  function visStripe(a, rader){
+    var st = $('st'), rot = $('stRot');
+    rader = rader || (a && a.stripe) || [];
+    st.classList.toggle('is-empty', !a || !rader.length);
+    $('stName').textContent = '';   // runde 100a: ikke destinasjonsnavn i stripa
+    $('stStatus').href = a && a.url ? a.url + '/status' : '/status';
+    $('stSupport').href = a && a.url ? a.url + '/kontakt' : '/kontakt';   // kundeservice følger valgt anlegg
+    var stLiveEl = $('stLive');   // webkamera: pop-up med livestream for valgt anlegg (ellers lenke til /webkamera)
+    if (a && a.video) { stLiveEl.href = '#'; stLiveEl.dataset.live = '1'; }
+    else { stLiveEl.href = stLiveEl.dataset.default || '#'; delete stLiveEl.dataset.live; }   // uten egen livestream → global Skimore-webkamera
+    // Runde 100a: ingen rullering. Statusrad alltid; værrad (+ skillestrek) kun på PC (skjules i CSS på mobil).
+    var html = '';
+    rader.forEach(function(r){
+      if (r.ver != null && r.prikk == null) {
+        if (html) html += '<span class="st__div" aria-hidden="true"></span>';
+        html += '<div class="st__row st__row--wx"><img src="'+verIkon(r.ver)+'" alt="">'+esc(r.tekst)+'</div>';
+      } else {
+        var kort = (r.tekstKort != null && r.tekstKort !== '') ? r.tekstKort : r.tekst;
+        var prikk = r.prikk ? '<span class="st__dot" style="background:'+esc(r.prikk)+'"></span>' : '';
+        html += '<div class="st__row st__row--status">'+prikk+'<span class="st__full">'+esc(r.tekst)+'</span><span class="st__kort">'+esc(kort)+'</span></div>';
+      }
+    });
+    rot.innerHTML = html;
+  }
+  $('stPick').addEventListener('click', function(){ aapen = null; open('resort'); });
+
+  /* ---------- Liste ---------- */
+  function renderListe(){
+    var rader = synlige();
+    if (!rader.length){
+      list.innerHTML = '<li class="rp__empty"><b>'+esc(tx('velger.ingenTreff','Ingen treff på «{sok}»',{sok:sok.trim()}))+'</b>'+esc(tx('velger.ingenTreffHint','Prøv et stedsnavn, eller se alle destinasjoner i kartet.'))+'</li>';
+    } else {
+      list.innerHTML = rader.map(function(a){
+        var d = km(a), stengt = a.status === 'stengt';
+        return '<li class="rc'+(infoApen===String(a.id)?' is-info':'')+'" data-id="'+esc(a.id)+'">' +
+          '<span class="rc__img" style="'+(a.bilde ? "background-image:url('"+esc(a.bilde)+"')" : '')+'"></span>' +
+          '<span class="rc__txt"><span class="rc__nrow"><a class="rc__link" href="'+esc(a.url||'#')+'"><span>'+esc(a.navn)+'</span>'+(String(a.id)===valgt?'<em class="rc__tag">'+esc(tx('velger.valgtMerke','Valgt'))+'</em>':'')+'</a>' +
+          (a.video ? '<button type="button" class="rc__play" aria-label="'+esc(tx('velger.seVideo','Se video fra {navn}',{navn:a.navn}))+'"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.4v7.2a.5.5 0 00.77.42l5.4-3.6a.5.5 0 000-.84l-5.4-3.6a.5.5 0 00-.77.42z" fill="currentColor"/></svg></button>' : '') +
+          (a.info ? '<button type="button" class="rc__info" aria-expanded="'+(infoApen===String(a.id))+'" aria-label="'+esc(tx('velger.infoOm','Info om {navn}',{navn:a.navn}))+'"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg></button>' : '') + '</span>' +
+          '<span class="rc__meta" style="display:block">'+esc(a.by)+(d != null ? ' · '+fmtKm(d) : '')+'</span></span>' +
+          '<span class="rc__side"><span class="rc__status"><span class="rc__dot'+(stengt?' is-closed':'')+'"></span>'+esc(stengt?tx('velger.stengt','Stengt'):tx('velger.apent','Åpent'))+'</span>' +
+          '<a class="rc__buy" href="'+esc(a.kjop||'/kjop')+'">'+esc(tx('velger.kjopAdgang','Kjøp adgang'))+'</a></span>' +
+'</li>';
+      }).join('');
+    }
+    tegnMarkorer();
+  }
+  list.addEventListener('click', function(e){
+    var li = e.target.closest('.rc'); if (!li) return;
+    var id = li.getAttribute('data-id');
+    if (e.target.closest('.rc__play')){ e.preventDefault(); var av = finn(id); if (av) visVideo(av, e.target.closest('.rc__play')); return; }
+    if (e.target.closest('.rc__info')){
+      e.preventDefault();
+      visInfo(infoApen === id ? null : id);
+      return;
+    }
+    if (e.target.closest('.rc__buy')){ if (DEMO) e.preventDefault(); return; }
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    settValgt(id);
+    if (DEMO){ e.preventDefault(); close(); }
+  });
+  list.addEventListener('mouseover', function(e){ var li = e.target.closest('.rc'); if (li) hot(li.getAttribute('data-id')); });
+  list.addEventListener('mouseleave', function(){ hot(null); });
+
+  function oppdaterSok(){ sok = search.value; clear.classList.toggle('is-on', !!sok); renderListe(); }
+  search.addEventListener('input', oppdaterSok);
+  clear.addEventListener('click', function(){ search.value = ''; oppdaterSok(); search.focus(); });
+
+  /* ---------- Video (YouTube-lightbox) ---------- */
+  var yt = $('yt'), ytFrame = $('ytFrame'), ytForrige = null;
+  function ytId(u){
+    u = String(u || '').trim(); if (!u) return '';
+    if (/^[\w-]{11}$/.test(u)) return u;
+    var m = u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+  function visVideo(a, knapp){
+    ytForrige = knapp || document.activeElement;
+    $('ytTitle').textContent = a.navn;
+    var id = ytId(a.video);
+    ytFrame.innerHTML = id
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+esc(tx('videoFra','Video fra {navn}',{navn:a.navn}))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      : '<div class="yt__empty">'+esc(tx('ingenVideo','Ingen video er lagt inn for denne destinasjonen ennå.'))+'</div>';
+    yt.hidden = false;
+    requestAnimationFrame(function(){ yt.classList.add('is-open'); });
+    $('ytClose').focus({preventScroll:true});
+  }
+  function lukkVideo(){
+    if (yt.hidden) return;
+    yt.classList.remove('is-open');
+    setTimeout(function(){ yt.hidden = true; ytFrame.innerHTML = ''; }, 250);
+    if (ytForrige && ytForrige.focus) ytForrige.focus({preventScroll:true});
+  }
+  $('ytClose').addEventListener('click', lukkVideo);
+  yt.addEventListener('click', function(e){ if (e.target === yt) lukkVideo(); });
+  // Webkamera-knappen i stripa: valgt anlegg med egen livestream → anleggets webkamera.
+  // Ellers (ingen/valgt uten video) → global Skimore-webkamera i samme popup. data-default tom → vanlig lenke.
+  $('stLive').addEventListener('click', function(e){
+    var a = finn(valgt);
+    if (a && a.video) { e.preventDefault(); visVideo(a, this); }
+    else if (this.dataset.default) { e.preventDefault(); visVideo({ navn: tx('stripe.webkamera', 'Webkamera'), video: this.dataset.default }, this); }
+  });
+
+  /* ---------- Info: snu kartet ---------- */
+  var mapbox = $('rpMapbox'), flipTimer = null, vaerCache = {};
+  function fmtTid(t){
+    t = String(t || '').trim(); if (!t) return { txt:'–', stengt:false };
+    var m = t.match(/(\d{1,2})[.:](\d{2})\D+(\d{1,2})[.:](\d{2})/);
+    if (!m) return { txt: /stengt/i.test(t) ? tx('velger.stengt','Stengt') : t, stengt: /stengt/i.test(t) };
+    var p = function(n){ return ('0'+n).slice(-2); };
+    return { txt: p(m[1])+'.'+m[2]+' – '+p(m[3])+'.'+m[4], stengt:false };
+  }
+  function vaerTekst(k){
+    k = (k || '').replace(/_(day|night|polartwilight)$/, '');
+    var L = [['thunder','Torden'],['heavysnow','Kraftig snø'],['lightsnow','Lett snø'],['snow','Snø'],['sleet','Sludd'],['heavyrain','Kraftig regn'],['lightrain','Lett regn'],['rain','Regn'],['fog','Tåke'],['partlycloudy','Delvis skyet'],['cloudy','Skyet'],['fair','Lettskyet'],['clearsky','Klarvær']];
+    for (var i=0;i<L.length;i++) if (k.indexOf(L[i][0]) > -1) return L[i][1];
+    return '';
+  }
+  function visVaer(v){
+    var el = $('rpBkWx');
+    if (!v){ el.innerHTML = '<span class="rp__bk-wxload">'+esc(tx('velger.vaerUtilgjengelig','Værdata utilgjengelig'))+'</span>'; return; }
+    var t = Math.round(v.temp);
+    el.innerHTML = '<img src="'+verIkon(v.kode)+'" alt=""><b>'+(t < 0 ? '\u2212'+Math.abs(t) : t)+'\u00b0</b><small>'+esc(vaerTekst(v.kode))+(v.vind != null ? ' · '+Math.round(v.vind)+'\u00a0m/s' : '')+'</small>';
+  }
+  function hentVaer(a){
+    if (a.ver){ visVaer(a.ver); return; }
+    if (vaerCache[a.id]){ visVaer(vaerCache[a.id]); return; }
+    $('rpBkWx').innerHTML = '<span class="rp__bk-wxload">'+esc(tx('velger.henterVaer','Henter vær …'))+'</span>';
+    fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+(+a.lat).toFixed(4)+'&lon='+(+a.lng).toFixed(4))
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d) throw 0;
+        var t = d.properties.timeseries[0].data, n = t.next_1_hours || t.next_6_hours;
+        vaerCache[a.id] = { temp:t.instant.details.air_temperature, vind:t.instant.details.wind_speed, kode:n ? n.summary.symbol_code : '' };
+        if (infoApen === String(a.id)) visVaer(vaerCache[a.id]);
+      }).catch(function(){ if (infoApen === String(a.id)) visVaer(null); });
+  }
+  function fyllBakside(a){
+    $('rpBkImg').style.backgroundImage = a.bilde ? "url('"+String(a.bilde).replace(/'/g,'%27')+"')" : '';
+    $('rpBkName').textContent = a.navn;
+    $('rpBkBy').textContent = a.by || '';
+    function drift(el, bar, d){
+      var ok = d && d.totalt > 0;
+      $(el).textContent = ok ? d.apne + '/' + d.totalt : '–';
+      $(bar).style.width = '0';
+      if (ok) setTimeout(function(){ $(bar).style.width = Math.round(Math.min(1, d.apne / d.totalt) * 100) + '%'; }, 30);
+    }
+    drift('rpBkHeis', 'rpBkHeisBar', a.heiser);
+    drift('rpBkLoype', 'rpBkLoypeBar', a.loyper);
+    var tider = a.tider || {}, i = fmtTid(tider.idag), m = fmtTid(tider.imorgen);
+    $('rpBkIdag').textContent = i.txt; $('rpBkIdag').classList.toggle('is-closed', i.stengt);
+    $('rpBkImorgen').textContent = m.txt; $('rpBkImorgen').classList.toggle('is-closed', m.stengt);
+    $('rpBkBuy').href = a.kjop || '/kjop';
+    var more = $('rpBkMore'); more.href = a.url || '#'; more.hidden = !a.url || a.url === '#';
+    hentVaer(a);
+  }
+  function visInfo(id){
+    var forrige = infoApen; infoApen = id;
+    list.querySelectorAll('.rc').forEach(function(x){ var p = x.getAttribute('data-id') === id; x.classList.toggle('is-info', p); var b = x.querySelector('.rc__info'); if (b) b.setAttribute('aria-expanded', p); });
+    clearTimeout(flipTimer);
+    if (!id){ mapbox.classList.remove('is-flipped'); $('rpBack').setAttribute('aria-hidden','true'); return; }
+    var a = finn(id); if (!a) return;
+    if (mqMob.matches && !$('rp').classList.contains('show-map')){ var kb = $('rpView').querySelector('[data-view="map"]'); if (kb) kb.click(); }
+    if (forrige && mapbox.classList.contains('is-flipped')){
+      mapbox.classList.remove('is-flipped');
+      flipTimer = setTimeout(function(){ fyllBakside(a); mapbox.classList.add('is-flipped'); }, 420);
+    } else { fyllBakside(a); mapbox.classList.add('is-flipped'); }
+    $('rpBack').setAttribute('aria-hidden','false');
+  }
+  $('rpBkBack').addEventListener('click', function(){ visInfo(null); });
+
+    /* ---------- Søke-pop-up (mobil) ---------- */
+  var sokBtn = $('rpSokBtn'), rpEl = $('rp');
+  function visSok(pa){
+    rpEl.classList.toggle('is-sok', pa);
+    sokBtn.setAttribute('aria-expanded', pa);
+    if (pa) setTimeout(function(){ search.focus(); }, 60);
+  }
+  sokBtn.addEventListener('click', function(){ visSok(!rpEl.classList.contains('is-sok')); });
+  search.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ search.blur(); visSok(false); } });
+  search.addEventListener('input', function(){ sokBtn.classList.toggle('has-q', !!search.value); });
+  document.addEventListener('click', function(e){
+    if (rpEl.classList.contains('is-sok') && !e.target.closest('.rp__search') && !e.target.closest('#rpSokBtn')) visSok(false);
+  });
+
+  /* ---------- Finn nærmeste ---------- */
+  near.addEventListener('click', function(){
+    if (pos){ pos = null; near.classList.remove('is-on'); msg.textContent = ''; renderListe(); return; }
+    if (!navigator.geolocation){ msg.textContent = tx('velger.ikkePosisjon','Nettleseren din støtter ikke posisjon.'); return; }
+    msg.textContent = tx('velger.finnerPosisjon','Finner posisjonen din …');
+    navigator.geolocation.getCurrentPosition(function(p){
+      pos = { lat:p.coords.latitude, lng:p.coords.longitude };
+      near.classList.add('is-on');
+      msg.textContent = tx('velger.sortertAvstand','Sortert etter avstand fra deg');
+      list.scrollTop = 0;
+      renderListe();
+    }, function(){
+      msg.textContent = tx('velger.ingenTilgangPosisjon','Fikk ikke tilgang til posisjonen din. Sjekk innstillingene i nettleseren.');
+    }, { timeout:8000, maximumAge:600000 });
+  });
+
+  /* ---------- Liste / Kart (mobil) ---------- */
+  $('rpView').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var kart = b.getAttribute('data-view') === 'map';
+    $('rp').classList.toggle('show-map', kart);
+    this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    if (kart) setTimeout(tilpassKart, 30);
+  });
+
+  /* ---------- Google Maps ---------- */
+  function lastKart(){
+    if (mapLaster) return; mapLaster = true;
+    if (!GOOGLE_MAPS_KEY){ $('rpMapMsg').textContent = 'Legg inn Google Maps-nøkkel for å vise kartet.'; return; }
+
+    // Er Google Maps allerede klar (lastet av anlegg-seksjonen)? Init med en gang.
+    if (window.google && window.google.maps && window.google.maps.Map){ initKart(); return; }
+
+    // Ellers: last scriptet hvis ingen andre har startet det, så VENT på at google.maps blir klar.
+    if (!document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')){
+      var s = document.createElement('script');
+      s.src = 'https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GOOGLE_MAPS_KEY)+'&loading=async&libraries=marker';
+      s.async = true;
+      s.onerror = function(){ $('rpMapMsg').textContent = tx('velger.kartFeil','Kartet kunne ikke lastes.'); };
+      document.head.appendChild(s);
+    }
+    // Poll til google.maps er tilgjengelig (uansett hvem som lastet det)
+    var forsok = 0;
+    var vent = setInterval(function(){
+      if (window.google && window.google.maps && window.google.maps.Map){ clearInterval(vent); initKart(); }
+      else if (++forsok > 150){ clearInterval(vent); $('rpMapMsg').textContent = tx('velger.kartFeil','Kartet kunne ikke lastes.'); }
+    }, 100);
+  }
+  function initKart(){
+    map = new google.maps.Map($('rpMap'), {
+      mapId: MAP_ID, center:{lat:59.85,lng:10.4}, zoom:8,
+      streetViewControl:false, mapTypeControl:false, fullscreenControl:false,
+      zoomControlOptions:{ position: google.maps.ControlPosition.LEFT_TOP },
+      gestureHandling: mqMob.matches ? 'greedy' : 'cooperative'
+    });
+    info = new google.maps.InfoWindow({ disableAutoPan:true });
+    var msg = $('rpMapMsg'); if (msg){ msg.hidden = true; msg.style.display = 'none'; }
+    tegnMarkorer();
+  }
+  function lagPin(){
+    var el = document.createElement('div');
+    el.style.cssText = 'width:28px;height:38px;cursor:pointer;transition:transform .15s;transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))';
+    el.innerHTML = '<svg viewBox="0 0 28 38" width="100%" height="100%"><path d="M14 0C6.3 0 0 6.1 0 13.6 0 23.8 14 38 14 38s14-14.2 14-24.4C28 6.1 21.7 0 14 0z" fill="'+PIN+'"/><circle cx="14" cy="13.5" r="5" fill="#fff"/></svg>';
+    return el;
+  }
+  function tegnMarkorer(){
+    if (!map) return;
+    Object.keys(markers).forEach(function(k){ markers[k].m.map = null; delete markers[k]; });
+    var b = new google.maps.LatLngBounds();
+    synlige().forEach(function(a){
+      if (!isFinite(a.lat) || !isFinite(a.lng)) return;
+      var el = lagPin(), p = {lat:+a.lat, lng:+a.lng};
+      var m = new google.maps.marker.AdvancedMarkerElement({ position:p, map:map, content:el, title:a.navn });
+      el.addEventListener('mouseenter', function(){ hot(a.id, true); });
+      el.addEventListener('mouseleave', function(){ hot(null); });
+      el.addEventListener('click', function(){
+        settValgt(a.id);
+        if (DEMO) close(); else if (a.url) location.href = a.url;
+      });
+      markers[a.id] = { m:m, el:el, p:p, navn:a.navn };
+      b.extend(p);
+    });
+    if (!fitted && !b.isEmpty()){ map.fitBounds(b, 60); fitted = true; }
+  }
+  function tilpassKart(){
+    if (!map) return;
+    var b = new google.maps.LatLngBounds();
+    Object.keys(markers).forEach(function(k){ b.extend(markers[k].p); });
+    if (!b.isEmpty()) map.fitBounds(b, 60);
+  }
+  var hotId = null;
+  function hot(id, fraKart){
+    if (hotId === id) return;
+    if (hotId && markers[hotId]){ markers[hotId].el.style.transform = ''; markers[hotId].m.zIndex = null; }
+    list.querySelectorAll('.rc.is-hot').forEach(function(x){ x.classList.remove('is-hot'); });
+    if (info) info.close();
+    hotId = id;
+    if (!id) return;
+    var mk = markers[id];
+    if (mk){ mk.el.style.transform = 'scale(1.35)'; mk.m.zIndex = 10; if (info){ info.setContent('<b>'+esc(mk.navn)+'</b>'); info.open({anchor:mk.m, map:map}); } }
+    var li = list.querySelector('.rc[data-id="'+id+'"]');
+    if (li){
+      li.classList.add('is-hot');
+      if (fraKart){
+        var top = li.offsetTop - list.offsetTop, bunn = top + li.offsetHeight;
+        if (top < list.scrollTop) list.scrollTo({top:top - 8, behavior:'smooth'});
+        else if (bunn > list.scrollTop + list.clientHeight) list.scrollTo({top:bunn - list.clientHeight + 8, behavior:'smooth'});
+      }
+    }
+  }
+
+  /* ---------- Trekkspill (smal mobil) ---------- */
+  var grupper = [].slice.call(document.querySelectorAll('.mm__g:not(.mm__help)'));
+  function settTrekkspill(){ grupper.forEach(function(g,i){ g.classList.toggle('is-open', mqSmal.matches && i === 0); }); }
+  grupper.forEach(function(g){
+    var t = g.querySelector('.mm__t');
+    t.addEventListener('click', function(){
+      if (!mqSmal.matches) return;
+      var var_ = g.classList.contains('is-open');
+      grupper.forEach(function(x){ x.classList.remove('is-open'); });
+      if (!var_) g.classList.add('is-open');
+    });
+  });
+  settTrekkspill();
+  mqSmal.addEventListener('change', settTrekkspill);
+
+  /* Demo: menylenker navigerer ikke i forhåndsvisning */
+  if (DEMO) $('st').addEventListener('click', function(e){ if (e.target.closest('a[href]')) e.preventDefault(); });
+  if (DEMO) pMenu.addEventListener('click', function(e){ if (e.target.closest('a[href]')){ e.preventDefault(); close(); } });
+
+  /* ---------- Offentlig API ---------- */
+  window.Skimore = {
+    setAnlegg: function(arr){ anlegg = (arr || []).slice(); fitted = false; visValgt(); },
+    setValgt: settValgt,
+    setStripe: function(rader){ visStripe(finn(valgt), rader); },   // overstyr stripen med ferske data (vær/heiser)          // kall på anleggssiden: Skimore.setValgt('29')
+    open: open, close: close
+  };
+
+  visValgt();
+})();
+</script>    <section class="af af-sp" data-af-sp> <div class="af-wrap af-sp__wrap"> <header class="af-sp__head"> <div class="af-sp__titler"> <nav class="bc   af-sp__crumbs" aria-label="Brødsmuler"> <ol class="bc__list"> <li class="bc__item"> <a href="/">Hjem</a> </li><li class="bc__item"> <a href="/oslo">Skimore Oslo</a> </li><li class="bc__item"> <span aria-current="page">Status</span> </li> </ol> <a class="bc__back" href="/oslo"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg> Skimore Oslo </a> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://skimore.no/"},{"@type":"ListItem","position":2,"name":"Skimore Oslo","item":"https://skimore.no/oslo"},{"@type":"ListItem","position":3,"name":"Status"}]}</script>  <span class="af-sp__pill">Skimore Oslo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span> <h1 class="af-sp__h1">Status</h1> </div>  </header> <div class="af-sp__topp"> <div class="af-cam af-sp__cam" data-video="qyeyVNulaiU" style="background-image:url(https://img.youtube.com/vi/qyeyVNulaiU/maxresdefault.jpg)"> <span class="af-live"><i></i>LIVE</span> <button type="button" class="af-cam__play" aria-label="Spill av webkamera"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1f2a44"></path></svg></button> </div> <div class="af-sp__side"> <div class="af-sp__st is-closed"> <p class="af-sp__lbl"><i></i>Status nå</p> <div class="af-sp__st-txt"> <b>Stengt</b> <span>Åpner i morgen kl. 10.00</span> </div> <span class="af-sp__st-wx af-sp__mob"> <img src="https://static.wixstatic.com/shapes/64146b_7e89eb507ea64acc8c9c793f59573990.svg" alt="" width="44" height="44"><b>−1°</b><small>Tåke</small> </span> <a class="af-sp__st-link" href="/oslo/apningstider">Se åpningstider</a> </div> <div class="af-sp__wxna af-sp__desk"> <p class="af-lbl">Været nå</p> <div class="af-sp__wxna-v"> <img src="https://static.wixstatic.com/shapes/64146b_7e89eb507ea64acc8c9c793f59573990.svg" alt="" width="64" height="64"> <span><b>−1°</b><small>Tåke</small></span> </div> </div> </div> </div> <div class="af-wx af-sp__desk"> <p class="af-lbl">Været neste 7 dager</p> <div class="af-wx__days"> <div class="af-wx__day">I dag<img src="https://static.wixstatic.com/shapes/64146b_cca08140bc1f46d7871c3a75723912ce.svg" alt=""><b>−1°</b></div><div class="af-wx__day">Tor<img src="https://static.wixstatic.com/shapes/64146b_0ac399dc2c5e4f92a5143d52387e2592.svg" alt=""><b>−1°</b></div><div class="af-wx__day">Fre<img src="https://static.wixstatic.com/shapes/64146b_cca08140bc1f46d7871c3a75723912ce.svg" alt=""><b>−2°</b></div><div class="af-wx__day">Lør<img src="https://static.wixstatic.com/shapes/64146b_cca08140bc1f46d7871c3a75723912ce.svg" alt=""><b>−5°</b></div><div class="af-wx__day">Søn<img src="https://static.wixstatic.com/shapes/64146b_0ac399dc2c5e4f92a5143d52387e2592.svg" alt=""><b>−7°</b></div><div class="af-wx__day">Man<img src="https://static.wixstatic.com/shapes/64146b_0ac399dc2c5e4f92a5143d52387e2592.svg" alt=""><b>−5°</b></div><div class="af-wx__day">Tir<img src="https://static.wixstatic.com/shapes/64146b_7e89eb507ea64acc8c9c793f59573990.svg" alt=""><b>−2°</b></div> </div> </div> <div class="af-sp__sek"> <h2 class="af-h2 af-sp__desk">I drift nå</h2> <div class="af-sp__drift af-sp__drift--to"> <div class="af-sp__kort" data-sp-gruppe> <div class="af-sp__kort-head"> <b>Heiser</b> <span><b>3</b> av 8 <span class="af-sp__desk-i">åpne</span></span> </div> <i class="af-sp__bar"><em style="width:38%"></em></i> <ul class="af-sp__liste af-sp__liste--to"> <li class="af-sp__rad"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>A Tryvann Ekspress</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad is-closed"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>B Kleiva</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>C Hyttli Tryvann</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad is-closed"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>C Hyttli Wyller</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>D Wyller ekspress</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>E Big Air Arena</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>G Tårn 1</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv"></i><span>H Tårn 2</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li> </ul> <button type="button" class="af-btn af-btn--line af-btn--block af-sp__mer af-sp__mob" aria-expanded="false" data-sp-mer data-alle="Vis alle (8)" data-faerre="Vis færre">Vis alle (8)</button>  </div><div class="af-sp__kort" data-sp-gruppe> <div class="af-sp__kort-head"> <b>Løyper</b> <span><b>6</b> av 21 <span class="af-sp__desk-i">åpne</span></span> </div> <i class="af-sp__bar"><em style="width:29%"></em></i> <ul class="af-sp__liste af-sp__liste--to"> <li class="af-sp__rad"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>01 Tårnbakken</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad is-closed"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>02 Tryvannskleiva</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>03 Vestkleiva</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>04 Hyttlibakken</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad is-closed"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--b"></i><span>04 Rødparken</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>05 Murstadbakken</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--b"></i><span>06 Heiskneika</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--b"></i><span>07 Eriksensvingen</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>08 Blåparken</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>09 Skiveien</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>10 Halfpipe</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>11 Wyllerlinken</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--s"></i><span>12 Wyllerløypa</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>13 Heimdal</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>14 Tyr</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--r"></i><span>15 Ull</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--s"></i><span>16 Big Air Arena</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li><li class="af-sp__rad af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>17 Elgløypa</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>18 Revekneika</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>19 Ekornbakken</span></span> <span class="af-sp__status"><i></i>Åpen</span> </li><li class="af-sp__rad is-closed af-sp__ekstra"> <span class="af-sp__navn"><i class="af-sp__niv af-sp__niv--g"></i><span>20 Knøttesletta</span></span> <span class="af-sp__status"><i></i>Stengt</span> </li> </ul> <button type="button" class="af-btn af-btn--line af-btn--block af-sp__mer af-sp__mob" aria-expanded="false" data-sp-mer data-alle="Vis alle (21)" data-faerre="Vis færre">Vis alle (21)</button> <div class="af-sp__legend af-sp__desk"> <span><i class="af-sp__niv af-sp__niv--g"></i>Meget lett</span><span><i class="af-sp__niv af-sp__niv--b"></i>Lett</span><span><i class="af-sp__niv af-sp__niv--r"></i>Middels</span><span><i class="af-sp__niv af-sp__niv--s"></i>Krevende</span> </div> </div> </div> </div> <div class="af-sp__sek"> <div class="af-sp__meld-head"><h2 class="af-h2">Destinasjonsmeldinger</h2><span class="af-sp__desk">5 aktive</span></div> <ul class="af-sp__meld"> <li> <img src="/assets/melding-ikon.png" alt="" width="44" height="44"> <span class="af-sp__meld-tid">9. desember kl. 11.24</span> <div><b>SNØ ❄️</b><p>10cm med dryss fra himmelen er etterlengtet! 
+Litt tåke på toppen men flott styresnø. 
+Ta turen opp på lille-lørdag. 
+Snart helg!</p></div> </li><li> <img src="/assets/melding-ikon.png" alt="" width="44" height="44"> <span class="af-sp__meld-tid">8. desember kl. 10.57</span> <div><b>☀️☀️</b><p>Ser ut til å bli en flott tirsdag! 
+Bra og raskt føre. 
+Skogskjøring er frarådet.  🌳🪵🐺</p></div> </li><li> <img src="/assets/melding-ikon.png" alt="" width="44" height="44"> <span class="af-sp__meld-tid">5. desember kl. 09.51</span> <div><b>Lei av tåken i byen?</b><p>Her oppe er det strålende sol og ikke noe tåke! Bussen starter å gå opp fra Voksenkollen mandag 07.12.26.
+Ses vi i høyden? :)</p></div> </li><li> <img src="/assets/melding-ikon.png" alt="" width="44" height="44"> <span class="af-sp__meld-tid">4. desember kl. 10.48</span> <div><b>Nydelig Fredag!</b><p>Vi er klare for en flott fredag! Knallføre for noen frekke turns ned Tårnbakken! 
+Håper vi ses. 🏔️🚠⛷️🏂🎿</p></div> </li><li> <img src="/assets/melding-ikon.png" alt="" width="44" height="44"> <span class="af-sp__meld-tid">1. desember kl. 10.31</span> <div><b>Status i Skimore Oslo</b><p>Tusen takk for en flott sesongåpning, en gjeng med masse blide fjes!  
+Vi har åpent Tårnbakken, Hyttlibakken, Murstadbakken med raillinje, og store deler av Familieområdet. 
+I Wyller har vi produsert sirka 50% av den snøen som trengs for å få åpnet hele området. 
+Vi krysser fingrene for at kulden kommer tilbake snart og at vi får begynt å produsere igjen. ❄️ ❄️
+Bussen fra Voksenkollen stasjon til Tryvann begynner å gå mandag 07.12.26. 🚌 🚌
+
+Håper vi ses!</p></div> </li> </ul> </div> <div class="af-sp__sek af-hm af-hm--a" data-hm> <div class="af-hm__boks"> <div class="af-hm__topp"> <span><small class="af-hm__dest">Skimore Oslo</small><h2 class="af-hm__h">Høydemeter</h2></span> <small class="af-hm__ses">Sesongen Vinter - 26/27</small> <a class="af-hm__knapp" href="/oslo/hoydemeter">Se hele lista →</a> </div> <div class="af-hm__faner af-sp__mob" role="tablist"> <button type="button" class="is-aktiv" role="tab" aria-selected="true" data-hm-fane="ses">Sesongen</button> <button type="button" role="tab" aria-selected="false" data-hm-fane="dag">I dag</button> </div> <div class="af-hm__lister"> <div class="af-hm__liste af-hm__liste--pall" data-hm-liste="ses"> <span class="af-hm__lh"><b>Denne sesongen</b><small>Topp 3</small></span>  <div class="af-hm__pallrad is-mork" data-hm-pall> <button type="button" class="af-hm__p af-hm__p--2" data-hm-p="1" aria-pressed="false" aria-label="2. plass: Knut Liodden-Kallåk, 9 418 høydemeter"> <span class="af-hm__ptopp"> <span class="af-hm__med" style="background:#d6dde2">2</span> <b class="af-hm__pnavn">Knut Liodden-Kallåk</b> <b class="af-hm__ptall" data-hm-tell="9418">0<small>hm</small></b> </span> <span class="af-hm__blokk"><span>2</span></span> </button><button type="button" class="af-hm__p af-hm__p--1" data-hm-p="0" aria-pressed="false" aria-label="1. plass: Milosz Wiorko, 9 842 høydemeter"> <span class="af-hm__ptopp"> <span class="af-hm__med" style="background:#f2c94c">1</span> <b class="af-hm__pnavn">Milosz Wiorko</b> <b class="af-hm__ptall" data-hm-tell="9842">0<small>hm</small></b> </span> <span class="af-hm__blokk"><span>1</span></span> </button><button type="button" class="af-hm__p af-hm__p--3" data-hm-p="2" aria-pressed="false" aria-label="3. plass: Geir Lund, 8 987 høydemeter"> <span class="af-hm__ptopp"> <span class="af-hm__med" style="background:#d9a07a">3</span> <b class="af-hm__pnavn">Geir Lund</b> <b class="af-hm__ptall" data-hm-tell="8987">0<small>hm</small></b> </span> <span class="af-hm__blokk"><span>3</span></span> </button> </div> <div class="af-hm__info" data-hm-info aria-live="polite"></div>  </div> <div class="af-hm__liste" data-hm-liste="dag"> <span class="af-hm__lh"><b>I dag</b><small>Topp 10 · oppdateres hver time</small></span> <ol> <li class="af-hm__rad"> <span class="af-hm__med" style="background:#f2c94c">1</span> <span class="af-hm__nv"><b>Julius Astuson</b><small>27 turer</small></span> <b class="af-hm__hm">3 420<small>hm</small></b> </li><li class="af-hm__rad"> <span class="af-hm__med" style="background:#d6dde2">2</span> <span class="af-hm__nv"><b>Sondre Tobiassen Cordtsen</b><small>19 turer</small></span> <b class="af-hm__hm">2 299<small>hm</small></b> </li><li class="af-hm__rad"> <span class="af-hm__med" style="background:#d9a07a">3</span> <span class="af-hm__nv"><b>Robin Marstrander</b><small>18 turer</small></span> <b class="af-hm__hm">2 166<small>hm</small></b> </li><li class="af-hm__rad is-liten"> <span class="af-hm__med is-tall">4</span> <span class="af-hm__nv"><b>Marta Zborowska</b><small>16 turer</small></span> <b class="af-hm__hm">2 128<small>hm</small></b> </li><li class="af-hm__rad is-liten"> <span class="af-hm__med is-tall">5</span> <span class="af-hm__nv"><b>Marius Ocran</b><small>21 turer</small></span> <b class="af-hm__hm">2 109<small>hm</small></b> </li> </ol> </div> </div> <a class="af-hm__knapp af-hm__knapp--mob af-sp__mob" href="/oslo/hoydemeter">Se hele lista →</a> <div class="af-hm__med-boks"> <div class="af-hm__med-hode"><b>Slik blir du med</b><small>Bare medlemmer som har slått på «Vis navn» i appen vises på lista.</small></div> <ol><li><b class="af-hm__stegik" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 1.5h6A2.5 2.5 0 0 1 15.5 4v12a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 16V4A2.5 2.5 0 0 1 7 1.5M6 4.25v11.5c0 .69.56 1.25 1.25 1.25h5.5c.69 0 1.25-.56 1.25-1.25V4.25C14 3.56 13.44 3 12.75 3h-.5l-.35.7a.5.5 0 0 1-.45.3H8.55a.5.5 0 0 1-.45-.3L7.75 3h-.5C6.56 3 6 3.56 6 4.25"></path><path d="M8.5 14.75h3v1.25h-3z"></path></svg></b><span><b>Last ned</b> Skimore-appen.</span></li><li><b class="af-hm__stegik" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.938 14.063a8.3 8.3 0 0 1 2.406-1.178A9.2 9.2 0 0 1 10 12.5q1.375 0 2.656.385a8.3 8.3 0 0 1 2.406 1.178 5.8 5.8 0 0 0 1.084-1.896A6.7 6.7 0 0 0 16.5 10q0-2.702-1.9-4.6-1.901-1.9-4.605-1.9-2.703 0-4.6 1.9Q3.5 7.297 3.5 10q0 1.125.354 2.167a5.8 5.8 0 0 0 1.084 1.896M10 11.5a2.9 2.9 0 0 1-2.125-.875A2.9 2.9 0 0 1 7 8.5q0-1.25.875-2.125A2.9 2.9 0 0 1 10 5.5q1.25 0 2.125.875T13 8.5t-.875 2.125A2.9 2.9 0 0 1 10 11.5m.006 6.5a7.8 7.8 0 0 1-3.11-.625 8.1 8.1 0 0 1-2.552-1.719 8.1 8.1 0 0 1-1.719-2.551A7.8 7.8 0 0 1 2 9.99q0-1.657.625-3.105a8.07 8.07 0 0 1 4.27-4.26A7.8 7.8 0 0 1 10.009 2a7.75 7.75 0 0 1 3.106.625q1.447.625 2.541 1.719a8.1 8.1 0 0 1 1.719 2.546A7.8 7.8 0 0 1 18 9.994a7.8 7.8 0 0 1-.625 3.11 8.1 8.1 0 0 1-1.719 2.552 8.1 8.1 0 0 1-2.546 1.719 7.8 7.8 0 0 1-3.104.625M10 16.5q1.083 0 2.083-.344a6.6 6.6 0 0 0 1.875-1.01 7.5 7.5 0 0 0-1.896-.854A7.3 7.3 0 0 0 10 14q-1.063 0-2.073.281a6.5 6.5 0 0 0-1.885.865 6.6 6.6 0 0 0 1.875 1.01q.999.345 2.083.344m0-6.5q.624 0 1.063-.437.437-.438.437-1.063t-.437-1.062A1.45 1.45 0 0 0 10 7q-.625 0-1.062.438A1.45 1.45 0 0 0 8.5 8.5q0 .624.438 1.063Q9.374 10 10 10"></path></svg></b><span><b>Logg inn</b> med medlemskapet ditt.</span></li><li><b class="af-hm__stegik" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.279 17.917H8.713a.74.74 0 0 1-.517-.2.8.8 0 0 1-.257-.5l-.221-1.797q-.273-.133-.635-.335a6 6 0 0 1-.618-.391l-1.657.713a.75.75 0 0 1-.573.02.8.8 0 0 1-.435-.37l-1.274-2.225a.73.73 0 0 1-.082-.548.9.9 0 0 1 .295-.473l1.402-1.077q-.008-.165-.02-.363a6 6 0 0 1 0-.714q.012-.195.02-.391L2.74 8.189a.9.9 0 0 1-.295-.473.73.73 0 0 1 .082-.548L3.8 4.96a.87.87 0 0 1 .435-.368.72.72 0 0 1 .565.017l1.657.705q.28-.197.622-.395t.631-.339l.23-1.798a.8.8 0 0 1 .256-.5.74.74 0 0 1 .517-.199h2.566q.3 0 .52.2.22.198.262.5l.221 1.805q.312.157.627.34.314.181.602.386l1.69-.705a.75.75 0 0 1 .568-.025q.28.1.431.368l1.295 2.216q.15.268.092.548a.8.8 0 0 1-.305.473L15.848 9.29q.024.18.028.367.004.186.004.343 0 .15-.008.335l-.016.391 1.418 1.085q.255.184.31.469a.8.8 0 0 1-.097.552l-1.295 2.232a.77.77 0 0 1-1 .335l-1.68-.713a8.5 8.5 0 0 1-1.23.726l-.221 1.806a.8.8 0 0 1-.261.5.75.75 0 0 1-.521.199m-1.311-5.355a2.47 2.47 0 0 0 1.812-.75q.75-.75.75-1.812 0-1.06-.75-1.812-.75-.75-1.812-.75-1.053 0-1.808.75A2.46 2.46 0 0 0 7.406 10q0 1.06.754 1.812.755.75 1.808.75m0-1.333q-.5 0-.865-.364A1.18 1.18 0 0 1 8.74 10q0-.5.364-.865.365-.364.865-.364t.865.364.364.865-.364.865a1.18 1.18 0 0 1-.865.364m-.801 5.354h1.658l.258-2.19a4.7 4.7 0 0 0 1.135-.484 5.3 5.3 0 0 0 1.029-.8l2.029.87.841-1.375-1.787-1.362a3.4 3.4 0 0 0 .142-.624q.038-.3.038-.618 0-.284-.038-.566a7 7 0 0 0-.121-.64l1.803-1.398-.841-1.375-2.053.883a5 5 0 0 0-1.024-.79q-.584-.343-1.14-.486l-.263-2.211H9.16L8.904 5.62q-.596.15-1.136.462-.54.31-1.03.801l-2.03-.862-.841 1.375 1.758 1.362a5 5 0 0 0-.167 1.25q0 .284.042.586.042.301.117.627l-1.75 1.383.841 1.375 2.021-.854q.474.466 1.015.777.54.312 1.152.478z"></path></svg></b><span><b>Åpne Innstillinger</b> i profilen din.</span></li><li><b class="af-hm__stegik" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.23 14.063 4.707 10.52 5.75 9.479l2.48 2.459 6.02-6L15.292 7z"></path></svg></b><span><b>Slå på «Vis navn»</b> for å bli med på topplisten.</span></li><li><b class="af-hm__stegik" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.44 9.656c-.088.277.107.508.27.75.122.184.206.451.377.528.171.079.41-.093.62-.157.316-.095.629-.204.945-.297.406-.12.761.067.882.453.11.356-.082.71-.473.837-.666.217-1.334.424-2.003.634-.171.054-.344.078-.515 0-.083-.038-.104-.009-.104.07.001.182.004.365-.001.547-.004.132.089.1.16.102.522.004 1.043.015 1.565.005.52-.01.9.189 1.185.637.525.822 1.085 1.623 1.626 2.436.08.12.135.155.269.058.304-.223.621-.428.938-.634a.28.28 0 0 0 .143-.233c.028-.396.076-.79.094-1.186.021-.463.31-.756.75-.732.382.021.652.373.614.8-.05.55-.103 1.1-.143 1.652a.72.72 0 0 1-.343.579l-4.734 3.176c-.108.073-.214.15-.327.213-.343.196-.731.11-.927-.2-.2-.318-.127-.701.197-.929.388-.273.787-.532 1.181-.797.19-.126.375-.26.57-.377.12-.072.12-.131.044-.241q-.701-1.035-1.388-2.079c-.064-.098-.14-.116-.243-.116q-1.427-.006-2.854-.023c-.558-.008-.9-.255-1.05-.732a1.4 1.4 0 0 1-.053-.423V9.578c0-.182.014-.362.06-.54.19-.745.804-1.02 1.472-.946.696.076 1.185.63 1.194 1.318v.246z"></path><path d="M5.71 4.32c-.442.17-.865.33-1.288.493l-1.454.561c-.381.147-.775-.015-.92-.38-.138-.345.03-.722.41-.87 1.21-.471 2.422-.934 3.633-1.4L12.98.082c.478-.184.87-.049 1.015.359.13.365-.049.717-.444.87l-1.327.509c-1.66.638-3.32 1.278-4.982 1.912-.12.045-.172.093-.172.232q.008 5.12.002 10.241c0 .404.085.771.342 1.091.327.408.76.598 1.275.602.73.006 1.46-.002 2.19.004a.63.63 0 0 1 .608.41.65.65 0 0 1-.115.71c-.146.17-.343.233-.559.23-.833-.009-1.67.058-2.5-.03-1.03-.11-1.785-.664-2.273-1.576-.241-.452-.329-.941-.329-1.45V4.32"></path><path d="M9.274 7.1a1.497 1.497 0 0 1-1.513-1.55c.01-.805.643-1.464 1.53-1.47.816-.007 1.496.684 1.497 1.529.002.812-.682 1.485-1.514 1.491"></path></svg></b><span><b>Gi gass!</b> Heiskortet teller høydemeterne automatisk.</span></li></ol> </div> </div> <script type="application/json" data-hm-data>{"S":[["Milosz Wiorko",9842,74,0],["Knut Liodden-Kallåk",9418,112,0],["Geir Lund",8987,68,0]],"L":{"plass":". plass denne sesongen","iTurer":"Turer","iDager":"Dager i bakken","iSnittDag":"Snitt per dag","iSnittTur":"Snitt per tur","bak":"hm bak","foran":"hm foran 2. plass","trykk":"Trykk på en annen plass for å sammenligne","everest":"× Mount Everest"}}</script> </div> <script>
+(function(){
+  var fmt=function(n){return Math.round(n).toLocaleString('nb-NO')};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var MED=['#f2c94c','#d6dde2','#d9a07a'];
+  function fyll(h,i){var info=h.querySelector('[data-hm-info]'),S=h._S,L=h._L,r=S&&S[i];if(!info||!r)return;
+    var cmp=i>0?fmt(S[i-1][1]-r[1])+' '+L.bak+' '+i+'. plass':(S[1]?fmt(r[1]-S[1][1])+' '+L.foran:'');
+    var st=r[3]>0?[[L.iTurer,r[2]],[L.iDager,r[3]],[L.iSnittDag,fmt(r[1]/r[3])+' hm']]:(r[2]>0?[[L.iTurer,r[2]],[L.iSnittTur,fmt(r[1]/r[2])+' hm']]:[]);
+    info.innerHTML='<div class="af-hm__ih"><span class="af-hm__imed" style="background:'+MED[i]+'">'+(i+1)+'</span><div class="af-hm__inavn"><small>'+(i+1)+esc(L.plass)+'</small><b>'+esc(r[0])+'</b></div>'+(r[1]>=8849?'<em class="af-hm__fakta">≈ '+(r[1]/8849).toFixed(1).replace('.',',')+' '+esc(L.everest)+'</em>':'')+'</div>'+
+      (st.length?'<div class="af-hm__igrid" style="grid-template-columns:repeat('+st.length+',minmax(0,1fr))">'+st.map(function(x){return '<div class="af-hm__istat"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>':'')+
+      '<div class="af-hm__ifot">'+(cmp?'<b>'+esc(cmp)+'</b>':'')+(S.length>1?'<small>'+esc(L.trykk)+'</small>':'')+'</div>';}
+  function velg(h,i){var pr=h.querySelector('[data-hm-pall]'),info=h.querySelector('[data-hm-info]');if(!pr||!info||!h._S[i])return;
+    pr.querySelectorAll('[data-hm-p]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.hmP===i))});
+    fyll(h,i);info.dataset.p=i;}
+  function vis(h){var pr=h.querySelector('[data-hm-pall]');if(!pr||pr.classList.contains('is-vist')||!pr.offsetParent)return;
+    var go=function(){if(pr.classList.contains('is-vist'))return;pr.classList.add('is-vist');
+      setTimeout(function(){if(!pr.querySelector('[aria-pressed="true"]'))velg(h,0)},1300);
+      pr.querySelectorAll('[data-hm-tell]').forEach(function(el){var m=+el.dataset.hmTell,t0=performance.now(),tn=el.firstChild;if(!tn||tn.nodeType!==3){tn=document.createTextNode('');el.insertBefore(tn,el.firstChild)}
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){tn.nodeValue=fmt(m);return}
+        (function f(t){var k=Math.min(1,(t-t0)/1100);tn.nodeValue=fmt(m*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})};
+    if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{threshold:.35});o.observe(pr)}else go()}
+  function start(){
+    document.querySelectorAll('[data-hm]').forEach(function(h){if(h.dataset.init)return;h.dataset.init='1';
+      var d={S:[],L:{}};try{d=JSON.parse(h.querySelector('[data-hm-data]').textContent)}catch(e){}
+      h._S=d.S||[];h._L=d.L||{};fyll(h,0);h.dataset.vis=h.dataset.vis||'ses';
+      h.addEventListener('click',function(e){var b=e.target.closest('[data-hm-fane]');if(b){h.dataset.vis=b.dataset.hmFane;h.querySelectorAll('[data-hm-fane]').forEach(function(x){var on=x===b;x.classList.toggle('is-aktiv',on);x.setAttribute('aria-selected',String(on))});vis(h);return}
+        var p=e.target.closest('[data-hm-p]');if(p)velg(h,+p.dataset.hmP)});
+      h.addEventListener('keydown',function(e){var p=e.target.closest&&e.target.closest('[data-hm-p]');if(!p||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;e.preventDefault();var alle=[].slice.call(h.querySelectorAll('[data-hm-p]')),j=alle.indexOf(p)+(e.key==='ArrowRight'?1:-1);var n=alle[(j+alle.length)%alle.length];n.focus();velg(h,+n.dataset.hmP)});
+      vis(h);window.addEventListener('resize',function(){vis(h)});
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>  <p class="af-sp__opp">Oppdatert 9. desember kl. 22.10</p> </div> </section> <script>
+(function(){
+  function init(){
+    document.querySelectorAll('[data-af-sp]').forEach(function(root){
+      if (root.getAttribute('data-sp-init')) return;
+      root.setAttribute('data-sp-init', '1');
+      /* Webkamera: spill av ved klikk (én sending) */
+      root.querySelectorAll('.af-cam').forEach(function(c){
+        var b = c.querySelector('.af-cam__play'); if (!b) return;
+        b.addEventListener('click', function(){
+          var id = c.getAttribute('data-video'); if (!id || c.classList.contains('is-playing')) return;
+          c.classList.add('is-playing');
+          c.insertAdjacentHTML('beforeend', '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1" title="Webkamera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>');
+        });
+      });
+      /* Mobil: «Vis alle» / «Vis færre» */
+      root.querySelectorAll('[data-sp-mer]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var kort = b.closest('[data-sp-gruppe]'), apen = !kort.classList.contains('is-open');
+          kort.classList.toggle('is-open', apen);
+          b.setAttribute('aria-expanded', String(apen));
+          b.textContent = apen ? b.getAttribute('data-faerre') : b.getAttribute('data-alle');
+        });
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script> <footer class="footer ft"> <div class="ft__kort"> <div class="ft__topp"> <a class="ft__logo" href="/"><img src="/Skimore_logo.png" alt="Skimore"></a> <div class="ft__kontakt"> <a href="tel:+4722143610"><span class="ft__ik"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.646 17.5q-2.73 0-5.281-1.187a15.7 15.7 0 0 1-4.521-3.157 15.7 15.7 0 0 1-3.157-4.52A12.4 12.4 0 0 1 2.5 3.353q0-.354.26-.604a.86.86 0 0 1 .615-.25h3.452a.77.77 0 0 1 .777.667l.583 2.979q.042.276-.02.502a.9.9 0 0 1-.23.394l-2.02 2.062q.79 1.417 2.093 2.73a14.6 14.6 0 0 0 2.865 2.25l1.958-2a1.1 1.1 0 0 1 .459-.282q.25-.072.541-.031l3 .625a.75.75 0 0 1 .48.26.76.76 0 0 1 .187.51v3.459a.86.86 0 0 1-.25.615.8.8 0 0 1-.604.26M5.083 7.438l1.313-1.315-.354-1.873h-1.75q.105.834.28 1.615.179.78.511 1.572m10.667 8.27v-1.75l-1.917-.396-1.312 1.355q.812.312 1.604.5t1.625.291"></path></svg></span>+47 22 14 36 10</a> <a href="mailto:support@skimore.no"><span class="ft__ik"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.5 16q-.625 0-1.062-.438Q2 15.125 2 14.5v-9q0-.625.438-1.062Q2.875 4 3.5 4h13q.625 0 1.062.438Q18 4.875 18 5.5v9q0 .625-.438 1.062Q17.125 16 16.5 16zm6.5-5L3.5 6.938V14.5h13V6.938zm0-1.5 6.5-4h-13zM3.5 6.938V5.5v9z"/></svg></span>support@skimore.no</a> <span class="ft__tider"><span class="ft__ik"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.938 14 14 12.938l-3.25-3.271V5.5h-1.5v4.792ZM10 18q-1.646 0-3.104-.625-1.458-.625-2.552-1.719t-1.719-2.552Q2 11.646 2 10q0-1.667.625-3.115.625-1.447 1.719-2.541Q5.438 3.25 6.896 2.625 8.354 2 10 2q1.667 0 3.115.625 1.447.625 2.541 1.719 1.094 1.094 1.719 2.541Q18 8.333 18 10q0 1.646-.625 3.104-.625 1.458-1.719 2.552t-2.541 1.719Q11.667 18 10 18Zm0-1.5q2.708 0 4.604-1.896T16.5 10q0-2.708-1.896-4.604T10 3.5q-2.708 0-4.604 1.896T3.5 10q0 2.708 1.896 4.604T10 16.5Z"/></svg></span><span><span><span class="ft__dag">Man–fre</span> 10.00 – 20.00</span><span><span class="ft__dag">Lør–søn</span> 10.00 - 17.00</span></span></span> </div> </div> <nav class="ft__kol" aria-label="Footer" data-antall="4"> <div> <h3>MEDLEMSKAP</h3> <ul><li><a href="/medlemskap">Medlemskap</a></li><li><a href="/medlemsfordeler">Medlemsfordeler</a></li><li><a href="/medlemsvilkar">Medlemsvilkår</a></li><li><a href="/oversikt-over-endringer-i-de-generelle-medlemsvilkarene">Endringsoversikt</a></li></ul> </div><div> <h3>VILKÅR OG REGLER</h3> <ul><li><a href="/leievilkar-skimore-oslo">Leievilkår – Skimore Oslo</a></li><li><a href="/betingelser-leie-av-kjelke-aking">Vilkår for kjelkeutleie</a></li><li><a href="/alpinvettregler">Alpinvettregler</a></li></ul> </div><div> <h3>SKIMORE-APPEN</h3> <ul><li><a href="https://apps.apple.com/no/app/skimore-as/id6451135717?l=nb">App Store</a></li><li><a href="https://www.asparks.no">AS Parks</a></li><li><a href="https://play.google.com/store/apps/details?id=com.skimore.ticketshop&pcampaignid=web_share">Google Play</a></li></ul> </div><div> <h3>SKIMORE OSLO</h3> <ul><li><a href="/faq">FAQ</a></li><li><a href="/oslo/fakta-om-oss">Om oss</a></li><li><a href="/oslo/nyheter">Nyheter</a></li><li><a href="/oslo/kontakt">Kontakt</a></li></ul> </div> </nav> <div class="ft__bunn"> <div class="ft__bv"> <span class="ft__copy">© 2026 Skimore AS · Alle rettigheter reservert</span> <span class="ft__soc"><a href="https://www.instagram.com/skimore_norway" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"></path></svg></a><a href="https://www.facebook.com/skimorenorge" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"></path></svg></a></span> </div> <ul class="ft__vilkar"><li><a href="/medlemsvilkar">Medlemsvilkår</a></li><li><a href="/betingelser-ved-kjop-av-gjestepass-enkelttur-heis-ski-og-sykkel">Vilkår for gjestepass og enkelttur</a></li><li><a href="/personvernerklaering">Personvernerklæring</a></li><li><a href="/angrerett">Angrerettsskjema</a></li></ul> </div> </div> </footer>   <div class="ck" data-ck role="region" aria-labelledby="ck-tittel" hidden> <b class="ck__t" id="ck-tittel">Informasjonskapsler</b> <p class="ck__p"> Vi bruker informasjonskapsler for å måle og forbedre bruken av nettsiden. Du velger selv hva du godtar. Les mer i<a href="/personvernerklaering">personvernerklæringen</a>. </p> <div class="ck__knapper"> <button type="button" class="ck__k ck__k--godta" data-ck-valg="alle">Godta alle</button> <button type="button" class="ck__k ck__k--noed" data-ck-valg="noed">Kun nødvendige</button> </div> </div> <script>
+(function(){
+  function start(){
+    var el = document.querySelector('[data-ck]'); if (!el || el.dataset.init) return; el.dataset.init = '1';
+    var NOKKEL = 'sk-samtykke';
+    var mgr = function(){ return window.consentPolicyManager; };
+    var vis = function(){ el.hidden = false; document.documentElement.classList.add('ck-apen'); };
+    var skjul = function(){ el.hidden = true; document.documentElement.classList.remove('ck-apen'); };
+    // «Har valgt» avgjøres KUN av vårt eget flagg – ikke Wix sin defaultPolicy (se topp-kommentar).
+    function harValgt(){
+      try { return !!localStorage.getItem(NOKKEL); } catch (e) { return false; }
+    }
+    function sett(alle){
+      var pol = { essential: true, functional: alle, analytics: alle, advertising: alle, dataToThirdParty: alle };
+      var m = mgr();
+      if (m && m.setConsentPolicy){ try { m.setConsentPolicy(pol); } catch (e) {} }
+      try { localStorage.setItem(NOKKEL, alle ? 'alle' : 'noed'); } catch (e) {}
+      skjul();
+      window.dispatchEvent(new CustomEvent('sk-cookie:valgt', { detail: pol }));
+    }
+    el.addEventListener('click', function(e){ var b = e.target.closest('[data-ck-valg]'); if (b) sett(b.getAttribute('data-ck-valg') === 'alle'); });
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href$="#informasjonskapsler"]'); if (!a) return;
+      e.preventDefault(); vis(); var f = el.querySelector('.ck__k'); if (f) f.focus();
+    });
+    window.skCookie = { apne: vis, lukk: skjul };
+    // Vis banneret med en gang hvis brukeren ikke har valgt ennå. Trenger ikke vente på Wix – flagget er vårt eget.
+    if (!harValgt()) vis();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>  <!-- Runde 84: global GA4-sporing av merkede knapper (data-ga-klikk). Ett delegert
+		     klikk-lytt for hele siden. Feilsikker: gjør aldri preventDefault, alt i try/catch,
+		     sjekker at gtag finnes. Sender «knapp_klikk» (consent-styrt via gtag). --> <script>
+		(function(){
+		  function dest(){ try { var p = location.pathname.replace(/^\/en(?=\/|$)/, ''); return (p.split('/').filter(Boolean)[0]) || ''; } catch (e) { return ''; } }
+		  document.addEventListener('click', function(ev){
+		    try {
+		      var el = (ev.target && ev.target.closest) ? ev.target.closest('[data-ga-klikk]') : null;
+		      if (!el) return;
+		      var g = (typeof window !== 'undefined') ? window.gtag : null;
+		      if (typeof g === 'function') g('event', 'knapp_klikk', { knapp_navn: el.getAttribute('data-ga-klikk') || '', knapp_type: el.getAttribute('data-ga-type') || 'annet', side: location.pathname, destinasjon: dest() });
+		    } catch (e) {}
+		  }, true);
+		})();
+		</script> <!-- ================= Scroll-animasjoner ================= --> <script>
+		(function(){
+		  if (!('IntersectionObserver' in window)) return;
+		  document.documentElement.classList.add('js');
+
+		  /* [ selektor, type ('' | 'scale' | 'fade'), forsinkelse i ms ]
+		     Anlegg-seksjonen er BEVISST utelatt */
+		  var groups = [
+		    ['#medlemskap .member__head', '',      0],
+		    ['#medlemskap .plan',         'scale', 140],
+		    ['#medlemskap .member__foot', '',      0],
+		    ['#medlemskap .perk',         '',      90],
+		    ['#app .app__text',           '',      0]
+		  ];
+
+		  var io = new IntersectionObserver(function(entries){
+		    entries.forEach(function(e){
+		      if (e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+		    });
+		  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+
+		  groups.forEach(function(g){
+		    document.querySelectorAll(g[0]).forEach(function(el, i){
+		      el.setAttribute('data-reveal', g[1]);
+		      el.style.setProperty('--d', (i * g[2]) + 'ms');
+		      io.observe(el);
+		    });
+		  });
+		})();
+		</script> <script src=https://static.parastorage.com/services/site-bi/1.99.0/site-bi.umd.min.js defer=defer></script>
+<script src=https://static.parastorage.com/services/site-web-vitals/1.1.0/site-web-vitals.umd.min.js defer=defer></script>
+<script src=https://static.parastorage.com/services/site-analytics/1.14.0/site-analytics.umd.min.js defer=defer></script>
+<script>(() => {
+          const texts = new Map(Object.entries({"accept.cookies.button":"Accept","open.settings.button":"Settings","view.privacy.policy":"Privacy Policy","decline.all.button":"Decline All","policy.banner.text":"We use cookies on our website to see how you interact with it. By accepting, you agree to our use of such cookies.","policy.external.url":" ","display.save.default":"Save","revisit.settings.text":"Cookie settings","advanced.category.essential.headline":"Essential Cookies","advanced.category.essential.paragraph":"These cookies enable core functionality such as security, verification of identity and network management. These cookies can’t be disabled.","advanced.category.marketing.headline":"Enable Marketing Cookies","advanced.category.marketing.paragraph":"These cookies are used to track advertising effectiveness to provide a more relevant service and deliver better ads to suit your interests.","advanced.category.functional.headline":"Enable Functional Cookies","advanced.category.functional.paragraph":"These cookies collect data to remember choices users make to improve and give a more personalised experience. ","advanced.category.analytics.headline":"Enable Analytics Cookies","advanced.category.analytics.paragraph":"These cookies help us to understand how visitors interact with our website, discover errors and provide a better overall analytics.","settings.title":"Advanced Cookie Settings","close.button.label":"Close","close.settings.label":"Close Settings","essential.tooltip":"Essential cookies can’t be disabled.","close.revisit.settings.label":"Hide Cookie Settings","revisit.settings.description.label":"Site Cookies"}));
+          const labels = ["aria-label", "alt"];
+          const tooltipKey = "essential.tooltip";
+
+          const translation = (key, element) => {
+            if (key === tooltipKey || element?.closest('[data-hook^="consent-banner-"]')) {
+              return texts.get(key);
+            }
+          };
+
+          const translateLabels = (element) => {
+            labels.forEach((name) => {
+              const text = translation(element.getAttribute(name), element);
+              if (text) {
+                element.setAttribute(name, text);
+              }
+            });
+          };
+
+          const translateText = (node) => {
+            const text = translation(node.nodeValue, node.parentElement);
+            if (text) {
+              node.nodeValue = text;
+            }
+          };
+
+          const translateNode = (node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              translateText(node);
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              translateLabels(node);
+            }
+          };
+
+          const translateTree = (root) => {
+            translateNode(root);
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+              translateNode(walker.currentNode);
+            }
+          };
+
+          const translateMutation = (mutation) => {
+            if (mutation.type === "attributes") {
+              translateLabels(mutation.target);
+            } else {
+              mutation.addedNodes.forEach(translateTree);
+            }
+          };
+
+          new MutationObserver((mutations) => mutations.forEach(translateMutation))
+            .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: labels });
+        })();</script>
+<script src=https://static.parastorage.com/services/tag-manager-client/1.1085.0/siteTags.bundle.min.js defer=defer></script>
+<script>document.addEventListener("DOMContentLoaded", function() {
+          window.wixAnalytics.trackEvent('PageView', { pageNumber: 1 });
+
+          window.addEventListener('wix:bi:navigation', function(e) {
+            window.wixAnalytics.trackEvent('PageView', { pageNumber: e.detail.pageNumber });
+          });
+        });</script></body> </html>  

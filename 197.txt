@@ -1,0 +1,665 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="ie6 oldie"> <![endif]-->
+<!--[if IE 7]>    <html class="ie7 oldie"> <![endif]-->
+<!--[if IE 8]>    <html class="ie8 oldie"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="ja"><!-- InstanceBegin template="/Templates/temp_index.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NCGKJ95');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>ライブカメラ｜関西・兵庫県でスノボー・スキーを楽しむハチ・ハチ北スキー場のサイト</title>
+<meta name="Description" content="ライブカメラのページです｜関西のスキー場ならハチ・ハチ北！、全長4kmのロングコースにアイテム多彩のスノーパーク、子供も楽しいキッズパークは近くて楽しいハチ・ハチ北へ" />
+<meta name="Keywords" content="ライブカメラ,兵庫県,スキー場,スキー,スノーボード,関西スキー場,兵庫県スキー場,ハチ,ハチ北" />
+<!-- InstanceEndEditable -->
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../favicon.ico" type="image/vnd.microsoft.icon" />
+<meta name="thumbnail" content="../images/com/thumbnail.jpg?v10.1">
+
+<!--css-->	
+<link href="../css/boilerplate.css" rel="stylesheet" type="text/css">
+<link href="../css/style.css" rel="stylesheet" type="text/css">
+<link href="../css/animate.css" rel="stylesheet" type="text/css">
+<link href="../css/txt_anim.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.0.0/css/all.css">
+<link href="../js/megamenu/megamenu.css" rel="stylesheet" type="text/css">
+<link href="../css/gradation.css" rel="stylesheet" type="text/css">
+
+
+<!--js-->
+<script src="../js/jquery-3.7.1.min.js"></script>
+<script src="../js/jquery.easing.min.js"></script>
+<script src="../js/anime.min.js"></script>
+<script src="../js/wow.min.js"></script>
+<script src="../js/txt_anim.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js"></script>
+<script src="../js/megamenu/megamenu.js"></script>
+
+<!--font-->	
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<!-- InstanceBeginEditable name="head" -->
+<link href="../css/livecamera.css" rel="stylesheet" type="text/css">
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+<!--------------------------------------------------start----------------------------------------------------------------->
+<script type="text/javascript">
+//$(document).ready(function(){
+//	$('.accordion_head').click(function() {					   
+//		$(this).next().slideToggle();
+//	}).next().hide();
+//	
+//	$('.accordion_head:first').next().show();
+//
+//});
+$(document).ready(function(){
+var weeks = new Array('日', '月', '火', '水', '木', '金', '土');
+var d = new Date();
+
+var month  = d.getMonth() + 1;
+var day    = d.getDate();
+var week   = weeks[ d.getDay() ];
+var hour   = d.getHours();
+var minute = d.getMinutes();
+
+if (hour < 10) {hour = "0" + hour;}
+if (minute < 10) {minute = "0" + minute;}
+
+
+$('#realtimes').html(d.getFullYear()  + "/" + month + "/" + day + "（" + week + "） " + hour + "時" + minute +"分現在　　配信時間は6：00～19：00です。");
+
+$.ajax({
+type: "GET",
+url: "http://www.hachi-hachikita.co.jp/sys/ajaxconnections/index/",
+scriptCharset: 'utf-8',
+timeout : 1000000,
+dataType:'text',
+success: function(data) {
+data = $.parseJSON(data);
+var whatsnewtext = '';
+var datestr = '';
+jQuery.each(data.whatsnew, function(){
+whatsnewtext += '<p>';
+datestr = this.Newsline.postingdate;
+datestr.replace("-", ".");
+whatsnewtext += datestr;
+whatsnewtext += '<br />';
+whatsnewtext += this.Newsline.title;
+whatsnewtext += '<br />';
+whatsnewtext += this.Newsline.body;
+whatsnewtext += '</p>';
+
+});
+
+$('.whatnew_list').html(whatsnewtext);
+
+//$('#hachi_camera_text').html(data.Livecamera[1]);
+//$('#hachikita_camera_text').html(data.Livecamera[3]);
+//$('#hokuheki_camera_text').html(data.Livecamera[2]);
+
+jQuery.each(data.Account, function(){
+
+if(this.course == '1'){
+//閉園
+//$('#h_weather').html(this.ski_weather);
+//$('#h_temperature').html(this.temperature);
+//$('#h_rainfall').html(this.rainfall);
+//$('#h_new_snow').html(Math.round(this.new_snow));
+//$('#h_snow_cover').html(Math.round(this.snow_cover));
+//$('#h_date').html('DATA:' + this.date);
+}
+
+if(this.course == '2'){
+                    //閉園
+//$('#hk_weather').html(this.ski_weather);
+//$('#hk_temperature').html(this.temperature);
+//$('#hk_rainfall').html(this.rainfall);
+//$('#hk_new_snow').html(Math.round(this.new_snow));
+//$('#hk_snow_cover').html(Math.round(this.snow_cover));
+
+//$('#hk_date').html('DATA:' + this.date);
+}
+});
+
+var h_condition = data.Conditions[1];
+var hk_condition = data.Conditions[2];
+var c_arry = ['-','×','△','○'];
+
+for (var i = 1; i < 27; i++){
+//alert(h_condition.Condition['couse_condition'+i]);
+
+var c_val = h_condition.Condition['couse_condition'+i];
+var htmltag = '';
+if(c_val == 1){
+htmltag = '<img src="/images/index/weather03.gif" alt="×">';
+} else if (c_val == 2) {
+htmltag = '<img src="/images/index/weather02.gif" alt="△">';
+} else if(c_val == 3) {
+htmltag = '<img src="/images/index/weather01.gif" alt="○">';
+}else{
+htmltag = '-';
+}
+$('#h_condition'+i).html(htmltag);
+$('#h_condition'+i).css('cssText','font-size:1.4em !important;');
+}
+for (var i = 1; i < 31; i++){
+var c_val = hk_condition.Condition['couse_condition'+i];
+var htmltag = '';
+if(c_val == 1){
+htmltag = '<img src="/images/index/weather03.gif" alt="×">';
+} else if (c_val == 2) {
+htmltag = '<img src="/images/index/weather02.gif" alt="△">';
+} else if(c_val == 3) {
+htmltag = '<img src="/images/index/weather01.gif" alt="○">';
+}else{
+htmltag = '-';
+}
+$('#hk_condition'+i).html(htmltag);
+$('#hk_condition'+i).css('cssText','font-size:1.4em!important;');
+}
+//hhk_condition = this.Conditions[2];
+
+},
+error: function( jqXHR, textStatus, errorThrown ) {
+console.log( jqXHR );
+console.log( textStatus );
+console.log( errorThrown );
+}
+});
+
+$.ajax({
+type: "GET",
+url: "http://www.hachi-hachikita.co.jp/sys/ajaxconnections/youtube/",
+scriptCharset: 'utf-8',
+timeout : 10000,
+dataType:'text',
+success: function(data) {
+data = $.parseJSON(data);
+$('#youtube1').html('<iframe width="100%" height="auto" src="' + data.Youtube.url+ '" frameborder="0" allowfullscreen></iframe>' );
+
+},
+error: function( jqXHR, textStatus, errorThrown ) {
+console.log( jqXHR );
+console.log( textStatus );
+console.log( errorThrown );
+}
+});
+
+});
+
+function formatNum(keta, num) {
+var src = new String(num);
+var cnt = keta - src.length;
+if (cnt <= 0) return src;
+while (cnt-- > 0) src = "0" + src; return src;
+}
+</script>
+<!-- InstanceEndEditable -->
+</head>
+
+
+<body id="pagetop">
+<!-- InstanceBeginEditable name="body" -->
+
+<!-- InstanceEndEditable -->
+
+<header role="banner">
+
+
+
+<div id="header">
+
+<div class="logo_wrap">
+<a href="../index.html"><img src="../images/com/logo2.svg" alt="ハチ・ハチ北2026-2027" rel="HOME" aria-label="ホームに戻る"></a>
+</div>
+
+
+
+<nav class="g_menu">
+<li><a href="https://x.com/hachi_hachikita" target="_blank"><i class="fa-brands fa-square-x-twitter"></i><span class="t_sns">X</span></a></li>
+<li><a href="https://www.facebook.com/hachihachikita/" target="_blank"><i class="fa-brands fa-square-facebook"></i><span class="t_sns">facebook</span></a></li>
+<li><a href="https://www.instagram.com/hachihachikita" target="_blank"><i class="fa-brands fa-square-instagram"></i><span class="t_sns">Instagram</span></a></li>
+<li><a href="https://www.youtube.com/@hachihachikita" target="_blank"><i class="fa-brands fa-square-youtube"></i><span class="t_sns">Youtube</span></a></li>
+<li><a href="../en/" target="_blank"><i class="fa-solid fa-globe"></i><span class="t_loun">English</span></a></li>
+</nav>
+
+<div class="pc">
+<nav class="t-globalNavi" aria-label="PCメインメニュー">
+<ul class="t-globalNavi_link">
+<li data-b-trigger="personal">
+<a class="t-textLink_anchor" aria-controls="navi-personal" aria-expanded="false"><i class="fas fa-mountain"></i>ハチ高原スキー場</a>
+<div class="t-megadrop" id="navi-personal">
+<div class="t-megadrop_wrapper">
+<p class="t-m-title">ハチ高原スキー場</p>
+<div class="t-megadrop_inner">
+
+<div class="t-megadrop_img">
+<picture>
+<source srcset="https://newcpi.suimu.net/clients/hachi-hachikita25-26_new/images/com/hachi_sp.jpg" media="(max-width:767px)" />
+<img src="https://newcpi.suimu.net/clients/hachi-hachikita25-26_new/images/com/hachi_pc.jpg"alt="画像" />
+</picture>
+</div>
+
+<div class="t-megadrop_wrap">
+<div class="btn_top"><a href="../hachi/">ハチ高原スキー場 TOP</a></div>
+
+<ul class="t-megadrop_box">
+<li>
+<ul class="t-megadrop_box-inner">
+<li class="t-megadrop_linkList">
+<ul class="t-megadrop_links">
+
+<li class="t-m-textLink"><a href="../hachi/slope.html">ゲレンデ・パーク</a></li>
+<li class="t-m-textLink"><a href="../hachi/event.html">イベント</a></li>
+<li class="t-m-textLink"><a href="../hachi/rental.html">レンタル</a></li>
+<li class="t-m-textLink"><a href="../hachi/school.html">スクール</a></li>
+<li class="t-m-textLink"><a href="../hachi/gourmet.html">レストラン</a></li>
+<li class="t-m-textLink"><a href="../hachi/staying.html">宿泊</a></li>
+<li class="t-m-textLink"><a href="../hachi/access.html">アクセス</a></li>
+<li class="t-m-textLink"><a href="../hachi/rate.html">料金</a></li>
+
+</ul>
+</li>
+</ul> 
+</li>
+</ul>
+</div>
+</div>
+</div>
+<button class="t-m_closeBtn">閉じる</button>
+</div>
+</li>
+
+<li data-b-trigger="personal">
+<a class="t-textLink_anchor" aria-controls="navi-personal" aria-expanded="false"><i class="fas fa-mountain"></i>ハチ北高原スキー場</a>
+<div class="t-megadrop" id="navi-personal">
+<div class="t-megadrop_wrapper">
+<p class="t-m-title">ハチ北高原スキー場</p>
+
+<div class="t-megadrop_inner">
+
+<div class="t-megadrop_img">
+<picture>
+<source srcset="https://newcpi.suimu.net/clients/hachi-hachikita25-26_new/images/com/hachikita_sp.jpg" media="(max-width:767px)" />
+<img src="https://newcpi.suimu.net/clients/hachi-hachikita25-26_new/images/com/hachikita_pc.jpg"alt="画像" />
+</picture>
+</div>
+
+<div class="t-megadrop_wrap">
+<div class="btn_top"><a href="../hachikita/">ハチ北高原スキー場 TOP</a></div>
+
+<ul class="t-megadrop_box">
+<li>
+<ul class="t-megadrop_box-inner">
+<li class="t-megadrop_linkList">
+<ul class="t-megadrop_links">
+
+<li class="t-m-textLink"><a href="../hachikita/slope.html">ゲレンデ・パーク</a></li>
+<li class="t-m-textLink"><a href="../hachikita/event.html">イベント</a></li>
+<li class="t-m-textLink"><a href="../hachikita/rental.html">レンタル</a></li>
+<li class="t-m-textLink"><a href="../hachikita/school.html">スクール</a></li>
+<li class="t-m-textLink"><a href="../hachikita/gourmet.html">レストラン</a></li>
+<li class="t-m-textLink"><a href="../hachikita/staying.html">宿泊</a></li>
+<li class="t-m-textLink"><a href="../hachikita/access.html">アクセス</a></li>
+<li class="t-m-textLink"><a href="../hachikita/rate.html">料金</a></li>
+
+
+</ul>
+</li>
+</ul> 
+</li>
+</ul>
+</div>
+
+</div>
+</div>
+<button class="t-m_closeBtn">閉じる</button>
+</div>
+</li>
+
+<li data-b-trigger="personal">
+<a class="t-textLink_anchor" aria-controls="navi-personal" aria-expanded="false"><i class="fas fa-info"></i>ハチ・ハチ北総合案内</a>
+<div class="t-megadrop" id="navi-personal">
+<div class="t-megadrop_wrapper">
+<p class="t-m-title">ハチ・ハチ北総合案内</p>
+<div class="t-megadrop_inner">
+
+<div class="t-megadrop_img">
+<picture>
+<source srcset="https://newcpi.suimu.net/clients/hachi-hachikita25-26_new/images/com/hachi_hachikita_sp.jpg" media="(max-width:767px)" />
+<img src="https://newcpi.suimu.net/clients/hachi-hachikita25-26_new/images/com/hachi_hachikita_pc.jpg"alt="画像" />
+</picture>
+</div>
+
+<div class="t-megadrop_wrap">
+<ul class="t-megadrop_box">
+<li>
+<ul class="t-megadrop_box-inner">
+<li class="t-megadrop_linkList">
+<ul class="t-megadrop_links">
+
+<li class="t-m-textLink"><a href="../qa/">Q＆A</a></li>
+<li class="t-m-textLink"><a href="../livecamera/">ライブカメラ</a></li>
+<li class="t-m-textLink"><a href="../contact/">お問い合わせ</a></li>
+<li class="t-m-textLink"><a href="https://protectourwinters.jp/sustainableresort/" target="_blank">SUSTAINABLE RESORT ALLIANC</a></li>
+<li class="t-m-textLink"><a href="../user_policy.html">スキー場利用約款</a></li>
+<li class="t-m-textLink"><a href="../conditions_of_carriage.html">特殊索道旅客運送約款</a></li>
+<li class="t-m-textLink"><a href="../privacy.html">個人情報保護方針</a></li>
+<li class="t-m-textLink"><a href="../tokusyouhou.html">特定商取引法に基づく表示</a></li>
+<li class="t-m-textLink"><a href="../socialmedia.html">ソーシャルメディアポリシー</a></li>
+<li class="t-m-textLink"><a href="../customer-harassment.html">カスタマーハラスメントに対する基本方針</a></li>
+<li class="t-m-textLink"><a href="../link/index.html">リンク集</a></li>
+<li class="t-m-textLink"><a href="https://www.hachi-hachikita.co.jp/safe2025.pdf" target="_blank">安全報告書</a></li>
+
+</ul>
+</li>
+</ul> 
+</li>
+</ul>
+</div>
+</div>
+</div>
+<button class="t-m_closeBtn">閉じる</button>
+</div>
+</li>
+
+<li>
+<a href="../contact/"><i class="fas fa-envelope"></i>お問い合わせ</a>
+</li>
+</ul>
+</nav>
+</div>
+
+
+
+
+<div class="menuWrap">
+<button class="menu" aria-label="メニューを開く">
+<span class="menu__line menu__line--top"></span>
+<span class="menu__line menu__line--center"></span>
+<span class="menu__line menu__line--bottom"></span>
+</button>
+</div>
+<nav class="gnav">
+<div class="gnav__wrap">
+<div class="gnav_contents">
+<div class="gnav_contents_box scroll" data-simplebar data-simplebar-auto-hide="false">
+<div class="gnav_menu_box">
+<div class="gnav_menu_boxL">
+<div class="menu_logo">
+<a href="../index.html">
+<img src="../images/com/logo_w.svg" alt="ハチ・ハチ北2025-2026">
+</a>
+</div>
+
+
+<ul class="gnav__menu">
+<li class="gnav__menu__item"><a href="../hachi/">ハチ高原スキー場</a></li>
+<li class="gnav__menu__item"><a href="../hachikita/">ハチ北高原スキー場</a></li>
+<li class="gnav__menu__item"><a href="../qa/">Q＆A</a></li>
+<li class="gnav__menu__item"><a href="../livecamera/">ライブカメラ</a></li>
+<li class="gnav__menu__item"><a href="../contact/">お問い合わせ</a></li>
+<li class="gnav__menu__item"><a href="https://protectourwinters.jp/sustainableresort/" target="_blank">SUSTAINABLE RESORT ALLIANC</a></li>
+<li class="gnav__menu__item"><a href="../user_policy.html">スキー場利用約款</a></li>
+<li class="gnav__menu__item"><a href="../conditions_of_carriage.html">特殊索道旅客運送約款</a></li>
+<li class="gnav__menu__item"><a href="../privacy.html">個人情報保護方針</a></li>
+<li class="gnav__menu__item"><a href="../tokusyouhou.html">特定商取引法に基づく表示</a></li>
+<li class="gnav__menu__item"><a href="../socialmedia.html">ソーシャルメディアポリシー</a></li>
+<li class="gnav__menu__item"><a href="../customer-harassment.html">カスタマーハラスメントに対する基本方針</a></li>
+<li class="gnav__menu__item"><a href="../link/index.html">リンク集</a></li>
+<li class="gnav__menu__item"><a href="https://www.hachi-hachikita.co.jp/safe2025.pdf" target="_blank">安全報告書</a></li>
+</ul>
+
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</div>
+</header>
+<div id="totop"><a href="#pagetop" class="totop" style="display: block;" tabindex="-1"></a></div>
+
+<main role="main">
+<!-- InstanceBeginEditable name="hed" -->
+<section class="hed_ttl_box">
+<div class="hed_ttl_box_body">
+<p class="en_ttl en">LIVE CAMERA</p>
+<h1 class="ttl">ライブカメラ</h1>
+</div>
+</section>
+<!-- InstanceEndEditable -->
+
+
+<!-- InstanceBeginEditable name="contents" -->
+<section>
+<div class="com_contents">
+
+<ul class="camera_list clearfix">
+<!-- hachi start  -->
+<li>
+<div class="livecamera_title_box">
+<h5>ハチライブカメラ
+</div>
+<div class="youtube">
+<!--<p id="hachi_camera_text">24-25ウィンターシーズンは終了しました。</p>-->
+<iframe width="420" height="236" src="https://www.youtube.com/embed/ekKxh9GFblM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<div class="livecamera_text">
+<p id="hachi_camera_text">ハチ中央ゲレンデ</p>
+<!--<p id="hachi_camera_text">ただいま準備中です。しばらくお待ちください。</p>-->
+
+</div>
+</li>
+<!-- hachi end  --> 
+
+<!-- hachikita start   -->
+<li>
+<div class="livecamera_title_box">
+<h5>ハチ北ライブカメラ
+</div>
+<div class="youtube">
+<!--<p id="hachi_camera_text">24-25ウィンターシーズンは終了しました。</p>-->
+<iframe width="420" height="236" src="https://www.youtube.com/embed/EtDoecF07gI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<div class="livecamera_text">
+<p id="hachi_camera_text">ハチ北中央ゲレンデ</p>
+<!--<p id="hachi_camera_text">ただいま準備中です。しばらくお待ちください。</p>
+<p id="hachi_camera_text">23-24ウィンターシーズンは終了しました。</p>-->
+</div>
+</li>
+<!--  hachikita end  --> 
+
+
+</ul>
+<!-- camera end -->
+<!--
+<div class="clear"></div>
+<div align="center" id="realtimes">現在時刻：19時40分</div>
+
+
+
+<h3 class="com_tit_txt">その他のライブカメラのリンクです。</h3>
+
+<p align="center" class="mb20"> <a href="http://www.livecamera.muraoka.hyogo.jp/" target="_blank"><img src="../images/livecamera/muraoka_livecamera.gif"></a>
+</p>
+<p class="mb20">
+ハチ北民宿街や国道などの様子が確認できます。更新は朝・昼・夕・晩となっています。 
+</p>-->
+
+</div>
+</section>
+<!-- InstanceEndEditable -->
+</main>
+
+
+<footer>
+<div id="footer">
+
+<ul class="fot_bnr_list">
+<li><a href="../livecamera/"><img src="../images/fot_bnr/bnr_img01.png" alt="ライブカメラ"></a></li>
+<li><a href="../ambassador/"><img src="../images/fot_bnr/bnr_img13.png" alt="ハチ・ハチ北 Girls"></a></li>
+<li><a href="http://www.oldgear.jp/" target="_blank"><img src="../images/fot_bnr/bnr_img03_2.png" alt="OLD GEAR"></a></li>
+<li><a href="https://service.tssi.co.jp/smaqsnow_23/?route_type=hachi_hachikita&school_id=direct" target="_blank"><img src="../images/fot_bnr/bnr_smaQsnow.jpg" alt="傷害保険 スマQsnow"></a></li>
+<li><a href="http://yuki-yama.com/" target="_blank"><img src="../images/fot_bnr/bnr_img06.png" alt="Yukiyama"></a></li>
+<li><a href="https://protectourwinters.jp/sustainableresort/" target="_blank"><img src="../images/fot_bnr/bnr_img19.png" alt="SUSTAINABLE RESORT ALLIANC"></a></li>
+<li><a href="../qa/"><img src="../images/fot_bnr/bnr_img08.png" alt="よくある質問"></a></li>
+<li><a href="https://hachikitafest.com/" target="_blank"><img src="../images/fot_bnr/bnr_imgfes.png" alt="ハチ北ミュージックフェス"></a></li>
+
+<li><a href="https://www.satofull.jp/products/list.php?q=%E3%83%8F%E3%83%81%E9%AB%98%E5%8E%9F%E3%80%80%E3%83%AA%E3%83%95%E3%83%88&cnt=60&p=1" target="_blank"><img src="../images/fot_bnr/bnr_img16.png" alt="養父市ふるさと納税"></a></li>
+<li><a href="https://www.furusato-tax.jp/city/product/28585?incsoldout=1&category_id%5B%5D=157" target="_blank"><img src="../images/fot_bnr/bnr_img15.png" alt="香美町ふるさと納税"></a></li>
+</ul>
+
+
+<ul class="fot_sitemap">
+<li>
+<h4><span>ハチ高原スキー場</span></h4>
+<ul>
+<li><a href="../hachi/slope.html">ゲレンデ・パーク</a></li>
+<li><a href="../hachi/event.html">イベント</a></li>
+<li><a href="../hachi/rental.html">レンタル</a></li>
+<li><a href="../hachi/school.html">スクール</a></li>
+<li><a href="../hachi/gourmet.html">レストラン</a></li>
+<li><a href="../hachi/staying.html">宿泊</a></li>
+<li><a href="../hachi/access.html">アクセス</a></li>
+<li><a href="../hachi/rate.html">料金</a></li>
+</ul>
+</li>
+
+
+<li>
+<h4><span>ハチ北高原スキー場</span></h4>
+<ul>
+<li><a href="../hachikita/slope.html">ゲレンデ・パーク</a></li>
+<li><a href="../hachikita/event.html">イベント</a></li>
+<li><a href="../hachikita/rental.html">レンタル</a></li>
+<li><a href="../hachikita/school.html">スクール</a></li>
+<li><a href="../hachikita/gourmet.html">レストラン</a></li>
+<li><a href="../hachikita/staying.html">宿泊</a></li>
+<li><a href="../hachikita/access.html">アクセス</a></li>
+<li><a href="../hachikita/rate.html">料金</a></li>
+</ul>
+</li>
+
+<li>
+<h4><span>ハチ・ハチ北総合案内</span></h4>
+<ul>
+<li><a href="../qa/">Q＆A</a></li>
+<li><a href="../livecamera/">ライブカメラ</a></li>
+<li><a href="../contact/">お問い合わせ</a></li>
+<li><a href="https://protectourwinters.jp/sustainableresort/" target="_blank">SUSTAINABLE RESORT ALLIANC</a></li>
+<li><a href="../user_policy.html">スキー場利用約款</a></li>
+<li><a href="../conditions_of_carriage.html">特殊索道旅客運送約款</a></li>
+<li><a href="../privacy.html">個人情報保護方針</a></li>
+<li><a href="../tokusyouhou.html">特定商取引法に基づく表示</a></li>
+<li><a href="../socialmedia.html">ソーシャルメディアポリシー</a></li>
+<li><a href="../customer-harassment.html">カスタマーハラスメントに対する基本方針</a></li>
+<li><a href="../link/index.html">リンク集</a></li>
+<li><a href="https://www.hachi-hachikita.co.jp/safe2025.pdf" target="_blank">安全報告書</a></li>
+</ul>
+</li>
+
+</ul>
+
+<div class="fot_addres">
+
+<h4>ハチ高原スキー場<span>ハチ事務所</span></h4>
+<p>
+〒667-1124 兵庫県養父市丹戸字西横角909−１<br>
+TEL:079-667-8036
+</p>
+
+<h4>ハチ北高原スキー場<span>ハチ北事務所</span></h4>
+<p>
+〒667-1344 兵庫県美方郡香美町村岡区大笹580−1<br>
+TEL:0796-96-0201
+</p>
+
+<div class="fot_logo">
+<img src="../images/com/logo_fot.svg" alt="ハチ・ハチ北">
+</div>
+
+<div class="copy">&copy;<script type="text/javascript">myDate = new Date() ;myYear = myDate.getFullYear ();document.write(myYear);</script>  HACHIBUSE DEVELOPMENT CO.,LTD. All Right Reserved.</div>
+
+</div>
+</footer>
+
+
+
+<div class="sp">
+<div class="fotLink">
+<p>お得で便利なICカード！</p>
+<div class="btns">
+<div class="btn_buy"><a href="https://www.winterplus.jp/lift/lift_detail.cfm?PR=7955" target="_blank">新規購入</a></div>
+<div class="liftinfo"></div>
+<div class="btn_charge"><a href="https://webket.jp/pc/ticket/index?fc=52381&ac=9000" target="_blank">チャージ</a></div>
+</div>
+<p>各オフィシャルガイドはこちら</p>
+<div class="btns">
+<div class="btn_hachi"><a href="hachi/index.html">ハチ高原スキー場</a></div>
+<div class="liftinfo"></div>
+<div class="btn_hachikita"><a href="hachikita/index.html">ハチ北高原スキー場</a></div>
+</div>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@5.6.2/dist/simpleParallax.min.js"></script>
+<script>
+const image = document.getElementsByClassName('thumbnail');
+new simpleParallax(image, {
+  delay: 1,
+  transition: 'cubic-bezier(0,0,0,.1)'
+});
+</script>
+
+
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="../js/scanim/script.js"></script>
+<link href="../js/scanim/style.css" rel="stylesheet" type="text/css">
+<script defer type="text/javascript" src="../js/gsap/gsap_anim.js"></script>
+<link href="../js/gsap/gsap_anim.css" rel="stylesheet" type="text/css">
+
+
+<script> new WOW().init(); </script>
+<script src="../js/com.js"></script>
+<script>
+$(window).on('load ', function() {
+$('.hed_com_img_wrap .img_mask').addClass('is-active')
+})
+</script>
+<!-- InstanceBeginEditable name="js" -->
+<div id="fb-root"></div>
+<script>(function(d, s, id) {
+var js, fjs = d.getElementsByTagName(s)[0];
+if (d.getElementById(id)) return;
+js = d.createElement(s); js.id = id;
+js.src = "//connect.facebook.net/ja_JP/all.js#xfbml=1";
+fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+<!-- YDN 20151111 -->
+<script type="text/javascript" language="javascript">
+/* <![CDATA[ */
+var yahoo_retargeting_id = 'ORL5T7AXKH';
+var yahoo_retargeting_label = '';
+/* ]]> */
+</script>
+<script type="text/javascript" language="javascript" src="//b92.yahoo.co.jp/js/s_retargeting.js"></script>
+<!-- InstanceEndEditable -->
+
+
+</body>
+<!-- InstanceEnd --></html>

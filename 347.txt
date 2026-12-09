@@ -1,0 +1,1068 @@
+<!-- sso설정추가 2015-05-13 heesoo -->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+<!---->
+<title>모나용평:스키장현장소식</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="YONG PYONG,YONGPYONG, YONGPYONG RESORT, YONG PYONG WEBSITE, 용평리조트, 용평리조트 국문 웹사이트, 용평리조트 웹사이트, 용평리조트 홈페이지" />
+<meta name="keywords" content="YONG PYONG 용평리조트" />
+<meta name="author" content="Media4th &amp; Company" />
+<link rel="shortcut icon" href="/images/kor/favicon.ico" />
+<link rel="stylesheet" type="text/css" href="/common/kor/css/common.css" />
+<!--[if IE 7]><link rel="stylesheet" type="text/css" href="/common/kor/css/ie7lte.css" /><![endif]-->
+<script type="text/javascript" src="/common/js/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="/common/js/TweenMax.min.js"></script>
+<script type="text/javascript" src="/common/kor/js/ui.js"></script>
+<script type="text/javascript" src="/common/kor/js/jquery.paging.js"></script>
+<script type="text/javascript" src="/common/js/common.js"></script>
+<script type="text/javascript">
+//document.domain = 'yongpyong.co.kr';
+//sso 로그인 확인 후 return code : 1 true, 0 false
+
+$(document).ready(function() {
+    // 세션 사용자 ID가 특정 값일 때
+    if ($("#sessionUserId").val() == "mynameisljh" || $("#sessionUserId").val() == "jmjang" || $("#sessionUserId").val() == "useful88") {
+        // 기존 onclick 속성을 변경
+        $("li.inactiveList").css("display", "none");
+    }
+});
+
+function checkSession(retCode) {
+
+console.log(retCode);
+
+if(retCode == "0"){
+	if($("#checkSession").val() != ""){
+	retCode = "1";
+	}
+}
+
+if ( retCode == 1 ) {
+	if($("#sessionUserId").val() == ""){
+		//2024-06-28 김대성 nsso 처리
+		//location.href = "/kor/member/login.do";	
+		location.href = "/kor/member/nsso/login.do";	
+	}
+}else{
+	if($("#sessionUserId").val() != ""){
+		//2024-06-28 김대성 nsso 처리
+		//location.href = "/kor/member/logout.do";
+		location.href = "/kor/member/nsso/logout.do";
+	}
+}
+}
+
+//sso 로그인 여부 체크
+function init() {
+	$.ajax({
+		url: 'https://sso.yongpyong.co.kr/isignplus/api/checkSession.jsp?returnURL=https://www.yongpyong.co.kr/sso/sCheck/resultSession.jsp',
+		type: 'GET',
+		dataType: 'json', // 서버로부터 받아올 데이터 타입을 JSON으로 지정
+		success: function(response) {
+
+			console.log(response.resultCode);
+
+			// if (response.resultCode == "000000") {
+			// 	if($("#sessionUserId").val() == ""){
+			// 		location.href = "/kor/member/nsso/login.do";	
+			// 	}
+			// }else{
+			// 	if($("#sessionUserId").val() != ""){
+			// 		location.href = "/kor/member/nsso/logout.do";	
+			// 	}
+			// }
+		},
+		error: function(xhr, status, error) {
+			console.error('Request failed with status:', status);
+		}
+	});
+
+	// document.getElementById("FM").src = "https://sso.yongpyong.co.kr/isignplus/api/checkSession.jsp?returnURL=https://www.yongpyong.co.kr/sso/sCheck/resultSession.jsp";
+}
+
+$(function(){
+	//sso 로그인 여부 체크
+	init();
+});
+
+function share_tw(){
+  var content = "";
+  var link = "/kor/skiNboard/live.do";
+  var popOption = "width=370, height=360, resizable=no, scrollbars=no, status=no;";
+  var wp = window.open("http://twitter.com/share?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(content), 'twitter', popOption);
+  if ( wp ) {
+    wp.focus();
+  }
+}
+
+function share_fb(){
+	var shareUrl = "https://www.facebook.com/sharer/sharer.php?u="+
+	encodeURIComponent("https://www.yongpyong.co.kr//kor/skiNboard/live.do");
+	//$("a.fb").attr("href",shareUrl);
+	var popOption = "width=370, height=360, resizable=no, scrollbars=no, status=no;";
+	  var wp = window.open(shareUrl, 'facebook', popOption);
+	  if ( wp ) {
+	    wp.focus();
+	  }
+}
+
+function goMenu(url){
+	
+	$("form[name=menuFrm]").attr("action", url);
+	$("form[name=menuFrm]").submit();
+}
+
+$(document).ready(function() {
+	$(document).ready(function () {
+		
+        $('#topUtilSelect').on('change', function () {
+            var url = $(this).val();
+            if (url) {
+            	$(this).val('');
+                window.location.href = url;
+            }
+        });
+    });
+});
+
+function gotoRenewMain2(type){
+	
+	var currentUrlParams = new URLSearchParams(window.location.search);
+	var packageId = currentUrlParams.get('packageId');
+	if(packageId == 'MHP2482'){
+		window.location.href = "https://monapark.pscms.co.kr/user/ypmember"
+			return
+	}
+
+	if(packageId == 'MYP2410'){
+		window.location.href = "https://monapark.pscms.co.kr/deal/?deal=2603050001156544"
+			return
+	}
+
+	if($("#sessionUserId").val() == ''){
+		location.href="/kor/member/nsso/login.do";
+		return;
+	}
+	
+	var url = "https://booking.yongpyong.co.kr/IRS/renewmain.do"
+	//var url = "https://devirs.yongpyong.co.kr/IRS/renewmain.do"
+
+	var form = document.all("menuFrm");
+	
+	if(type == 'golf'){
+		document.getElementById('type2').value = 'G'
+	}else if(type == 'package'){
+		document.getElementById('type2').value = 'P';
+		$("#packageCode").val(packageId);
+	}else if( type == 'peakseason'){
+		/* url = 'https://booking.yongpyong.co.kr/IRS/peakseason/peakinfo.do' */
+		document.getElementById('type2').value = 'PK'
+	}else if ( type == 'room'){
+		document.getElementById('type2').value = 'R'
+	}else if ( type == 'check'){
+		document.getElementById('type2').value = 'SC'
+	}else if ( type == 'golfPeakseason'){
+		document.getElementById('type2').value = 'GPK'
+	}
+	
+// 	form.method = "post";
+	form.target = "_blank";
+	form.action = url;
+	form.submit();
+}
+
+</script>
+
+
+<style>
+.topSelect{float: left; margin: 0 0 0 10px;}
+</style>
+</head>
+<body>
+
+<form id="menuFrm" name="menuFrm" method="post">
+	<input type="hidden" id="type2" name ='type' value="" />
+	<input type="hidden" id="id2" name ='id' value="" />
+	<input type="hidden" id="packageCode" name="packageCode" value="" />
+</form>
+	<iframe src="" width="0" height="0" name="FM" id="FM" frameborder="0" style="display:none"></iframe>
+	<input type="hidden" id="sessionUserId" value=""/>
+	<input type="hidden" id="ssUserType" value="" />
+	<input type="hidden" id="ssUserTypeDiv" value="3" />
+	
+
+	<!-- Accessibility Navigation -->
+	<div class="accNav">
+		<p><a href="#gnb">주메뉴 바로가기</a></p>
+		<p><a href="#content">본문 바로가기</a></p>
+	</div>
+	<!-- //Accessibility Navigation -->
+
+	<hr />
+
+	<div id="wrap">
+		<!-- Header -->
+		<div id="header">
+			<h1><a href="https://www.yongpyong.co.kr"><img src="/images/kor/img_logo.png" width="260" height="40" alt="YONG PYONG" /></a></h1>
+
+			<div class="globalSection">
+				<div class="compWrap">
+					<!-- FamilySite QuickLink -->
+					<div class="familySiteMenu">
+						<h2>패밀리 사이트 바로가기 메뉴</h2>
+						<a href="https://www.yongpyong.co.kr" class="yp">모나용평</a>
+						<a href="http://www.beachepalace.co.kr">비체팰리스</a>
+						<a href="https://theoceanresort.co.kr" title="새창" target="_blank">디오션리조트</a>
+						<a href="https://www.pineridge.co.kr" title="새창" target="_blank">파인리즈리조트</a>
+						<a href="http://www.itms.co.kr/" title="새창" target="_blank">세일여행사</a>
+						<!--<a href="https://monacampark.co.kr/" title="새창" target="_blank">모나캠핑파크</a>-->
+						</div>
+					<!-- FamilySite QuickLink -->
+
+					<!-- Uility -->
+					<div class="util">
+						<h2>유틸메뉴</h2>
+						<div id="top_right_menu">
+						<a href="/kor/member/nsso/login.do">로그인</a>
+						 	<a href="/kor/member/certified.do">회원가입</a>
+						<a href="/EgovPageLink.do?link=kor/membership/lusongce" style="color: #ff5519;">회원권</a>
+							<a href="/kor/customer/service/condoMember.do">회원서비스</a>
+							<a href="/kor/etc/sitemap.do">사이트맵</a>
+							<!-- <a href="https://www.yongpyong.co.kr/eng/" class="eng">ENG</a> -->
+							<!-- <a href="https://www.monayongpyong.com/" class="eng">ENG</a>
+							<a href="/ch/index.do">CHN</a> -->
+							<div class="topSelect">
+							    <select class="topUtilSelect" id="topUtilSelect">
+									<option value="" selected="selected">KOR</option>
+									<option value="https://www.yongpyong.co.kr/eng/index.do">ENG</option>
+									<option value="https://www.yongpyong.co.kr/ch/index.do">简体</option>
+									<option value="https://www.yongpyong.co.kr/zh-TW/index.do">繁體</option>
+<!-- 									<option value="https://www.yongpyong.co.kr/ch/index.do">CHN</option> -->
+								</select>
+								</div>
+						</div>
+					</div>
+					<!-- //Uility -->
+
+					<!-- Search -->
+					<!--  <div id="search">
+						<form action="post">
+							<fieldset>
+								<legend>통합 검색</legend>
+								<input type="text" name="" value="검색어 입력" title="통합검색 입력폼" />
+								<span><button type="submit">검색</button></span>
+							</fieldset>
+						</form>
+					</div>-->
+					<!-- //Search -->
+				</div>
+			</div>
+
+			<div class="menuSection">
+				<div class="compWrap">
+					<a href="#gnb" class="btnMenuOpen"><span>주요메뉴 열기</span></a>
+
+					<!-- Gnb (Global navigation bar) -->
+					<div id="gnb">
+						<h2>주요메뉴</h2>
+						<ul>
+							<li data-menu="type1" data-active="0"><a href="/kor/guide/resortGuideMap.do">용평가이드</a>
+								<ul>
+									<li data-active="0"><a href="/kor/guide/resortGuideMap.do">리조트 안내도</a></li>
+									<li data-active="1"><a href="/kor/guide/notice/list.do">공지사항</a></li>
+									<li data-active="2"><a href="/kor/guide/event/eventList.do">이벤트/패키지</a>
+										<ul>
+											<li data-active="0"><a href="/kor/guide/event/eventList.do">이벤트</a></li>
+											<li data-active="1"><a href="/kor/guide/package/list.do">패키지</a></li>
+											<!-- <li data-active="1"><a href="/kor/guide/event/calendar.do">이벤트캘린더</a></li> -->
+										</ul>
+									</li>
+									<li data-active="3"><a href="/kor/guide/discount/information.do">할인</a>
+										<ul>
+											<li data-active="0"><a href="/kor/guide/discount/information.do">할인안내</a></li>
+											<li data-active="1"><a href="/kor/guide/discount/coupon.do">할인쿠폰</a></li>
+										</ul>
+									</li>
+									<!-- <li data-active="4"><a href="/kor/guide/package/list.do">패키지</a></li> -->
+									<li data-active="5"><a href="/kor/guide/realTimeNews/ypResortWebcam.do">실시간현장소식</a>
+										<ul style="left:-107px;">  
+											<li data-active="0"><a href="/kor/guide/realTimeNews/ypResortWebcam.do">모나용평 웹캠</a></li>
+											<!-- <li data-active="1"><a href="/kor/guide/realTimeNews/peakIslandWebcam.do">용평 워터파크웹캠</a></li> -->
+											<li data-active="2"><a href="/kor/guide/realTimeNews/lgbPhotoList.do">모나 사진포착</a></li>
+											<li data-active="3"><a href="/kor/guide/realTimeNews/bjuMediaList.do">모나 영상포착</a></li>
+											<li data-active="4"><a href="/kor/guide/realTimeNews/weatherInfo.do">날씨정보</a></li>
+										</ul>
+									</li>
+									<li data-active="6"><a href="/kor/guide/ypWellnessMain.do">웰니스</a>
+										<ul style="left: -178px;">
+											<li data-active="0"><a href="/kor/guide/ypWellnessMain.do">모나용평 웰니스</a></li>
+											<li data-active="1"><a href="/kor/guide/ypWellnessSchedule.do">프로그램 일정표</a></li>
+											<li data-active="2"><a href="/kor/guide/ypWellnessRegularProgram.do">정규 프로그램</a></li>
+											<li data-active="3"><a href="/kor/guide/ypWellnessSpecialProgram.do">스페셜 프로그램</a></li>
+											<!--<li data-active="4"><a href="/kor/guide/ypWellnessSpot.do">웰니스 스팟</a></li>-->
+										</ul>
+									</li>
+									<li data-active="7"><a href="/kor/guide/ypAttraction.do">모나용평</a>
+										<ul style="left:-107px;">   <!-- 2015-06-18 modify by YHJ -->
+											<li data-active="0"><a href="/kor/guide/ypAttraction.do">모나용평 명소</a></li>
+											<!--<li data-active="1"><a href="/kor/guide/ypTour.do">용평 투어</a></li>-->
+											<!-- <li data-active="2"><a href="/kor/guide/pyeongChang.do">지도로보는평창군</a></li> -->
+											<li data-active="2"><a href="/kor/guide/pyeongChang.do">모나용평 브랜드 스토리</a></li>
+											<!-- <li data-active="4"><a href="/kor/guide/festivalNevent.do">축제및행사</a></li> -->
+										</ul>
+									</li>
+									<!-- <li data-active="6"><a href="/kor/guide/ypAttraction.do">주변관광</a> -->
+									
+									
+								</ul>
+							</li>
+							<li data-menu="type3" data-active="2"><a href="/kor/room/hotel.do">객실</a>
+								<ul>
+									<li data-active="0"><a href="/kor/room/information.do">객실 이용 안내</a>
+										<ul>
+											<li data-active="0"><a href="/kor/room/information.do">객실 이용 안내</a></li>
+											<li data-active="1"><a href="/kor/room/appointment/roomReservation.do">잔여 객실 안내</a></li>
+										</ul>
+									</li>
+									
+									<li data-active="1"><a href="/kor/room/hotel.do">호텔</a>
+									<ul>
+											<li data-active="0"><a href="/kor/room/hotel.do">드래곤밸리호텔</a></li>
+										</ul>
+									</li>
+									<li data-active="2"><a href="/kor/room/condo/tower.do">콘도</a>
+										<ul>
+											<li data-active="0"><a href="/kor/room/condo/tower.do">타워콘도</a></li>
+											<li data-active="1"><a href="/kor/room/condo/villa.do">빌라콘도</a></li>
+											<li data-active="2"><a href="/kor/room/condo/greenpia.do">그린피아콘도</a></li>
+										</ul>
+									</li>
+									<li data-active="3"><a href="/kor/room/premium/yongpyong.do">프리미엄콘도</a>
+										<ul style=" left: -20px;">
+											<li data-active="0"><a href="/kor/room/premium/yongpyong.do">용평콘도</a></li>
+											<li data-active="1"><a href="/kor/room/premium/birchHill.do">버치힐</a></li>
+											<li data-active="2"><a href="/kor/room/premium/verdeHill.do">베르데힐</a></li>
+											<li data-active="3"><a href="/kor/room/premium/forest.do">포레스트</a></li>
+											<li data-active="4"><a href="https://www.yongpyong.co.kr/EgovPageLink.do?link=kor/room/premium/terrace">버치힐테라스</a></li>
+											<li data-active="5"><a href="/kor/room/premium/apolis.do">아폴리스</a></li>
+											<li data-active="6"><a href="/kor/room/premium/lusongce.do">루송채</a></li>	
+										</ul>
+									</li>
+									<li data-active="4"><a href="/kor/room/bStay.do">호스텔</a>
+									<ul>
+											<li data-active="0"><a href="/kor/room/bStay.do">블리스힐 스테이</a></li>
+										</ul>
+									</li>
+									<li data-active="5"><a href="/kor/room/suite/suiteHotel.do">스위트</a>
+										<ul style=" left: -20px;">
+											<li data-active="0"><a href="/kor/room/suite/suiteHotel.do">호텔 스위트</a></li>
+											<li data-active="1"><a href="/kor/room/suite/suiteTower.do">타워 스위트</a></li>
+											<li data-active="2"><a href="/kor/room/suite/suiteVilla.do">빌라 스위트</a></li>
+										</ul>
+									</li>
+
+								</ul>
+							</li>
+							<li data-menu="type4" data-active="3"><a href="/kor/convenience/leports/gondola.do">레저</a> 
+								<ul>
+									<li data-active="0"><a href="/kor/convenience/leports/gondola.do">레포츠</a>
+										<ul style="left:-180px; width: 770px;">
+											<li data-active="0"><a href="/kor/convenience/leports/gondola.do">발왕산 관광케이블카</a></li>
+											<li data-active="1"><a href="/kor/convenience/leports/extreme02.do">사계절썰매장</a></li>
+											<li data-active="2"><a href="/kor/convenience/leports/luge.do">용평루지</a></li>
+											<li data-active="3"><a href="/kor/convenience/leports/extreme01.do">마운틴코스터</a></li>
+											<li data-active="4"><a href="/kor/convenience/leports/leports.do">익스트림레저</a></li>
+											<li data-active="5"><a href="/kor/convenience/leports/kidsLeisure.do">키즈레저</a></li>
+											<li data-active="6"><a href="/kor/convenience/leports/alpacagoldfarm.do">애니포레</a></li>
+											<!-- <li data-active="7"><a href="/kor/convenience/leports/INART.do">이나트</a></li> -->
+											<li data-active="8"><a href="/kor/convenience/leports/pangPangUniverse.do">팡팡유니버스</a></li>
+										</ul>
+									</li>
+									<li data-active="2"><a href="/kor/convenience/facilities/fitnessCenter.do">편의/오락</a>
+										<ul>
+											<li data-active="0"><a href="/kor/convenience/facilities/fitnessCenter.do">호텔 피트니스센터</a></li>
+											<li data-active="1"><a href="/kor/convenience/facilities/amenity.do">편의시설</a></li>
+											<li data-active="2"><a href="/kor/convenience/facilities/gameZone.do">오락시설</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li data-menu="type4_02" data-active="10"><a href="/kor/convenience/refection/restaurant.do">식음</a> 
+								<ul>
+									<li data-active="0"><a href="/kor/convenience/refection/restaurant.do">식음</a>
+										<ul>
+											<li data-active="0"><a href="/kor/convenience/refection/restaurant.do">레스토랑</a></li>
+											<li data-active="1"><a href="/kor/convenience/refection/foodCourt.do">푸드코트</a></li>
+											<li data-active="2"><a href="/kor/convenience/refection/cafeNbar.do">카페&amp;바&amp;야외</a></li>
+											<!-- <li data-active="3"><a href="/kor/convenience/refection/ypfoodMap.do">용평맛동여지도</a></li> -->
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li data-menu="type5" data-active="4"><a href="/kor/peakIsland/introduce.do">워터파크</a>
+								<ul>
+									<li data-active="0"><a href="/kor/peakIsland/introduce.do">용평워터파크 소개</a></li>
+									<li data-active="1"><a href="/kor/peakIsland/infoMap.do">용평워터파크 안내도</a></li>
+									<li data-active="2"><a href="/kor/peakIsland/useMethod/admissionInfo.do">이용방법</a>
+										<ul>
+											<li data-active="0"><a href="/kor/peakIsland/useMethod/admissionInfo.do">입장안내</a></li>
+											<li data-active="1"><a href="/kor/peakIsland/useMethod/time.do">운영시간 및 요금</a></li>
+											<!-- <li data-active="2"><a href="/kor/peakIsland/useMethod/charge.do">이용요금</a></li> -->
+											<!-- <li data-active="3"><a href="/kor/peakIsland/useMethod/saleInfo.do">할인안내</a></li> -->
+										</ul>
+									</li>
+									<li data-active="3"><a href="/kor/peakIsland/indoorZone/indoorZone01.do">실내존</a>
+										<ul style="left:-169px;"> <!-- 2015-06-18 modify by YHJ -->
+											<li data-active="0"><a href="/kor/peakIsland/indoorZone/indoorZone01.do">파도풀</a></li>
+											<li data-active="1"><a href="/kor/peakIsland/indoorZone/indoorZone02.do">유수풀</a></li>
+											<li data-active="2"><a href="/kor/peakIsland/indoorZone/indoorZone03.do">1인용바디슬라이드</a></li>
+											<li data-active="3"><a href="/kor/peakIsland/indoorZone/indoorZone04.do">2인용튜브라이더</a></li>
+											<li data-active="4"><a href="/kor/peakIsland/indoorZone/indoorZone05.do">스노우어드벤쳐</a></li>
+											<li data-active="5"><a href="/kor/peakIsland/indoorZone/indoorZone06.do">실내키디풀</a></li>
+											<li data-active="6"><a href="/kor/peakIsland/indoorZone/indoorZone07.do">바데풀</a></li>
+										</ul>
+									</li>
+									<li data-active="4"><a href="/kor/peakIsland/outdoorZone/outdoorZone02.do">실외존</a>
+										<ul style="left:-120px;">  
+											<!-- <li data-active="0"><a href="/kor/peakIsland/outdoorZone/outdoorZone01.do">하이스피드슬라이드</a></li> -->
+											<li data-active="0"><a href="/kor/peakIsland/outdoorZone/outdoorZone02.do">스페이스볼슬라이더</a></li>
+											<li data-active="1"><a href="/kor/peakIsland/outdoorZone/outdoorZone03.do">이벤트탕</a></li>
+											<li data-active="2"><a href="/kor/peakIsland/outdoorZone/outdoorZone04.do">비치풀</a></li>
+											<li data-active="3"><a href="/kor/peakIsland/outdoorZone/outdoorZone05.do">비치키디풀</a></li>
+										</ul>
+									</li>
+									<li data-active="4"><a href="/kor/peakIsland/facilities/refection.do">오락/편의</a>
+										<ul style="left:-123px;"> <!-- 2015-06-18 modify by YHJ -->
+											<li data-active="0"><a href="/kor/peakIsland/facilities/refection.do">식음시설</a></li>
+											<!--<li data-active="1"><a href="/kor/peakIsland/facilities/spa.do">마사지</a></li>-->
+											<li data-active="2"><a href="/kor/peakIsland/facilities/sauna.do">사우나</a></li>
+											<!--<li data-active="3"><a href="/kor/peakIsland/facilities/bungalowNsunbed.do">방갈로&amp;썬베드</a></li>-->
+											<li data-active="3"><a href="/kor/peakIsland/facilities/amenity.do">편의시설</a></li>
+											<li data-active="4"><a href="/kor/peakIsland/facilities/rentalShop.do">렌탈샵</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li data-menu="type6" data-active="5"><a href="/kor/golf/clubGuide/introduce.do">골프</a>
+								<ul>
+									<li data-active="0"><a href="/kor/golf/clubGuide/introduce.do">클럽가이드</a>
+										<ul>
+											<li data-active="0"><a href="/kor/golf/clubGuide/introduce.do">전체클럽소개</a></li>
+											<li data-active="1"><a href="/kor/golf/clubGuide/birchhillIntro.do">버치힐컨트리클럽</a></li>
+											<li data-active="2"><a href="/kor/golf/clubGuide/yongpyongIntro.do">용평컨트리클럽</a></li>
+											<li data-active="3"><a href="/kor/golf/clubGuide/yongpyong9Intro.do">용평9 골프코스</a></li>
+										</ul>
+									</li>
+									<li data-active="1"><a href="/kor/golf/appointment/appointmentInfo.do">예약 및 이용안내</a>
+										<ul>
+											<li data-active="0"><a href="/kor/golf/appointment/appointmentInfo.do">예약안내</a></li>
+											<li data-active="1"><a href="/kor/golf/appointment/priceInfo.do">요금안내</a></li>
+											<!-- <li data-active="4" class="inactiveList"><a href="/kor/golf/appointment/onlineReservation.do">잔여골프예약 </a></li>  -->
+											<li data-active="2"><a href="/EgovPageLink.do?link=kor/golf/appointment/golfMou">제휴골프장</a></li>											
+											<!-- <li data-active="3"><a href="/kor/golf/appointment/cancleNplacebo.do">온라인예약방법</a></li> -->
+										</ul>
+									</li>
+									<li data-active="2"><a href="/kor/golf/course/totalPlace.do">코스소개</a>
+										<ul>
+											<li data-active="0"><a href="/kor/golf/course/totalPlace.do">전체지형도</a></li>
+											<li data-active="1"><a href="/kor/golf/course/birchhillClub/fullMap.do">버치힐컨트리클럽</a></li>
+											<li data-active="2"><a href="/kor/golf/course/yongpyongClub/fullMap.do">용평컨트리클럽</a></li>
+											<li data-active="3"><a href="/kor/golf/course/yongpyong9/fullMap.do">용평9 골프코스</a></li>
+										</ul>
+									</li>
+									<li data-active="3"><a href="/kor/golf/clubHouse.do">부대시설</a>
+										<ul>
+											<li data-active="0"><a href="/kor/golf/clubHouse.do">클럽하우스</a></li>
+											<li data-active="1"><a href="/kor/golf/startHouse.do">스타트하우스</a></li>
+											<li data-active="2"><a href="/kor/golf/shadeHouse.do">그늘집</a></li>
+											<li data-active="3"><a href="/kor/golf/lockerRoom.do">라커룸</a></li>
+											<li data-active="4"><a href="/kor/golf/sportsShop.do">스포츠샵</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li data-menu="type2" data-active="1"><a href="/kor/skiNboard/introduce.do">스키/보드</a>
+								<ul>
+									<li data-active="0"><a href="/kor/skiNboard/introduce.do">스키장 제원 및 소식</a>
+										<ul>
+											<li data-active="0"><a href="/kor/skiNboard/introduce.do">스키장 제원</a></li>
+											<li data-active="1"><a href="/kor/skiNboard/live.do">스키장현장소식</a></li>
+										</ul>
+									</li>
+
+									<li data-active="1"><a href="/kor/skiNboard/slope/openStatusBoard.do">스키장현황</a>
+										<ul>
+											<li data-active="0"><a href="/kor/skiNboard/slope/openStatusBoard.do">슬로프/리프트현황</a></li>
+											<li data-active="1"><a href="/kor/skiNboard/slope/manageSchedule.do">스키장운영일정</a></li>
+											<li data-active="2"><a href="/kor/skiNboard/slope/slopeMap.do">슬로프맵</a></li>
+											<li data-active="3"><a href="/kor/skiNboard/slope/introduce.do">전체슬로프소개</a></li>
+											<li data-active="4"><a href="/kor/skiNboard/slope/tourInfo.do">코스이용방법</a></li>
+										</ul>
+									</li>
+									<li data-active="2"><a href="/kor/skiNboard/useInfo/house.do">스키이용안내</a>
+										<ul>
+											<li data-active="0"><a href="/kor/skiNboard/useInfo/house.do">스키하우스이용안내</a></li>
+											<li data-active="1"><a href="/kor/skiNboard/useInfo/useInfo.do">초보자이용안내</a></li>
+											<li data-active="2"><a href="/kor/skiNboard/useInfo/ypSkiSchool.do">용평스키스쿨</a></li>
+										</ul>
+									</li>
+									<li data-active="3"><a href="/kor/skiNboard/utilizationFee/rentCharge.do">스키이용요금</a>
+										<ul>
+											<li data-active="0"><a href="/kor/skiNboard/utilizationFee/rentCharge.do">리프트&amp;렌탈요금</a></li>
+											<li data-active="1"><a href="/kor/skiNboard/utilizationFee/lessonCharge.do">강습요금</a></li>
+											<!-- <li data-active="2"><a href="/kor/skiNboard/utilizationFee/sledCharge.do">사계절썰매장요금</a></li> -->
+										</ul>
+									</li>
+									<li data-active="4"><a href="/kor/skiNboard/skiPatrol.do">스키패트롤</a></li>
+<!-- 									<li data-active="5"><a href="/kor/skiNboard/seasonBuy/useInfo.do">시즌권구매</a> -->
+									<!--  <li data-active="5"><a href="javascript:void(0)" onclick="openSeason()">시즌권구매</a> -->
+									 <li data-active="5"><a href="https://www.yongpyong.co.kr/kor/guide/notice/read.do?noticeId=1708">시즌패스구매</a>
+										<ul style="left:-89px;">
+											<li data-active="0"><a href="https://www.yongpyong.co.kr/kor/guide/notice/read.do?noticeId=1708">X6+ 시즌패스</a>
+											<li data-active="1"><a href="https://www.yongpyong.co.kr/kor/guide/notice/read.do?noticeId=1668">모나용평 단독시즌패스</a>
+										</ul>
+									</li>
+ 									<li data-active="6"><a href="/kor/skiNboard/buy/useInfo.do">개인 스키보관소구매</a> 
+	<!--								<li data-active="6"><a href="javascript:void(0)" onclick="openIRS('/IRS/skilocker/skilockermain.do',980,650)">개인 스키보관소구매</a> -->
+										<ul style="left:-100px;"> 
+ 											<li data-active="0"><a href="/kor/skiNboard/buy/useInfo.do">이용안내</a></li> 
+	<!--										<li data-active="0"><a href="javascript:void(0)" onclick="openIRS('/IRS/skilocker/skilockermain.do',980,650)">구매하기</a></li> -->
+											<li data-active="1"><a href="/kor/skiNboard/buy/useCharge.do">보관소 상세정보</a></li>
+											<!-- <li data-active="2"><a href="/kor/skiNboard/buy/seasonLockerBuy01.do">시즌락커구매</a></li>
+											<li data-active="3"><a href="/kor/skiNboard/buy/seasonLockerBuy04.do">구매내역조회</a></li> -->
+										</ul>
+									</li>
+									<!--<li data-active="7"><a href="/kor/skiNboard/live.do">실시간현장소식</a></li>-->
+								</ul>
+							</li>
+							<li data-menu="type1" data-active="6"><a href="/kor/organizationEvent/general.do">단체행사</a>
+								<ul>
+									<li data-active="0"><a href="/kor/organizationEvent/general.do">세미나&amp;연회</a></li>
+									<li data-active="1"><a href="/kor/organizationEvent/student.do">학생단체</a></li>
+									<li data-active="2"><a href="/kor/organizationEvent/wedding.do">웨딩</a></li>
+									<li data-active="3"><a href="/kor/organizationEvent/advice.do">단체행사상담</a></li>
+									<li data-active="4"><a href="/kor/organizationEvent/estimates01.do">단체행사신청</a></li>
+									<li data-active="5"><a href="/kor/organizationEvent/conferenceBooking/list.do">학회예약</a></li>
+									<li data-active="6"><a href="/kor/organizationEvent/partnerShipBooking/partnerlist.do">제휴사예약</a>
+										<ul>
+											<li data-active="0"><a href="/kor/organizationEvent/partnerShipBooking/partnerlist.do">제휴사예약</a></li>
+											<li data-active="1"><a href="/kor/organizationEvent/corporatePartnerShipBooking/corporatePartnerlist.do">법인회원제휴 예약</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li data-menu="type1" data-active="7"><a href="/kor/customer/service/condoMember.do">고객센터</a>
+								<ul>
+									<li style="display: none;" data-active="0"><a href="/EgovPageLink.do?link=kor/customer/service/memberShip">분양상품</a>
+										<ul class="sub_gnb3_depth">
+											<li data-active="0"><a href="/EgovPageLink.do?link=kor/customer/service/lusongce">루송채</a></li>
+											<li data-active="1"><a href="/EgovPageLink.do?link=kor/customer/service/beacheCorp">법인다구좌</a></li>
+											<li data-active="2"><a href="/EgovPageLink.do?link=kor/customer/service/memberShip">일반분양</a></li>
+										</ul>
+									</li>
+									<li data-active="1"><a href="/kor/customer/service/condoMember.do">회원서비스</a>
+										<ul>
+											<li data-active="0"><a href="/kor/customer/service/condoMember.do">객실회원</a></li>
+											<li data-active="1"><a href="/kor/customer/service/golfMember.do">골프회원</a></li>
+											<li data-active="2"><a href="/kor/customer/service/cyberMember.do">사이버회원</a></li>
+											<li data-active="3"><a href="/EgovPageLink.do?link=kor/customer/service/jehuResort">제휴리조트</a></li>
+										</ul>
+									</li>
+									<li data-active="2"><a href="/kor/customer/giftToken/giftcard.do">상품권</a>
+										 <ul>
+											<li data-active="0"><a href="/kor/customer/giftToken/giftcard.do">전자상품권</a></li>
+											<li data-active="1"><a href="/kor/customer/giftToken/otherGiftCard.do">기타상품권</a></li> 
+										</ul> 
+									</li>
+									<li data-active="3"><a href="/kor/customer/csCenter/faq.do">고객센터</a>
+										<ul>
+											<li data-active="0"><a href="/kor/customer/csCenter/faq.do">FAQ</a></li>
+											<li data-active="1"><a href="/kor/customer/csCenter/qna.do">고객의 말씀</a></li>
+											<li data-active="2"><a href="/kor/customer/csCenter/foundArticleList.do">분실물센터</a></li>
+										</ul>
+									</li>
+									<li data-active="4"><a href="/kor/customer/weekMissa.do">예배/미사/기도실</a></li>
+									<li data-active="5"><a href="/kor/customer/location/ktx01.do">오시는 길</a>
+										<ul>
+									<!--	<li data-active="0"><a href="/kor/customer/location/ktx01.do">KTX경강선</a></li>										
+											<li data-active="1"><a href="/kor/customer/location/bus01.do">버스</a></li>
+											<li data-active="2"><a href="/kor/customer/location/car.do">자동차</a></li>	-->
+											<li data-active="0"><a href="/kor/customer/location/ktx01.do">대중교통</a></li>										
+											<li data-active="1"><a href="/kor/customer/location/car.do">자동차</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li name = 'renew' data-menu="type9" data-active="8" class="combineReservation"><a href="javascript:void(0)" onclick="gotoRenewMain2('room')">통합예약</a> 
+								<ul>
+									<li data-active="0"><a href="javascript:void(0)" onclick="gotoRenewMain2('room')">객실예약</a></li>
+									<li data-active="2"><a href="javascript:void(0)" onclick="gotoRenewMain2('package')">패키지예약</a></li>
+									<li data-active="3"><a href="javascript:void(0)" onclick="gotoRenewMain2('peakseason')">객실성수기추첨</a></li>
+									<li data-active="4"><a href="javascript:void(0)" onclick="gotoRenewMain2('golf')">골프예약</a></li>
+									<li data-active="6"><a href="/kor/guide/package/list.do?packageCate1=GF">골프패키지</a></li>
+									<li data-active="7"><a href="/kor/customer/location/bus01.do">교통예약</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+					<!-- //Gnb (Global navigation bar) -->
+
+					<!-- QuickMenu -->
+					<div class="quickMenu">   
+						<a name = 'renew' href="javascript:void(0)" onclick="gotoRenewMain2('room')" class="combineReservation">통합예약</a>
+						<a href="javascript:void(0)" onclick="openMall()" class="coupon">용평몰</a>
+<!-- 						<a href="/kor/guide/discount/coupon.do" class="coupon">쿠폰</a> -->
+					</div>
+					<!-- //QuickMenu -->
+
+					<a href="#menuOpen" class="btnMenuClose">주요메뉴 닫기</a>
+
+
+					<h3>스키장현장소식</h3>
+
+				</div>
+			</div>
+		</div>
+			<script type="text/javascript">
+		
+		
+		function openIRS(url,wd,hei){
+			
+			$.ajax({
+				type : 'post',
+				dataType:"json",
+				url : "/sessionCheck.do",
+				success : function(data){
+					if(data.isLogin == "true"){
+						if (document.noticeWindow && !document.noticeWindow.closed && document.noticeWindow.focus){
+							document.noticeWindow.focus();
+						} else {
+							document.noticeWindow = window.open('https://booking.yongpyong.co.kr'+url,'popup01','toolbar=no,location=no,directories=no,status=no,fullscreen=no,menubar=no,scrollbars=no,resizable=no,width='+wd+',height='+hei+',innerWidth=1000,top=0,left=0');
+						}
+						//noticeWindow.opener = self;
+					}else{
+						location.href="/kor/member/login.do";
+					}
+				},
+				error : function(request,status){
+					location.href="/kor/member/login.do";
+				}
+			});
+			
+		}
+		
+		function openSeason(){
+//			var url = "http://x3.playstory.co.kr";
+//			var url = "https://monapark.pscms.co.kr/deal/index.php?deal=2022012100010589";
+// 			var url = "https://www.yanolja.com/event/19250";
+			var url = "https://www.yanolja.com/leisure/89423";
+
+			window.open(url, '_blank'); 
+		}
+		
+		function openMall(){
+			var url = "https://monapark.pscms.co.kr";
+			var param = "";
+			
+			var uId = $("#sessionUserId").val();
+			var uClass = "";
+			
+			var userTypeDiv = $("#ssUserTypeDiv").val();
+			
+			if(userTypeDiv == "1"){
+				uClass = "member";
+			}else if(userTypeDiv == "2"){
+				uClass = "cyber";
+			}else{
+				uClass = "";
+			}
+			
+			if(userTypeDiv != "3"){
+				param =  "?uis="+uId+"&uclass="+uClass;
+			}
+			
+			url = url + param;
+			
+			window.open(url, '_blank'); 
+//			location.href = url;
+			
+			
+		}
+		</script>
+		<!-- //Header -->
+<script type="text/javascript">
+		
+			var week = new Array('일', '월', '화', '수', '목', '금', '토');
+			var now = new Date();
+	
+			$(document).ready(function() {
+				
+				
+				$(".btnPrev").click(function() {
+					
+					var preDate = $('.prevDate').attr('date'); 
+					
+					/* if(!!preDate) {
+						alert('등록된 이전 날짜가 없습니다.')
+					}
+					else { */
+						location.href = "/kor/skiNboard/live.do?noticeDt="+ preDate;	
+					//}
+					
+				});
+				
+				$(".btnNext").click(function() {
+					
+					var nextDate = $('.nextDate').attr('date'); 
+					
+					/* if(!!nextDate) {
+						alert('등록된 다음 날짜가 없습니다.')
+					}
+					else { */
+						location.href = "/kor/skiNboard/live.do?noticeDt="+ nextDate;	
+					/* } */
+					
+				});										
+			});
+		
+			// active된 페이지 별 setActive( 1뎁스, 2뎁스, 3뎁스 )  0부터 시작입니다.
+			$(function(){
+				setActive( 1 , 0, 1 );
+			})
+			
+			function fileDown(atchFileId, fileSn) {
+				location.href = "/cmm/fms/FileDown.do?atchFileId="+atchFileId+"&fileSn="+fileSn;
+			}
+		</script>
+
+		<hr />
+
+		<!-- Container -->
+		<div id="container">
+			<!-- Content -->
+			<div id="content">
+				<h2>본문 시작</h2>
+				<div class="hGroup">
+					<h3>스키장현장소식</h3>
+					<p class="titInfo">최고의 설질을 자랑하는 모나용평의 현장소식을 확인하세요.</p>
+					<div class="breadCrumb">
+						<a href="/kor/index.do" class="home"><span>홈</span></a>
+						<a href="/kor/skiNboard/introduce.do">스키/보드</a>
+						<strong>스키장현장소식</strong>
+					</div>
+				</div>
+
+		 		<div class="dateBox">
+					<p class="today" date="">12월 09일</p>
+					<button type="button" class="btnPrev current">이전 날 보기</button>
+					<p class="prevDate" title="이전 날" date="20261208">2026년 12월 08일</p>
+					<p class="nextDate" title ="다음 날" date="" ></p>
+				</div>
+				
+				<div class="box type3 last">	
+				<strong class="hdObj">추가슬로프 오픈</strong>
+						<ul class="listCont sizeUp"  style="list-style:none;">
+							<li><font size="3px" color="3e6ebb"><strong></strong> </font><span></span>
+							</li>													
+						</ul>
+				</div><br/><br/>
+		
+				<h4 class="hdObj">현재 날씨</h4>
+				<div class="weatherArea">
+					<div class="today02">
+						<div class="weatherIco">
+							<div>
+								<img src="/images/kor/ico/weather/ico_w_b05.png" alt="눈" />
+							</div>
+						</div>
+						<div class="weatherNow">
+							<div>
+								<strong class="nowWt">눈</strong>
+							</div>
+						</div>
+						<div class="notice">
+							<ul class="temp">
+								<li><em>베이스온도</em> <strong><span>-0.6</span> C°</strong></li>
+								<li><em>발왕산온도</em> <strong><span>0.5</span> C°</strong></li>
+							</ul>
+						</div>
+					</div>
+					<dl>
+						<dt>풍속</dt>
+						<dd>1.7<span class="unit">m/sec</span></dd>
+					</dl>
+					<dl>
+						<dt>습도</dt>
+						<dd>98<span class="unit">%</span></dd>
+					</dl>
+					<dl>
+						<dt>현재적설량</dt>
+						<dd>15.4<span class="unit">cm</span></dd>
+					</dl>
+					<dl>
+						<dt>누적적설량</dt>
+						<dd>0<span class="unit">cm</span></dd>
+					</dl>
+				</div>
+				
+				
+				<br><br><br><br>
+				
+				
+				<font style="color: black; font-size: 16px;  font-weight: bold;">■ 운영안내</font>
+				<br><br><br>
+				<!-- <table class="tblY type02"> -->
+				<table style="width:100%; font-family:'os_sb'; font-size:13px; border:3.7px solid #E6E6E6;">
+					<colgroup>
+						<col width="25%" />
+						<col width="75%" />
+					</colgroup>
+					<tbody style="font-family: 'NanumBarunGothic', 'serif'; font-size: 15px;">
+					
+						<tr>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 1px 1px 0px; font-weight: bold; color: black;">
+							운영시간</td>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 0px 1px 0px; font-weight: bold; color: #666666;">
+							주간 08:30~16:30</td>
+						</tr>
+						<!-- <tr>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 1px 1px 0px; font-weight: bold; color: black;">
+							운영리프트</td>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 0px 1px 0px; font-weight: bold; color: #666666;">
+							</td>
+						</tr> -->
+						<tr>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 1px 1px 0px; font-weight: bold; color: black;">
+							운영 리프트 및 슬로프</td>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 0px 1px 0px; font-weight: bold; color: #666666;">
+							<button style="background-color: #2256AC; color: white; height: 30px; width: 180px; border-radius: 5px;"
+							onclick="location.href='/kor/skiNboard/slope/openStatusBoard.do'">
+							스키장 운영 현황 바로가기</button>
+							</td>
+						</tr>
+						<tr>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 1px 0px 0px; font-weight: bold; color: black;">
+							NEXT 오픈 슬로프</td>
+							<td style="padding:23px 21px; border:solid #e6e6e6;border-width:0px 0px 0px 0px; font-weight: bold; color: #666666;">
+							</td>
+						</tr>
+					
+					</tbody>
+				</table>
+				<br/>
+				<font style="color: black; font-size: 16px; ">※운영 슬로프 및 리프트는 기상 상황에 따라 변경될 수 있습니다.</font>
+
+				<br><br><br><br>
+				
+				<font style="color: black; font-size: 16px; font-weight: bold;">■ 주요뉴스</font>
+				<div class="introInfoBox" style=" border:3.7px solid #E6E6E6;">
+				<p><img src="data:image/png;base64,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" alt="" nanum="" gothic",="" ng,="" dotum,="" "sans-serif";="" border-width:="" medium;="" border-style:="" none;="" border-color:="" currentcolor;="" border-image:="" vertical-align:="" middle;"="" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; vertical-align: middle; color: rgb(119, 119, 119); font-family: ng; box-sizing: border-box;"></p><div class="eventInfo">
+				</div>
+				
+				</div>
+				<div class="phoneBox">
+					<p>
+						스키상황실 033-330-8252,8253(구내 8252,8253)
+					</p>
+				</div>
+				<div class="skiboardGO2">
+					<ul>
+						<li>
+							<a href="/kor/skiNboard/slope/openStatusBoard.do" class="m1">
+								<strong>슬로프오픈현황</strong>
+								<span>상상만으로도 짜릿한 즐거움</span>
+							</a>
+						</li>
+						<li>
+							<a href="/kor/guide/realTimeNews/ypResortWebcam.do" class="m2">
+								<strong>실시간웹캠</strong>
+								<span>24시간 실시간 생중계</span>
+							</a>
+						</li>
+						<li>
+							<a href="https://www.yongpyong.co.kr/kor/skiNboard/slope/manageSchedule.do" class="m3">
+								<strong>슬로프운영일정</strong>
+								<span>달력으로 일정 보기</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+				<div class="optional">
+					
+					<button type="button" onClick="share_tw()">twitter</button>
+					<a href="javascript:void(0)" class="fb" onclick="share_fb()"><span>facebook</span></a>
+					<button type="button" onclick="window.print();" class="print">print</button>
+	
+				</div>
+				
+				<a href="#header" class="btnTop"><span>상단으로 이동</span></a>
+			</div>
+			<!-- //Content -->
+		</div>
+		<!-- //Container -->
+
+		<hr />
+
+		<!-- Footer -->
+		<div class="popCon3" style="width: 576px; height: 683px; float: left; position: absolute; left:50%; top:50%; transform: translate(-50%,-50%); z-index: 999; display: none;">
+			<div>
+				<img src="/images/kor/pop/adyongpyong2.jpg" alt="제휴안내" width="571px" height="786px" usemap="#image-map0">
+				<!-- <map name="image-map0">
+					<area shape="rect" coords="107,489,463,521" href="http://ad.yongpyong.co.kr/" alt="제휴안내" target="_blank">
+				</map> -->
+			</div>
+		</div>
+		
+		<div id="footer">
+			<h2>용평리조트 회사정보 안내</h2>
+			<div class="footWrap">
+				<div class="menuArea" style="height: 220px;">
+					<ul>
+						<li><a href="/kor/introduce/companyIdeology.do">회사소개</a>
+							<ul>
+								<li><a href="/kor/introduce/companyIdeology.do">기업이념</a></li>
+								<li><a href="/kor/introduce/greenYp.do">모나용평 ESG</a></li>
+								<li><a href="/kor/introduce/history.do">연혁</a></li>
+								<li><a href="/kor/introduce/awardList.do">수상내역</a></li>
+								<li><a href="/kor/introduce/ci.do">브랜드 스토리</a></li>
+<!--								<li><a href="/kor/introduce/character.do">캐릭터</a></li>								-->
+								<li><a href="/kor/introduce/contactUs.do">오시는길</a></li>
+							</ul>
+						</li>
+						<li><a href="/EgovPageLink.do?link=kor/ir/managementResult">투자정보</a>
+							<ul>
+								<li><a href="/EgovPageLink.do?link=kor/ir/managementResult">재무정보</a></li>
+								<li><a href="/kor/ir/infoDisclosure.do">공시정보</a></li>
+								<li><a href="/kor/ir/irCalList.do">IR자료실</a></li>
+								<li><a href="/EgovPageLink.do?link=kor/ir/noticeRules">지배구조</a></li>
+							</ul>
+						</li>
+						<li><a href="/kor/prCenter/mediaReportList.do">홍보센터</a>
+							<ul>
+								<li><a href="/kor/prCenter/mediaReportList.do">언론보도</a></li>
+<!--								<li><a href="/kor/prCenter/e-brochure.do">온라인브로셔</a></li> -->
+							</ul>
+						</li>
+						<!-- <li><a href="/kor/guide/resortGuideMap.do">리조트맵</a></li> -->
+						<li class="recruitInfo"><a href="/kor/recruit/recruitInfo.do">채용안내</a>
+							<ul>
+								<li><a href="/kor/recruit/pms.do">인사제도</a></li>
+								<li><a href="/kor/recruit/recruitInfo.do">채용안내</a></li>
+								<li><a href="/kor/recruit/notice/list.do">공지사항</a></li>
+								<li><a href="/kor/recruit/announce/list.do">채용공고</a></li>
+								<li><a href="/kor/recruit/announce/seasonSelectRegular.do">채용결과확인</a></li>
+							</ul>
+						</li>
+						<li id="alliance" style="color:white"><a href="#">제휴안내</a></li>
+						<li><a href="/kor/customer/giftToken/giftcard.do">상품권</a>
+							<ul>
+								<li><a href="/kor/customer/giftToken/giftcard.do">전자상품권</a></li>
+								<li><a href="/kor/customer/giftToken/otherGiftCard.do">기타상품권</a></li>
+							</ul>
+						</li>
+						<li><a href="/kor/etc/sitemap.do?tabID=1">구내 전화번호</a></li>                     
+					</ul>					
+				</div>
+				<!-- <div class="linkArea">
+					<div class="familySite">
+						<a href="#familySiteLink">FAMILYSITE</a> -->
+				<div class="linkArea">
+					<div class="familySite close">
+						<a href="javascript:;">FAMILYSITE</a>
+						<span id="familySiteLink" style="bottom:auto;">
+							<!-- <a href="http://www.beachepalace.co.kr/bp/kor/index.do" title="새창" target="_blank">비체팰리스</a> -->
+							<a href="http://www.beachepalace.co.kr/" title="새창" target="_blank">비체팰리스</a>
+							<a href="http://www.theoceanresort.co.kr/" title="새창" target="_blank">디오션리조트</a>
+							<!-- <a href="http://yongpyongmall.co.kr/" title="새창" target="_blank"> .</a> -->
+							<a href="https://www.pineridge.co.kr/" title="새창" target="_blank">파인리즈리조트</a>
+							<a href="http://www.itms.co.kr/" title="새창" target="_blank">세일여행사</a>
+							</span>
+					</div>
+					<div class="language">
+						<a href="https://www.yongpyong.co.kr/" class="kor">한국어</a>
+						<!-- <a href="https://www.yongpyong.co.kr/eng/">ENG</a> -->
+						<a href="https://www.yongpyong.co.kr/eng/index.do">ENG</a>
+						<a href="https://www.yongpyong.co.kr/ch/index.do">简体</a>
+						<a href="https://www.yongpyong.co.kr/zh-TW/index.do">繁體</a>
+					</div>
+					<div class="social">						
+						<a href="https://www.instagram.com/yongpyongresort_official/" title="새창" target="_blank" class="fb"><span>instagram</span></a> 
+					<a href="https://www.youtube.com/channel/UCKeA43nQvoSfrpUAYeoWHQw" title="새창" target="_blank" class="tw"><span>youtube</span></a>
+					<a href="https://blog.naver.com/monayp" title="새창" target="_blank" class="bl"><span>blog</span></a>
+					</div>
+				</div>
+				<div class="otherLink" style="bottom: 0px; right: 0px; position: relative;">
+					<!--<a href="/kor/introduce/contactUs.do">문의전화</a>-->
+					<a href="/kor/etc/personalInfo.do">개인정보처리방침</a> 
+					<a href="/EgovPageLink.do?link=kor/etc/personalInfoVideo">고정형 영상정보처리기기 운영관리방침</a>
+					<a href="/kor/etc/email.do">이메일무단수집거부</a>
+				</div>
+			</div>
+			
+			<div class="addressArea">
+				<div class="yp">
+					<address>모나용평 주식회사 강원특별자치도 평창군 대관령면 올림픽로 715(구 용산리 130) TEL : (객실예약) 1588-0009 (골프예약) 1522-3111 (대표번호) 033-335-5757 </address>
+					<p><span>대표이사 : 박인준</span>사업자등록번호: 226-81-24374 통신판매업 신고번호 : 제2004-강원평창-0003호 개인정보보호책임/관리자 : 전략지원본부장 / 이정욱 이사</p> <!-- 2015-07-06 개인정보관리책임 수정 -->
+					<p class="copyright">Copyright 2014 YONGPYONG RESORT All rights reserved.</p>
+					<!--  <em class="award">WEB AWARD / 웹접근성인증마크</em>-->
+				</div>
+			</div>	
+		</div>
+		<!-- //Footer -->
+	</div>
+<!-- <div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/ko_KR/sdk.js#xfbml=1&appId=1421629414753944&version=v2.0";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script> -->
+<div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = 'https://connect.facebook.net/ko_KR/sdk.js#xfbml=1&version=v3.0&appId=1421629414753944&autoLogAppEvents=1';
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+<!--  구글 통계 추적 코드 -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-54746822-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+<script>
+/*	제휴안내 클릭시 스크롤 최상단으로 이동	*/
+$("#alliance").click(function() {
+	scrollUp();
+	$(".popCon3").css("display","block");
+});
+/*	제휴안내 닫기 클릭시 popCon3 배너 안보이게*/
+$(".popCon3").click(function() {
+	$(".popCon3").css("display","none");
+});
+/*	스크롤 최상단까지 부드럽게 올리기 */
+function scrollUp()
+{
+	var scrollUpDelay = 1;
+	var scrollUpSpeed = 30;
+	
+	if(document.body.scrollTop<1)
+	{
+		return;
+	}
+	document.body.scrollTop=document.body.scrollTop-scrollUpSpeed;
+	setTimeout('scrollUp()',scrollUpDelay);
+}
+</script>
+</body>
+</html>

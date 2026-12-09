@@ -1,0 +1,380 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+ 
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8"> 
+<title> &raquo; 混雑状況（ライブカメラ）蔵王温泉マウンテン＆スノーリゾート｜蔵王温泉公式サイト</title>
+<meta name="description" content="蔵王温泉は、春は花や植物、夏はトレッキングや避暑、秋は紅葉、冬はスキー・スノーボードと一年中楽しみがいっぱい！四季を遊ぶマウンテンリゾートです。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/css/style.css">
+<link rel="stylesheet" href="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/style.css">
+
+
+<!-- IE8以下用に2つのスクリプトを記述
+     html5shiv.js: IE8以下にHTML5の要素を認識するようにさせる
+     respond.js: IE8以下にMedia Queriesの代替え機能を提供 -->
+<!--[if lt IE 9]>
+<script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.2/html5shiv.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+ 
+<link rel="shortcut icon" href="">
+ 
+<!--
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" sizes="196x196" href="">
+<link rel="apple-touch-icon" sizes="152x152" href="">
+-->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script type="text/javascript">
+$(function() {
+
+ 	$('.menu-trigger')
+		.on(
+			'click'
+			,  function() {
+				$(this).toggleClass('active');
+				$('#mob-nav').toggleClass('active');
+    			return false;
+  			}
+		);
+
+	$( window )
+		.on(
+			'scroll'
+			, function() {
+				if ( 45 <$( this ).scrollTop() ) { // 1000px以上スクロールしたら
+					$( 'header' ).addClass( 'm_fixed' );
+					$( '.subpage' ).addClass( 'm_fixed' );
+					$( '#feature' ).addClass( 'm_fixed' );
+				} else {
+					$( 'header' ).removeClass( 'm_fixed' );
+					$( '.subpage' ).removeClass( 'm_fixed' );
+					$( '#feature' ).removeClass( 'm_fixed' );
+				}
+			}
+		);
+
+	$('.winter-button')
+		.click(
+			function() {
+				var ajaxurl = 'https://zaomountainresort.com/wp-admin/admin-ajax.php';
+        	// ボタンがクリックされたときの処理
+        	// alert('winterbutton');
+        	$.ajax({
+            	type: 'POST',
+            	url: ajaxurl, // WordPressが提供するAjaxのエンドポイント
+            	data: {
+                	action: 'winter_selected' // サーバーサイドの関数名
+            	},
+            	success: function(response) {
+                	// サーバーサイドからの応答を処理
+                	console.log(response);
+						window.location.href = 'https://zaomountainresort.com/winter/';
+            	}
+        	});
+    		}
+		);
+
+	$('.green-button')
+		.click(
+			function() {
+				var ajaxurl = 'https://zaomountainresort.com/wp-admin/admin-ajax.php';
+				// ボタンがクリックされたときの処理
+				$.ajax({
+					type: 'POST',
+					url: ajaxurl, // WordPressが提供するAjaxのエンドポイント
+					data: {
+						action: 'green_selected' // サーバーサイドの関数名
+					},
+					success: function(response) {
+						// サーバーサイドからの応答を処理
+						console.log(response); 
+						window.location.href = 'https://zaomountainresort.com';
+					}
+        	});
+			}
+		);
+
+$('.top-green-button').click(function() {
+	var ajaxurl = 'https://zaomountainresort.com/wp-admin/admin-ajax.php';
+        // ボタンがクリックされたときの処理
+        $.ajax({
+            type: 'POST',
+            url: ajaxurl, // WordPressが提供するAjaxのエンドポイント
+            data: {
+                action: 'green_selected' // サーバーサイドの関数名
+            },
+            success: function(response) {
+                // サーバーサイドからの応答を処理
+
+            }
+        });
+			setTimeout(function(){
+			$('#select').stop().animate({'opacity':0},400);
+		},600);
+		setTimeout(function(){
+			$('#select').remove();
+		},800);
+
+    });
+
+	
+	                // サーバーサイドからの応答を処理
+
+
+	
+	$('[id^="trans-"]')
+		.click(
+			function() {
+				var target_lang = "";			
+				if( $( this ).attr( "id" ) == "trans-en" ) {
+					target_lang = "en";
+				} else if( $( this ).attr( "id" ) == "trans-cn" ) {
+					target_lang = "zh-CN";
+				} else if( $( this ).attr( "id" ) == "trans-tw" ) {
+					target_lang = "zh-TW";
+				} else if( $( this ).attr( "id" ) == "trans-kr" ) {
+					target_lang = "ko";
+				}
+				var target_uri = "https://translate.google.com/translate\?hl=ja&sl=auto&tl=" + target_lang
+										+"&u=" + "https://zaomountainresort.com" + encodeURI( location.pathname );
+				location.href = target_uri;
+			}
+		);
+
+});
+	</script>
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QV29Z65W6H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QV29Z65W6H');
+</script>
+
+<body>
+
+<header>
+	<div class="subhead">
+		<h2>蔵王温泉マウンテン＆スノーリゾート</h2>
+		<div class="subnav">
+			<a href="" class="txtlink green-button">グリーンシーズン</a>
+			<a href="https://zaomountainresort.com/about/" class="txtlink">蔵王温泉とは</a>
+			<a href="https://zaomountainresort.com/access/" class="txtlink">交通</a>
+			<a href="https://zaomountainresort.com/information/" class="txtlink">お知らせ</a>
+			<a href="https://zaomountainresort.com/contact/" class="txtlink">お問い合わせ</a>
+			<div>Language&nbsp;<img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/mark.png" alt="">
+				<ul class="second_level">
+					<li><a id="trans-en">English</a></li>
+					<li><a id="trans-cn">简体字</a></li>
+					<li><a id="trans-tw">繁體中文</a></li>
+					<li><a id="trans-kr">한국어</a></li>
+				</ul>
+			</div>
+			<a href="https://twitter.com/jukkiikun" class="sns"><img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/ic_twi.png" alt="twitter"></a>
+			<a href="https://www.facebook.com/1673325826237829/" class="sns"><img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/ic_fb.png" alt="facebook"></a>
+			<a href="https://www.instagram.com/zao_onsen/" class="sns"><img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/ic_insta.png" alt="instagram"></a>
+		</div>
+	</div>
+	<div class="mainhead">
+		<h1><img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/logo.png" alt="蔵王温泉観光協会"></h1>
+		<nav>
+			<a href="https://zaomountainresort.com/winter/" class="txtlink">TOP</a>
+			<a href="https://zaomountainresort.com/ski/" class="txtlink" target="_blank">蔵王温泉スキー場</a>
+			<a href="https://zaomountainresort.com/play/" class="txtlink">遊ぶ・買い物</a>
+			<a href="https://zaomountainresort.com/gourmet/" class="txtlink">食べる</a>
+			<a href="https://zaomountainresort.com/spot/" class="txtlink">見る</a>
+			<a href="https://zaomountainresort.com/stay/" class="txtlink">泊まる</a>
+			<a href="https://zaomountainresort.com/news/" class="txtlink">施設からご案内</a>
+			<a href="https://zaomountainresort.com/feature/" class="txtlink">特集</a>
+		</nav>
+	</div>
+</header>
+
+	
+<div id="mobHead">
+	<h1 class="image"><img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/logo.png" alt="蔵王温泉観光協会"></h1>
+</div>
+<!---
+			<div class="lang">Language&nbsp;<img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/mark.png" alt="">
+				<ul class="second_level">
+					<li><a id="trans-en">English</a></li>
+					<li><a id="trans-cn">简体字</a></li>
+					<li><a id="trans-tw">繁體中文</a></li>
+					<li><a id="trans-kr">한국어</a></li>
+				</ul>
+			</div>
+-->
+<div class="menu-trigger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div id="mob-nav">
+	<p><a href="https://zaomountainresort.com/winter/" class="txtlink">TOP</a></p>
+			<p><a href="https://zaomountainresort.com/ski/" class="txtlink" target="_blank">蔵王温泉スキー場</a></p>
+			<p><a href="https://zaomountainresort.com/play/" class="txtlink">遊ぶ・買い物</a></p>
+			<p><a href="https://zaomountainresort.com/gourmet/" class="txtlink">食べる</a></p>
+			<p><a href="https://zaomountainresort.com/spot/" class="txtlink">見る</a></p>
+			<p><a href="https://zaomountainresort.com/stay/" class="txtlink">泊まる</a></p>
+			<p><a href="https://zaomountainresort.com/news/" class="txtlink">施設からご案内</a></p>
+			<p><a href="https://zaomountainresort.com/feature/" class="txtlink">特集</a></p>
+			<p><a href="https://zaomountainresort.com/about/" class="txtlink">蔵王温泉とは</a></p>
+			<p><a href="https://zaomountainresort.com/access/" class="txtlink">交通</a></p>
+			<p><a href="https://zaomountainresort.com/information/" class="txtlink">お知らせ</a></p>
+			<p><a href="https://zaomountainresort.com/contact/" class="txtlink">お問い合わせ</a></p>
+		<p><a id="trans-en">English</a></p>
+		<p><a id="trans-cn">简体字</a></p>
+		<p><a id="trans-tw">繁體中文</a></p>
+		<p><a id="trans-kr">한국어</a></p>
+	<p><a href="https://zaomountainresort.com" class="txtlink">グリーンシーズン</a></p>
+
+	</div>
+
+	
+
+<div id="live-camera">
+
+	<h1>混雑状況（ライブカメラ）</h1>
+
+	<section class="contents">
+		<h2>駐車場</h2>
+		<div class="wrapper">
+			<article>
+				<h3>上の台第一駐車場</h3>
+				<iframe src="https://www.youtube.com/embed/DnrgCsF1nAM?si=uSdnGmI8C4L1pG3y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>中央ロープウェイ第1駐車場</h3>
+				<iframe src="https://www.youtube.com/embed/1vhtYFrjxBw?si=bT_wj6yRgXLcY_XK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>蔵王ロープウェイ横倉第1駐車場</h3>
+				<iframe src="https://www.youtube.com/live/Rs4CcR79sWA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>大森駐車場</h3>
+				<iframe src="https://www.youtube.com/embed/6cR55F-J4ps?si=HvKbdKxZGYKkOxCc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+		</div>
+		
+	</section>
+	<section class="contents">
+		<h2>ゲレンデ</h2>
+		<div class="wrapper">
+			<article>
+				<h3>上の台ゲレンデ</h3>
+				<iframe src="https://www.youtube.com/embed/D4YiBKIsZVA?si=HgtSiMSUWT-rKsO6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>蔵王サンライズゲレンデ</h3>
+				<iframe src="https://www.youtube.com/embed/G-wKM6Dw3kA?si=lE94TwYUFz3pKu9G" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>パラダイスゲレンデ</h3>
+				<iframe src="https://www.youtube.com/embed/nzCGgWtfVg0?si=Nho2XiQXIPm23CQv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>中央ゲレンデ</h3>
+				<iframe src="https://www.youtube.com/embed/416KwGEjTK4?si=MpZZZutRIWW_oVEh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>横倉ゲレンデ</h3>
+				<iframe src="https://www.youtube.com/embed/RHfXwQ-rF24?si=ThkiCv7nYhlm1xWb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+			<article>
+				<h3>樹氷高原駅舎(山頂線のりば)</h3>
+				<iframe src="https://www.youtube.com/embed/rpHUbj-7pR0?si=TucfmbvAYmHS_l70" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</article>
+		</div>
+		
+	</section>
+</div>
+
+</main><!---end main-->
+
+<footer>
+
+	<section id="fsubnav">
+			<a href="" class="txtlink green-button">グリーンシーズン</a>
+			<a href="https://zaomountainresort.com/about/" class="txtlink">蔵王温泉とは</a>
+			<a href="https://zaomountainresort.com/access/" class="txtlink">交通</a>
+			<a href="https://zaomountainresort.com/information/" class="txtlink">お知らせ</a>
+			<a href="https://zaomountainresort.com/contact/" class="txtlink">お問い合わせ</a>
+			<a href="https://zaomountainresort.com/live-camera/" class="txtlink">ライブカメラ</a>
+			<a href="https://zaomountainresort.com/rental/" class="txtlink">レンタル</a>
+			<a href="https://zaomountainresort.com/school/" class="txtlink">スクール</a>
+			<a href="https://zaomountainresort.com/official/" class="txtlink">連絡先</a>
+	</section>
+	
+
+	<div class="wrapper">
+		<div class="logoarea">
+			<p class="sitelogo"><img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/images/header/logo.png" alt=""></p>
+			<h3>蔵王温泉マウンテン＆スノーリゾート</h3>
+		</div>
+		<div class="address">
+			<p>蔵王温泉観光協会</p>
+			<p>〒990-2301　山形市蔵王温泉708-1</p>
+			<p>TEL：023-694-9328</p><p>FAX：023-694-9327</p>
+		</div>
+		
+		
+		
+	
+		<div class="footerbanner">
+			<div class="image">
+				<img src="https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/img/index/icon1.svg" alt="">
+			</div>
+			<div class="lift_ticket">
+				<h2>リフト券はスマホで「WEB予約」</h2>
+				<p>混雑知らず！QRコードをかざすだけ！</p>
+				<p>ICカードリフト券でそのままゲートイン！</p>
+				<p class="link">リフト券WEB予約はこちらから</p>
+			</div>
+			<a href="https://campaign.wamazing.com/language/snow/zao-onsen.html" target="_blank"></a>
+		</div>
+	
+		
+	</div>
+</footer>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-68204628-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-68204628-1');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16657649839"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-16657649839');
+</script>
+
+
+</body>
+</html>
