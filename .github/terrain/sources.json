@@ -2017,6 +2017,17 @@
   "kind": "vail",
   "url": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "kiroro": {
+  "kind": "pattern",
+  "url": "https://www.kiroro.co.jp/dashboard/",
+  "lifts": "(\\d+) \\| /(\\d+) \\| Lift Open",
+  "trails": "(\\d+) \\| /(\\d+) \\| Trail Open",
+  "updated": "Lift and Trail Status \\| (\\d{4}/\\d\\d/\\d\\d) (\\d\\d:\\d\\d)",
+  "updated_format": "%Y/%m/%d %H:%M",
+  "utc_offset": 9,
+  "site": "https://www.kiroro.co.jp/en/",
+  "note": "Kiroro's own dashboard: \"Lift and Trail Status | 2026/12/09 15:07 | 0 | /9 | Lift Open | 0 | /24 | Trail Open\", with each lift listed under it (SUSPENDED, TODAY_CLOSED, STANDBY on 9 Dec, when every lift had stopped). The time is the report's own (Japan time). Found by terrain-discover enum r8, Dec 2026."
+ },
  "kissing-bridge": {
   "kind": "pattern",
   "url": "https://www.kissingbridge.com/on-the-slopes/slope-conditions",
@@ -2218,6 +2229,24 @@
   "lifts": "\\| (\\d+)/(\\d+) \\| Chairlifts",
   "trails": "\\| (\\d+)/(\\d+) \\| Trails \\|",
   "note": "The home page's conditions bar (Chairlifts, Trails). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "les-2-alpes": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=deux-alpes&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300
+  },
+  "note": "Lumiplan's snow bulletin for Les 2 Alpes (station deux-alpes), read the same way as Chamonix's: each lift and run has a type icon, its name and a status icon (opened, on_hold, delayed = open). It lists 25 lifts (Lapin's figure is 46, which counts more than the bulletin does). Found by the terrain-discover round of Lumiplan station names (enum r8), Dec 2026.",
+  "site": "https://www.les2alpes.com"
  },
  "les-3-vallees": {
   "kind": "pattern",
@@ -3570,6 +3599,17 @@
   ],
   "note": "MtnPowder resort 168, the feed schweitzer.com's report loads, Dec 2026."
  },
+ "scuol-motta-naluns": {
+  "kind": "pattern",
+  "url": "https://infosnow.ch/~apgmontagne/?type=ajax&tab=web-wi-js&lang=en&id=178&saison=1&cat=0",
+  "lifts": "Lifts \\((\\d+) from (\\d+) installations",
+  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
+  "note": "Infosnow (APG|SGA) report for Scuol Motta Naluns, read from the script the www.scuol.ch report page loads (id 178). Its counts read like the other Infosnow sources (\"Lifts (14 from 33 installations open)\"). Dec 2026: closed until 12 Dec (\"Lifts (closed)\", 12 lifts and 26 slopes listed), so no reading until the counts appear. Found by terrain-discover enum r9/r10.",
+  "site": "https://www.scuol.ch/",
+  "updated": "Last changes: (\\d\\d\\.\\d\\d\\.\\d{4}) (\\d\\d:\\d\\d)",
+  "updated_format": "%d.%m.%Y %H:%M",
+  "utc_offset": 1
+ },
  "semmering-hirschenkogel": {
   "kind": "json",
   "url": "https://winter.intermaps.com/semmering/data?lang=en",
@@ -4213,6 +4253,14 @@
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
  },
+ "tahko": {
+  "kind": "pattern",
+  "url": "https://www.tahko.com/en/things-to-do/activities/skiing-and-snowboarding/",
+  "lifts": "Open lifts \\| (\\d+)/(\\d+)",
+  "trails": "Open slopes \\| (\\d+)/(\\d+)",
+  "site": "https://www.tahko.com/en/",
+  "note": "Tahko Mountain's own skiing page: its Tahko Now box reads \"Open slopes | 2/25 | Open lifts | 2/14\" (the page also says 14 lifts in all). Found by terrain-discover enum r8 (Liftie links, ranks 4-5), Dec 2026."
+ },
  "tamarack": {
   "kind": "open_lifts",
   "url": "https://tamarackidaho.com/the-mountain/snow-report",
@@ -4428,6 +4476,34 @@
   },
   "page": "https://www.valfrejus.ski/",
   "note": "Lumiplan's snow bulletin for the station (valfrejus), which the resort's own site embeds: each lift and run has a type icon (image/type/<TYPE>.svg), its name and a status icon (lp_runway_trail_opened, on_hold, delayed = open; closed, scheduled, out_period = not). Its \"Last Update\" is the time the page was made, not a report time, so it isn't used. Found by the terrain-discover round of Lumiplan stations, Dec 2026."
+ },
+ "vars-risoul-foret-blanche": {
+  "kind": "rows",
+  "raw": true,
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=vars&lang=en",
+  "start": "<body",
+  "open": "opened|on_hold|delayed",
+  "row": "image/type/[A-Z_]*(?:CHAIRLIFT|GONDOLA|TRAM|LIFT|CARPET|TOW|FUNICULAR|CABLE_CAR|FUNITEL|TELEMIX|TRAIN)\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+  "runs": {
+   "kind": "rows",
+   "raw": true,
+   "start": "<body",
+   "open": "opened|on_hold|delayed",
+   "row": "image/type/DOWNHILL_SKIING_\\w+\\.svg\" class=\"img_type\"(?:(?!POI_info)[\\s\\S])*?<span class=\"nom\">([^<]+)</span>(?:(?!POI_info)[\\s\\S])*?lp_runway_trail_(\\w+)\\.svg",
+   "max": 300,
+   "also": [
+    {
+     "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=risoul&lang=en"
+    }
+   ]
+  },
+  "note": "The Forêt Blanche is two Lumiplan bulletins, Vars (18 lifts, 66 runs) and Risoul (16 lifts, 43 runs), added together (`also`); each read the same way as Chamonix's (status icons opened, on_hold, delayed = open). Found by the terrain-discover round of Lumiplan station names (enum r8), Dec 2026.",
+  "site": "https://www.vars.com/hiver/",
+  "also": [
+   {
+    "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=risoul&lang=en"
+   }
+  ]
  },
  "vassfjellet": {
   "kind": "json",
