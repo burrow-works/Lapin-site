@@ -197,6 +197,18 @@
   "row": "\\| ([^|]+?) \\| (OPEN|CLOSED|ON HOLD|HOLD)(?= \\||\\s*$)",
   "note": "The winter trail map page's Ski Lifts table (the tubing carpet is one of its ten). Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
  },
+ "beito": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/15",
+  "page": "https://www.beitostolen.com/Ski/Alpint/Beitost-len-skisenter/beitost-len-skisenter-7516.page",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 15, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "bergeralm": {
   "kind": "json",
   "url": "https://winter.intermaps.com/bergeralm/data?lang=en",
@@ -243,6 +255,18 @@
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+ },
+ "bjorli": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/177",
+  "page": "https://www.bjorliskisenter.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 177, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "black-mountain-nh": {
   "kind": "counts",
@@ -700,6 +724,18 @@
   "row": "\\| ([^|]+?) \\| (Open|Closed|On Hold|Hold)(?= \\||\\s*$)",
   "note": "The conditions page's Chairlift Status table. Found by terrain-discover step 14 (round r2: the rechecked resorts' own lift and trail pages), Dec 2026."
  },
+ "eikedalen": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/23",
+  "page": "https://www.eikedalen.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 23, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "eldora": {
   "kind": "json",
   "url": "https://api.eldora.com/api/v1/dor/drupal/lifts",
@@ -790,6 +826,18 @@
   "page": "https://www.turismofvg.it/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "gala": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/43",
+  "page": "https://www.gala-alpin.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 43, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "galtur": {
   "kind": "json",
   "url": "https://winter.intermaps.com/galtuer/data?lang=en",
@@ -818,6 +866,18 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
   "access": "Zugspitzbahn|Kreuzeckbahn|Alpspitzbahn|Hausbergbahn"
  },
+ "gaustablikk": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/14",
+  "page": "https://www.gausta.com/en-US/gausta-skisenter/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 14, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "geikopf": {
   "kind": "json",
   "url": "https://winter.intermaps.com/geisskopf/data?lang=en",
@@ -826,6 +886,18 @@
   "trails": "slopes.*",
   "page": "https://geisskopf.de/schneebericht",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "geilo": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/4",
+  "page": "https://www.skigeilo.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 4, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "gemeindealpe-mitterbach": {
   "kind": "json",
@@ -934,6 +1006,18 @@
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?(?=\\s*\\|)",
   "open": "(?!closed\\b).+"
  },
+ "grong": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/71",
+  "page": "https://www.grongfri.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 71, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "grouse": {
   "kind": "rows",
   "url": "https://www.grousemountain.com/current_conditions",
@@ -954,6 +1038,42 @@
   "kind": "counts",
   "url": "https://www.gunstock.com/winter/snow-report/"
  },
+ "hafjell": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/12",
+  "page": "https://www.hafjell.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 12, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "hallingskarvet": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/24",
+  "page": "https://fnugg.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 24, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "harpefossen": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/29",
+  "page": "https://fnugg.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 29, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "heavenly": {
   "kind": "vail",
   "url": "https://www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
@@ -966,6 +1086,18 @@
   "trails": "slopes.*",
   "page": "https://www.heiligenblut.at/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
+ },
+ "hemsedal": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/5",
+  "page": "http://www.skistar.com/hemsedal",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 5, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "hidden-valley-mo": {
   "kind": "vail",
@@ -1082,6 +1214,18 @@
   "lifts": "Open Lifts \\| (\\d+)/(\\d+)",
   "trails": "Open Trails \\| (\\d+)/(\\d+)",
   "note": "Lifts and terrain page: Open Lifts 0/14, Open Trails 0/105. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+ },
+ "hovden": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/11",
+  "page": "https://hovden.com/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 11, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "hudson-bay-mountain": {
   "kind": "rows",
@@ -1282,6 +1426,18 @@
   "trails": "slopes.*",
   "page": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "kvitfjell": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/13",
+  "page": "https://www.kvitfjell.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 13, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "lachtal": {
   "kind": "json",
@@ -1504,6 +1660,18 @@
   "updated_format": "%d.%m.%Y %H:%M",
   "utc_offset": 1
  },
+ "meraker": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/66",
+  "page": "https://fnugg.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 66, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "meran-2000": {
   "kind": "json",
   "url": "https://winter.intermaps.com/meran/data?lang=en",
@@ -1700,6 +1868,18 @@
   "trails": "(\\d+) / (\\d+) \\| runs open",
   "note": "Conditions page: '0 / 10 | lifts open | 0 / 97 | runs open'. Its terms have no clause on automated access. robots.txt allows; Dec 2026."
  },
+ "myrkdalen": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/8",
+  "page": "https://www.myrkdalen.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 8, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "nakiska": {
   "kind": "rcr",
   "url": "https://skinakiska.com/refresh/refresh.php",
@@ -1730,6 +1910,18 @@
   "page": "https://www.nauders.com/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "nesfjellet": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/72",
+  "page": "https://www.nesfjelletalpin.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 72, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "nordic-mountain": {
   "kind": "pattern",
   "url": "https://www.nordicmountain.com/mountain-info/snow-report-0",
@@ -1741,6 +1933,18 @@
   "kind": "counts",
   "url": "https://nordicvalley.ski/snow-report",
   "note": "The Mountain Capital Partners snow report template (\"N | of M | Trails Open | N | of M | Lifts Open\"). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "norefjell": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/6",
+  "page": "https://www.norefjell.com/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 6, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "norquay": {
   "kind": "rows",
@@ -1790,6 +1994,18 @@
  "okemo": {
   "kind": "vail",
   "url": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "oppdal": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/78",
+  "page": "https://www.oppdalskisenter.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 78, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "ovindoli": {
   "kind": "pattern",
@@ -2016,6 +2232,18 @@
   "page": "https://www.ratschings-jaufen.it/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
  },
+ "rauland": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/75",
+  "page": "https://visitrauland.com/rauland-skisenter/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 75, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "rauris": {
   "kind": "json",
   "url": "https://winter.intermaps.com/rauris/data?lang=en",
@@ -2056,6 +2284,18 @@
   "page": "https://www.riesneralm.at/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "rldal": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/54",
+  "page": "https://www.roldal.com/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 54, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "rofan": {
   "kind": "json",
   "url": "https://winter.intermaps.com/rofan/data?lang=en",
@@ -2064,6 +2304,18 @@
   "trails": "slopes.*",
   "page": "https://www.rofanseilbahn.at/",
   "note": "Intermaps' map feed, the one the resort's live lift map uses. Found by terrain-discover step 14 (round 1: Intermaps slugs tried for every uncovered Alpine resort), Dec 2026."
+ },
+ "rsta": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/74",
+  "page": "https://www.orstaskisenter.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 74, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "saalbach": {
   "kind": "json",
@@ -2115,6 +2367,18 @@
   "start": "\\| Lifts \\|(?=\\s*[^|]+\\|\\s*(?:Open|Closed|On Hold)\\b)",
   "end": "(?<=\\| )Trails \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)"
+ },
+ "sauda": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/89",
+  "page": "https://www.saudaskisenter.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 89, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "schladming": {
   "kind": "json",
@@ -2233,6 +2497,30 @@
   "kind": "counts",
   "url": "https://www.sipapu.ski/snow-report",
   "note": "The Mountain Capital Partners snow report template (\"N | of M | Trails Open | N | of M | Lifts Open\"). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "skagahgdi": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/27",
+  "page": "https://skagahogdi.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 27, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "skeikampen": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/32",
+  "page": "https://skeikampen.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 32, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "ski-apache": {
   "kind": "rows",
@@ -2433,6 +2721,30 @@
   },
   "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
  },
+ "sogn": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/94",
+  "page": "https://www.sognskisenter.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 94, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "sogndal": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/67",
+  "page": "https://www.sogndalskisenter.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 67, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "solden": {
   "kind": "json",
   "url": "https://winter.intermaps.com/soelden/data?lang=en",
@@ -2441,6 +2753,18 @@
   "trails": "slopes.*",
   "page": "https://www.soelden.com/de/live-infos/status?card=lifts",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "solheisen": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/37",
+  "page": "https://www.hemsedal.com/no/Aktiviteter/Vinteraktiviteter/Solheisen-Skisenter/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 37, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "solitude": {
   "ids": [
@@ -2504,6 +2828,18 @@
  "stowe": {
   "kind": "vail",
   "url": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "stranda": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/21",
+  "page": "https://strandafjellet.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 21, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "stratton": {
   "ids": [
@@ -2591,6 +2927,18 @@
  "sunlight-mountain": {
   "kind": "counts",
   "url": "https://sunlightmtn.com/"
+ },
+ "sunnmrsalpene": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/118",
+  "page": "https://www.sunnmorsalpane.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 118, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "swain": {
   "kind": "rows",
@@ -2712,6 +3060,18 @@
    "note": "The snow report's trail list (name: | status), terrain parks and tubing left out."
   }
  },
+ "trysil": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/2",
+  "page": "https://www.skistar.com/no/vare-skisteder/trysil/vinter-i-trysil/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 2, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "turracher-hohe": {
   "kind": "json",
   "url": "https://winter.intermaps.com/turracher_hoehe/data?lang=en",
@@ -2721,9 +3081,69 @@
   "page": "https://www.turracherhoehe.at/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "tusten": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/116",
+  "page": "https://www.tusten.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 116, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "tyin-filefjell": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/73",
+  "page": "https://www.tyinfilefjell.no/ski/skisenter/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 73, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "uvdal-alpinpark": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/69",
+  "page": "https://uvdal.no/aktivitet/uvdalskisenter/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 69, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
  "vail": {
   "kind": "vail",
   "url": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "valdres": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/55",
+  "page": "https://www.valdresalpin.com/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 55, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "vassfjellet": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/176",
+  "page": "https://vassfjellet.no",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 176, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "venet": {
   "kind": "json",
@@ -2754,6 +3174,30 @@
   "updated": "Last changes: (\\d\\d\\.\\d\\d\\.\\d{4}) (\\d\\d:\\d\\d)",
   "updated_format": "%d.%m.%Y %H:%M",
   "utc_offset": 1
+ },
+ "vestvatnlia": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/105",
+  "page": "https://vestvatn.no/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 105, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
+ },
+ "voss-resort": {
+  "kind": "json",
+  "url": "https://api.fnugg.no/get/resort/17",
+  "page": "https://vossresort.no/no/vinter/",
+  "list": "_source.lifts.list.*",
+  "name": "name",
+  "status": "status",
+  "open": "1",
+  "trails": "_source.slopes.list.*",
+  "updated": "_source.conditions.current_report.top.last_updated",
+  "note": "Fnugg, where Norway's ski areas report their own lift and slope status (fnugg.no; robots.txt allows all). Resort 17, matched to the roster by position, Dec 2026. Each lift and slope has status \"1\" (open) or \"0\"; the time is the resort's current report."
  },
  "wachusett": {
   "kind": "json",
