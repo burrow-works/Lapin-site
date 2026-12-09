@@ -353,6 +353,15 @@ class Json(unittest.TestCase):
                                  "where": {"type": "alpine_trail", "include": True}})
         self.assertEqual(([1, 2], ["Alder"]), (out["trails"], out["openTrails"]))
 
+    def test_where_takes_a_list(self):
+        # Powdr's lift feeds list summer lifts too ("season": "summer"); winter and all-season ones are kept.
+        collect.get = lambda url: json.dumps([
+            {"name": "Pine", "season": "winter", "status": "open"},
+            {"name": "Tram", "season": "all", "status": "closed"},
+            {"name": "Bike chair", "season": "summer", "status": "open"}])
+        out = collect.json_list({"url": "u", "list": "*", "where": {"season": ["winter", "all"]}})
+        self.assertEqual(([1, 2], ["Pine"]), (out["lifts"], out["openLifts"]))
+
     def test_boyne_run_lists(self):
         def li(icon):
             return f'<li><img src="/images/faxreport/sl/icon-{icon}.png" /> x</li>'

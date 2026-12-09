@@ -335,12 +335,13 @@ def json_list(src):
     most lifts a reading may have, for the big linked Alpine areas (Ski Arlberg: 85). `trails`, a path to the runs
     in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (see below) names
     lifts that run for non-skiers too. `where`, {key: value}, keeps only the items whose keys (dotted) have those
-    values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails)."""
+    values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails);
+    a list of values keeps any of them (Powdr's lift feeds: "season": ["winter", "all"], leaving out summer lifts)."""
     data = json.loads(get(src["url"]))
     found = []
     where = src.get("where") or {}
     for key, it in walk(data, src["list"]):
-        if not isinstance(it, dict) or any(pick(it, k) != v for k, v in where.items()):
+        if not isinstance(it, dict) or any(pick(it, k) not in (v if isinstance(v, list) else [v]) for k, v in where.items()):
             continue
         if src.get("name") == "@key":
             name = str(key).replace("_", " ").title() if key is not None else None

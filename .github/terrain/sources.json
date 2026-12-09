@@ -243,6 +243,33 @@
   "trails": "Trails Open - \\| (\\d+)/(\\d+)",
   "note": "Today at Boler Mountain on the home page. Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
  },
+ "boreal-mountain-resort": {
+  "kind": "json",
+  "url": "https://api.rideboreal.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "where": {
+   "season": [
+    "winter",
+    "all"
+   ]
+  },
+  "page": "https://www.rideboreal.com/",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.rideboreal.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  },
+  "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
+ },
  "boston-mills": {
   "kind": "vail",
   "url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -453,6 +480,33 @@
   "end": "\\| TRAILS \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET"
  },
+ "copper": {
+  "kind": "json",
+  "url": "https://api.coppercolorado.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "where": {
+   "season": [
+    "winter",
+    "all"
+   ]
+  },
+  "page": "https://www.coppercolorado.com/the-mountain/trail-lift-info/winter-trail-report/",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.coppercolorado.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  },
+  "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
+ },
  "corvatsch": {
   "kind": "json",
   "url": "https://winter.intermaps.com/corvatsch/data?lang=en",
@@ -596,6 +650,33 @@
   "end": "View the trail map",
   "row": "\\|\\s*(?![\\s|]|Tubing)([^|:]+?):\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
   "note": "Lift status page. Dec 8 2026: it no longer prints counts (issue 10, failing since Dec 3); it lists 'Chair 1: Closed' ... 'Ski Moving Carpet: Closed' (seven lifts; the tubing hill left out)."
+ },
+ "eldora": {
+  "kind": "json",
+  "url": "https://api.eldora.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "where": {
+   "season": [
+    "winter",
+    "all"
+   ]
+  },
+  "page": "https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.eldora.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  },
+  "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
  },
  "feldberg": {
   "kind": "json",
@@ -909,6 +990,20 @@
   "trails": "Open Trails \\| (\\d+) / (\\d+)",
   "page": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report",
   "note": "The snow report jaypeakresort.com embeds: 'Open Trails | 4 / 82 | Open Lifts | 1 / 9'. robots.txt allows; found Dec 2026."
+ },
+ "jiminy-peak": {
+  "kind": "json",
+  "url": "https://api.jiminypeak.com/api/SnowReport",
+  "page": "https://www.jiminypeak.com/the-mountain/mountain-information/snow-report/",
+  "list": "Lifts.*",
+  "name": "Name",
+  "status": "Status.OpenDay",
+  "open": "true",
+  "where": {
+   "Active": true
+  },
+  "trails": "Trails.*",
+  "note": "Jiminy Peak's own snow report feed, loaded by its snow report page (Status.OpenDay, the day session). Found by terrain-discover step 14 (round r2), Dec 2026."
  },
  "june": {
   "ids": [
@@ -1331,6 +1426,33 @@
  "mount-sunapee": {
   "kind": "vail",
   "url": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "mt-bachelor": {
+  "kind": "json",
+  "url": "https://api.mtbachelor.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "where": {
+   "season": [
+    "winter",
+    "all"
+   ]
+  },
+  "page": "https://www.mtbachelor.com/the-mountain/lift-trail-report/",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.mtbachelor.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  },
+  "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
  },
  "mt-brighton": {
   "kind": "vail",
@@ -1954,6 +2076,33 @@
   "kind": "counts",
   "url": "https://www.snowbasin.com/the-mountain/mountain-report"
  },
+ "snowbird": {
+  "kind": "json",
+  "url": "https://api.snowbird.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "where": {
+   "season": [
+    "winter",
+    "all"
+   ]
+  },
+  "page": "https://www.snowbird.com/",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.snowbird.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  },
+  "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
+ },
  "snowriver": {
   "kind": "rows",
   "url": "https://www.snowriver.com/mountain-info/mountain-report",
@@ -1982,6 +2131,33 @@
   "end": "Fun Facts",
   "row": "\\|\\s*([^|:]+?):\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
   "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026."
+ },
+ "soda-springs": {
+  "kind": "json",
+  "url": "https://api.skisodasprings.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "where": {
+   "season": [
+    "winter",
+    "all"
+   ]
+  },
+  "page": "https://www.skisodasprings.com/",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.skisodasprings.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  },
+  "note": "Powdr's lift and trail feeds, the ones the resort's own site loads (status open / closed / on hold / expected; summer lifts and non-ski trails left out), as SilverStar. Found by terrain-discover step 14 (round r2), Dec 2026."
  },
  "solden": {
   "kind": "json",
