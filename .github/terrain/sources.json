@@ -1090,6 +1090,23 @@
   "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026.",
   "site": "https://www.leukerbad.ch/"
  },
+ "levi": {
+  "kind": "json",
+  "url": "https://levi-cloudprod-agent.frendsapp.com/api/amenities/v1/lifts",
+  "page": "https://www.levi.fi/en/ski/slopes-and-lifts/",
+  "list": "data.*",
+  "name": "name.en",
+  "status": "open.operating",
+  "open": "true",
+  "runs": {
+   "kind": "jsoncounts",
+   "url": "https://levi-cloudprod-agent.frendsapp.com/api/statistics/v1/today",
+   "what": "trails",
+   "trails_open": "data.slopes.Open",
+   "trails_total": "data.slopes.Total"
+  },
+  "note": "Levi's own lift feed and its today statistics (slopes open of total), both loaded by its Slopes and lifts page; open.operating = running today. Found by terrain-discover step 13 (round 25), Dec 2026."
+ },
  "leysin": {
   "kind": "pattern",
   "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=32&tab=web-wi",
