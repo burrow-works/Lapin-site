@@ -1,0 +1,927 @@
+
+<!doctype html>
+
+<html lang="fr-FR">
+
+<head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.5",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseout","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),await this.T(),await this.F(),await this.j(),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise(t=>setTimeout(t,500-Date.now()+this.lastTouchEnd)),this.I(),this.H(),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))},{isRocket:!0})}o(){window.addEventListener("pageshow",t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0},{isRocket:!0}),window.addEventListener("pagehide",()=>{this.onFirstUserAction=null},{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",function i(o){o.changedTouches[0]&&t.changedTouches[0]&&Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}),"INPUT"===o.target.tagName&&"text"===o.target.type||(o.target.dispatchEvent(new TouchEvent("touchend",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new MouseEvent("mouseover",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1,clientX:o.changedTouches[0].clientX,clientY:o.changedTouches[0].clientY})),event.preventDefault()))},{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,t.composedPath&&t.composedPath()[0].getRootNode()instanceof ShadowRoot&&(t.rocketTarget=t.composedPath()[0]),this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach(t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.addEventListener("visibilitychange",this.userEventHandler,{isRocket:!0})}U(){this.userEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.removeEventListener("visibilitychange",this.userEventHandler,{isRocket:!0}),this.savedUserEvents.forEach(t=>{(t.rocketTarget||t.target).dispatchEvent(new window[t.constructor.name](t.type,t))})}m(){const t="return false",e=Array.from(this.attributeEvents,t=>"data-rocket-"+t),i="["+this.attributeEvents.join("],[")+"]",o="[data-rocket-"+this.attributeEvents.join("],[data-rocket-")+"]",s=(e,i,o)=>{o&&o!==t&&(e.setAttribute("data-rocket-"+i,o),e["rocket"+i]=new Function("event",o),e.setAttribute(i,t))};new MutationObserver(t=>{for(const n of t)"attributes"===n.type&&(n.attributeName.startsWith("data-rocket-")||this.everythingLoaded?n.attributeName.startsWith("data-rocket-")&&this.everythingLoaded&&this.N(n.target,n.attributeName.substring(12)):s(n.target,n.attributeName,n.target.getAttribute(n.attributeName))),"childList"===n.type&&n.addedNodes.forEach(t=>{if(t.nodeType===Node.ELEMENT_NODE)if(this.everythingLoaded)for(const i of[t,...t.querySelectorAll(o)])for(const t of i.getAttributeNames())e.includes(t)&&this.N(i,t.substring(12));else for(const e of[t,...t.querySelectorAll(i)])for(const t of e.getAttributeNames())this.attributeEvents.includes(t)&&s(e,t,e.getAttribute(t))})}).observe(document,{subtree:!0,childList:!0,attributeFilter:[...this.attributeEvents,...e]})}I(){this.attributeEvents.forEach(t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach(e=>{this.N(e,t)})})}N(t,e){const i=t.getAttribute("data-rocket-"+e);i&&(t.setAttribute(e,i),t.removeAttribute("data-rocket-"+e))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):(t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o}),"mouseenter"!==e&&"mouseleave"!==e||t.originalAddEventListener.call(this,e,t.savedUserEvents.push,o))},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}J(t,e){this.savedEventListeners=this.savedEventListeners.filter(i=>{let o=i.type,s=i.target||window;return e!==o||t!==s||(this.B(o,s)&&(i.type="rocket-"+o),this.$(i),!1)})}H(){EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener,this.savedEventListeners.forEach(t=>this.$(t))}$(t){t.remove?this.originalRemoveEventListener.call(t.target,t.type,t.func,t.options):this.originalAddEventListener.call(t.target,t.type,t.func,t.options)}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map(t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e})),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,()=>{e[t].forEach(t=>t())},{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout(()=>i.bind(document)(o)):i.bind(document)(o)}return"function"==typeof i&&(t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s)),this},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise(t=>{this.userActionTriggered?t():this.onFirstUserAction=t})}async L(){return new Promise(t=>{document.addEventListener("DOMContentLoaded",()=>{this.realDomReadyFired=!0,t()},{isRocket:!0})})}async j(){return this.realWindowLoadedFired?Promise.resolve():new Promise(t=>{window.addEventListener("load",t,{isRocket:!0})})}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver(t=>{for(const e of t)e.addedNodes.forEach(t=>{"SCRIPT"!==t.tagName||!t.src||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise(e=>{const i=()=>{const i=this.pendingScripts.findIndex(e=>e.script===t);i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)})})})}),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async F(){await this.X(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.F()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach(e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this.Y(t,"preconnect")}async G(t){if(await this.K(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise(e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))}),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",()=>{i.setAttribute("data-rocket-status","failed-network"),e()},{isRocket:!0}),setTimeout(()=>{i.isConnected||e()},1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.G(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())},{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}});t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.G(e),this.C(t)):Promise.resolve()}O(){this.Y([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}Y(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach(t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}}),document.head.appendChild(o)}W(){this.trash.forEach(t=>t.remove())}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(document,"DOMContentLoaded"),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.K(),this.J(window,"DOMContentLoaded"),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(window,"load"),window.dispatchEvent(new Event("rocket-load")),await this.K(),window.rocketonload&&window.rocketonload(),await this.K(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this.K(),this.J(window,"pageshow");const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.K(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async K(){Date.now()-this.lastBreath>45&&(await this.X(),this.lastBreath=Date.now())}async X(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}B(t,e=window){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();
+</script>
+
+	
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+
+	
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+	<link rel="manifest" href="/site.webmanifest">
+
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#008590">
+
+	<meta name="msapplication-TileColor" content="#008590">
+
+	<meta name="theme-color" content="#ffffff">
+
+
+
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/1372da118675b8cb36e889a9/script.js"></script>
+	<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Politiques et conditions générales - Mont Gleason</title>
+	<link rel="canonical" href="https://www.montgleason.ca/politiques-et-conditions-generales/" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Politiques et conditions générales - Mont Gleason" />
+	<meta property="og:url" content="https://www.montgleason.ca/politiques-et-conditions-generales/" />
+	<meta property="og:site_name" content="Mont Gleason" />
+	<meta property="article:modified_time" content="2025-09-25T16:02:11+00:00" />
+	<meta property="og:image" content="https://www.montgleason.ca/wp-content/uploads/2019/09/facebook.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Durée de lecture estimée" />
+	<meta name="twitter:data1" content="2 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.montgleason.ca\/politiques-et-conditions-generales\/","url":"https:\/\/www.montgleason.ca\/politiques-et-conditions-generales\/","name":"Politiques et conditions générales - Mont Gleason","isPartOf":{"@id":"https:\/\/www.montgleason.ca\/#website"},"datePublished":"2024-05-21T16:08:24+00:00","dateModified":"2025-09-25T16:02:11+00:00","breadcrumb":{"@id":"https:\/\/www.montgleason.ca\/politiques-et-conditions-generales\/#breadcrumb"},"inLanguage":"fr-FR","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.montgleason.ca\/politiques-et-conditions-generales\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.montgleason.ca\/politiques-et-conditions-generales\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https:\/\/www.montgleason.ca\/"},{"@type":"ListItem","position":2,"name":"Politiques et conditions générales"}]},{"@type":"WebSite","@id":"https:\/\/www.montgleason.ca\/#website","url":"https:\/\/www.montgleason.ca\/","name":"Mont Gleason","description":"Familial &amp; authentique","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.montgleason.ca\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"fr-FR"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//booking.yoplanning.pro' />
+
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.montgleason.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.montgleason.ca%2Fpolitiques-et-conditions-generales%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.montgleason.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.montgleason.ca%2Fpolitiques-et-conditions-generales%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='mediaelement-css' href='https://www.montgleason.ca/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css' href='https://www.montgleason.ca/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.0.9' media='all' />
+<link data-minify="1" rel='stylesheet' id='view_editor_gutenberg_frontend_assets-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/wp-views/public/css/views-frontend.css?ver=1791316438' media='all' />
+<style id="view_editor_gutenberg_frontend_assets-inline-css">
+.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item a {color: #444;background-color: #fff;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:focus {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #eee;}
+.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item a {color: #444;background-color: #fff;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:focus {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item a {color: #444;background-color: #eeeeee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey a:focus {color: #000;background-color: #e5e5e5;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #e5e5e5;}
+.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item a {color: #444;background-color: #fff;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:focus {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item a {color: #444;background-color: #eeeeee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey a:focus {color: #000;background-color: #e5e5e5;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #e5e5e5;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue .wpv-sort-list-item {border-color: #0099cc;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue .wpv-sort-list-item a {color: #444;background-color: #cbddeb;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue a:focus {color: #000;background-color: #95bedd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #95bedd;}
+/*# sourceURL=view_editor_gutenberg_frontend_assets-inline-css */
+</style>
+
+<link rel='stylesheet' id='responsive-lightbox-prettyphoto-css' href='https://www.montgleason.ca/wp-content/plugins/responsive-lightbox/assets/prettyphoto/prettyPhoto.min.css?ver=3.1.6' media='all' />
+<link data-minify="1" rel='stylesheet' id='montgleason-style-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/style.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='learndash-grille-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/css/learndash-grille.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='montgleason-fonts-css-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/css/fonts.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='drawer-css-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/css/pure-drawer.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='montgleason-icomoon-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/css/icomoon.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='tabs-css-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/css/responsive-tabs.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='sticky-header-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/css/sticky-header.css?ver=1791316438' media='all' />
+<link data-minify="1" rel='stylesheet' id='js_composer_front-css' href='https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/js_composer/assets/css/js_composer.min.css?ver=1791316461' media='all' />
+<script data-minify="1" id="toolset-common-es-frontend-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/wp-views/vendor/toolset/common-es/public/toolset-common-es-frontend.js?ver=1791316438"></script>
+<script id="jquery-core-js" src="https://www.montgleason.ca/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.montgleason.ca/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script data-minify="1" async data-wp-strategy="async" id="yoplanning-booking-engine-js" src="https://www.montgleason.ca/wp-content/cache/min/1/integration/script.js?ver=1791316438"></script>
+<link rel="https://api.w.org/" href="https://www.montgleason.ca/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.montgleason.ca/wp-json/wp/v2/pages/14718" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.montgleason.ca/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.0.9" />
+<link rel='shortlink' href='https://www.montgleason.ca/?p=14718' />
+ <script> window.addEventListener("load",function(){ var c={script:false,link:false}; function ls(s) { if(!['script','link'].includes(s)||c[s]){return;}c[s]=true; var d=document,f=d.getElementsByTagName(s)[0],j=d.createElement(s); if(s==='script'){j.async=true;j.src='https://www.montgleason.ca/wp-content/plugins/wp-views/vendor/toolset/blocks/public/js/frontend.js?v=1.6.17';}else{ j.rel='stylesheet';j.href='https://www.montgleason.ca/wp-content/plugins/wp-views/vendor/toolset/blocks/public/css/style.css?v=1.6.17';} f.parentNode.insertBefore(j, f); }; function ex(){ls('script');ls('link')} window.addEventListener("scroll", ex, {once: true}); if (('IntersectionObserver' in window) && ('IntersectionObserverEntry' in window) && ('intersectionRatio' in window.IntersectionObserverEntry.prototype)) { var i = 0, fb = document.querySelectorAll("[class^='tb-']"), o = new IntersectionObserver(es => { es.forEach(e => { o.unobserve(e.target); if (e.intersectionRatio > 0) { ex();o.disconnect();}else{ i++;if(fb.length>i){o.observe(fb[i])}} }) }); if (fb.length) { o.observe(fb[i]) } } }) </script>
+	<noscript>
+		<link data-minify="1" rel="stylesheet" href="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/wp-views/vendor/toolset/blocks/public/css/style.css?ver=1791316438">
+	</noscript><meta name="generator" content="Powered by WPBakery Page Builder - drag and drop page builder for WordPress."/>
+<noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript>
+	<script data-minify="1" type="text/javascript" src="https://www.montgleason.ca/wp-content/cache/min/1/integration/script.js?ver=1791316438" async></script>
+
+	<!-- Isotope + hash url https://codepen.io/desandro/pen/vErxXj (+ footer.php pour liste) https://codepen.io/desandro/pen/mEinp -->
+
+	<script src="/wp-content/themes/montgleason/assets/js/isotope.pkgd.min.js"></script>
+
+	<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PHWT8T4');</script>
+<!-- End Google Tag Manager -->
+
+<meta name="generator" content="WP Rocket 3.24.2" data-wpr-features="wpr_delay_js wpr_minify_js wpr_minify_css wpr_cdn wpr_preload_links wpr_desktop wpr_insights" /></head>
+
+
+
+<body class="wp-singular page-template-default page page-id-14718 wp-theme-montgleason no-sidebar top-parent-14718 wpb-js-composer js-comp-ver-8.7.3 vc_responsive">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHWT8T4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div data-rocket-location-hash="f007ba1812bdd4a76b47f0ce63b6ea8f" class="pure-container" data-effect="pure-effect-push">
+
+	<input type="checkbox" id="pure-toggle-top" class="pure-toggle" data-toggle="top">
+
+		<label class="pure-toggle-label" for="pure-toggle-top" data-toggle-label="top">
+
+			<span class="pure-toggle-icon"></span>
+
+		</label>
+
+
+
+    <div data-rocket-location-hash="8c395f421305a2d0b2d57bcea42ddb30" class="pure-drawer conditions" data-position="top">
+
+	<div data-rocket-location-hash="2cd59112d949b4e0a5120d50e440eef4" class="title-drawer"><em>Conditions</em></div>
+
+	<div data-rocket-location-hash="63e3bda82effdd080588e4d6d246dd9b" class="message-drawer">
+
+
+
+
+	
+  <section class="top-bar 
+
+
+
+	
+	
+		non
+	
+	
+	
+
+"> 
+	
+		
+          <div class="message"><div class="insidemessage"><p>L’enneigement a commencé! 🎉</p>
+</div></div>
+		
+	
+	
+	
+
+</div>
+
+		
+
+
+
+	
+<div data-rocket-location-hash="c95f031b2198b48baea81e5b2d422a69" id="responsive-tabs" class="sameheight"> 
+  <div class="maj"><strong>Conditions des pistes</strong><em>
+
+
+
+	
+	
+		mises à jour 2 décembre 2026, 13:04, 2 décembre 2026, 13:04
+		
+	
+	
+	
+</em></div>
+  <ul class="horizontal">
+
+		<li><a href="#106" id="icon-skis-batons" title="Ski alpin"></a></li> <li><a href="#116" id="icon-raquettes" title="Raquette"></a></li> <li><a href="#138" id="icon-tube" title="Glissades sur tube"></a></li> <li><a href="#141" id="icon-randonnee-alpine" title="Randonnée alpine (ascension)"></a></li> </ul>  
+<div class="contenu clearfix">
+
+
+<div id="wpv-view-layout-121" class="js-wpv-view-layout js-wpv-layout-responsive js-wpv-view-layout-121" data-viewnumber="121" data-pagination="{&quot;id&quot;:&quot;121&quot;,&quot;query&quot;:&quot;normal&quot;,&quot;type&quot;:&quot;disabled&quot;,&quot;effect&quot;:&quot;fade&quot;,&quot;duration&quot;:500,&quot;speed&quot;:5,&quot;pause_on_hover&quot;:&quot;disabled&quot;,&quot;stop_rollover&quot;:&quot;false&quot;,&quot;cache_pages&quot;:&quot;enabled&quot;,&quot;preload_images&quot;:&quot;enabled&quot;,&quot;preload_pages&quot;:&quot;enabled&quot;,&quot;preload_reach&quot;:1,&quot;spinner&quot;:&quot;builtin&quot;,&quot;spinner_image&quot;:&quot;https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/ajax-loader.gif&quot;,&quot;callback_next&quot;:&quot;&quot;,&quot;manage_history&quot;:&quot;enabled&quot;,&quot;has_controls_in_form&quot;:&quot;disabled&quot;,&quot;infinite_tolerance&quot;:&quot;0&quot;,&quot;max_pages&quot;:0,&quot;page&quot;:1,&quot;base_permalink&quot;:&quot;/politiques-et-conditions-generales/?wpv_view_count=121&amp;wpv_paged=WPV_PAGE_NUM&quot;,&quot;loop&quot;:{&quot;type&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;data&quot;:[],&quot;id&quot;:0}}" data-permalink="/politiques-et-conditions-generales/?wpv_view_count=121">
+
+	
+	
+		
+          <div id="106" class="contenu">
+
+
+
+<div id="wpv-view-layout-409-CPID106" class="js-wpv-view-layout js-wpv-layout-responsive js-wpv-view-layout-409-CPID106" data-viewnumber="409-CPID106" data-pagination="{&quot;id&quot;:&quot;409&quot;,&quot;query&quot;:&quot;normal&quot;,&quot;type&quot;:&quot;disabled&quot;,&quot;effect&quot;:&quot;fade&quot;,&quot;duration&quot;:500,&quot;speed&quot;:5,&quot;pause_on_hover&quot;:&quot;disabled&quot;,&quot;stop_rollover&quot;:&quot;false&quot;,&quot;cache_pages&quot;:&quot;enabled&quot;,&quot;preload_images&quot;:&quot;enabled&quot;,&quot;preload_pages&quot;:&quot;enabled&quot;,&quot;preload_reach&quot;:1,&quot;spinner&quot;:&quot;builtin&quot;,&quot;spinner_image&quot;:&quot;https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/ajax-loader.gif&quot;,&quot;callback_next&quot;:&quot;&quot;,&quot;manage_history&quot;:&quot;enabled&quot;,&quot;has_controls_in_form&quot;:&quot;disabled&quot;,&quot;infinite_tolerance&quot;:&quot;0&quot;,&quot;max_pages&quot;:0,&quot;page&quot;:1,&quot;base_permalink&quot;:&quot;/politiques-et-conditions-generales/?wpv_view_count=409-CPID106&amp;wpv_paged=WPV_PAGE_NUM&quot;,&quot;loop&quot;:{&quot;type&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;data&quot;:&#091;&#093;,&quot;id&quot;:0}}" data-permalink="/politiques-et-conditions-generales/?wpv_view_count=409-CPID106">
+
+	
+<h3 class="nom-sport">Ski alpin</h3>
+<ul class="icon-skis-batons">
+	
+		<li class="rfg"><strong class="icon-"></strong><strong class="details"><i>Jour</i><em>0/20</em></strong></li>
+		<li class="rfg-2"><strong class="icon-"></strong><strong class="details"><i>soir</i><em>0/ 11</em></strong></li>
+		<li class="rfg-3"><strong class="icon-"></strong><strong class="details"><i>sous-bois</i><em>0/11</em></strong></li>
+		
+	
+  <li class="pourcent ski"><strong class="details"><i>domaine skiable</i><em>0%</em></strong></li> 
+  <li class="pourcent raquettes"><strong class="details"><i>sentiers disponibles</i><em>0%</em></strong></li>
+</ul>
+<div class="message"><span><em>Fermé pour la saison</em></span><a class="bouton" href="/montagne/montagne/conditions/">Conditions complètes</a></div>
+	
+	
+</div>
+
+</div> 
+		
+          <div id="116" class="contenu">
+
+
+
+<div id="wpv-view-layout-409-CPID116" class="js-wpv-view-layout js-wpv-layout-responsive js-wpv-view-layout-409-CPID116" data-viewnumber="409-CPID116" data-pagination="{&quot;id&quot;:&quot;409&quot;,&quot;query&quot;:&quot;normal&quot;,&quot;type&quot;:&quot;disabled&quot;,&quot;effect&quot;:&quot;fade&quot;,&quot;duration&quot;:500,&quot;speed&quot;:5,&quot;pause_on_hover&quot;:&quot;disabled&quot;,&quot;stop_rollover&quot;:&quot;false&quot;,&quot;cache_pages&quot;:&quot;enabled&quot;,&quot;preload_images&quot;:&quot;enabled&quot;,&quot;preload_pages&quot;:&quot;enabled&quot;,&quot;preload_reach&quot;:1,&quot;spinner&quot;:&quot;builtin&quot;,&quot;spinner_image&quot;:&quot;https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/ajax-loader.gif&quot;,&quot;callback_next&quot;:&quot;&quot;,&quot;manage_history&quot;:&quot;enabled&quot;,&quot;has_controls_in_form&quot;:&quot;disabled&quot;,&quot;infinite_tolerance&quot;:&quot;0&quot;,&quot;max_pages&quot;:0,&quot;page&quot;:1,&quot;base_permalink&quot;:&quot;/politiques-et-conditions-generales/?wpv_view_count=409-CPID116&amp;wpv_paged=WPV_PAGE_NUM&quot;,&quot;loop&quot;:{&quot;type&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;data&quot;:&#091;&#093;,&quot;id&quot;:0}}" data-permalink="/politiques-et-conditions-generales/?wpv_view_count=409-CPID116">
+
+	
+<h3 class="nom-sport">Raquette</h3>
+<ul class="icon-raquettes">
+	
+		
+		
+	
+  <li class="pourcent ski"><strong class="details"><i>domaine skiable</i><em>0%</em></strong></li> 
+  <li class="pourcent raquettes"><strong class="details"><i>sentiers disponibles</i><em>0%</em></strong></li>
+</ul>
+<div class="message"><span><em>Fermé pour la saison.</em></span><a class="bouton" href="/montagne/montagne/conditions/">Conditions complètes</a></div>
+	
+	
+</div>
+
+</div> 
+		
+          <div id="138" class="contenu">
+
+
+
+<div id="wpv-view-layout-409-CPID138" class="js-wpv-view-layout js-wpv-layout-responsive js-wpv-view-layout-409-CPID138" data-viewnumber="409-CPID138" data-pagination="{&quot;id&quot;:&quot;409&quot;,&quot;query&quot;:&quot;normal&quot;,&quot;type&quot;:&quot;disabled&quot;,&quot;effect&quot;:&quot;fade&quot;,&quot;duration&quot;:500,&quot;speed&quot;:5,&quot;pause_on_hover&quot;:&quot;disabled&quot;,&quot;stop_rollover&quot;:&quot;false&quot;,&quot;cache_pages&quot;:&quot;enabled&quot;,&quot;preload_images&quot;:&quot;enabled&quot;,&quot;preload_pages&quot;:&quot;enabled&quot;,&quot;preload_reach&quot;:1,&quot;spinner&quot;:&quot;builtin&quot;,&quot;spinner_image&quot;:&quot;https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/ajax-loader.gif&quot;,&quot;callback_next&quot;:&quot;&quot;,&quot;manage_history&quot;:&quot;enabled&quot;,&quot;has_controls_in_form&quot;:&quot;disabled&quot;,&quot;infinite_tolerance&quot;:&quot;0&quot;,&quot;max_pages&quot;:0,&quot;page&quot;:1,&quot;base_permalink&quot;:&quot;/politiques-et-conditions-generales/?wpv_view_count=409-CPID138&amp;wpv_paged=WPV_PAGE_NUM&quot;,&quot;loop&quot;:{&quot;type&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;data&quot;:&#091;&#093;,&quot;id&quot;:0}}" data-permalink="/politiques-et-conditions-generales/?wpv_view_count=409-CPID138">
+
+	
+<h3 class="nom-sport">Glissades sur tube</h3>
+<ul class="icon-tube">
+	
+		<li class="rfg-8"><strong class="icon-"></strong><strong class="details"><i>jour</i><em>0/5</em></strong></li>
+		
+	
+  <li class="pourcent ski"><strong class="details"><i>domaine skiable</i><em>0%</em></strong></li> 
+  <li class="pourcent raquettes"><strong class="details"><i>sentiers disponibles</i><em>0%</em></strong></li>
+</ul>
+<div class="message"><span><em>Fermé pour la saison</em></span><a class="bouton" href="/montagne/montagne/conditions/">Conditions complètes</a></div>
+	
+	
+</div>
+
+</div> 
+		
+          <div id="141" class="contenu">
+
+
+
+<div id="wpv-view-layout-409-CPID141" class="js-wpv-view-layout js-wpv-layout-responsive js-wpv-view-layout-409-CPID141" data-viewnumber="409-CPID141" data-pagination="{&quot;id&quot;:&quot;409&quot;,&quot;query&quot;:&quot;normal&quot;,&quot;type&quot;:&quot;disabled&quot;,&quot;effect&quot;:&quot;fade&quot;,&quot;duration&quot;:500,&quot;speed&quot;:5,&quot;pause_on_hover&quot;:&quot;disabled&quot;,&quot;stop_rollover&quot;:&quot;false&quot;,&quot;cache_pages&quot;:&quot;enabled&quot;,&quot;preload_images&quot;:&quot;enabled&quot;,&quot;preload_pages&quot;:&quot;enabled&quot;,&quot;preload_reach&quot;:1,&quot;spinner&quot;:&quot;builtin&quot;,&quot;spinner_image&quot;:&quot;https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/ajax-loader.gif&quot;,&quot;callback_next&quot;:&quot;&quot;,&quot;manage_history&quot;:&quot;enabled&quot;,&quot;has_controls_in_form&quot;:&quot;disabled&quot;,&quot;infinite_tolerance&quot;:&quot;0&quot;,&quot;max_pages&quot;:0,&quot;page&quot;:1,&quot;base_permalink&quot;:&quot;/politiques-et-conditions-generales/?wpv_view_count=409-CPID141&amp;wpv_paged=WPV_PAGE_NUM&quot;,&quot;loop&quot;:{&quot;type&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;data&quot;:&#091;&#093;,&quot;id&quot;:0}}" data-permalink="/politiques-et-conditions-generales/?wpv_view_count=409-CPID141">
+
+	
+<h3 class="nom-sport">Randonnée alpine (ascension)</h3>
+<ul class="icon-randonnee-alpine">
+	
+		
+		
+		<li class="rfg-4"><strong class="icon-"></strong><strong class="details"><i>Hors des heures d'ouverture</i><em>0/9</em></strong></li>
+		<li class="rfg-6"><strong class="icon-"></strong><strong class="details"><i>Lors des heures d'ouverture</i><em>0/8</em></strong></li>
+		
+	
+  <li class="pourcent ski"><strong class="details"><i>domaine skiable</i><em>0%</em></strong></li> 
+  <li class="pourcent raquettes"><strong class="details"><i>sentiers disponibles</i><em>0%</em></strong></li>
+</ul>
+<div class="message"><span><em>Fermé pour la saison</em></span><a class="bouton" href="/montagne/montagne/conditions/">Conditions complètes</a></div>
+	
+	
+</div>
+
+</div> 
+		
+	
+	
+	
+</div>
+</div>    
+</div>
+	
+	
+
+
+		<div data-rocket-location-hash="4be81ee5cbcdfacce98924216915f8b5" class="meteo sameheight"><h3>Météo</h3><strong class="icon-"></strong><a class="bouton meteomedia" href="https://www.meteomedia.com/ca/meteo/quebec/tingwick" target="_blank">Consultez le site <br />de MétéoMédia</a></div>
+
+	
+
+	</div>
+
+	
+
+    <div data-rocket-location-hash="ae91af7718a1c40226ebbf5191a83c89" class="pure-pusher-container">
+
+        <div data-rocket-location-hash="c26006a3a4221d1bf5ec435e66740f40" class="pure-pusher">
+
+		
+
+			<div id="page" class="site">
+
+				<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+					<!-- <section class="top-bar"> dans View Messages bienvenue/alerte -->
+
+						
+
+
+
+
+	
+  <section class="top-bar 
+
+
+
+	
+	
+		non
+	
+	
+	
+
+"> 
+	
+		
+          <div class="message"><div class="insidemessage"><p>L’enneigement a commencé! 🎉</p>
+</div></div>
+		
+	
+	
+	
+
+
+						<div class="conditions-mini">
+
+
+<div id="wpv-view-layout-355" class="js-wpv-view-layout js-wpv-layout-responsive js-wpv-view-layout-355" data-viewnumber="355" data-pagination="{&quot;id&quot;:&quot;355&quot;,&quot;query&quot;:&quot;normal&quot;,&quot;type&quot;:&quot;disabled&quot;,&quot;effect&quot;:&quot;fade&quot;,&quot;duration&quot;:500,&quot;speed&quot;:5,&quot;pause_on_hover&quot;:&quot;disabled&quot;,&quot;stop_rollover&quot;:&quot;false&quot;,&quot;cache_pages&quot;:&quot;enabled&quot;,&quot;preload_images&quot;:&quot;enabled&quot;,&quot;preload_pages&quot;:&quot;enabled&quot;,&quot;preload_reach&quot;:1,&quot;spinner&quot;:&quot;builtin&quot;,&quot;spinner_image&quot;:&quot;https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/ajax-loader.gif&quot;,&quot;callback_next&quot;:&quot;&quot;,&quot;manage_history&quot;:&quot;enabled&quot;,&quot;has_controls_in_form&quot;:&quot;disabled&quot;,&quot;infinite_tolerance&quot;:&quot;0&quot;,&quot;max_pages&quot;:0,&quot;page&quot;:1,&quot;base_permalink&quot;:&quot;/politiques-et-conditions-generales/?wpv_view_count=355&amp;wpv_paged=WPV_PAGE_NUM&quot;,&quot;loop&quot;:{&quot;type&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;data&quot;:[],&quot;id&quot;:0}}" data-permalink="/politiques-et-conditions-generales/?wpv_view_count=355">
+
+	
+<ul>
+	
+		<li class="rfg"><strong class="icon-"></strong><em>0/20</em></li>
+		<li class="rfg-2"><strong class="icon-"></strong><em>0/ 11</em></li>
+		<li class="rfg-3"><strong class="icon-"></strong><em>0/11</em></li>
+		
+	
+  <li class="pourcent"><em>Domaine skiable : 0%</em></li>
+</ul>
+	
+	
+</div>
+</div>						
+
+						<label class="pure-toggle-label" for="pure-toggle-top" data-toggle-label="top-bottom">
+
+							<span class="pure-toggle-icon"></span>
+
+						</label>
+
+					
+
+					</section>
+
+					
+
+					<header id="masthead" class="site-header">					
+
+						<div class="site-branding">
+
+							
+								<div class="logo-conteneur">
+
+									<a href="https://www.montgleason.ca/" rel="home"><img src="/wp-content/themes/montgleason/assets/images/logo_gleason.svg" alt="Mont Gleason" /></a>
+
+								</div>
+
+							
+						</div>
+
+						<div class="header-nav">
+
+								<nav id="site-navigation-secondaire" class="menu-secondaire">
+
+									<div class="menu-menu-secondaire-container"><ul id="secondaire" class="menu"><li id="menu-item-32" class="articles menu-item menu-item-type-post_type menu-item-object-page menu-item-32"><a href="https://www.montgleason.ca/promotions-nouvelles-evenements/">Promotions, nouvelles et événements</a></li>
+<li id="menu-item-45" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-45"><a href="https://www.montgleason.ca/rabais-privileges/">Rabais et privilèges</a></li>
+<li id="menu-item-15776" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15776"><a href="https://www.montgleason.ca/produits-maneige/">Produits maneige</a></li>
+<li id="menu-item-585" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-585"><a href="https://www.montgleason.ca/scolaires/">Groupes scolaires</a></li>
+<li id="menu-item-8160" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8160"><a href="https://crewdemontagne.ca/">Emplois</a></li>
+<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://www.montgleason.ca/contact/">Contact</a></li>
+</ul></div>
+								</nav>
+
+								<nav id="site-navigation" class="main-navigation">
+
+								<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><em></em><em></em><em></em></button>
+
+								<div class="menuachat">
+									<a class="reservation menu-item" target="_blank" rel="noopener noreferrer" href="https://booking.yoplanning.pro/3434ccf2-2112-4a1b-afd4-d631dd2bdff1/">
+										<em>Réservation<br />école&nbsp;de&nbsp;ski</em>
+									</a>
+									<a class="achat menu-item" target="_blank" rel="noopener noreferrer" href="https://montgleason2.resortstore.net/fr/catalogue/categories/">
+										<em>Achat<br />en&nbsp;ligne</em>
+									</a>
+								</div>			
+
+								<div class="menu-menu-principal-container"><ul id="principal" class="menu"><li id="menu-item-13489" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13489"><a href="https://www.montgleason.ca/carte-rfid/">RFID</a></li>
+<li id="menu-item-10" class="horizontal deuxcol menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-10"><a href="https://www.montgleason.ca/billets/">Billets et abonnements</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-519" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-519"><a href="https://www.montgleason.ca/billets/">Billets journaliers</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-374" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-374"><a href="https://www.montgleason.ca/billets/tarifs-journaliers/">Tarifs journaliers</a>
+		<ul class="sub-menu menu-depth-3">
+			<li id="menu-item-2854" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2854"><a href="https://www.montgleason.ca/billets/tarifs-journaliers/#ski">Ski</a></li>
+			<li id="menu-item-2855" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2855"><a href="https://www.montgleason.ca/billets/tarifs-journaliers/#glissades">Glissades</a></li>
+			<li id="menu-item-2856" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2856"><a href="https://www.montgleason.ca/billets/tarifs-journaliers/#raquette">Raquette / pédestre</a></li>
+			<li id="menu-item-2857" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2857"><a href="https://www.montgleason.ca/billets/tarifs-journaliers/#randonnee">Randonnée</a></li>
+		</ul>
+</li>
+		<li id="menu-item-6692" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-6692"><a href="https://www.montgleason.ca/cartes-cadeaux/">Cartes-Cadeaux</a>
+		<ul class="sub-menu menu-depth-3">
+			<li id="menu-item-516" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-516"><a target="_blank" href="https://montgleason2.resortstore.net/fr/catalogue/category/achat-carte-cadeau_122/">Cartes-cadeaux</a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li id="menu-item-529" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-529"><a href="https://www.montgleason.ca/billets/abonnements/">Abonnements</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-478" class="menu-item menu-item-type-post_type menu-item-object-abonnement menu-item-478"><a href="https://www.montgleason.ca/abonnement/ski-tout-temps/">Ski-Tout Temps</a></li>
+		<li id="menu-item-486" class="menu-item menu-item-type-post_type menu-item-object-abonnement menu-item-486"><a href="https://www.montgleason.ca/abonnement/presque-tout-temps/">Ski-Presque Tout Temps</a></li>
+		<li id="menu-item-477" class="menu-item menu-item-type-post_type menu-item-object-abonnement menu-item-477"><a href="https://www.montgleason.ca/abonnement/ski-soiree/">Ski-Soirée</a></li>
+		<li id="menu-item-515" class="menu-item menu-item-type-post_type menu-item-object-abonnement menu-item-515"><a href="https://www.montgleason.ca/abonnement/randonnee-alpine/">Randonnée alpine</a></li>
+		<li id="menu-item-507" class="menu-item menu-item-type-post_type menu-item-object-abonnement menu-item-507"><a href="https://www.montgleason.ca/abonnement/glissades/">Glissades LE TUBE</a></li>
+		<li id="menu-item-511" class="menu-item menu-item-type-post_type menu-item-object-abonnement menu-item-511"><a href="https://www.montgleason.ca/abonnement/raquette/">Raquette</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-13" class="horizontal menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13"><a href="https://www.montgleason.ca/montagne/">La montagne</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-68" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-68"><a href="https://www.montgleason.ca/montagne/montagne/">La montagne</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-6754" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6754"><a href="https://www.montgleason.ca/securite_et_reglements/">Sécurité et règlements</a></li>
+		<li id="menu-item-383" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-383"><a href="https://www.montgleason.ca/montagne/montagne/conditions/">Conditions de glisse</a></li>
+		<li id="menu-item-384" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-384"><a href="https://www.montgleason.ca/montagne/montagne/carte-pistes-fiche-technique/">Carte des pistes<br />et fiche technique</a></li>
+		<li id="menu-item-24825" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24825"><a href="https://www.montgleason.ca/propos/patrouille/">Patrouille</a></li>
+	</ul>
+</li>
+	<li id="menu-item-69" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-69"><a href="https://www.montgleason.ca/montagne/ski-snow/">Ski/Planche à neige</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-2172" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2172"><a href="https://www.montgleason.ca/montagne/ski-snow/pente-ecole/">Pente-École Desjardins</a></li>
+		<li id="menu-item-2171" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2171"><a href="https://www.montgleason.ca/montagne/ski-snow/parcs-neige/">Parcs à neige</a></li>
+		<li id="menu-item-2170" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2170"><a href="https://www.montgleason.ca/montagne/ski-snow/sous-bois/">Sous-bois et Forêt enchantée</a></li>
+	</ul>
+</li>
+	<li id="menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-70"><a href="https://www.montgleason.ca/montagne/autres-activites/">Autres activités</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-9734" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9734"><a href="https://www.montgleason.ca/montagne/autres-activites/sentiers-pedestres/">Sentiers pédestres (été)</a></li>
+		<li id="menu-item-26868" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26868"><a href="https://www.montgleason.ca/circuits-velo/">Circuits vélo</a></li>
+		<li id="menu-item-7207" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7207"><a href="https://www.montgleason.ca/montagne/autres-activites/sentiers-pedestres/lien-cyclable-et-pedestre/">Lien cyclable et pédestre</a></li>
+		<li id="menu-item-1795" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1795"><a href="https://www.montgleason.ca/montagne/autres-activites/glissades-tube/">Glissades sur tube</a></li>
+		<li id="menu-item-1794" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1794"><a href="https://www.montgleason.ca/montagne/autres-activites/randonnee-alpine/">Randonnée alpine</a></li>
+		<li id="menu-item-1796" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1796"><a href="https://www.montgleason.ca/montagne/autres-activites/sentiers-raquette/">Sentiers de raquette</a></li>
+		<li id="menu-item-279" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-279"><a href="https://www.montgleason.ca/services/ski-assiste/">Ski assisté</a></li>
+		<li id="menu-item-22817" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22817"><a href="https://www.montgleason.ca/propos/equipe-competition/">Équipe de compétition</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-23" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-23"><a href="https://www.montgleason.ca/services/">Services</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-13705" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13705"><a href="https://www.montgleason.ca/services/boutique-location/autres-services/">Location</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-278" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-278"><a href="https://www.montgleason.ca/services/casiers/">Casiers</a></li>
+		<li id="menu-item-274" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-274"><a href="https://www.montgleason.ca/services/boutique-location/">Boutique de location</a></li>
+	</ul>
+</li>
+	<li id="menu-item-13702" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-13702"><a href="https://www.montgleason.ca/restauration/">Restauration</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-276" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-276"><a href="https://www.montgleason.ca/services/restaurant-salles/">Restaurant et salles</a></li>
+		<li id="menu-item-275" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-275"><a href="https://www.montgleason.ca/services/wiski-pub/">WISKI PUB</a></li>
+		<li id="menu-item-13732" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13732"><a href="https://www.montgleason.ca/chalet-du-sommet-2/">Chalet du Sommet</a></li>
+	</ul>
+</li>
+	<li id="menu-item-21560" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-21560"><a href="https://www.montgleason.ca/locations-de-salles/">Entreprise / groupe</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-26630" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26630"><a href="https://www.montgleason.ca/entreprises/publicite/">Publicité &#038; affichage</a></li>
+		<li id="menu-item-26631" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26631"><a href="https://www.montgleason.ca/entreprises/billets-corporatifs/">Carnet de billets</a></li>
+		<li id="menu-item-26629" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26629"><a href="https://www.montgleason.ca/locations-de-salles/">Location de salles</a></li>
+		<li id="menu-item-25612" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25612"><a href="https://www.montgleason.ca/locations-de-salles/evenement-au-sommet/">Événement au sommet</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-22" class="horizontal deuxcol menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-22"><a href="https://www.montgleason.ca/ecole-ski/">École de ski</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-1078" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1078"><a href="https://www.montgleason.ca/ecole-ski/ecole-ski/">École de ski</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-21749" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21749"><a href="https://www.montgleason.ca/ecole-ski/ecole-ski/cours-de-groupe/">Cours de groupe</a></li>
+		<li id="menu-item-21772" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21772"><a href="https://www.montgleason.ca/ecole-ski/ecole-ski/cours-prive-2/">Cours privé / Bloc d&rsquo;heures</a></li>
+		<li id="menu-item-1092" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1092"><a href="https://www.montgleason.ca/ecole-ski/ecole-ski/forfait-initiation-tout-inclus/">Forfait initiation</a></li>
+		<li id="menu-item-21954" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21954"><a href="https://www.montgleason.ca/ecole-ski/ecole-ski/sessions-adultes/">Sessions adultes</a></li>
+		<li id="menu-item-15763" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15763"><a href="https://www.montgleason.ca/deviens-moniteur/">Deviens moniteur!</a></li>
+	</ul>
+</li>
+	<li id="menu-item-1099" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1099"><a href="https://www.montgleason.ca/ecole-ski/informations/">Informations</a>
+	<ul class="sub-menu menu-depth-2">
+		<li id="menu-item-293" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-293"><a href="https://www.montgleason.ca/ecole-ski/informations/infos-parents/">Info-parents, infos générales &#038; conditions</a></li>
+		<li id="menu-item-291" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-291"><a href="https://www.montgleason.ca/ecole-ski/informations/passe-ecole/">Passe-École</a></li>
+		<li id="menu-item-11471" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11471"><a href="https://www.montgleason.ca/demande-de-cours/">S&rsquo;inscrire à un cours</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-21" class="infos menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-21"><a href="https://www.montgleason.ca/infos-pratiques/">Infos</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-7703" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7703"><a href="https://www.montgleason.ca/gleason-brochure/">Planifiez votre saison !</a></li>
+	<li id="menu-item-309" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-309"><a href="https://www.montgleason.ca/infos-pratiques/horaire/">Horaire détaillé</a></li>
+	<li id="menu-item-310" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-310"><a href="https://www.montgleason.ca/infos-pratiques/premiere-visite/">1re visite?</a></li>
+	<li id="menu-item-15706" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15706"><a href="https://www.montgleason.ca/recuperation-dabonnements/">Récupération d’abonnements/billets</a></li>
+</ul>
+</li>
+</ul></div>
+									<div class="mobileonly-nav">
+
+										<div class="menu-menu-secondaire-container"><ul id="secondaire-mobile" class="menu"><li class="articles menu-item menu-item-type-post_type menu-item-object-page menu-item-32"><a href="https://www.montgleason.ca/promotions-nouvelles-evenements/">Promotions, nouvelles et événements</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-45"><a href="https://www.montgleason.ca/rabais-privileges/">Rabais et privilèges</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-566" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-566"><a href="https://www.montgleason.ca/rabais-privileges/privileges-abonnes-tout-temps/">Privilèges aux abonnés Tout Temps</a></li>
+	<li id="menu-item-575" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-575"><a href="https://www.montgleason.ca/rabais-privileges/interstations/">Rabais interstation</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15776"><a href="https://www.montgleason.ca/produits-maneige/">Produits maneige</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-585"><a href="https://www.montgleason.ca/scolaires/">Groupes scolaires</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8160"><a href="https://crewdemontagne.ca/">Emplois</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-42"><a href="https://www.montgleason.ca/contact/">Contact</a>
+<div class="sub-menu-wrap"><ul class="sub-menu menu-depth-1">
+	<li id="menu-item-593" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-593"><a href="https://www.montgleason.ca/contact/coordonnees/">Contact</a></li>
+	<li id="menu-item-594" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-594"><a href="https://www.montgleason.ca/contact/demande-information/">Demande d’information</a></li>
+</ul>
+</li>
+</ul></div><div class="basdepages-navigation">
+
+												<div class="menu-groupes-container"><ul id="basdepages-mobile" class="menu"><li id="menu-item-333" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-333"><a href="https://www.montgleason.ca/propos/">À PROPOS</a>
+<ul class="sub-menu">
+	<li id="menu-item-334" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-334"><a href="https://www.montgleason.ca/propos/histoire/">Notre histoire</a></li>
+	<li id="menu-item-12194" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12194"><a href="https://www.montgleason.ca/mission-vision/">Mission &#038; vision</a></li>
+	<li id="menu-item-22655" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22655"><a href="https://www.montgleason.ca/infos-pratiques/hebergement/">Hébergement</a></li>
+	<li id="menu-item-22656" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22656"><a href="https://www.montgleason.ca/collection-gleason/">Collection Gleason</a></li>
+	<li id="menu-item-339" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-339"><a href="https://www.montgleason.ca/propos/partenaires/">Partenaires</a></li>
+</ul>
+</li>
+<li id="menu-item-340" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-340"><a href="https://www.montgleason.ca/entreprises/">ENTREPRISES / GROUPES</a>
+<ul class="sub-menu">
+	<li id="menu-item-2291" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2291"><a href="https://www.montgleason.ca/locations-de-salles/">Location de salles</a></li>
+	<li id="menu-item-1950" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1950"><a href="https://www.montgleason.ca/entreprises/publicite/">Publicité &#038; affichage</a></li>
+	<li id="menu-item-2187" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2187"><a href="https://www.montgleason.ca/entreprises/billets-corporatifs/">Carnet de billets (corporatif)</a></li>
+	<li id="menu-item-26980" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26980"><a href="https://www.montgleason.ca/scolaires/">Groupes scolaires</a></li>
+	<li id="menu-item-26979" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26979"><a href="https://www.montgleason.ca/entreprises/sortie-de-groupe/">Sortie de groupe</a></li>
+</ul>
+</li>
+<li id="menu-item-22652" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-22652"><a href="https://www.montgleason.ca/confidentialite/engagements-reglements/">ENGAGEMENTS / RÈGLEMENTS</a>
+<ul class="sub-menu">
+	<li id="menu-item-338" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-338"><a href="https://www.montgleason.ca/propos/commandite/">Demande de commandite</a></li>
+	<li id="menu-item-337" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-337"><a href="https://www.montgleason.ca/propos/developpement-durable/">Développement durable</a>
+	<ul class="sub-menu">
+		<li id="menu-item-22657" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22657"><a href="https://www.montgleason.ca/transport-collectif/">Transport collectif</a></li>
+		<li id="menu-item-22654" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22654"><a href="https://www.montgleason.ca/services/bornes-electriques/">Bornes électriques</a></li>
+	</ul>
+</li>
+	<li id="menu-item-20034" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20034"><a href="https://www.montgleason.ca/confidentialite/">Politique de confidentialité</a></li>
+	<li id="menu-item-20025" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20025"><a href="https://www.montgleason.ca/confidentialite/conditions-utilisation/">Conditions d’utilisation</a></li>
+	<li id="menu-item-14726" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-14718 current_page_item menu-item-14726"><a href="https://www.montgleason.ca/politiques-et-conditions-generales/" aria-current="page">Politiques et conditions générales</a></li>
+	<li id="menu-item-22506" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22506"><a href="https://www.montgleason.ca/gdp_hydro-quebec/">Gestion de la demande de puissance – Hydro-Québec</a></li>
+</ul>
+</li>
+</ul></div></div></div>
+								</nav>
+							</div>
+
+					</header><!-- #masthead -->
+
+				<div id="content" class="site-content">
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+		
+		<div class="entete-page">			
+									<div class="image"><img src='/wp-content/uploads/2019/05/entete_defaut.jpg' alt='Politiques et conditions générales' /></div>
+								
+			<div class="hollow">
+				<span></span>
+										<h1 class="entry-title">Politiques et conditions générales</h1>
+			</div>
+		</div>			
+		<div class="entry-content">			
+			
+					
+			
+			<div class="inner-container">
+				<div id="breadcrumbs"><span><span><a href="https://www.montgleason.ca/">Accueil</a></span> &gt; <span class="breadcrumb_last" aria-current="page">Politiques et conditions générales</span></span></div>				<div class="contenu">
+					<h2 class="entry-title"><strong>Politiques et conditions générales</strong></h2>
+					<div class="wpb-content-wrapper"><div class="vc_row wpb_row vc_row-fluid"><div class="wpb_column vc_column_container vc_col-sm-12"><div class="vc_column-inner"><div class="wpb_wrapper">
+	<div class="wpb_text_column wpb_content_element" >
+		<div class="wpb_wrapper">
+			<p><span data-contrast="none">À la suite de l’achat d’un abonnement, vous avez 7 jours pour faire une demande de </span><span data-contrast="none">remboursement</span><span data-contrast="none">. </span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+<p><span data-contrast="none">Si vous dépassez ce délai, la station appliquera la politique en vigueur (voir plus bas).  </span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+<p><span data-contrast="none">Dans tous les cas, vous devez faire une demande <a href="https://www.montgleason.ca/demande-de-credit/">via notre formulaire. </a></span></p>
+<p><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+<p><span data-contrast="none">Si vous dépassez le délai de 7 jours suivant l’achat, vous devez fournir un billet médical indiquant clairement que vous ne pouvez plus pratiquer de sports de glisse pour le reste de la saison.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+<p><span data-contrast="none">Nous acceptons les professionnels de la santé suivants : médecin, physiothérapeute, ostéopathe et chiropraticien.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+<p><span data-contrast="none">Si la demande est acceptée, voici les options qui s’offrent à vous : </span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+<ol>
+<li><span data-contrast="none">Transfert de l’abonnement de la saison en cours ;</span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></li>
+<li><span data-contrast="none">Crédit </span><span data-contrast="auto">à utiliser en station ; </span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></li>
+<li><span data-contrast="auto">Remboursement </span><span data-contrast="none">si vous ne pouvez plus pratiquer de sports à long terme.</span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"><br />
+</span></li>
+</ol>
+<p><b><span data-contrast="none">Si la demande est reçue avant le 31 décembre :</span></b><span data-contrast="none"> il n’y a aucune restriction, on transfert, crédite ou rembourse l’abonnement. </span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></p>
+<p><b><span data-contrast="none">À partir du 1</span></b><b><span data-contrast="none">er</span></b><b><span data-contrast="none"> janvier :</span></b><span data-contrast="none"> Il n’y a plus de transfert possible. Vous pouvez seulement avoir un crédit ou un remboursement (calculé au prorata de l’utilisation de l’abonnement). </span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></p>
+<p><b><span data-contrast="none">1</span></b><b><span data-contrast="none">er</span></b><b><span data-contrast="none"> février jusqu’à la fin de saison :</span></b> <span data-contrast="auto">Aucun transfert, crédit ou remboursement possible. </span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></p>
+<p><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></p>
+<p><span data-contrast="none">*À noter que la station se réserve le droit de traiter les demandes de remboursement à la fin de la saison. </span><span data-ccp-props="{&quot;201341983&quot;:2,&quot;335551550&quot;:6,&quot;335551620&quot;:6,&quot;335559739&quot;:200,&quot;335559740&quot;:30}"> </span></p>
+<p><span data-contrast="auto">** </span><span data-contrast="none">Des frais d’administration de 30$ + taxes s’appliqueront.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559739&quot;:200,&quot;335559740&quot;:276}"> </span></p>
+
+		</div>
+	</div>
+</div></div></div></div>
+</div>				</div>
+			</div>
+		</div><!-- .entry-content -->
+
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+
+
+
+	</div><!-- #content -->
+
+
+
+	<footer id="colophon" class="site-footer clear">
+
+		
+
+		<section class="footer-infolettre">
+
+			<div class="inner-container">
+
+				<p>Soyez les premiers informés des <strong>promotions exclusives</strong>, des <strong>rabais-surprises</strong> et des dernières <strong>nouvelles!</strong></p>
+
+				<form action="https://app.cyberimpact.com/optin" method="post" accept-charset="utf-8" class="newsletter clear">
+    				<fieldset>
+						<div>
+							<input type="email" id="ci_email" name="ci_email" maxlength="255" placeholder="Votre courriel" required="" class="newsletter-field"/>
+							<input type="submit" value="Inscrivez-vous!" aria-label="Inscrivez-vous à l'infolettre" class="newsletter-btn" />
+						</div>
+						<div style="display:block; visibility:hidden; height:1px;">
+							<input type="hidden" id="ci_groups" name="ci_groups" value="2"/>
+							<input type="hidden" id="ci_account" name="ci_account" value="380df885-286c-4e6b-2543-cb54e27ed418"/>
+							<input type="hidden" id="ci_language" name="ci_language" value="fr_ca"/>
+							<input type="hidden" id="ci_sent_url" name="ci_sent_url" value=""/>
+							<input type="hidden" id="ci_error_url" name="ci_error_url" value="" />
+							<input type="hidden" id="ci_confirm_url" name="ci_confirm_url" value="" />
+						</div>
+					</fieldset>
+				</form><!-- 				<form class="newsletter clear" method="get" action="https://us8.list-manage.com/subscribe" target="_blank">
+
+					<input type="hidden" name="u" value="313206d1fe0bc240596074022" />
+
+					<input type="hidden" name="id" value="0d271a8570" />
+
+					<input id="txtNewsletter" type="email" class="newsletter-field" placeholder="Votre courriel" name="MERGE0" />
+
+					<button class="newsletter-btn">Inscrivez-vous!</button>
+
+				</form> -->
+			</div>
+
+		</section>
+
+		
+
+		<section class="footer-infos clear">
+
+			<div class="footer-contact sameheight">
+
+				<div class="wrapper">
+
+					<div class="adresse">180, chemin Gleason<br>Tingwick (Québec) J0A 1L0</div>
+
+					<div class="mediassociaux desktoponly"><a class="facebook" href="https://www.facebook.com/montgleason" target="_blank"><em>Facebook</em></a><a class="instagram" href="http://instagram.com/montgleason" target="_blank"><em>Instagram</em></a><a  class="tripadvisor" href="https://www.tripadvisor.ca/Attraction_Review-g8028657-d8394856-Reviews-Gleason-Saint_Remi_de_Tingwick_Quebec.html" target="_blank"><em>TripAdvisor</em></a></div>
+
+					<div class="ecrivez"><a class="bouton" href="/contact/demande-information/">Écrivez-nous</a></div>
+
+					<div class="telephone"><a class="bouton" href="tel:18193592300">819 359-2300</a></div>
+
+					<div class="mediassociaux mobileonly"><a class="facebook" href="https://www.facebook.com/montgleason" target="_blank"><em>Facebook</em></a><a class="instagram" href="http://instagram.com/montgleason" target="_blank"><em>Instagram</em></a><a  class="tripadvisor" href="https://www.tripadvisor.ca/Attraction_Review-g8028657-d8394856-Reviews-Gleason-Saint_Remi_de_Tingwick_Quebec.html" target="_blank"><em>TripAdvisor</em></a></div>
+
+				</div>
+
+			</div>
+
+			<div class="footer-menu sameheight">
+
+				<div class="wrapper">
+
+					<nav id="site-navigation-basdepages" class="basdepages-navigation">
+
+							<div class="menu-groupes-container"><ul id="basdepages" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-333"><a href="https://www.montgleason.ca/propos/">À PROPOS</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-334"><a href="https://www.montgleason.ca/propos/histoire/">Notre histoire</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12194"><a href="https://www.montgleason.ca/mission-vision/">Mission &#038; vision</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22655"><a href="https://www.montgleason.ca/infos-pratiques/hebergement/">Hébergement</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22656"><a href="https://www.montgleason.ca/collection-gleason/">Collection Gleason</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-339"><a href="https://www.montgleason.ca/propos/partenaires/">Partenaires</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-340"><a href="https://www.montgleason.ca/entreprises/">ENTREPRISES / GROUPES</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2291"><a href="https://www.montgleason.ca/locations-de-salles/">Location de salles</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1950"><a href="https://www.montgleason.ca/entreprises/publicite/">Publicité &#038; affichage</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2187"><a href="https://www.montgleason.ca/entreprises/billets-corporatifs/">Carnet de billets (corporatif)</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26980"><a href="https://www.montgleason.ca/scolaires/">Groupes scolaires</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-26979"><a href="https://www.montgleason.ca/entreprises/sortie-de-groupe/">Sortie de groupe</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-22652"><a href="https://www.montgleason.ca/confidentialite/engagements-reglements/">ENGAGEMENTS / RÈGLEMENTS</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-338"><a href="https://www.montgleason.ca/propos/commandite/">Demande de commandite</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-337"><a href="https://www.montgleason.ca/propos/developpement-durable/">Développement durable</a>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22657"><a href="https://www.montgleason.ca/transport-collectif/">Transport collectif</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22654"><a href="https://www.montgleason.ca/services/bornes-electriques/">Bornes électriques</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20034"><a href="https://www.montgleason.ca/confidentialite/">Politique de confidentialité</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20025"><a href="https://www.montgleason.ca/confidentialite/conditions-utilisation/">Conditions d’utilisation</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-14718 current_page_item menu-item-14726"><a href="https://www.montgleason.ca/politiques-et-conditions-generales/" aria-current="page">Politiques et conditions générales</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22506"><a href="https://www.montgleason.ca/gdp_hydro-quebec/">Gestion de la demande de puissance – Hydro-Québec</a></li>
+</ul>
+</li>
+</ul></div>
+					</nav>
+
+				</div>
+
+			</div>			
+
+		</section>
+
+		
+
+		<section class="footer-bas clear">
+
+			<div class="footer-politique">
+
+				<div class="wrapper">
+
+					<a href="/confidentialite/">Politique de confidentialité</a>
+
+					<a href="https://crewdemontagne.ca/employe/" target="_blank" class="employe">Zone employé</a>
+
+				</div>
+
+			</div>
+
+			<div class="footer-copyright">
+
+				<div class="wrapper">
+
+					© Mont Gleason. Tous droits réservés 2026. Réalisation <a href="https://absolu.ca/" target="_blank">Absolu</a> & <a href="https://www.vertisoftpme.com/" target="_blank">Vertisoft</a>
+
+				</div>
+
+			</div>			
+
+		</section>
+
+		
+
+	</footer>
+
+</div><!-- #page -->
+
+
+
+
+<script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">
+const wpvViewHead = document.getElementsByTagName( "head" )[ 0 ];
+const wpvViewExtraCss = document.createElement( "style" );
+wpvViewExtraCss.textContent = '<!--[if IE 7]><style>.wpv-pagination { *zoom: 1; }</style><![endif]-->';
+wpvViewHead.appendChild( wpvViewExtraCss );
+</script>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/montgleason/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="responsive-lightbox-prettyphoto-js" src="https://www.montgleason.ca/wp-content/plugins/responsive-lightbox/assets/prettyphoto/jquery.prettyPhoto.min.js?ver=2.7.13"></script>
+<script id="underscore-js" src="https://www.montgleason.ca/wp-includes/js/underscore.min.js?ver=1.13.8"></script>
+<script data-minify="1" id="responsive-lightbox-infinite-scroll-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/responsive-lightbox/js/infinite-scroll.js?ver=1796395485"></script>
+<script id="dompurify-js" src="https://www.montgleason.ca/wp-content/plugins/responsive-lightbox/assets/dompurify/purify.min.js?ver=3.5.0"></script>
+<script id="responsive-lightbox-sanitizer-js-before">
+window.RLG = window.RLG || {}; window.RLG.sanitizeAllowedHosts = ["youtube.com","www.youtube.com","youtu.be","vimeo.com","player.vimeo.com"];
+//# sourceURL=responsive-lightbox-sanitizer-js-before
+</script>
+<script data-minify="1" id="responsive-lightbox-sanitizer-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/responsive-lightbox/js/sanitizer.js?ver=1791316438"></script>
+<script id="responsive-lightbox-js-before">
+var rlArgs = {"script":"prettyphoto","selector":"prettyPhoto","customEvents":"","activeGalleries":true,"animationSpeed":"normal","slideshow":false,"slideshowDelay":5000,"slideshowAutoplay":false,"opacity":"0.75","showTitle":false,"allowResize":true,"allowExpand":false,"width":1080,"height":720,"separator":"\/","theme":"pp_default","horizontalPadding":20,"hideFlash":false,"wmode":"opaque","videoAutoplay":false,"modal":false,"deeplinking":false,"overlayGallery":false,"keyboardShortcuts":true,"social":false,"woocommerce_gallery":false,"ajaxurl":"https:\/\/www.montgleason.ca\/wp-admin\/admin-ajax.php","nonce":"7c178abb3f","preview":false,"postId":14718,"scriptExtension":false};
+
+//# sourceURL=responsive-lightbox-js-before
+</script>
+<script data-minify="1" id="responsive-lightbox-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/responsive-lightbox/js/front.js?ver=1791316438"></script>
+<script id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/covid/politique-saison-garantie-corporatif/|/entete-accueil/cours-de-groupe-en-prevente/|/covid/reponses-aux-question-les-plus-frequentes/|/entete-accueil/8648/|/achat/|/profil/|/pistes-ouvertes/bref/|/formations-reinitialisation-reussie/|/formations-inscription-connexion/|/formations-inscription-reussie/|/formations-reinitialiser-mot-de-passe/|/formations-profil/|/formations/|/wp-login.php/|/formations-connexion/|/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://www.montgleason.ca","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script data-minify="1" id="montgleason-navigation-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/navigation.js?ver=1791316438"></script>
+<script data-minify="1" id="montgleason-matcheight-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/jquery.matchHeight.js?ver=1791316438"></script>
+<script data-minify="1" id="montgleason-js-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/scripts.js?ver=1791316438"></script>
+<script data-minify="1" id="tabs-js-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/jquery.responsiveTabs.js?ver=1791316438"></script>
+<script data-minify="1" id="montgleason-skip-link-focus-fix-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/skip-link-focus-fix.js?ver=1791316438"></script>
+<script data-minify="1" id="sticky-header-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/sticky-header.js?ver=1791316438"></script>
+<script id="pplb_logout_js-js-extra">
+var pplb_ajax = {"ajaxurl":"https://www.montgleason.ca/wp-admin/admin-ajax.php"};
+//# sourceURL=pplb_logout_js-js-extra
+</script>
+<script data-minify="1" id="pplb_logout_js-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/protected-posts-logout-button/logout.js?ver=1791316438"></script>
+<script id="wpb_composer_front_js-js" src="https://www.montgleason.ca/wp-content/plugins/js_composer/assets/js/dist/js_composer_front.min.js?ver=8.7.3"></script>
+<script id="jquery-ui-core-js" src="https://www.montgleason.ca/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3"></script>
+<script id="jquery-ui-datepicker-js" src="https://www.montgleason.ca/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.13.3"></script>
+<script id="jquery-ui-mouse-js" src="https://www.montgleason.ca/wp-includes/js/jquery/ui/mouse.min.js?ver=1.13.3"></script>
+<script id="jquery-ui-slider-js" src="https://www.montgleason.ca/wp-includes/js/jquery/ui/slider.min.js?ver=1.13.3"></script>
+<script data-minify="1" id="jquery-touch-punch-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-includes/js/jquery/jquery.ui.touch-punch.js?ver=1791316438"></script>
+<script id="mediaelement-core-js-before">
+var mejsL10n = {"language":"fr","strings":{"mejs.download-file":"T\u00e9l\u00e9charger le fichier","mejs.install-flash":"Vous utilisez un navigateur qui n\u2019a pas le lecteur Flash activ\u00e9 ou install\u00e9. Veuillez activer votre extension Flash ou t\u00e9l\u00e9charger la derni\u00e8re version \u00e0 partir de cette adresse\u00a0: https://get.adobe.com/flashplayer/","mejs.fullscreen":"Plein \u00e9cran","mejs.play":"Lecture","mejs.pause":"Pause","mejs.time-slider":"Curseur de temps","mejs.time-help-text":"Utilisez les fl\u00e8ches droite/gauche pour avancer d\u2019une seconde, haut/bas pour avancer de dix secondes.","mejs.live-broadcast":"\u00c9mission en direct","mejs.volume-help-text":"Utilisez les fl\u00e8ches haut/bas pour augmenter ou diminuer le volume.","mejs.unmute":"R\u00e9activer le son","mejs.mute":"Muet","mejs.volume-slider":"Curseur de volume","mejs.video-player":"Lecteur vid\u00e9o","mejs.audio-player":"Lecteur audio","mejs.captions-subtitles":"L\u00e9gendes/Sous-titres","mejs.captions-chapters":"Chapitres","mejs.none":"Aucun","mejs.afrikaans":"Afrikaans","mejs.albanian":"Albanais","mejs.arabic":"Arabe","mejs.belarusian":"Bi\u00e9lorusse","mejs.bulgarian":"Bulgare","mejs.catalan":"Catalan","mejs.chinese":"Chinois","mejs.chinese-simplified":"Chinois (simplifi\u00e9)","mejs.chinese-traditional":"Chinois (traditionnel)","mejs.croatian":"Croate","mejs.czech":"Tch\u00e8que","mejs.danish":"Danois","mejs.dutch":"N\u00e9erlandais","mejs.english":"Anglais","mejs.estonian":"Estonien","mejs.filipino":"Filipino","mejs.finnish":"Finnois","mejs.french":"Fran\u00e7ais","mejs.galician":"Galicien","mejs.german":"Allemand","mejs.greek":"Grec","mejs.haitian-creole":"Cr\u00e9ole ha\u00eftien","mejs.hebrew":"H\u00e9breu","mejs.hindi":"Hindi","mejs.hungarian":"Hongrois","mejs.icelandic":"Islandais","mejs.indonesian":"Indon\u00e9sien","mejs.irish":"Irlandais","mejs.italian":"Italien","mejs.japanese":"Japonais","mejs.korean":"Cor\u00e9en","mejs.latvian":"Letton","mejs.lithuanian":"Lituanien","mejs.macedonian":"Mac\u00e9donien","mejs.malay":"Malais","mejs.maltese":"Maltais","mejs.norwegian":"Norv\u00e9gien","mejs.persian":"Perse","mejs.polish":"Polonais","mejs.portuguese":"Portugais","mejs.romanian":"Roumain","mejs.russian":"Russe","mejs.serbian":"Serbe","mejs.slovak":"Slovaque","mejs.slovenian":"Slov\u00e9nien","mejs.spanish":"Espagnol","mejs.swahili":"Swahili","mejs.swedish":"Su\u00e9dois","mejs.tagalog":"Tagalog","mejs.thai":"Thai","mejs.turkish":"Turc","mejs.ukrainian":"Ukrainien","mejs.vietnamese":"Vietnamien","mejs.welsh":"Ga\u00e9lique","mejs.yiddish":"Yiddish"}};
+//# sourceURL=mediaelement-core-js-before
+</script>
+<script id="mediaelement-core-js" src="https://www.montgleason.ca/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.17"></script>
+<script id="mediaelement-migrate-js" src="https://www.montgleason.ca/wp-includes/js/mediaelement/mediaelement-migrate.min.js?ver=7.0.9"></script>
+<script id="mediaelement-js-extra">
+var _wpmejsSettings = {"pluginPath":"/wp-includes/js/mediaelement/","classPrefix":"mejs-","stretching":"responsive","audioShortcodeLibrary":"mediaelement","videoShortcodeLibrary":"mediaelement"};
+//# sourceURL=mediaelement-js-extra
+</script>
+<script id="wp-mediaelement-js" src="https://www.montgleason.ca/wp-includes/js/mediaelement/wp-mediaelement.min.js?ver=7.0.9"></script>
+<script id="wp-util-js-extra">
+var _wpUtilSettings = {"ajax":{"url":"/wp-admin/admin-ajax.php"}};
+//# sourceURL=wp-util-js-extra
+</script>
+<script id="wp-util-js" src="https://www.montgleason.ca/wp-includes/js/wp-util.min.js?ver=7.0.9"></script>
+<script id="backbone-js" src="https://www.montgleason.ca/wp-includes/js/backbone.min.js?ver=1.6.1"></script>
+<script id="wp-playlist-js" src="https://www.montgleason.ca/wp-includes/js/mediaelement/wp-playlist.min.js?ver=7.0.9"></script>
+<script id="views-blocks-frontend-js-extra">
+var wpv_pagination_local = {"front_ajaxurl":"https://www.montgleason.ca/wp-admin/admin-ajax.php","calendar_image":"https://www.montgleason.ca/wp-content/plugins/wp-views/embedded/res/img/calendar.gif","calendar_text":"S\u00e9lectionnez une date","datepicker_min_date":null,"datepicker_max_date":null,"datepicker_min_year":"1582","datepicker_max_year":"3000","resize_debounce_tolerance":"100","datepicker_style_url":"https://www.montgleason.ca/wp-content/plugins/wp-views/vendor/toolset/toolset-common/toolset-forms/css/wpt-jquery-ui/jquery-ui-1.11.4.custom.css","wpmlLang":""};
+//# sourceURL=views-blocks-frontend-js-extra
+</script>
+<script data-minify="1" id="views-blocks-frontend-js" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/plugins/wp-views/public/js/views-frontend.js?ver=1791316438"></script>
+
+
+
+
+
+<!-- / pure-drawer top -->
+
+        </div>
+
+    </div>
+
+    <label class="pure-overlay" for="pure-toggle-top" data-overlay="left"></label>
+
+</div>
+
+
+
+<!-- Isotope + hash url https://codepen.io/desandro/pen/vErxXj -->
+
+<script data-minify="1" src="https://www.montgleason.ca/wp-content/cache/min/1/wp-content/themes/montgleason/assets/js/listes-filtres.js?ver=1791316438" type="text/javascript"></script>
+
+
+
+
+
+
+<script>var rocket_beacon_data = {"ajax_url":"https:\/\/www.montgleason.ca\/wp-admin\/admin-ajax.php","nonce":"4ab9d05c80","url":"https:\/\/www.montgleason.ca\/politiques-et-conditions-generales","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script data-name="wpr-wpr-beacon" src='https://www.montgleason.ca/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js' async></script></body>
+
+</html>
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1796774738 -->

@@ -1,0 +1,1059 @@
+﻿
+<!DOCTYPE html>
+<html dir="ltr" lang="en" class="no-js usn remove-breadcrumbs remove-new-tab-icon">
+<head>
+            <!-- Google Analytics -->
+        <link rel="dns-prefetch" href="//www.google-analytics.com">
+        <!-- Google Tag Manager -->
+        <link rel="dns-prefetch" href="//www.googletagmanager.com">
+
+
+    <!-- Google Fonts -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="preconnect" href="//fonts.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
+<link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
+<!-- Google -->
+<link rel="dns-prefetch" href="//www.gstatic.com">
+<link rel="preconnect" href="//www.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="//www.google.com">
+<link rel="preconnect" href="//www.google.com" crossorigin>
+<!-- Icons -->
+<link rel="preload" href="/css/uskinned/icons/ionicons.woff2?v=4.5.4" as="font" type="font/woff2" crossorigin>
+
+<style>
+.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; }
+.embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.global-hours .text-left {
+    text-align: center !important;
+}
+.weather-conditions .code-item {
+    text-align: center;
+}
+.weather-conditions .code-item span {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 10px;
+}
+
+.temp, .wind, .snow {
+    font-weight: 900;
+    font-size: 18px;
+    vertical-align: middle;
+    line-height: 1;
+    margin-bottom: -2px;
+}
+
+.temp:before, .wind:before, .snow:before {
+    content:'';
+    display: inline-block;
+    margin-right: 8px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    vertical-align: middle;
+    margin-top: -2px;
+}
+
+.temp:before {
+    background-image: url(/media/ok0b3fhi/temperature-icon.png);
+    width: 23px;
+    height: 30px;
+}
+
+.wind:before {
+    background-image: url(/media/1e3gf5d0/wind-icon.png);
+    width: 30px;
+    height: 30px;
+}
+
+.snow:before {
+    background-image: url(/media/codohpow/snow-icon.png);
+    width: 27px;
+    height: 30px;
+}
+
+@media (min-width: 992px) {
+    .component.usn_cmp_splitcomponent.hours-weather .container-fluid .item_block.usn_cmp_text .info {
+        max-width: none;
+        padding: 10px 15px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .global-hours .text-left {
+        text-align: left !important;
+    }
+    .weather-conditions .code-item {
+        text-align: right;
+    }
+    .weather-conditions .code-item span {
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0 0 0 25px;
+    }
+}
+
+@media (min-width: 1279px) {
+    body.header-06-lg header#site-header nav.main {
+        position: relative !important;
+        left: auto !important;
+        transform: none !important;
+        width: auto !important;
+    }
+}
+
+@media (min-width: 1500px) {
+    body.header-06-lg header#site-header nav.main {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: calc(100% - 400px) !important;
+    }
+    
+    nav.main > ul {
+        justify-content: center;
+    }
+}
+
+footer#site-footer {
+    background: transparent !important;
+    background-image: url(/media/aghpp5d2/pebblecreek_mountain-opt.png?format=webp&quality=80) !important;
+    background-size: auto !important;
+    background-repeat: no-repeat !important;
+    margin-top: -150px;
+    padding-top: 150px;
+}
+
+@media (min-width: 0) and (max-width: 575px) {
+    footer#site-footer {
+        padding-bottom: 0 !important;
+    }
+}
+
+@media (min-width: 576px) {
+    footer#site-footer {
+        padding-bottom: 0 !important;
+    }
+    
+    nav.footer-navigation ul li:last-child {
+        display: block;
+        padding: 0 0 10px;
+    }
+}
+
+@media (min-width: 768px) {
+    nav.footer-navigation ul li:last-child.site-credit {
+        padding: 20px 0 10px;
+    }
+}
+
+footer#site-footer .footer-item.mb-0 {
+    margin-bottom: 13px !important;
+}
+
+footer#site-footer .footer-item:last-child.mb-0 {
+    margin-bottom: 0 !important;
+}
+
+@media (min-width: 768px) {
+    footer#site-footer .footer-item.mb-0 {
+        margin-bottom: 30px !important;
+    }
+}
+
+nav.footer-navigation {
+    padding: 0 !important;
+}
+
+footer#site-footer span.heading {
+    font-size: 20px;
+}
+
+#site-content section.content:last-of-type {
+    padding: 30px 0 200px;
+}
+
+    #site-content section.content:last-of-type section.content {
+        padding: 0;
+    }
+
+@media (min-width: 768px) {
+    #site-content section.content:last-of-type {
+        padding: 40px 0 200px;
+    }
+}
+@media (min-width: 992px) {
+    #site-content section.content:last-of-type {
+        padding: 50px 0 200px;
+    }
+}
+@media (min-width: 1200px) {
+    #site-content section.content:last-of-type {
+        padding: 60px 0 250px;
+    }
+    
+    footer#site-footer {
+        padding-top: 50px;
+    }
+    
+    footer#site-footer > .container {
+        padding-top: 120px !important;
+    }
+}
+
+.hours-weather.content {
+    padding: 10px 0 !important;
+}
+</style><style>
+.bullets {
+    max-width: 400px;
+    margin: auto;
+}
+.bullet-column {
+    max-width: 150px;
+    display: inline-block;
+    vertical-align: top;
+    text-align: left;
+}
+
+.bullet-column:first-of-type {
+    margin-right: 20px;
+}
+
+.bullet-column ul {
+    margin: 0 !important;
+    list-style: none;
+}
+
+.bullet-column ul li {
+    margin-bottom:12px;
+}
+
+.bullet-column ul li img {
+    max-width: 25px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+</style>
+    
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=2">
+        <link rel="canonical" href="https://pebblecreekskiarea.com/the-mountain/trails-grooming/" />
+    <title>Trails &amp; Grooming | Pebble Creek</title>
+    <meta name="description" content="">
+            <link rel="alternate" href="https://pebblecreekskiarea.com/the-mountain/trails-grooming/" hreflang="en-us" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Trails &amp; Grooming | Pebble Creek" />
+    <meta property="og:image" content="https://pebblecreekskiarea.com/media/huegxhu0/dsc_7543-1.jpg" />
+    <meta property="og:url" content="https://pebblecreekskiarea.com/the-mountain/trails-grooming/" />
+    <meta property="og:description" content="" />
+    <meta property="og:site_name" content="Pebble Creek" />
+    <meta name="robots" content="index,follow">
+
+    
+<link href="/DependencyHandler.axd?s=L2Nzcy9saWJyYXJpZXMvYm9vdHN0cmFwLm1pbi5jc3M7L2Nzcy9saWJyYXJpZXMvc2xpY2stY2Fyb3VzZWwubWluLmNzczsvY3NzL2xpYnJhcmllcy9la2tvLWxpZ2h0Ym94Lm1pbi5jc3M7L2Nzcy91c2tpbm5lZC9pY29ucy9pY29ucy5jc3M7L2Nzcy91c2tpbm5lZC9iYXNlL3RoZW1lLmNzczsvY3NzL3Vza2lubmVkL2Jhc2UvcGx1Z2lucy5jc3M7L2Nzcy91c2tpbm5lZC9iYXNlL3R5cG9ncmFwaHkuY3NzOy9jc3MvdXNraW5uZWQvbGF5b3V0cy9ib2R5LmNzczsvY3NzL3Vza2lubmVkL2xheW91dHMvaGVhZGVyLmNzczsvY3NzL3Vza2lubmVkL2xheW91dHMvZm9vdGVyLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9hbGxfbmF2LmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfYnJlYWRjcnVtYi5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL25hdmlnYXRpb24vbmF2X2J1cmdlci5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL25hdmlnYXRpb24vbmF2X2N0YS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL25hdmlnYXRpb24vbmF2X21haW4uY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9zZWNvbmRhcnkuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9zdWIuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9wYWdpbmF0aW9uLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfcXVpY2stbGlua3MuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9zaXRlbWFwLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfc29jaWFsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfZm9vdGVyLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL2FsbF9wYy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19hbGVydHMuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfYW5jaG9ycy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19iYW5uZXIuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfY29kZWJsb2NrLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL3BjX2N0YS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19kYXRhLWxpc3QuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfZm9ybXMuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfZ2FsbGVyeS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19pbnN0YWdyYW0tZmVlZC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19ncmlkLmNzczs&amp;t=Css&amp;cdv=1062595361" media="screen" type="text/css" rel="stylesheet"/><link href="/DependencyHandler.axd?s=L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19saW5rcy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19saXN0aW5nLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL3BjX3BvZHMuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfc3BsaXQuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfdGFicy1hY2NvcmRpb25zLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL3BjX3dpbmRvd3MuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9zaXRld2lkZS1wb2RzL2FsbF9zd3AuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9mb3Jtcy9hbGxfZm9ybXMuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9mb3Jtcy9mb3JtX2NvbnRhY3QuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9mb3Jtcy9mb3JtX2xvZ2luLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvZm9ybXMvZm9ybV9uZXdzbGV0dGVyLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvZm9ybXMvZm9ybV9zaXRlLXNlYXJjaC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL2Zvcm1zL2Zvcm1fbG9hZGluZy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvYWxsX21pc2MuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9taXNjL21pc2NfYXV0aG9ycy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19iYWNrLXRvLXRvcC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19idXR0b25zLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX2ltYWdlcy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19sYXp5ZnJhbWUtdmlkZW8uY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9taXNjL21pc2NfbGlnaHRib3guY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9taXNjL21pc2NfbGlua3MuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9taXNjL21pc2NfbWV0YS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19ub3RpZmljYXRpb24uY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9taXNjL21pc2Nfb3ZlcmxheS1pY29ucy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19zY3JvbGwtcHJvbXB0LmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX3RhYmxlcy5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19kaXJlY3Rpb25zLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvc2hvcC9hbGxfc2hvcC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3Nob3Avc2hvcF9zbmlwY2FydC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3Nob3Avc2hvcF9lY3dpZC5jc3M7&amp;t=Css&amp;cdv=1062595361" media="screen" type="text/css" rel="stylesheet"/><link href="/DependencyHandler.axd?s=L2Nzcy91c2tpbm5lZC9sYXlvdXRzL2JvZHktc21hbGwuY3NzOy9jc3MvdXNraW5uZWQvbGF5b3V0cy9oZWFkZXItc21hbGwuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9jdGEtc21hbGwuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9tYWluLXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfc2Vjb25kYXJ5LXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL2FsbF9wYy1zbWFsbC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19hbmNob3JzLXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL3BjX2Jhbm5lci1zbWFsbC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY193aW5kb3dzLXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX2JhY2stdG8tdG9wLXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX25vdGlmaWNhdGlvbi1zbWFsbC5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19zY3JvbGwtcHJvbXB0LXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX2RpcmVjdGlvbnMtc21hbGwuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9zaG9wL2FsbF9zaG9wLXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvc2hvcC9zaG9wX3NuaXBjYXJ0LXNtYWxsLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvc2hvcC9zaG9wX2Vjd2lkLXNtYWxsLmNzczs&amp;t=Css&amp;cdv=1062595361" media="screen and (min-width:0) and (max-width:1199px)" type="text/css" rel="stylesheet"/><link href="/DependencyHandler.axd?s=L2Nzcy91c2tpbm5lZC9sYXlvdXRzL2JvZHktbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbGF5b3V0cy9oZWFkZXItbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9idXJnZXItbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9jdGEtbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9uYXZpZ2F0aW9uL25hdl9tYWluLWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfc2Vjb25kYXJ5LWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbmF2aWdhdGlvbi9uYXZfc29jaWFsLWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL2FsbF9wYy1sYXJnZS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19hbmNob3JzLWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvcGFnZS1jb21wb25lbnRzL3BjX2Jhbm5lci1sYXJnZS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL3BhZ2UtY29tcG9uZW50cy9wY19kYXRhLWxpc3QtbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfbGlua3MtbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfc3BsaXQtbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9wYWdlLWNvbXBvbmVudHMvcGNfd2luZG93cy1sYXJnZS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL2Zvcm1zL2FsbF9mb3Jtcy1sYXJnZS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL2Zvcm1zL2Zvcm1fbG9naW4tbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9mb3Jtcy9mb3JtX25ld3NsZXR0ZXItbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9mb3Jtcy9mb3JtX3NpdGUtc2VhcmNoLWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX2JhY2stdG8tdG9wLWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX25vdGlmaWNhdGlvbi1sYXJnZS5jc3M7L2Nzcy91c2tpbm5lZC9tb2R1bGVzL21pc2MvbWlzY19zY3JvbGwtcHJvbXB0LWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvbWlzYy9taXNjX2RpcmVjdGlvbnMtbGFyZ2UuY3NzOy9jc3MvdXNraW5uZWQvbW9kdWxlcy9zaG9wL2FsbF9zaG9wLWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvc2hvcC9zaG9wX3NuaXBjYXJ0LWxhcmdlLmNzczsvY3NzL3Vza2lubmVkL21vZHVsZXMvc2hvcC9zaG9wX2Vjd2lkLWxhcmdlLmNzczs&amp;t=Css&amp;cdv=1062595361" media="screen and (min-width:1200px)" type="text/css" rel="stylesheet"/><link href="/css/uskinned/generated/023ac028-d30d-4c11-ac65-ca1617e13673.css?version=639274958816600000" media="screen" type="text/css" rel="stylesheet"/><link href="/DependencyHandler.axd?s=L2Nzcy91c2tpbm5lZC9wcmludC5jc3M7&amp;t=Css&amp;cdv=1062595361" media="print" type="text/css" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="/css/overrides.min.css" media="screen" />
+
+            <link rel="shortcut icon" href="/media/pjihivy5/pebble-creek-icon.png?width=32&height=32" type="image/png">
+        <link rel="apple-touch-icon" sizes="57x57" href="/media/pjihivy5/pebble-creek-icon.png?width=57&height=57">
+        <link rel="apple-touch-icon" sizes="60x60" href="/media/pjihivy5/pebble-creek-icon.png?width=60&height=60">
+        <link rel="apple-touch-icon" sizes="72x72" href="/media/pjihivy5/pebble-creek-icon.png?width=72&height=72">
+        <link rel="apple-touch-icon" sizes="76x76" href="/media/pjihivy5/pebble-creek-icon.png?width=76&height=76">
+        <link rel="apple-touch-icon" sizes="114x114" href="/media/pjihivy5/pebble-creek-icon.png?width=114&height=114">
+        <link rel="apple-touch-icon" sizes="120x120" href="/media/pjihivy5/pebble-creek-icon.png?width=120&height=120">
+        <link rel="apple-touch-icon" sizes="144x144" href="/media/pjihivy5/pebble-creek-icon.png?width=144&height=144">
+        <link rel="apple-touch-icon" sizes="152x152" href="/media/pjihivy5/pebble-creek-icon.png?width=152&height=152">
+        <link rel="apple-touch-icon" sizes="180x180" href="/media/pjihivy5/pebble-creek-icon.png?width=180&height=180">
+        <link rel="icon" type="image/png" href="/media/pjihivy5/pebble-creek-icon.png?width=16&height=16" sizes="16x16">
+        <link rel="icon" type="image/png" href="/media/pjihivy5/pebble-creek-icon.png?width=32&height=32" sizes="32x32">
+        <link rel="icon" type="image/png" href="/media/pjihivy5/pebble-creek-icon.png?width=96&height=96" sizes="96x96">
+        <link rel="icon" type="image/png" href="/media/pjihivy5/pebble-creek-icon.png?width=192&height=192" sizes="192x192">
+        <meta name="msapplication-square70x70logo" content="/media/pjihivy5/pebble-creek-icon.png?width=70&height=70" />
+        <meta name="msapplication-square150x150logo" content="/media/pjihivy5/pebble-creek-icon.png?width=150&height=150" />
+        <meta name="msapplication-wide310x150logo" content="/media/pjihivy5/pebble-creek-icon.png?width=310&height=150" />
+        <meta name="msapplication-square310x310logo" content="/media/pjihivy5/pebble-creek-icon.png?width=310&height=310" />
+
+
+    
+
+            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-E6ZBM66D0J"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-E6ZBM66D0J');
+        </script>
+        <!-- Google Tag Manager -->
+        <script>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-MX4TCB2');</script>
+        <!-- End Google Tag Manager -->
+
+
+</head>
+<body 
+    
+
+ class="body-bg body-bg-solid header-06-lg header-03-sm show_header-on-scroll-lg show_header-on-scroll-sm directional-icons-arrow              content-underline-link content-underline-link-hover footer-underline-link footer-underline-link-hover   "
+
+>
+
+
+            <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX4TCB2"
+                    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
+
+
+
+    <!-- Skip to content -->
+    <a class="skip-to-content sr-only sr-only-focusable" href="#site-content">Skip to main content</a>
+    <!--// Skip to content -->
+    <!-- Site -->
+    <div id="site">
+
+        <!-- Header -->
+            <header id="site-header" class="header-bg header-bg-solid">
+        <div class="container-fluid">
+
+            <div class="row">
+
+                    <div id="logo" >
+        <a href="/" title="Pebble Creek">
+                    <picture>
+                        <source type="image/webp" data-srcset="/media/5o1ngftn/pebblecreek_logo.png?format=webp">
+                        <img src="/media/5o1ngftn/pebblecreek_logo.png" alt="">
+                    </picture>
+            <span>Pebble Creek</span>
+        </a>
+    </div>
+
+
+
+
+                <!-- Expand -->
+                <button id="burgerNavStyle" class="expand-header expand-2-bars expand-uneven-lines expand-active-cross" data-toggle="collapse" type="button" aria-expanded="false" aria-label="Expand Header Button">
+                    <span>Menu</span>
+                </button>
+                <!--// Expand -->
+
+                <!-- Main navigation -->
+                        <nav aria-label="Main Navigation" class="main nav-dropdown navigation-dropdown-bg-solid">
+                    <ul >
+                    <li  class="no-child ">
+                        <span><a href="/tickets-passes/"  >Tickets & Passes</a></span>
+                    </li>
+                    <li  class="has-child active">
+                        <span><a href="/the-mountain/"  >The Mountain</a></span>
+        <ul >
+                    <li  class="no-child ">
+                        <span><a href="/the-mountain/"  >Mountain Info</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="https://www.wunderground.com/dashboard/pws/KIDINKOM26?embed=true" target="_blank" rel="noreferrer noopener"  title="Link will open in a new window/tab" >Weather Station<i class="icon usn_ion-md-open after"></i></a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/the-mountain/webcam/"  >Webcam</a></span>
+                    </li>
+                    <li  class="no-child active">
+                        <span><a href="/the-mountain/trails-grooming/"  >Trails & Grooming</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/the-mountain/things-to-know/"  >Things to Know</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/the-mountain/where-to-stay/"  >Where to Stay</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/the-mountain/weddings-gatherings/"  >Weddings & Gatherings</a></span>
+                    </li>
+        </ul>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/lessons-rentals/"  >Lessons & Rentals</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/events/"  >News & Events</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/employment-application/"  >Employment</a></span>
+                    </li>
+                    <li  class="has-child ">
+                        <span><a href="/contact-us/"  >Contact Us</a></span>
+        <ul >
+                    <li  class="no-child ">
+                        <span><a href="/contact-us/"  >Get in Touch</a></span>
+                    </li>
+                    <li  class="no-child ">
+                        <span><a href="/donation-requests/"  >Donation Requests</a></span>
+                    </li>
+        </ul>
+                    </li>
+        </ul>
+
+        </nav>
+
+
+
+
+                <!--// Main navigation -->
+
+                <!-- Secondary navigation -->
+                
+
+                <!--// Secondary navigation -->
+                
+                <!-- CTA Links -->
+                        <nav aria-label="Call To Action Navigation" class="cta-links">
+                    <a class="btn  base-btn-bg base-btn-bg-solid base-btn-bg-hover base-btn-bg-hover-solid base-btn-text base-btn-borders" href="/snow-report/"  >
+                        <span></span>
+                        <i class="icon usn_ion-ios-snow before"></i>Snow Report
+                    </a>
+        </nav>
+
+
+                <!--// CTA Links -->
+
+                <!-- Site search -->
+                        <div class="form site-search-form site-search" aria-label="Site Search">
+            <form role="search" action="/search/" method="get" name="searchForm">
+                <fieldset>
+                    <div class="form-group">
+                        <label class="control-label d-none" for="search_field">Search the site</label>
+                        <input type="text" class="form-control" name="search_field" aria-label="Search the site" placeholder="Search the site">
+                    </div>
+                    <button type="submit" role="button" aria-label="Search" class="btn base-btn-bg base-btn-bg-solid base-btn-bg-hover base-btn-bg-hover-solid base-btn-text base-btn-borders btn-search">
+                        <span></span>
+                        <i class="icon usn_ion-ios-search"></i>
+                    </button>
+                </fieldset>
+            </form>
+            <button class="expand-search" data-toggle="collapse" type="button" aria-expanded="false" aria-label="Expand Site Search Button">
+                <em>Expand Search</em>
+                <i class="icon usn_ion-ios-search search-icon"></i>
+                <i class="icon usn_ion-md-close close-icon"></i>
+            </button>
+        </div>
+
+
+                <!--// Site search -->
+
+
+            </div>
+
+        </div>
+    </header>
+
+
+        <!--// Header -->
+        <!-- Content -->
+        <main id="site-content">
+
+                <section class="content component usn_cmp_splitcomponent base-bg base-bg-solid  hours-weather" >  
+
+        <div class="component-inner">
+                    <div class="container-fluid">
+
+
+                    <div class="component-main row justify-content-between align-items-center">
+
+                    <div class="item item_block usn_cmp_text align-self-center col-xl-6 col-md-6 order-md-1 order-1 col-12  p-0 global-hours" data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+                        
+
+
+                            <div class="info text-left">
+
+        
+
+
+        <div class="text base-text " data-os-animation="fadeIn" data-os-animation-delay="0s">
+            <p>Projected Opening: Mid December</p>
+        </div>
+
+
+    </div>
+
+                        
+
+
+                    </div>
+
+                    <div class="item item_block usn_cmp_code align-self-center col-xl-6 col-md-6 order-md-2 order-2 col-12   weather-conditions" data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+                        
+
+
+                        
+    <div class="code-item " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+        <span class="temp"></span><span class="wind"></span><span class="snow"></span>
+    
+    </div>
+
+                        
+
+
+                    </div>
+
+        </div>
+
+
+
+                    </div>
+        </div>
+    </section>
+
+    <section class="content component usn_cmp_code base-bg base-bg-solid p-0 d-lg-none_only d-xl-none_only " >  
+
+        <div class="component-inner">
+                    <div class="container">
+
+
+
+
+            
+    <div class="code-item " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+        <div style="text-align:center; padding:10px;">
+<a class="btn  base-btn-bg base-btn-bg-solid base-btn-bg-hover base-btn-bg-hover-solid base-btn-text base-btn-borders" href="/snow-report/">
+                        <span></span>
+                        <i class="icon usn_ion-ios-snow before"></i>Snow Report
+                    </a>
+    </div>
+    </div>
+
+
+
+
+
+                    </div>
+        </div>
+    </section>
+
+
+
+            
+
+
+
+
+
+
+
+    <section class="content component usn_cmp_banner base-bg base-bg-solid  " >  
+
+        <div class="component-inner">
+
+
+                                <div class="item item_overlay item_medium-banner parallax c2-bg c2-bg-solid ">
+
+                            <!-- IMAGE -->
+                            <div class="image lazyload background-image "  style="background-image:url('/media/hdkbxzsw/1047dji_0844-xl-1.jpg?anchor=center&mode=crop&width=300&height=220&rnd=133390903331200000')"  data-bgset="/media/hdkbxzsw/1047dji_0844-xl-1.jpg?anchor=center&mode=crop&width=1500&height=700&rnd=133390903331200000&format=webp [type:image/webp] | /media/hdkbxzsw/1047dji_0844-xl-1.jpg?anchor=center&mode=crop&width=1500&height=700&rnd=133390903331200000 1x, /media/hdkbxzsw/1047dji_0844-xl-1.jpg?anchor=center&mode=crop&width=3000&height=1400&rnd=133390903331200000&format=webp [type:image/webp] | /media/hdkbxzsw/1047dji_0844-xl-1.jpg?anchor=center&mode=crop&width=3000&height=1400&rnd=133390903331200000 2x" data-sizes="auto"  >
+
+                            </div>
+                            <!--// IMAGE -->
+
+                            <div class="inner">
+                                <div class="container">
+                                    <!-- ROW -->
+                                    <div class="row text-center justify-content-center info_align-middle">
+
+                                        <div class="info col">
+                                            <div class="d-table">
+
+                                                <div class="d-table-cell">
+
+                                                    <h1 class="heading  c2-heading "  data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s" >Trails & Grooming</h1>
+
+
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--// ROW -->
+                                </div>
+                            </div>
+                                            </div>
+
+
+
+
+        </div>
+    </section>
+
+    <section class="content component usn_cmp_anchornavigation c4-bg c4-bg-linear sticky " >  
+
+        <div class="component-inner">
+                    <div class="container">
+
+
+                    <div class="expand justify-content-center text-center">
+            <span>Menu</span>
+        </div>
+        <nav class="tab-underline " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+            <ul class="nav justify-content-center text-center">
+                    <li class="nav-item"><span><a class="nav-link nav-anchor-link nav-button-link" href="#Map"  >Trail Map</a></span></li>
+                    <li class="nav-item"><span><a class="nav-link nav-anchor-link nav-button-link" href="#Conditions"  >Trail Conditions</a></span></li>
+            </ul>
+        </nav>
+
+
+
+                    </div>
+        </div>
+    </section>
+
+    <section class="content component usn_cmp_alertbox base-bg base-bg-solid  " >  
+
+        <div class="component-inner">
+                    <div class="container">
+
+
+                <div class="alert alert-danger " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s" role="alert">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        <div class="info"><p><span class="secondary-heading lg">WHILE AVALANCHE REDUCTION EFFORTS HELP REDUCE THE RISK OF AVALANCHES, AVALANCHES AND SNOW SLIDES MAY OCCUR AT SKI AREAS, BOTH INSIDE AND OUTSIDE OF THE POSTED BOUNDARIES. AVALANCHES ARE AN INHERENT RISK DUE TO THE NATURE OF SNOW AND ITS ACCUMULATION ON STEEP, MOUNTAINOUS TERRAIN. BECOME EDUCATED ON HOW TO REDUCE THE RISK OF INJURY OR DEATH FROM AVALANCHES THROUGH YOUR OWN ACTIONS AND AWARENESS. VISIT <a rel="noopener" href="http://www.avalanche.org/" target="_blank">HTTP://WWW.AVALANCHE.ORG</a> OR CONTACT THE PEBBLE CREEK SKI PATROL FOR FURTHER INFORMATION.</span></p></div>
+    </div>
+
+
+
+                    </div>
+        </div>
+    </section>
+
+    <section class="content component usn_cmp_splitcomponent base-bg base-bg-solid p-0 "  id="Map">  
+
+        <div class="component-inner">
+                    <div class="container">
+
+
+                    <div class="component-main row justify-content-between align-items-center">
+
+                    <div class="item item_block usn_cmp_gallery align-self-center col-xl-8 col-md-6 order-md-1 order-1 col-12   " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+                        
+
+
+                                <div class="component-main row  listing  listing_basic-grid listing_gallery" >
+
+                        <div class="item  items-1 col-12  " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+                            <div class="image ">
+                                    <a href="/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg"   target=""  data-toggle="lightbox" data-type="image" data-gallery="galleryname_f423476b-b771-47a6-b4cf-e7945c31b7d2" >
+
+                                            <picture>
+                    <source type="image/webp" data-srcset="/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg?anchor=center&amp;mode=crop&amp;width=800&amp;height=600&amp;rnd=134069974114000000&format=webp 1x, /media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg?anchor=center&amp;mode=crop&amp;width=1600&amp;height=1200&amp;rnd=134069974114000000&format=webp 2x" width="800" height="600">
+                <img class="lazyload " src="/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg?anchor=center&amp;mode=crop&amp;width=160&amp;height=120&amp;rnd=134069974114000000" width="800" height="600" data-srcset="/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg?anchor=center&amp;mode=crop&amp;width=800&amp;height=600&amp;rnd=134069974114000000 1x, /media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg?anchor=center&amp;mode=crop&amp;width=1600&amp;height=1200&amp;rnd=134069974114000000 2x" alt="">
+            </picture>
+
+
+
+
+                                </a>
+                                                            </div>
+                        </div>
+
+        </div>
+
+
+
+
+
+                        
+
+
+                    </div>
+
+                    <div class="item item_block usn_cmp_code align-self-center col-xl-4 col-md-6 order-md-2 order-2 col-12   " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+                        
+
+
+                        
+    <div class="code-item " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+        <div class="bullets">
+<div class="bullet-column">
+<p><span class="secondary-heading lg">Status</span></p>
+<ul>
+<li><img src="/media/hpjfivo2/open-icon.png" alt="" data-udi="umb://media/5554d23d37dc4ffeaaaf33a0a929375e" /> Open</li>
+<li><img src="/media/ulydsjmz/groomed-icon.png" alt="" data-udi="umb://media/2539f0a453994d6fb2b4c0ec2d50386a" /> Groomed</li>
+<li><img src="/media/41dn0r3r/closed-icon.png" alt="" data-udi="umb://media/47ddc7f095b14056822d4dcca5281a61" /> Closed</li>
+</ul>
+</div>
+<div class="bullet-column">
+<p><span class="secondary-heading lg">Difficulty</span></p>
+<ul>
+<li><img src="/media/xgsnsihc/easy-icon.png" alt="" data-udi="umb://media/20d9a4bf5be246968fbc005d0056ef4d" /> Easier</li>
+<li><img src="/media/vk1p2kh1/difficult-icon.png" alt="" data-udi="umb://media/28feb7ac3efb49df975d2cf5942aa46d" /> More Difficult</li>
+<li><img src="/media/104axuu4/most-difficult-icon.png" alt="" data-udi="umb://media/d20bbcd8719e44f79afad7c8330c21a2" /> Most Difficult</li>
+<li><img src="/media/yw2km5cz/moderate.png" alt="" data-udi="umb://media/7ca6b8c369594d298ab67376cf107636" /> Freestyle Terrain</li>
+<ul>
+</div>
+</div>
+    </div>
+
+                        
+
+
+                    </div>
+
+        </div>
+
+
+
+                    </div>
+        </div>
+    </section>
+
+    <section class="content component usn_cmp_gridlayout base-bg base-bg-solid  "  id="Conditions">  
+
+        <div class="component-inner">
+                    <div class="container">
+
+
+
+
+                <div class="" data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+
+        
+    <div class="umb-grid">
+                <div class="grid-section">
+    <div >
+<div class='container'>        <div class="row clearfix">
+                <div class="col-md-4 column">
+                    <div >
+                                
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    $.ajax({
+        url: '/umbraco/Api/TrailConditionsApi/GetConditions',
+        method: 'GET',
+        data: { area: 'Aspen Area' }
+    }).done(function(data) {
+        var trails = document.getElementById('aspen-trails');
+        data.forEach((t) => {
+            trails.innerHTML += `<div class="trail">
+            <div class="status"><span class="icon ${t.Status.toLowerCase()}">${t.Status}</span></div>
+            <div class="name"><span>${t.Name}</span></div>
+            <div class="difficulty"><span class="icon ${t.Difficulty.toLowerCase()}">${t.Difficulty}</span></div>
+            </div>`;
+        });
+    });
+});
+</script>
+
+<div class="trail-group">
+    <h5 style="text-align: center;">Aspen Area</h5>
+    <div id="aspen-trails">
+    </div>
+</div>
+
+                    </div>
+                </div>                <div class="col-md-4 column">
+                    <div >
+                                
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    $.ajax({
+        url: '/umbraco/Api/TrailConditionsApi/GetConditions',
+        method: 'GET',
+        data: { area: 'Upper Mountain Runs' }
+    }).done(function(data) {
+        var trails = document.getElementById('upper-trails');
+        data.forEach((t) => {
+            trails.innerHTML += `<div class="trail">
+            <div class="status"><span class="icon ${t.Status.toLowerCase()}">${t.Status}</span></div>
+            <div class="name"><span>${t.Name}</span></div>
+            <div class="difficulty"><span class="icon ${t.Difficulty.toLowerCase()}">${t.Difficulty}</span></div>
+            </div>`;
+        });
+    });
+});
+</script>
+
+<div class="trail-group">
+    <h5 style="text-align: center;">Upper Mountain Runs</h5>
+    <div id="upper-trails">
+    </div>
+</div>
+
+                    </div>
+                </div>                <div class="col-md-4 column">
+                    <div >
+                                
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    $.ajax({
+        url: '/umbraco/Api/TrailConditionsApi/GetConditions',
+        method: 'GET',
+        data: { area: 'Mid Mountain Runs' }
+    }).done(function(data) {
+        var trails = document.getElementById('mid-trails');
+        data.forEach((t) => {
+            trails.innerHTML += `<div class="trail">
+            <div class="status"><span class="icon ${t.Status.toLowerCase()}">${t.Status}</span></div>
+            <div class="name"><span>${t.Name}</span></div>
+            <div class="difficulty"><span class="icon ${t.Difficulty.toLowerCase()}">${t.Difficulty}</span></div>
+            </div>`;
+        });
+    });
+});
+</script>
+
+<div class="trail-group">
+    <h5 style="text-align: center;">Mid Mountain Runs</h5>
+    <div id="mid-trails">
+    </div>
+</div>
+
+                    </div>
+                </div>        </div>
+</div>    </div>
+                </div>
+    </div>
+
+
+
+
+    </div>
+
+
+
+
+
+                    </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+
+
+        </main>
+        <!--// Content -->
+        <!-- Footer -->
+                <footer id="site-footer" class="footer-bg footer-bg-solid">
+
+            <!-- Breadcrumb -->
+                    <section class="breadcrumb-trail">
+            <div class="container">
+                <nav aria-label="Breadcrumb Navigation">
+                    <ol class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
+                                    <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="/" itemtype="http://schema.org/Thing" itemprop="item"><span itemprop="name"><i class="icon before"></i>Home</span></a><meta itemprop="position" content="1" /></li>
+                                    <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="/the-mountain/" itemtype="http://schema.org/Thing" itemprop="item"><span itemprop="name"><i class="icon before"></i>The Mountain</span></a><meta itemprop="position" content="2" /></li>
+
+                                <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="breadcrumb-item active" aria-current="page"><span itemprop="name"><i class="icon before"></i>Trails & Grooming</span><meta itemprop="position" content="3" /></li>
+
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+            <!--// Breadcrumb -->
+
+            <div class="container">
+
+                    <!-- Row -->
+                <div class="row listing">
+
+    <div class="item  footer-item   col-lg-3 col-md-12 col-12 col  item_text-below usn_pod_textimage text-left  " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+            <div class="inner   ">
+                                                      <div class="info ">
+
+                          
+
+
+                              <div class="text footer-text">
+                                  <p class="heading sm footer-heading ">Pebble Creek Ski Area</p>
+<div class="text footer-text">
+<p>3340 E Green Canyon Rd.<br />Inkom, ID 83245</p>
+<p><a href="tel:(208)%20775-4452">(208) 775-4452</a></p>
+</div>
+                              </div>
+
+                      </div>
+                                            </div>
+    </div>
+    <div class="item  footer-item   col-lg-3 col-md-6 col-12 col  item_text-below usn_pod_textimage text-left mb-0 " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+            <div class="inner   ">
+                                                      <div class="info ">
+
+                          
+
+
+                              <div class="text footer-text">
+                                  <h3><a href="/the-mountain/" title="The Mountain">The Mountain</a></h3>
+<p><span class="heading"><a rel="noopener" href="https://www.wunderground.com/dashboard/pws/KIDINKOM26?embed=true" target="_blank" data-anchor="?embed=true">Weather Station</a></span></p>
+<p><span class="heading"><a href="/the-mountain/webcam/" title="Webcam">Webcam</a></span></p>
+<p><span class="heading"><a href="/the-mountain/trails-grooming/" title="Trails &amp; Grooming">Trails &amp; Grooming</a></span></p>
+<p><span class="heading"><a href="/the-mountain/things-to-know/" title="Things to Know">Things to Know</a></span></p>
+<p><span class="heading"><a href="/the-mountain/where-to-stay/" title="Where to Stay">Where to Stay</a></span></p>
+<p><span class="heading"><a href="/the-mountain/weddings-gatherings/" title="Weddings &amp; Gatherings">Weddings &amp; Gatherings</a></span></p>
+                              </div>
+
+                      </div>
+                                            </div>
+    </div>
+    <div class="item  footer-item   col-lg-3 col-md-6 col-12 col  item_text-below usn_pod_textimage text-left  " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+            <div class="inner   ">
+                                                      <div class="info ">
+
+                          
+
+
+                              <div class="text footer-text">
+                                  <p><span class="heading"><a href="/tickets-passes/" title="Tickets &amp; Passes">Tickets &amp; Passes Info</a></span></p>
+<p><a href="/tickets-passes/"><span class="heading">Season Passes</span></a></p>
+<p><span class="heading"><a href="/lessons-rentals/" title="Lessons &amp; Rentals">Lessons &amp; Rentals</a></span></p>
+<p><a href="/events/"><span class="heading">News &amp; Events</span></a></p>
+<p><span class="heading"><a href="/employment-application/" title="Employment">Employment</a></span></p>
+<p><span class="heading"><a href="/contact-us/" title="Contact Us">Contact Us</a></span></p>
+<p><span class="heading"><a href="/donation-requests/" title="Donation Requests">Donation Requests</a></span></p>
+                              </div>
+
+                      </div>
+                                            </div>
+    </div>
+                                <div class="item footer-item usn_pod_sociallinks   col-lg-3 col-md-12 col-12 col mb-0">
+                                        <div class="inner">
+                                            
+        <nav class="social " data-os-animation="fadeIn" data-os-animation-delay="0s" data-os-animation-duration="1.2s">
+
+            <ul>
+                        <li>
+                            <span>
+                                <a href="https://www.facebook.com/PebbleCreekSkiArea/" target="_blank" rel="noreferrer noopener"  title="Link will open in a new window/tab" >
+                                            <picture>
+                                                    <source type="image/webp" data-srcset="/media/cnpegowa/facebook-icon.png?format=webp&height=80 1x, /media/cnpegowa/facebook-icon.png?format=webp&height=160 2x">
+                                                <img class="lazyload" src="/media/cnpegowa/facebook-icon.png?height=16" data-srcset="/media/cnpegowa/facebook-icon.png?height=80 1x, /media/cnpegowa/facebook-icon.png?height=160 2x" alt="">
+                                            </picture>
+                                </a>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <a href="https://www.instagram.com/pebbleskiarea/" target="_blank" rel="noreferrer noopener"  title="Link will open in a new window/tab" >
+                                            <picture>
+                                                    <source type="image/webp" data-srcset="/media/mtdpku5b/instagram-icon.png?format=webp&height=80 1x, /media/mtdpku5b/instagram-icon.png?format=webp&height=160 2x">
+                                                <img class="lazyload" src="/media/mtdpku5b/instagram-icon.png?height=16" data-srcset="/media/mtdpku5b/instagram-icon.png?height=80 1x, /media/mtdpku5b/instagram-icon.png?height=160 2x" alt="">
+                                            </picture>
+                                </a>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <a href="https://www.youtube.com/channel/UC9JJMI8_XAlMU3Z0YPOtj8A" target="_blank" rel="noreferrer noopener"  title="Link will open in a new window/tab" >
+                                            <picture>
+                                                    <source type="image/webp" data-srcset="/media/pmzpsvok/youtube-icon.png?format=webp&height=80 1x, /media/pmzpsvok/youtube-icon.png?format=webp&height=160 2x">
+                                                <img class="lazyload" src="/media/pmzpsvok/youtube-icon.png?height=16" data-srcset="/media/pmzpsvok/youtube-icon.png?height=80 1x, /media/pmzpsvok/youtube-icon.png?height=160 2x" alt="">
+                                            </picture>
+                                </a>
+                            </span>
+                        </li>
+                        <li>
+                            <span>
+                                <a href="https://www.fs.usda.gov/ctnf" target="_blank" rel="noreferrer noopener"  title="Link will open in a new window/tab" >
+                                            <picture>
+                                                    <source type="image/webp" data-srcset="/media/ahvhctvp/us-forest-service-icon.png?format=webp&height=80 1x, /media/ahvhctvp/us-forest-service-icon.png?format=webp&height=160 2x">
+                                                <img class="lazyload" src="/media/ahvhctvp/us-forest-service-icon.png?height=16" data-srcset="/media/ahvhctvp/us-forest-service-icon.png?height=80 1x, /media/ahvhctvp/us-forest-service-icon.png?height=160 2x" alt="">
+                                            </picture>
+                                </a>
+                            </span>
+                        </li>
+            </ul>
+        </nav>
+
+                                        </div>
+                                </div>
+
+                </div>
+                    <!--// Row -->
+                <!-- Row -->
+                <div class="row">
+
+                    <div class="col">
+                        <nav aria-label="Footer Navigation" class="footer-navigation">
+                            <ul>
+                                <li><div>&copy; 2026 </div></li>
+                                
+
+                            </ul>
+                        </nav>
+                    </div>
+
+                </div>
+                <!--// Row -->
+
+                
+
+            </div>
+        </footer>
+
+        <!--// Footer -->
+
+    </div>
+    <!--// Site -->
+
+    
+    
+<script src="/DependencyHandler.axd?s=L3NjcmlwdHMvbGlicmFyaWVzL2pxdWVyeS5taW4uanM7L3NjcmlwdHMvbGlicmFyaWVzL3BvcHBlci5taW4uanM7L3NjcmlwdHMvbGlicmFyaWVzL2Jvb3RzdHJhcC5taW4uanM7L3NjcmlwdHMvbGlicmFyaWVzL2pxdWVyeS52YWxpZGF0ZS5taW4uanM7L3NjcmlwdHMvbGlicmFyaWVzL2pxdWVyeS52YWxpZGF0aW9uLXVub2J0cnVzaXZlLm1pbi5qczsvc2NyaXB0cy9saWJyYXJpZXMvc2xpY2stY2Fyb3VzZWwuanM7L3NjcmlwdHMvbGlicmFyaWVzL2Vra28tbGlnaHRib3guanM7L3NjcmlwdHMvdXNraW5uZWQvcGx1Z2lucy5qczsvc2NyaXB0cy91c2tpbm5lZC9hcHBsaWNhdGlvbi5qczsvc2NyaXB0cy9saWJyYXJpZXMvanF1ZXJ5LnVub2J0cnVzaXZlLWFqYXguanM7L3NjcmlwdHMvbGlicmFyaWVzL2Nzcy12YXJzLXBvbnlmaWxsLmpzOw&amp;t=Javascript&amp;cdv=1062595361" type="text/javascript"></script>
+<!-- CSS VARS Ponyfill -->
+<script>cssVars({ onlyLegacy: true });</script>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        $.get('/umbraco/api/WeatherApi/CurrentConditions', (data) => {
+            document.querySelector('.weather-conditions .temp').innerHTML = data.Temperature != null ? `${data.Temperature}° F` : `N/A`;
+            document.querySelector('.weather-conditions .wind').innerHTML = data.Wind != null ? `${data.Wind} MPH` : `N/A`;
+            document.querySelector('.weather-conditions .snow').innerHTML = `${data.Snow}" NEW`;
+        })
+    })
+</script>
+    
+<script src="https://cdn.aluvii.com/libs/aluvii-widget/latest/aluvii-widget.min.js"></script>
+<script>
+AluviiWidget.init({ 
+  widgetUri: "https://pebblecreek.aluvii.com" 
+});
+</script>
+    
+
+    
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4967c4dcc80a456f94e9b7807debc1e2","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<!--
+    ____        _ ____              _ __  __             _____ __   _                      __
+   / __ )__  __(_) / /_   _      __(_) /_/ /_     __  __/ ___// /__(_)___  ____  ___  ____/ /
+  / __  / / / / / / __/  | | /| / / / __/ __ \   / / / /\__ \/ //_/ / __ \/ __ \/ _ \/ __  /
+ / /_/ / /_/ / / / /_    | |/ |/ / / /_/ / / /  / /_/ /___/ / ,< / / / / / / / /  __/ /_/ /
+/_____/\__,_/_/_/\__/    |__/|__/_/\__/_/ /_/   \__,_//____/_/|_/_/_/ /_/_/ /_/\___/\__,_/
+
+Find out more at uSkinned.net
+
+-->
+</html>

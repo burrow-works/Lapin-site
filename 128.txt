@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<title>Trail Reports & Conditions | Trailforks</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Access comprehensive trail reports from around the world, with detailed insights on trail conditions, user submissions, and regional updates. Help improve the trail community by sharing your experiences!" />
+<link rel="alternate" media="only screen and (max-width: 640px)" href="https://m.trailforks.com/reports/" /><meta property="og:site_name" content="Trailforks" />
+<meta property="fb:app_id" content="158879950980488" />
+<meta property="fb:admins" content="517713210" />
+<meta name="application-name" content="Trailforks" />
+<meta name="theme-color" content="#fec200"/>
+<link rel="manifest" href="/manifest.json">
+<link rel="dns-prefetch" href="//ep1.pinkbike.org" />
+<link rel="dns-prefetch" href="//gis.pinkbike.org" />
+<link rel="preconnect" href="https://es.pinkbike.org" />
+<link rel="preconnect" href="https://a.trailforks.com">
+<link rel="shortcut icon" href="https://es.pinkbike.org/246/sprt/i/trailforks/favicon.ico" />
+<link rel="apple-touch-icon" href="https://es.pinkbike.org/246/sprt/i/trailforks/trailforks_icon_120x120.png" />
+<link rel="apple-touch-icon-precomposed" href="https://es.pinkbike.org/246/sprt/i/trailforks/trailforks_icon_120x120p.png" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://es.pinkbike.org/c8a03bb555/sprt/i/trailforks/fonts/trailforks.woff2?v=5" />
+        <link rel="stylesheet" href="https://es.pinkbike.org/c8a03bb555/sprt/c/trailforks/_common-min.css"/>
+        <link rel="stylesheet" href="https://es.pinkbike.org/ed9fc6b6b0/sprt/c/trailforks/header-new.css"/>
+<script>
+// the lazy loader only runs beforeSend once the SDK has downloaded, by when the core bundle may have finished
+// loading, so note at throw time whether it had run. also note a static script that failed to load: every
+// script on the page that uses it then throws "is not a function" or "is not defined".
+// the core bundle is marked by pb.gaClick: pblib.js, in the head of some pages, already defines pb.rmsSend
+window.tfCoreRan = function () {
+    return !!(window.pb && typeof window.pb.gaClick === 'function');
+};
+window.addEventListener('error', function (e) {
+    if (e.target && e.target.tagName === 'SCRIPT' && /\/sprt\/j\//.test(e.target.src || '')) {
+        window.tfScriptLoadFailed = true;
+    } else if (e.error && typeof e.error === 'object') {
+        if (!window.tfCoreRan()) {
+            try { e.error.tfBeforeCore = true; } catch (x) {}
+        }
+        // Google Maps' loader creates google.maps and then loads the classes in more scripts. a TypeError
+        // while they are still missing comes from a page script that ran too early (slow connections,
+        // mostly bots). checked here because Google may have finished by the time beforeSend runs
+        if (e.error instanceof TypeError && window.google && window.google.maps && typeof window.google.maps.Map !== 'function') {
+            window.tfGoogleMapsPartial = true;
+        }
+    }
+}, true);
+window.sentryOnLoad = function () {
+    Sentry.init({
+        allowUrls: [/https?:\/\/([a-z0-9-]+\.)*trailforks\.com/, /https?:\/\/es\.pinkbike\.org/],
+        // our own bundles load with crossorigin, so "Script error." is always third-party or bot-injected code with no details.
+        // the lazy loader replays it as "Event `ErrorEvent` captured as exception with message `Script error.`"
+        // network drops and aborted fetches (mostly map tiles, Safari appends the host), the Google jsapi chart
+        // loader blocked or offline, ResizeObserver loop warnings, rejections with a bare DOM event (a failed
+        // <link> or <script> load, no stack), and browser extensions: none of these can be fixed in our code
+        ignoreErrors: [
+            /(^|message `)Script error\.?(`|$)/,
+            /^(\w+: )?(Load failed|Failed to fetch|NetworkError when attempting to fetch resource\.)( \([^)]*\))?$/,
+            /captured as exception with message `(\w+: )?(Load failed|Failed to fetch|A network error occurred\.)`/,
+            /^(AbortError: )?(signal is aborted without reason|The user aborted a request\.|The operation was aborted\. ?|Fetch is aborted)$/,
+            /^ReferenceError: (google is not defined|Can't find variable: google)$/,
+            /ResizeObserver loop (limit exceeded|completed with undelivered notifications)/,
+            /`\w*Event` \(type=\w+\) captured as promise rejection/,
+            // the user closed the native share sheet
+            /^(AbortError: )?(Abort due to cancellation of share\.|Share canceled)$/,
+            /runtime\.sendMessage\(\)/,
+            /window\.ethereum/,
+            // device/browser limits: no WebGL, autoplay blocked, an in-app browser that can't read a downloaded tile image
+            /^(Error: )?Failed to initialize WebGL\.?$/,
+            /The play method is not allowed by the user agent/,
+            /An error occured reading the Blob argument to createImageBitmap/,
+            // Outlook safe-links scanner, injected iOS in-app browser scripts, and rejections with an empty object
+            /Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/,
+            /^(Error: )?Na$/,
+            /captured as promise rejection with keys: \[object has no keys\]/,
+            /webkit\.messageHandlers/,
+            /^(Error: )?Script message handler is unavailable$/,
+            // rejections with no stack from scripts an app WebView or DuckDuckGo injects (our code has neither message)
+            /^(TypeError: )?not granted$/,
+            /^(Error: )?invalid origin$/,
+            /^(Error: )?feature named `\w+` was not found$/,
+            // a screenshot extension rendering the page (our header logo) to an image
+            /Non-Error promise rejection captured with value: Unable to load image /,
+            // only possible while Google Maps' classes have not loaded yet, see tfGoogleMapsPartial
+            /^(TypeError: )?google\.maps\.\w+ is not a constructor/,
+            // Firefox and Brave on iOS inject a reader-mode script that reads window.__firefox__
+            /__firefox__/,
+            /^(TypeError: )?Internal error$/,
+            // video.js fullscreen button in an Android WebView that has no fullscreen, and a stylesheet loader
+            // that is not in our code (iOS in-app browser, no stack)
+            /^(TypeError: )?Fullscreen is not supported$/,
+            /Failed to execute 'exitFullscreen' on 'Document': Document not active/,
+            /^(Error: )?Stylesheet append timeout$/,
+            // an iOS app's WKWebView exiting fullscreen video with a script it evaluates in our page
+            /getElementsByTagName\('video'\)\[0\]\.webkitExitFullScreen/,
+            /^ReferenceError: (Can't find variable: closeFullScreen|closeFullScreen is not defined)$/,
+            // a webpack chunk injected into the page by an app or extension (we don't use webpack)
+            /^ReferenceError: (Can't find variable: webpackJsonp|webpackJsonp is not defined)$/,
+            // jQuery 1.7.2's legacy IE opacity path (style.removeAttribute), reached only by a client whose
+            // own feature test says it has no CSS opacity: spoofed-UA crawlers, never a real browser
+            /removeAttribute is not a function/,
+            // obfuscator.io hex identifiers (_0x1a2b3c), the signature of a script an extension or in-app
+            // browser injected and then ran out of order. nothing of ours is minified to that shape
+            /^(ReferenceError: )?_0x[0-9a-f]+ is not defined$/,
+            /^(ReferenceError: )?Can't find variable: _0x[0-9a-f]+$/,
+            // crawlers that wrap navigator.permissions.query unbound, and truncate the map bundle's worker
+            /Failed to execute 'query' on 'Permissions': Illegal invocation/,
+            /Failed to execute 'importScripts' on 'WorkerGlobalScope'/,
+            // mapbox-gl applying feature-state to a tile that is reloading, inside its own render loop
+            /^(Error: )?feature index out of bounds$/,
+            // the browser's own race when a video is paused while its play() promise is still pending,
+            // and a third-party iframe (ads, embeds) that our page may not read
+            /The play\(\) request was interrupted/,
+            /Blocked a frame with origin/,
+            // a promise rejected with no value carries nothing to trace, and Chrome's Cache Storage failing internally
+            /^(UnhandledRejection: )?Non-Error promise rejection captured with value: (undefined|null)$/,
+            /Failed to execute 'put' on 'Cache': Unexpected internal error/,
+        ],
+        beforeSend: function (event, hint) {
+            // jQuery comes from the static CDN. when that is blocked or fails every inline script on the
+            // page throws "$ is not defined", "jQuery is not defined" or "pb is not defined". same for any static script
+            if (!window.jQuery || window.tfScriptLoadFailed) {
+                return null;
+            }
+            // another copy of jQuery (an extension or third-party script) replaced ours after the core bundle
+            // ran, taking every plugin with it: "$.featherlight is not a function", "$(...).summary is not a function"
+            if (window.tfCoreRan() && !(window.$ && window.$.featherlight)) {
+                return null;
+            }
+            // the core bundle ran but stopped partway: TextAreaExpander is its last plugin, so when that
+            // is missing the download was cut off mid-file (the Chrome 154 crawler fleet) and every
+            // plugin past the cut is gone: "$(...).summary is not a function"
+            if (window.$ && window.$.fn && !window.$.fn.TextAreaExpander && document.querySelector('script[src*="/sprt/j/trailforks/trailforks.min.js"]')) {
+                return null;
+            }
+            // same for the map bundle: when it is on the page but never ran, or ran only part way
+            // (download cut off, mostly bots that truncate large files) its parse error and every map
+            // script after it are noise. mapboxgl is the bundle's first global and Mustache its last,
+            // so a cut anywhere between them leaves "webgl_detect is not defined" (TRAILFORKS-WEB-JS-KC)
+            if ((typeof window.mapboxgl === 'undefined' || typeof window.Mustache === 'undefined') && document.querySelector('script[src*="/sprt/j/mapbox/mapbox"]')) {
+                return null;
+            }
+            // and the core bundle: inline handlers then throw "pb is not defined", "pb.addEvent is not a function"
+            if (!window.tfCoreRan() && document.querySelector('script[src*="/sprt/j/trailforks/trailforks.min.js"]')) {
+                return null;
+            }
+            // a wallet or other extension rejects a promise with a plain object whose stack is inside its own
+            // background script ("The provider is disconnected from all chains."): no frames reach the event
+            var oRejected = hint && hint.originalException;
+            if (oRejected && !(oRejected instanceof Error)) {
+                if (typeof oRejected.stack === 'string' && /-extension:\/\//.test(oRejected.stack)) {
+                    return null;
+                }
+                // the same wallets reject with a bare JSON-RPC error ({code: -32603, message: "Internal
+                // JSON-RPC error."}), which carries no stack at all. the reserved range is theirs
+                if (typeof oRejected.code === 'number' && oRejected.code <= -32000 && oRejected.code >= -32768) {
+                    return null;
+                }
+            }
+            var bBeforeCore = !!(hint && hint.originalException && hint.originalException.tfBeforeCore);
+            var aValues = (event.exception && event.exception.values) || [];
+            for (var i = 0; i < aValues.length; i++) {
+                var aFrames = (aValues[i].stacktrace && aValues[i].stacktrace.frames) || [];
+                // a SyntaxError with no line number is a truncated download or injected code; our own
+                // inline scripts and bundles always report where they failed to parse, in a page or static url
+                if (aValues[i].type === 'SyntaxError' && !aFrames.some(function (oFrame) { return oFrame.lineno && /^https?:/.test(oFrame.filename || ''); })) {
+                    return null;
+                }
+                // an error with no message and no line anywhere is not from our code (it always has both)
+                if (!aValues[i].value && !aFrames.some(function (oFrame) { return oFrame.lineno; })) {
+                    return null;
+                }
+                // pb comes from the core bundle, so an inline script reporting it undefined ran on a
+                // page view that never reached it: a stopped or aborted load still fires DOMContentLoaded
+                // and every ready handler then throws (TRAILFORKS-WEB-JS-KC)
+                if (!window.pb && /^(pb is not defined|Can't find variable: pb)$/.test(aValues[i].value || '')) {
+                    return null;
+                }
+                // an inline onclick clicked before the core bundle at the end of the page has loaded.
+                // Chrome names the frame "HTMLDivElement.onclick", Safari just "onclick".
+                // "pb is not defined" can only be thrown before then, so it does not need the throw-time flag
+                if ((bBeforeCore || !window.pb || /^(pb is not defined|Can't find variable: pb)$/.test(aValues[i].value || '')) && (/^pb\.\w+ is not a function/.test(aValues[i].value || '') || aFrames.some(function (oFrame) { return /^(HTML\w*Element\.)?on[a-z]+$/.test(oFrame.function || ''); }))) {
+                    return null;
+                }
+                // our pages start with the doctype, so code that reports line 1 of the page was injected
+                // (in-app browsers and extensions reading document.body before it exists)
+                if (aFrames.length && aFrames.every(function (oFrame) { return oFrame.lineno === 1 && (oFrame.filename || '').split(/[?#]/)[0] === location.origin + location.pathname; })) {
+                    return null;
+                }
+                // the Google iOS app and Chrome on iOS inject their own minified scripts, which Sentry files under the
+                // page url: a stack overflow there points at page lines and columns our html does not have
+                if (aValues[i].type === 'RangeError' && / (GSA|CriOS)\//.test(navigator.userAgent) && aFrames.length && aFrames.every(function (oFrame) { return (oFrame.filename || '').split(/[?#]/)[0] === location.origin + location.pathname; })) {
+                    return null;
+                }
+                // Google Maps' classes had not loaded when the first error was thrown (set by the error listener
+                // above): map.js and the legacy Google map pages threw on the first google.maps.* they touched,
+                // and every error after that on the page comes from the half-run scripts
+                if (window.tfGoogleMapsPartial) {
+                    return null;
+                }
+                if (aValues[i].type === 'TypeError' && /reading '(encoding|spherical|poly)'\)$/.test(aValues[i].value || '') && window.google && window.google.maps && !window.google.maps.geometry) {
+                    return null;
+                }
+                // mapbox-gl v2 rendering a frame for a layer or fog that a style change has just replaced:
+                // the whole stack is inside the library's own render loop. in the browser the frames are in
+                // mapbox3d.min.js, the bundle v2 ships in; Sentry only shows mapbox-gl.v2.js after source mapping
+                if (aValues[i].type === 'TypeError' && /(reading 'get'\)|can't access property "get", \w+(\.\w+)* is undefined)$/.test(aValues[i].value || '') && aFrames.length && aFrames.every(function (oFrame) { return /\/sprt\/j\/mapbox\/(mapbox-gl\.v2(\.min)?|mapbox3d\.min)\.js/.test(oFrame.filename || ''); })) {
+                    return null;
+                }
+                // uppy's drop handler reads webkitGetAsEntry(), which is null for a dragged item that is not a
+                // real file (an image dragged from another tab). the bug is inside the vendored uppy.min.js
+                if (aValues[i].type === 'TypeError' && /reading 'isFile'\)$|evaluating '\w+\.isFile'\)$/.test(aValues[i].value || '') && aFrames.length && /\/sprt\/j\/uppy\/uppy\.min\.js/.test(aFrames[aFrames.length - 1].filename || '')) {
+                    return null;
+                }
+                // same library re-rendering its dashboard from a file whose progress object is already gone:
+                // every frame is uppy's own plugin loop (TRAILFORKS-WEB-JS-QX)
+                if (aValues[i].type === 'TypeError' && /'uploadStarted'/.test(aValues[i].value || '') && aFrames.length && aFrames.every(function (oFrame) { return !oFrame.filename || oFrame.filename === '<anonymous>' || /\/sprt\/j\/uppy\/uppy\.min\.js/.test(oFrame.filename); })) {
+                    return null;
+                }
+                // Safari extensions inject schema.org scrapers into the page
+                for (var j = 0; j < aFrames.length; j++) {
+                    if (/^extract(Filtered)?Schema/.test(aFrames[j].function || '')) {
+                        return null;
+                    }
+                }
+            }
+            return event;
+        },
+        dataCollection: { cookies: false },
+            });
+};
+</script>
+<script async src="https://js.sentry-cdn.com/79708f152c79ce320cd356e1e9969244.min.js" crossorigin="anonymous"></script>
+<script>
+// header links (login, share) call tflink() inline, and the core bundle that defines it loads at the end of the page
+window.tflink = window.tflink || function (sUrl, bNewTab) {
+    if (bNewTab) {
+        window.open(sUrl, '_blank');
+    } else {
+        window.location.href = sUrl;
+    }
+};
+</script>
+        <script type="text/javascript">
+        var _trackJs = { 
+            customer: 'd979e0ee0b27484c936d70bfdc85dd4e'
+        };
+        var pbwww="https://www.trailforks.com/";
+        var pbxv="https://ev1.pinkbike.org/";
+        var pbdomain="trailforks.com";
+        var pbanalytics="Trailforks";
+        var pbcs="https://es.pinkbike.org/246/sprt/i/";
+        var pbjsURL="https://es.pinkbike.org/326/sprt/j/";
+        var tf_routeplanner_v="246";
+        var pbcookiedomain=".trailforks.com";
+        var pbuid='0';
+        var pbusername='Anonymous';
+        var pbactive='';
+        var pbactiontoken='01f66fec5ca6c4d3585cdcbf9dd18440';
+                window.__tfSearch={"url":"https://trailforks.es.us-west-1.aws.found.io/searchv2/_search","headers":{"Authorization":"ApiKey N0VmOF9LRUJFX28xYUJQUFFHQWM6eHhaWVZQa0NTTE9wSlpVSVNSd3FlQQ=="},"blogsUrl":"https://trailforks.es.us-west-1.aws.found.io/search_pb_blogs/_search","blogsHeaders":{"Authorization":"ApiKey N0VmOF9LRUJFX28xYUJQUFFHQWM6eHhaWVZQa0NTTE9wSlpVSVNSd3FlQQ=="}};
+        </script>
+                <script  src="https://es.pinkbike.org/0326c2a87b016e/sprt/j/trailforks/jquery-tf.min.js"  crossorigin></script>
+        <script>
+    // third-party SDKs (gtag, Didomi, AppsFlyer, comScore) wait for the first interaction or 5 s after load, so they stay off the main thread while the page renders; their stubs queue calls until then
+    window.tfLoadLater = window.tfLoadLater || (function () {
+        var aQueue = [];
+        var bRan = false;
+        var aEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
+        var fnRun = function () {
+            if (bRan) {
+                return;
+            }
+            bRan = true;
+            aEvents.forEach(function (sEvent) {
+                window.removeEventListener(sEvent, fnRun, true);
+            });
+            aQueue.forEach(function (fn) {
+                fn();
+            });
+            aQueue = [];
+        };
+        aEvents.forEach(function (sEvent) {
+            window.addEventListener(sEvent, fnRun, {capture: true, passive: true});
+        });
+        window.addEventListener('load', function () {
+            setTimeout(fnRun, 5000);
+        });
+        return function (fn) {
+            if (bRan) {
+                fn();
+            } else {
+                aQueue.push(fn);
+            }
+        };
+    })();
+    window.tfLoadScript = window.tfLoadScript || function (sSrc) {
+        window.tfLoadLater(function () {
+            var oScript = document.createElement('script');
+            oScript.async = true;
+            oScript.src = sSrc;
+            document.head.appendChild(oScript);
+        });
+    };
+</script>
+    <!-- GA4 -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.tfLoadLater(function () {
+            var fnLoad = function () {
+                gtag('js', new Date());
+                //gtag('config', 'UA-2380007-4', {'debug_mode':true}); // Trailforks UA
+                gtag('config', 'G-H3Q0X2JJ93', {'debug_mode':false}); // Trailforks GA4
+                //gtag('config', 'UA-116127418-7', { 'debug_mode':true }); // Outside UA
+                gtag('config', 'AW-724793397'); // Outside AdWords
+                var oScript = document.createElement('script');
+                oScript.async = true;
+                oScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-H3Q0X2JJ93';
+                document.head.appendChild(oScript);
+            };
+            // Didomi's Google Consent Mode defaults must reach the dataLayer before gtag.js and its config calls; its TCF stub is only on pages that load Didomi
+            if (window.__tcfapi && window.__tcfapi.stub) {
+                window.didomiOnReady = window.didomiOnReady || [];
+                window.didomiOnReady.push(fnLoad);
+            } else {
+                fnLoad();
+            }
+        });
+    </script>
+
+        <script>
+        !function(t,e,n,s,a,c,i,o,p){t.AppsFlyerSdkObject=a,t.AF=t.AF||function(){
+        (t.AF.q=t.AF.q||[]).push([Date.now()].concat(Array.prototype.slice.call(arguments)))},
+        t.AF.id=t.AF.id||i,t.AF.plugins={},o=e.createElement(n),o.async=1,
+        o.src="https://websdk.appsflyer.com?"+(c.length>0?"st="+c.split(",").sort().join(",")+"&":"")+(i.length>0?"af_id="+i:""),
+        // appended rather than the vendor's insertBefore(first script): tfLoadLater runs this after interaction, by which time that script can be out of the DOM and its parentNode null
+        window.tfLoadLater(function(){e.head.appendChild(o)})}(window,document,"script",0,"AF", "pba,banners",{pba: {webAppId: "4cc98036-6e15-41df-b1e9-09a52ce1732a"}, banners: {key: "b9703ad5-528b-498b-8634-fda815b4353f"}});
+
+            </script>
+    <script>
+  window.ga = function() {}
+  ga = function() {}
+</script>
+<script type="text/javascript">
+    !function(){"use strict";window.RudderSnippetVersion="3.0.60";var e="rudderanalytics";window[e]||(window[e]=[])
+    ;var rudderanalytics=window[e];if(Array.isArray(rudderanalytics)){
+    if(true===rudderanalytics.snippetExecuted&&window.console&&console.error){
+        console.error("RudderStack JavaScript SDK snippet included more than once.")}else{rudderanalytics.snippetExecuted=true,
+        window.rudderAnalyticsBuildType="legacy";var sdkBaseUrl="https://cdn.rudderlabs.com";var sdkVersion="v3"
+    ;var sdkFileName="rsa.min.js";var scriptLoadingMode="async"
+    ;var r=["setDefaultInstanceKey","load","ready","page","track","identify","alias","group","reset","setAnonymousId","startSession","endSession","consent"]
+    ;for(var n=0;n<r.length;n++){var t=r[n];rudderanalytics[t]=function(r){return function(){var n
+    ;Array.isArray(window[e])?rudderanalytics.push([r].concat(Array.prototype.slice.call(arguments))):null===(n=window[e][r])||void 0===n||n.apply(window[e],arguments)
+    }}(t)}try{
+        new Function('class Test{field=()=>{};test({prop=[]}={}){return prop?(prop?.property??[...prop]):import("");}}'),
+            window.rudderAnalyticsBuildType="modern"}catch(i){}var d=document.head||document.getElementsByTagName("head")[0]
+    ;var o=document.body||document.getElementsByTagName("body")[0];window.rudderAnalyticsAddScript=function(e,r,n){
+        var t=document.createElement("script");t.src=e,t.setAttribute("data-loader","RS_JS_SDK"),r&&n&&t.setAttribute(r,n),
+            "async"===scriptLoadingMode?t.async=true:"defer"===scriptLoadingMode&&(t.defer=true),
+            d?d.insertBefore(t,d.firstChild):o.insertBefore(t,o.firstChild)},window.rudderAnalyticsMount=function(){!function(){
+        if("undefined"==typeof globalThis){var e;var r=function getGlobal(){
+            return"undefined"!=typeof self?self:"undefined"!=typeof window?window:null}();r&&Object.defineProperty(r,"globalThis",{
+            value:r,configurable:true})}
+    }(),window.rudderAnalyticsAddScript("".concat(sdkBaseUrl,"/").concat(sdkVersion,"/").concat(window.rudderAnalyticsBuildType,"/").concat(sdkFileName),"data-rsa-write-key","2vkFRcA6912JFjRRibSl8eiN2pm")
+    },
+        "undefined"==typeof Promise||"undefined"==typeof globalThis?window.rudderAnalyticsAddScript("https://polyfill-fastly.io/v3/polyfill.min.js?version=3.111.0&features=Symbol%2CPromise&callback=rudderAnalyticsMount"):window.rudderAnalyticsMount()
+    ;
+    var loadOptions={
+        anonymousIdOptions: {
+            autoCapture: {
+                enabled: true,
+                source: "segment"
+            }
+        }
+    };
+    rudderanalytics.load("2vkFRcA6912JFjRRibSl8eiN2pm","https://a.trailforks.com",loadOptions)}}}();
+    window.analytics = window.rudderanalytics;
+
+
+    analytics.page({
+        domain: 'Trailforks',
+        module: 'reports',
+        activitytype: 'mtb',
+        load_time: '0.007100',
+        database_time: '0.000227',
+        signedIn: 'False'
+            });
+
+    
+    </script>
+
+
+<!-- Begin Comscore Tag -->
+<script>
+    var _comscore = _comscore || [];
+    _comscore.push({
+        c1: "2", c2: "6035334",
+        options: {
+            enableFirstPartyCookie: true
+        }
+    });
+
+    (function() {
+        var s = document.createElement("script"); s.async = true;
+        s.src = "https://sb.scorecardresearch.com/cs/6035334/beacon.js";
+        // its third-party cookie is set when the beacon loads, so it waits with the other tags (tfLoadLater, track_googlehead_trailforks.php)
+        // appended rather than inserted before the first script: by the time tfLoadLater runs, that script can be out of the DOM and its parentNode null
+        (window.tfLoadLater || function (fn) { fn(); })(function () {
+            document.head.appendChild(s);
+        });
+    })();
+</script>
+<noscript>
+    <img src="https://sb.scorecardresearch.com/p?c1=2&c2=6035334&cv=4.0.0&cj=1" width="1" height="1" alt="" aria-hidden="true">
+</noscript>
+<!-- End Comscore Tag -->
+
+<!-- Didomi Cookie Consent Script: the TCF/GPP stubs run now, the SDK loader waits for tfLoadLater (track_googlehead_trailforks.php) -->
+<script type="text/javascript">(function(){function i(e){if(!window.frames[e]){if(document.body&&document.body.firstChild){var t=document.body;var n=document.createElement("iframe");n.style.display="none";n.name=e;n.title=e;t.insertBefore(n,t.firstChild)}else{setTimeout(function(){i(e)},5)}}}function e(n,o,r,f,s){function e(e,t,n,i){if(typeof n!=="function"){return}if(!window[o]){window[o]=[]}var a=false;if(s){a=s(e,i,n)}if(!a){window[o].push({command:e,version:t,callback:n,parameter:i})}}e.stub=true;e.stubVersion=2;function t(i){if(!window[n]||window[n].stub!==true){return}if(!i.data){return}var a=typeof i.data==="string";var e;try{e=a?JSON.parse(i.data):i.data}catch(t){return}if(e[r]){var o=e[r];window[n](o.command,o.version,function(e,t){var n={};n[f]={returnValue:e,success:t,callId:o.callId};if(i.source){i.source.postMessage(a?JSON.stringify(n):n,"*")}},o.parameter)}}if(typeof window[n]!=="function"){window[n]=e;if(window.addEventListener){window.addEventListener("message",t,false)}else{window.attachEvent("onmessage",t)}}}e("__tcfapi","__tcfapiBuffer","__tcfapiCall","__tcfapiReturn");i("__tcfapiLocator")})();</script><script type="text/javascript">(function(){window.__gpp_addFrame=function(e){if(!window.frames[e]){if(document.body){var t=document.createElement("iframe");t.style.cssText="display:none";t.name=e;document.body.appendChild(t)}else{window.setTimeout(window.__gpp_addFrame,10,e)}}};window.__gpp_stub=function(){var e=arguments;__gpp.queue=__gpp.queue||[];__gpp.events=__gpp.events||[];if(!e.length||e.length==1&&e[0]=="queue"){return __gpp.queue}if(e.length==1&&e[0]=="events"){return __gpp.events}var t=e[0];var p=e.length>1?e[1]:null;var s=e.length>2?e[2]:null;if(t==="ping"){p({gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:"7",sectionList:[],applicableSections:[],gppString:"",parsedSections:{}},true)}else if(t==="addEventListener"){if(!("lastId"in __gpp)){__gpp.lastId=0}__gpp.lastId++;var n=__gpp.lastId;__gpp.events.push({id:n,callback:p,parameter:s});p({eventName:"listenerRegistered",listenerId:n,data:true,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:"7",sectionList:[],applicableSections:[],gppString:"",parsedSections:{}}},true)}else if(t==="removeEventListener"){var a=false;for(var i=0;i<__gpp.events.length;i++){if(__gpp.events[i].id==s){__gpp.events.splice(i,1);a=true;break}}p({eventName:"listenerRemoved",listenerId:s,data:a,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:"7",sectionList:[],applicableSections:[],gppString:"",parsedSections:{}}},true)}else if(t==="hasSection"){p(false,true)}else if(t==="getSection"||t==="getField"){p(null,true)}else{__gpp.queue.push([].slice.apply(e))}};window.__gpp_msghandler=function(s){var n=typeof s.data==="string";try{var e=n?JSON.parse(s.data):s.data}catch(t){var e=null}if(typeof e==="object"&&e!==null&&"__gppCall"in e){var a=e.__gppCall;window.__gpp(a.command,function(e,t){var p={__gppReturn:{returnValue:e,success:t,callId:a.callId}};if(s.source){s.source.postMessage(n?JSON.stringify(p):p,"*")}},"parameter"in a?a.parameter:null,"version"in a?a.version:"1.1")}};if(!("__gpp"in window)||typeof window.__gpp!=="function"){window.__gpp=window.__gpp_stub;window.addEventListener("message",window.__gpp_msghandler,false);window.__gpp_addFrame("__gppLocator")}})();</script><script type="text/javascript">(window.tfLoadLater||function(f){f()})(function(){(function(e,i,o){var n=document.createElement("link");n.rel="preconnect";n.as="script";var t=document.createElement("link");t.rel="dns-prefetch";t.as="script";var r=document.createElement("script");r.id="spcloader";r.type="text/javascript";r["async"]=true;r.charset="utf-8";window.didomiConfig=window.didomiConfig||{};window.didomiConfig.sdkPath=window.didomiConfig.sdkPath||o||"https://sdk.privacy-center.org/";const d=window.didomiConfig.sdkPath;var a=d+e+"/loader.js?target_type=notice&target="+i;if(window.didomiConfig&&window.didomiConfig.user){var c=window.didomiConfig.user;var s=c.country;var f=c.region;if(s){a=a+"&country="+s;if(f){a=a+"&region="+f}}}n.href=d;t.href=d;r.src=a;var m=document.getElementsByTagName("script")[0];m.parentNode.insertBefore(n,m);m.parentNode.insertBefore(t,m);m.parentNode.insertBefore(r,m)})("b75bfd12-dd77-4666-b322-90d931005677","P4LcLWQJ")});</script>
+<!-- End Didomi Cookie Consent Script -->
+
+<!-- Didomi Cookie Consent custom handler - displays different link based on the user location -->
+<script type="text/javascript">
+    window.didomiOnReady = window.didomiOnReady || [];
+    window.didomiOnReady.push(function (Didomi) {
+        const pmElement = document.getElementById('pmLink');
+        if (!pmElement) {
+            return;
+        }
+        const regulation = Didomi?.getCurrentUserStatus()?.regulation;//set to the user's regulation
+
+        const regulationCookieExpires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = 'cookie_consent_regulation=' + encodeURIComponent(regulation || '') + '; expires=' + regulationCookieExpires + '; path=/';
+
+        // update the pmLink text based on the user's regulation
+        if(regulation==='ccpa' || regulation==='cpra') {
+            pmElement.innerHTML = 'Your Privacy Choices';
+        } else if(regulation==='gdpr') {
+            pmElement.innerHTML = 'Manage Settings';
+        } else {
+            pmElement.remove();
+        }
+    });
+
+    </script>
+<!-- End Didomi Cookie Consent custom handler -->
+</head>
+<body id="top" class=" admin_debug widecontent mobile_page_edge_padding">
+<a class="none" href="#content-container">[Skip to Content]</a>
+<div id="backdrop"></div>
+
+
+<div id="container">
+    <div id="container2">
+        <style>
+    #header_banner {
+        background-color: #fec200;
+        text-align: center;
+        padding: 7px;
+    }
+</style>
+<div id="header_banner" class="clearfix mobile_hide">
+    <span id="hide_banner" class="underline clickable" style="position: absolute; right: 10px; color: #333;">close</span>
+    <div class="wrapper black bold medium">
+        Get Trailforks Pro with Outside+        <a href="https://www.trailforks.com/pro/?source=headerbanner" class="button1 black small" style="padding: 5px 8px;" onclick="pb.gaClick('send', 'event', 'pro', 'click', 'headerbanner');">Start Trailforks Pro Free Trial</a>
+    </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#hide_banner').click(function() {
+      $('#header_banner').slideUp();
+      pb.setCookie("hideHeaderBannerProIntro", 1, '90');
+    });
+  });
+</script>
+        <div id="headerwrapper">        <div id="tfnh" class="tfnh tfnh--evergreen tfnh--noicons" data-userid="0">
+            <header class="tfnh-bar">
+                <div class="tfnh-inner">
+                    <button type="button" class="tfnh-icon tfnh-burger" aria-controls="tfnh_nav" aria-expanded="false" aria-label="Open menu">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>                    </button>
+
+                    <a href="https://www.trailforks.com/" id="tfnh_logo" class="tfnh-logo" aria-label="Trailforks home, powered by Outside" data-label="Logo">
+                        <picture>
+                                                        <source media="(max-width: 1023px)" srcset="https://es.pinkbike.org/246/sprt/i/trailforks/trailforks_logo_vector_2color_light.svg" />
+                            <img src="https://es.pinkbike.org/246/sprt/i/trailforks/trailforks_logo_vector_2color.svg" onerror="this.onerror=null; this.src='https://es.pinkbike.org/246/sprt/i/trailforks/trailforks_logo_sign.png'" alt="Trailforks" width="227" height="35" fetchpriority="high" />
+                        </picture>
+                        <span class="tfnh-powered">Powered by Outside</span>
+                    </a>
+                    <script>
+(function () {
+    var oLink = document.querySelector("#tfnh_logo");
+    if (!oLink || !window.matchMedia || !matchMedia("(hover: hover)").matches) {
+        return;
+    }
+    var iTimer = 0;
+    var bLoaded = false;
+    oLink.addEventListener("mouseenter", function () {
+        iTimer = setTimeout(function () {
+            if (bLoaded) {
+                return;
+            }
+            bLoaded = true;
+            var oScript = document.createElement("script");
+            oScript.src = "https:\/\/es.pinkbike.org\/326\/sprt\/j\/trailforks\/trailforks-logo-anim.min.js";
+            oScript.onload = function () {
+                trailforks_logoAnim.bind(oLink, "word");
+            };
+            document.head.appendChild(oScript);
+        }, 200);
+    });
+    oLink.addEventListener("mouseleave", function () {
+        clearTimeout(iTimer);
+    });
+})();
+</script>
+                                            <button type="button" class="tfnh-chip hovertip" title="Mountain Bike" onclick="ga('send', 'event', 'activitytype', 'header');" data-featherlight="https://www.trailforks.com/change_activitytype/?popup=1" aria-label="Activity type: Mountain Bike. Change">
+                            <span class="tfnh-chip-icon" style="--tfnh-act: #29691f;">
+                                                                    <span aria-hidden="true" data-icon="&#xe90c;" class="activityIcon" style="color: #29691f;"></span>
+                                                            </span>
+                            <span class="tfnh-chip-label">Mountain Bike</span>
+                            <svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                        </button>
+                    
+                    
+                    <div class="tfnh-actions">
+                                                                            <a href="https://www.trailforks.com/pro/?source=header" class="tfnh-btn tfnh-btn-pro tfnh-pro-bar" onclick="pb.gaClick('send', 'event', 'pro', 'click', 'main-navigation');" data-analytics-event="click" data-analytics-data='{"name": "Element Clicked", "props": { "domain": "Trailforks", "name": "pro_header_button", "variant": "Get Trailforks PRO"}}'>Get Pro</a>
+                        
+                        <button type="button" class="tfnh-icon tfnh-search" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+                                                <span id="search_button" hidden></span>
+                        <input type="hidden" id="user_lat" name="user_lat" value="33.4532" />
+                        <input type="hidden" id="user_lng" name="user_lng" value="-112.0748" />
+
+                                                    <a href="javascript:;" onclick="tflink('https://www.trailforks.com/login/')" data-label="Log in" class="tfnh-btn tfnh-btn-line tfnh-login">Log in</a>
+                                            </div>
+                </div>
+            </header>
+            <div class="tfnh-band">
+                <div class="tfnh-inner">
+                                        <nav id="tfnh_nav" class="tfnh-nav" aria-label="Main">
+                        <div class="tfnh-drawer-head">
+                                                            <a href="javascript:;" onclick="tflink('https://www.trailforks.com/login/')" data-label="Log in" class="tfnh-btn tfnh-btn-primary">Log in</a>
+                                                        <button type="button" class="tfnh-icon tfnh-close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                        </div>
+
+                        <ul class="tfnh-menu">
+                                                            <li class="tfnh-item">
+                                                                            <button type="button" class="tfnh-top" aria-expanded="false" aria-controls="tfnh_dd_map">
+                                            <svg class="tfnh-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_map">
+                                                                                            <ul class="tfnh-links tfnh-links--rich">
+                                                    <li><a href="https://www.trailforks.com/trails/map/?nearby=1" data-label="Discover by Map" rel="nofollow"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span><span class="tfnh-txt"><b>Discover by Map</b><small>Trails near you, on the map</small></span></a></li><li><a href="https://www.trailforks.com/map/" data-label="Fullscreen Map"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="tfnh-txt"><b>Fullscreen Map</b><small>The full Trailforks map</small></span></a></li>                                                </ul>
+                                                                                        <div class="tfnh-dd-extra"><div class="tfnh-panel tfnh-mapviews" hidden><div class="tfnh-dd-label">Saved Map Views</div><ul class="tfnh-mapviews-list"></ul></div></div>                                                                                    </div>
+                                                                    </li>
+                                                            <li class="tfnh-item">
+                                                                            <button type="button" class="tfnh-top" aria-expanded="false" aria-controls="tfnh_dd_trails" data-load="nearby">
+                                            <svg class="tfnh-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 5h12l3 3-3 3H5zM9 21h6"/></svg>Trails<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_trails">
+                                                                                            <ul class="tfnh-links tfnh-links--rich tfnh-links--2">
+                                                    <li><a href="https://www.trailforks.com/trails/" data-label="Trails Overview"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 5h12l3 3-3 3H5zM9 21h6"/></svg></span><span class="tfnh-txt"><b>Trails Overview</b><small>Popular and new trails</small></span></a></li><li><a href="https://www.trailforks.com/bikeparks/" data-label="Bike Parks"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 20a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18.5 20a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 17.5V14l-3-3 4-3 2 3h2"/></svg></span><span class="tfnh-txt"><b>Bike Parks</b><small>Lift-served riding</small></span></a></li><li><a href="https://www.trailforks.com/skillparks/" data-label="Skill Parks"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="tfnh-txt"><b>Skill Parks</b><small>Pump tracks and skills areas</small></span></a></li><li><a href="https://www.trailforks.com/regions/" data-label="Regions List"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span class="tfnh-txt"><b>Regions List</b><small>Browse riding areas</small></span></a></li>                                                </ul>
+                                                                                        <div class="tfnh-dd-extra"><div class="tfnh-panel tfnh-nearby"></div></div>                                                                                    </div>
+                                                                    </li>
+                                                            <li class="tfnh-item">
+                                                                            <button type="button" class="tfnh-top" aria-expanded="false" aria-controls="tfnh_dd_routes">
+                                            <svg class="tfnh-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg>Routes<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_routes">
+                                                                                            <ul class="tfnh-links tfnh-links--rich tfnh-links--2">
+                                                    <li><a href="https://www.trailforks.com/routes/" data-label="Routes Overview"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span><span class="tfnh-txt"><b>Routes Overview</b><small>Popular routes</small></span></a></li><li><a href="https://www.trailforks.com/routes/discover/" data-label="Recommended Routes"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="tfnh-txt"><b>Recommended Routes</b><small>Hand-picked routes</small></span></a></li><li><a href="https://www.trailforks.com/routeplan/" data-label="Route Planner"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="tfnh-txt"><b>Route Planner</b><small>Draw a route on the map</small></span></a></li><li><a href="https://www.trailforks.com/lists/official/" data-label="National Scenic Trails"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><span class="tfnh-txt"><b>National Scenic Trails</b><small>Long-distance trails</small></span></a></li><li><a href="https://www.trailforks.com/ridelog/finder/" data-label="Route Finder"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span class="tfnh-txt"><b>Route Finder</b><small>Routes by distance</small></span></a></li><li><a href="https://www.trailforks.com/tools/roadtrip/" data-label="Road Trips"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 17v-6l2-5h14l2 5v6"/></svg></span><span class="tfnh-txt"><b>Road Trips</b><small>Multi-region trips</small></span></a></li><li><a href="https://www.trailforks.com/routes/routesbytrails/" data-label="Route by Trails Finder"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 5h12l3 3-3 3H5zM9 21h6"/></svg></span><span class="tfnh-txt"><b>Route by Trails Finder</b><small>Routes using set trails</small></span></a></li><li><a href="https://www.trailforks.com/routes/myroutes/" data-label="Manage My Routes"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="tfnh-txt"><b>Manage My Routes</b><small>Routes you saved</small></span></a></li>                                                </ul>
+                                                                                                                                                                            </div>
+                                                                    </li>
+                                                            <li class="tfnh-item">
+                                                                            <button type="button" class="tfnh-top tfnh-on" aria-expanded="false" aria-controls="tfnh_dd_reports">
+                                            <svg class="tfnh-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Reports<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_reports">
+                                                                                            <ul class="tfnh-links tfnh-links--rich tfnh-links--2">
+                                                    <li><a href="https://www.trailforks.com/reports/" data-label="Reports Overview" aria-current="page"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span class="tfnh-txt"><b>Reports Overview</b><small>Latest status and conditions</small></span></a></li><li><a href="https://www.trailforks.com/reports/browsemap/" data-label="Reports Map"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="tfnh-txt"><b>Reports Map</b><small>Conditions on the map</small></span></a></li><li><a href="https://www.trailforks.com/reports/trailoutlook/" data-label="Trail Outlook Nearby"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M4.9 4.9l1.4 1.4M20 12h2M19.1 4.9l-1.4 1.4M15.9 12.7a4 4 0 0 0-5.9-4.1M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6z"/></svg></span><span class="tfnh-txt"><b>Trail Outlook Nearby</b><small>Estimated conditions near you</small></span></a></li><li><a href="javascript:;" data-label="Nearby Reports" onclick="tflink('https://www.trailforks.com/reports/all/?nearby_range=50&amp;near=point&amp;lat=33.4532&amp;lng=-112.0748')"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="tfnh-txt"><b>Nearby Reports</b><small>Reports within 50 km</small></span></a></li><li><a href="https://www.trailforks.com/reports/all/?viewMode=list&amp;work=1&amp;hasphoto=1" data-label="Trail Work Photos"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></span><span class="tfnh-txt"><b>Trail Work Photos</b><small>Trail crews at work</small></span></a></li>                                                </ul>
+                                                                                                                                                                            </div>
+                                                                    </li>
+                                                            <li class="tfnh-item">
+                                                                            <button type="button" class="tfnh-top" aria-expanded="false" aria-controls="tfnh_dd_ridelog">
+                                            <svg class="tfnh-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Activities<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_ridelog">
+                                                                                            <ul class="tfnh-links tfnh-links--rich tfnh-links--2">
+                                                    <li><a href="https://www.trailforks.com/ridelog/" data-label="Recent Activities"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span class="tfnh-txt"><b>Recent Activities</b><small>The latest from everyone</small></span></a></li><li><a href="https://www.trailforks.com/badges/" data-label="Badges"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg></span><span class="tfnh-txt"><b>Badges</b><small>Milestones you've earned</small></span></a></li><li><a href="https://www.trailforks.com/summits/" data-label="Summits"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><span class="tfnh-txt"><b>Summits</b><small>Peaks you've reached</small></span></a></li><li><a href="https://www.trailforks.com/ridelog/streaks/" data-label="Streaks"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="tfnh-txt"><b>Streaks</b><small>Keep your run of days going</small></span></a></li><li><a href="https://www.trailforks.com/ridelog/yearinreview/" data-label="Year in Review"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-4M13 17V9M18 17V5"/></svg></span><span class="tfnh-txt"><b>Year in Review</b><small>Your season recap</small></span></a></li>                                                </ul>
+                                                                                                                                                                                    <div class="tfnh-dd-foot">
+                                                                                                            <a href="https://www.trailforks.com/ridelog/garminguide/" class="tfnh-btn tfnh-btn-line" rel="nofollow" data-label="Connect Garmin">Connect Garmin</a>
+                                                                                                    </div>
+                                                                                    </div>
+                                                                    </li>
+                                                            <li class="tfnh-item tfnh-item-end">
+                                                                            <button type="button" class="tfnh-top" aria-expanded="false" aria-controls="tfnh_dd_more">
+                                            More<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_more">
+                                                                                            <ul class="tfnh-links tfnh-links--rich tfnh-links--2">
+                                                    <li><a href="https://www.trailforks.com/events/" data-label="Upcoming Events"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="tfnh-txt"><b>Upcoming Events</b><small>Near you and worldwide</small></span></a></li><li><a href="https://www.trailforks.com/youtubechannels/" data-label="Youtube Channels"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8zM4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg></span><span class="tfnh-txt"><b>Youtube Channels</b><small>Riding videos</small></span></a></li><li><a href="https://www.trailforks.com/articles/" data-label="Outside Articles"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="tfnh-txt"><b>Outside Articles</b><small>Stories from Outside</small></span></a></li><li><a href="https://www.trailforks.com/karma/" data-label="Trail Karma"><span class="tfnh-tile"><svg class="tfnh-karma" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5cbb3a"/><path fill="#fff" d="M6.6 6.3h4.6v1.4h-1.1v3.6l3.6-3.6h-1.1V6.3h4.5v1.4h-1.1l-3.2 3.1 3.6 5.5h1v1.4h-4.6v-1.4h1l-2.5-3.9-1.2 1.2v2.7h1.1v1.4H6.6v-1.4h1.1V7.7H6.6z"/></svg></span><span class="tfnh-txt"><b>Trail Karma</b><small>Support trail builders</small></span></a></li><li><a href="https://www.trailforks.com/directory/" data-label="Directory"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><span class="tfnh-txt"><b>Directory</b><small>Shops, guides and clubs</small></span></a></li><li><a href="https://www.trailforks.com/apps/" data-label="Apps"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM11 18h2"/></svg></span><span class="tfnh-txt"><b>Apps</b><small>Phone, Apple Watch and Garmin</small></span></a></li><li><a href="https://www.trailforks.com/tools/" data-label="Tools"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="tfnh-txt"><b>Tools</b><small>Calculators and utilities</small></span></a></li><li><a href="https://www.trailforks.com/statistics/" data-label="Stats"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-4M13 17V9M18 17V5"/></svg></span><span class="tfnh-txt"><b>Stats</b><small>Trailforks by the numbers</small></span></a></li><li><a href="https://www.trailforks.com/blog/" data-label="Blog"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="tfnh-txt"><b>Blog</b><small>Product news</small></span></a></li><li><a href="https://help.trailforks.com/" data-label="Help"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="tfnh-txt"><b>Help</b><small>Guides and support</small></span></a></li><li><a href="https://www.trailforks.com/about/" data-label="About"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"/></svg></span><span class="tfnh-txt"><b>About</b><small>About Trailforks</small></span></a></li>                                                </ul>
+                                                                                                                                                                            </div>
+                                                                    </li>
+                                                            <li class="tfnh-item tfnh-item-end tfnh-band-right tfnh-band-create">
+                                                                            <button type="button" class="tfnh-top tfnh-create" aria-expanded="false" aria-controls="tfnh_dd_create">
+                                            <svg class="tfnh-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create<svg class="tfnh-chev" width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.5 2.5h9L5 8z"/></svg>                                        </button>
+                                        <div class="tfnh-dd" id="tfnh_dd_create">
+                                                                                            <div class="tfnh-groups">
+                                                                                                            <div class="tfnh-group" data-group="community">
+                                                            <div class="tfnh-group-head"><b>Share with the community</b><small>Public on Trailforks</small></div>
+                                                            <ul class="tfnh-links tfnh-links--rich"><li><a href="https://www.trailforks.com/contribute/trail/" data-label="Trail"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 5h12l3 3-3 3H5zM9 21h6"/></svg></span><span class="tfnh-txt"><b>Trail</b><small>Map a trail that's missing</small></span></a></li><li><a href="https://www.trailforks.com/contribute/report/" data-label="Trail Report"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span class="tfnh-txt"><b>Trail Report</b><small>Status and conditions</small></span></a></li><li><a href="https://www.trailforks.com/contribute/photo/" data-label="Photos"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></span><span class="tfnh-txt"><b>Photos</b><small>Shots from the trail</small></span></a></li><li><a href="https://www.trailforks.com/contribute/video/" data-label="Video"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8zM4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg></span><span class="tfnh-txt"><b>Video</b><small>Link a ride video</small></span></a></li><li><a href="https://www.trailforks.com/contribute/poi/" data-label="Point of Interest"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="tfnh-txt"><b>Point of Interest</b><small>Parking, viewpoints, water</small></span></a></li><li><a href="https://www.trailforks.com/contribute/route/" data-label="Route"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span><span class="tfnh-txt"><b>Route</b><small>A public route guide</small></span></a></li><li><a href="https://www.trailforks.com/contribute/directory/" data-label="Business Listing"><span class="tfnh-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><span class="tfnh-txt"><b>Business Listing</b><small>Shops, guides, rentals</small></span></a></li></ul>
+                                                        </div>
+                                                                                                    </div>
+                                                                                                                                                                                    <div class="tfnh-dd-foot">
+                                                                                                            <a href="https://www.trailforks.com/contribute/" class="tfnh-btn tfnh-btn-line" rel="nofollow" data-label="All ways to contribute">All ways to contribute</a>
+                                                                                                    </div>
+                                                                                    </div>
+                                                                    </li>
+                            
+                                                                                        <li class="tfnh-item tfnh-band-right">
+                                    <a href="https://www.trailforks.com/pro/?source=header" class="tfnh-btn tfnh-btn-pro tfnh-band-pro" onclick="pb.gaClick('send', 'event', 'pro', 'click', 'main-navigation');" data-analytics-event="click" data-analytics-data='{"name": "Element Clicked", "props": { "domain": "Trailforks", "name": "pro_header_button", "variant": "Get Trailforks PRO"}}'>Get Pro</a>
+                                </li>
+                                                        
+                                                    </ul>
+
+                                                    <div class="tfnh-drawer-only tfnh-drawer-foot">
+                                <a href="https://www.trailforks.com/pro/?source=header" class="tfnh-btn tfnh-btn-pro" onclick="pb.gaClick('send', 'event', 'pro', 'click', 'main-navigation');" data-analytics-event="click" data-analytics-data='{"name": "Element Clicked", "props": { "domain": "Trailforks", "name": "pro_header_button", "variant": "Get Trailforks PRO"}}'>Get Trailforks Pro</a>
+                            </div>
+                                            </nav>
+                                    </div>
+            </div>
+            <div class="tfnh-scrim" hidden></div>
+        </div>
+        </div><div id="navwrapper" style="height: 0; border: 0;"></div>        <div id="topblocks"></div>
+        <div id="content-container">
+
+            <div class="wrapper clearfix">
+                                                            </div>
+                                    <div id="pageheader" class="wrapper clearfix">
+                                <div class="breadcrumb"></div>
+
+                
+                                <div id="page_title_container" class="nostyle">
+                    <div id="page_title">
+                                                <h1>Trail Reports & Conditions</h1>
+                                                                    </div>
+                    <div id="page_title_right">
+                                            </div>
+                </div>
+                
+                
+                <div id="tabs_wrapper"><ul class="tabs medium clearfix">
+    <li class="tab_overview  active"><a href="https://www.trailforks.com/reports/" ><span>Overview</span><span class="small"></span></a></li><li class="tab_nearby "><a href="https://www.trailforks.com/reports/all/?nearby_range=50" rel="nofollow"><span>Nearby</span><span class="small"></span></a></li><li class="tab_map "><a href="https://www.trailforks.com/reports/browsemap/" ><span>Map</span><span class="small"></span></a></li><li class="tab_trail-outlook "><a href="https://www.trailforks.com/reports/trailoutlook/" ><span>Trail Outlook</span><span class="small"></span></a></li><li class="tab_trail-work "><a href="https://www.trailforks.com/reports/all/?work=1" ><span>Trail Work</span><span class="small"></span></a></li><li class="tab_trail-work-photos "><a href="https://www.trailforks.com/reports/all/?viewMode=list&work=1&hasphoto=1" ><span>Trail Work Photos</span><span class="small"></span></a></li><li class="tab_activity opaque30"><a href="https://www.trailforks.com/reports/activity/" rel="nofollow"><span>Activity</span><span class="small"></span></a></li><li class="tab_add-report floatright"><a href="https://www.trailforks.com/contribute/report/" class="tab_yellow"><span>Add Report</span><span class="small"></span></a></li>    </ul></div>
+            </div>
+
+            <span id="main-content"></span>
+            <div class="wrapper clearfix">
+        <section role="main" id="main" class="col-9">
+        <style>
+    #homeFavReportsInner .makecols2 {
+        -moz-column-count: 1;
+        -moz-column-gap: 0;
+        -webkit-column-count: 1;
+        -webkit-column-gap: 0;
+        column-count: 1;
+        column-gap: 0;
+    }
+    #homeFavReportsInner {
+        max-height: none;
+        margin-bottom: 30px;
+    }
+    aside #homeFavReportsInner .makecols2 {
+        display: block;
+    }
+</style>
+
+<div id="overviewTop">
+        <div id="reportsAbout" class="greenbox padding10 block">
+        <a href="https://www.trailforks.com/about/features/trail_reporting/">Trail reports</a> are submitted by users and have several uses. Each trail and region has a history of all the reports, the most recent report on a trail effects that trails status.
+        <ul class="list margin-top-10 margin-bottom-10">
+            <li>Indicator of the current status of a trail, if its open or not</li>
+            <li>Inform other users of the conditions on a trail</li>
+            <li>Log work done to a trail</li>
+            <li>Let trail builders know of problems or something needing attention on a trail</li>
+        </ul>
+        <a href="#" id="hide_reportsAbout" class="grey small">hide this</a>
+    </div>
+    
+    <div class="block clearfix">
+        <div class="block clearfix"><div class="col-4"><div class="box1"><h5 class="green">All Time (mtb)</h5><ul class="padded2"><li><b class="larger">4,800,388</b> reports</li></ul></div></div><div class="col-4"><div class="box1"><h5 class="green">Past Week</h5><ul class="padded2"><li><b class="larger">12,286</b> reports</li></ul></div></div><div class="col-4 last"><div class="box1"><h5 class="green">Today</h5><ul class="padded2"><li><b class="larger">1,238</b> reports</li></ul></div></div></div>    </div>
+
+    <div class="block center">
+        <a href="https://www.trailforks.com/reports/browsemap/" class="button1 green">View nearby reports by browsing the map (NEW!)</a>
+        <a href="https://www.trailforks.com/officialfeeds/" class="button1">Official closures and warnings</a>
+    </div>
+
+    <div class="block clearfix">
+        <h3 id="warnings_title" class="title">Nearby Trail Warnings</h3>
+<div class="boxcontent clearfix">
+<table  class="table1 reports responsive" ><thead ><tr ><th id="status" data-col="status"  ><b>status</b></th><th id="trail" data-col="trail"  ><b>trail</b></th><th id="region_title" data-col="region_title" class=" tablet_hide" ><b>region</b></th><th id="created" data-col="created"  ><b>date</b></th><th id="description" data-col="description"  ><b>description</b></th><th id="condition" data-col="condition"  ><b>condition</b></th><th id="reportid" data-col="reportid"  ><b></b></th></tr></thead><tbody><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4964303/"><span aria-hidden="true" data-icon="&#xe904;" class="sicon_small sred hovertip" title="Closed / Red" data-sort="4"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/midmountain-s1/" class="green tip" title="Trail construction.">Mid-Mountain (S1)</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/hawes/">Hawes</a></td><td  class=" nowrap highlight" ><a href="https://www.trailforks.com/report/4964303/" class="grey"><div class="time"><div class="fullTime" title="2026-12-05" data-sort="1796482980">Dec 5, 2026 @ 8:03am (America/Phoenix)</div><span>Dec 5, 2026</span></div></a></td><td   >Trail construction. <span class="badge" title="official trail reporter">reporter</span> <div class="trail_work hovertip" title="work done on trail"></div></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#ff00ff" title="Unknown - please contribute condition"></span></td><td   ><a href="https://www.trailforks.com/report/4964303/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4950561/"><span aria-hidden="true" data-icon="&#xe903;" class="sicon_small samber hovertip" title="Significant Issue / Amber" data-sort="3"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/pass-mountain-trail-east/" class="green tip" title="Not a bike trail, don&rsquo;t ride it unless you want to hike a bike for miles and miles.">Pass Mountain Trail (East)</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap highlight" ><a href="https://www.trailforks.com/report/4950561/" class="grey"><div class="time"><div class="fullTime" title="2026-11-29" data-sort="1795965240">Nov 29, 2026 @ 8:14am (America/Phoenix)</div><span>Nov 29, 2026</span></div></a></td><td   >Not a bike trail, don’t ride it unless you want to hike a bike for miles and miles.</td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#ff00ff" title="Unknown - please contribute condition"></span></td><td   ><a href="https://www.trailforks.com/report/4950561/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4948564/"><span aria-hidden="true" data-icon="&#xe903;" class="sicon_small samber hovertip" title="Significant Issue / Amber" data-sort="3"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/secret-15458/" class="green tip" title="">Secret</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/hawes/">Hawes</a></td><td  class=" nowrap highlight" ><a href="https://www.trailforks.com/report/4948564/" class="grey"><div class="time"><div class="fullTime" title="2026-11-28" data-sort="1795877700">Nov 28, 2026 @ 7:55am (America/Phoenix)</div><span>Nov 28, 2026</span></div></a></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#ffcc00" title="Dry - "></span></td><td   ><a href="https://www.trailforks.com/report/4948564/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4945874/"><span aria-hidden="true" data-icon="&#xe903;" class="sicon_small samber hovertip" title="Significant Issue / Amber" data-sort="3"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/cotton-tail-333212/" class="green tip" title="Significant portions of this trail have been obliterated due to nearby construction.">Cotton Tail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/lucero-33454/">Lucero</a></td><td  class=" nowrap highlight" ><a href="https://www.trailforks.com/report/4945874/" class="grey"><div class="time"><div class="fullTime" title="2026-11-26" data-sort="1795726920">Nov 26, 2026 @ 2:02pm (America/Phoenix)</div><span>Nov 26, 2026</span></div></a></td><td   >Significant portions of this trail have been obliterated due to nearby construction.</td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#ffcc00" title="Dry - "></span></td><td   ><a href="https://www.trailforks.com/report/4945874/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4945873/"><span aria-hidden="true" data-icon="&#xe903;" class="sicon_small samber hovertip" title="Significant Issue / Amber" data-sort="3"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/tunnel-trail/" class="green tip" title="Most of this trail has been obliterated due to new construction in the area.">Tunnel Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/lucero-33454/">Lucero</a></td><td  class=" nowrap highlight" ><a href="https://www.trailforks.com/report/4945873/" class="grey"><div class="time"><div class="fullTime" title="2026-11-26" data-sort="1795726740">Nov 26, 2026 @ 1:59pm (America/Phoenix)</div><span>Nov 26, 2026</span></div></a></td><td   >Most of this trail has been obliterated due to new construction in the area.</td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#ffcc00" title="Dry - "></span></td><td   ><a href="https://www.trailforks.com/report/4945873/">view</a></td></tr></tbody></table></div>        <a href="https://www.trailforks.com/reports/all/?nearby_range=50&status=99" rel="nofollow" class="more floatright">more nearby »</a>
+    </div>
+
+            <div class="block clearfix">
+            <h3 id="reports_title" class="title">Nearby Trail Reports</h3>
+<div class="boxcontent clearfix">
+    <table  class="table1 reports responsive" ><thead ><tr ><th data-col="status"  ><b>status</b></th><th data-col="trail"  ><b>trail</b></th><th data-col="region_title" class=" tablet_hide" ><b>region</b></th><th data-col="created" class=" highlight" ><b>date</b></th><th data-col="description"  ><b>description</b></th><th data-col="condition"  ><b>condition</b></th><th data-col="reportid"  ><b></b></th></tr></thead><tbody><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966871/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/cow-poke-trail/" class="green tip" title="">Cow Poke Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/brown-s-ranch-59728/">Brown's Ranch</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796682240">Dec 7, 2026 @ 3:24pm (America/Phoenix)</div><span>1 day</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966871/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966870/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/hawknest-trail/" class="green tip" title="">Hawknest Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/brown-s-ranch-59728/">Brown's Ranch</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796682240">Dec 7, 2026 @ 3:24pm (America/Phoenix)</div><span>1 day</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966870/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966638/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/stagecoach-trail-85252/" class="green tip" title="">Stagecoach Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/brown-s-ranch-59728/">Brown's Ranch</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796663400">Dec 7, 2026 @ 10:10am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966638/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966067/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/cat-peaks-east/" class="green tip" title="">Cat Peaks (East)</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966067/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966066/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/county-line/" class="green tip" title="">County Line</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966066/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966075/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/meridian/" class="green tip" title="">Meridian</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966075/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966069/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/desert-hawk-trail/" class="green tip" title="">Desert Hawk Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966069/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966068/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/cat-peaks-west/" class="green tip" title="">Cat Peaks (West)</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966068/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966071/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/blevins/" class="green tip" title="">Blevins</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966071/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966072/"><span aria-hidden="true" data-icon="&#xe903;" class="sicon_small syellow hovertip" title="Minor Issue / Yellow" data-sort="2"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/lost-sheep-trail/" class="green tip" title="">Lost Sheep Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966072/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966070/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/ruidoso/" class="green tip" title="">Ruidoso</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966070/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966073/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/moon-rock/" class="green tip" title="">Moon Rock</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966073/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4966074/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/chainfruit-trail/" class="green tip" title="">Chainfruit Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/usery-mountains/">Usery Mountains</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-07" data-sort="1796655600">Dec 7, 2026 @ 8:00am (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4966074/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4964267/"><span aria-hidden="true" data-icon="&#xe903;" class="sicon_small samber hovertip" title="Significant Issue / Amber" data-sort="3"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/escondido-trail/" class="green tip" title="">Escondido Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/mcdowell-mountain-regional-park/">McDowell Mountain Regional Park</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-06" data-sort="1796609869">Dec 6, 2026 @ 7:17pm (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#ff00ff" title="Unknown - please contribute condition"></span></td><td   ><a href="https://www.trailforks.com/report/4964267/">view</a></td></tr><tr  ><td   style="vertical-align:middle;"><a href="https://www.trailforks.com/report/4965549/"><span aria-hidden="true" data-icon="&#xe902;" class="sicon_small sgreen hovertip" title="All Clear / Green" data-sort="1"></span></a></td><td  class=" nowrap" ><a href="https://www.trailforks.com/trails/tortoise-trail/" class="green tip" title="">Tortoise Trail</a></td><td  class=" nowrap tablet_hide nowrap" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;"><a href="https://www.trailforks.com/region/mcdowell-mountain-regional-park/">McDowell Mountain Regional Park</a></td><td  class=" nowrap" ><div class="time"><div class="fullTime" title="2026-12-06" data-sort="1796595000">Dec 6, 2026 @ 3:10pm (America/Phoenix)</div><span>2 days</span></div></td><td   ></td><td   ><span aria-hidden="true" data-icon="&#xe017;" class="dicon_small hovertip" style="color:#225f06" title="Ideal - Hero dirt! Not wet but not dry, moisture in soil."></span></td><td   ><a href="https://www.trailforks.com/report/4965549/">view</a></td></tr></tbody></table></div>            <a href="https://www.trailforks.com/reports/all/?nearby_range=50" rel="nofollow" class="more floatright">more nearby »</a>
+        </div>
+    </div>
+
+<div class="block">
+    <h3>Browse Reports by Region</h3>
+    <div id="browseRegions"><ul class="nostyle padded5"><li class="featured_country"><div class="box2 margin-bottom-5"><img src="https://es.pinkbike.org/sprt/f2/s/35.gif" alt="" /> <a href="https://www.trailforks.com/region/canada/reports/" class="regionLink" data-rid="country_3000">Canada</a> <span class="grey">(841,199)</span></div><ul class="makecols nostyle padded5"><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/alberta/reports/" class="regionLink bold" data-rid="prov_3088" rel="nofollow">Alberta</a> <span class="grey">(99,141)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/british-columbia/reports/" class="regionLink bold" data-rid="prov_3002" rel="nofollow">British Columbia</a> <span class="grey">(458,793)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/manitoba/reports/" class="regionLink bold" data-rid="prov_3150" rel="nofollow">Manitoba</a> <span class="grey">(8,346)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/new-brunswick/reports/" class="regionLink bold" data-rid="prov_3162" rel="nofollow">New Brunswick</a> <span class="grey">(12,656)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/newfoundland/reports/" class="regionLink bold" data-rid="prov_3149" rel="nofollow">Newfoundland and Labrador</a> <span class="grey">(2,345)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/northwest-territories/reports/" class="regionLink bold" data-rid="prov_8548" rel="nofollow">Northwest Territories</a> <span class="grey">(280)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/nova-scotia/reports/" class="regionLink bold" data-rid="prov_3160" rel="nofollow">Nova Scotia</a> <span class="grey">(18,156)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/nunavut/reports/" class="regionLink bold" data-rid="prov_48471" rel="nofollow">Nunavut</a> <span class="grey">(2)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/ontario/reports/" class="regionLink bold" data-rid="prov_3003" rel="nofollow">Ontario</a> <span class="grey">(175,568)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/prince-edward-island/reports/" class="regionLink bold" data-rid="prov_3191" rel="nofollow">Prince Edward Island</a> <span class="grey">(1,147)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/quebec/reports/" class="regionLink bold" data-rid="prov_3052" rel="nofollow">Quebec</a> <span class="grey">(50,479)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/saskatchewan/reports/" class="regionLink bold" data-rid="prov_3168" rel="nofollow">Saskatchewan</a> <span class="grey">(8,049)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/yukon/reports/" class="regionLink bold" data-rid="prov_3192" rel="nofollow">Yukon</a> <span class="grey">(7,274)</span></li></ul></li><li class="featured_country"><div class="box2 margin-bottom-5"><img src="https://es.pinkbike.org/sprt/f2/s/194.gif" alt="" /> <a href="https://www.trailforks.com/region/united-states/reports/" class="regionLink" data-rid="country_3001">United States</a> <span class="grey">(2,184,209)</span></div><ul class="makecols nostyle padded5"><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/alabama/reports/" class="regionLink bold" data-rid="prov_3187" rel="nofollow">Alabama</a> <span class="grey">(87,809)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/alaska/reports/" class="regionLink bold" data-rid="prov_3165" rel="nofollow">Alaska</a> <span class="grey">(8,091)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/arizona/reports/" class="regionLink bold" data-rid="prov_3181" rel="nofollow">Arizona</a> <span class="grey">(67,256)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/arkansas/reports/" class="regionLink bold" data-rid="prov_3180" rel="nofollow">Arkansas</a> <span class="grey">(34,379)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/armed-forces-europe/reports/" class="regionLink bold" data-rid="prov_30433" rel="nofollow">Armed Forces Europe</a> <span class="grey">(1)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/armed-forces-pacific/reports/" class="regionLink bold" data-rid="prov_22557" rel="nofollow">Armed Forces Pacific</a> <span class="grey">(73)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/california/reports/" class="regionLink bold" data-rid="prov_3106" rel="nofollow">California</a> <span class="grey">(152,174)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/colorado/reports/" class="regionLink bold" data-rid="prov_3158" rel="nofollow">Colorado</a> <span class="grey">(104,907)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/connecticut/reports/" class="regionLink bold" data-rid="prov_3154" rel="nofollow">Connecticut</a> <span class="grey">(18,874)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/delaware/reports/" class="regionLink bold" data-rid="prov_3213" rel="nofollow">Delaware</a> <span class="grey">(3,174)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/washington-dc/reports/" class="regionLink bold" data-rid="prov_3212" rel="nofollow">District of Columbia</a> <span class="grey">(29)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/florida/reports/" class="regionLink bold" data-rid="prov_3143" rel="nofollow">Florida</a> <span class="grey">(36,479)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/georgia/reports/" class="regionLink bold" data-rid="prov_3193" rel="nofollow">Georgia</a> <span class="grey">(14,347)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/hawaii/reports/" class="regionLink bold" data-rid="prov_3176" rel="nofollow">Hawaii</a> <span class="grey">(2,234)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/idaho-3166/reports/" class="regionLink bold" data-rid="prov_3166" rel="nofollow">Idaho</a> <span class="grey">(32,534)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/illinois/reports/" class="regionLink bold" data-rid="prov_3140" rel="nofollow">Illinois</a> <span class="grey">(40,245)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/indiana/reports/" class="regionLink bold" data-rid="prov_3144" rel="nofollow">Indiana</a> <span class="grey">(56,775)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/iowa/reports/" class="regionLink bold" data-rid="prov_3214" rel="nofollow">Iowa</a> <span class="grey">(20,897)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/kansas/reports/" class="regionLink bold" data-rid="prov_3190" rel="nofollow">Kansas</a> <span class="grey">(832)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/kentucky/reports/" class="regionLink bold" data-rid="prov_3215" rel="nofollow">Kentucky</a> <span class="grey">(8,600)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/louisiana/reports/" class="regionLink bold" data-rid="prov_3189" rel="nofollow">Louisiana</a> <span class="grey">(838)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/maine/reports/" class="regionLink bold" data-rid="prov_3205" rel="nofollow">Maine</a> <span class="grey">(15,074)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/maryland/reports/" class="regionLink bold" data-rid="prov_3204" rel="nofollow">Maryland</a> <span class="grey">(28,631)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/massachusetts/reports/" class="regionLink bold" data-rid="prov_3125" rel="nofollow">Massachusetts</a> <span class="grey">(72,401)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/michigan/reports/" class="regionLink bold" data-rid="prov_3148" rel="nofollow">Michigan</a> <span class="grey">(45,664)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/minnesota/reports/" class="regionLink bold" data-rid="prov_3203" rel="nofollow">Minnesota</a> <span class="grey">(66,517)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/mississippi/reports/" class="regionLink bold" data-rid="prov_3221" rel="nofollow">Mississippi</a> <span class="grey">(1,375)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/missouri/reports/" class="regionLink bold" data-rid="prov_3196" rel="nofollow">Missouri</a> <span class="grey">(7,367)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/montana/reports/" class="regionLink bold" data-rid="prov_3117" rel="nofollow">Montana</a> <span class="grey">(43,567)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/nebraska/reports/" class="regionLink bold" data-rid="prov_3198" rel="nofollow">Nebraska</a> <span class="grey">(3,299)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/nevada/reports/" class="regionLink bold" data-rid="prov_3169" rel="nofollow">Nevada</a> <span class="grey">(20,068)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/new-hampshire/reports/" class="regionLink bold" data-rid="prov_3156" rel="nofollow">New Hampshire</a> <span class="grey">(32,491)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/new-jersey/reports/" class="regionLink bold" data-rid="prov_6563" rel="nofollow">New Jersey</a> <span class="grey">(51,378)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/new-mexico/reports/" class="regionLink bold" data-rid="prov_3222" rel="nofollow">New Mexico</a> <span class="grey">(27,114)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/new-york/reports/" class="regionLink bold" data-rid="prov_3147" rel="nofollow">New York State</a> <span class="grey">(73,929)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/north-carolina/reports/" class="regionLink bold" data-rid="prov_3157" rel="nofollow">North Carolina</a> <span class="grey">(113,110)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/north-dakota/reports/" class="regionLink bold" data-rid="prov_3182" rel="nofollow">North Dakota</a> <span class="grey">(1,469)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/ohio/reports/" class="regionLink bold" data-rid="prov_3164" rel="nofollow">Ohio</a> <span class="grey">(21,690)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/oklahoma/reports/" class="regionLink bold" data-rid="prov_3218" rel="nofollow">Oklahoma</a> <span class="grey">(2,960)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/oregon/reports/" class="regionLink bold" data-rid="prov_3101" rel="nofollow">Oregon</a> <span class="grey">(67,590)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/pennsylvania/reports/" class="regionLink bold" data-rid="prov_3041" rel="nofollow">Pennsylvania</a> <span class="grey">(54,266)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/rhode-island/reports/" class="regionLink bold" data-rid="prov_3220" rel="nofollow">Rhode Island</a> <span class="grey">(8,417)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/south-carolina/reports/" class="regionLink bold" data-rid="prov_3219" rel="nofollow">South Carolina</a> <span class="grey">(5,024)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/south-dakota/reports/" class="regionLink bold" data-rid="prov_3153" rel="nofollow">South Dakota</a> <span class="grey">(3,420)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/tennessee/reports/" class="regionLink bold" data-rid="prov_3186" rel="nofollow">Tennessee</a> <span class="grey">(21,067)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/texas/reports/" class="regionLink bold" data-rid="prov_3163" rel="nofollow">Texas</a> <span class="grey">(195,323)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/us-virgin-islands-22676/reports/" class="regionLink bold" data-rid="prov_22676" rel="nofollow">US Virgin Islands</a> <span class="grey">(20)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/utah/reports/" class="regionLink bold" data-rid="prov_3142" rel="nofollow">Utah</a> <span class="grey">(129,035)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/vermont/reports/" class="regionLink bold" data-rid="prov_3155" rel="nofollow">Vermont</a> <span class="grey">(167,773)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/virginia/reports/" class="regionLink bold" data-rid="prov_3159" rel="nofollow">Virginia</a> <span class="grey">(29,890)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/washington/reports/" class="regionLink bold" data-rid="prov_3051" rel="nofollow">Washington</a> <span class="grey">(126,767)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/west-virginia/reports/" class="regionLink bold" data-rid="prov_3208" rel="nofollow">West Virginia</a> <span class="grey">(10,575)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/wisconsin/reports/" class="regionLink bold" data-rid="prov_3210" rel="nofollow">Wisconsin</a> <span class="grey">(31,667)</span></li><li class=""><span class="rd grey2 clickable" data-icon="&#xe024;"></span> <a href="https://www.trailforks.com/region/wyoming/reports/" class="regionLink bold" data-rid="prov_3209" rel="nofollow">Wyoming</a> <span class="grey">(14,149)</span></li></ul></li><li class="featured_country"><div class="box2 grey margin-bottom-5">Worldwide</div><ul class="makecols nostyle padded5"><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/1.gif" alt="" /> <a href="https://www.trailforks.com/region/afghanistan/reports/" class="regionLink" data-rid="country_3288" rel="nofollow">Afghanistan</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/3.gif" alt="" /> <a href="https://www.trailforks.com/region/ajman/reports/" class="regionLink" data-rid="country_28006" rel="nofollow">Ajman</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/2.gif" alt="" /> <a href="https://www.trailforks.com/region/albania/reports/" class="regionLink" data-rid="country_3272" rel="nofollow">Albania</a> <span class="grey">(99)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/4.gif" alt="" /> <a href="https://www.trailforks.com/region/algeria/reports/" class="regionLink" data-rid="country_7540" rel="nofollow">Algeria</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/6.gif" alt="" /> <a href="https://www.trailforks.com/region/andorra/reports/" class="regionLink" data-rid="country_3232" rel="nofollow">Andorra</a> <span class="grey">(1,316)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/7.gif" alt="" /> <a href="https://www.trailforks.com/region/angola/reports/" class="regionLink" data-rid="country_35813" rel="nofollow">Angola</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/208.gif" alt="" /> <a href="https://www.trailforks.com/region/antarctica/reports/" class="regionLink" data-rid="country_7354" rel="nofollow">Antarctica</a> <span class="grey">(6)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/9.gif" alt="" /> <a href="https://www.trailforks.com/region/antigua--barbuda-10771/reports/" class="regionLink" data-rid="country_10771" rel="nofollow">Antigua & Barbuda</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/10.gif" alt="" /> <a href="https://www.trailforks.com/region/argentina/reports/" class="regionLink" data-rid="country_3225" rel="nofollow">Argentina</a> <span class="grey">(5,801)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/11.gif" alt="" /> <a href="https://www.trailforks.com/region/armenia-11/reports/" class="regionLink" data-rid="country_8271" rel="nofollow">Armenia</a> <span class="grey">(4)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/12.gif" alt="" /> <a href="https://www.trailforks.com/region/aruba/reports/" class="regionLink" data-rid="country_22990" rel="nofollow">Aruba</a> <span class="grey">(5)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/13.gif" alt="" /> <a href="https://www.trailforks.com/region/australia/reports/" class="regionLink" data-rid="country_3098" rel="nofollow">Australia</a> <span class="grey">(203,007)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/14.gif" alt="" /> <a href="https://www.trailforks.com/region/austria/reports/" class="regionLink" data-rid="country_3174" rel="nofollow">Austria</a> <span class="grey">(20,885)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/15.gif" alt="" /> <a href="https://www.trailforks.com/region/azerbaijan/reports/" class="regionLink" data-rid="country_3264" rel="nofollow">Azerbaijan</a> <span class="grey">(18)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/17.gif" alt="" /> <a href="https://www.trailforks.com/region/bahrain/reports/" class="regionLink" data-rid="country_33754" rel="nofollow">Bahrain</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/18.gif" alt="" /> <a href="https://www.trailforks.com/region/bangladesh/reports/" class="regionLink" data-rid="country_14475" rel="nofollow">Bangladesh</a> <span class="grey">(6)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/19.gif" alt="" /> <a href="https://www.trailforks.com/region/barbados/reports/" class="regionLink" data-rid="country_24404" rel="nofollow">Barbados</a> <span class="grey">(7)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/20.gif" alt="" /> <a href="https://www.trailforks.com/region/belarus/reports/" class="regionLink" data-rid="country_18138" rel="nofollow">Belarus</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/21.gif" alt="" /> <a href="https://www.trailforks.com/region/belgium/reports/" class="regionLink" data-rid="country_3175" rel="nofollow">Belgium</a> <span class="grey">(9,398)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/22.gif" alt="" /> <a href="https://www.trailforks.com/region/belize/reports/" class="regionLink" data-rid="country_22292" rel="nofollow">Belize</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/205.gif" alt="" /> <a href="https://www.trailforks.com/region/bermuda/reports/" class="regionLink" data-rid="country_7614" rel="nofollow">Bermuda</a> <span class="grey">(2)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/24.gif" alt="" /> <a href="https://www.trailforks.com/region/bhutan/reports/" class="regionLink" data-rid="country_37203" rel="nofollow">Bhután</a> <span class="grey">(4)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/25.gif" alt="" /> <a href="https://www.trailforks.com/region/bolivia/reports/" class="regionLink" data-rid="country_3265" rel="nofollow">Bolivia</a> <span class="grey">(6)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/211.gif" alt="" /> <a href="https://www.trailforks.com/region/bonaire/reports/" class="regionLink" data-rid="country_17363" rel="nofollow">Bonaire</a> <span class="grey">(5)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/26.gif" alt="" /> <a href="https://www.trailforks.com/region/bosnia/reports/" class="regionLink" data-rid="country_3270" rel="nofollow">Bosnia and Herzegovina</a> <span class="grey">(495)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/27.gif" alt="" /> <a href="https://www.trailforks.com/region/botswana/reports/" class="regionLink" data-rid="country_35804" rel="nofollow">Botswana</a> <span class="grey">(28)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/28.gif" alt="" /> <a href="https://www.trailforks.com/region/brazil/reports/" class="regionLink" data-rid="country_3161" rel="nofollow">Brazil</a> <span class="grey">(7,642)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/29.gif" alt="" /> <a href="https://www.trailforks.com/region/brunei/reports/" class="regionLink" data-rid="country_5325" rel="nofollow">Brunei</a> <span class="grey">(69)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/30.gif" alt="" /> <a href="https://www.trailforks.com/region/bulgaria/reports/" class="regionLink" data-rid="country_3179" rel="nofollow">Bulgaria</a> <span class="grey">(3,729)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/31.gif" alt="" /> <a href="https://www.trailforks.com/region/burkina-faso/reports/" class="regionLink" data-rid="country_24913" rel="nofollow">Burkina Faso</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/32.gif" alt="" /> <a href="https://www.trailforks.com/region/burundi/reports/" class="regionLink" data-rid="country_37258" rel="nofollow">Burundi</a> <span class="grey">(3)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/33.gif" alt="" /> <a href="https://www.trailforks.com/region/cambodia/reports/" class="regionLink" data-rid="country_34988" rel="nofollow">Cambodia</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/34.gif" alt="" /> <a href="https://www.trailforks.com/region/cameroon/reports/" class="regionLink" data-rid="country_50789" rel="nofollow">Cameroon</a> <span class="grey">(21)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/36.gif" alt="" /> <a href="https://www.trailforks.com/region/cape-verde/reports/" class="regionLink" data-rid="country_37257" rel="nofollow">Cape Verde</a> <span class="grey">(7)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/214.gif" alt="" /> <a href="https://www.trailforks.com/region/cayman-islands/reports/" class="regionLink" data-rid="country_44021" rel="nofollow">Cayman Islands</a> <span class="grey">(57)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/39.gif" alt="" /> <a href="https://www.trailforks.com/region/chile/reports/" class="regionLink" data-rid="country_3172" rel="nofollow">Chile</a> <span class="grey">(3,800)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/40.gif" alt="" /> <a href="https://www.trailforks.com/region/china/reports/" class="regionLink" data-rid="country_3231" rel="nofollow">China</a> <span class="grey">(110)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/41.gif" alt="" /> <a href="https://www.trailforks.com/region/colombia/reports/" class="regionLink" data-rid="country_3263" rel="nofollow">Colombia</a> <span class="grey">(311)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/45.gif" alt="" /> <a href="https://www.trailforks.com/region/costa-rica/reports/" class="regionLink" data-rid="country_3266" rel="nofollow">Costa Rica</a> <span class="grey">(1,420)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/46.gif" alt="" /> <a href="https://www.trailforks.com/region/cote-d-ivoire/reports/" class="regionLink" data-rid="country_30113" rel="nofollow">Côte D'Ivoire</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/47.gif" alt="" /> <a href="https://www.trailforks.com/region/croatia/reports/" class="regionLink" data-rid="country_3171" rel="nofollow">Croatia</a> <span class="grey">(8,111)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/48.gif" alt="" /> <a href="https://www.trailforks.com/region/cuba/reports/" class="regionLink" data-rid="country_8303" rel="nofollow">Cuba</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/213.gif" alt="" /> <a href="https://www.trailforks.com/region/curacao/reports/" class="regionLink" data-rid="country_27433" rel="nofollow">Curaçao</a> <span class="grey">(94)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/49.gif" alt="" /> <a href="https://www.trailforks.com/region/cyprus/reports/" class="regionLink" data-rid="country_3230" rel="nofollow">Cyprus</a> <span class="grey">(344)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/50.gif" alt="" /> <a href="https://www.trailforks.com/region/czech-republic/reports/" class="regionLink" data-rid="country_3202" rel="nofollow">Czech Republic</a> <span class="grey">(14,071)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/51.gif" alt="" /> <a href="https://www.trailforks.com/region/denmark/reports/" class="regionLink" data-rid="country_3049" rel="nofollow">Denmark</a> <span class="grey">(8,847)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/52.gif" alt="" /> <a href="https://www.trailforks.com/region/djibouti/reports/" class="regionLink" data-rid="country_34653" rel="nofollow">Djibouti</a> <span class="grey">(2)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/54.gif" alt="" /> <a href="https://www.trailforks.com/region/dominican-republic/reports/" class="regionLink" data-rid="country_3249" rel="nofollow">Dominican Republic</a> <span class="grey">(471)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/55.gif" alt="" /> <a href="https://www.trailforks.com/region/east-timor/reports/" class="regionLink" data-rid="country_18104" rel="nofollow">East Timor</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/56.gif" alt="" /> <a href="https://www.trailforks.com/region/ecuador/reports/" class="regionLink" data-rid="country_3269" rel="nofollow">Ecuador</a> <span class="grey">(247)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/57.gif" alt="" /> <a href="https://www.trailforks.com/region/egypt/reports/" class="regionLink" data-rid="country_8472" rel="nofollow">Egypt</a> <span class="grey">(180)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/58.gif" alt="" /> <a href="https://www.trailforks.com/region/el-salvador/reports/" class="regionLink" data-rid="country_3246" rel="nofollow">El Salvador</a> <span class="grey">(13)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/61.gif" alt="" /> <a href="https://www.trailforks.com/region/estonia/reports/" class="regionLink" data-rid="country_3251" rel="nofollow">Estonia</a> <span class="grey">(374)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/62.gif" alt="" /> <a href="https://www.trailforks.com/region/ethiopia/reports/" class="regionLink" data-rid="country_6326" rel="nofollow">Ethiopia</a> <span class="grey">(22)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/64.gif" alt="" /> <a href="https://www.trailforks.com/region/finland/reports/" class="regionLink" data-rid="country_3195" rel="nofollow">Finland</a> <span class="grey">(6,250)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/65.gif" alt="" /> <a href="https://www.trailforks.com/region/france/reports/" class="regionLink" data-rid="country_3201" rel="nofollow">France</a> <span class="grey">(73,317)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/68.gif" alt="" /> <a href="https://www.trailforks.com/region/georgia-68/reports/" class="regionLink" data-rid="country_3262" rel="nofollow">Georgia</a> <span class="grey">(263)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/69.gif" alt="" /> <a href="https://www.trailforks.com/region/germany/reports/" class="regionLink" data-rid="country_3177" rel="nofollow">Germany</a> <span class="grey">(65,727)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/71.gif" alt="" /> <a href="https://www.trailforks.com/region/greece/reports/" class="regionLink" data-rid="country_3199" rel="nofollow">Greece</a> <span class="grey">(9,638)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/73.gif" alt="" /> <a href="https://www.trailforks.com/region/guatemala/reports/" class="regionLink" data-rid="country_5819" rel="nofollow">Guatemala</a> <span class="grey">(42)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/78.gif" alt="" /> <a href="https://www.trailforks.com/region/honduras/reports/" class="regionLink" data-rid="country_5953" rel="nofollow">Honduras</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/79.gif" alt="" /> <a href="https://www.trailforks.com/region/hong-kong/reports/" class="regionLink" data-rid="country_30125" rel="nofollow">Hong Kong</a> <span class="grey">(692)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/80.gif" alt="" /> <a href="https://www.trailforks.com/region/hungary/reports/" class="regionLink" data-rid="country_3211" rel="nofollow">Hungary</a> <span class="grey">(2,756)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/81.gif" alt="" /> <a href="https://www.trailforks.com/region/iceland/reports/" class="regionLink" data-rid="country_3206" rel="nofollow">Iceland</a> <span class="grey">(875)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/82.gif" alt="" /> <a href="https://www.trailforks.com/region/india/reports/" class="regionLink" data-rid="country_3226" rel="nofollow">India</a> <span class="grey">(187)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/83.gif" alt="" /> <a href="https://www.trailforks.com/region/indonesia/reports/" class="regionLink" data-rid="country_3184" rel="nofollow">Indonesia</a> <span class="grey">(142)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/84.gif" alt="" /> <a href="https://www.trailforks.com/region/iran/reports/" class="regionLink" data-rid="country_3207" rel="nofollow">Iran</a> <span class="grey">(11)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/85.gif" alt="" /> <a href="https://www.trailforks.com/region/iraq/reports/" class="regionLink" data-rid="country_7076" rel="nofollow">Iraq</a> <span class="grey">(170)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/86.gif" alt="" /> <a href="https://www.trailforks.com/region/ireland/reports/" class="regionLink" data-rid="country_3141" rel="nofollow">Ireland</a> <span class="grey">(9,764)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/87.gif" alt="" /> <a href="https://www.trailforks.com/region/israel/reports/" class="regionLink" data-rid="country_3185" rel="nofollow">Israel</a> <span class="grey">(9,506)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/88.gif" alt="" /> <a href="https://www.trailforks.com/region/italy/reports/" class="regionLink" data-rid="country_3223" rel="nofollow">Italy</a> <span class="grey">(295,381)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/90.gif" alt="" /> <a href="https://www.trailforks.com/region/jamaica/reports/" class="regionLink" data-rid="country_6144" rel="nofollow">Jamaica</a> <span class="grey">(11)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/91.gif" alt="" /> <a href="https://www.trailforks.com/region/japan/reports/" class="regionLink" data-rid="country_3241" rel="nofollow">Japan</a> <span class="grey">(2,466)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/92.gif" alt="" /> <a href="https://www.trailforks.com/region/jordan/reports/" class="regionLink" data-rid="country_14644" rel="nofollow">Jordan</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/99.gif" alt="" /> <a href="https://www.trailforks.com/region/kazakhstan/reports/" class="regionLink" data-rid="country_3233" rel="nofollow">Kazakhstan</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/94.gif" alt="" /> <a href="https://www.trailforks.com/region/kenya/reports/" class="regionLink" data-rid="country_15001" rel="nofollow">Kenya</a> <span class="grey">(213)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/212.gif" alt="" /> <a href="https://www.trailforks.com/region/kosovo/reports/" class="regionLink" data-rid="country_26930" rel="nofollow">Kosovo</a> <span class="grey">(29)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/93.gif" alt="" /> <a href="https://www.trailforks.com/region/kyrgyzstan/reports/" class="regionLink" data-rid="country_5612" rel="nofollow">Kyrgyzstan</a> <span class="grey">(7)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/100.gif" alt="" /> <a href="https://www.trailforks.com/region/laos/reports/" class="regionLink" data-rid="country_32930" rel="nofollow">Laos</a> <span class="grey">(6)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/101.gif" alt="" /> <a href="https://www.trailforks.com/region/latvia/reports/" class="regionLink" data-rid="country_3197" rel="nofollow">Latvia</a> <span class="grey">(5)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/102.gif" alt="" /> <a href="https://www.trailforks.com/region/lebanon/reports/" class="regionLink" data-rid="country_5182" rel="nofollow">Lebanon</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/103.gif" alt="" /> <a href="https://www.trailforks.com/region/lesotho/reports/" class="regionLink" data-rid="country_18123" rel="nofollow">Lesotho</a> <span class="grey">(22)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/106.gif" alt="" /> <a href="https://www.trailforks.com/region/liechtenstein/reports/" class="regionLink" data-rid="country_3247" rel="nofollow">Liechtenstein</a> <span class="grey">(238)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/107.gif" alt="" /> <a href="https://www.trailforks.com/region/lithuania/reports/" class="regionLink" data-rid="country_3229" rel="nofollow">Lithuania</a> <span class="grey">(163)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/108.gif" alt="" /> <a href="https://www.trailforks.com/region/luxembourg/reports/" class="regionLink" data-rid="country_3268" rel="nofollow">Luxembourg</a> <span class="grey">(160)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/111.gif" alt="" /> <a href="https://www.trailforks.com/region/malawi/reports/" class="regionLink" data-rid="country_35809" rel="nofollow">Malawi</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/112.gif" alt="" /> <a href="https://www.trailforks.com/region/malaysia/reports/" class="regionLink" data-rid="country_3240" rel="nofollow">Malaysia</a> <span class="grey">(910)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/115.gif" alt="" /> <a href="https://www.trailforks.com/region/malta-115/reports/" class="regionLink" data-rid="country_29121" rel="nofollow">Malta</a> <span class="grey">(3)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/118.gif" alt="" /> <a href="https://www.trailforks.com/region/mauritius/reports/" class="regionLink" data-rid="country_18116" rel="nofollow">Mauritius</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/119.gif" alt="" /> <a href="https://www.trailforks.com/region/mexico/reports/" class="regionLink" data-rid="country_3146" rel="nofollow">México</a> <span class="grey">(13,008)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/121.gif" alt="" /> <a href="https://www.trailforks.com/region/moldova/reports/" class="regionLink" data-rid="country_3244" rel="nofollow">Moldova</a> <span class="grey">(17)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/123.gif" alt="" /> <a href="https://www.trailforks.com/region/mongolia/reports/" class="regionLink" data-rid="country_74914" rel="nofollow">Mongolia</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/207.gif" alt="" /> <a href="https://www.trailforks.com/region/montenegro/reports/" class="regionLink" data-rid="country_11014" rel="nofollow">Montenegro</a> <span class="grey">(51)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/124.gif" alt="" /> <a href="https://www.trailforks.com/region/morocco/reports/" class="regionLink" data-rid="country_3245" rel="nofollow">Morocco</a> <span class="grey">(68)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/125.gif" alt="" /> <a href="https://www.trailforks.com/region/mozambique/reports/" class="regionLink" data-rid="country_35811" rel="nofollow">Mozambique</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/126.gif" alt="" /> <a href="https://www.trailforks.com/region/myanmar/reports/" class="regionLink" data-rid="country_24762" rel="nofollow">Myanmar</a> <span class="grey">(3)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/127.gif" alt="" /> <a href="https://www.trailforks.com/region/namibia/reports/" class="regionLink" data-rid="country_18112" rel="nofollow">Namibia</a> <span class="grey">(526)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/129.gif" alt="" /> <a href="https://www.trailforks.com/region/nepal/reports/" class="regionLink" data-rid="country_3243" rel="nofollow">Nepal</a> <span class="grey">(98)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/130.gif" alt="" /> <a href="https://www.trailforks.com/region/netherlands/reports/" class="regionLink" data-rid="country_3131" rel="nofollow">Netherlands</a> <span class="grey">(6,148)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/131.gif" alt="" /> <a href="https://www.trailforks.com/region/new-zealand/reports/" class="regionLink" data-rid="country_3145" rel="nofollow">New Zealand</a> <span class="grey">(102,567)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/133.gif" alt="" /> <a href="https://www.trailforks.com/region/nicaragua/reports/" class="regionLink" data-rid="country_21455" rel="nofollow">Nicaragua</a> <span class="grey">(534)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/96.gif" alt="" /> <a href="https://www.trailforks.com/region/north-korea/reports/" class="regionLink" data-rid="country_37271" rel="nofollow">North Korea</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/109.gif" alt="" /> <a href="https://www.trailforks.com/region/macedonia/reports/" class="regionLink" data-rid="country_3227" rel="nofollow">North Macedonia</a> <span class="grey">(35)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/137.gif" alt="" /> <a href="https://www.trailforks.com/region/norway/reports/" class="regionLink" data-rid="country_3183" rel="nofollow">Norway</a> <span class="grey">(11,835)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/138.gif" alt="" /> <a href="https://www.trailforks.com/region/oman/reports/" class="regionLink" data-rid="country_8668" rel="nofollow">Oman</a> <span class="grey">(565)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/139.gif" alt="" /> <a href="https://www.trailforks.com/region/pakistan/reports/" class="regionLink" data-rid="country_38517" rel="nofollow">Pakistan</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/141.gif" alt="" /> <a href="https://www.trailforks.com/region/panama/reports/" class="regionLink" data-rid="country_3217" rel="nofollow">Panama</a> <span class="grey">(142)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/143.gif" alt="" /> <a href="https://www.trailforks.com/region/paraguay/reports/" class="regionLink" data-rid="country_18122" rel="nofollow">Paraguay</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/144.gif" alt="" /> <a href="https://www.trailforks.com/region/peru/reports/" class="regionLink" data-rid="country_3253" rel="nofollow">Peru</a> <span class="grey">(83)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/145.gif" alt="" /> <a href="https://www.trailforks.com/region/philippines/reports/" class="regionLink" data-rid="country_5337" rel="nofollow">Philippines</a> <span class="grey">(609)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/146.gif" alt="" /> <a href="https://www.trailforks.com/region/poland/reports/" class="regionLink" data-rid="country_3138" rel="nofollow">Poland</a> <span class="grey">(92,598)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/147.gif" alt="" /> <a href="https://www.trailforks.com/region/portugal/reports/" class="regionLink" data-rid="country_3152" rel="nofollow">Portugal</a> <span class="grey">(19,100)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/148.gif" alt="" /> <a href="https://www.trailforks.com/region/puerto-rico/reports/" class="regionLink" data-rid="country_3252" rel="nofollow">Puerto Rico</a> <span class="grey">(4,166)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/149.gif" alt="" /> <a href="https://www.trailforks.com/region/qatar/reports/" class="regionLink" data-rid="country_22398" rel="nofollow">Qatar</a> <span class="grey">(16)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/150.gif" alt="" /> <a href="https://www.trailforks.com/region/romania/reports/" class="regionLink" data-rid="country_3137" rel="nofollow">Romania</a> <span class="grey">(11,188)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/151.gif" alt="" /> <a href="https://www.trailforks.com/region/russia/reports/" class="regionLink" data-rid="country_3173" rel="nofollow">Russia</a> <span class="grey">(4,091)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/152.gif" alt="" /> <a href="https://www.trailforks.com/region/rwanda/reports/" class="regionLink" data-rid="country_27832" rel="nofollow">Rwanda</a> <span class="grey">(1)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/209.gif" alt="" /> <a href="https://www.trailforks.com/region/saint-martin/reports/" class="regionLink" data-rid="country_9524" rel="nofollow">Saint Martin</a> <span class="grey">(12)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/157.gif" alt="" /> <a href="https://www.trailforks.com/region/san-marino/reports/" class="regionLink" data-rid="country_24776" rel="nofollow">San Marino</a> <span class="grey">(48)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/159.gif" alt="" /> <a href="https://www.trailforks.com/region/saudi-arabia/reports/" class="regionLink" data-rid="country_17764" rel="nofollow">Saudi Arabia</a> <span class="grey">(37)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/161.gif" alt="" /> <a href="https://www.trailforks.com/region/senegal/reports/" class="regionLink" data-rid="country_52840" rel="nofollow">Senegal</a> <span class="grey">(27)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/206.gif" alt="" /> <a href="https://www.trailforks.com/region/serbia/reports/" class="regionLink" data-rid="country_4339" rel="nofollow">Serbia</a> <span class="grey">(1,449)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/164.gif" alt="" /> <a href="https://www.trailforks.com/region/singapore/reports/" class="regionLink" data-rid="country_3238" rel="nofollow">Singapore</a> <span class="grey">(744)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/165.gif" alt="" /> <a href="https://www.trailforks.com/region/slovakia/reports/" class="regionLink" data-rid="country_3237" rel="nofollow">Slovakia</a> <span class="grey">(37,143)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/166.gif" alt="" /> <a href="https://www.trailforks.com/region/slovenia/reports/" class="regionLink" data-rid="country_3200" rel="nofollow">Slovenia</a> <span class="grey">(18,179)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/169.gif" alt="" /> <a href="https://www.trailforks.com/region/south-africa/reports/" class="regionLink" data-rid="country_3228" rel="nofollow">South Africa</a> <span class="grey">(35,019)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/97.gif" alt="" /> <a href="https://www.trailforks.com/region/south-korea/reports/" class="regionLink" data-rid="country_3239" rel="nofollow">South Korea</a> <span class="grey">(336)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/170.gif" alt="" /> <a href="https://www.trailforks.com/region/spain/reports/" class="regionLink" data-rid="country_3216" rel="nofollow">Spain</a> <span class="grey">(295,984)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/171.gif" alt="" /> <a href="https://www.trailforks.com/region/sri-lanka/reports/" class="regionLink" data-rid="country_23851" rel="nofollow">Sri Lanka</a> <span class="grey">(13)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/155.gif" alt="" /> <a href="https://www.trailforks.com/region/st-vincent--the-grenadines/reports/" class="regionLink" data-rid="country_60793" rel="nofollow">St. Vincent & The Grenadines</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/174.gif" alt="" /> <a href="https://www.trailforks.com/region/swaziland/reports/" class="regionLink" data-rid="country_29323" rel="nofollow">Swaziland</a> <span class="grey">(4)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/175.gif" alt="" /> <a href="https://www.trailforks.com/region/sweden/reports/" class="regionLink" data-rid="country_5237" rel="nofollow">Sweden</a> <span class="grey">(118,548)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/176.gif" alt="" /> <a href="https://www.trailforks.com/region/switzerland/reports/" class="regionLink" data-rid="country_3151" rel="nofollow">Switzerland</a> <span class="grey">(87,036)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/178.gif" alt="" /> <a href="https://www.trailforks.com/region/taiwan/reports/" class="regionLink" data-rid="country_3254" rel="nofollow">Taiwan</a> <span class="grey">(439)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/179.gif" alt="" /> <a href="https://www.trailforks.com/region/tajikistan/reports/" class="regionLink" data-rid="country_41756" rel="nofollow">Tajikistan</a> <span class="grey">(7)</span></li><li class="opaque30"><img src="https://es.pinkbike.org/sprt/f2/s/180.gif" alt="" /> <a href="https://www.trailforks.com/region/tanzania/reports/" class="regionLink" data-rid="country_67733" rel="nofollow">Tanzania</a> <span class="grey">(0)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/181.gif" alt="" /> <a href="https://www.trailforks.com/region/thailand/reports/" class="regionLink" data-rid="country_3271" rel="nofollow">Thailand</a> <span class="grey">(369)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/185.gif" alt="" /> <a href="https://www.trailforks.com/region/trinidad--tobago/reports/" class="regionLink" data-rid="country_10255" rel="nofollow">Trinidad & Tobago</a> <span class="grey">(89)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/186.gif" alt="" /> <a href="https://www.trailforks.com/region/tunisia/reports/" class="regionLink" data-rid="country_20385" rel="nofollow">Tunisia</a> <span class="grey">(5)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/187.gif" alt="" /> <a href="https://www.trailforks.com/region/turkey/reports/" class="regionLink" data-rid="country_3234" rel="nofollow">Turkey</a> <span class="grey">(136)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/190.gif" alt="" /> <a href="https://www.trailforks.com/region/uganda/reports/" class="regionLink" data-rid="country_25399" rel="nofollow">Uganda</a> <span class="grey">(23)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/191.gif" alt="" /> <a href="https://www.trailforks.com/region/ukraine/reports/" class="regionLink" data-rid="country_3248" rel="nofollow">Ukraine</a> <span class="grey">(1,128)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/192.gif" alt="" /> <a href="https://www.trailforks.com/region/united-arab-emirates/reports/" class="regionLink" data-rid="country_3188" rel="nofollow">United Arab Emirates</a> <span class="grey">(91)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/193.gif" alt="" /> <a href="https://www.trailforks.com/region/united-kingdom/reports/" class="regionLink" data-rid="country_3113" rel="nofollow">United Kingdom</a> <span class="grey">(137,035)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/195.gif" alt="" /> <a href="https://www.trailforks.com/region/uruguay/reports/" class="regionLink" data-rid="country_3267" rel="nofollow">Uruguay</a> <span class="grey">(3)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/196.gif" alt="" /> <a href="https://www.trailforks.com/region/uzbekistan/reports/" class="regionLink" data-rid="country_3236" rel="nofollow">Uzbekistan</a> <span class="grey">(10)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/198.gif" alt="" /> <a href="https://www.trailforks.com/region/venezuela/reports/" class="regionLink" data-rid="country_3194" rel="nofollow">Venezuela</a> <span class="grey">(23)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/199.gif" alt="" /> <a href="https://www.trailforks.com/region/vietnam-199/reports/" class="regionLink" data-rid="country_15596" rel="nofollow">Vietnam</a> <span class="grey">(6)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/201.gif" alt="" /> <a href="https://www.trailforks.com/region/yemen/reports/" class="regionLink" data-rid="country_21120" rel="nofollow">Yemen</a> <span class="grey">(19)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/203.gif" alt="" /> <a href="https://www.trailforks.com/region/zambia/reports/" class="regionLink" data-rid="country_35807" rel="nofollow">Zambia</a> <span class="grey">(120)</span></li><li class=""><img src="https://es.pinkbike.org/sprt/f2/s/204.gif" alt="" /> <a href="https://www.trailforks.com/region/zimbabwe/reports/" class="regionLink" data-rid="country_8414" rel="nofollow">Zimbabwe</a> <span class="grey">(179)</span></li></ul></ul></div><script type="text/javascript">
+    $(document).ready(function() {
+        var viewop = 'reports';
+
+        function get_sub_regions(rid) {
+            $('html, body').animate({ scrollTop: 0 }, 0);
+            pb.rmsSend({mod: 'trailforks', op: 'sub_regions', rid: rid, viewop: viewop}, function (oRmsR) {
+                location.hash = rid;
+                $('#extraLinks').hide();
+                $('#overviewTop').slideUp('fast');
+                $('#browseRegions').hide().html(oRmsR.rmsD.response).fadeIn('fast');
+            });
+        }
+
+        $('.regionLink').live('click', function(event) {
+            var rid = $(this).data('rid');
+            if (rid.search('ridingarea') < 0 && !$(this).hasClass('direct')) {
+                event.preventDefault();
+                get_sub_regions(rid);
+            }
+        });
+
+        $('.regionCrumb').live('click', function(event) {
+            var rid = $(this).data('rid');
+            if (rid.search('ridingarea') < 0 && !$(this).hasClass('direct')) {
+                event.preventDefault();
+                get_sub_regions(rid);
+            }
+        });
+
+        if (location.hash) {
+            $('#trailOverviewSearch').hide();
+            $('#browseRegions').hide();
+            var hash = location.hash.replace('#','');
+            get_sub_regions(hash);
+        }
+
+        $(window).on('hashchange', function() {
+            var hash = location.hash.replace('#','');
+            if (hash == '') {
+                $('#trailOverviewSearch').slideDown('fast');
+                //return to country/prov list
+                pb.rmsSend({mod: 'trailforks', op: 'regions_grouped_toplevel', type: viewop}, function (oRmsR) {
+                    $('#browseRegions').hide().html(oRmsR.rmsD.response).fadeIn('fast');
+                });
+                $('#extraLinks').show();
+            } else {
+                get_sub_regions(hash);
+            }
+        });
+
+        $('.rd').live('click', function() {
+            window.location = $(this).parent().find('.regionLink').attr('href');
+        });
+
+    });
+</script></div>
+
+<br /><br />
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#hide_reportsAbout').click(function(event) {
+            $('#reportsAbout').slideUp();
+            pb.setCookie("hideReportsAbout", 1, '60');
+        });
+
+        $('.photohover').mouseover(function(e) {
+            var reportid = $(this).data('report');
+            pb.rmsSend({
+                mod: 'trailforks',
+                op: 'marker_info',
+                nid: reportid,
+                type: 'report_photo',
+                name: ''
+            }, function (oRmsR) {
+                var content = oRmsR['rmsD']['content'];
+                if (content) {
+                    $('body').append('<div id="easyTooltip">' + content + '</div>');
+                    $('#easyTooltip').css({
+                        position: 'absolute'
+                        , top: (e.pageY - 25) + 'px'
+                        , left: (e.pageX + 5) + 'px'
+                        , display: 'none'
+                    }).fadeIn('fast');
+                }
+            });
+
+            $('.photohover').mouseout(function() {
+                $("#easyTooltip").remove();
+            });
+        });
+
+        if ($(window).width() <= 480) {
+            $('#overviewTop').after($('#homeFavReports'));
+        }
+
+    });
+</script>            </section>
+    <aside class="col-3 last">
+        <div class="box1 block">
+    <div class="grey">Legend</div>
+    <ul class="nostyle margin-bottom-25">
+            <li>
+        <span aria-hidden="true" data-icon="&#xe016;" class="sicon_small sgreen tip" title="Clear / Green"></span> Clear / Green        </li>
+                <li>
+        <span aria-hidden="true" data-icon="&#xe016;" class="sicon_small syellow tip" title="Minor Issue / Yellow"></span> Minor Issue / Yellow        </li>
+                <li>
+        <span aria-hidden="true" data-icon="&#xe016;" class="sicon_small samber tip" title="Significant Issue / Amber"></span> Significant Issue / Amber        </li>
+                <li>
+        <span aria-hidden="true" data-icon="&#xe016;" class="sicon_small sred tip" title="Closed"></span> Closed        </li>
+            </ul>
+
+    <ul class="nostyle margin-bottom-15">
+            <li style="color: #ff00ff">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#ff00ff"></span>
+        Unknown        </li>
+                <li style="color: #7C88FF">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#7C88FF"></span>
+        Snow Groomed        </li>
+                <li style="color: #00ccff">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#00ccff"></span>
+        Snow Packed        </li>
+                <li style="color: #1493ff">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#1493ff"></span>
+        Snow Covered        </li>
+                <li style="color: #465e73">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#465e73"></span>
+        Snow Cover Partial        </li>
+                <li style="color: #56dbca">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#56dbca"></span>
+        Freeze/thaw Cycle        </li>
+                <li style="color: #6bbaf0">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#6bbaf0"></span>
+        Icy        </li>
+                <li style="color: #663300">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#663300"></span>
+        Prevalent Mud        </li>
+                <li style="color: #33ff00">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#33ff00"></span>
+        Wet        </li>
+                <li style="color: #669900">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#669900"></span>
+        Variable        </li>
+                <li style="color: #225f06">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#225f06"></span>
+        Ideal        </li>
+                <li style="color: #ffcc00">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#ffcc00"></span>
+        Dry        </li>
+                <li style="color: #be0014">
+        <span aria-hidden="true" data-icon="&#xe017;" class="dicon_small" style="color:#be0014"></span>
+        Very Dry        </li>
+            </ul>
+
+    <ul class="nostyle">
+        <li><div class="trail_work hovertip"></div> trail work done</li>
+        <li><span data-icon="&#xe01d;" class="attachment small grey hovertip"></span> contains file attachment</li>
+        <li><span data-icon="&#xe005;" class="photos small grey hovertip"></span> contains photos</li>
+        <li><span class="badge ">assessment</span> trail assessment</li>
+    </ul>
+</div><div class="floatleft" style="margin-top: 5px; margin-right: 20px;">
+    <div class="clearfix">
+    
+    </div>
+</div>
+        <div class="block clear">
+        <h3>Nearby Reports</h3>        <div class=" box1">
+            <ul class="clearfix">
+            <li class="padding10"><a href="https://www.trailforks.com/region/papago-park/reports/" class="bold" rel="nofollow">Papago Park Reports</a> <span class="grey2">457</span><div class="grey">Last update Nov 24</div></li><li class="padding10"><a href="https://www.trailforks.com/region/echo-canyon-recreation-area-50070/reports/" class="bold" rel="nofollow">Echo Canyon... Reports</a> <span class="grey2">6</span><div class="grey">Last update Nov 13</div></li><li class="padding10"><a href="https://www.trailforks.com/region/phoenix-mountain-preserve/reports/" class="bold" rel="nofollow">Phoenix Mountain Preserve Reports</a> <span class="grey2">1,353</span><div class="grey">Last update Nov 30</div></li><li class="padding10"><a href="https://www.trailforks.com/region/south-mountain-preserve/reports/" class="bold" rel="nofollow">South Mountain Preserve Reports</a> <span class="grey2">2,063</span><div class="grey">Last update Dec 6</div></li><li class="padding10"><a href="https://www.trailforks.com/region/phoenix-mountain-preserve-north-mountain--shaw-butte-73980/reports/" class="bold" rel="nofollow">Phoenix Mountain... Reports</a> <span class="grey2">300</span><div class="grey">Last update Jun 1</div></li>            </ul>
+        </div>
+        </div>
+            <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type="text/javascript">
+        if (typeof google !== 'undefined') {
+            google.load("visualization", "1", {packages: ["corechart"]});
+            google.setOnLoadCallback(drawChart);
+
+            function drawChart() {
+                var data = google.visualization.arrayToDataTable([
+                    ['Year', 'Reports', {role: 'style'}],
+                    ['2013', 235, '#29691f'],
+['2014', 4498, '#29691f'],
+['2015', 27960, '#29691f'],
+['2016', 50860, '#29691f'],
+['2017', 141466, '#29691f'],
+['2018', 209456, '#29691f'],
+['2019', 352901, '#29691f'],
+['2020', 516449, '#29691f'],
+['2021', 586579, '#29691f'],
+['2022', 562547, '#29691f'],
+['2023', 636422, '#29691f'],
+['2024', 622240, '#29691f'],
+['2025', 575095, '#29691f'],
+['2026', 551796, '#29691f']                ]);
+
+                var view = new google.visualization.DataView(data);
+                view.setColumns([0, 1,
+                    {
+                        calc: "stringify",
+                        sourceColumn: 1,
+                        type: "string",
+                        role: "annotation"
+                    },
+                    2]);
+
+                var options = {
+                    width: '100%',
+                    chartArea: {left: 40, top: 0, width: '80%', height: '100%'},
+                    colors: ['#29691f'],
+                    bar: {groupWidth: '95%'},
+                    legend: {position: 'none'},
+                    hAxis: {
+                        gridlines: {color: '#f3f3f3', count: 3}
+                    }
+                };
+
+                var chart = new google.visualization.BarChart(document.getElementById("reports_peryear"));
+                chart.draw(view, options);
+            }
+        } else {
+            $('#reportsPerYear').hide();
+        }
+    </script>
+    <div id="reportsPerYear" class="block clearfix">
+        <h3>Reports Per Year</h3>
+        <div id="reports_peryear"></div>
+    </div>
+        </aside>
+</div>                    </div>
+        <div class="clear"></div>
+    </div> <!-- /#container2 -->
+</div> <!-- /#container -->
+<div id="map_header"></div>
+<div id="messageToast"></div>
+<div id="search-modal" class="none">
+    <form class="formCustom elasticsearch" name="search" action="/wosFormCheck.php" method="post"  >
+<div><input type="hidden" name="ripformname" value="search" /></div><input type="hidden" name="formpage"  value="/reports/#search" />     <div id="search-bar">
+        <div id="search-parent">
+            <input type="hidden" name="fieldstack[0]" value="search" /><input type="text" name="search-lt100-textbasic" id="search-box"  autocomplete="off" placeholder="Search for Trails, Routes, Regions, etc..." title="search" class="large" value=""/>        </div>
+        <div>
+            <input type="submit" name="submitbutton['search']" class="submit" value="search" onclick="if(typeof(wO) !== 'undefined') { return false; } else { wO=1;return true;}" /><input type="hidden" name="buttondest['search']" value="https://www.trailforks.com/x_search/" />         </div>
+    </div>
+    <input id="search_activitytype" type="hidden" value="mtb">
+    <input type="text" name="iebug" value="1" style="display:none" /><input type="hidden" name="formhash" value="eyJ0aW1lIjoxNzk2Nzk2NDgyLCJudW0xIjo1LCJudW0yIjoyLCJmIjoic2VhcmNoIiwibSI6InExWXFUazBzU3M1UXNxcFdLbE95aWxiS0tURTBNRkRTVVNwSnJTaEpTaXpPVEZhS3JhMEZBQSIsImIiOiJjMzhiZDA0YzdlMzhmOWYxIn0.dc5dc4c607436d4c54a58d6b1f464301d2ad6fd5fa2ad294b9f8e90f1daca5b9" autocomplete="off" /></form>
+    <div id="search-history">
+        <div id="search-history-terms"></div>
+        <div id="search-history-results"></div>
+    </div>
+
+    <div id="search-discover">
+        <h4 class="grey">Nearby</h4>
+        <div>
+            <div id="search-discover-regions"></div>
+            <div id="search-discover-trails"></div>
+            <div id="search-discover-routes"></div>
+        </div>
+    </div>
+
+
+    <div class="search-Grid">
+        <div id="search-left">
+            <div id="search-facets-parent">
+                <div>
+                    <span id="facet-menu-mobile" class="searchTag" onclick="$(this.parentNode).find('#search-facets').slideToggle(100); $(this).toggleClass('target-visible');">Facets <span class="openarrow"></span> </span>
+                    <ul id="search-facets" class="inline"></ul>
+                </div>
+                <select id="facet-activity" class="none" onchange="handleFacetActivity()"></select>
+            </div>
+
+            <div id="search-results">
+                <div id="search-results-all" class="sr"></div>
+                <div id="search-results-grouped" class="sr"></div>
+            </div>
+        </div>
+
+        <div id="search-Preview" class="none">
+            <div id="previewInner">
+                <button id="search-preview-close" class="featherlight-close-icon none" aria-label="Close">✕</button>
+                <div class="search-PreviewImage margin-bottom-5"></div>
+                <div class="flex">
+                    <div>
+                        <div class="search-PreviewIcon"></div>
+                    </div>
+                    <div>
+                        <div class="search-PreviewType grey"></div>
+                        <div class="search-PreviewLocation grey"></div>
+                    </div>
+                </div>
+                <div class="search-PreviewTitle margin-bottom-5"></div>
+                <div class="search-PreviewDescription breakword margin-bottom-15"></div>
+                <div class="search-Previewextra margin-bottom-15"></div>
+                <div class="search-PreviewStat margin-bottom-15 none"></div>
+                <div class="search-PreviewMap"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <div id="container_footer" class="">
+
+        <div id="footer_mountains"></div>
+
+        <div id="footer">
+            <div class="wrapper">
+                <div class="inner clearfix">
+                    <div id="footer1" class="col-2" itemscope itemtype="http://schema.org/Organization">
+                        <link itemprop="url" href="https://www.trailforks.com/">
+                        <link itemprop="logo" href="https://es.pinkbike.org/246/sprt/i/trailforks/trailforks_avatar.png">
+                        <ul class="inline">
+                            <li><div id="fblikebox" class="tablet_hide"></div></li>
+                            <li><a href="https://www.facebook.com/trailforks" itemprop="sameAs" target="_blank" rel="noopener" data-icon="&#xe601;" class="larger white" title="Trailforks Facebook Page"></a></li>
+                            <li><a href="https://www.instagram.com/trailforks/" itemprop="sameAs" target="_blank" rel="noopener" data-icon="&#xea92;" class="larger white" title="Trailforks Instagram"></a></li>
+                        </ul>
+                                                <div class="margin-top-15">
+                            <a href="https://www.trailforks.com/pro/outsideplus/?source=footer" onclick="ga('send', 'event', 'outside', 'click', 'footer');"><img data-src="https://es.pinkbike.org/246/sprt/i/trailforks/outside-logo-plain.svg" src="https://es.pinkbike.org/246/sprt/i/trailforks/outside-logo-plain.svg" class="lazyloaded" style="width: 140px; height: 33px;" alt="Outside Logo" loading="lazy" decoding="async"></a>
+                        </div>
+                                            </div>
+
+                    <div id="footer2" class="col-6 clearfix">
+                        <ul class="padded5 floatleft">
+                            <li><a href="https://www.trailforks.com/about/">About</a></li>
+                            <li><a href="https://www.trailforks.com/about/features/">Features</a></li>
+                            <li><a href="https://www.trailforks.com/about/contact/">Contact</a></li>
+                            <li><a href="https://www.trailforks.com/about/privacypolicy/">Privacy<span class="mobile_hide"> Policy</span></a></li>
+                                                        <li id="wapp" class="none"><a href="https://www.outsideinc.com/privacy-policy/#custom_adba425e-286f-418c-bcd6-ddfe70a4b15a">WA Privacy<span class="mobile_hide"> Notice</span></a></li>
+                                                    </ul>
+
+                        <ul class="padded5 floatleft">
+                                                        <li><a href="https://www.trailforks.com/pro/">Pro</a></li>
+                                                        <li><a href="https://www.trailforks.com/blog/">Blog</a></li>
+                            <li><a href="https://www.trailforks.com/widgets/">Widgets</a></li>
+                            <li><a href="https://www.trailforks.com/sitemap/">Sitemap</a></li>
+                        </ul>
+
+                        <ul class="padded5 floatleft">
+                            <!--<li><a href="https://m.trailforks.com/" rel="nofollow">Mobile Site</a></li>-->
+                            <li><span onclick="tflink('https://www.trailforks.com/signup/')" class="footerlink clickable">Sign Up!</span></li>
+                            <li><a href="https://www.trailforks.com/tools/">Tools</a></li>
+                            <li><a href="https://www.trailforks.com/garmin/">Garmin</a></li>
+                            <li><a href="https://help.trailforks.com">Help</a></li>
+                        </ul>
+
+                        <ul class="padded5 floatleft">
+                            <li><a href="https://www.trailforks.com/contribute/why/"><span class="mobile_hide">Trail</span> Associations</a></li>
+                            <li><a href="https://www.trailforks.com/pro/affiliate_programs/">Affiliates</a></li>
+                            <li><a href="https://www.pinkbike.com/forum/trailforks-feedback/"><span class="mobile_hide">Support</span> Forum</a></li>
+                                                            <li><a href="javascript:if(window.Didomi){Didomi.preferences.show()}else{(window.didomiOnReady=window.didomiOnReady||[]).push(function(D){D.preferences.show()})}" id="pmLink">Your Privacy Choices</a></li>
+                                                    </ul>
+                    </div>
+
+                    <div id="footer3" class="col-4 last small grey">
+                        <a href="https://www.trailforks.com/apps/map/" class="large bold" style="color: #fdd20a;">Download The App</a>
+                        <div id="downloadLinks" class="flex flex-space-10 margin-top-15 clearfix">
+                            <a href="https://apps.apple.com/us/app/trailforks-mountain-bike-trail/id987986743?pt=106085801&ct=website&mt=8" target="_blank"><img data-src="https://es.pinkbike.org/246/sprt/i/trailforks/apps/appstore@2x.png" class="lazyload" alt="Trailforks mobile app" width="130" height="43" id="app store" /></a>
+                            <a href="https://play.google.com/store/apps/details?id=com.pinkbike.trailforks&referrer=utm_source%3Dwebsite" target="_blank"><img data-src="https://es.pinkbike.org/246/sprt/i/trailforks/apps/playstore@2x.png" class="lazyload" alt="Trailforks mobile app" width="130" height="43" id="play store" /></a>
+                        </div>
+                        <div id="copyright">
+                            <span class="opaque30">0.361962 ms</span>
+                            <br />
+                            Copyright &copy; 2026. Outside Interactive Inc. All rights reserved.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="none" id="mobile_outside_header_stowage">
+    <div id="mobile_outside_header" class="flex flex_evenspread">
+        <div id="outside_logo_mh" class="padding5">
+            <a href="https://www.trailforks.com/pro/outsideplus/?source=menu"><img src="https://es.pinkbike.org/246/sprt/i/trailforks/outside_black.svg" style="width: 90px; height: 23px;" alt="By Outside" loading="lazy" decoding="async" /></a>
+            <span id="outside-menu" class="yellowdownarrow" onclick="ga('send', 'event', 'outside', 'click', 'menu');"></span>
+        </div>
+        <div id="outside-header-links" class="none"></div>
+                <div style="padding-right: 10px;">
+            <a href="https://www.trailforks.com/pro/?source=mobileheader" id="pro_mobile_header" class="button1 black" style="color: #fec200!important;" data-analytics-event="click" data-analytics-data='{"name": "Element Clicked", "props": { "domain": "Trailforks", "name": "pro_mobile_header_link"}}'>Try Pro Free</a>
+        </div>
+            </div>
+</div>
+    </div>
+</footer>
+
+<script>
+        //
+    </script>        <script  src="https://es.pinkbike.org/0326bbfde40eae/sprt/j/trailforks/header-new.js"  crossorigin></script>
+                <script  src="https://es.pinkbike.org/03269a97624aba/sprt/j/trailforks/trailforks.min.js"  crossorigin></script>
+        <script>(function() {
+
+pb.addEvent("#menu_nearby","mouseover",function fn1(e) { 
+  pb.trail.nearby_menu();
+});
+})();</script>
+
+
+<style>
+#announcementModal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100000; background: rgba(0,0,0,0.6); max-width: 100%!important; }
+#announcementModal.ann-nobackdrop { background: transparent; pointer-events: none; }
+#announcementModal.ann-nobackdrop #announcementModalInner { pointer-events: auto; }
+#announcementModalInner { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: #fff; color: #222; border-radius: 10px; width: 480px; max-width: calc(100% - 32px)!important; max-height: 90vh; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.25); box-sizing: border-box; }
+#announcementModal.ann-pos-top #announcementModalInner { top: 0; left: 50%; transform: translateX(-50%); border-radius: 0 0 10px 10px; }
+#announcementModal.ann-pos-bottom #announcementModalInner { top: auto; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 10px 10px 0 0; }
+#announcementModal.ann-pos-top_left #announcementModalInner { top: 16px; left: 16px; transform: none; }
+#announcementModal.ann-pos-top_right #announcementModalInner { top: 16px; left: auto; right: 16px; transform: none; }
+#announcementModal.ann-pos-bottom_left #announcementModalInner { top: auto; bottom: 16px; left: 16px; transform: none; }
+#announcementModal.ann-pos-bottom_right #announcementModalInner { top: auto; bottom: 16px; left: auto; right: 16px; transform: none; }
+#announcementModal .announcement-close-wrap { display: flex; justify-content: flex-end; padding: 10px 14px 0; }
+#announcementClose { background: none; border: none; font-size: 24px; cursor: pointer; color: #999; line-height: 1; padding: 0; }
+#announcementBody { padding: 0 28px 20px; }
+#announcementCta { padding: 0 28px 28px; display: none; }
+#announcementCtaBtn { display: inline-block; text-decoration: none; }
+#announcementContest { display: none; flex-wrap: wrap; gap: 10px; padding: 0 28px 28px; }
+#announcementContest .button1 { flex: 1 1 160px; box-sizing: border-box; padding: 12px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
+#announcementContestMsg { flex-basis: 100%; font-size: 14px; font-weight: 700; color: #29691f; }
+#announcementContestMsg.ann-error { color: #c00; }
+@media (max-width: 600px) {
+    #announcementModal.ann-mpos-center #announcementModalInner { top: 50%; bottom: auto; left: 50%; right: auto; transform: translate(-50%,-50%); border-radius: 10px; }
+    #announcementModal.ann-mpos-top #announcementModalInner { top: 0; bottom: auto; left: 0; right: auto; transform: none; width: 100%!important; max-width: 100%!important; border-radius: 0 0 12px 12px; }
+    #announcementModal.ann-mpos-bottom #announcementModalInner { top: auto; bottom: 0; left: 0; right: auto; transform: none; width: 100%!important; max-width: 100%!important; max-height: 85vh; border-radius: 12px 12px 0 0; }
+}
+</style>
+<div id="announcementModal" onclick="trailforks_announcementCloseBackdrop(event);">
+    <div id="announcementModalInner">
+        <div class="announcement-close-wrap">
+            <button id="announcementClose" onclick="trailforks_announcementClose('close');">&times;</button>
+        </div>
+        <div id="announcementBody">
+        </div>
+        <div id="announcementCta">
+            <a id="announcementCtaBtn" href="#" class="button1 green" onclick="trailforks_announcementCtaClick(this);"></a>
+        </div>
+        <div id="announcementContest">
+            <a id="announcementContestJoin" href="#" class="button1 yellow" onclick="return trailforks_announcementContestJoin(this);">Join Contest</a>
+            <a id="announcementContestView" href="#" class="button1" onclick="trailforks_announcementContestView(this);">View Contest Info</a>
+            <div id="announcementContestMsg"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+var tfAnnouncementDomain = "Trailforks";
+var tfAnnouncementPreview = false;
+
+$(document).ready(function() {
+    var announcementShown = false;
+    var aCandidates = [{"id":18,"content_html":"\u003Clink href=\"https:\/\/fonts.googleapis.com\/css2?family=Plus+Jakarta+Sans:wght@200;300;500;600;700\u0026display=swap\" rel=\"stylesheet\" \/\u003E\r\n      \r\n      \u003Cstyle\u003E\r\n      #announcementModal {\r\n    background-color: #06090c !important;\r\n    background-image:\r\n      url('https:\/\/ep1.pinkbike.org\/p5pb30484343\/p5pb30484343.jpg') !important;\r\n    background-size: cover, cover !important;\r\n    background-position: center center, 50% 38% !important;\r\n    background-repeat: no-repeat, no-repeat !important;\r\n    display: flex !important;\r\n    align-items: center !important;\r\n    justify-content: center !important;\r\n    padding: 1px !important;\r\n    z-index: 99999 !important;\r\n    width: 100% !important;\r\n  \r\n  }\r\n\r\n\r\n        #announcementModalInner {\r\n          background: rgba(0, 0, 0, 0.0) !important;  \r\n          box-sizing: border-box;\r\n          position: relative;\r\n          overflow: hidden;           \r\n          text-align: left;\r\n          \r\n        }\r\n \r\n     .announcement-close-wrap {\r\n          top: 40px;\r\n          right: 40px;\r\n\r\n        }\r\n        #announcementClose {\r\n          background: transparent;\r\n          border: none;\r\n          color: #ffffff;\r\n          font-size: 50px;\r\n          cursor: pointer;\r\n        }\r\n \r\n        #announcementBody {\r\n          text-align: left;\r\n          font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n        }\r\n\r\n#announcementBody h2 {\r\n         font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 70px;\r\n          font-weight: 700;\r\n          color: #ffc70a;\r\n          line-height: 1;\r\n          text-align: left;\r\n        }\r\n\r\n#announcementBody h3 {\r\n         font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 36px;\r\n          font-weight: 700;\r\n          color: #ffffff;\r\n          line-height: 1.0;\r\n          text-align: left;\r\n        }\r\n\r\n\r\n  #announcementBody .subhead {\r\n          font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 22px;\r\n          font-weight: 600;\r\n          color: #ffffff;\r\n          line-height: 1.2;\r\n          text-align: left;\r\n     }\r\n\r\n\r\n        #announcementBody p {\r\n          color: #ffffff;\r\n          font-size: 24px;\r\n          font-weight: 500;\r\n          line-height: 1.0;\r\n          text-align: left;\r\n         \r\n        }\r\n      \r\n \r\n        #announcementCtaBtn {\r\n          font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 18px;\r\n          font-weight: 700;\r\n          color: #171717 !important;\r\n          background-color: #ffc70a;\r\n          border: none;\r\n          border-radius: 50px;\r\n          width: 250px;\r\n          height: 40px;\r\n          cursor: pointer;\r\n          text-decoration: none;\r\n          transition: transform 0.2s ease;\r\n          display: flex;\r\n          justify-content: center;\r\n          align-items: center;\r\n          margin-bottom: 100px;           \r\n        }\r\n        #announcementCtaBtn:hover {\r\n          transform: scale(1.03);\r\n          background-color: #e6b300 !important;\r\n        }\r\n      \u003C\/style\u003E\r\n \r\n\u003CBR\u003E\u003Ch3\u003ELAST CHANCE!\u003C\/h3\u003E\u003Ch2\u003E30% OFF\u003C\/h2\u003E\r\n\r\n      \u003Cp\u003EPro for as low as $3.15\/mo.\u003C\/p\u003E\r\n\u003Cp\u003E Last chance to save in 2025!\u003C\/p\u003E","cta_text":"SAVE 30% \u2192","cta_link":"https:\/\/www.trailforks.com\/pro\/","is_cart_abandonment":0,"trigger_type":"none","title":"Last Chance Desktop 2026","modal_width":700,"position":"center","position_mobile":"auto","backdrop":1,"device":"desktop","delay_sec":1,"exit_intent":0,"site":"trailforks","contest":null},{"id":17,"content_html":"\u003Clink href=\"https:\/\/fonts.googleapis.com\/css2?family=Plus+Jakarta+Sans:wght@200;300;500;600;700\u0026display=swap\" rel=\"stylesheet\" \/\u003E\r\n      \r\n      \u003Cstyle\u003E\r\n      #announcementModal {\r\n    background-color: #06090c !important;\r\n    background-image:\r\n      url('https:\/\/ep1.pinkbike.org\/p5pb30484343\/p5pb30484343.jpg') !important;\r\n    background-size: cover, cover !important;\r\n    background-position: center center, 50% 38% !important;\r\n    background-repeat: no-repeat, no-repeat !important;\r\n    display: flex !important;\r\n    align-items: center !important;\r\n    justify-content: center !important;\r\n    padding: 1px !important;\r\n    z-index: 99999 !important;\r\n    width: 100% !important;\r\n  \r\n  }\r\n\r\n\r\n        #announcementModalInner {\r\n          background: rgba(0, 0, 0, 0.0) !important;  \r\n          box-sizing: border-box;\r\n          position: relative;\r\n          overflow: hidden;           \r\n          text-align: left;\r\n          \r\n        }\r\n \r\n     .announcement-close-wrap {\r\n          top: 40px;\r\n          right: 40px;\r\n\r\n        }\r\n        #announcementClose {\r\n          background: transparent;\r\n          border: none;\r\n          color: #ffffff;\r\n          font-size: 50px;\r\n          cursor: pointer;\r\n        }\r\n \r\n        #announcementBody {\r\n          text-align: left;\r\n          font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n        }\r\n\r\n#announcementBody h2 {\r\n         font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 70px;\r\n          font-weight: 700;\r\n          color: #ffc70a;\r\n          line-height: 1;\r\n          text-align: left;\r\n        }\r\n\r\n#announcementBody h3 {\r\n         font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 36px;\r\n          font-weight: 700;\r\n          color: #ffffff;\r\n          line-height: 1.0;\r\n          text-align: left;\r\n        }\r\n\r\n\r\n  #announcementBody .subhead {\r\n          font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 22px;\r\n          font-weight: 600;\r\n          color: #ffffff;\r\n          line-height: 1.2;\r\n          text-align: left;\r\n     }\r\n\r\n\r\n        #announcementBody p {\r\n          color: #ffffff;\r\n          font-size: 24px;\r\n          font-weight: 500;\r\n          line-height: 1.0;\r\n          text-align: left;\r\n         \r\n        }\r\n      \r\n \r\n        #announcementCtaBtn {\r\n          font-family: \"Plus Jakarta Sans\", Helvetica, sans-serif;\r\n          font-size: 18px;\r\n          font-weight: 700;\r\n          color: #171717 !important;\r\n          background-color: #ffc70a;\r\n          border: none;\r\n          border-radius: 50px;\r\n          width: 250px;\r\n          height: 40px;\r\n          cursor: pointer;\r\n          text-decoration: none;\r\n          transition: transform 0.2s ease;\r\n          display: flex;\r\n          justify-content: center;\r\n          align-items: center;\r\n          margin-bottom: 100px;           \r\n        }\r\n        #announcementCtaBtn:hover {\r\n          transform: scale(1.03);\r\n          background-color: #e6b300 !important;\r\n        }\r\n      \u003C\/style\u003E\r\n \r\n\u003CBR\u003E\u003Ch3\u003ELAST CHANCE\u003C\/h3\u003E\u003Ch2\u003E30% OFF\u003C\/h2\u003E\r\n\r\n      \u003Cp\u003Eas low as $3.15\/mo.\u003C\/p\u003E","cta_text":"SAVE 30% \u2192","cta_link":"https:\/\/www.trailforks.com\/pro\/","is_cart_abandonment":0,"trigger_type":"none","title":"LAST CHANCE Desktop 2026","modal_width":700,"position":"center","position_mobile":"auto","backdrop":1,"device":"desktop","delay_sec":1,"exit_intent":0,"site":"trailforks","contest":null}];
+    var bMobile = window.matchMedia("(max-width: 600px)").matches;
+
+    // corners become a bottom sheet on a phone, bars stay where they are
+    function mobilePosition(data) {
+        if (data.position_mobile !== "auto") return data.position_mobile;
+        if (data.position === "top" || data.position === "bottom" || data.position === "center") return data.position;
+        return "bottom";
+    }
+
+    // "id:count,id:count" and the cap list of show times, both read by the PHP matcher
+    function writeSeenCookies(data) {
+        var iNow = Math.floor(Date.now() / 1000);
+        var sSeen = (document.cookie.match(/tf_ann_seen=([^;]+)/) || [])[1] || "";
+        var oCounts = {};
+        if (sSeen) {
+            sSeen.split(",").forEach(function(p) {
+                var parts = p.split(":");
+                var sid = parts[0];
+                oCounts[sid] = parts.length > 1 ? parseInt(parts[1], 10) : 1;
+            });
+        }
+        oCounts[String(data.id)] = (oCounts[String(data.id)] || 0) + 1;
+        var aParts = [];
+        for (var k in oCounts) {
+            aParts.push(k + ":" + oCounts[k]);
+        }
+        document.cookie = "tf_ann_seen=" + aParts.join(",") + "; path=/; max-age=31536000; SameSite=Lax";
+
+        // Track last shown timestamp for cooldown
+        document.cookie = "tf_ann_last=" + iNow + "; path=/; max-age=31536000; SameSite=Lax";
+
+        // Show times in the last week for the global daily/weekly caps
+        var sCap = (document.cookie.match(/tf_ann_cap=([^;]+)/) || [])[1] || "";
+        var aTimes = sCap ? sCap.split(",").map(function(t) { return parseInt(t, 10); }) : [];
+        aTimes = aTimes.filter(function(t) { return t >= iNow - 604800; });
+        aTimes.push(iNow);
+        document.cookie = "tf_ann_cap=" + aTimes.slice(-20).join(",") + "; path=/; max-age=604800; SameSite=Lax";
+
+        if (data.trigger_type === "cart_abandon") {
+            document.cookie = "tf_cart_abandon=; path=/; max-age=0"; // clear cookie
+        }
+    }
+
+    function showAnnouncement(data) {
+        if (announcementShown) return;
+        announcementShown = true;
+
+        var $modal = $("#announcementModal");
+        $modal.addClass("ann-pos-" + data.position + " ann-mpos-" + mobilePosition(data));
+        if (!data.backdrop) {
+            $modal.addClass("ann-nobackdrop");
+        }
+
+        $("#announcementBody").html(data.content_html);
+        $("#announcementModalInner").data("announcement", data);
+        $("#announcementModalInner").data("announcement-id", data.id);
+        $("#announcementModalInner").data("announcement-title", data.title);
+
+        if (data.modal_width) {
+            $("#announcementModalInner").css("width", data.modal_width + "px");
+        }
+
+        if (data.cta_text) {
+            $("#announcementCtaBtn").text(data.cta_text).attr("href", data.cta_link || "#");
+            $("#announcementCta").show();
+        } else {
+            $("#announcementCta").hide();
+        }
+
+        if (data.contest) {
+            $("#announcementContestView").attr("href", data.contest.url);
+            if (!data.contest.join) {
+                $("#announcementContestJoin").remove();
+            } else if (!data.contest.logged_in) {
+                $("#announcementContestJoin").attr("href", data.contest.login_url);
+            }
+            $("#announcementContest").css("display", "flex");
+        }
+
+        $modal.fadeIn(200);
+
+        if (tfAnnouncementPreview) return;
+
+        // Record view in DB (logged-in users) and cookie (all users)
+        pb.rmsSend({mod: 'trailforks_admin', op: 'announcement_record_view', id: data.id}, function() {});
+        writeSeenCookies(data);
+
+        // Analytics: Element Observed
+        pb.analytics("Element Observed", {
+            domain: tfAnnouncementDomain,
+            element_type: "announcement",
+            element_id: data.id,
+            element_name: data.title || "",
+            is_cart_abandonment: data.is_cart_abandonment ? "yes" : "no",
+            trigger: data.trigger_type,
+            position: bMobile ? mobilePosition(data) : data.position,
+            site: data.site,
+            announcement_type: data.contest ? "contest" : "standard",
+            contest_id: data.contest ? data.contest.id : ""
+        });
+    }
+
+    var data = null;
+    for (var i = 0; i < aCandidates.length; i++) {
+        var c = aCandidates[i];
+        if (c.device === "all" || (c.device === "mobile" && bMobile) || (c.device === "desktop" && !bMobile)) {
+            data = c;
+            break;
+        }
+    }
+    if (!data) return;
+
+    // wait for the visitor's first scroll / tap / key: a modal painted before any input becomes the
+    // page's Largest Contentful Paint and buries the real content's LCP; LCP stops counting at input
+    var bDelayDone = !(data.delay_sec > 0);
+    var bInteracted = tfAnnouncementPreview;
+
+    function onFirstInput() {
+        if (bInteracted) return;
+        window.removeEventListener("scroll", onFirstInput, true);
+        $(document).off(".tfAnnInput");
+        bInteracted = true;
+        armAnnouncement();
+    }
+
+    function armAnnouncement() {
+        if (!bDelayDone || !bInteracted) return;
+        showAnnouncement(data);
+    }
+
+    if (data.exit_intent && !bMobile) {
+        // desktop exit intent: the pointer leaves through the top of the window, itself an interaction
+        var fExitArm = function () {
+            $(document).on("mouseout.tfAnnExit", function(e) {
+                if (!e.relatedTarget && e.clientY <= 0) {
+                    $(document).off("mouseout.tfAnnExit");
+                    showAnnouncement(data);
+                }
+            });
+        };
+        if (data.delay_sec > 0) {
+            setTimeout(fExitArm, data.delay_sec * 1000);
+        } else {
+            fExitArm();
+        }
+        return;
+    }
+
+    if (!bInteracted) {
+        // scroll does not bubble from inner scrollers, so capture it on window
+        window.addEventListener("scroll", onFirstInput, true);
+        $(document).on("pointerdown.tfAnnInput keydown.tfAnnInput touchstart.tfAnnInput wheel.tfAnnInput", onFirstInput);
+    }
+    if (!bDelayDone) {
+        setTimeout(function () {
+            bDelayDone = true;
+            armAnnouncement();
+        }, data.delay_sec * 1000);
+    } else {
+        armAnnouncement();
+    }
+});
+
+function trailforks_announcementClose(sMethod) {
+    var data = $("#announcementModalInner").data("announcement") || {};
+    if (!tfAnnouncementPreview) pb.analytics("Element Dismissed", {
+        domain: tfAnnouncementDomain,
+        element_type: "announcement",
+        element_id: data.id || "",
+        element_name: data.title || "",
+        trigger: data.trigger_type || "",
+        method: sMethod || "close",
+        announcement_type: data.contest ? "contest" : "standard",
+        contest_id: data.contest ? data.contest.id : ""
+    });
+
+    // Remove the modal from the DOM rather than just hiding it. Announcement
+    // content_html can inject its own <style> block, and several announcements
+    // set "#announcementModal { display: flex !important; }" to re-layout the
+    // backdrop. The inline "display:none" fadeOut() leaves behind loses to that
+    // !important rule, so the modal fades out and immediately snaps back.
+    $("#announcementModal").fadeOut(200, function() {
+        $(this).remove();
+    });
+}
+
+function trailforks_announcementCloseBackdrop(e) {
+    if (e.target === document.getElementById("announcementModal")) {
+        trailforks_announcementClose('backdrop');
+    }
+}
+
+function trailforks_announcementCtaClick(el) {
+    var data = $("#announcementModalInner").data("announcement") || {};
+    var sId = $("#announcementModalInner").data("announcement-id") || "";
+    var sTitle = $("#announcementModalInner").data("announcement-title") || "";
+    pb.analytics("Element Clicked", {
+        domain: tfAnnouncementDomain,
+        type: "announcement_cta",
+        id: sId,
+        name: sTitle,
+        trigger: data.trigger_type || "",
+        position: data.position || "",
+        site: data.site || "",
+        announcement_type: data.contest ? "contest" : "standard",
+        contest_id: data.contest ? data.contest.id : ""
+    });
+}
+
+// same event shape as the contest page Join button (name contest_join), source "announcement"
+function trailforks_announcementContestJoin(el) {
+    var data = $("#announcementModalInner").data("announcement") || {};
+    var oContest = data.contest || {};
+    if (!tfAnnouncementPreview) pb.analytics("Element Clicked", {
+        domain: tfAnnouncementDomain,
+        name: "contest_join",
+        source: "announcement",
+        value: oContest.logged_in ? "Join Contest" : "Login to Join",
+        id: oContest.id,
+        contest_id: oContest.id,
+        announcement_id: data.id,
+        announcement_type: "contest"
+    });
+    if (!oContest.logged_in) {
+        return true; // href is the login page, back to the contest after
+    }
+
+    var $btn = $(el);
+    if ($btn.hasClass("ann-busy")) return false;
+    $btn.addClass("ann-busy opaque60");
+    pb.rmsSend({mod: 'trailforks', op: 'contest_join', id: oContest.id, intent: 'add', announcement_id: tfAnnouncementPreview ? 0 : data.id}, function(oRmsR) {
+        $btn.removeClass("ann-busy opaque60");
+        if (oRmsR['rmsD'] && oRmsR['rmsD']['status'] === 2) {
+            $btn.replaceWith('<span class="button1 green ann-contest-joined">&#10003; Joined</span>');
+            $("#announcementContestMsg").text("You're in! Your activities now count toward this contest.");
+        }
+    }, function(sMessage) {
+        $btn.removeClass("ann-busy opaque60");
+        $("#announcementContestMsg").addClass("ann-error").text(typeof sMessage === 'string' && sMessage ? sMessage : 'Could not join, try again from the contest page.');
+    });
+    return false;
+}
+
+function trailforks_announcementContestView(el) {
+    var data = $("#announcementModalInner").data("announcement") || {};
+    var oContest = data.contest || {};
+    if (!tfAnnouncementPreview) pb.analytics("Element Clicked", {
+        domain: tfAnnouncementDomain,
+        type: "announcement_cta",
+        name: "contest_view",
+        id: data.id,
+        contest_id: oContest.id,
+        announcement_id: data.id,
+        announcement_type: "contest"
+    });
+}
+</script>
+
+</body>
+</html>
