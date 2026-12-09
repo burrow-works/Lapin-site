@@ -1,0 +1,687 @@
+// widgets load from the site this script came from, so a dev server's copy (cs.va5.pinkbike.com) embeds www.va5.trailforks.com
+var siteURL = (function() {
+    var src = document.currentScript ? document.currentScript.src : '',
+        dev = src.match(/^https?:\/\/[^\/]*\.(va\d+)\.pinkbike\.com\//);
+    return dev ? 'https://www.'+dev[1]+'.trailforks.com' : 'https://www.trailforks.com';
+})();
+
+function widgetCreateIframe(width, height, source, element, id) {
+    element.style.width = width;
+
+    // shared widget kit options, read here so every widget gets them
+    var theme = element.getAttribute("data-theme"),
+        logo = element.getAttribute("data-logo");
+    if (theme && source.indexOf('theme=') == -1) source = source+'&theme='+encodeURIComponent(theme);
+    if (logo) source = source+'&logo='+encodeURIComponent(logo);
+
+    var iframe = document.createElement("iframe");
+    iframe.setAttribute("src", source);
+    iframe.setAttribute("scrolling", "no");
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("allowfullscreen", "1");
+    iframe.setAttribute("width", width);
+    if (height && height != 'null') {
+        iframe.setAttribute("height", height);
+    }
+    iframe.setAttribute("id", id);
+    element.appendChild(iframe);
+
+    if (typeof iFrameResize != 'undefined') {
+        iFrameResize({
+            log: false,
+            resizedCallback: function(messageData) {
+                if (typeof jQuery !== 'undefined') {
+                    jQuery(document).ready(function($) {
+                        if (parseInt(messageData.height) > 0) {
+                            $('#resizedHeight').val(messageData.height).trigger('change');
+                            iframe.setAttribute("height", messageData.height);
+                        }
+                    });
+                }
+            }
+        });
+        if (width == '100%') {
+            //iframe.removeAttribute("height");
+        }
+    }
+
+    if ('postMessage' in window) {
+        var scrollListener = function () {
+            var t = new Date().getTime();
+            iframe.contentWindow.postMessage("scroll:"+t, '*');
+        };
+        window.addEventListener('scroll', scrollListener, false);
+
+        //a widget can ask to be scrolled into view, used after a form submit so
+        //the status message is not left above the fold
+        window.addEventListener('message', function (e) {
+            if (e.data !== 'trailforks-widget:scrolltotop') return;
+            if (e.source !== iframe.contentWindow) return;
+            if (typeof iframe.scrollIntoView == 'function') iframe.scrollIntoView(true);
+        }, false);
+    }
+}
+
+
+function check_widget_map() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetMap"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+        rid = element.getAttribute("data-rid"),
+        width = element.getAttribute("data-w"),
+        height = element.getAttribute("data-h"),
+        activitytype = element.getAttribute("data-activitytype"),
+        maptype = element.getAttribute("data-maptype"),
+        trailstyle = element.getAttribute("data-trailstyle"),
+        controls = element.getAttribute("data-controls"),
+        list = element.getAttribute("data-list"),
+        layers = element.getAttribute("data-layers"),
+        zoom = element.getAttribute("data-z"),
+        lat = element.getAttribute("data-lat"),
+        lon = element.getAttribute("data-lon"),
+        routeids = element.getAttribute("data-routeids"),
+        hideunsanctioned = element.getAttribute("data-hideunsanctioned"),
+        style = element.getAttribute("data-style"),
+        basicmap = element.getAttribute("data-basicmap"),
+        source = siteURL+"/widgets/region_map/?rid="+rid+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&maptype="+maptype+"&trailstyle="+trailstyle+"&controls="+controls+"&list="+list+"&layers="+layers+"&hideunsanctioned="+hideunsanctioned+"&routeids="+routeids+"&basicmap="+basicmap;
+        if (typeof zoom != 'undefined' && zoom != null) source = source+'&z='+zoom;
+        if (typeof lat != 'undefined' && lat != null) source = source+'&lat='+lat;
+        if (typeof lon != 'undefined' && lon != null) source = source+'&lon='+lon;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'map'+a);
+    }
+}
+
+
+function check_widget_reports() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetReports"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+        rid = element.getAttribute("data-rid"),
+        width = element.getAttribute("data-w"),
+        height = element.getAttribute("data-h"),
+        d = element.getAttribute("data-d"),
+        c = element.getAttribute("data-c"),
+        cl = element.getAttribute("data-cl"),
+        p = element.getAttribute("data-p"),
+        active = element.getAttribute("data-active"),
+        status = element.getAttribute("data-status"),
+        count = element.getAttribute("data-count"),
+        workonly = element.getAttribute("data-workonly"),
+        officialonly = element.getAttribute("data-officialonly"),
+        unsanctioned = element.getAttribute("data-unsanctioned"),
+        activitytype = element.getAttribute("data-activitytype"),
+        style = element.getAttribute("data-style"),
+        source = siteURL+"/widgets/trailreports/?rid="+rid+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&d="+d+"&c="+c+"&cl="+cl+"&p="+p+"&active="+active+"&status="+status+"&count="+count+"&officialonly="+officialonly+"&unsanctioned="+unsanctioned+"&workonly="+workonly;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'reports'+a);
+    }
+}
+
+
+function check_widget_reportSubmit() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetReportSubmit"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+        rid = element.getAttribute("data-rid"),
+        width = element.getAttribute("data-w"),
+        height = element.getAttribute("data-h"),
+        work = element.getAttribute("data-work"),
+        trailid = element.getAttribute("data-trailid"),
+        activityType = element.getAttribute("data-activity_type"),
+        photo = element.getAttribute("data-photo"),
+        style = element.getAttribute("data-style"),
+        source = siteURL+"/widgets/reportsubmit/?rid="+rid+"&w="+width+"&h="+height+"&work="+work+"&trailid="+trailid+"&activity_type="+activityType;
+        if (typeof photo != 'undefined' && photo !== null && photo) source = source+'&photo='+photo;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'reportsubmit'+a);
+    }
+}
+
+
+function check_widget_ridelogs() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRidelogs"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            userid = element.getAttribute("data-userid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            stats = element.getAttribute("data-stats"),
+            map = element.getAttribute("data-map"),
+            count = element.getAttribute("data-count"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/ridelogs/?userid="+userid+"&w="+width+"&h="+height+"&stats="+stats+"&map="+map+"&count="+count;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'ridelogs'+a);
+    }
+}
+
+
+function check_widget_ridelog() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRidelog"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            stats = element.getAttribute("data-stats"),
+            map = element.getAttribute("data-map"),
+            trails = element.getAttribute("data-trails"),
+            style = element.getAttribute("data-style"),
+            basicmap = element.getAttribute("data-basicmap"),
+            source = siteURL+"/widgets/ridelog/?id="+id+"&w="+width+"&h="+height+"&stats="+stats+"&map="+map+"&trails="+trails+"&basicmap="+basicmap;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'ridelog'+a);
+    }
+}
+
+
+function check_widget_trail_list() {
+    for (var eRow = findWidgetsByClass("TrailforksTrailList"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            activitytype = element.getAttribute("data-activitytype"),
+            season = element.getAttribute("data-season"),
+            displaytype = element.getAttribute("data-displaytype"),
+            ce = element.getAttribute("data-ce"),
+            ci = element.getAttribute("data-ci"),
+            unsanctioned = element.getAttribute("data-unsanctioned"),
+            query = element.getAttribute("data-query"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/trail_list/?rid="+rid+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&season="+season+"&displaytype="+displaytype+"&ce="+ce+"&ci="+ci+"&unsanctioned="+unsanctioned+"&query="+query;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'trailist'+a);
+    }
+}
+
+
+function check_widget_list() {
+    for (var eRow = findWidgetsByClass("TrailforksCustomList"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            ce = element.getAttribute("data-ce"),
+            ci = element.getAttribute("data-ci"),
+            query = element.getAttribute("data-query"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/list/?id="+id+"&w="+width+"&h="+height+"&ce="+ce+"&ci="+ci+"&query="+query;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'list'+a);
+    }
+}
+
+
+function check_widget_trail_supporters() {
+    for (var eRow = findWidgetsByClass("TrailforksTrailSupporters"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            year = element.getAttribute("data-year"),
+            c = element.getAttribute("data-c"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/trail_supporters/?rid="+rid+"&w="+width+"&h="+height+"&year="+year+"&c="+c;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'traisupporters'+a);
+    }
+}
+
+
+function check_widget_trails_status() {
+    for (var eRow = findWidgetsByClass("TrailforksTrailStatus"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            displaytype = element.getAttribute("data-displaytype"),
+            photos = element.getAttribute("data-photos"),
+            unsanctioned = element.getAttribute("data-unsanctioned"),
+            officialonly = element.getAttribute("data-officialonly"),
+            activitytype = element.getAttribute("data-activitytype"),
+            season = element.getAttribute("data-season"),
+            condition = element.getAttribute("data-condition"),
+            cols = element.getAttribute("data-cols"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/trails_status/?rid="+rid+"&w="+width+"&h="+height+"&displaytype="+displaytype+"&unsanctioned="+unsanctioned+"&photos="+photos+"&officialonly="+officialonly+"&cols="+cols+'&activitytype='+activitytype+'&condition='+condition+'&season='+season;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'trailstatus'+a);
+    }
+}
+
+function check_widget_region_stats() {
+    for (var eRow = findWidgetsByClass("TrailforksRegionStats"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            displaytype = element.getAttribute("data-displaytype"),
+            activitytype = element.getAttribute("data-activitytype"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/region_stats/?rid="+rid+"&w="+width+"&h="+height+"&displaytype="+displaytype+'&activitytype='+activitytype;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'regionstats'+a);
+    }
+}
+
+
+function check_widget_region_info() {
+    for (var eRow = findWidgetsByClass("TrailforksRegionInfo"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            counts = element.getAttribute("data-counts"),
+            stats = element.getAttribute("data-stats"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            title = element.getAttribute("data-title"),
+            activitytype = element.getAttribute("data-activitytype"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/region_info/?rid="+rid+"&counts="+counts+"&stats="+stats+"&w="+width+"&h="+height+"&title="+title+'&activitytype='+activitytype;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'regioninfo'+a);
+    }
+}
+
+
+function check_widget_region_supporters() {
+    for (var eRow = findWidgetsByClass("TrailforksRegionSupporters"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            names = element.getAttribute("data-names"),
+            years = element.getAttribute("data-years"),
+            limit = element.getAttribute("data-limit"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/region_supporters/?rid="+rid+"&names="+names+"&years="+years+"&w="+width+"&h="+height+"&limit="+limit;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'regionsupporters'+a);
+    }
+}
+
+
+function check_widget_trail() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetTrail"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            trailid = element.getAttribute("data-trailid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            activitytype = element.getAttribute("data-activitytype"),
+            basemap = element.getAttribute("data-basemap"),
+            map = element.getAttribute("data-map"),
+            elevation = element.getAttribute("data-elevation"),
+            photos = element.getAttribute("data-photos"),
+            title = element.getAttribute("data-title"),
+            info = element.getAttribute("data-info"),
+            version = element.getAttribute('data-v'),
+            trail_opacity = element.getAttribute("data-trail_opacity"),
+            style = element.getAttribute("data-style"),
+            basicmap = element.getAttribute("data-basicmap");
+        if (! version) version = 1;
+        var source = siteURL+"/widgets/trail/?trailid="+trailid+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&map="+map+"&basemap="+basemap+"&elevation="+elevation+"&photos="+photos+"&title="+title+"&info="+info+'&trail_opacity='+trail_opacity+'&v='+version+"&basicmap="+basicmap;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'trail'+a);
+    }
+}
+
+
+function check_widget_trailstatus() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetTrailStatus"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            trailid = element.getAttribute("data-trailid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            status = element.getAttribute("data-status"),
+            st = element.getAttribute("data-st"),
+            condition = element.getAttribute("data-condition"),
+            ct = element.getAttribute("data-ct"),
+            date = element.getAttribute("data-date"),
+            description = element.getAttribute("data-description"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/trailstatus/?trailid="+trailid+"&w="+width+"&h="+height+"&status="+status+"&st="+st+"&condition="+condition+"&ct="+ct+"&date="+date+"&description="+description;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'trailstatus'+a);
+    }
+}
+
+
+function check_widget_region_status() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRegionStatus"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            activitytype = element.getAttribute("data-activitytype"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            status = element.getAttribute("data-status"),
+            st = element.getAttribute("data-st"),
+            ct = element.getAttribute("data-ct"),
+            date = element.getAttribute("data-date"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/region_status/?rid="+rid+"&activitytype="+activitytype+"&w="+width+"&h="+height+"&status="+status+"&st="+st+"&ct="+ct+"&date="+date;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'region_status'+a);
+    }
+}
+
+
+function check_widget_route() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRoute"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            activitytype = element.getAttribute("data-activitytype"),
+            map = element.getAttribute("data-map"),
+            elevation = element.getAttribute("data-elevation"),
+            trails = element.getAttribute("data-trails"),
+            details = element.getAttribute("data-details"),
+            section = element.getAttribute("data-section"),
+            units = element.getAttribute("data-units"),
+            style = element.getAttribute("data-style"),
+            basicmap = element.getAttribute("data-basicmap"),
+            surface = element.getAttribute("data-surface"),
+            source = siteURL+"/widgets/route/?id="+id+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&map="+map+"&elevation="+elevation+"&trails="+trails+"&details="+details+"&s="+section+"&units="+units+"&basicmap="+basicmap+"&surface="+surface;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'route'+a);
+    }
+}
+
+function check_widget_route_plan() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRoutePlan"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            activitytype = element.getAttribute("data-activitytype"),
+            map = element.getAttribute("data-map"),
+            elevation = element.getAttribute("data-elevation"),
+            trails = element.getAttribute("data-trails"),
+            details = element.getAttribute("data-details"),
+            section = element.getAttribute("data-section"),
+            units = element.getAttribute("data-units"),
+            style = element.getAttribute("data-style"),
+            basicmap = element.getAttribute("data-basicmap"),
+            source = siteURL+"/widgets/route_plan/?id="+id+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&map="+map+"&elevation="+elevation+"&trails="+trails+"&details="+details+"&s="+section+"&units="+units+"&basicmap="+basicmap;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'routeplan'+a);
+    }
+}
+
+function check_widget_route_list() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRouteList"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            query = element.getAttribute("data-query"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            rows = element.getAttribute("data-rows"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/route_list/?"+query+"&rows="+rows+"&w="+width+"&h="+height;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'routelist'+a);
+    }
+}
+
+
+function check_widget_photos() {
+    for (var eRow = findWidgetsByClass("TrailforksPhotos"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            trailid = element.getAttribute("data-trailid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            activitytype = element.getAttribute("data-activitytype"),
+            count = element.getAttribute("data-count"),
+            title = element.getAttribute("data-title"),
+            sort = element.getAttribute("data-sort"),
+            cols = element.getAttribute("data-cols"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/photos/?rid="+rid+"&trailid="+trailid+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&count="+count+"&title="+title+"&sort="+sort+"&cols="+cols;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'photos'+a);
+    }
+}
+
+
+function check_widget_videos() {
+    for (var eRow = findWidgetsByClass("TrailforksVideos"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            trailid = element.getAttribute("data-trailid"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            activitytype = element.getAttribute("data-activitytype"),
+            count = element.getAttribute("data-count"),
+            title = element.getAttribute("data-title"),
+            sort = element.getAttribute("data-sort"),
+            cols = element.getAttribute("data-cols"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/videos/?rid="+rid+"&trailid="+trailid+"&w="+width+"&h="+height+"&activitytype="+activitytype+"&count="+count+"&title="+title+"&sort="+sort+"&cols="+cols;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'videos'+a);
+    }
+}
+
+
+function check_widget_skillpark() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetSkillpark"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            map = element.getAttribute("data-map"),
+            ttfs = element.getAttribute("data-ttfs"),
+            photos = element.getAttribute("data-photos"),
+            status = element.getAttribute("data-status"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/skillpark/?id="+id+"&w="+width+"&h="+height+"&map="+map+"&ttfs="+ttfs+"&photos="+photos+"&status="+status;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'skillpark'+a);
+    }
+}
+
+
+function check_widget_karma_donation() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetKarmaDonation"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            did = element.getAttribute("data-did"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            x = element.getAttribute("data-x"),
+            t = element.getAttribute("data-t"),
+            photos = element.getAttribute("data-photos"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/karma_donate/?rid="+rid+"&did="+did+"&w="+width+"&h="+height+"&x="+x+"&t="+t;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'karmadonate'+a);
+    }
+}
+
+
+function check_widget_pro_affiliate() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetProAffiliate"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            did = element.getAttribute("data-did"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            x = element.getAttribute("data-x"),
+            t = element.getAttribute("data-t"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/pro_affiliate/?did="+did+"&w="+width+"&h="+height+"&x="+x+"&t="+t;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'proaffiliate'+a);
+    }
+}
+
+
+function check_widget_karma_donations_list() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetKarmaDonationsList"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            rid = element.getAttribute("data-rid"),
+            did = element.getAttribute("data-did"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            rows = element.getAttribute("data-rows"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/karma_donations/?rid="+rid+"&did="+did+"&w="+width+"&h="+height+"&rows="+rows;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'karmadonationslist'+a);
+    }
+}
+
+
+function check_widget_event_list() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetEventList"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            query = element.getAttribute("data-query"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            rows = element.getAttribute("data-rows"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/event_list/?"+query+"&rows="+rows+"&w="+width+"&h="+height;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'eventlist'+a);
+    }
+}
+
+
+function check_widget_region_list() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetRegionList"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            query = element.getAttribute("data-query"),
+            cols = element.getAttribute("data-cols"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            rows = element.getAttribute("data-rows"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/region_list/?"+query+"&rows="+rows+"&w="+width+"&h="+height+"&cols="+cols;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'regionlist'+a);
+    }
+}
+
+function check_widget_marker() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetMarker"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            markertype = element.getAttribute("data-mt") ?? 'poi',
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            style = element.getAttribute("data-style"),
+            zoom = element.getAttribute("data-z") ?? '',
+            basemap = element.getAttribute("data-basemap") ?? 'trailforks',
+            source = `${siteURL}/widgets/marker/?mt=${markertype}&id=${id}&w=${width}&h=${height}&z=${zoom}&m=${basemap}`;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'marker'+a);
+    }
+}
+
+function check_widget_collection_map() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetCollectionMap"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            info = element.getAttribute("data-info"),
+            controls = element.getAttribute("data-controls"),
+            trails = element.getAttribute("data-trails"),
+            archived = element.getAttribute("data-archived"),
+            basicmap = element.getAttribute("data-basicmap"),
+            maptype = element.getAttribute("data-maptype"),
+            zoom = element.getAttribute("data-z"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/collection_map/?id="+id+"&w="+width+"&h="+height+"&info="+info+"&controls="+controls+"&trails="+trails+"&archived="+archived+"&basicmap="+basicmap+"&maptype="+maptype;
+        if (typeof zoom != 'undefined' && zoom !== null && zoom) source = source+'&z='+zoom;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'collectionmap'+a);
+    }
+}
+
+function check_widget_partner_collection() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetPartnerCollection"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            id = element.getAttribute("data-id"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            rows = element.getAttribute("data-rows"),
+            image = element.getAttribute("data-image"),
+            intro = element.getAttribute("data-intro"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/partner_collection/?id="+id+"&rows="+rows+"&image="+image+"&intro="+intro;
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'partnercollection'+a);
+    }
+}
+
+function check_widget_directory_posts() {
+    for (var eRow = findWidgetsByClass("TrailforksWidgetDirectoryPosts"), a=0; a < eRow.length; a++) {
+        var element = eRow[a],
+            did = element.getAttribute("data-did"),
+            width = element.getAttribute("data-w"),
+            height = element.getAttribute("data-h"),
+            rows = element.getAttribute("data-rows"),
+            photos = element.getAttribute("data-photos"),
+            theme = element.getAttribute("data-theme"),
+            style = element.getAttribute("data-style"),
+            source = siteURL+"/widgets/directory_posts/?did="+did+"&rows="+rows+"&photos="+photos;
+        if (theme) source = source+'&theme='+encodeURIComponent(theme);
+        if (typeof style != 'undefined' && style !== null && style) source = source+'&style='+style;
+        widgetCreateIframe(width, height, source, element, 'directoryposts'+a);
+    }
+}
+
+function findWidgetsByClass(classname) {
+    if (document.getElementsByClassName) {
+        return document.getElementsByClassName(classname);
+    } else if (document.querySelectorAll) {
+        return document.querySelectorAll('.'+classname);
+    } else {
+        var retnode = [];
+        var elem = document.getElementsByTagName('*');
+        for (var i = 0; i < elem.length; i++) {
+            if((' ' + elem[i].className + ' ').indexOf(' ' + classname + ' ') > -1) retnode.push(elem[i]);
+        }
+        return retnode;
+    }
+}
+
+
+(function () {
+    var proceed = false;
+    if (typeof window.widgetScriptLoaded !== 'undefined' && window.widgetScriptLoaded == false) {
+        proceed = true;
+    } else if (typeof window.widgetScriptLoaded == 'undefined') {
+        proceed = true;
+    }
+    if (proceed === true) {
+        check_widget_map();
+        check_widget_reports();
+        check_widget_reportSubmit();
+        check_widget_ridelogs();
+        check_widget_ridelog();
+        check_widget_trail_list();
+        check_widget_trail_supporters();
+        check_widget_trails_status();
+        check_widget_region_stats();
+        check_widget_trail();
+        check_widget_trailstatus();
+        check_widget_region_info();
+        check_widget_region_supporters();
+        check_widget_region_status();
+        check_widget_region_list();
+        check_widget_photos();
+        check_widget_videos();
+        check_widget_skillpark();
+        check_widget_karma_donation();
+        check_widget_pro_affiliate();
+        check_widget_karma_donations_list();
+        check_widget_route();
+        check_widget_route_plan();
+        check_widget_route_list();
+        check_widget_event_list();
+        check_widget_list();
+        check_widget_marker();
+        check_widget_collection_map();
+        check_widget_partner_collection();
+        check_widget_directory_posts();
+
+        window.widgetScriptLoaded = true;
+    }
+})();

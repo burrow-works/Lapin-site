@@ -1,0 +1,1836 @@
+if (!window.appointlyConfig) {
+  window.appointlyConfig = {
+    apiUrl: "https://booking-api.apntly.com/appointly",
+    clientUniqueId: "67FS2471K3NE4V7TLZACLN6U",
+    booking: {
+      bookingHtml: `<html>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
+  <meta http-equiv='x-ua-compatible' content='ie=edge'>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vue-select@3.0.0"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-select@3.0.0/dist/vue-select.css">
+      <script src="https://cdn.jsdelivr.net/npm/vue-tel-input@5.14.0"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-tel-input@5.14.0/dist/vue-tel-input.css"/>
+      <script src='https://cdn.jsdelivr.net/npm/v-calendar@2.3.2/lib/v-calendar.umd.min.js'></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-cool-select/dist/themes/bootstrap.css">
+  <style>
+    * {
+      --primary: #6A42C8;
+      --secondary: #87a2fb;
+      --grey:#e4e7ea;
+      --text-black: #353f4d;
+      --text-light-black: #868383;
+    }
+
+    body {
+      color: #353f4d;
+    }
+
+
+    .fade-in {
+      background: rgba(0, 0, 0, 0.65)
+    }
+
+    .modal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .modal-container {
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 14px;
+      line-height: 1.42857143;
+      -webkit-font-smoothing: antialiased;
+      color: #333333;
+      box-sizing: border-box;
+      border-radius: 5px;
+      padding: 30px 20px 20px 20px;
+      margin: auto;
+      font-family: Helvetica, sans-serif;
+      background: #ffffff;
+      border-color: rgb(230, 230, 230);
+      border-width: 1px;
+      border-style: solid;
+      width: min(95vw, 910px);
+    }
+
+    .modal-container:focus,
+    .modal-container:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+
+    @media only screen and (max-width: 480px) {
+      .modal-container {
+        width: min(350px, 90vw);
+      }
+    }
+
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      flex-direction: row;
+    }
+
+    .vc-container {
+      width: 100% !important;
+    }
+
+    .time-slots-container {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .cart-container {
+      margin-top: 20px;
+    }
+
+    .time-slot-cart-container {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-height: 120px;
+      overflow-x: auto;
+    }
+
+    .time-slots-container {
+      max-height: 200px;
+      overflow-x: auto;
+    }
+
+    .date-time-picker {
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .date-time-picker {
+      width: 100% !important;
+      max-width: min(350px, 80vw) !important;
+    }
+
+
+    .side-menu {
+      margin-left: 0;
+    }
+
+    .select-time-slot {
+      display: block;
+      margin-block-start: 0em;
+      margin-block-end: 1em;
+      margin-inline-start: 0px;
+      margin-inline-end: 0px;
+    }
+
+    .select-time-slot .price {
+      font-weight: 900;
+    }
+
+    .time-slot.disabled, .time-slot.disabled:hover {
+      background: rgba(65, 76, 137, 0.3);
+      cursor: alias;
+    }
+
+    .time-slot:hover {
+      background: rgba(65, 76, 137, 1);
+    }
+
+    .time-slot.selected {
+      background: rgba(65, 76, 137, 1);
+      /*##1fd3c0;*/
+    }
+
+    .time-slot, .time-slot font font, .time-slot-cart-item {
+      color: var(--text-black);
+    }
+
+    .time-slot {
+      background: #0066b2;
+      position: relative;
+      display: block;
+      width: 100%;
+      border: 2px solid transparent;
+      font-size: 12px;
+      font-weight: 300;
+      cursor: pointer;
+      padding: 7px 10px;
+      border-radius: 3px;
+      text-align: center;
+      margin: 0;
+      text-transform: none;
+      margin-bottom: 6px;
+    }
+
+    .time-slot {
+      margin-right: 12px;
+    }
+
+
+    .time-slot-cart-item {
+      width: 80%;
+      background: #0066b2;
+      position: relative;
+      border: 2px solid transparent;
+      font-size: 12px;
+      font-weight: 300;
+      cursor: pointer;
+      padding: 7px 10px;
+      border-radius: 3px;
+      margin: 0;
+      text-transform: none;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tsci-detail {
+      padding-right: 10px;
+    }
+
+    .time-slot-cart-item .delete-icon {
+      margin-left: auto;
+    }
+
+    .time-slot-cart-item .delete-icon img {
+      height: 20px;
+      opacity: 0.8;
+    }
+
+    .time-slot-cart-item .delete-icon img:hover {
+      opacity: 1;
+    }
+
+    .time-slot-meta {
+      color: var(--text-light-black);
+      width: 100%;
+      text-align: center;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+      margin-top: -2px;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+
+    .side-menu {
+      /*margin-top: 30px;*/
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .date-time-picker {
+        max-width: 520px !important;
+      }
+
+      .time-slot {
+        /*width: 40%;*/
+        margin-right: 12px;
+        margin-left: 12px;
+      }
+
+      .time-slots-container {
+        max-height: 320px;
+      }
+
+
+      .book-button-container .btn-book {
+        width: 75%;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .side-menu {
+        margin-left: 44px;
+        width: 300px;
+      }
+
+      .side-menu {
+        margin-top: 0px;
+      }
+
+      .time-slot {
+        width: 100%;
+      }
+    }
+
+    legend {
+      font-weight: bold !important;
+    }
+
+
+    .btn {
+      border: none;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-appearance: none;
+      text-align: center;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      outline: 0;
+      -webkit-transition: .1s;
+      transition: .1s;
+      font-weight: 500;
+      -ms-user-select: none;
+      padding: 12px 20px;
+      font-size: 14px;
+      border-radius: 4px;
+      color: #fff;
+      line-height: initial;
+      background: rgba(65, 76, 137, 1);
+    }
+
+    .btn-book {
+      width: 100%;
+    }
+
+    .btn-book .price {
+      float: right;
+      font-weight: 900;
+    }
+
+    .btn-book-margin {
+      margin-top: 40px;
+    }
+
+    .btn-book-questions {
+      min-width: 150px;
+      max-width: 200px;
+      float: right;
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-book-customer-details-questions {
+      min-width: 150px;
+      max-width: 200px;
+      float: right;
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .custom-questions-button-container {
+      margin-top: 40px;
+    }
+
+    .customer-details-questions-button-container {
+      margin-top: 40px;
+    }
+
+    .deposit-payment-button-container {
+      margin-top: 40px;
+    }
+
+    .btn-back-button {
+      color: #8b95a5;
+      letter-spacing: 1px;
+      border-radius: 2px;
+      background-color: #fff;
+      border-color: #ebebeb;
+    }
+
+    .btn-book-questions[disabled] {
+      background: rgba(65, 76, 137, 0.3);
+      cursor: alias;
+    }
+
+    .btn-book-customer-details-questions[disabled] {
+      background: rgba(65, 76, 137, 0.3);
+      cursor: alias;
+    }
+
+    .book-button-container .btn-book[disabled] {
+      background: rgba(65, 76, 137, 0.3);
+      cursor: alias;
+    }
+
+
+    .close-icon {
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+      font: inherit;
+      margin: 0;
+      overflow: visible;
+      text-transform: none;
+      font-family: inherit;
+      float: right;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1;
+      text-shadow: 0 1px 0 #ffffff;
+      opacity: 0.9;
+      color: #cccccc;
+      padding: 0;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      appearance: none;
+      margin-right: -5px;
+      margin-top: -20px;
+    }
+
+    .close-icon:hover {
+      color: #0b0d0f;
+      cursor: pointer;
+    }
+
+    .question-text {
+      font-size: 16px;
+      margin-bottom: 8px;
+      display: block;
+      margin-top: 20px;
+      overflow-wrap: break-word;
+    }
+    .question-elements{
+      display: flex;
+    }
+    .ques-cb {
+      margin-right: 15px;
+      align-self: start;
+      margin-top: 5px;
+    }
+
+    .answer-text {
+      width: calc(100% - 24px);
+      border-color: #ebebeb;
+      border-width: 1px;
+      border-radius: 2px;
+      padding: 5px 12px;
+      font-size: 14px;
+      outline: 0;
+      border-style: solid;
+    }
+
+    .vue-tel-input.answer-text {
+      padding: 1px 1px;
+      width: 100%;
+    }
+
+    .answer-text:focus {
+      border-color: var(--secondary);
+      outline: 0;
+    }
+
+    .apntly-branding-powered-by {
+      font-size: 18px;
+      margin-bottom: -10px;
+      float: right;
+      display: flex;
+      align-items: center;
+      margin-top: 30px;
+      justify-content: center;
+      margin-right: -10px;
+    }
+
+    .apntly-branding-powered-by span a {
+      margin-left: 6px;
+      width: 100px;
+      text-decoration: none;
+    }
+
+    .free-booking-success-message-container {
+      color: #4F8A10;
+      background-color: #DFF2BF;
+      margin: 10px 0;
+      padding: 6px 12px;
+    }
+
+    .free-booking-success-message-container .success-message-text {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .error-message-container {
+      color: #480E08;
+      background-color: #FBDAD8;
+      margin: 10px 0;
+      padding: 6px 12px;
+    }
+
+    .error-message-container .error-message-text {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    hr {
+      border-color: rgba(77, 82, 89, 0.07);;
+    }
+
+    .custom-questions-container {
+      padding-right: 20px;
+    }
+
+    .custom-questions-screen-container {
+      position: relative;
+    }
+
+    .deposit-payment-screen-container {
+      margin-top: 36px;
+    }
+
+    @media (min-width: 800px) {
+      .custom-questions-container {
+        /*max-height: 70vh;*/
+        /*overflow-y: auto;*/
+      }
+
+    }
+
+    .custom-question-selection {
+      /*position: absolute;*/
+      /*width: calc(100% - 24px);*/
+    }
+
+    .custom-question-cart-item-heading {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .vc-highlight {
+      background-color: #3182ce !important;
+    }
+
+    .question-text a {
+      font-size: inherit;
+      color: inherit;
+      font-style: italic;
+    }
+
+    .deposit-payment-option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      overflow-wrap: break-word;
+      cursor: pointer;
+    }
+
+    .deposit-payment-option .radio-input {
+      margin-right: 15px;
+      cursor: pointer;
+    }
+
+    .deposit-payment-option .payment-option-text {
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 17px;
+      display: block;
+      overflow-wrap: break-word;
+    }
+
+    .subscription-message {
+      font-weight: 600;
+    }
+
+    .w-100 {
+      width: 100%;
+    }
+
+
+    .mobile-calendar-selector {
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+
+
+    /*@media screen and (max-width: 480px) {*/
+    .sm-block {
+      display: block;
+    }
+
+    .sm-hide {
+      display: none;
+    }
+
+    /*}*/
+
+    @media screen and (min-width: 768px) {
+      .md-block {
+        display: block;
+      }
+
+      .md-hide {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 1000px) {
+
+      .lg-hide {
+        display: none;
+      }
+
+      .lg-block {
+        display: block;
+      }
+    }
+
+    .date-time-picker {
+      align-self: flex-start;
+    }
+
+    .timezone-container {
+      margin-bottom: 20px;
+    }
+
+    .book-button-container {
+      display: flex;
+      justify-content: center;
+    }
+
+    .loader {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1.5s linear infinite;
+      /*justify-self: center;*/
+      margin: auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .btn-book {
+      background-color: var(--primary);
+    }
+
+    .time-slot {
+      background: transparent;
+      border: 1.9px solid #cbd5e0 !important;
+      color: var(--text-black);
+    }
+
+    .time-slot.selected, .time-slot:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .time-slot-cart-item {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .apntly-modal-container::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      opacity: 1;
+    }
+
+    .vs__dropdown-option--highlight {
+      background-color: var(--primary) !important;
+    }
+
+    .vc-highlight, .vc-day-content:hover {
+      background-color: var(--primary) !important;
+      color: white;
+    }
+
+    .vs__dropdown-option {
+      white-space: normal;
+    }
+
+    .admin-booking-options legend {
+      font-weight: 500 !important;
+    }
+
+    .time-slot-container {
+      display: flex;
+      width: 100%;
+    }
+
+    .qty-box {
+      display: flex;
+      margin-bottom: 6px;
+      /*margin-left: 12px;*/
+      margin-right: 12px;
+    }
+
+    .qty-box .qty-btn, .qty-box .qty-val {
+      background: transparent;
+      color: var(--text-black);
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      align-items: center;
+    }
+
+    .qty-box .qty-btn {
+      width: 30px;
+      border: 1.9px solid #cbd5e0 !important;
+    }
+
+    .qty-box .qty-btn.sub {
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+    }
+
+    .qty-box .qty-btn.add {
+      border-top-right-radius: 3px;
+      border-bottom-right-radius: 3px;
+    }
+
+    .qty-box .qty-btn.add.disabled {
+      cursor: alias;
+      color: rgba(65, 76, 137, 0.3);
+    }
+
+    .qty-box .qty-val {
+      width: 37px;
+      border-top: 1.9px solid #cbd5e0 !important;
+      border-bottom: 1.9px solid #cbd5e0 !important;
+      border-left-width: 0;
+      border-right-width: 0;
+    }
+
+    .file-item-container {
+      display: flex;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .file-item {
+      padding: 5px 11px;
+      background-color: var(--grey);
+      border-radius: 20px;
+      color: var(--text-black);
+      margin-right: 10px;
+      margin-bottom: 10px;
+      display: flex;
+    }
+
+    .file-item .file-name {
+      margin-right: 8px;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    .file-item .delete-icon {
+      font-size: 13px;
+      font-weight: 700;
+      margin-left: auto;
+      opacity: 0.8;
+      cursor: pointer;
+      align-self: center;
+    }
+
+    .file-item .delete-icon:hover {
+      opacity: 1;
+    }
+
+    .file-upload-btn-container {
+      display: flex;
+    }
+
+    .file-upload-btn-container .file-upload-btn {
+      padding: 8px 20px;
+      background: var(--grey);
+      opacity: 1;
+      border: none;
+      border-radius: 3px;
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    .file-upload-btn-container .loader {
+      margin-left: 20px;
+      width: 22px;
+      height: 22px;
+      border-width: 3px;
+    }
+    .vs__selected{
+      background-color: var(--grey);
+      border: none;
+      border-radius: 2px;
+      padding: 2px 6px;
+    }
+    @media screen and (min-width: 768px) {
+      .btn-book-customer-details-questions {
+        max-width: 300px;
+      }
+      .btn-book-questions {
+        max-width: 300px;
+      }
+    }
+
+    .btn-loader{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn-loader .loader{
+      margin-right: 20px;
+      margin-left: 0;
+      width: 14px;
+      height: 14px;
+      border-width: 3px;
+    }
+  </style>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+  font-family: 'Montserrat', sans-serif;
+}
+.time-slot{
+  font-weight: 400;
+}
+
+    
+  </style>
+  <!-- Own stylesheet so merchant @import (Google Fonts) is first and loads -->
+  <style>
+    * {
+ --primary: #000000;
+}
+  </style>
+</head>
+<body class="fade-in pop-up-container apntly-modal-container is-embed-val">
+
+<div class="modal" id='app' role="dialog" aria-modal="true">
+  <div class="modal-container" :key="renderKey" tabindex="0">
+    <button type="button" class="close-icon action-close"
+            data-dismiss="modal"
+            aria-label="Close"
+            @click="closeModal">X
+    </button>
+
+    <div class="admin-booking-options" style="border: 0.0625rem solid rgba(227, 227, 227, 1);padding: 12px;margin-top: 0px;margin-bottom: 8px;"
+         v-if="isAdmin()">
+      <h3 style="margin-top: 0px">Admin Booking Options</h3>
+
+      <div style="display: flex;align-items: start;margin-top: 4px">
+        <input type="checkbox" style="margin-right: 8px" @input="adminSlotChanged()" v-model="showAllSlots"/>
+        <legend>Override Availability <span>(Ignore Availability time, and show every slots as available)</span>
+        </legend>
+      </div>
+
+      <div style="display: flex;align-items: start;margin-top: 4px">
+        <input type="checkbox" style="margin-right: 8px" @input="adminSlotChanged()" v-model="ignoreBookedSlots"/>
+        <legend>Ignore Bookings / Calendar Events <span>(Show Booked Slots as available)</span>
+        </legend>
+      </div>
+
+      <div style="display: flex;align-items: start;margin-top: 4px">
+        <input type="checkbox" style="margin-right: 8px" @input="adminSlotChanged()" v-model="adminCreateDraftOrder"/>
+        <legend class="font-weight-400">Create Draft Order <span>(Create Draft Order for this booking. Note: Visit Shopify Orders-> Draft to send
+          Invoice Email to customer)</span>
+        </legend>
+      </div>
+
+      <div style="display: flex;align-items: start;margin-top: 4px" v-if="serviceMergeTeamMemberEnabled()">
+        <input type="checkbox" style="margin-right: 8px" @input="adminSlotChanged()" v-model="adminMergeTeamMember"/>
+        <legend>Merge team Members slots? <span>(Show slots of all team members)</span>
+        </legend>
+      </div>
+
+      <div style="display: flex;align-items: start;margin-top: 4px" v-if="isRescheduleEvent()">
+        <input type="checkbox" style="margin-right: 8px" v-model="sendEmail"/>
+        <legend>Send Email
+        </legend>
+      </div>
+    </div>
+
+
+    <h3 v-if="screen===1" class="main-heading">
+      {{ selectDateText }}
+    </h3>
+    <h3 v-if="screen===2" class="main-heading">
+      {{ customQuestionsHeadingText }}
+    </h3>
+    <h3 v-if="screen===3" class="main-heading">
+      {{ freeBookingScreenContactDetailsHeadingText }}
+    </h3>
+    <h3 v-if="screen===5" class="main-heading">
+      {{ depositPaymentScreenHeadingText }}
+    </h3>
+
+    <template v-if="screen===1">
+      <h3 v-if="isSubscriptionAppointment()" class="subscription-message">
+        <div v-html="subscriptionAppointmentMessage"></div>
+      </h3>
+    </template>
+
+    <template v-if="screen===1">
+      <div class="container">
+        <div class="mobile-calendar-selector sm-block lg-hide w-100" v-if="true">
+          <div :key="variantKey">
+            <div id="variant-container" v-if="showVariantContainer">
+              <label style="font-weight: 600">{{ selectVariantText }}</label>
+              <v-select
+                @input="onSelectionChange()"
+                class="variant-selection"
+                :options="variants" label="text" :reduce="item => item.value"
+                v-model="selectedVariant"
+                style="margin-top: 5px;
+                 margin-bottom: 20px"></v-select>
+            </div>
+          </div>
+          <div id="team-member-container" v-if="showTeamMemberContainer">
+
+            <label style="font-weight: 600">{{ selectTeamMemberText }}</label>
+            <v-select
+              @input="onSelectionChange()"
+              :key="employeeKey"
+              :options="variantEmployees" label="text" :reduce="item => item.value"
+              v-model="selectedEmployee"
+              style="margin-top: 5px"></v-select>
+
+          </div>
+          <div id="team-member-container" v-else-if="showTeamMemberSubFilter()">
+            <label style="font-weight: 600">{{ selectTeamMemberText }}</label>
+            <v-select
+              @input="onSelectionChange()"
+              :key="ftmKey"
+              :options="ftms" label="text" :reduce="item => item.value"
+              v-model="ftm"
+              style="margin-top: 5px"></v-select>
+          </div>
+        </div>
+        <div class="date-time-picker">
+          <div class="date-picker">
+            <template v-if="firstDayOfWeek()===-1">
+              <v-date-picker :min-date='new Date()'
+                             v-if="setCalenderEvent()"
+                             :max-date="maxDate"
+                             :key="calendarKey"
+                             ref="datep"
+                             @dayclick="onDayClick"
+                             :attributes="dateAttributes"
+                             :disabled-dates="disabledDates"
+                             @input="onSelectionChange()"
+                             v-model='selectedDate'/>
+            </template>
+            <template v-else>
+              <v-date-picker :min-date='new Date()'
+                             :first-day-of-week="firstDayOfWeek()"
+                             v-if="setCalenderEvent()"
+                             :max-date="maxDate"
+                             :key="calendarKey"
+                             ref="datep"
+                             :disabled-dates="disabledDates"
+                             @input="onSelectionChange()"
+                             v-model='selectedDate'/>
+            </template>
+          </div>
+
+          <div style="margin-top: 20px" class="timezone-container">
+            <div style="font-size: 12px;display: flex;align-items: center;">
+              <svg
+
+                aria-hidden="true" focusable="false" data-prefix="fas" data-icon="globe-americas"
+                height="12px" style="margin-right: 4px;height: 12.5px;"
+                class="svg-inline--fa fa-globe-americas fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 496 512">
+                <path fill="currentColor"
+                      d="M248 8C111.03 8 0 119.03 0 256s111.03 248 248 248 248-111.03 248-248S384.97 8 248 8zm82.29 357.6c-3.9 3.88-7.99 7.95-11.31 11.28-2.99 3-5.1 6.7-6.17 10.71-1.51 5.66-2.73 11.38-4.77 16.87l-17.39 46.85c-13.76 3-28 4.69-42.65 4.69v-27.38c1.69-12.62-7.64-36.26-22.63-51.25-6-6-9.37-14.14-9.37-22.63v-32.01c0-11.64-6.27-22.34-16.46-27.97-14.37-7.95-34.81-19.06-48.81-26.11-11.48-5.78-22.1-13.14-31.65-21.75l-.8-.72a114.792 114.792 0 0 1-18.06-20.74c-9.38-13.77-24.66-36.42-34.59-51.14 20.47-45.5 57.36-82.04 103.2-101.89l24.01 12.01C203.48 89.74 216 82.01 216 70.11v-11.3c7.99-1.29 16.12-2.11 24.39-2.42l28.3 28.3c6.25 6.25 6.25 16.38 0 22.63L264 112l-10.34 10.34c-3.12 3.12-3.12 8.19 0 11.31l4.69 4.69c3.12 3.12 3.12 8.19 0 11.31l-8 8a8.008 8.008 0 0 1-5.66 2.34h-8.99c-2.08 0-4.08.81-5.58 2.27l-9.92 9.65a8.008 8.008 0 0 0-1.58 9.31l15.59 31.19c2.66 5.32-1.21 11.58-7.15 11.58h-5.64c-1.93 0-3.79-.7-5.24-1.96l-9.28-8.06a16.017 16.017 0 0 0-15.55-3.1l-31.17 10.39a11.95 11.95 0 0 0-8.17 11.34c0 4.53 2.56 8.66 6.61 10.69l11.08 5.54c9.41 4.71 19.79 7.16 30.31 7.16s22.59 27.29 32 32h66.75c8.49 0 16.62 3.37 22.63 9.37l13.69 13.69a30.503 30.503 0 0 1 8.93 21.57 46.536 46.536 0 0 1-13.72 32.98zM417 274.25c-5.79-1.45-10.84-5-14.15-9.97l-17.98-26.97a23.97 23.97 0 0 1 0-26.62l19.59-29.38c2.32-3.47 5.5-6.29 9.24-8.15l12.98-6.49C440.2 193.59 448 223.87 448 256c0 8.67-.74 17.16-1.82 25.54L417 274.25z"></path>
+              </svg>
+              Timezone: {{ getBrowserTimezone() }}
+            </div>
+
+          </div>
+          <div :class="{'desktop-calendar-selector':true,' sm-hide lg-block ':true }">
+            <div>
+              <div :key="variantKey">
+                <div id="variant-container" v-if="showVariantContainer">
+                  <label style="font-weight: 600">{{ selectVariantText }}</label>
+                  <v-select
+                    @input="onSelectionChange()"
+                    class="variant-selection"
+                    :options="variants" label="text" :reduce="item => item.value"
+                    v-model="selectedVariant"
+                    style="margin-top: 5px;
+                 margin-bottom: 20px"></v-select>
+                </div>
+              </div>
+              <div id="team-member-container" v-if="showTeamMemberContainer">
+
+                <label style="font-weight: 600">{{ selectTeamMemberText }}</label>
+                <v-select
+                  @input="onSelectionChange()"
+                  :key="employeeKey"
+                  :options="variantEmployees" label="text" :reduce="item => item.value"
+                  v-model="selectedEmployee"
+                  style="margin-top: 5px"></v-select>
+
+              </div>
+              <div id="team-member-container" v-else-if="showTeamMemberSubFilter()">
+                <label style="font-weight: 600">{{ selectTeamMemberText }}</label>
+                <v-select
+                  @input="onSelectionChange()"
+                  :key="ftmKey"
+                  :options="ftms" label="text" :reduce="item => item.value"
+                  v-model="ftm"
+                  style="margin-top: 5px"></v-select>
+              </div>
+            </div>
+
+            <div :class="{'btn-book-margin':true ,'sm-hide lg-block':true}"></div>
+
+            <div class="book-button-container" :key="bookNowButtonKey">
+
+              <button class="btn btn-book btn-loader"
+                      :disabled="bookNowDisabled"
+                      @click="onBookNowClicked()">
+             <span class="loader" v-if="isButtonLoaderEnabled">
+            </span>
+                {{ bookNowButtonText }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="side-menu">
+          <div class="select-time-slot" v-html="getSelectTimeSlotText()">
+          </div>
+          <div class="loader" v-if="isLoading"></div>
+          <template v-if="timeSlots.length">
+            <div class="time-slots-container" :key="timeSlotKey">
+              <template v-for="timeSlot in timeSlots">
+                <div :class="{'time-slot-container':true,'disabled':isTimeSlotDisabled(timeSlot)}">
+                  <div
+                    :class="{'time-slot':true,'disabled':isTimeSlotDisabled(timeSlot),'selected':(!showModalCart() && getSelectedSlotCount(timeSlot)>0)}"
+                    role="button"
+                    :tabindex="timeSlot.available ? 0 : -1"
+                    :aria-disabled="!timeSlot.available"
+                    @click="timeSlot.available?selectTimeSlot(timeSlot):()=>{}">
+                    {{ timeSlot.start + (!hideEndTime() ? " - " + timeSlot.end : '') }}
+                  </div>
+                  <template v-if="showModalCart() && cartItems.length>0">
+                    <div class="qty-box"
+                         v-if="getSelectedSlotCount(timeSlot)>0 && timeSlot.serviceVariant.isGroupAppointment">
+                      <div class="qty-btn sub" @click="removeTimeSlot(timeSlot)">-</div>
+                      <div class="qty-val">
+                        {{ getSelectedSlotCount(timeSlot) }}
+                      </div>
+                      <div :class={"qty-btn":true,'add':true,'disabled':!timeSlot.available}
+                           @click="timeSlot.available?selectTimeSlot(timeSlot):()=>{}">+
+                      </div>
+                    </div>
+                  </template>
+                </div>
+                <template v-if="showTimeSlotMeta()">
+                  <div :class="{'time-slot-meta':true,'disabled':!timeSlot.available}" v-if="timeSlot.available">
+                    {{ timeSlot.totalAllowedSlots - timeSlot.noOfSameTimeBooking }}/{{ timeSlot.totalAllowedSlots }}
+                    {{ slotRemainingText }}
+                  </div>
+                  <div :class="{'time-slot-meta':true,'disabled':!timeSlot.available}" v-else>
+                    0/{{ timeSlot.totalAllowedSlots }} {{ slotRemainingText }}
+                  </div>
+                </template>
+              </template>
+            </div>
+          </template>
+          <div class="cart-container" v-if="showModalCart() && cartItems.length>0">
+            <label style="font-weight: 600">{{ cartText }}</label>
+            <div class="time-slot-cart-container">
+              <template v-for="(cartItem,cartItemIndex) in cartItems">
+                <div class="time-slot-cart-item">
+                  <div class="tsci-detail">
+                    <div class="tsci-sv-detail" v-if="cartItem.timeSlot.serviceVariant.title!=='Default Title'">
+                      {{ selectVariantText }}: {{ cartItem.timeSlot.serviceVariant.title }}
+                    </div>
+                    <div class="tsci-tm-detail">
+                      {{ selectTeamMemberText }}: {{ cartItem.timeSlot.employee.name }}
+                    </div>
+                    {{ dateText }}: {{ getDateFromTimestampStartBrowserFormatted(cartItem.timeSlot) }}
+                    {{timeText}}: {{ cartItem.timeSlot.start + (!hideEndTime() ? " - " + cartItem.timeSlot.end : '') }}
+                  </div>
+                  <span class="delete-icon" @click="removeCartItem(cartItemIndex)"><img
+                    src="https://img.icons8.com/external-kiranshastry-lineal-kiranshastry/64/000000/external-delete-multimedia-kiranshastry-lineal-kiranshastry.png"/></span>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!---if modal cart is to be shown always show -->
+          <!--          <div :class="{'btn-book-margin':true }" v-if="useMobileTopCalendarSelectorLayout()"></div>-->
+          <div :class="{'btn-book-margin sm-block lg-hide':true }"></div>
+
+          <div class="sm-block lg-hide">
+            <div class="book-button-container" :key="bookNowButtonKey">
+              <button class="btn btn-book btn-loader"
+                      :disabled="bookNowDisabled"
+                      @click="onBookNowClicked()">
+             <span class="loader" v-if="isButtonLoaderEnabled">
+            </span>
+                {{ bookNowButtonText }}
+              </button>
+            </div>
+          </div>
+          <p v-if="!this.getSelectedSlot()" class="time-slot-not-selected-text">{{ timeSlotNotSelectedText }}</p>
+
+        </div>
+      </div>
+    </template>
+    <template v-if="screen===2">
+      <input type="file" ref="file-upload-input"
+             style="display: none"
+             :key="fileUploadKey"
+             multiple="multiple"
+             @change="uploadFile($event)">
+      <div class="custom-questions-screen-container">
+        <div class="custom-questions-container">
+          <template v-for="(cartItem,cartItemIndex) in cartItems">
+            <div class="custom-question-cart-item-heading" v-if="cartItems.length>1 && !deDupeQuestions()">
+              {{ getBookingHeadingText() }}: {{ cartItem.timeSlot.serviceVariant.title }}
+              Date: {{ getDateFromTimestampStartBrowserFormatted(cartItem.timeSlot) }}
+              Time: {{ cartItem.timeSlot.start + (!hideEndTime() ? " - " + cartItem.timeSlot.end : '') }}
+            </div>
+            <template v-for="(question,questionIndex) in cartItem.timeSlot.serviceVariant.questions"
+                      v-if="cartItem.timeSlot.serviceVariant.questions && cartItem.timeSlot.serviceVariant.questions.length>0">
+
+              <template  v-if="!isDuplicateQuestion(question)">
+                <div class="question-text">
+                  <div class="question-elements">
+                    <div class="ques-cb-ct"  v-if="question.type===7">
+                      <input type="checkbox"
+                             class="ques-cb"
+                             :checked="question.answer==='yes'"
+                             @change="(e)=>checkboxInput(question,e)"
+                      >
+                    </div>
+                    <div v-html="getQuestionHtml(question.question)">
+                    </div>
+                  </div>
+                </div>
+                <textarea v-if="question.type===1" class="answer-text" id="" rows="3"
+                          @keyup="calculateCustomQuestionsButtonDisabled()"
+                          :value="question.answer" @input='e => question.answer = e.target.value'
+                ></textarea>
+                <input v-if="question.type===6" class="answer-text"
+                       @keyup="calculateCustomQuestionsButtonDisabled()"
+                       :value="question.answer" @input='e => question.answer = e.target.value'
+                >
+
+                <template v-if="question.type===3">
+                  <div class="custom-question-selection-container">
+
+                    <v-select
+                      @input="calculateCustomQuestionsButtonDisabled()"
+                      class="custom-question-selection"
+                      :options="question.options.map(x=>{
+                return {
+                  text:getOptionTranslation(x.text),
+                  value:x.text
+                }
+              })" label="text" :reduce="item => item.value"
+                      v-model="question.answer"
+                      style="margin-top: 5px;
+          margin-bottom: 20px"></v-select>
+                  </div>
+                </template>
+
+                <template v-if="question.type===4">
+                  <div class="custom-question-file-container"
+                       :ref="cartItemIndex+'-'+questionIndex+'-ques-ref'">
+                    <div class="file-upload-btn-container">
+                      <button class="btn file-upload-btn" @click="()=>uploadFileClicked(question)">{{ chooseFileText }}
+                      </button>
+                      <div class="loader" v-if="isFileUpoading"></div>
+                    </div>
+
+
+                    <div v-if="question.answer">
+                      <div class="file-item-container">
+                        <div v-for="(item,linkIndex) in getAllLinks(question.answer)">
+                          <div class="file-item">
+                            <div class="file-name">{{ item }}</div>
+                            <span class="delete-icon" @click="removeLink(question,linkIndex)">X</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </template>
+
+                <template v-if="question.type===5">
+                  <div class="custom-question-selection-container">
+                    <v-select multiple
+                              @input="calculateCustomQuestionsButtonDisabled()"
+                              class="custom-question-selection"
+                              :options="question.options.map(x=>{
+                return {
+                  text:getOptionTranslation(x.text),
+                  value:x.text
+                }
+              })" label="text" :reduce="item => item.value"
+                              v-model="question.answerMultiSelect"
+                              style="margin-top: 5px;
+          margin-bottom: 20px"></v-select>
+                  </div>
+                </template>
+              </template>
+
+            </template>
+            <hr v-if="cartItems.length>1 && !deDupeQuestions()" style="margin-top: 20px"/>
+          </template>
+        </div>
+        <div class="custom-questions-button-container">
+          <button class="btn btn-back-button" @click="setScreen(1)">
+            {{ goBackButtonText }}
+          </button>
+          <button class="btn btn-book-questions btn-loader"
+                  :disabled="customQuestionsButtonDisabled"
+                  @click="customQuestionsButtonClicked()">
+            <span class="loader" v-if="isButtonLoaderEnabled"></span>
+            {{ bookNowButtonText }}
+          </button>
+        </div>
+      </div>
+
+    </template>
+    <template v-if="screen===3">
+      <div>
+        <p class="question-text">{{ freeBookingScreenFullNameText }}</p>
+        <input class="answer-text"
+               v-model="customerDetailQuestions.name"
+        />
+
+        <p class="question-text">{{ freeBookingScreenEmailText }}</p>
+        <input class="answer-text"
+               v-model="customerDetailQuestions.email"
+        />
+        <template v-if="isPhoneFieldEnabledInFreeBooking()">
+          <p class="question-text">{{ freeBookingScreenPhoneNumberText }}</p>
+          <vue-tel-input v-model="customerDetailQuestions.phoneNo"
+                         :default-country="getDefaultCountry()"
+                         class="answer-text"
+                         @open="onDropdownOpen(true)"
+                         v-on:country-changed="countryChanged"
+                         @close="onDropdownOpen(false)">
+            <template v-slot:arrow-icon>
+              <span v-if="phoneNumberDropDown">▲</span>
+              <span v-else>▼</span>
+            </template>
+          </vue-tel-input>
+        </template>
+
+        <div class="customer-details-questions-button-container">
+          <button class="btn btn-back-button" @click="setScreen(questions.length>0?2:1)">
+            {{ goBackButtonText }}
+          </button>
+          <button class="btn btn-book-customer-details-questions btn-loader"
+                  :disabled="customerDetailQuestionsButtonDisabled()"
+                  @click="customerDetailsQuestionsButtonClicked()">
+             <span class="loader" v-if="isButtonLoaderEnabled">
+            </span>
+            {{ bookNowButtonText }}
+          </button>
+        </div>
+      </div>
+
+    </template>
+    <template v-if="screen===4">
+      <div class="free-booking-success-message-container">
+        <div class="success-message-text" v-html="getConfirmationMessageHtml(freeBookingScreenConfirmationMessageText)">
+        </div>
+        <!--        <p class="success-message-text">{{ freeBookingScreenConfirmationMessageText }}</p>-->
+      </div>
+
+    </template>
+    <template v-if="screen===5">
+      <div class="deposit-payment-screen-container">
+        <template v-for="(option,paymentOptIdx) in getDepositPaymentOptions()">
+          <div class="deposit-payment-option" @click="selectedDepositPaymentOption=paymentOptIdx">
+            <input type="radio" class="radio-input" :checked="selectedDepositPaymentOption===paymentOptIdx"
+            />
+            <p class="payment-option-text">{{ option.text }}</p>
+          </div>
+        </template>
+        <div class="deposit-payment-button-container">
+          <button class="btn btn-back-button" @click="setScreen(1)">
+            {{ goBackButtonText }}
+          </button>
+
+          <button class="btn btn-book-questions btn-loader"
+                  :disabled="depositPaymentButtonDisabled()"
+                  @click="depositPaymentButtonClicked()">
+            <span class="loader" v-if="isButtonLoaderEnabled">
+            </span>
+            {{ bookNowButtonText }}
+          </button>
+        </div>
+      </div>
+    </template>
+    <template v-if="screen===6">
+      <div class="error-message-container">
+        <div class="error-message-text" v-html="getErrorMessageHtml()">
+        </div>
+        <!--        <p class="success-message-text">{{ freeBookingScreenConfirmationMessageText }}</p>-->
+      </div>
+
+    </template>
+    <p class="apntly-branding-powered-by" v-if="showBranding()">Powered By <span>
+      <a href="#" @click="brandingClicked()" target="_blank">Appointly</a></span></p>
+  </div>
+</div>
+
+
+<script id="vue-script">
+  Vue.component('v-select', VueSelect.VueSelect);
+  // Vue.component('v-cool-select', VueSelect.VueSelect)
+  //  Vue.component('v-cool-select',vueCoolSelect.CoolSelect)
+  window.apntlyBookingModal = new Vue({
+    el: '#app',
+    data: {
+      screen: 1,
+      selectDateText: "Select Date",
+      selectTimeSlotText: "Select preferred time slot",
+      timeSlotPriceText: "{{{timeSlotPriceText}}}",
+      selectVariantText: "Lesson Type",
+      selectTeamMemberText: "Team Member",
+      cartText: "Cart:",
+      slotRemainingText: "slots remaining",
+      dateText: "Date",
+      timeText: "Time",
+      timeSlotNotSelectedText: "Please select a time slot",
+      bookNowButtonText: "Book Now",
+      customQuestionsHeadingText: "Please answer few questions",
+      goBackButtonText: "Back",
+      freeBookingScreenContactDetailsHeadingText: "Please enter your Contact Details",
+      depositPaymentScreenHeadingText: "Payment Options (Pay Deposit amount now, and remaining after the appointment): ",
+      freeBookingScreenFullNameText: "Full Name",
+      freeBookingScreenEmailText: "Email",
+      freeBookingScreenPhoneNumberText: "Cell phone number of parent/guardian or participant (capable of receiving text messages)",
+      freeBookingScreenConfirmationMessageText: "Your Booking is Confirmed. We have sent you confirmation email with appointment details.",
+      chooseFileText: "Choose File",
+      showVariantPrice: '{{{showVariantPrice}}}',
+      renderKey: 1,
+      calendarKey: "ck",
+      employeeKey: "ek",
+      variantKey: "vk",
+      ftmKey:"ftmk",
+      timeSlotKey: "tsl",
+      bookNowButtonKey: "bookbk",
+      iFrameId: "{{{iFrameId}}}",
+      str: "2,",
+      selectedDate: new Date(),
+      maxDate: null,
+      dateAttributes:[],
+      disabledDates: [],
+      availableDates: [],
+      variants: [{text: "1/1", value: "1"}, {text: "2/2", value: "2"}],
+      selectedVariant: null,
+      // simple example of items
+      variantEmployees: [],
+      selectedEmployee: null,
+      // there will be a selected item
+      selected: 'Item 1',
+      timeSlots: [],
+      cartItems: [],
+      questions: [],
+      customerDetailQuestions: {
+        name: '',
+        email: '',
+        phoneNo: '',
+        phoneNumberCountryDetails: {},
+      },
+      isCountryCodeValid: false,
+      phoneNumberDropDown: false,
+      customQuestionsButtonDisabled: true,
+      showVariantContainer: true,
+      showTeamMemberContainer: true,
+      showAllSlots: false,
+      ignoreBookedSlots: false,
+      adminMergeTeamMember: true,
+      adminCreateDraftOrder: false,
+      sendEmail: true,
+      brandingEnabled: false,
+      selectedDepositPaymentOption: -1,
+      subscriptionAppointmentMessage: '',
+      bookNowDisabled: true,
+      isLoading: false,
+      fileUploadQuestion: null,
+      fileUploadKey: 'fillupk',
+      isFileUpoading: false,
+      isButtonLoaderEnabled:false,
+      askedQuestionList:{},
+      ftms:[],
+      ftm:'',
+    },
+    methods: {
+      selectTimeSlot: function (timeSlot) {
+        console.log(timeSlot)
+        if (!this.showModalCart()) {
+          this.timeSlots.map(x => x.selected = false)
+          timeSlot.selected = true;
+          let slots = this.timeSlots;
+          this.timeSlots = []
+          this.timeSlots = slots;
+          this.cartItems = [];
+          this.cartItems.push({
+            timeSlot: timeSlot
+          });
+          window.parent.appointlyClient.isBookNowButtonDisabled();
+        }
+        if (this.showModalCart()) {
+          // timeSlot.selected = true;
+          this.cartItems.push({
+            timeSlot: timeSlot
+          })
+          let slots = this.timeSlots;
+          this.timeSlots = []
+          this.timeSlots = slots;
+          window.parent.appointlyClient.isBookNowButtonDisabled();
+          this.onSelectionChange()
+        }
+      },
+      removeCartItem: function (cartItemIndex) {
+        this.cartItems.splice(cartItemIndex, 1)
+        if (this.cartItems.length === 0) {
+          window.parent.appointlyClient.isBookNowButtonDisabled()
+        }
+        this.onSelectionChange()
+      },
+      onSelectionChange: function () {
+        parent.window.appointlyClient.onSelectionChange()
+      },
+      adminSlotChanged: function () {
+        parent.window.appointlyClient.adminSlotChanged()
+      },
+
+      onBookNowClicked: function () {
+        parent.window.appointlyClient.onBookNowClicked()
+      },
+
+      customQuestionsButtonClicked: function () {
+        if(this.deDupeQuestions()){
+          let allCartQuestions = window.parent.appointlyClient.getCartItemQuestions();
+          this.askedQuestionList={}
+          for (let question of allCartQuestions) {
+            if (!this.askedQuestionList[question.question]) {
+              this.askedQuestionList[question.question] = {answer: question.answer}
+            } else {
+              question.answer = JSON.parse(JSON.stringify( this.askedQuestionList[question.question])).answer
+            }
+          }
+        }
+        // parent.window.console.log("customQuestionsButtonClicked")
+        parent.window.appointlyClient.customQuestionsButtonClicked()
+      },
+      customerDetailsQuestionsButtonClicked: function () {
+        // this.isButtonLoaderEnabled=true;
+        parent.window.appointlyClient.customerDetailsQuestionsButtonClicked()
+      },
+      depositPaymentButtonClicked: function () {
+        // this.isButtonLoaderEnabled=true;
+        parent.window.appointlyClient.depositPaymentButtonClicked();
+      },
+      closeModal: function () {
+        parent.window.appointlyClient.closeBookModal()
+      },
+
+      getBrowserTimezone() {
+        window["datep"] = this.$refs["datep"]
+        this.setCalenderEvent();
+        return parent.window.appointlyClient.getBrowserTimezone()
+      },
+      firstDayOfWeek(){
+        return parent.window.appointlyClient.firstDayOfWeek()
+      },
+      setCalenderEvent() {
+        try {
+          if (!this.$refs["datep"] || !this.$refs["datep"].$refs || !this.$refs["datep"].$refs.calendar) {
+            return true;
+          }
+          if (!document.querySelector(".vc-arrow.is-left").getAttribute("isEventSet")) {
+            document.querySelector(".vc-arrow.is-left").addEventListener('click', () => {
+              //if user is switching month dont switch to first available date
+              window.parent.appointlyClient.setIsFirstTimeDateSelected(true);
+              window.parent.appointlyClient.onSelectionChange()
+            });
+            document.querySelector(".vc-arrow.is-left").setAttribute('isEventSet', true)
+          }
+          if (!document.querySelector(".vc-arrow.is-right").getAttribute("isEventSet")) {
+            document.querySelector(".vc-arrow.is-right").addEventListener('click', () => {
+              window.parent.appointlyClient.setIsFirstTimeDateSelected(true);
+              window.parent.appointlyClient.onSelectionChange()
+            });
+            document.querySelector(".vc-arrow.is-right").setAttribute('isEventSet', true)
+          }
+        } catch (e) {
+          console.log("Cant Attach Calender events", e)
+        }
+        return true
+      },
+      getSelectedSlot() {
+        return parent.window.appointlyClient && parent.window.appointlyClient.getSelectedSlot();
+      },
+      deDupeQuestions(){
+        return window.parent.appointlyClient.deDupeQuestions()
+      },
+      isDuplicateQuestion(qc){
+        if(this.deDupeQuestions()){
+          if (!this.askedQuestionList[qc.question]) {
+              this.askedQuestionList[qc.question] = true
+              qc.isDuplicateQuestion=false
+            return false
+            }
+          if(qc.isDuplicateQuestion===false){
+            return false
+          }
+          return true
+        }
+        return false
+      },
+      calculateCustomQuestionsButtonDisabled() {
+        if (this.isFileUpoading) {
+          this.customQuestionsButtonDisabled = true;
+          return;
+        }
+        let allCartQuestions = window.parent.appointlyClient.getCartItemQuestions();
+        for (let question of allCartQuestions) {
+          if (question.type === 5) {
+            if (question.answerMultiSelect)
+              question.answer = question.answerMultiSelect.join(", ").trim()
+            else
+              question.answer = ''
+          }
+          if(question.type===7){
+            question.answer=question.answer || 'no'
+          }
+        }
+        let requiredQuestions = allCartQuestions.filter(x => x.required !== false)
+        if(this.deDupeQuestions()){
+          requiredQuestions= requiredQuestions.filter((value, index, self) =>
+              index === self.findIndex((t) => (
+                t.question === value.question
+              )));
+        }
+        if (requiredQuestions.some(x => !x.answer) || (requiredQuestions.some(x=>x.type===7 && x.answer==="no"))) {
+          this.customQuestionsButtonDisabled = true;
+          return;
+        }
+        this.customQuestionsButtonDisabled = false;
+      },
+      customerDetailQuestionsButtonDisabled() {
+        //true means disabled
+        if (!this.customerDetailQuestions.name) {
+          return true
+        }
+        if (!this.customerDetailQuestions.email || !window.parent.appointlyClient
+          .checkIfEmailValid(this.customerDetailQuestions.email)) {
+          return true
+        }
+        if (this.isPhoneFieldEnabledInFreeBooking()) {
+          if (!this.customerDetailQuestions.phoneNo || !window.parent.appointlyClient
+            .checkIfPhoneNumberValid(this.customerDetailQuestions.phoneNo)) {
+            return true
+          }
+          let countryCode = this.customerDetailQuestions.phoneNumberCountryDetails.dialCode
+          if (!countryCode) {
+            this.isCountryCodeValid = false
+            return true
+          }
+        }
+        return false
+      },
+      depositPaymentButtonDisabled: function () {
+        return this.selectedDepositPaymentOption === -1
+      },
+      setScreen(no) {
+        this.isButtonLoaderEnabled=false;
+        this.screen = no
+        window.parent.appointlyClient.performTranslation()
+      },
+      isPhoneFieldEnabledInFreeBooking() {
+        return window.parent.appointlyClient.isPhoneFieldEnabledInFreeBooking()
+      },
+      hideEndTime() {
+        return window.parent.appointlyClient.hideEndTime()
+      },
+      showModalCart() {
+        return window.parent.appointlyClient && window.parent.appointlyClient.showModalCart()
+      },
+      showTimeSlotMeta() {
+        return window.parent.appointlyClient && window.parent.appointlyClient.showTimeSlotMeta()
+      },
+      getDateFromTimestampStartBrowserFormatted(timeSlot) {
+        return window.parent.appointlyClient.getDateFromTimestampStartBrowserFormatted(timeSlot)
+      },
+      getBookingHeadingText() {
+        return window.parent.appointlyClient.getBookingHeadingText();
+      },
+      getDefaultCountry() {
+        return window.parent.appointlyClient.getDefaultCountry();
+      },
+
+      getQuestionHtml(questionText) {
+        return window.parent.appointlyClient.getQuestionHtml(questionText)
+      },
+      getOptionTranslation(optionText) {
+        return window.parent.appointlyClient.getOptionTranslation(optionText)
+      },
+      getConfirmationMessageHtml(text) {
+        return text
+      },
+      getErrorMessageHtml(){
+        return window.parent.appointlyClient.getErrorMessageHtml()
+      },
+      useMobileTopCalendarSelectorLayout() {
+        return window.parent.appointlyClient.useMobileTopCalendarSelectorLayout()
+      },
+
+      getCurrentVariantPrice() {
+        let price = window.parent.appointlyClient.getCurrentVariantPrice();
+        return price;
+      },
+      mergeTeamMemberSlots() {
+        return window.parent.appointlyClient.mergeTeamMemberSlots();
+      },
+      showTeamMemberSubFilter(){
+        return window.parent.appointlyClient.showTeamMemberSubFilter();
+      },
+      serviceMergeTeamMemberEnabled() {
+        return window.parent.appointlyClient.serviceMergeTeamMemberEnabled();
+      },
+      getDepositPaymentOptions() {
+        return window.parent.appointlyClient.getDepositPaymentOptions();
+      },
+      getSelectTimeSlotText() {
+        let price = this.getCurrentVariantPrice();
+        price = '<span class=\"price\">' + price + '<span>';
+        let text = this.selectTimeSlotText.replace('{{amount}}',
+          price);
+        return text;
+      },
+      isAdmin() {
+        return window.parent.appointlyClient.isAdmin();
+      },
+      isRescheduleEvent() {
+        return window.parent.appointlyClient.isRescheduleEvent();
+      },
+      isSubscriptionAppointment() {
+        return window.parent.appointlyClient.isSubscriptionAppointment(this.selectedVariant);
+      },
+      countryChanged(country) {
+        this.customerDetailQuestions.phoneNumberCountryDetails = country;
+        this.isCountryCodeValid = true;
+        console.log(country)
+      },
+      onDropdownOpen(value) {
+        this.phoneNumberDropDown = value
+      },
+      getSelectedSlotCount(timeSlot) {
+        let count = this.cartItems.filter(x => (x.timeSlot.serviceVariant.uniqueId === timeSlot.serviceVariant.uniqueId) &&
+          (x.timeSlot.employee.uniqueId === timeSlot.employee.uniqueId)
+          && (Number(x.timeSlot.bookingTimestamp) === Number(timeSlot.bookingTimestamp))).length
+        return count
+      },
+      removeTimeSlot(timeSlot) {
+        let index = this.cartItems.findIndex(x => (x.timeSlot.serviceVariant.uniqueId === timeSlot.serviceVariant.uniqueId) &&
+          (x.timeSlot.employee.uniqueId === timeSlot.employee.uniqueId)
+          && (Number(x.timeSlot.bookingTimestamp) === Number(timeSlot.bookingTimestamp)))
+        if (index !== -1) {
+          this.removeCartItem(index)
+        }
+      },
+      isTimeSlotDisabled(timeSlot) {
+        return ((!this.showModalCart() && !timeSlot.available) || (
+          this.showModalCart() && !timeSlot.available
+        ))
+      },
+      uploadFileClicked(question) {
+        if (this.isFileUpoading) {
+          return
+        }
+        this.fileUploadQuestion = question
+        this.$refs["file-upload-input"].click()
+      },
+      uploadFile(e) {
+        window.parent.appointlyClient.uploadFile(e);
+      },
+      getAllLinks(answer) {
+        return window.parent.appointlyClient.getAllLinks(answer);
+      },
+      removeLink(question, linkIndex) {
+        return window.parent.appointlyClient.removeLink(question, linkIndex);
+      },
+      checkboxInput(question,e){
+        e.target.checked===true?question.answer='yes':question.answer='no';
+        this.calculateCustomQuestionsButtonDisabled();
+      },
+      openAccountPage(){
+        return window.parent.appointlyClient.openAccountPage();
+      },
+      onDayClick:function (day){
+          parent.window.appointlyClient.removeDateSelectedSlots(day)
+      },
+      refreshDateAttributes(data){
+        this.dateAttributes=[]
+        data.forEach((x)=>this.dateAttributes.push(x))
+      },
+      openPage(link){
+        return window.parent.appointlyClient.openPage(link);
+      },
+      showBranding() {
+        if (!window.parent.appointlyClient.isStore()) {
+          return false
+        }
+        return this.brandingEnabled;
+      },
+      brandingClicked(){
+
+      }
+    }
+  })
+  parent.apntlyBookingModal = window.apntlyBookingModal
+  window.addEventListener('click', function (e) {
+    if (e && e.path && !e.path.some(x => x.className && x.className.includes && x.className === 'modal-container')) {
+      if (parent.appointlyClient.closePopUpOnOutSideClick)
+        window.apntlyBookingModal.closeModal()
+    }
+  }, true)
+  openAccountPage=function (){
+    window.apntlyBookingModal.openAccountPage()
+  }
+  openPage=function (link){
+    window.apntlyBookingModal.openPage(link)
+  }
+
+  if (window.parent.appointlyClient.isEmbedded()) {
+    setInterval(() => {
+      parent.document.getElementById('apntly-booking-iframe').style.height =
+        document.querySelector(".modal-container").scrollHeight + 40 + 'px';
+    }, 500);
+  }
+
+</script>
+</body>
+</html>
+`,
+      popUpSelector: "apntly-booking-iframe"
+    },
+    customCss: `.apntly-modal {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999999999;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#apntly-book-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.apntly-float-button {
+  border-radius: 5px 5px 0 0;
+  top: 30%;
+  position: fixed !important;
+  right: 0;
+  z-index: 1000;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  -webkit-transform: rotate(
+    270deg);
+  -webkit-transform-origin: 100% 100%;
+  -moz-transform: rotate(270deg);
+  -moz-transform-origin: 100% 100%;
+  -ms-transform: rotate(270deg);
+  -ms-transform-origin: 100% 100%;
+  -o-transform: rotate(270deg);
+  -o-transform-origin: 100% 100%;
+  transform: rotate(
+    270deg);
+}
+
+form #apntly-book-button ~ .shopify-payment-button {
+  display:none;
+}
+
+.apntly-float-button {
+  color: #ffffff;
+  background-color: #AF4B4B;
+}
+
+
+`,
+    customJs: ``,
+    removeFieldsOnCartPageJs: ``,
+    clientTimezone: "America/Denver",
+    addToCartSelector: "",
+    bookingButtonContainer: "",
+    widgetSettings: {
+      text: 'SCHEDULE YOUR LESSON'
+    },
+    floatWidgetSettings: {"text":"BOOK APPOINTMENT","isEnabled":false,"textColor":"#ffffff","onClickAction":1,"backgroundColor":"#AF4B4B"},
+    bookingInfoSettings: {"dateText":"Date","timeText":"Time","teamMemberText":"Employee","bookingTimeText":"Booking"},
+    depositPaymentSettings: {"createdAtTimeStamp":"1793493440251","shouldDelete":false,"isEnabled":false,"options":[],"uniqueId":"7DWA2JJ8CSPYY2VHWMK4IE7D","depositPaymentScreenInfoSettings":{"headingText":"Payment Options (Pay Deposit amount now, and remaining after the appointment): "},"checkoutInfoText":{"titleText":"Remaining Deposit for Service (To Be Collected Later)","amountPaidText":"Deposit for Service (Paid Now)","remainingAmountText":"Remaining Balance before Tax and Shipping"},"id":70716,"createdAt":"2026-11-01T00:37:20.255Z","updatedAt":"2026-11-17T23:51:10.431Z","clientId":72172},
+    productId: '',
+    bookingId: '',
+    subscriptionId: '',
+    auth: '',
+    removeUnAvailableDays: true,
+    parseVariantFromUrl: true,
+    isManualBooking: false,
+    slotsTimeFormat: 'hh:mm A',
+    startTimeGapInterval: 15,
+    applyBufferTimeOnUnBookedSot: true,
+    addLoginLink: true,
+    freeBookingPhoneFieldEnabled: false,
+    hideDefaultVariant: true,
+    hideEndTime: false,
+    showModalCart: false,
+    showTeamMemberDateWise: false,
+    deDupeQuestions: false,
+    ignoreAddingPropertiesToCart :false,
+    isAdmin: false,
+    showAvailabilityInClientTimezone: false,
+    appointlyLocaleJson: {}
+  }
+  if (!window.appointlyClient) {
+    window.AppointlyBookingClient=function(e){var t={};function i(o){if(t[o])return t[o].exports;var n=t[o]={i:o,l:!1,exports:{}};return e[o].call(n.exports,n,n.exports,i),n.l=!0,n.exports}return i.m=e,i.c=t,i.d=function(e,t,o){i.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:o})},i.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},i.t=function(e,t){if(1&t&&(e=i(e)),8&t)return e;if(4&t&&"object"==typeof e&&e&&e.__esModule)return e;var o=Object.create(null);if(i.r(o),Object.defineProperty(o,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var n in e)i.d(o,n,function(t){return e[t]}.bind(null,n));return o},i.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return i.d(t,"a",t),t},i.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},i.p="",i(i.s=0)}([function(module,exports,__webpack_require__){"use strict";var __awaiter=this&&this.__awaiter||function(e,t,i,o){return new(i||(i=Promise))((function(n,s){function a(e){try{d(o.next(e))}catch(e){s(e)}}function r(e){try{d(o.throw(e))}catch(e){s(e)}}function d(e){var t;e.done?n(e.value):(t=e.value,t instanceof i?t:new i((function(e){e(t)}))).then(a,r)}d((o=o.apply(e,t||[])).next())}))};Object.defineProperty(exports,"__esModule",{value:!0}),exports.AppointlyBookingClient=void 0;const ApoointlyEnums_1=__webpack_require__(1),AppointlyProcessData_1=__webpack_require__(2),HelperUtils_1=__webpack_require__(3);let nanoid=__webpack_require__(8);class AppointlyBookingClient{constructor(){this.dateFormat="DD-MM-YYYY HH:mm",this.bookingDataForAllServices={},this.variantSubscriptionData={},this.autoSelectFirstSlot=!1,this.prioritzeGroupBookingOverAutoSelectFirstSlot=!0,this.multiDaySpanCheck=!1,this.backPressButtonEventAdded=!1,this.reloadForInvalidBooking=!0,this.ignoreProcessNonBookingCartItems=!1,this.cartExpireDuration=15,this.errorMessage=null,this.userOpenedBooking=!1,this.variantInputSelectors=["input[name=data-product-id]","input.product-variant-id"],this.dataPageProductId="data-page-product-id",this.dataATCButtonProductId="data-atc-btn-product-id",this.embeddedWidgetContainerSelector="#apntly-embed-widget-container-id",this.hideVariantOnReschedule=!1,this.cartRowSelector=".cart__row",this.cartQtySelector=".cart__qty",this.cartHideQuantity=!1,this.removeFieldsOnCartPageJsAdded=!1,this.isRequestSent={},this.removeDuplicateSlots=!1,this.autoAssignSlots=!1,this.slotAssignData={},this.listenCartEvents=!1,this.dontAutoSelectDate=null,this.previousRemoveUnavailableDaysKey="",this.removeUnAvailableDaysObj={},this.isFirstTimeDateSelected=!1,this.removeUnAvailableDaysLimit=90,this.isCdnCacheQueryCompleted=!1,this.cacheActiveService=!1,this.dateFromTimestampStartBrowserFormat="ll",this.localeBrowserFormat="en",this.defaultTeamMembers=[{text:"First Available",value:"any"}],this.overNightBookingAllowed=!1,this.isJointGroupAvailability=!1,this.isJointMaxBooking=!1,this.startTimeGapIntervalIfIncrDef=5,this.startTimeGapIntervalIfIncrDefV2=!1,this.allowDifferentServiceOnSameTime=!1,this.checkingIfCustomQuestionIsFilled=!1,this.timeSlotMetaEnabled=!1,this.subscriptionLoginText=null,this.processingAddToCart=!1,this.ignoreAddingPropertiesToCart=!1,this.skipCartPage=!1,this.openCartDrawer=!1,this.cartDrawerSelector="a[href='/cart']",this.integratedAppList=[],this.addSellingPlanToCart=!1,this.retryOn403Error=!0,this.skipValidation=!1,this.defaultCountry="",this.skipDepositScreen=!1,this.fpSelector=".featured-product",this.fpIAESelector="button[name=add]",this.fpHESelector="button[name=add]",this.fpBT="SCHEDULE YOUR TIME",this.fpCN="",this.renderButtonOnOtherPageFormProcess=e=>{},this.cpCSelector=".product-card-wrapper",this.cpHESelector=".quick-add",this.cpIAESelector=null,this.cpCN="","undefined"!=typeof window&&(this.window=window),this.freeBookingUniqueId=this.getUniqueId()}handleBookingModalTab(e,t){}loadAppointlyMomentModule(){return __awaiter(this,void 0,void 0,(function*(){try{eval(yield(yield fetch(`${this.config.apiUrl}/api/js/moment-timezone-module.min.js?v=1793220205017-cdn&h=${encodeURIComponent(this.window.location.host)}`)).text()),this.window.momentInstance=this.window.AppointlyMomentModule.default.getMomentInstance(),this.dateLib=this.window.momentInstance,this.moment=this.dateLib,this.window.appointlyMomentLoaded=!0}catch(e){this.logToServer("Error getting Moment Module from fetch "+e.message)}}))}assignDateLib(){return __awaiter(this,void 0,void 0,(function*(){if(this.window.appointlyMomentLoaded&&this.dateLib)return;if(["U551CNMAT7SY7XVCTQL33IFW","4JJ3B2R4C7WPWRZVAT6UM3N3","V1VAIS58K6S2ULJEFIF2NYRZ"].some(e=>e===this.config.clientUniqueId))return void(yield this.loadAppointlyMomentModule());let e=new Promise((e,t)=>{const i=document.createElement("script");i.setAttribute("src","https://d3emjguzbsq9q3.cloudfront.net/appointly/api/js/moment-timezone-module.min.js?v=1793220205017-cdn"),i.setAttribute("defer",""),i.onload=()=>__awaiter(this,void 0,void 0,(function*(){this.window.AppointlyMomentModule&&this.window.AppointlyMomentModule.default&&(this.window.momentInstance=this.window.AppointlyMomentModule.default.getMomentInstance()),this.window.momentInstance&&this.window.momentInstance.tz||(yield this.sleep(2e3),this.dateLib&&this.dateLib.tz||(this.loadAppointlyMomentModule(),this.logToServer("moment js not loading directly"))),e();let t=setInterval(()=>{this.window.appointlyMomentLoaded&&this.dateLib&&(clearInterval(t),e())},1e4)})),document.head.appendChild(i)});this.window.appointlyMomentLoaded&&this.dateLib||(yield Promise.all([e]),this.dateLib=this.window.momentInstance,this.moment=this.dateLib,this.window.appointlyMomentLoaded=!0)}))}getUniqueId(e=24){return nanoid("123456789ABCDEFGHIJKLMNPQRSTUVWXYZ",e)}refresh(){this.removePopUp(this.config.booking.popUpSelector),this.bookingDataForAllServices={},this.window.appointlyClient=new AppointlyBookingClient,this.window.appointlyClient.init(this.window.appointlyConfig)}init(e){return __awaiter(this,void 0,void 0,(function*(){this.config=e,!0!==this.config.isAdmin&&(this.config.isAdmin=!1),this.config.removeFieldsOnCartPageJs&&this.config.removeFieldsOnCartPageJs.includes("cacheActiveService")&&(this.cacheActiveService=!0),!0===(yield this.isClientActive())&&(window.location.host.includes("apntly.com")&&(this.userOpenedBooking=!0),window.location.href.includes("calender=open")&&(this.userOpenedBooking=!0),this.isInvalidBr()&&(this.listenCartEvents=!0),this.getDefaultCountry(),this.addStyles(),this.removeFieldsOnCartPage(),yield this.getService(null),yield this.parseButtonOnShopifyPage(),this.config.isAdmin||window.location.host.includes("apntly.com")||(yield this.addFloatButton()),yield this.assignDateLib(),this.processCartBooking().catch(e=>this.log("Error checking Cart Bookings "+e.message)),this.addCartListeners(),(yield this.isClientActive())&&(yield this.processClientActiveEvent(),yield this.detectBackButtonPress()))}))}isInvalidBr(){return this.getValueIfExist(()=>navigator.userAgent.toLowerCase().includes("headless"))}detectBackButtonPress(){return __awaiter(this,void 0,void 0,(function*(){try{if(this.backPressButtonEventAdded)return;window.addEventListener("pageshow",e=>{this.backPressButtonEventAdded=!0,(e.persisted||void 0!==window.performance&&2===window.performance.getEntriesByType("navigation")[0].type)&&this.window.appointlyClient.service&&(this.processingAddToCart=!1,this.window.cartCache=null,this.removeUnAvailableDaysObj={})})}catch(e){this.logToServer("Error checking BAck Butotn press "+e.message)}}))}checkLogs(){return this.getValueIfExist(()=>this.window.location.href.includes("log=true")||this.config.isAdmin||"true"===this.getCookie("apntly-log"))}log(e,...t){this.checkLogs()&&(document.cookie="apntly-log=true;max-age=31104000;path=/",console.log(e,...t||[]))}logToServer(e){return __awaiter(this,void 0,void 0,(function*(){try{yield yield fetch(this.getUrl("/api/jsLog"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:`${this.window.Shopify.shop} | ${this.getValueIfExist(()=>this.service.productId)} | ${e} | ${this.window.location.href}`})})}catch(e){this.log("Error during server Log",e)}}))}getCookie(e){let t=document.cookie,i={},o=t.split(";");if(""!==o[0]||void 0!==o[0][0])return o.forEach(e=>{let t=e.split(/=(.+)/);" "===t[0].substr(0,1)&&(t[0]=t[0].substr(1)),i[t[0]]=t[1]}),""!==e?i[e]:i}removeCartItem(e){return __awaiter(this,void 0,void 0,(function*(){let t="cart-remove-"+e;if(this.getCookie(t))return this.logToServer("Remove Cart Loop Detected "+e),void(this.reloadForInvalidBooking=!1);document.cookie=t+"=true;max-age=31104000;path=/",yield(yield fetch("/cart/change.js",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:e+"",quantity:0})})).json()}))}processBookingConflictCheck(){return __awaiter(this,void 0,void 0,(function*(){let e=yield(yield fetch("/cart.js")).json(),t=[];this.window.isApntlyBookingConflictListenerAdded||setInterval(()=>{this.processBookingConflictCheck()},3e5),this.window.isApntlyBookingConflictListenerAdded=!0;for(let i of e.items.filter(e=>"Appointly"===e.properties._booking_by))this.getValueIfExist(()=>"Appointly"===i.properties._booking_by&&i.properties._add_to_cart_at<this.dateLib.tz(this.getCurrentTimeStamp(),"UTC").subtract(this.cartExpireDuration,"minutes").valueOf())&&t.push(i);if(this.log("InValidCartItemsBookings",t),t.length)for(let e of t)this.logToServer(`Removing CartItem ${e.key} ProductId:${e.product_id} AddedAt:${e.properties._add_to_cart_at}`),yield this.removeCartItem(e.key);t.length&&this.reloadForInvalidBooking&&window.location.reload()}))}processCartBooking(){return __awaiter(this,void 0,void 0,(function*(){let e=yield this.isClientActive(),t=yield(yield fetch("/cart.js")).json();if(yield this.processBookingConflictCheck(),e&&!(this.ignoreProcessNonBookingCartItems||t.items.filter(e=>this.getValueIfExist(()=>"Appointly"===e.properties._booking_by)).length>0)){let e=[];for(let i of t.items){let t=i.product_id;(yield this.isServiceActive(t))&&e.push(i)}if(this.log("InValidCartItems",e),e.length)for(let t of e)this.logToServer("Removing NonBooking CartItem: Booking Meta Not Exist ServiceId:"+t.product_id),yield this.removeCartItem(t.key);e.length&&this.reloadForInvalidBooking&&window.location.reload()}}))}getUserRef(){let e=this.getCookie("apntly-booking-ref");return e||(e=(new Date).valueOf(),document.cookie=`apntly-booking-ref=${e};max-age=86400;path=/`),e=this.getCookie("apntly-booking-ref"),e}validateBooking(e){return __awaiter(this,void 0,void 0,(function*(){try{let t=yield new Promise((t,i)=>__awaiter(this,void 0,void 0,(function*(){setTimeout(()=>t({isConflict:!1}),5e3);let i=yield this.getValueIfExistAsync(()=>__awaiter(this,void 0,void 0,(function*(){return yield(yield fetch("https://api.apntly.com/appointly/api/booking/validate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({employeeUniqueId:e.employeeUniqueId,bookingStartTimestamp:e.bookingStartTimestamp,shopifyVariantId:e.shopifyVariantId,shopifyProductId:e.shopifyProductId,clientUniqueId:this.config.clientUniqueId,userRef:this.getUserRef()})})).json()})),!1,"ErrorCheckingBookingConflict");return i&&!0===i.isConflict?t({isConflict:!0}):t({isConflict:!1})})));return t&&t.isConflict&&!0===t.isConflict?{isConflict:!0}:{isConflict:!1}}catch(e){return{isConflict:!1}}}))}getErrorMessageHtml(){return this.errorMessage}parseButtonOnShopifyPage(){return __awaiter(this,void 0,void 0,(function*(){if(this.isEmbedded()){this.userOpenedBooking=!0;let e=document.querySelector(this.embeddedWidgetContainerSelector),t=this.getValueIfExist(()=>Number(e.attributes[this.dataPageProductId].value));return void(this.isValidString(t)&&this.getService(t))}if(!this.service){let e=document.querySelector("#apntly-page-book-button");if(e){let t=this.getValueIfExist(()=>Number(e.attributes[this.dataPageProductId].value));this.isValidString(t)&&(e.addEventListener("click",e=>this.openBookModal(e)),this.getService(t))}}let e=[...document.querySelectorAll(".apntly-page-book-button")];for(let t of e){let e=this.getValueIfExist(()=>Number(t.attributes[this.dataPageProductId].value));this.isValidString(e)&&(t.addEventListener("click",e=>this.openBookModal(e)),this.getService(e))}for(let e of[...document.querySelectorAll("a")]){let t=this.getValueIfExist(()=>Number(String(e.getAttribute("href")||"").split("#apntly-page-book-link-")[1]));this.isValidString(t)&&(e.setAttribute(this.dataPageProductId,String(t)),e.addEventListener("click",t=>{t.preventDefault(),this.openBookModal({target:e})}),this.getService(t))}let t=this.getValueIfExist(()=>Number(String(window.location.hash||"").split("#apntly-page-book-link-")[1]));if(t){let e=document.createElement("a");e.setAttribute(this.dataPageProductId,String(t)),this.openBookModal({target:e})}}))}convertTimeZone(e,t,i){let o=this.dateFormat;return this.dateLib.tz(e,o,t).tz(i)}getCurrentTimeStamp(){return this.dateLib().valueOf()}getUrl(e){return`${this.config.apiUrl}${e}`}getServiceForProduct(){fetch(this.getUrl("/api/"))}hideVariantSelector(){this.apntlyBookingModalData.showVariantContainer=!1}hideTeamMemberSelector(){this.apntlyBookingModalData.showTeamMemberContainer=!1}showTeamMemberSelector(){this.apntlyBookingModalData.showTeamMemberContainer=!0}isProductPage(){if(window.location.pathname.includes("product")||window.location.pathname.includes("collection"))return window.location.href.split("?")[0]}getProduct(){return __awaiter(this,void 0,void 0,(function*(){if(this.isProductPage()){if(!this.window.appointlyProduct||!this.window.appointlyProduct.variants){let e;try{this.cacheActiveService&&(e=this.window.ShopifyAnalytics.meta.product),e=e||(yield(yield fetch(window.location.href.split("?")[0]+".js")).json())}catch(e){console.error("Error in fetching product",e)}e.id&&(this.processProduct(e),this.window.appointlyProduct=e)}return this.window.appointlyProduct}}))}processProduct(e){e&&e.variants&&e.variants.forEach&&e.variants.forEach(e=>{e.price=e.price/100})}addPopUp(e,t,i){if(console.debug("addPopup"),document.getElementById(e)&&(this.compareToStringValues(document.getElementById(e).getAttribute("data-product-id"),i)||document.getElementById(e).remove()),!document.getElementById(e)){let o=document.createElement("iframe");if(o.style.visibility="hidden",o.style.opacity="0",o.style.zIndex="-1",o.setAttribute("data-product-id",i),o.style.border="none",o.id=e,o.className="apntly-modal",o.title={"apntly-booking-iframe":"Appointment Booking"}[e]||"Appointment Booking",o.setAttribute("aria-label",o.title),document.querySelector(this.embeddedWidgetContainerSelector)?(o.style.position="relative",o.srcdoc=t.replace("is-embed-val","is-embed-true"),o.className=o.className+" is-embed-true",o.scrolling="no",o.frameBorder="0",document.querySelector(this.embeddedWidgetContainerSelector).appendChild(o)):(o.srcdoc=t.replace("is-embed-val","is-embed-false"),document.body.appendChild(o)),this.isAdmin()){o.contentDocument.write(t.replace("is-embed-val","is-embed-true"))}setTimeout(()=>this.handleBookingModalTab(),300)}}removePopUp(e){document.getElementById(e)&&document.body.removeChild(document.getElementById(e))}addStyles(){this.addStyleElement(this.config.customCss)}addStyleElement(e){let t=document.createElement("style");t.type="text/css",t.innerText=e,document.head.appendChild(t)}addJs(){if(!this.config.customJs)return;let e=document.createElement("script");e.type="text/javascript";let t=document.createTextNode(this.config.customJs);e.appendChild(t),document.head.appendChild(e)}addToCartButtonNotFountEvent(){}addButton(e,t){return __awaiter(this,void 0,void 0,(function*(){let i;if(this.productPageServiceExistInitializeEvent(),this.config.addToCartSelector&&(i=document.querySelector(this.config.addToCartSelector)),i||(i=document.querySelector('[name="add"]')||document.querySelector('[data-action="add-to-cart"]')||document.querySelector("[data-add-to-cart]")||document.querySelector(".product-form--add-to-cart")||document.querySelector(".product-form--atc-button")),console.log("Adding Button"),!i)return e<20?(console.log("Add to Cart Button Not found, Retrying"),yield this.sleep(200),void this.addButton(e+1,t)):void this.logToServer("Add to Cart Button Not found");let o=i.className;this.addAddToCartClassesIgnoreList&&(o=o.split(" ").filter(e=>!this.addAddToCartClassesIgnoreList.split(" ").some(t=>t==e)).join(" "));let n=i.parentNode,s=document.createElement("div");"TUT9HR5MMDXUT2KXSPQJY6E6"===this.config.clientUniqueId&&(s=document.createElement("button")),s.id="apntly-book-button",s.className=o,s.innerText=this.getBookingButtonText(),s.setAttribute(this.dataATCButtonProductId,t),s.setAttribute("tabindex","0"),s.setAttribute("role","button"),s.addEventListener("click",e=>this.openBookModal(e)),s.addEventListener("keydown",e=>{"Enter"!==e.key&&" "!==e.key||(e.preventDefault(),this.openBookModal(e))}),this.config.bookingButtonContainer?(n.removeChild(i),document.querySelector(this.config.bookingButtonContainer).appendChild(s)):n.replaceChild(s,i);if(!["949LUJDTEISMV5294RUSH2ZP"].some(e=>e===this.config.clientUniqueId)){let e=document.querySelector("[data-shopify='payment-button']");e&&(e.style.display="none")}this.productPageServiceExistEvent(),this.performTranslation()}))}getBookingButtonText(){return this.getValueIfExist(()=>this.getLocaleJson().widgetSettings.text)||this.config.widgetSettings.text}getFloatingButtonText(){return this.getValueIfExist(()=>this.getLocaleJson().floatWidgetSettings.text)||this.config.floatWidgetSettings.text}productPageServiceExistInitializeEvent(){}productPageServiceExistEvent(){}isFloatButtonConditionSatisfied(){return!0}addFloatButton(){if(Number(this.config.floatWidgetSettings.onClickAction)===ApoointlyEnums_1.AppointlyFloatWidgetAction.OpenService&&this.service&&this.isProductPage())return;if(!this.config.floatWidgetSettings.isEnabled)return;if(!this.isFloatButtonConditionSatisfied())return;if(!document.getElementById("apntly-float-button")){let e=document.createElement("button");e.className="apntly-float-button",e.type="button",e.innerText=this.getFloatingButtonText(),document.body.appendChild(e),Number(this.config.floatWidgetSettings.onClickAction)===ApoointlyEnums_1.AppointlyFloatWidgetAction.OpenService?(e.setAttribute(this.dataPageProductId,this.config.floatWidgetSettings.onClickProductId),e.onclick=e=>this.openBookModal(e),this.getService(this.config.floatWidgetSettings.onClickProductId)):Number(this.config.floatWidgetSettings.onClickAction)===ApoointlyEnums_1.AppointlyFloatWidgetAction.OpenUrl&&this.config.floatWidgetSettings.onClickUrl&&(e.onclick=e=>{window.location.href=this.config.floatWidgetSettings.onClickUrl})}}getSelectedUrlVariantUniqueId(){return __awaiter(this,void 0,void 0,(function*(){let e=this.getValueIfExist(()=>Number(new URLSearchParams(window.location.search).get("variant")));if(e)return this.getValueIfExist(()=>this.service.variants.find(t=>Number(t.variantId)===e).uniqueId);let t=e=>this.getValueIfExist(()=>(e=>[...document.querySelectorAll(`[data-index="option${e}"]`)||document.querySelectorAll("#Option-product-"+(e-1))])(e).find(e=>"radio"===e.type&&!0===e.checked||"radio"!==e.type).value),i=(yield t(1))||null,o=(yield t(2))||null,n=(yield t(3))||null;this.log(i,o,n);let s=((yield this.getProduct())||{variants:[]}).variants.find(e=>e.option1===i&&e.option2===o&&e.option3===n);if(this.log(s),e=s&&s.id,!e){let t=this.getValueIfExist(()=>this.variantInputSelectors.filter(e=>document.querySelector(e)).map(e=>Number(document.querySelector(e).getAttribute("value"))).filter(e=>!!e));e=this.getValueIfExist(()=>t.find(e=>this.service.variants.find(t=>Number(t.variantId)===Number(e))))}if(!e){let t=((yield this.getProduct())||{variants:[]}).variants[0];e=t&&t.id}return this.getValueIfExist(()=>this.service.variants.find(t=>Number(t.variantId)===e).uniqueId)}))}openBookModal(e){return __awaiter(this,void 0,void 0,(function*(){this.userOpenedBooking=!0,this.isFirstTimeDateSelected=!1,this.performTranslation(),this.apntlyBookingModalData&&(this.apntlyBookingModalData.cartItems=[],this.apntlyBookingModalData.screen=1,this.performTranslation());let t=this.getValueIfExist(()=>Number(e.target.attributes[this.dataPageProductId].value))||this.getValueIfExist(()=>Number(e.target.attributes[this.dataATCButtonProductId].value));if(e&&this.isValidString(t)&&(e.target.setAttribute("initial-name",e.target.getAttribute("initial-name")||e.target.innerText),!this.service||!this.compareToStringValues(this.service.productId,t)))return e.target.innerText="Loading Service...",this.getService(t),yield this.waitTillModalNotAdded(t),yield this.sleep(500),this.getService(t),e.target.innerText=e.target.getAttribute("initial-name"),this.openBookModal(e);if(!this.service)return;this.config.hideDefaultVariant&&1===this.service.variants.length&&this.getValueIfExist(()=>"default title"===this.service.variants[0].title.toLowerCase())&&this.hideVariantSelector(),!0===this.hideVariantOnReschedule&&this.isRescheduleEvent()&&this.hideVariantSelector();let i=this.getValueIfExist(()=>Number(e.target.attributes[this.dataPageProductId].value));if(this.isValidString(i)&&this.log("PageProductId",i),document.getElementById(this.config.booking.popUpSelector).style.visibility="visible",document.getElementById(this.config.booking.popUpSelector).style.opacity="1",document.getElementById(this.config.booking.popUpSelector).style.zIndex="999999999",this.handleBookingModalTab(),setTimeout(()=>this.getValueIfExist(()=>document.getElementById(this.config.booking.popUpSelector).contentDocument.querySelector(".modal-container").focus()),500),!0===this.config.parseVariantFromUrl){let e=yield this.getSelectedUrlVariantUniqueId();this.apntlyBookingModalData.variants.find(t=>t.value===e)?(this.apntlyBookingModalData.selectedVariant=e,this.apntlyBookingModalData.variantKey="vk-"+(new Date).valueOf(),this.log("Parsed Variant Automatically",this.apntlyBookingModalData.selectedVariant),this.onSelectionChange()):this.log("Can't parse Variant Automatically")}}))}closeBookModal(){document.getElementById(this.config.booking.popUpSelector).style.visibility="hidden",document.getElementById(this.config.booking.popUpSelector).style.opacity="0",document.getElementById(this.config.booking.popUpSelector).style.zIndex="-1"}waitTillModalNotAdded(e){return __awaiter(this,void 0,void 0,(function*(){for(;!this.window.apntlyBookingModal||!document.getElementById(this.config.booking.popUpSelector)||!this.compareToStringValues(document.getElementById(this.config.booking.popUpSelector).getAttribute("data-product-id"),e);)yield this.sleep(300),console.debug("Waiting For booking Modal Availability")}))}getValueIfExist(e){try{return e()}catch(e){return}}getValueIfExistAsync(e,t,i){return __awaiter(this,void 0,void 0,(function*(){try{return yield e()}catch(e){return t&&this.log(e),void(i&&this.logToServer(`${i} ${e.message}`))}}))}appointlyRestore(){return __awaiter(this,void 0,void 0,(function*(){const e=new URLSearchParams(window.location.search).get("appointly_restore");if(e)try{const t=JSON.parse(decodeURIComponent(e));if((yield fetch("/cart/add.js",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json",Accept:"application/json","X-Requested-With":"XMLHttpRequest"},body:JSON.stringify(t)})).ok)if(window.history.replaceState({},"",window.location.pathname),yield this.serviceAddedToCartEvent({event:"booking_added_to_cart"}),this.skipCartPage)window.location.pathname="/cart/checkout";else{let e=this.getValueIfExist(()=>document.querySelectorAll(this.cartDrawerSelector)[0]);this.openCartDrawer&&e?(this.window.apntlyBookingModal.closeModal(),yield this.openCart()):window.location.pathname="/cart"}}catch(e){console.error("Restore failed",e)}}))}removeFieldsOnCartPage(){return __awaiter(this,void 0,void 0,(function*(){try{if(this.config.removeFieldsOnCartPageJs&&this.config.removeFieldsOnCartPageJs.trim()&&!this.removeFieldsOnCartPageJsAdded){this.removeFieldsOnCartPageJsAdded=!0;let e=document.createElement("script");e.type="text/javascript";let t=document.createTextNode(this.config.removeFieldsOnCartPageJs);e.appendChild(t),document.head.appendChild(e),yield this.appointlyRestore()}if(this.window.location.pathname.includes("cart")){(yield(yield fetch("/cart.js")).json()).items.filter(e=>this.getValueIfExist(()=>"Appointly"===e.properties._booking_by)).length>0&&this.window.location.pathname.includes("cart")&&(document.querySelectorAll(".product-details__item.product-details__item--property")&&[...document.querySelectorAll(".product-details__item.product-details__item--property")].map(e=>this.getValueIfExist(()=>e.children[0].innerText.startsWith("_"))?e.style.display="none":""),document.querySelectorAll(this.cartRowSelector)&&this.cartHideQuantity&&this.config.bookingInfoSettings.bookingTimeText&&this.config.bookingInfoSettings.bookingTimeText.trim()&&this.getValueIfExist(()=>{[...document.querySelectorAll(this.cartRowSelector)].filter(e=>e.innerHTML&&e.innerHTML.includes(this.config.bookingInfoSettings.bookingTimeText+":")).map(e=>[...e.querySelectorAll(this.cartQtySelector)].map(e=>e.style.display="none"))}))}}catch(e){this.checkLogs()&&console.error(e)}}))}getBookingData(e){return __awaiter(this,void 0,void 0,(function*(){for(window.location.host.includes("apntly.com")&&(this.userOpenedBooking=!0);this.isRequestSent[e];)this.bookingDataForAllServices[e]&&this.bookingDataForAllServices[e].service&&(this.isRequestSent[e]=!1),yield this.sleep(500);setTimeout(()=>{this.isRequestSent[e]=!1},1e4),this.isRequestSent[e]=!0;let t=this.bookingDataForAllServices[e]||(yield(yield fetch(this.getUrl(`/api/service/${e}/bookingData`),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productId:e,clientUniqueId:this.config.clientUniqueId,userRef:this.getUserRef(),userOpenedBooking:this.userOpenedBooking})})).json());return t&&t.service&&(this.bookingDataForAllServices[e]=t,this.isRequestSent[e]=!1),t.clearWait&&(this.isRequestSent[e]=!1),t}))}getCalenderEvents(e,t){return __awaiter(this,void 0,void 0,(function*(){return(yield(yield fetch(this.getUrl("/api/service/all/bookingData/teamMemberCalenderEvents/"+e),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productId:"all",clientUniqueId:this.config.clientUniqueId,teamMemberUniqueId:e,startTimeStamp:t})})).json()).events}))}getService(e){return __awaiter(this,void 0,void 0,(function*(){let t=e,i=!1;if(!e)if(this.config.productId)e=this.config.productId;else{let t=yield this.getProduct();if(!t)return;i=!0,e=t.id}if("product"===e)return yield this.sleep(100),yield this.getService(t);if(!this.config.isAdmin&&!(yield this.isServiceActive(e)))return;this.addPopUp(this.config.booking.popUpSelector,this.config.booking.bookingHtml,e),i&&this.addButton(0,e);let o=setTimeout(()=>{this.logToServer("Moment Not loaded after 10 seconds"),this.dateLib&&this.dateLib.tz||(this.loadAppointlyMomentModule(),this.logToServer("moment js not loading directly"))},1e4);yield this.assignDateLib(),clearTimeout(o);let n=yield this.getBookingData(e);if(n.service&&(this.config.isAdmin||n.service.isActive)){if(yield this.waitTillModalNotAdded(e),this.log("Appointly Modal Data",this.window.apntlyBookingModal.$data),yield this.addJs(),this.log(n),this.apntlyBookingModalData=this.window.apntlyBookingModal.$data,this.bookingData=n,this.service=n.service,(document.querySelector(this.embeddedWidgetContainerSelector)||"open"===this.getValueIfExist(()=>new URLSearchParams(window.location.search).get("calender"))&&"/cart"!==window.location.pathname)&&(this.userOpenedBooking=!0,this.openBookModal(null)),this.apntlyBookingModalData.variants=this.service.variants.map(e=>({text:e.title,value:e.uniqueId})),!0===this.config.parseVariantFromUrl){let e=yield this.getSelectedUrlVariantUniqueId();this.apntlyBookingModalData.variants.find(t=>t.value===e)?(this.apntlyBookingModalData.selectedVariant=e,this.log("Parsed Variant Automatically",this.apntlyBookingModalData.selectedVariant)):this.log("Can't parse Variant Automatically")}if(this.apntlyBookingModalData.selectedVariant||(this.apntlyBookingModalData.selectedVariant=this.apntlyBookingModalData.variants[0].value),this.config.bookingId){this.log("Booking Id Exist",this.config.bookingId);let e=yield(yield fetch(this.getUrl(`/api/bookings/${this.config.bookingId}?auth=${encodeURIComponent(this.config.auth||"")}`),{method:"GET",headers:{"Content-Type":"application/json"}})).json();this.previousAppointmentData=e;let t=this.service.variants.find(e=>e.uniqueId===this.previousAppointmentData.serviceVariant.uniqueId);t&&(this.apntlyBookingModalData.selectedVariant=t.uniqueId),this.apntlyBookingModalData.variantEmployees=t.teamMembers.map(e=>({text:e.name,value:e.uniqueId})),this.apntlyBookingModalData.selectedEmployee=e.teamMember.uniqueId,this.performTranslation()}this.config.subscriptionId&&(this.hideVariantSelector(),this.apntlyBookingModalData.selectedVariant=this.window.subVar,this.apntlyBookingModalData.selectedEmployee=this.window.subEmp),this.apntlyBookingModalData.variantKey="vk-"+(new Date).valueOf(),yield this.onSelectionChange()}}))}processCartUpdate(){return __awaiter(this,void 0,void 0,(function*(){yield this.processCartBooking(),yield this.removeFieldsOnCartPage()}))}addCartListeners(){return __awaiter(this,void 0,void 0,(function*(){if(this.listenCartEvents)try{if(this.config.clientUniqueId&&this.window.isApntlyFetchInterceptorAdded)return;this.window.isApntlyFetchInterceptorAdded=!0,function(e,t){"function"==typeof t&&(e.fetch=function(){const e=t.apply(this,arguments);return e.then(e=>{e.url&&["/cart/add","/cart/update","/cart/change","/cart/clear"].some(t=>e.url.includes(t))&&(window.appointlyClient.log("Cart Request "+e.url),window.appointlyClient.getValueIfExistAsync(()=>window.appointlyClient.processCartUpdate(),!0,"ProcessCartUpdateFromFetchIntercept"))}),e})}(window,window.fetch)}catch(e){this.logToServer("Error in Cart Update Interceptor "+e.message)}}))}onSelectionChange(){return __awaiter(this,void 0,void 0,(function*(){this.bookingData.dataTimestamp<this.dateLib.tz(this.getCurrentTimeStamp(),"UTC").subtract(30,"minutes").valueOf()&&(this.log("Getting new data"),this.bookingDataForAllServices[this.service.productId]=null,this.bookingData=yield this.getBookingData(this.service.productId)),this.apntlyBookingModalData.isLoading=!0,this.showModalCart()||1===this.apntlyBookingModalData.screen&&(this.apntlyBookingModalData.cartItems=[],this.isBookNowButtonDisabled());let e=this.apntlyBookingModalData.selectedVariant,t=this.service.variants.find(t=>t.uniqueId===e);t||(this.log("Selecting first variant"),t=this.service.variants[0]),this.isSubscriptionAppointment(t.uniqueId)&&(this.variantSubscriptionData[t.uniqueId]=yield this.getSubscriptionBookingData(t.uniqueId),yield this.getSubscriptionAppointmentMessage(),this.isBookNowButtonDisabled()),this.apntlyBookingModalData.variantEmployees=t.teamMembers.map(e=>({text:e.name,value:e.uniqueId})),this.apntlyBookingModalData.variantEmployees.find(e=>e.value===this.apntlyBookingModalData.selectedEmployee)||(this.apntlyBookingModalData.selectedEmployee=this.apntlyBookingModalData.variantEmployees[0].value),this.apntlyBookingModalData.employeeKey="ek-"+(new Date).valueOf();let i=t.teamMembers.find(e=>e.uniqueId===this.apntlyBookingModalData.selectedEmployee),o=[],n=this.getSelectedDate(i),s=[];s=this.mergeTeamMemberSlots()?t.teamMembers:[i];for(let e of s){let i=this.getTeamMemberData(t,e),s=yield this.getFreeSlots(i.bookedSlots,i.events,t,e,i.availability,this.getTeamMemberTimeZone(e),this.getBrowserTimezone(e),n,!1,0);o.push(...s)}if(s.length>1){if(this.removeDuplicateSlots){let e=[];for(let t of o)if(-1===e.findIndex(e=>e.bookingTimestamp===t.bookingTimestamp)){let i=o.filter(e=>e.bookingTimestamp===t.bookingTimestamp&&e.available),n=i[0];this.autoAssignSlots&&n&&(s.forEach(e=>{this.slotAssignData[e.uniqueId]=this.slotAssignData[e.uniqueId]||0}),o.filter(e=>e.bookingTimestamp===t.bookingTimestamp&&!e.available).forEach(e=>{this.slotAssignData[e.employee.uniqueId]++}),n=i.sort((e,t)=>this.slotAssignData[e.employee.uniqueId]-this.slotAssignData[t.employee.uniqueId])[0]),n?e.push(n):e.push(t)}o=[...e]}o=o.sort((e,t)=>this.dateLib.tz(e.clientStart,"UTC").valueOf()-this.dateLib.tz(t.clientStart,"UTC").valueOf())}if(this.showTeamMemberSubFilter()){let e=o.filter(e=>e.available).map(e=>e.employee).map(e=>({text:e.name,value:e.uniqueId})).filter((function(e,t,i){return i.findIndex(t=>t.value===e.value)===t}));this.apntlyBookingModalData.ftms=[],this.apntlyBookingModalData.ftms=[...this.defaultTeamMembers],this.apntlyBookingModalData.ftms.push(...e),""===this.apntlyBookingModalData.ftm&&this.defaultTeamMembers.length>0&&(this.apntlyBookingModalData.ftm=this.defaultTeamMembers[0].value),"any"!==this.apntlyBookingModalData.ftm&&(this.apntlyBookingModalData.ftms.find(e=>e.value===this.apntlyBookingModalData.ftm)||(this.apntlyBookingModalData.ftm=this.apntlyBookingModalData.ftms[0].value),o=o.filter(e=>e.employee.uniqueId===this.apntlyBookingModalData.ftm)),this.apntlyBookingModalData.ftmKey="ftmk-"+(new Date).valueOf()}if(this.apntlyBookingModalData.timeSlots=[],this.apntlyBookingModalData.timeSlots=o,this.apntlyBookingModalData.timeSlotKey="ek-"+(new Date).valueOf(),this.config.removeUnAvailableDays&&(yield this.removeUnAvailableDays()),this.apntlyBookingModalData.isLoading=!1,this.autoSelectFirstSlot){1===o.filter(e=>e.available).length&&(this.apntlyBookingModalData.cartItems.find(e=>e.timeSlot.bookingTimestamp===o.filter(e=>e.available)[0].bookingTimestamp)||(yield this.window.apntlyBookingModal.selectTimeSlot(o.filter(e=>e.available)[0])));let e=[];this.apntlyBookingModalData.cartItems.forEach(t=>{e.push({timeStamp:t.timeSlot.bookingTimestamp,highlight:!0,dates:this.getDateFromTimeStamp(t.timeSlot.bookingTimestamp,i)})}),this.apntlyBookingModalData.dateAttributes=null,this.apntlyBookingModalData.dateAttributes=e,console.log(this.apntlyBookingModalData.dateAttributes)}}))}removeDateSelectedSlots(e){return __awaiter(this,void 0,void 0,(function*(){if(this.autoSelectFirstSlot&&this.showModalCart()&&this.apntlyBookingModalData.cartItems.length>0){let t=this.apntlyBookingModalData.cartItems.filter(t=>{let i=t.timeSlot.serviceVariant.teamMembers.find(e=>e.uniqueId===t.timeSlot.employee.uniqueId),o=this.dateLib.tz(e.date,this.getBrowserTimezone(i)).format("DD-MM-YYYY");return this.dateLib.tz(t.timeSlot.bookingTimestamp,this.getBrowserTimezone(i)).format("DD-MM-YYYY")===o});if(console.log("removeDateSelectedSlots-selectedDateSlots",t),t.length>0){let e=t[0].timeSlot,i=this.apntlyBookingModalData.cartItems.findIndex(t=>t.timeSlot.serviceVariant.uniqueId===e.serviceVariant.uniqueId&&t.timeSlot.employee.uniqueId===e.employee.uniqueId&&Number(t.timeSlot.bookingTimestamp)===Number(e.bookingTimestamp));console.log("removeDateSelectedSlots-selectedDateSlots",i),this.apntlyBookingModalData.selectedDate=null,this.window.apntlyBookingModal.removeTimeSlot(t[0].timeSlot);let o=this.apntlyBookingModalData.dateAttributes.find(e=>!0===e.highlight);o&&(this.apntlyBookingModalData.selectedDate=o.dates,yield this.sleep(200),this.apntlyBookingModalData.selectedDate=null)}}}))}getDateFromTimeStamp(e,t){return this.dateLib.tz(e,this.getBrowserTimezone(t)).toDate()}showTeamMemberSubFilter(){return this.mergeTeamMemberSlots()&&this.config.showTeamMemberDateWise}getTeamMemberAvailability(e){return this.config.isAdmin&&this.apntlyBookingModalData.showAllSlots?this.getAlwaysAvailiableTimings():this.bookingData.availabilities.find(t=>t.id===e.availiabilityId)}getTeamMemberBookings(e){return this.config.isAdmin&&this.apntlyBookingModalData.ignoreBookedSlots?[]:this.bookingData.teamMembers.find(t=>t.uniqueId===e.uniqueId).bookings}getTeamMemberEvents(e){return this.config.isAdmin&&this.apntlyBookingModalData.ignoreBookedSlots?[]:this.bookingData.teamMembers.find(t=>t.uniqueId===e.uniqueId).events}getAlwaysAvailiableTimings(){let e={};return e.weekDayAvailabilities=[{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Sunday,slots:[{start:"00:15",end:"23:45"}]},{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Monday,slots:[{start:"00:15",end:"23:45"}]},{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Tuesday,slots:[{start:"00:15",end:"23:45"}]},{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Wednesday,slots:[{start:"00:15",end:"23:45"}]},{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Thursday,slots:[{start:"00:15",end:"23:45"}]},{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Friday,slots:[{start:"00:15",end:"23:45"}]},{weekDay:ApoointlyEnums_1.AppointlyWeekDay.Saturday,slots:[{start:"00:15",end:"23:45"}]}],e.specialDayAvailabilities=[],e}isAdmin(){return this.config.isAdmin}isPosAdmin(){return this.isAdmin()&&window.location.href.includes("/appointly/bookings/pos")}getTeamMemberData(e,t){let i=this.getTeamMemberAvailability(t);this.apntlyBookingModalData.maxDate=this.dateLib.tz(this.getCurrentTimeStamp(),this.getBrowserTimezone(t)).add(Number(e.maxFutureDayNo),"days").toDate(),this.config.isAdmin&&this.apntlyBookingModalData.showAllSlots&&(this.apntlyBookingModalData.maxDate=null);let o=this.getTeamMemberBookings(t),n=this.getTeamMemberEvents(t);return this.config.bookingId&&(o=o.filter(e=>e.id!==this.previousAppointmentData.id)),{bookedSlots:o,events:n,availability:i}}setIsFirstTimeDateSelected(e){this.isFirstTimeDateSelected=e}removeUnAvailableDays(){return __awaiter(this,void 0,void 0,(function*(){this.apntlyBookingModalData.disabledDates=[],this.apntlyBookingModalData.availableDates=[];let e=[],t=this.apntlyBookingModalData.selectedVariant,i=this.service.variants.find(e=>e.uniqueId===t);i||(i=this.service.variants[0]);let o=i.teamMembers.find(e=>e.uniqueId===this.apntlyBookingModalData.selectedEmployee),n=[];n=this.mergeTeamMemberSlots()?i.teamMembers:[o];let s=`${i.uniqueId}-${n.map(e=>e.uniqueId).join("-")}-firstAvailable`,a=this.removeUnAvailableDaysObj[s],r=!0,d=null,l=null;a&&(r=!1,d=this.getValueIfExist(()=>this.window.apntlyBookingModal.$refs.datep.$refs.calendar.getPageDays().find(e=>e.inMonth).month),l=this.getValueIfExist(()=>this.window.apntlyBookingModal.$refs.datep.$refs.calendar.getPageDays().find(e=>e.inMonth).year));let c=`${i.uniqueId}-${n.map(e=>e.uniqueId).join("-")}-${d}-${l}`;if(this.removeUnAvailableDaysObj[c])return this.apntlyBookingModalData.disabledDates=this.removeUnAvailableDaysObj[c],void(a&&(window.location.href.includes("product")||this.moveToFirstAvailableDate(a,r)));yield this.sleep(100),this.log("Removing Unavailable dates: "+c);let u=this.dateLib.tz(new Date,this.getBrowserTimezone(o)).subtract(1,"days");d&&(u=this.dateLib.tz(`01-${d<10?"0":""}${d}-${l}`,"DD-MM-YYYY",this.getBrowserTimezone(o)));let h=0,p=this.removeUnAvailableDaysLimit;d&&(p=31);let m=this.dateLib.tz(this.apntlyBookingModalData.selectedDate,this.getBrowserTimezone(o)).endOf("month").diff(u.clone().add(90,"days"),"days");for(m>0&&m<=31&&(this.log("daysToAddFromFirstAvailableDate",m),p=p+m+1),"2MYNK9LEDA2668TM9IE5WUN5"===this.config.clientUniqueId&&(p=500);h<p;){let t=[];for(let e of n){let o=this.getTeamMemberData(i,e),n=yield this.getFreeSlots(o.bookedSlots,o.events,i,e,o.availability,this.getTeamMemberTimeZone(e),this.getBrowserTimezone(e),u.format("DD-MM-YYYY"),!0,0);if(n=n.filter(e=>!0===e.available),n.length>0&&!a&&(a={date:u.toDate(),employee:e},this.removeUnAvailableDaysObj[s]=a,console.log("firstAvailableDate",a.date,a.employee.name)),n.length>0){this.apntlyBookingModalData.availableDates.push({start:new Date(u.year(),u.month(),u.date()),end:new Date(u.year(),u.month(),u.date())}),t.push(...n),u.format("DD-MM-YYYY")===this.getSelectedDate(e)&&(r=!1);break}}0===t.length&&e.push(new Date(u.year(),u.month(),u.date())),u=u.add(1,"day"),h++}this.apntlyBookingModalData.disabledDates=e,this.removeUnAvailableDaysObj[c]=this.apntlyBookingModalData.disabledDates,this.moveToFirstAvailableDate(a,r)}))}moveToFirstAvailableDate(e,t){if(this.isFirstTimeDateSelected||(t=!0,this.isFirstTimeDateSelected=!0),!e)return;let i=e.date,o=e.employee,n=this.getBrowserTimezone(o),s=new Date(this.dateLib.tz(i,n).year(),this.dateLib.tz(i,n).month(),this.dateLib.tz(i,n).date()),a=new Date(this.dateLib.tz(this.getCurrentTimeStamp(),n).year(),this.dateLib.tz(this.getCurrentTimeStamp(),n).month(),this.dateLib.tz(this.getCurrentTimeStamp(),n).date()),r=Math.abs(this.dateLib.tz(s,n).diff(this.dateLib.tz(a,n),"days")),d=Number(this.getSelectedVariant().maxFutureDayNo||0);r>d?this.log(`Not Setting First Available Date because Difference In days is greater than Max Future Days  Diff:${r} MaxFutureDay:${d}`):i&&t&&(this.log("Selecting First Available Date "+this.dateLib.tz(i,n).format()+" Diff:"+r),this.apntlyBookingModalData.selectedDate=s,this.apntlyBookingModalData.calendarKey="ck-"+(new Date).valueOf(),this.onSelectionChange())}getIsActiveVersions(){let e=[];e.push((new Date).valueOf());let t=[];for(let i of e){let e=`/api/cached-data/client/${this.config.clientUniqueId}/${i}/isActive.json?v=${i}&h=${encodeURIComponent(this.config.clientUniqueId)}`;t.push(`${this.config.apiUrl.replace("-heavy","")}${e}`)}return t}isServiceActiveByCdnData(e,t,i){return __awaiter(this,void 0,void 0,(function*(){if(!this.isValidString(e))return;let o=this.getIsActiveVersions();i&&(o=o.sort((e,t)=>(e.includes("stlf")?0:1)-(t.includes("stlf")?0:1)));let n=!1;for(let i of o){let o=yield this.getValueIfExistAsync(()=>__awaiter(this,void 0,void 0,(function*(){return yield(yield fetch(i,{headers:{"accept-encoding":"gzip"}})).text()})),!0,"Error Getting CDN_IS_ACTIVE_DATA "+i);if(o&&o.includes("isActive")||this.logToServer("Error Getting CDN_IS_ACTIVE_DATA "+i),o&&o.includes("isActive")){let i=JSON.parse(o),s=!0===i.isActive;if("client"===e&&(n=!0,this.getValueIfExist(()=>{!this.window.activeServiceProductIds&&i.activeServiceProductIds&&i.activeServiceProductIds.length<50&&(this.window.activeServiceProductIds=i.activeServiceProductIds)})),s&&i.activeServiceProductIds.some(t=>Number(t)===Number(e))&&(n=!0),!t)break}}return n}))}getActiveServiceCacheKey(){return"appointly-active-service-"+this.config.clientUniqueId}getActiveServiceDataFromCache(){if(void 0===this.window||!this.window.localStorage)return null;try{const e=this.window.localStorage.getItem(this.getActiveServiceCacheKey());if(!e)return null;const t=JSON.parse(e);if(!t||"boolean"!=typeof t.isActive)return null;const i=t.cachedAt;return!i||Date.now()-i>AppointlyBookingClient.ACTIVE_SERVICE_CACHE_TTL_MS?null:{isActive:t.isActive,activeServiceProductIds:Array.isArray(t.activeServiceProductIds)?t.activeServiceProductIds:[]}}catch(e){return null}}setActiveServiceDataCache(e,t){if(void 0!==this.window&&this.window.localStorage)try{this.window.localStorage.setItem(this.getActiveServiceCacheKey(),JSON.stringify({isActive:e,activeServiceProductIds:t||[],cachedAt:Date.now()}))}catch(e){}}isClientActive(e=!0){return __awaiter(this,void 0,void 0,(function*(){try{let t="client-isActive";if(this.cacheActiveService&&!0===e&&(!this.window.activeServiceProductIds||0===this.window.activeServiceProductIds.length)){const e=this.getActiveServiceDataFromCache();e&&(this.window.activeServiceProductIds=e.activeServiceProductIds,this.isClientActive(!1))}if(!0===e&&this.window.activeServiceProductIds&&this.window.activeServiceProductIds.length>0)return this.isCdnCacheQueryCompleted||(this.isServiceActiveByCdnData("client",!1,!1),this.isCdnCacheQueryCompleted=!0),!0;for(;this.isRequestSent[t];)yield this.sleep(500);setTimeout(()=>{this.isRequestSent[t]=!1},1e3),this.isRequestSent[t]=!0;const i="undefined"!=typeof AbortController?new AbortController:{abort(){},signal:null},o=setTimeout(()=>i.abort(),5e3),n=setTimeout(()=>__awaiter(this,void 0,void 0,(function*(){})),1e3);let s=yield(yield fetch(this.getUrl("/api/client/isActive"),Object.assign({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientUniqueId:this.config.clientUniqueId})},"undefined"!=typeof AbortController?{signal:i.signal}:{}))).json();clearTimeout(n),clearTimeout(o);let a=!0===s.isActive;return a&&(this.window.activeServiceProductIds=s.activeServiceProductIds,this.cacheActiveService&&this.setActiveServiceDataCache(a,this.window.activeServiceProductIds)),this.isServiceActiveByCdnData("client",!1,!1),this.isRequestSent[t]=!1,a}catch(e){return this.logToServer("Cant get IsActiveData ProductId:client "+e.message),this.isServiceActiveByCdnData("client",!1,!0)}}))}processClientActiveEvent(){return __awaiter(this,void 0,void 0,(function*(){}))}isServiceActive(e){return __awaiter(this,void 0,void 0,(function*(){let t=e+"-isActive";if(this.window.activeServiceProductIds&&this.window.activeServiceProductIds.length>0&&this.window.activeServiceProductIds.some(t=>Number(t)===Number(e)))return!0;for(;this.isRequestSent[t];)yield this.sleep(500);setTimeout(()=>{this.isRequestSent[t]=!1},1e3),this.isRequestSent[t]=!0;try{const i="undefined"!=typeof AbortController?new AbortController:{abort(){},signal:null},o=setTimeout(()=>i.abort(),5e3);let n=yield(yield fetch(this.getUrl(`/api/service/${e}/isActive`),Object.assign({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productId:e,clientUniqueId:this.config.clientUniqueId})},"undefined"!=typeof AbortController?{signal:i.signal}:{}))).json();return clearTimeout(o),this.isRequestSent[t]=!1,!0===n.isActive}catch(t){return this.logToServer(`Cant get IsActiveData ProductId:${e} ${t.message}`),yield this.assignDateLib(),yield this.isServiceActiveByCdnData(e,!1,!0)}}))}getBrowserTimezone(e){return this.config.showAvailabilityInClientTimezone?this.getTeamMemberTimeZone(e):this.getCustomerTimeZone()}getTeamMemberTimeZone(e){return e&&e.timezone||this.config.clientTimezone}firstDayOfWeek(){return-1}getCustomerTimeZone(){return Intl.DateTimeFormat().resolvedOptions().timeZone}getSelectedDate(e){return this.config.showAvailabilityInClientTimezone?this.dateLib(this.apntlyBookingModalData.selectedDate).format("DD-MM-YYYY"):this.dateLib.tz(this.apntlyBookingModalData.selectedDate,this.getBrowserTimezone(e)).format("DD-MM-YYYY")}importLocale(cdnLink){return __awaiter(this,void 0,void 0,(function*(){"en"!==this.dateLib.locale()&&this.logToServer("IMPORT_LOCALE: Moment default locale is not en");let locale=(yield(yield fetch(cdnLink)).text()).replace("e.moment","e.dateLib");eval(locale),this.dateLib.locale("en")}))}getDateFromTimestampStartBrowserFormatted(e){"en"===this.localeBrowserFormat&&"en"!==this.dateLib.locale()&&this.logToServer("Moment locale is not en, but we used en locale");let t=e.serviceVariant.teamMembers.find(t=>t.uniqueId===e.employee.uniqueId);return this.dateLib.tz(e.bookingTimestamp,this.getBrowserTimezone(t)).format(this.dateFromTimestampStartBrowserFormat)}sleep(e){return __awaiter(this,void 0,void 0,(function*(){return new Promise(t=>{setTimeout(()=>{t()},e)})}))}checkIfEmailValid(e){return e&&/\S+@\S+\.\S+/.test(e)}checkIfPhoneNumberValid(e){return e=e.replace(/-/g,"").replace(/ /g,"").replace(/\(/g,"").replace(/\)/g,""),!Number.isNaN(e)&&(parseInt(e)===Number(e)&&!(parseInt(e)<100))}isPhoneFieldEnabledInFreeBooking(){return this.config.freeBookingPhoneFieldEnabled}showServiceDurationInBookedSlot(){return!1}isRescheduleEvent(){return this.config.bookingId}mergeTeamMemberSlots(){let e=this.serviceMergeTeamMemberEnabled();return e&&this.isAdmin()&&(e=this.apntlyBookingModalData.adminMergeTeamMember),e?this.hideTeamMemberSelector():this.showTeamMemberSelector(),e}serviceMergeTeamMemberEnabled(){return this.service&&this.service.mergeTeamMemberSlots}adminSlotChanged(){return __awaiter(this,void 0,void 0,(function*(){this.log("admin slot changed"),yield this.sleep(1e3),this.removeUnAvailableDaysObj={},this.onSelectionChange()}))}getServiceDuration(e,t){return e.durationInMin}getFreeSlots(e,t,i,o,n,s,a,r,d,l){return __awaiter(this,void 0,void 0,(function*(){if(0===t.length&&AppointlyProcessData_1.AppointlyProcessData.isLargeCalenderEventsExists(this.config.clientUniqueId)&&!d){let e=this.dateLib.tz(r,"DD-MM-YYYY",a).valueOf();t=yield this.getCalenderEvents(o.uniqueId,e)}if(i.isGroupAppointment&&this.autoSelectFirstSlot&&this.prioritzeGroupBookingOverAutoSelectFirstSlot&&(this.autoSelectFirstSlot=!1),t.length>0&&"partial"===t[0].sourceTitle&&!d){let e=this.dateLib.tz(r,"DD-MM-YYYY",a).valueOf();t=yield this.getCalenderEvents(o.uniqueId,e)}e=JSON.parse(JSON.stringify(e));try{if(!i.isGroupAppointment){let t=this.window.cartCache||(yield(yield fetch("/cart.json")).json());this.window.cartCache=t;let i=t.items.filter(e=>e.properties&&"Appointly"===e.properties._booking_by).filter(e=>e.properties._employee_unique_id===o.uniqueId).map(e=>({bookingTimestamp:e.properties._booking_start_timestamp,durationInMin:e.properties._booking_duration,noOfSameTimeBooking:1}));if(i.length){d||this.log("BookingsInCart",i),AppointlyProcessData_1.AppointlyProcessData.allowDifferentServiceOnSameTime(this.config.clientUniqueId)||this.allowDifferentServiceOnSameTime||e.push(...i)}}}catch(e){}t=JSON.parse(JSON.stringify(t)),i=JSON.parse(JSON.stringify(i)),n=JSON.parse(JSON.stringify(n)),e=e.map(e=>{let t=Object.assign({},e);return t.bookingTimestamp=t.bookingTimestamp-60*i.bufferTimeBefore*1e3,t.durationInMin=Number(t.durationInMin)+i.bufferTimeAfter+i.bufferTimeBefore,t});let c=[],u=i.availability,h=this.dateLib.tz(this.dateLib.tz(r+" 00:00",this.dateFormat,a).subtract(1,"day").format("DD-MM-YYYY")+" 00:01",this.dateFormat,s),p=this.dateLib.tz(this.dateLib.tz(r+" 00:00",this.dateFormat,a).add(1,"day").format("DD-MM-YYYY")+" 23:59",this.dateFormat,s);for(;p.isAfter(h);){let p=h.isoWeekday(),m=[],y=n.specialDayAvailabilities.find(e=>e.day===h.format("DD-MM-YYYY"));if(y)m=y.slots;else{let e=n.weekDayAvailabilities.find(e=>e.weekDay===p);e&&(m=e.slots)}let g=[],C=u.specialDayAvailabilities.find(e=>e.day===h.format("DD-MM-YYYY"));if(C)g=C.slots;else{let e=u.weekDayAvailabilities.find(e=>e.weekDay===p);e&&(g=e.slots)}this.isAdmin()&&this.apntlyBookingModalData.showAllSlots&&(g=this.getAlwaysAvailiableTimings().weekDayAvailabilities.find(e=>e.weekDay===p).slots);let f=[];if(i.isTimingsEnabled)for(let e of m)g.map(t=>{let i=60*Number(t.start.split(":")[0])+Number(t.start.split(":")[1]),o=60*Number(t.end.split(":")[0])+Number(t.end.split(":")[1]),n=60*Number(e.start.split(":")[0])+Number(e.start.split(":")[1]),s=60*Number(e.end.split(":")[0])+Number(e.end.split(":")[1]);n>=i&&s<=o?f.push(e):n<=i&&s>=o?f.push({start:t.start,end:t.end}):n<=i&&s<=o?f.push({start:t.start,end:e.end}):n>=i&&n<=o&&s>=o&&f.push({start:e.start,end:t.end})});else f=m;f=f.sort((e,t)=>60*Number(e.start.split(":")[0])-60*Number(t.end.split(":")[0]));for(let u of f){let p=Number(u.start.split(":")[0]),m=Number(u.start.split(":")[1]),y=this.dateLib.tz(h.clone().format(`DD-MM-YYYY ${p}:${m}`),this.dateFormat,s),g=Number(u.end.split(":")[0]),C=Number(u.end.split(":")[1]),S=this.dateLib.tz(h.clone().format(`DD-MM-YYYY ${g}:${C}`),this.dateFormat,s);if(S.valueOf()<this.dateLib.tz(this.getCurrentTimeStamp(),s).valueOf())continue;let v=60*i.cutoffMins*1e3;this.isAdmin()&&this.apntlyBookingModalData.showAllSlots&&(v=0),y.valueOf()<this.dateLib.tz(this.getCurrentTimeStamp(),s).valueOf()+v&&(y=this.dateLib.tz(this.dateLib.tz(this.getCurrentTimeStamp(),s).valueOf()+v,s).seconds(0).milliseconds(0));let b=[];if(i.startTimeIncrementInMin>0&&(this.config.startTimeGapInterval>5&&(this.config.startTimeGapInterval=this.startTimeGapIntervalIfIncrDef),this.startTimeGapIntervalIfIncrDefV2&&(this.config.startTimeGapInterval=i.startTimeIncrementInMin)),this.config.startTimeGapInterval>0){let e=0;for(;e<=60;)b.push(e),e+=this.config.startTimeGapInterval}for(;y<S;){if(this.config.startTimeGapInterval>0){let e=Number(y.clone().format("mm"));if(!b.some(t=>t===e)){let t=b.find(t=>t>e)-e;y=this.dateLib.tz(y.valueOf()+60*t*1e3,s),y.isValid()||this.checkLogs()&&console.error("Start Time is not valid")}}let u=l<=0?this.getServiceDuration(i,{clientStartTime:y,clientEndTime:S}):l,h=u;if(this.multiDaySpanCheck&&h>1440&&1===f.length&&(h=(S.clone().valueOf()-y.clone().valueOf())/6e4,this.config.hideEndTime=!0),y.clone().add(h,"minutes").valueOf()<=S.valueOf()||this.overNightBookingAllowed&&y.clone()<=S.valueOf()&&"23:59"===S.clone().format("HH:mm")&&0==l&&y.clone().startOf("day").format("DD-MM-YYYY")===r&&(yield this.getFreeSlots(e,t,i,o,n,s,a,y.clone().add(1,"day").startOf("day").format("DD-MM-YYYY"),!1,u-(y.clone().endOf("day").diff(y.clone(),"minute")+1))).find(e=>e.bookingTimestamp===y.clone().add(1,"day").startOf("day").valueOf()&&e.available)){let n,l=this.convertTimeZone(y.format(this.dateFormat),s,a);if(l.format("DD-MM-YYYY")===r){let r=!1,h=0,p=AppointlyProcessData_1.AppointlyProcessData.isJointGroupAvailability(this.config.clientUniqueId)||this.isJointGroupAvailability;if(n=e.find(e=>Math.max(y.clone().valueOf(),e.bookingTimestamp)<Math.min(y.clone().add(u,"minutes").valueOf(),this.dateLib.tz(e.bookingTimestamp,s).add(e.durationInMin,"minutes").valueOf())),n&&p){n=JSON.parse(JSON.stringify(n));let t=e.filter(e=>Math.max(y.clone().valueOf(),e.bookingTimestamp)<Math.min(y.clone().add(u,"minutes").valueOf(),this.dateLib.tz(e.bookingTimestamp,s).add(e.durationInMin,"minutes").valueOf()));n.noOfSameTimeBooking=0;for(let e of t)n.noOfSameTimeBooking=n.noOfSameTimeBooking+e.noOfSameTimeBooking;this.log(`Number of Same time slots: ${n.noOfSameTimeBooking} ${y.format("lll")}`)}let m=!1;if(n&&(m=!0),i.isMaxBookingsEnabled){let t=y.clone().startOf("day").valueOf(),o=y.clone().endOf("day").valueOf(),n=e.filter(e=>i.uniqueId===e.serviceVariantUniqueId).filter(e=>Math.max(t,e.bookingTimestamp)<Math.min(o,this.dateLib.tz(e.bookingTimestamp,s).add(e.durationInMin,"minutes").valueOf())).length;this.isJointMaxBooking&&(n=e.filter(e=>Math.max(t,e.bookingTimestamp)<Math.min(o,this.dateLib.tz(e.bookingTimestamp,s).add(e.durationInMin,"minutes").valueOf())).length),h=n,r=n>=i.maxBookingPerDay}if(this.showModalCart()&&!d){let e=this.apntlyBookingModalData.cartItems.filter(e=>e.timeSlot.employee.uniqueId===o.uniqueId),t=e.filter(e=>Math.max(y.clone().valueOf(),e.timeSlot.bookingTimestamp)<Math.min(y.clone().add(u,"minutes").valueOf(),e.timeSlot.bookingTimestamp+60*e.timeSlot.bookingDuration*1e3)),s=(n?n.noOfSameTimeBooking:0)+t.length;if(n?(n=JSON.parse(JSON.stringify(n)),n.noOfSameTimeBooking=s):t.length>0&&(m=!0,n={bookingTimestamp:t[0].timeSlot.bookingTimestamp,durationInMin:t[0].timeSlot.bookingDuration,noOfSameTimeBooking:s,serviceVariantUniqueId:t[0].timeSlot.serviceVariant.uniqueId}),i.isMaxBookingsEnabled){let t=y.clone().startOf("day").valueOf(),o=y.clone().endOf("day").valueOf(),n=e.filter(e=>e.timeSlot.serviceVariant.uniqueId===i.uniqueId).filter(e=>Math.max(t,e.timeSlot.bookingTimestamp)<Math.min(o,e.timeSlot.bookingTimestamp+60*e.timeSlot.bookingDuration*1e3)).length;this.log(e),n+=h,r=r||n>=i.maxBookingPerDay}}if(m&&i.isGroupAppointment&&(this.log("isGroupAppointment",i.isGroupAppointment),n.noOfSameTimeBooking<i.groupAppointmentCapacity&&(p||n.serviceVariantUniqueId===i.uniqueId)&&(m=!1),!m)){let t=y.clone().valueOf(),s=e.filter(e=>Number(e.bookingTimestamp)===t&&(p||e.serviceVariantUniqueId===i.uniqueId));if(s.length>0){let e=0;for(let t of s)e+=Number(t.noOfSameTimeBooking)||0;this.showModalCart()&&!d&&(e+=this.apntlyBookingModalData.cartItems.filter(e=>e.timeSlot.employee.uniqueId===o.uniqueId&&Number(e.timeSlot.bookingTimestamp)===t&&(p||e.timeSlot.serviceVariant.uniqueId===i.uniqueId)).length),e>=i.groupAppointmentCapacity&&(this.log("exact-start full after under-capacity bypass",e),m=!0,n={bookingTimestamp:s[0].bookingTimestamp,durationInMin:s[0].durationInMin,noOfSameTimeBooking:e,serviceVariantUniqueId:s[0].serviceVariantUniqueId})}}if(m||r&&(m=!0,n={bookingTimestamp:y.clone().valueOf(),durationInMin:u,noOfSameTimeBooking:1,calendarEvent:null}),!m){let e=t.find(e=>Math.max(y.clone().valueOf(),e.startTimeStamp)<Math.min(y.clone().add(u,"minutes").valueOf(),e.endTimeStamp));e&&(m=!0,n={bookingTimestamp:e.startTimeStamp,durationInMin:Math.floor((e.endTimeStamp-e.startTimeStamp)/6e4),noOfSameTimeBooking:1,calendarEvent:e})}if(m){n&&this.log("sameTimeBookedSlot",n);let e="";e=this.showServiceDurationInBookedSlot()?y.clone().add(u,"minutes").format(this.config.slotsTimeFormat):this.dateLib.tz(this.dateLib.tz(n.bookingTimestamp,a).add(n.durationInMin,"minutes").valueOf(),a).format(this.config.slotsTimeFormat),c.push({start:l.format(this.config.slotsTimeFormat),end:e,clientStart:y.format(),clientEnd:y.clone().add(u,"minutes").format(),available:!1,bookingTimestamp:y.valueOf(),bookingDuration:null,serviceVariant:i,employee:o,noOfSameTimeBooking:n?n.noOfSameTimeBooking:0,totalAllowedSlots:i.isGroupAppointment?i.groupAppointmentCapacity:1}),y=this.dateLib.tz(this.dateLib.tz(n.bookingTimestamp,s).add(n.durationInMin,"minutes").valueOf(),s);continue}if(c.push({start:l.format(this.config.slotsTimeFormat),end:l.clone().add(u,"minutes").format(this.config.slotsTimeFormat),clientStart:y.format(),clientEnd:y.clone().add(u,"minutes").format(),available:!0,bookingTimestamp:y.valueOf(),bookingDuration:u,serviceVariant:i,employee:o,noOfSameTimeBooking:n?n.noOfSameTimeBooking:0,totalAllowedSlots:i.isGroupAppointment?i.groupAppointmentCapacity:1}),d)return c}}if(this.isAdmin()&&this.apntlyBookingModalData.showAllSlots)y=y.add(15,"minutes");else if(0===i.startTimeIncrementInMin){let e=this.config.applyBufferTimeOnUnBookedSot?Math.max(i.bufferTimeAfter,i.bufferTimeBefore):0;y=y.add(u+e,"minutes")}else y=y.add(i.startTimeIncrementInMin,"minutes")}}h=h.add(1,"day")}return c}))}getCartItemQuestions(){if(this.config.bookingId){let e=this.apntlyBookingModalData.cartItems[0],t=e.timeSlot.serviceVariant;if(t.uniqueId===this.previousAppointmentData.serviceVariant.uniqueId){if(!e.isReScheduleQuestionsProcessed){this.getValueIfExist(()=>JSON.parse(JSON.stringify(this.previousAppointmentData.properties._data.questions)).length>0)?t.uniqueId===this.previousAppointmentData.serviceVariant.uniqueId&&Object.assign(t.questions,JSON.parse(JSON.stringify(this.previousAppointmentData.properties._data.questions))):Object.assign(t.questions,[])}e.isReScheduleQuestionsProcessed=!0}}let e=[];return this.apntlyBookingModalData.cartItems.map(t=>{let i=t.timeSlot.serviceVariant;i.questions&&i.questions.length>0&&e.push(...i.questions)}),e}onBookNowClicked(){return __awaiter(this,void 0,void 0,(function*(){yield this.getProduct();this.log("bookingId",this.config.bookingId);let e=this.getCartItemQuestions();this.checkingIfCustomQuestionIsFilled||(this.checkingIfCustomQuestionIsFilled=!0,this.window.apntlyBookingModal.calculateCustomQuestionsButtonDisabled(),this.checkingIfCustomQuestionIsFilled=!1);let t=this.isCartItemFreeSubscriptionAppointment();if(e.length>0)e.map(e=>{e.answer=e.answer||""}),this.apntlyBookingModalData.questions=e,this.apntlyBookingModalData.askedQuestionList={},this.apntlyBookingModalData.screen=2;else if(this.config.bookingId)this.addToCart();else if(this.service.isFreeService||this.config.isManualBooking||t){if(this.isManualBookingCustomerIdExist())return this.addToCart();this.apntlyBookingModalData.screen=3}else if(this.isDepositEnabled()){if(this.canSkipDepositScreen())return this.depositPaymentButtonClicked();this.apntlyBookingModalData.screen=5}else this.addToCart();this.performTranslation()}))}hideEndTime(){return this.config.hideEndTime}showModalCart(){return!this.config.bookingId&&((!this.service||!this.service.variants.some(e=>e.isSubscriptionAppointment))&&(!this.isPosAdmin()&&this.config.showModalCart))}deDupeQuestions(){return this.showModalCart()&&this.config.deDupeQuestions}showTimeSlotMeta(){return!(!this.getSelectedVariant()||!this.getSelectedVariant().isGroupAppointment)&&(!!this.timeSlotMetaEnabled||!!["WLVGLAKCAD5E6Z87MF13ITCP","LR7F7B6GQBCSGS5JVBY93CJU"].some(e=>e===this.config.clientUniqueId))}useMobileTopCalendarSelectorLayout(){return!["2MYNK9LEDA2668TM9IE5WUN5"].some(e=>e===this.config.clientUniqueId)}isSubscriptionAppointment(e){if(!this.service)return!1;let t=this.service.variants.find(t=>t.uniqueId===e);return t&&t.isSubscriptionAppointment}openAccountPage(){window.location.href=`https://${window.location.host}/account/login?checkout_url=${encodeURIComponent(window.location.pathname)}`}openPage(e){window.location.href=`https://${window.location.host}${e}`}getSubscriptionAppointmentMessage(){return __awaiter(this,void 0,void 0,(function*(){if(!this.getCustomerId()){if(this.config.addLoginLink?this.apntlyBookingModalData.subscriptionAppointmentMessage='This is a Subscription Booking, account is required to book an appointment. <a href="#" onclick="openAccountPage()" style="color:#105CB6">Please login to Continue</a> ':this.apntlyBookingModalData.subscriptionAppointmentMessage="This is a Subscription Booking, account is required to book an appointment. Please login to Continue","5TV6GCSP966ISLXK9Y1Z3IBK"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="Esta é uma subscrição, é necessária uma conta. Por favor faça o login para continuar."),"E4EN25IMI8QZDWEV2E32TAXC"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="This booking requires an account. Create a free account (top right corner of home page) and once you login you can book your spot and pay for this service. Thank you!"),"1CMV3V2A7AFJMMJZ8TQIQJHZ"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="This service has multiple session, please login to complete your purchase."),"CH4RNS7LZGPH7YRXT82CRGV2"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="Dieser Kurs hat mehrere Termine, deshalb musst du dich einloggen um mit der Buchung fortzufahren"),"1F9GTGR1DXZA9XI2ZMH8BTGE"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="Para poder comprar tu paquetes de clases es necesario {{iniciar sesion}}, si no tienes cuenta crea una y vuelve a esta pantalla"),"IETJRSBWSV2TDRDNZXIEA5EN"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="För att göra ett paketköp behöver du vara inloggad på ditt konto. Vänligen {{logga in eller skapa konto}} för att gå vidare. "),"Q6T2S95T81VB2KJUPG1FVBIH"===this.config.clientUniqueId){let e=`https://${window.location.host}/pages/how-to-activate-your-account`;this.apntlyBookingModalData.subscriptionAppointmentMessage=`Please <a href="#" onclick="openAccountPage()" style="color:#105CB6">login</a> in to your account to request your Date and Time. Trouble logging in? Instructions <a href="${e}" target="_blank" style="color:#105CB6">here</a>.`}if("JYMTJFBR17N9GAYRMKRN6MP7"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage="Kyseessä on useamman kerran varaus, ja ajan varaaminen edellyttää kirjautumista. {{Ole hyvä ja kirjaudu sisään tai luo tili jatkaaksesi}}"),"ZUPKWCESSIS1TT9J2MI5P1D3"===this.config.clientUniqueId&&(this.apntlyBookingModalData.subscriptionAppointmentMessage='Bitte erstelle dir ein Kundenkonto, um eine Terminserie zu buchen {{Bitte logge dich ein, um fortzufahren}}. Wenn du noch kein Konto hast, musst du dir eines erstellen. <a href="#" onclick="openPage(\'/account/login\')" style="color:#105CB6">Bitte registriere dich, um fortzufahren</a>'),this.subscriptionLoginText&&(this.apntlyBookingModalData.subscriptionAppointmentMessage=this.subscriptionLoginText),this.apntlyBookingModalData.subscriptionAppointmentMessage.includes("{{")){let e=this.apntlyBookingModalData.subscriptionAppointmentMessage.split("{{")[1].split("}}")[0];this.apntlyBookingModalData.subscriptionAppointmentMessage=this.apntlyBookingModalData.subscriptionAppointmentMessage.replace("{{"+e+"}}",`<a href="#" onclick="openAccountPage()" style="color:#105CB6">${e}</a>`)}return void this.setBookNowButtonState(!0)}let e=yield this.variantSubscriptionData[this.getSelectedVariant().uniqueId];e.subscriptionSetting;e.isBookingPending||this.setBookNowButtonState(!0),e.subscriptionAppointmentMessage&&(this.apntlyBookingModalData.subscriptionAppointmentMessage=e.subscriptionAppointmentMessage)}))}setBookNowButtonState(e){this.apntlyBookingModalData.bookNowDisabled=e,this.apntlyBookingModalData.bookNowButtonKey="bookbk-"+(new Date).valueOf(),this.performTranslation()}isBookNowButtonDisabled(){if(0===this.apntlyBookingModalData.cartItems.length)return this.setBookNowButtonState(!0);if(this.isCartItemSubscriptionAppointment()){if(!this.getCustomerId())return this.setBookNowButtonState(!0);try{let e=this.getCartItemSubscriptionData();if(!e.isBookingPending&&e.subscriptionSetting.isRecurring)return this.setBookNowButtonState(!0)}catch(e){this.logToServer("SPAM_CHECk error in getting getCartItemSubscriptionData")}}return this.setBookNowButtonState(!1)}getCustomerId(){return this.isManualBookingCustomerIdExist()?this.getAdminCustomerDetails().shopifyCustomerId:this.config.bookingId&&this.isValidString(this.previousAppointmentData.shopifyCustomerId)?Number(this.previousAppointmentData.shopifyCustomerId):this.window.__st&&this.window.__st.cid||this.getValueIfExist(()=>this.window.ShopifyAnalytics.meta.page.customerId)}getSubscriptionBookingData(e){return __awaiter(this,void 0,void 0,(function*(){let t=yield this.getCustomerId();return yield(yield fetch(this.getUrl(`/api/service/${this.service.productId}/subscriptionData`),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscriptionVariantUniqueId:e,clientUniqueId:this.config.clientUniqueId,shopifyCustomerId:t})})).json()}))}getCurrentVariantPrice(){if(this.config.productId||this.config.isManualBooking)return"";let e=this.window.appointlyProduct;if(!e||!this.service)return"";let t=this.getSelectedVariant(),i=this.getValueIfExist(()=>e.variants.find(e=>e.id===Number(t.variantId)).price);return i&&(i=this.getValueIfExist(()=>this.window.theme.moneyFormat.replace("{{amount}}",i))),i}customQuestionsButtonClicked(){return __awaiter(this,void 0,void 0,(function*(){let e=this.isCartItemFreeSubscriptionAppointment();if(this.config.bookingId)this.addToCart();else if(this.service.isFreeService||this.config.isManualBooking||e){if(this.isManualBookingCustomerIdExist())return this.addToCart();this.apntlyBookingModalData.screen=3}else if(this.isDepositEnabled()){if(this.canSkipDepositScreen())return this.depositPaymentButtonClicked();this.apntlyBookingModalData.screen=5}else this.addToCart();this.performTranslation()}))}customerDetailsQuestionsButtonClicked(){return __awaiter(this,void 0,void 0,(function*(){yield this.addToCart()}))}depositPaymentButtonClicked(){return __awaiter(this,void 0,void 0,(function*(){yield this.addToCart()}))}getSelectedSlot(){return this.apntlyBookingModalData&&this.apntlyBookingModalData.cartItems[0]&&this.apntlyBookingModalData.cartItems[0].timeSlot}getSelectedVariant(){return this.service.variants.find(e=>e.uniqueId===this.apntlyBookingModalData.selectedVariant)}processReschedule(e){return __awaiter(this,void 0,void 0,(function*(){yield this.window.onReschedule(e)}))}processAdminManualBooking(e){return __awaiter(this,void 0,void 0,(function*(){yield this.window.onAdminManualBooking(e)}))}processFreeBooking(){return __awaiter(this,void 0,void 0,(function*(){this.apntlyBookingModalData.screen=3}))}addFreeBooking(e){return __awaiter(this,void 0,void 0,(function*(){this.apntlyBookingModalData.isButtonLoaderEnabled=!0;let t=!1;this.config.isAdmin&&this.config.isManualBooking&&this.adminCreateDraftOrder()&&(t=!0);let i={},o=e.map((e,t)=>(e._data.customerDetailQuestions=this.apntlyBookingModalData.customerDetailQuestions,this.isManualBookingCustomerIdExist()&&(e._data.customerDetailQuestions=this.getAdminCustomerDetails()),i=e._data.customerDetailQuestions,{freeBookingLineItemId:"line-item-"+t,properties:e})),n=Object.assign({clientUniqueId:this.config.clientUniqueId,freeBookingUniqueId:this.freeBookingUniqueId,freeBookingLineItems:o},t?{depositPayment:{value:100,type:1}}:{});if(this.isAdmin()&&this.config.isManualBooking)return void this.processAdminManualBooking(n);let s=this.config.apiUrl+"/api/bookings/create/free",a=yield yield fetch(s,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(n)});200!==a.status&&201!==a.status||(this.apntlyBookingModalData.screen=4,this.performTranslation()),this.freeBookingCompletedEvent({event:"free_booking_added",customer:{name:i.name,email:i.email},bookings:o.map(e=>({teamMember:this.getValueIfExist(()=>e.properties[this.config.bookingInfoSettings.teamMemberText]),booking:this.getValueIfExist(()=>e.properties[this.config.bookingInfoSettings.teamMemberText])}))})}))}serviceAddedToCartEvent(e){return __awaiter(this,void 0,void 0,(function*(){}))}freeBookingCompletedEvent(e){}adminCreateDraftOrder(){return this.apntlyBookingModalData.adminCreateDraftOrder}addBookingProperty(e){return __awaiter(this,void 0,void 0,(function*(){let t=e.map((e,t)=>({uniqueId:e._unique_id,properties:e})),i=this.config.apiUrl+"/api/bookings/create/properties",o=yield yield fetch(i,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientUniqueId:this.config.clientUniqueId,bookingLineItems:t})});return 200===o.status||(yield this.logToServer(`Error Adding Booking Property Data:${o.status} BookingLineItems:${JSON.stringify(t)}`),!1)}))}getBookingHeadingText(){return this.config.bookingInfoSettings.bookingTimeText}getDepositPaymentOptions(){return this.config.depositPaymentSettings.options}openCart(){return __awaiter(this,void 0,void 0,(function*(){}))}clearAllCart(){return __awaiter(this,void 0,void 0,(function*(){yield fetch(`https://${window.location.host}/cart/clear.js`,{method:"POST",headers:{"Content-Type":"application/json"}})}))}detectAppIntegration(e){return __awaiter(this,void 0,void 0,(function*(){let t=[];if(this.window.pwyw&&this.integratedAppList.includes("pwyw")&&this.window.pwyw.getVariantId()&&t.push({variant_id:this.window.pwyw.getVariantId(),original_variant_id:e,app:"pwyw"}),this.window.getEasifyProperties&&this.integratedAppList.includes("easify")){let e=window.getEasifyProperties();t.push({app:"easify",propertiesToAdd:e})}return t}))}getCurrentProduct(){return __awaiter(this,void 0,void 0,(function*(){return yield(yield fetch(`https://${window.location.host}/products/${this.service.shopifyProductHandle}.js`)).json()}))}getSellingPlan(e){return __awaiter(this,void 0,void 0,(function*(){try{let t=yield this.getCurrentProduct();return this.getValueIfExist(()=>t.variants.find(t=>t.id===e).selling_plan_allocations[0].selling_plan_id)}catch(e){this.logToServer("Error Checking Selling Plan "+e.message)}}))}changeCartItemProperties(e){return __awaiter(this,void 0,void 0,(function*(){}))}addToCart(){return __awaiter(this,void 0,void 0,(function*(){if(this.processingAddToCart)return;this.apntlyBookingModalData.isButtonLoaderEnabled=!0,this.processingAddToCart=!0;let e=[],t=-1;for(let i of this.apntlyBookingModalData.cartItems){t++;let o=i.timeSlot;if(!o.bookingDuration)return void this.log("Invalid booking duration");let n=o.serviceVariant,s=n.variantId;try{if(!n.isGroupAppointment){if(this.apntlyBookingModalData.cartItems.findIndex(e=>e.timeSlot.serviceVariant.uniqueId===o.serviceVariant.uniqueId&&e.timeSlot.employee.uniqueId===o.employee.uniqueId&&Number(e.timeSlot.bookingTimestamp)===Number(o.bookingTimestamp))!==t){this.logToServer("DetectedDuplicatedBookingInModalCart");continue}}}catch(e){this.logToServer("Error DetectingDuplicatedBookingInModalCart")}let a=!1;this.config.bookingInfoSettings.bookingTimeText&&this.multiDaySpanCheck&&o.bookingDuration>1440&&(a=!0);let r=n.teamMembers.find(e=>e.uniqueId===o.employee.uniqueId),d=Object.assign(Object.assign({_booking_by:"Appointly",[this.config.bookingInfoSettings.bookingTimeText]:`${this.config.bookingInfoSettings.dateText?this.config.bookingInfoSettings.dateText+":":""} ${this.getDateFromTimestampStartBrowserFormatted(o)} ${this.config.bookingInfoSettings.timeText?this.config.bookingInfoSettings.timeText+":":" "} ${o.start}${a?"":" - "+o.end}`,_booking_start_timestamp:o.bookingTimestamp,_booking_duration:o.bookingDuration,_browser_timezone:this.getBrowserTimezone(r)},!0===this.config.bookingInfoSettings.hideTeamMember&&this.serviceMergeTeamMemberEnabled()?{}:{[this.config.bookingInfoSettings.teamMemberText]:r.name}),{_employee_unique_id:r.uniqueId,_add_to_cart_at:this.getCurrentTimeStamp(),_unique_id:this.getUniqueId()}),l={};l=d,l._data=JSON.parse(JSON.stringify(d)),l._data=JSON.parse(JSON.stringify(d)),l._data.questions=n.questions,l._data.shopifyVariantId=s,l._data.shopifyProductId=this.service.productId,l._data.isAdmin=this.isAdmin(),l._data._customer_timezone=this.getCustomerTimeZone(),l._data._customer_locale=this.getCustomerShopLocale(),this.isAdmin()&&(l._data.sendEmail=this.apntlyBookingModalData.sendEmail),l._data.isSubscriptionAppointment=this.isSubscriptionAppointment(n.uniqueId),l._data.shopifyCustomerId=this.getCustomerId(),l._data._booking_added_to_cart_at=this.getCurrentTimeStamp(),this.log("FreeService",this.service.isFreeService);let c=Number(s),u=yield this.detectAppIntegration(c);if(u.length){if(u[0].variant_id&&(c=u[0].variant_id),u[0].propertiesToAdd){let e=u[0].propertiesToAdd;for(let t of["_booking_by","_browser_timezone",this.config.bookingInfoSettings.bookingTimeText,this.config.bookingInfoSettings.teamMemberText,"_unique_id"])delete e[t];Object.assign(l,e)}l._data._app_integrations=u}let h=!0;if(!this.isAdmin()&&!this.config.isManualBooking&&!this.skipValidation){let e=yield this.validateBooking({employeeUniqueId:l._employee_unique_id,bookingStartTimestamp:l._booking_start_timestamp,shopifyVariantId:l._data.shopifyVariantId,shopifyProductId:l._data.shopifyProductId});e&&!0===e.isConflict&&(this.errorMessage&&(this.apntlyBookingModalData.screen=6,this.performTranslation(),yield this.sleep(5e3)),h=!1)}if(h){let t=null;this.addSellingPlanToCart&&(this.config.bookingId||this.isPosAdmin()||this.service.isFreeService||this.config.isManualBooking||(t=yield this.getSellingPlan(c))),e.push(Object.assign({quantity:1,id:c,properties:l},t?{selling_plan:t}:{}))}}if(0===e.length)return void(this.reloadForInvalidBooking&&window.location.reload());if(this.config.bookingId)return void(yield this.processReschedule(e[0].properties));let i=this.isCartItemFreeSubscriptionAppointment();if(this.config.isManualBooking&&this.isPosAdmin()){return e[0].properties._data.customerDetailQuestions=this.apntlyBookingModalData.customerDetailQuestions,this.isManualBookingCustomerIdExist()&&(e[0].properties._data.customerDetailQuestions=this.getAdminCustomerDetails()),(yield this.addBookingProperty(e.map(e=>e.properties)))?void this.window.posAddToCart(e):void this.logToServer("Error Adding Properties To Server")}if(this.service.isFreeService||this.config.isManualBooking||i)return void this.addFreeBooking(e.map(e=>e.properties));if(this.isDepositEnabled())return void this.getCheckoutUrl(e.map(e=>e.properties));if(!(yield this.addBookingProperty(e.map(e=>e.properties)))&&(this.logToServer("Error Adding Properties To Server"),this.ignoreAddingPropertiesToCart))return;let o=JSON.parse(JSON.stringify(e));(this.ignoreAddingPropertiesToCart||this.config.ignoreAddingPropertiesToCart)&&(o=o.map(e=>{let t={};return["_booking_by","_browser_timezone",this.config.bookingInfoSettings.bookingTimeText,this.config.bookingInfoSettings.teamMemberText,"_unique_id","_add_to_cart_at"].map(i=>{t[i]=e.properties[i]}),{quantity:1,id:Number(e.id),properties:t}})),this.skipCartPage&&(yield this.clearAllCart()),yield this.changeCartItemProperties(o);for(let e=0;e<5;e++){this.retryOn403Error&&(yield fetch("/cart.js",{credentials:"same-origin"}),yield HelperUtils_1.HelperUtils.sleep(200));let e=`https://${window.location.host}/cart/add.js`,t=yield fetch(e,Object.assign(Object.assign({method:"POST"},this.retryOn403Error?{credentials:"same-origin"}:{}),{headers:{"Content-Type":"application/json"},body:JSON.stringify({items:o})}));if(403!==t.status&&429!==t.status){if(200===t.status){if(yield this.serviceAddedToCartEvent({event:"booking_added_to_cart"}),this.skipCartPage)window.location.pathname="/cart/checkout";else{let e=this.getValueIfExist(()=>document.querySelectorAll(this.cartDrawerSelector)[0]);this.openCartDrawer&&e?(this.window.apntlyBookingModal.closeModal(),yield this.openCart()):window.location.pathname="/cart"}break}this.logToServer("Error Adding Event to Cart");break}{this.logToServer(`ERROR_SECURITY_CHALLENGE ${t.status} ${yield t.text()}`);const e=encodeURIComponent(JSON.stringify({items:o}));window.top.location.href=window.location.pathname+"?calender=open&appointly_restore="+e}}}))}CustomAddToCart(e){return __awaiter(this,void 0,void 0,(function*(){let t="/cart/add.js",i=new FormData;Array.isArray(e)?e.forEach((e,t)=>{i.append(`items[${t}][id]`,e.id),i.append(`items[${t}][quantity]`,e.quantity||1),e.properties&&Object.entries(e.properties).forEach(([e,o])=>{i.append(`items[${t}][properties][${e}]`,o)})}):(i.append("id",e.id),i.append("quantity",e.quantity||1),e.properties&&Object.entries(e.properties).forEach(([e,t])=>{i.append(`properties[${e}]`,t)}));let o={method:"POST",credentials:"same-origin",headers:{Accept:"application/json","X-Requested-With":"XMLHttpRequest"},body:i},n=yield fetch(t,o);return this.retryOn403Error&&403===n.status&&(yield new Promise(e=>setTimeout(e,500)),n=yield fetch(t,{method:"POST",credentials:"same-origin",headers:{Accept:"application/json","X-Requested-With":"XMLHttpRequest"},body:i})),n}))}isCartItemFreeSubscriptionAppointment(){return this.isCartItemSubscriptionAppointment()&&this.getCartItemSubscriptionData().skipPayment}getCartItemSubscriptionData(){return this.variantSubscriptionData[this.apntlyBookingModalData.cartItems[0].timeSlot.serviceVariant.uniqueId]}isCartItemSubscriptionAppointment(){return this.isSubscriptionAppointment(this.apntlyBookingModalData.cartItems[0].timeSlot.serviceVariant.uniqueId)}getDefaultCountry(){return this.defaultCountry||this.getValueIfExist(()=>{fetch("https://www.cloudflare.com/cdn-cgi/trace",{method:"GET"}).then(e=>__awaiter(this,void 0,void 0,(function*(){let t=yield e.text();this.defaultCountry=t.split("\n").find(e=>e.includes("loc")).split("=")[1].trim()})))}),this.defaultCountry}isDepositEnabled(){let e=this.config.depositPaymentSettings.isEnabled;return e?(this.service.skipDeposit&&(e=!1),e):e}canSkipDepositScreen(){return!(!this.skipDepositScreen||1!==this.getDepositPaymentOptions().length)}getCheckoutUrl(e){return __awaiter(this,void 0,void 0,(function*(){this.canSkipDepositScreen()&&(this.apntlyBookingModalData.selectedDepositPaymentOption=0);let t=e.map((e,t)=>({properties:e,uniqueId:e._unique_id})),i=`${this.config.apiUrl}/api/client/${this.config.clientUniqueId}/deposits/create`,o=yield fetch(i,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientUniqueId:this.config.clientUniqueId,bookingLineItems:t,depositPayment:{value:Number(this.getDepositPaymentOptions()[this.apntlyBookingModalData.selectedDepositPaymentOption].value),type:Number(this.getDepositPaymentOptions()[this.apntlyBookingModalData.selectedDepositPaymentOption].type)}})});if(200===o.status){HelperUtils_1.HelperUtils.getValueIfExist(()=>{this.serviceAddedToCartEvent({event:"booking_added_to_cart"})});let e=yield o.json();window.location.href=e.checkout.url}else console.error("Error getting Checkout Url from Server")}))}getAdminCustomerDetails(){return window.manualBookingData&&window.manualBookingData.customer?{shopifyCustomerId:window.manualBookingData.customer.shopifyCustomerId,name:window.manualBookingData.customer.name,email:window.manualBookingData.customer.email,phoneNumberCountryDetails:window.manualBookingData.customer.phoneNumberCountryDetails,phoneNo:window.manualBookingData.customer.phoneNo}:{shopifyCustomerId:null}}isManualBookingCustomerIdExist(){return this.config.isAdmin&&this.config.isManualBooking&&this.getAdminCustomerDetails().shopifyCustomerId}isValidString(e){return e&&(e+=""),e&&""!=e.trim()&&"null"!==e.trim()&&"undefined"!==e.trim()}compareToStringValues(e,t){return this.isValidString(e)&&this.isValidString(t)&&e+""==t+""}getUploadUrl(e,t){return __awaiter(this,void 0,void 0,(function*(){return(yield(yield fetch(this.getUrl(`/api/pu/uploadUrl?path=${encodeURIComponent("3/"+this.config.clientUniqueId)}&type=${t}&name=${e}`))).json()).uploadUrl}))}uploadFile(e){return __awaiter(this,void 0,void 0,(function*(){this.apntlyBookingModalData.isFileUpoading=!0,this.window.apntlyBookingModal.calculateCustomQuestionsButtonDisabled();for(let t of e.target.files){let e=yield this.getUploadUrl(t.name,t.type);if(200===(yield fetch(e,{method:"PUT",body:t,headers:Object.assign({"Content-Type":t.type},e.includes("stlf-pr")?{}:{"x-amz-acl":"public-read"})})).status){let t=e.split("?")[0];this.log(t),this.apntlyBookingModalData.fileUploadQuestion.answer||(this.apntlyBookingModalData.fileUploadQuestion.answer=""),this.apntlyBookingModalData.fileUploadQuestion.answer=this.apntlyBookingModalData.fileUploadQuestion.answer+"\n"+t,this.apntlyBookingModalData.fileUploadQuestion.answer=this.apntlyBookingModalData.fileUploadQuestion.answer.trim(),this.apntlyBookingModalData.fileUploadKey="fillupk-"+(new Date).valueOf()}}this.apntlyBookingModalData.fileUploadKey="fillupk-"+(new Date).valueOf(),this.apntlyBookingModalData.isFileUpoading=!1,this.window.apntlyBookingModal.calculateCustomQuestionsButtonDisabled()}))}getActiveServiceProductIds(){return __awaiter(this,void 0,void 0,(function*(){return this.window.activeServiceProductIds&&this.window.activeServiceProductIds.length>0?this.window.activeServiceProductIds:(yield this.isClientActive(),this.window.activeServiceProductIds||[])}))}renderButtonOnOtherPages(){return __awaiter(this,void 0,void 0,(function*(){let e=yield this.getActiveServiceProductIds();if(!window.location.pathname.includes("/products/"))for(let t of[...document.querySelectorAll(this.fpSelector)]){let i=e.find(e=>t.innerHTML.includes(e));if(i+""=="null"||i+""=="undefined")continue;if(!t.innerHTML.includes(i))continue;this.renderButtonOnOtherPageFormProcess(t);let o=t.querySelector(this.fpIAESelector);if(!o)continue;let n=document.createElement("button");n.className="btn apntly-page-book-button "+this.fpCN,n.innerText=this.fpBT,n.setAttribute("data-page-product-id",i),o.parentNode.insertBefore(n,o.nextSibling);let s=t.querySelector(this.fpHESelector);s&&(s.style.display="none")}}))}getCustomerShopLocale(){if(this.config.bookingId&&!this.isAdmin()&&this.previousAppointmentData){let e=this.getValueIfExist(()=>this.previousAppointmentData.properties._data._customer_locale);if(e)return e}return this.getValueIfExist(()=>window.Shopify.locale)||"en"}getLocaleJson(){let e=this.getCustomerShopLocale();return this.getValueIfExist(()=>this.config.appointlyLocaleJson[e])}isTranslationEnabled(){return!!this.getValueIfExist(()=>this.getLocaleJson().modalSettings.selectDateText)}getCustomQuestionTranslation(e){if(!e||!this.isTranslationEnabled())return e;let t=this.getValueIfExist(()=>this.getLocaleJson().customQuestionTranslations);if(!t||!Array.isArray(t))return e;let i=t.find(t=>t.baseText===e);return i&&i.translation||e}getQuestionHtml(e){return this.getCustomQuestionTranslation(e)}getOptionTranslation(e){return this.getCustomQuestionTranslation(e)}performTranslation(e=1){return __awaiter(this,void 0,void 0,(function*(){if(!this.isTranslationEnabled())return;let e=this.getLocaleJson();["selectDateText","selectTimeSlotText","timeSlotPriceText","selectVariantText","selectTeamMemberText","cartText","slotRemainingText","dateText","timeText","timeSlotNotSelectedText","bookNowButtonText","customQuestionsHeadingText","goBackButtonText"].forEach(t=>this.getValueIfExist(()=>this.apntlyBookingModalData[t]=e.modalSettings[t]||this.apntlyBookingModalData[t])),[["freeBookingScreenFullNameText","fullNameText"],["freeBookingScreenEmailText","emailText"],["freeBookingScreenPhoneNumberText","phoneNumberText"],["freeBookingScreenContactDetailsHeadingText","contactDetailsHeadingText"],["freeBookingScreenConfirmationMessageText","confirmationMessageText"]].forEach(([t,i])=>this.getValueIfExist(()=>this.apntlyBookingModalData[t]=e.freeBookingScreenInfoSettings[i]||this.apntlyBookingModalData[t])),this.getValueIfExist(()=>this.apntlyBookingModalData.depositPaymentScreenHeadingText=e.depositPaymentScreenHeadingText||this.apntlyBookingModalData.depositPaymentScreenHeadingText),this.getValueIfExist(()=>this.apntlyBookingModalData.chooseFileText=e.chooseFileText||this.apntlyBookingModalData.chooseFileText)}))}hideButtonOnCollectionPage(){return __awaiter(this,void 0,void 0,(function*(){let e=yield this.getActiveServiceProductIds();if(window.location.pathname.includes("/collections/"))for(let t of[...document.querySelectorAll(this.cpCSelector)]){let i=e.find(e=>t.innerHTML.includes(e));if(!t.innerHTML.includes(i))continue;if(this.cpIAESelector){let e=t.querySelector(this.cpIAESelector),i=document.createElement("a");i.className="apntly-collection-btn "+this.cpCN,i.innerText="Book Now",i.href="/products/"+t.querySelector(".product-handle").innerText,e.parentNode.insertBefore(i,e.nextSibling)}let o=t.querySelector(this.cpHESelector);o&&(o.style.display="none")}}))}getAllLinks(e){return e.split("\n").map(e=>decodeURIComponent(e.split("/").pop()))}removeLink(e,t){let i=e.answer.split("\n");i.splice(t,1),e.answer=i.join("\n"),e.answer=e.answer.trim(),this.apntlyBookingModalData.fileUploadKey="fillupk-"+(new Date).valueOf(),this.window.apntlyBookingModal.calculateCustomQuestionsButtonDisabled()}isEmbedded(){return!!document.querySelector(this.embeddedWidgetContainerSelector)}isStore(){return!this.isAdmin()&&(!this.isPosAdmin()&&!(!window.Shopify||window.Shopify&&window.Shopify.designMode))}}exports.AppointlyBookingClient=AppointlyBookingClient,AppointlyBookingClient.ACTIVE_SERVICE_CACHE_TTL_MS=3e5;let client=new AppointlyBookingClient;exports.default=client},function(e,t,i){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.AppointlyDepositPaymentType=t.AppointlyDepositLogsEvent=t.AppointlyFloatWidgetAction=t.AppointlySlotTimeFormat=t.AppointlyQuestionType=t.AppointlyLocationType=t.AppointlyWeekDay=t.ServiceAppointmentLevel=void 0,function(e){e[e.Product=1]="Product",e[e.Variant=2]="Variant"}(t.ServiceAppointmentLevel||(t.ServiceAppointmentLevel={})),function(e){e[e.Monday=1]="Monday",e[e.Tuesday=2]="Tuesday",e[e.Wednesday=3]="Wednesday",e[e.Thursday=4]="Thursday",e[e.Friday=5]="Friday",e[e.Saturday=6]="Saturday",e[e.Sunday=7]="Sunday"}(t.AppointlyWeekDay||(t.AppointlyWeekDay={})),function(e){e[e.None=1]="None",e[e.Address=2]="Address",e[e.GoogleMeet=3]="GoogleMeet",e[e.Zoom=4]="Zoom"}(t.AppointlyLocationType||(t.AppointlyLocationType={})),function(e){e[e.Text=1]="Text",e[e.Radio=2]="Radio",e[e.Select=3]="Select",e[e.File=4]="File",e[e.MultiSelect=5]="MultiSelect",e[e.SingleLineText=6]="SingleLineText",e[e.Checkbox=7]="Checkbox"}(t.AppointlyQuestionType||(t.AppointlyQuestionType={})),function(e){e[e.TwelveHour=1]="TwelveHour",e[e.TwentyFourHour=2]="TwentyFourHour"}(t.AppointlySlotTimeFormat||(t.AppointlySlotTimeFormat={})),function(e){e[e.OpenUrl=1]="OpenUrl",e[e.OpenService=2]="OpenService"}(t.AppointlyFloatWidgetAction||(t.AppointlyFloatWidgetAction={})),function(e){e[e.DepositCreated=1]="DepositCreated",e[e.OrderPaid=2]="OrderPaid",e[e.InvoiceSent=3]="InvoiceSent"}(t.AppointlyDepositLogsEvent||(t.AppointlyDepositLogsEvent={})),function(e){e[e.Percentage=1]="Percentage",e[e.Fixed=2]="Fixed"}(t.AppointlyDepositPaymentType||(t.AppointlyDepositPaymentType={}))},function(e,t,i){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.AppointlyProcessData=void 0;t.AppointlyProcessData=class{static isJointGroupAvailability(e){return["H5YUY8MNP5NCDT8LDUS52PRQ","LAC78BMNVEDHZRZSWWWT9NTG","YBTZURJUDSTFW7YUTYG2Z3RE","9EVEUY4GLZHEBUDK5T4F6TAV","C2X4HAH18SAL8PDHXX76CHNM","4WHEY8LXSV8BF46WZNUJ25MR","LR7F7B6GQBCSGS5JVBY93CJU","1GM9XQCPN4U66BWU46TUAF5X","WESHE4L8GEUIGHPSWNYZ9UCC","LU538DLHU7F1WS4VDYB9PZPI","4B3ATXEEC4D5N2FHW4MWSPRZ","V1VAIS58K6S2ULJEFIF2NYRZ","A9R9NUSXF382DXE7QCMFCR9S","1WMXLTZI3J277HN94YCZPVXP"].some(t=>e===t)}static allowDifferentServiceOnSameTime(e){return["UCUFUIDJG5N7DXU6381K71M9","YBTZURJUDSTFW7YUTYG2Z3RE","9BJXBQ6F94WNWL4SSPMUAIV6","69ZPNPG6WDHQ4GM4V586A7D5","4RGIDFU8GSICMIHLHXUIV51K","DUYRUYWDKRH9DE6R4BJ7RC71"].some(t=>e===t)}static isLargeCalenderEventsExists(e){return["6V3CJP91QGAHB8LRRT2VAAA9","TECYRKEKVSBAMWNZQ9DAUXD8","16QRCMH5RHCG114ALURTBQ4V","R2TIFBVR53HEJEZ5BLHG336L","UWPDUGZ7SFPNJFT8BIT32ZAM","UCUFUIDJG5N7DXU6381K71M9","ZEW2SK5CQDEPW9AMZ1BL7HKC","SV59WWBS6YPVIHTEKKLZL75X","QZKYZXUSJ96VUTWT6AUZ8IUB","tarotfairygodmother.myshopify.com","D3RSPKAQG2TNK27YP7RVQ3T9"].some(t=>e===t)}}},function(e,t,i){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.HelperUtils=void 0;const o=i(4),n=i(6);class s{static getValueIfExist(e){try{return e()}catch(e){return}}static isHttpStarParseNoise(e,t){const i=String(s.getValueIfExist(()=>t.request.href)||""),o=String(s.getValueIfExist(()=>t.request.method)||""),n=String(e&&(e.stack||e.message)||"");return"http://*"===i||-1!==i.indexOf("http://*")||("PRI"===o||-1!==n.indexOf("Invalid method encountered"))}static isClientAbortNoise(e){const t=String(e&&e.code||""),i=String(e&&(e.message||e.stack)||"");return"EPIPE"===t||"ECONNRESET"===t||"ECONNABORTED"===t||"ERR_STREAM_DESTROYED"===t||(-1!==i.indexOf("write EPIPE")||-1!==i.indexOf("read ECONNRESET"))}static checkIfExist(e){try{return!(null===e()||void 0===e())}catch(e){return!1}}static isUrl(e){if("{{cart_url}}"===e||"{{shop_url}}"===e)return!0;e&&!e.includes("http")&&(e="http://"+e);return/^(?:\w+:)?\/\/([^\s\.]+\.\S{2}|localhost[\:?\d]*)\S*$/.test(e)}static imageToBase64(e){return new Promise((t,i)=>{const o=new FileReader;o.readAsDataURL(e),o.onload=()=>{var e=new Image;e.src=o.result,e.onload=function(){t({data:o.result,width:e.width,height:e.height})}},o.onerror=e=>i(e)})}static sleep(e){return new Promise(t=>{setTimeout(()=>{t()},e)})}static addCurrencySymbol(e,t){return t?(e=>o(e)?o(e):e)(t)+""+e:e}static addCurrencySymbolAfter(e,t){return t?e+""+(e=>o(e)?o(e):e)(t):e}static checkIfEmailValid(e){return e&&/\S+@\S+\.\S+/.test(e)}static getAffiliateReferralLink(e,t){let i="/";"/"!=e.defaultReferralUrlPath&&(i=e.defaultReferralUrlPath||"/"),"/"!=t.defaultReferralUrlPath&&(i=t.defaultReferralUrlPath||"/"),i.startsWith("/")||(i="/"+i),i.endsWith("/")&&(i=i.replace(/\/$/,""));let o="";return i.includes("?")&&(o="&"+i.split("?")[1],i=i.split("?")[0]),[-1].some(t=>t===e.id)?(o&&(o=o.split("&")[1],o="?"+o),`${s.getShopDomainLink(e)}${i}/a/rfly/${t.refCode}${o}`):`${s.getShopDomainLink(e)}${i}?ref=${t.refCode}${o}`}static getShopDomainLink(e){return"https://"+(e.shopDomain||e.shopUrl)}static getAffiliatePortalLink(e){let t="";return e.customAffiliateDashboardDomain?(t=e.customAffiliateDashboardDomain,`https://${t}/partner/signIn`):e.preferredDomainSubstring?(t=e.preferredDomainSubstring,`https://${t.replace(".myshopify.com","")}.affiliatery.staqlab.com/partner/signIn`):(t=e.shopUrl,`https://${t.replace(".myshopify.com","")}.affiliatery.staqlab.com/partner/signIn`)}static getAffiliateCustRefPortalLink(e){let t="";return e.preferredDomainSubstring?(t=e.preferredDomainSubstring,`https://${t.replace(".myshopify.com","")}.affiliatery.staqlab.com/cust-ref/signIn`):(t=e.shopUrl,`https://${t.replace(".myshopify.com","")}.affiliatery.staqlab.com/cust-ref/signIn`)}static computeResolvedTierLevel(e,t,i=0){let o=Object.assign([],e);o=o.reverse();let s=0;!!i&&(s=1);for(let e of o)switch(e.conditionType){case n.AffiliateryTieredCommissionConditionType.CommissionEarned:if(t.totalCommission>=e.conditionValue)return e;break;case n.AffiliateryTieredCommissionConditionType.OrderCount:if(t.totalOrders+s>=e.conditionValue)return e;break;case n.AffiliateryTieredCommissionConditionType.OrderValue:if(t.totalPriceWithoutTaxes+i>=e.conditionValue)return e}}static getCustomerName(e){return s.getValueIfExist(()=>((e.customer.first_name||"")+" "+(e.customer.last_name||"")).trim())}static isFinancialStatusPending(e){return s.getValueIfExist(()=>"pending"===e.financial_status)}static getCustomerEmail(e){return s.getValueIfExist(()=>e.customer.email)}static getCustomerPhoneNo(e){let t=s.getValueIfExist(()=>e.customer.phone);if(t||(t=s.getValueIfExist(()=>e.phone)),t||(t=s.getValueIfExist(()=>e.customer.default_address.phone)),!t)return;let i=s.getCustomerDialCode(e);return i?(t=t.replace(new RegExp("^\\+"+i,""),""),t):void 0}static getCustomerDialCode(e){let t=s.getValueIfExist(()=>e.customer.default_address.country_code);if(!t)return;const o=i(7).codes;return o.find(e=>e.isoCode2===t)?o.find(e=>e.isoCode2===t).countryCodes[0]:void 0}static getCustomerCountry(e){return s.getValueIfExist(()=>e.customer.default_address.country)}static isValidShopPlan(e){if(!e||!e.shopifyPlan)return!1;if(e.email&&["shopify","test","audit","subscription","+ct"].some(t=>e.email.includes(t)))return!1;if(e.shopUrl.includes("abhishek"))return!0;if(e.shopUrl.includes("client-dev-1"))return!0;if(e.shopUrl&&["test","audit"].some(t=>e.shopUrl.includes(t)))return!1;if(e.shopName&&["testing"," test "].some(t=>e.shopName.toLowerCase().includes(t)))return!1;if(e.email&&e.email.includes("hengam"))return!1;if(e.chatToken&&e.chatToken.includes("-ct"))return!1;return["basic","unlimited","professional","shopify_plus"].some(t=>t.toLowerCase()===e.shopifyPlan)}static isBusinessShop(e){return!(!e||!e.shopifyPlan)&&(!!this.isValidShopPlan(e)&&("affiliatery-demo.myshopify.com"!==e.shopUrl&&(!(!e.email||!e.email.includes("abhishek")&&!e.email.includes("staqlab"))||(!!e.shopUrl.includes("client-dev-1")||!["partner_test","staff","affiliate"].some(t=>t.toLowerCase()===e.shopifyPlan)))))}static isShopifyPlus(e){if(!e||!e.shopifyPlan)return!0;if(e.email&&(e.email.includes("abhishek")||e.email.includes("staqlab")))return!1;return["shopify_plus"].some(t=>t.toLowerCase()===e.shopifyPlan)}static getDurationFormatted(e,t){let i=e,o="",n=t&&t.hour||"hour",s=t&&t.hours||"hours",a=t&&t.minutes||"minutes";if(parseInt(e/60)>0){let t=parseInt(e/60);o=t+` ${t>1?s:n} `,i-=60*parseInt(e/60)}return i>0&&(o=o+i+` ${a} `),o=o.trim(),o}}t.HelperUtils=s},function(e,t,i){var o=i(5);e.exports=function(e){if("string"==typeof e){var t=e.toUpperCase();if(o.hasOwnProperty(t))return o[t]}},e.exports.currencySymbolMap=o},function(e,t){e.exports={AED:"د.إ",AFN:"؋",ALL:"L",AMD:"֏",ANG:"ƒ",AOA:"Kz",ARS:"$",AUD:"$",AWG:"ƒ",AZN:"₼",BAM:"KM",BBD:"$",BDT:"৳",BGN:"лв",BHD:".د.ب",BIF:"FBu",BMD:"$",BND:"$",BOB:"$b",BRL:"R$",BSD:"$",BTC:"฿",BTN:"Nu.",BWP:"P",BYR:"Br",BYN:"Br",BZD:"BZ$",CAD:"$",CDF:"FC",CHF:"CHF",CLP:"$",CNY:"¥",COP:"$",CRC:"₡",CUC:"$",CUP:"₱",CVE:"$",CZK:"Kč",DJF:"Fdj",DKK:"kr",DOP:"RD$",DZD:"دج",EEK:"kr",EGP:"£",ERN:"Nfk",ETB:"Br",ETH:"Ξ",EUR:"€",FJD:"$",FKP:"£",GBP:"£",GEL:"₾",GGP:"£",GHC:"₵",GHS:"GH₵",GIP:"£",GMD:"D",GNF:"FG",GTQ:"Q",GYD:"$",HKD:"$",HNL:"L",HRK:"kn",HTG:"G",HUF:"Ft",IDR:"Rp",ILS:"₪",IMP:"£",INR:"₹",IQD:"ع.د",IRR:"﷼",ISK:"kr",JEP:"£",JMD:"J$",JOD:"JD",JPY:"¥",KES:"KSh",KGS:"лв",KHR:"៛",KMF:"CF",KPW:"₩",KRW:"₩",KWD:"KD",KYD:"$",KZT:"лв",LAK:"₭",LBP:"£",LKR:"₨",LRD:"$",LSL:"M",LTC:"Ł",LTL:"Lt",LVL:"Ls",LYD:"LD",MAD:"MAD",MDL:"lei",MGA:"Ar",MKD:"ден",MMK:"K",MNT:"₮",MOP:"MOP$",MRO:"UM",MRU:"UM",MUR:"₨",MVR:"Rf",MWK:"MK",MXN:"$",MYR:"RM",MZN:"MT",NAD:"$",NGN:"₦",NIO:"C$",NOK:"kr",NPR:"₨",NZD:"$",OMR:"﷼",PAB:"B/.",PEN:"S/.",PGK:"K",PHP:"₱",PKR:"₨",PLN:"zł",PYG:"Gs",QAR:"﷼",RMB:"￥",RON:"lei",RSD:"Дин.",RUB:"₽",RWF:"R₣",SAR:"﷼",SBD:"$",SCR:"₨",SDG:"ج.س.",SEK:"kr",SGD:"$",SHP:"£",SLL:"Le",SOS:"S",SRD:"$",SSP:"£",STD:"Db",STN:"Db",SVC:"$",SYP:"£",SZL:"E",THB:"฿",TJS:"SM",TMT:"T",TND:"د.ت",TOP:"T$",TRL:"₤",TRY:"₺",TTD:"TT$",TVD:"$",TWD:"NT$",TZS:"TSh",UAH:"₴",UGX:"USh",USD:"$",UYU:"$U",UZS:"лв",VEF:"Bs",VND:"₫",VUV:"VT",WST:"WS$",XAF:"FCFA",XBT:"Ƀ",XCD:"$",XOF:"CFA",XPF:"₣",YER:"﷼",ZAR:"R",ZWD:"Z$"}},function(e,t,i){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.AffiliatePaymentAutoTriggerInterval=t.AffiliateProgramType=t.AffiliateryAchievementCalculationPeriod=t.AffiliateryRoyaltyCommissionType=t.AffiliateryTieredCommissionConditionType=t.AffiliateryCommissionType=void 0,function(e){e[e.Percentage=1]="Percentage",e[e.Fixed=2]="Fixed"}(t.AffiliateryCommissionType||(t.AffiliateryCommissionType={})),function(e){e[e.OrderCount=1]="OrderCount",e[e.OrderValue=2]="OrderValue",e[e.CommissionEarned=3]="CommissionEarned"}(t.AffiliateryTieredCommissionConditionType||(t.AffiliateryTieredCommissionConditionType={})),function(e){e[e.Product=1]="Product",e[e.Collection=2]="Collection"}(t.AffiliateryRoyaltyCommissionType||(t.AffiliateryRoyaltyCommissionType={})),function(e){e[e.Lifetime=1]="Lifetime",e[e.Monthly=2]="Monthly",e[e.Yearly=3]="Yearly"}(t.AffiliateryAchievementCalculationPeriod||(t.AffiliateryAchievementCalculationPeriod={})),function(e){e[e.AffiliateProgram=1]="AffiliateProgram",e[e.ReferralProgram=2]="ReferralProgram"}(t.AffiliateProgramType||(t.AffiliateProgramType={})),function(e){e[e.Monthly=1]="Monthly",e[e.Weekly=2]="Weekly"}(t.AffiliatePaymentAutoTriggerInterval||(t.AffiliatePaymentAutoTriggerInterval={}))},function(e,t,i){"use strict";t.__esModule=!0,t.codes=void 0,t.codes=[{country:"Afghanistan",countryCodes:["93"],isoCode2:"AF",isoCode3:"AFG"},{country:"Albania",countryCodes:["355"],isoCode2:"AL",isoCode3:"ALB"},{country:"Algeria",countryCodes:["213"],isoCode2:"DZ",isoCode3:"DZA"},{country:"American Samoa",countryCodes:["1-684"],isoCode2:"AS",isoCode3:"ASM"},{country:"Andorra",countryCodes:["376"],isoCode2:"AD",isoCode3:"AND"},{country:"Angola",countryCodes:["244"],isoCode2:"AO",isoCode3:"AGO"},{country:"Anguilla",countryCodes:["1-264"],isoCode2:"AI",isoCode3:"AIA"},{country:"Antarctica",countryCodes:["672"],isoCode2:"AQ",isoCode3:"ATA"},{country:"Antigua and Barbuda",countryCodes:["1-268"],isoCode2:"AG",isoCode3:"ATG"},{country:"Argentina",countryCodes:["54"],isoCode2:"AR",isoCode3:"ARG"},{country:"Armenia",countryCodes:["374"],isoCode2:"AM",isoCode3:"ARM"},{country:"Aruba",countryCodes:["297"],isoCode2:"AW",isoCode3:"ABW"},{country:"Australia",countryCodes:["61"],isoCode2:"AU",isoCode3:"AUS"},{country:"Austria",countryCodes:["43"],isoCode2:"AT",isoCode3:"AUT"},{country:"Azerbaijan",countryCodes:["994"],isoCode2:"AZ",isoCode3:"AZE"},{country:"Bahamas",countryCodes:["1-242"],isoCode2:"BS",isoCode3:"BHS"},{country:"Bahrain",countryCodes:["973"],isoCode2:"BH",isoCode3:"BHR"},{country:"Bangladesh",countryCodes:["880"],isoCode2:"BD",isoCode3:"BGD"},{country:"Barbados",countryCodes:["1-246"],isoCode2:"BB",isoCode3:"BRB"},{country:"Belarus",countryCodes:["375"],isoCode2:"BY",isoCode3:"BLR"},{country:"Belgium",countryCodes:["32"],isoCode2:"BE",isoCode3:"BEL"},{country:"Belize",countryCodes:["501"],isoCode2:"BZ",isoCode3:"BLZ"},{country:"Benin",countryCodes:["229"],isoCode2:"BJ",isoCode3:"BEN"},{country:"Bermuda",countryCodes:["1-441"],isoCode2:"BM",isoCode3:"BMU"},{country:"Bhutan",countryCodes:["975"],isoCode2:"BT",isoCode3:"BTN"},{country:"Bolivia",countryCodes:["591"],isoCode2:"BO",isoCode3:"BOL"},{country:"Bosnia and Herzegovina",countryCodes:["387"],isoCode2:"BA",isoCode3:"BIH"},{country:"Botswana",countryCodes:["267"],isoCode2:"BW",isoCode3:"BWA"},{country:"Brazil",countryCodes:["55"],isoCode2:"BR",isoCode3:"BRA"},{country:"British Indian Ocean Territory",countryCodes:["246"],isoCode2:"IO",isoCode3:"IOT"},{country:"British Virgin Islands",countryCodes:["1-284"],isoCode2:"VG",isoCode3:"VGB"},{country:"Brunei",countryCodes:["673"],isoCode2:"BN",isoCode3:"BRN"},{country:"Bulgaria",countryCodes:["359"],isoCode2:"BG",isoCode3:"BGR"},{country:"Burkina Faso",countryCodes:["226"],isoCode2:"BF",isoCode3:"BFA"},{country:"Burundi",countryCodes:["257"],isoCode2:"BI",isoCode3:"BDI"},{country:"Cambodia",countryCodes:["855"],isoCode2:"KH",isoCode3:"KHM"},{country:"Cameroon",countryCodes:["237"],isoCode2:"CM",isoCode3:"CMR"},{country:"Canada",countryCodes:["1"],isoCode2:"CA",isoCode3:"CAN"},{country:"Cape Verde",countryCodes:["238"],isoCode2:"CV",isoCode3:"CPV"},{country:"Cayman Islands",countryCodes:["1-345"],isoCode2:"KY",isoCode3:"CYM"},{country:"Central African Republic",countryCodes:["236"],isoCode2:"CF",isoCode3:"CAF"},{country:"Chad",countryCodes:["235"],isoCode2:"TD",isoCode3:"TCD"},{country:"Chile",countryCodes:["56"],isoCode2:"CL",isoCode3:"CHL"},{country:"China",countryCodes:["86"],isoCode2:"CN",isoCode3:"CHN"},{country:"Christmas Island",countryCodes:["61"],isoCode2:"CX",isoCode3:"CXR"},{country:"Cocos Islands",countryCodes:["61"],isoCode2:"CC",isoCode3:"CCK"},{country:"Colombia",countryCodes:["57"],isoCode2:"CO",isoCode3:"COL"},{country:"Comoros",countryCodes:["269"],isoCode2:"KM",isoCode3:"COM"},{country:"Cook Islands",countryCodes:["682"],isoCode2:"CK",isoCode3:"COK"},{country:"Costa Rica",countryCodes:["506"],isoCode2:"CR",isoCode3:"CRI"},{country:"Croatia",countryCodes:["385"],isoCode2:"HR",isoCode3:"HRV"},{country:"Cuba",countryCodes:["53"],isoCode2:"CU",isoCode3:"CUB"},{country:"Curacao",countryCodes:["599"],isoCode2:"CW",isoCode3:"CUW"},{country:"Cyprus",countryCodes:["357"],isoCode2:"CY",isoCode3:"CYP"},{country:"Czech Republic",countryCodes:["420"],isoCode2:"CZ",isoCode3:"CZE"},{country:"Democratic Republic of the Congo",countryCodes:["243"],isoCode2:"CD",isoCode3:"COD"},{country:"Denmark",countryCodes:["45"],isoCode2:"DK",isoCode3:"DNK"},{country:"Djibouti",countryCodes:["253"],isoCode2:"DJ",isoCode3:"DJI"},{country:"Dominica",countryCodes:["1-767"],isoCode2:"DM",isoCode3:"DMA"},{country:"Dominican Republic",countryCodes:["1-809","1-829","1-849"],isoCode2:"DO",isoCode3:"DOM"},{country:"East Timor",countryCodes:["670"],isoCode2:"TL",isoCode3:"TLS"},{country:"Ecuador",countryCodes:["593"],isoCode2:"EC",isoCode3:"ECU"},{country:"Egypt",countryCodes:["20"],isoCode2:"EG",isoCode3:"EGY"},{country:"El Salvador",countryCodes:["503"],isoCode2:"SV",isoCode3:"SLV"},{country:"Equatorial Guinea",countryCodes:["240"],isoCode2:"GQ",isoCode3:"GNQ"},{country:"Eritrea",countryCodes:["291"],isoCode2:"ER",isoCode3:"ERI"},{country:"Estonia",countryCodes:["372"],isoCode2:"EE",isoCode3:"EST"},{country:"Ethiopia",countryCodes:["251"],isoCode2:"ET",isoCode3:"ETH"},{country:"Falkland Islands",countryCodes:["500"],isoCode2:"FK",isoCode3:"FLK"},{country:"Faroe Islands",countryCodes:["298"],isoCode2:"FO",isoCode3:"FRO"},{country:"Fiji",countryCodes:["679"],isoCode2:"FJ",isoCode3:"FJI"},{country:"Finland",countryCodes:["358"],isoCode2:"FI",isoCode3:"FIN"},{country:"France",countryCodes:["33"],isoCode2:"FR",isoCode3:"FRA"},{country:"French Polynesia",countryCodes:["689"],isoCode2:"PF",isoCode3:"PYF"},{country:"Gabon",countryCodes:["241"],isoCode2:"GA",isoCode3:"GAB"},{country:"Gambia",countryCodes:["220"],isoCode2:"GM",isoCode3:"GMB"},{country:"Georgia",countryCodes:["995"],isoCode2:"GE",isoCode3:"GEO"},{country:"Germany",countryCodes:["49"],isoCode2:"DE",isoCode3:"DEU"},{country:"Ghana",countryCodes:["233"],isoCode2:"GH",isoCode3:"GHA"},{country:"Gibraltar",countryCodes:["350"],isoCode2:"GI",isoCode3:"GIB"},{country:"Greece",countryCodes:["30"],isoCode2:"GR",isoCode3:"GRC"},{country:"Greenland",countryCodes:["299"],isoCode2:"GL",isoCode3:"GRL"},{country:"Grenada",countryCodes:["1-473"],isoCode2:"GD",isoCode3:"GRD"},{country:"Guam",countryCodes:["1-671"],isoCode2:"GU",isoCode3:"GUM"},{country:"Guatemala",countryCodes:["502"],isoCode2:"GT",isoCode3:"GTM"},{country:"Guernsey",countryCodes:["44-1481"],isoCode2:"GG",isoCode3:"GGY"},{country:"Guinea",countryCodes:["224"],isoCode2:"GN",isoCode3:"GIN"},{country:"Guinea-Bissau",countryCodes:["245"],isoCode2:"GW",isoCode3:"GNB"},{country:"Guyana",countryCodes:["592"],isoCode2:"GY",isoCode3:"GUY"},{country:"Haiti",countryCodes:["509"],isoCode2:"HT",isoCode3:"HTI"},{country:"Honduras",countryCodes:["504"],isoCode2:"HN",isoCode3:"HND"},{country:"Hong Kong",countryCodes:["852"],isoCode2:"HK",isoCode3:"HKG"},{country:"Hungary",countryCodes:["36"],isoCode2:"HU",isoCode3:"HUN"},{country:"Iceland",countryCodes:["354"],isoCode2:"IS",isoCode3:"ISL"},{country:"India",countryCodes:["91"],isoCode2:"IN",isoCode3:"IND"},{country:"Indonesia",countryCodes:["62"],isoCode2:"ID",isoCode3:"IDN"},{country:"Iran",countryCodes:["98"],isoCode2:"IR",isoCode3:"IRN"},{country:"Iraq",countryCodes:["964"],isoCode2:"IQ",isoCode3:"IRQ"},{country:"Ireland",countryCodes:["353"],isoCode2:"IE",isoCode3:"IRL"},{country:"Isle of Man",countryCodes:["44-1624"],isoCode2:"IM",isoCode3:"IMN"},{country:"Israel",countryCodes:["972"],isoCode2:"IL",isoCode3:"ISR"},{country:"Italy",countryCodes:["39"],isoCode2:"IT",isoCode3:"ITA"},{country:"Ivory Coast",countryCodes:["225"],isoCode2:"CI",isoCode3:"CIV"},{country:"Jamaica",countryCodes:["1-876"],isoCode2:"JM",isoCode3:"JAM"},{country:"Japan",countryCodes:["81"],isoCode2:"JP",isoCode3:"JPN"},{country:"Jersey",countryCodes:["44-1534"],isoCode2:"JE",isoCode3:"JEY"},{country:"Jordan",countryCodes:["962"],isoCode2:"JO",isoCode3:"JOR"},{country:"Kazakhstan",countryCodes:["7"],isoCode2:"KZ",isoCode3:"KAZ"},{country:"Kenya",countryCodes:["254"],isoCode2:"KE",isoCode3:"KEN"},{country:"Kiribati",countryCodes:["686"],isoCode2:"KI",isoCode3:"KIR"},{country:"Kosovo",countryCodes:["383"],isoCode2:"XK",isoCode3:"XKX"},{country:"Kuwait",countryCodes:["965"],isoCode2:"KW",isoCode3:"KWT"},{country:"Kyrgyzstan",countryCodes:["996"],isoCode2:"KG",isoCode3:"KGZ"},{country:"Laos",countryCodes:["856"],isoCode2:"LA",isoCode3:"LAO"},{country:"Latvia",countryCodes:["371"],isoCode2:"LV",isoCode3:"LVA"},{country:"Lebanon",countryCodes:["961"],isoCode2:"LB",isoCode3:"LBN"},{country:"Lesotho",countryCodes:["266"],isoCode2:"LS",isoCode3:"LSO"},{country:"Liberia",countryCodes:["231"],isoCode2:"LR",isoCode3:"LBR"},{country:"Libya",countryCodes:["218"],isoCode2:"LY",isoCode3:"LBY"},{country:"Liechtenstein",countryCodes:["423"],isoCode2:"LI",isoCode3:"LIE"},{country:"Lithuania",countryCodes:["370"],isoCode2:"LT",isoCode3:"LTU"},{country:"Luxembourg",countryCodes:["352"],isoCode2:"LU",isoCode3:"LUX"},{country:"Macau",countryCodes:["853"],isoCode2:"MO",isoCode3:"MAC"},{country:"Macedonia",countryCodes:["389"],isoCode2:"MK",isoCode3:"MKD"},{country:"Madagascar",countryCodes:["261"],isoCode2:"MG",isoCode3:"MDG"},{country:"Malawi",countryCodes:["265"],isoCode2:"MW",isoCode3:"MWI"},{country:"Malaysia",countryCodes:["60"],isoCode2:"MY",isoCode3:"MYS"},{country:"Maldives",countryCodes:["960"],isoCode2:"MV",isoCode3:"MDV"},{country:"Mali",countryCodes:["223"],isoCode2:"ML",isoCode3:"MLI"},{country:"Malta",countryCodes:["356"],isoCode2:"MT",isoCode3:"MLT"},{country:"Marshall Islands",countryCodes:["692"],isoCode2:"MH",isoCode3:"MHL"},{country:"Mauritania",countryCodes:["222"],isoCode2:"MR",isoCode3:"MRT"},{country:"Mauritius",countryCodes:["230"],isoCode2:"MU",isoCode3:"MUS"},{country:"Mayotte",countryCodes:["262"],isoCode2:"YT",isoCode3:"MYT"},{country:"Mexico",countryCodes:["52"],isoCode2:"MX",isoCode3:"MEX"},{country:"Micronesia",countryCodes:["691"],isoCode2:"FM",isoCode3:"FSM"},{country:"Moldova",countryCodes:["373"],isoCode2:"MD",isoCode3:"MDA"},{country:"Monaco",countryCodes:["377"],isoCode2:"MC",isoCode3:"MCO"},{country:"Mongolia",countryCodes:["976"],isoCode2:"MN",isoCode3:"MNG"},{country:"Montenegro",countryCodes:["382"],isoCode2:"ME",isoCode3:"MNE"},{country:"Montserrat",countryCodes:["1-664"],isoCode2:"MS",isoCode3:"MSR"},{country:"Morocco",countryCodes:["212"],isoCode2:"MA",isoCode3:"MAR"},{country:"Mozambique",countryCodes:["258"],isoCode2:"MZ",isoCode3:"MOZ"},{country:"Myanmar",countryCodes:["95"],isoCode2:"MM",isoCode3:"MMR"},{country:"Namibia",countryCodes:["264"],isoCode2:"NA",isoCode3:"NAM"},{country:"Nauru",countryCodes:["674"],isoCode2:"NR",isoCode3:"NRU"},{country:"Nepal",countryCodes:["977"],isoCode2:"NP",isoCode3:"NPL"},{country:"Netherlands",countryCodes:["31"],isoCode2:"NL",isoCode3:"NLD"},{country:"Netherlands Antilles",countryCodes:["599"],isoCode2:"AN",isoCode3:"ANT"},{country:"New Caledonia",countryCodes:["687"],isoCode2:"NC",isoCode3:"NCL"},{country:"New Zealand",countryCodes:["64"],isoCode2:"NZ",isoCode3:"NZL"},{country:"Nicaragua",countryCodes:["505"],isoCode2:"NI",isoCode3:"NIC"},{country:"Niger",countryCodes:["227"],isoCode2:"NE",isoCode3:"NER"},{country:"Nigeria",countryCodes:["234"],isoCode2:"NG",isoCode3:"NGA"},{country:"Niue",countryCodes:["683"],isoCode2:"NU",isoCode3:"NIU"},{country:"North Korea",countryCodes:["850"],isoCode2:"KP",isoCode3:"PRK"},{country:"Northern Mariana Islands",countryCodes:["1-670"],isoCode2:"MP",isoCode3:"MNP"},{country:"Norway",countryCodes:["47"],isoCode2:"NO",isoCode3:"NOR"},{country:"Oman",countryCodes:["968"],isoCode2:"OM",isoCode3:"OMN"},{country:"Pakistan",countryCodes:["92"],isoCode2:"PK",isoCode3:"PAK"},{country:"Palau",countryCodes:["680"],isoCode2:"PW",isoCode3:"PLW"},{country:"Palestine",countryCodes:["970"],isoCode2:"PS",isoCode3:"PSE"},{country:"Panama",countryCodes:["507"],isoCode2:"PA",isoCode3:"PAN"},{country:"Papua New Guinea",countryCodes:["675"],isoCode2:"PG",isoCode3:"PNG"},{country:"Paraguay",countryCodes:["595"],isoCode2:"PY",isoCode3:"PRY"},{country:"Peru",countryCodes:["51"],isoCode2:"PE",isoCode3:"PER"},{country:"Philippines",countryCodes:["63"],isoCode2:"PH",isoCode3:"PHL"},{country:"Pitcairn",countryCodes:["64"],isoCode2:"PN",isoCode3:"PCN"},{country:"Poland",countryCodes:["48"],isoCode2:"PL",isoCode3:"POL"},{country:"Portugal",countryCodes:["351"],isoCode2:"PT",isoCode3:"PRT"},{country:"Puerto Rico",countryCodes:["1-787","1-939"],isoCode2:"PR",isoCode3:"PRI"},{country:"Qatar",countryCodes:["974"],isoCode2:"QA",isoCode3:"QAT"},{country:"Republic of the Congo",countryCodes:["242"],isoCode2:"CG",isoCode3:"COG"},{country:"Reunion",countryCodes:["262"],isoCode2:"RE",isoCode3:"REU"},{country:"Romania",countryCodes:["40"],isoCode2:"RO",isoCode3:"ROU"},{country:"Russia",countryCodes:["7"],isoCode2:"RU",isoCode3:"RUS"},{country:"Rwanda",countryCodes:["250"],isoCode2:"RW",isoCode3:"RWA"},{country:"Saint Barthelemy",countryCodes:["590"],isoCode2:"BL",isoCode3:"BLM"},{country:"Saint Helena",countryCodes:["290"],isoCode2:"SH",isoCode3:"SHN"},{country:"Saint Kitts and Nevis",countryCodes:["1-869"],isoCode2:"KN",isoCode3:"KNA"},{country:"Saint Lucia",countryCodes:["1-758"],isoCode2:"LC",isoCode3:"LCA"},{country:"Saint Martin",countryCodes:["590"],isoCode2:"MF",isoCode3:"MAF"},{country:"Saint Pierre and Miquelon",countryCodes:["508"],isoCode2:"PM",isoCode3:"SPM"},{country:"Saint Vincent and the Grenadines",countryCodes:["1-784"],isoCode2:"VC",isoCode3:"VCT"},{country:"Samoa",countryCodes:["685"],isoCode2:"WS",isoCode3:"WSM"},{country:"San Marino",countryCodes:["378"],isoCode2:"SM",isoCode3:"SMR"},{country:"Sao Tome and Principe",countryCodes:["239"],isoCode2:"ST",isoCode3:"STP"},{country:"Saudi Arabia",countryCodes:["966"],isoCode2:"SA",isoCode3:"SAU"},{country:"Senegal",countryCodes:["221"],isoCode2:"SN",isoCode3:"SEN"},{country:"Serbia",countryCodes:["381"],isoCode2:"RS",isoCode3:"SRB"},{country:"Seychelles",countryCodes:["248"],isoCode2:"SC",isoCode3:"SYC"},{country:"Sierra Leone",countryCodes:["232"],isoCode2:"SL",isoCode3:"SLE"},{country:"Singapore",countryCodes:["65"],isoCode2:"SG",isoCode3:"SGP"},{country:"Sint Maarten",countryCodes:["1-721"],isoCode2:"SX",isoCode3:"SXM"},{country:"Slovakia",countryCodes:["421"],isoCode2:"SK",isoCode3:"SVK"},{country:"Slovenia",countryCodes:["386"],isoCode2:"SI",isoCode3:"SVN"},{country:"Solomon Islands",countryCodes:["677"],isoCode2:"SB",isoCode3:"SLB"},{country:"Somalia",countryCodes:["252"],isoCode2:"SO",isoCode3:"SOM"},{country:"South Africa",countryCodes:["27"],isoCode2:"ZA",isoCode3:"ZAF"},{country:"South Korea",countryCodes:["82"],isoCode2:"KR",isoCode3:"KOR"},{country:"South Sudan",countryCodes:["211"],isoCode2:"SS",isoCode3:"SSD"},{country:"Spain",countryCodes:["34"],isoCode2:"ES",isoCode3:"ESP"},{country:"Sri Lanka",countryCodes:["94"],isoCode2:"LK",isoCode3:"LKA"},{country:"Sudan",countryCodes:["249"],isoCode2:"SD",isoCode3:"SDN"},{country:"Suriname",countryCodes:["597"],isoCode2:"SR",isoCode3:"SUR"},{country:"Svalbard and Jan Mayen",countryCodes:["47"],isoCode2:"SJ",isoCode3:"SJM"},{country:"Swaziland",countryCodes:["268"],isoCode2:"SZ",isoCode3:"SWZ"},{country:"Sweden",countryCodes:["46"],isoCode2:"SE",isoCode3:"SWE"},{country:"Switzerland",countryCodes:["41"],isoCode2:"CH",isoCode3:"CHE"},{country:"Syria",countryCodes:["963"],isoCode2:"SY",isoCode3:"SYR"},{country:"Taiwan",countryCodes:["886"],isoCode2:"TW",isoCode3:"TWN"},{country:"Tajikistan",countryCodes:["992"],isoCode2:"TJ",isoCode3:"TJK"},{country:"Tanzania",countryCodes:["255"],isoCode2:"TZ",isoCode3:"TZA"},{country:"Thailand",countryCodes:["66"],isoCode2:"TH",isoCode3:"THA"},{country:"Togo",countryCodes:["228"],isoCode2:"TG",isoCode3:"TGO"},{country:"Tokelau",countryCodes:["690"],isoCode2:"TK",isoCode3:"TKL"},{country:"Tonga",countryCodes:["676"],isoCode2:"TO",isoCode3:"TON"},{country:"Trinidad and Tobago",countryCodes:["1-868"],isoCode2:"TT",isoCode3:"TTO"},{country:"Tunisia",countryCodes:["216"],isoCode2:"TN",isoCode3:"TUN"},{country:"Turkey",countryCodes:["90"],isoCode2:"TR",isoCode3:"TUR"},{country:"Turkmenistan",countryCodes:["993"],isoCode2:"TM",isoCode3:"TKM"},{country:"Turks and Caicos Islands",countryCodes:["1-649"],isoCode2:"TC",isoCode3:"TCA"},{country:"Tuvalu",countryCodes:["688"],isoCode2:"TV",isoCode3:"TUV"},{country:"U.S. Virgin Islands",countryCodes:["1-340"],isoCode2:"VI",isoCode3:"VIR"},{country:"Uganda",countryCodes:["256"],isoCode2:"UG",isoCode3:"UGA"},{country:"Ukraine",countryCodes:["380"],isoCode2:"UA",isoCode3:"UKR"},{country:"United Arab Emirates",countryCodes:["971"],isoCode2:"AE",isoCode3:"ARE"},{country:"United Kingdom",countryCodes:["44"],isoCode2:"GB",isoCode3:"GBR"},{country:"United States",countryCodes:["1"],isoCode2:"US",isoCode3:"USA"},{country:"Uruguay",countryCodes:["598"],isoCode2:"UY",isoCode3:"URY"},{country:"Uzbekistan",countryCodes:["998"],isoCode2:"UZ",isoCode3:"UZB"},{country:"Vanuatu",countryCodes:["678"],isoCode2:"VU",isoCode3:"VUT"},{country:"Vatican",countryCodes:["379"],isoCode2:"VA",isoCode3:"VAT"},{country:"Venezuela",countryCodes:["58"],isoCode2:"VE",isoCode3:"VEN"},{country:"Vietnam",countryCodes:["84"],isoCode2:"VN",isoCode3:"VNM"},{country:"Wallis and Futuna",countryCodes:["681"],isoCode2:"WF",isoCode3:"WLF"},{country:"Western Sahara",countryCodes:["212"],isoCode2:"EH",isoCode3:"ESH"},{country:"Yemen",countryCodes:["967"],isoCode2:"YE",isoCode3:"YEM"},{country:"Zambia",countryCodes:["260"],isoCode2:"ZM",isoCode3:"ZMB"},{country:"Zimbabwe",countryCodes:["263"],isoCode2:"ZW",isoCode3:"ZWE"}],t.default=t.codes},function(e,t,i){var o=i(9),n=i(10);e.exports=function(e,t){return n(o,e,t)}},function(e,t){var i=self.crypto||self.msCrypto;e.exports=function(e){return i.getRandomValues(new Uint8Array(e))}},function(e,t){e.exports=function(e,t,i){for(var o=(2<<Math.log(t.length-1)/Math.LN2)-1,n=Math.ceil(1.6*o*i/t.length),s="";;)for(var a=e(n),r=0;r<n;r++){var d=a[r]&o;if(t[d]&&(s+=t[d]).length===i)return s}}}]);
+    window.appointlyClient = AppointlyBookingClient.default;
+    window.appointlyConfig = appointlyConfig;
+    appointlyClient.init(window.appointlyConfig);
+  } else {
+    console.log("Appointly Client Already Added, Skipping")
+  }
+}

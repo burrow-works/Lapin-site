@@ -1,0 +1,2799 @@
+
+(function() {
+  // Read now: document.currentScript is set only while this runs.
+  const sitegptScriptLanguage = document.currentScript && document.currentScript.getAttribute('data-language');
+  const sitegptLanguages = null;
+  // The owner's multilingual flag: the visitor's explicit language is
+  // passed on even before the owner first saves languages, so the widget
+  // can pick it when they do (Codex R6 on #986).
+  const sitegptMultilingual = true;
+  // The visitor's language among the chatbot's (#986), in the order the
+  // widget's own loader uses (pickVisitorLanguage): the embed's
+  // data-language, the page's own language, the browser's languages,
+  // then the chatbot's default. The bubble and the opened widget agree.
+  // The language the visitor picked in the widget's menu (#1265 item 3).
+  // The widget keeps it on its own origin and tells this page (the
+  // sitegpt:language message below); this page keeps the code only, like
+  // the bubble's dismissed flag, so a later visit greets them in it.
+  let sitegptChosenLanguageCode = null;
+  function sitegptChosenLanguage() {
+    if (sitegptChosenLanguageCode) return sitegptChosenLanguageCode;
+    try {
+      return localStorage.getItem('sitegpt-language-d65d94d2-87dd-443d-a756-ae2870490002');
+    } catch (e) {
+      return null;
+    }
+  }
+  function sitegptVisitorLanguage() {
+    if (!sitegptLanguages) return null;
+    const candidates = [sitegptChosenLanguage(), sitegptScriptLanguage, document.documentElement && document.documentElement.lang].concat(Array.prototype.slice.call(navigator.languages || [navigator.language]));
+    for (const tag of candidates) {
+      if (typeof tag !== 'string') continue;
+      const code = tag.trim().toLowerCase().split(/[-_]/)[0];
+      if (sitegptLanguages.supported.indexOf(code) !== -1) return code;
+    }
+    return sitegptLanguages.default;
+  }
+  // What the widget is told: the explicit choices in order (the visitor's
+  // choice this page kept, the embed's data-language, then the page's own
+  // language), never a fallback the bubble resolved. The widget adds the
+  // browser's languages, so the bubble and the opened widget pick from
+  // the same list, and it picks again when the owner's languages change
+  // (Codex R3 and R4 on #986). The kept choice goes first so a widget
+  // whose own storage is blocked opens in the language the bubble shows
+  // (Codex R1 on #1275); a widget that kept its own still reads it first.
+  function sitegptRequestedLanguage() {
+    if (!sitegptMultilingual) return null;
+    const candidates = [sitegptChosenLanguage(), sitegptScriptLanguage, document.documentElement && document.documentElement.lang];
+    const codes = [];
+    for (const tag of candidates) {
+      if (typeof tag !== 'string' || tag.trim() === '') continue;
+      const code = tag.trim().toLowerCase().split(/[-_]/)[0];
+      if (codes.indexOf(code) === -1) codes.push(code);
+    }
+    return codes.length > 0 ? codes.join(',') : null;
+  }
+  // The owner's own bubble text, kept to switch back to it.
+  let sitegptOwnTooltipMarkup = null;
+  // The bubble carries the language of the text it shows (a translation,
+  // else the owner's own), so a screen reader on a page in another
+  // language reads it right (Codex R5 on #986). Run again when the
+  // visitor picks a language in the widget (#1265 item 3).
+  function sitegptApplyTooltipLanguage(root) {
+    if (!sitegptLanguages || !root) return;
+    const textEl = root.querySelector('.sitegpt-tooltip[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .tooltip-text');
+    if (!textEl) return;
+    const language = sitegptVisitorLanguage();
+    const translated = language && sitegptLanguages.tooltips[language];
+    if (translated) {
+      textEl.innerHTML = translated;
+    } else if (sitegptOwnTooltipMarkup !== null) {
+      textEl.innerHTML = sitegptOwnTooltipMarkup;
+    }
+    textEl.setAttribute('lang', translated ? language : sitegptLanguages.ownTooltipLanguage);
+  }
+  function init() {
+    let iframeLoaded = false;
+    let iframeReady = false; // True when React app is hydrated and ready for SDK messages
+    let floatingIframeCreated = false;
+    let pendingMessages = []; // Queue for messages waiting for iframe to load
+    let bootScanReady = false; // scanEmbeddedContainers inert until innerInit
+    // The search bar takes questions only once this init has booted
+    // (Codex R5 on #1341): its inline chats exist and the widget's
+    // messages (close, Escape, unavailable) have a receiver. Before that
+    // the site's own search runs, as on a page without SiteGPT.
+    let searchReady = false;
+    // Idempotent SDK config (css, user email, context) retained per
+    // chatbot and re-delivered on EVERY iframe's sitegpt:ready: a
+    // document that (re)loads — reset, in-widget refresh, an embed
+    // mounted mid-session by an SPA navigation — gets the current
+    // config without replaying the command queues. Window-keyed so a
+    // widget:reload's fresh init keeps it.
+    const retainedConfigKey = 'sitegptRetainedConfig_d65d94d2-87dd-443d-a756-ae2870490002';
+    window[retainedConfigKey] = window[retainedConfigKey] || {};
+    const retainedConfig = window[retainedConfigKey];
+    // Global commands retain in a SHARED store (Codex R5): on a
+    // multi-chatbot page each loader handles the global queue in turn,
+    // and per-chatbot retention would strand the config in whichever
+    // loader ran it — every loader's ready handler reads the shared
+    // store, so every chatbot's (re)loaded iframes come up configured.
+    const globalRetainedKey = 'sitegptRetainedConfig_global';
+    window[globalRetainedKey] = window[globalRetainedKey] || {};
+    const globalRetainedConfig = window[globalRetainedKey];
+
+    // The identity the host set, as the widget documents end up with it.
+    // A per-chatbot identity wins over a global one (the documents get
+    // the global retained config first, then the per-chatbot one). In
+    // each lane, a command still waiting in the queue is newer than the
+    // retained one: queues drain only on the first iframe load, so an
+    // identity pushed before the script loaded is still queued when the
+    // first iframe is created.
+    function sitegptSignedIdentity(widgetQueue, retained, globalQueue, globalRetained) {
+      function queued(queue) {
+        var found = null;
+        for (var i = 0; i < (queue ? queue.length : 0); i++) {
+          var cmd = queue[i];
+          if (Array.isArray(cmd) && cmd[0] === 'set' && cmd[1] === 'user:email' &&
+              Array.isArray(cmd[2]) && typeof cmd[2][0] === 'string' && typeof cmd[2][1] === 'string') {
+            found = { email: cmd[2][0], signature: cmd[2][1] };
+          }
+        }
+        return found;
+      }
+      function kept(store) {
+        var message = store && store['set:user:email'];
+        var payload = message && message.payload;
+        if (payload && typeof payload.email === 'string' && typeof payload.signature === 'string') {
+          return { email: payload.email, signature: payload.signature };
+        }
+        return null;
+      }
+      return queued(widgetQueue) || kept(retained) || queued(globalQueue) || kept(globalRetained);
+    }
+
+    // src with the identity set on it; src unchanged without one. An
+    // identity only ever REPLACES the one in the URL: there is no
+    // sign-out command, so no identity means "nothing to change".
+    //
+    // The identity goes in the URL FRAGMENT (#935): a browser never sends
+    // the fragment to a server, so the visitor's email reaches only the
+    // widget, which hands it to Convex. The query keeps no identity (an
+    // older script put it there). With a fragment, setting the same src
+    // again would only move to the fragment, not reload the document (a
+    // second reset would do nothing), so every such src also gets a new
+    // identity_load value: each load is a real navigation.
+    function sitegptWithSignedIdentity(src, identity) {
+      if (!identity) {
+        return src;
+      }
+      try {
+        var url = new URL(src);
+        url.searchParams.delete('user_email');
+        url.searchParams.delete('user_email_signature');
+        sitegptIdentityLoads += 1;
+        url.searchParams.set('identity_load', Date.now().toString(36) + '.' + sitegptIdentityLoads);
+        var fragment = new URLSearchParams(url.hash.replace(/^#/, ''));
+        fragment.set('user_email', identity.email);
+        fragment.set('user_email_signature', identity.signature);
+        url.hash = fragment.toString();
+        return url.toString();
+      } catch (e) {
+        return src;
+      }
+    }
+    var sitegptIdentityLoads = 0;
+
+    // The identity a widget document was loaded with (its src fragment),
+    // or null.
+    function sitegptSignedIdentityIn(src) {
+      try {
+        var fragment = new URLSearchParams(new URL(src).hash.replace(/^#/, ''));
+        var email = fragment.get('user_email');
+        var signature = fragment.get('user_email_signature');
+        return email && signature ? { email: email, signature: signature } : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+
+    // Makes these the options every search bar of the chatbot uses, and
+    // makes sure the chatbot's listeners are on the window. An
+    // initialization calls it as it becomes the active one.
+    // options: { canAsk(): boolean, ask(question): void,
+    //            language(): string | null, placeholderFor(language): string,
+    //            color: string, textColor: string }
+    function sitegptRegisterSearchBars(win, chatbotId, options) {
+      win['sitegptSearchOptions_' + chatbotId] = options;
+      if (!win['sitegptSearchListening_' + chatbotId]) {
+        win['sitegptSearchListening_' + chatbotId] = true;
+        win.addEventListener('submit', function(event) {
+          var form = sitegptSearchBarOf(event.target, chatbotId, 'FORM');
+          if (!form) return;
+          sitegptAskFromSearchBar(sitegptSearchFieldOf(form), event, win['sitegptSearchOptions_' + chatbotId]);
+        }, true);
+        // A click on a bar form's submit button: a site whose button
+        // cancels the submit and runs its own search in a click handler
+        // must not run it first (Codex R14). Enter, the submit event and
+        // this click are every way a form starts a search.
+        win.addEventListener('click', function(event) {
+          var form = sitegptBarFormOfSubmitControl(event.target, chatbotId);
+          if (!form) return;
+          sitegptAskFromSearchBar(sitegptSearchFieldOf(form), event, win['sitegptSearchOptions_' + chatbotId]);
+        }, true);
+        win.addEventListener('keydown', function(event) {
+          if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+          // Enter in a bar's own field, or in the text field of a bar form:
+          // a site whose field handles Enter itself (and never submits)
+          // must not run its search first (Codex R12 on #1341).
+          var field = sitegptSearchBarOf(event.target, chatbotId, 'FIELD') ||
+            sitegptFieldOfBarForm(event.target, chatbotId);
+          if (!field) return;
+          sitegptAskFromSearchBar(field, event, win['sitegptSearchOptions_' + chatbotId]);
+        }, true);
+      }
+    }
+
+    // Registers the options (see above), then draws any empty bar. Safe
+    // to call on every page change.
+    function sitegptBindSearchBars(win, doc, chatbotId, options) {
+      sitegptRegisterSearchBars(win, chatbotId, options);
+      var bars = doc.querySelectorAll('[data-sitegpt-search="' + chatbotId + '"]');
+      Array.prototype.forEach.call(bars, function(bar) {
+        if (bar.tagName === 'FORM' || bar.tagName === 'INPUT' || bar.tagName === 'TEXTAREA') return;
+        // Drawn and still there: only its words may need to follow the
+        // visitor's language (Codex R11 on #1341); what they typed stays.
+        // An SPA that cleared the drawn form gets it back on the next scan
+        // (Codex R5).
+        var drawn = bar.querySelector('form.sitegpt-search-form');
+        if (drawn) {
+          var drawnField = drawn.querySelector('input');
+          if (drawnField) sitegptApplySearchText(bar, drawnField, options);
+          return;
+        }
+        if (bar.firstElementChild || bar.textContent.trim()) {
+          if (!bar._sitegptSearchWarned) {
+            bar._sitegptSearchWarned = true;
+            console.warn('SiteGPT: data-sitegpt-search goes on a form, a text field or an empty element.');
+          }
+          return;
+        }
+        // The drawn form carries the chatbot's attribute itself, so the
+        // window listener handles it like an owner's form.
+        bar.appendChild(sitegptDrawSearchForm(bar, chatbotId, options));
+      });
+    }
+
+    // The bar an event belongs to, or null. FORM: the submitted form is
+    // a bar. FIELD: the target is a bar's own text field (a field inside
+    // a bar form is handled by its form's submit instead).
+    function sitegptSearchBarOf(target, chatbotId, kind) {
+      if (!target || !target.getAttribute) return null;
+      if (target.getAttribute('data-sitegpt-search') !== chatbotId) return null;
+      if (kind === 'FORM') return target.tagName === 'FORM' ? target : null;
+      return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' ? target : null;
+    }
+
+    // The bar form whose submit button (or something inside it, like its
+    // icon) was clicked, else null. Only controls that submit the form, by
+    // the browser's own reading of the type (a <button> with no type or an
+    // unknown one submits): type submit, or an image input.
+    function sitegptBarFormOfSubmitControl(target, chatbotId) {
+      var control = target && target.closest ? target.closest('button, input[type="submit"], input[type="image"]') : null;
+      if (!control || !control.form) return null;
+      if (control.type !== 'submit' && control.type !== 'image') return null;
+      var form = control.form;
+      return form.getAttribute && form.getAttribute('data-sitegpt-search') === chatbotId ? form : null;
+    }
+
+    // The target, when it is the text field of a bar form (the field the
+    // form's submit would read), else null.
+    function sitegptFieldOfBarForm(target, chatbotId) {
+      var form = target && target.form;
+      if (!form || !form.getAttribute) return null;
+      if (form.getAttribute('data-sitegpt-search') !== chatbotId) return null;
+      return sitegptSearchFieldOf(form) === target ? target : null;
+    }
+
+    function sitegptSearchFieldOf(form) {
+      return form.querySelector('input[type="search"], input[type="text"], input:not([type]), textarea');
+    }
+
+    function sitegptAskFromSearchBar(field, event, options) {
+      if (!field || !options) return;
+      var question = (field.value || '').trim();
+      if (!question) return;
+      if (!options.canAsk()) return;
+      // SiteGPT takes the question: the site's own search must not run,
+      // neither the browser's submit nor the site's script handlers.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      options.ask(question);
+      // Only the field SiteGPT drew is cleared. An owner's own field keeps
+      // the question, as a search box does: its page may hold the value in
+      // its own state (a React value={query}), so clearing the DOM alone
+      // would come back on the next render, and telling the page would
+      // run the page's own handlers (Codex R15 on #1341).
+      if (field._sitegptDrawn) field.value = '';
+    }
+
+    // The drawn field's words, in one place for drawing and for every
+    // later scan: the owner's data-placeholder, else the message-box text
+    // in the visitor's language (lang set only then). The typed value is
+    // never touched.
+    function sitegptApplySearchText(bar, field, options) {
+      var own = bar.getAttribute('data-placeholder');
+      var language = own ? null : options.language();
+      var placeholder = own || options.placeholderFor(language);
+      if (field.placeholder !== placeholder) field.placeholder = placeholder;
+      field.setAttribute('aria-label', placeholder);
+      if (language) field.setAttribute('lang', language);
+      else field.removeAttribute('lang');
+    }
+
+    // The drawn bar speaks the visitor's language: the owner's own
+    // message-box text in it (data-placeholder overrides), and the
+    // composer's send icon instead of an English word on the button
+    // (data-button-text shows the owner's word instead).
+    function sitegptDrawSearchForm(bar, chatbotId, options) {
+      var doc = bar.ownerDocument;
+      var form = doc.createElement('form');
+      form.setAttribute('role', 'search');
+      form.setAttribute('data-sitegpt-search', chatbotId);
+      form.className = 'sitegpt-search-form';
+      form.style.cssText = 'display:flex;gap:8px;width:100%;box-sizing:border-box;font:inherit;margin:0;';
+      // A drawn form has no site search behind it: it never navigates,
+      // even when SiteGPT cannot take the question.
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+      });
+      var field = doc.createElement('input');
+      field._sitegptDrawn = true;
+      field.type = 'search';
+      field.setAttribute('enterkeyhint', 'send');
+      sitegptApplySearchText(bar, field, options);
+      // 16px keeps iOS Safari from zooming the page on focus; the border
+      // is 4.97:1 on white (WCAG 1.4.11).
+      field.style.cssText = 'flex:1;min-width:0;box-sizing:border-box;padding:10px 14px;border:1px solid #667085;border-radius:8px;background:#fff;color:#101828;font:inherit;font-size:16px;line-height:1.4;';
+      var button = doc.createElement('button');
+      button.type = 'submit';
+      var buttonText = bar.getAttribute('data-button-text');
+      if (buttonText) {
+        button.textContent = buttonText;
+      } else {
+        // Same name as the chat's own send button.
+        button.setAttribute('aria-label', 'Send');
+        button.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="display:block"><path d="M18.657 2.924c.444-1.241-.755-2.44-1.997-1.997L1.87 6.21c-1.472.525-1.345 2.648.18 2.995l5.944 1.335 3.165-3.26a.833.833 0 1 1 1.196 1.161l-3.263 3.36 1.288 5.734c.346 1.524 2.47 1.651 2.995.18l5.282-14.79Z"/></svg>';
+      }
+      button.style.cssText = 'flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;padding:10px 14px;border:0;border-radius:8px;font:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer;';
+      button.style.background = options.color;
+      button.style.color = options.textColor;
+      form.appendChild(field);
+      form.appendChild(button);
+      return form;
+    }
+
+    // The signed identity a chatbot's widgets get: its own over the
+    // shared one, a queued command over a retained one. It goes into the
+    // URL fragment of every widget document this script loads (first
+    // load, reset), so the widget switches users before it picks the
+    // conversation: the previous user's conversation is never opened.
+    // The fragment reaches no server (#935).
+    function signedIdentityFor(id) {
+      return sitegptSignedIdentity(
+        window.$sitegpt_widget && window.$sitegpt_widget[id],
+        window['sitegptRetainedConfig_' + id] || {},
+        window.$sitegpt,
+        globalRetainedConfig
+      );
+    }
+    function withSignedIdentity(src, id) {
+      // Only this script's own chatbot is told its language: on a page
+      // with several chatbots, this script also reloads the others'
+      // widgets, which keep their own choice, or none (Codex R3 and R4).
+      // A widget that already has its language keeps it.
+      const language = !id || id === 'd65d94d2-87dd-443d-a756-ae2870490002' ? sitegptRequestedLanguage() : null;
+      if (language) {
+        try {
+          const withLanguage = new URL(src, window.location.href);
+          if (!withLanguage.searchParams.has('lang')) {
+            withLanguage.searchParams.set('lang', language);
+            src = withLanguage.toString();
+          }
+        } catch (e) {}
+      }
+      return sitegptWithSignedIdentity(src, signedIdentityFor(id || chatbotId));
+    }
+    function retainAndBroadcast(message, isGlobal) {
+      const store = isGlobal ? globalRetainedConfig : retainedConfig;
+      if (message.type === 'set:css') {
+        // The widget document APPLIES css cumulatively (each set:css
+        // appends a style tag), so retention must keep the whole ordered
+        // list — last-write-only silently dropped earlier css from every
+        // reloaded document (adversary R4). Dedupe by CONTENT, keeping
+        // the newest occurrence: for cumulative css the last position
+        // governs the cascade (A,B,A applies like B,A), so this is
+        // effect-equivalent and bounds the list by DISTINCT payloads —
+        // a site alternating two themes per route stays at two entries
+        // instead of growing forever (adversary R7). Known residual,
+        // accepted: at-layer priority is fixed by FIRST declaration
+        // order, so distinct payloads declaring different css layers
+        // could order layers differently in a replayed document than
+        // the live one — exotic enough to not carry the machinery.
+        const cssList = store[message.type] || [];
+        const messageJson = JSON.stringify(message.payload);
+        const deduped = cssList.filter((prior) => JSON.stringify(prior.payload) !== messageJson);
+        deduped.push(message);
+        store[message.type] = deduped;
+      } else {
+        store[message.type] = message;
+      }
+      const iframes = getAllIframes(!isGlobal);
+      iframes.forEach((iframe) => {
+        if (iframe && iframe.contentWindow && iframe._sitegptReady === true) {
+          try {
+            iframe.contentWindow.postMessage(message, 'https://widget.sitegpt.ai');
+          } catch (e) {
+            console.error('SiteGPT: Failed to send config:', e);
+          }
+        }
+        // Not-ready iframes get it from their own sitegpt:ready.
+      });
+    }
+    // Set when a user-initiated open had to CREATE the iframe: the composer
+    // focus request can only be honored after React hydrates, so it is
+    // delivered on the 'sitegpt:ready' signal instead of at onload.
+    let pendingFocusRequest = false;
+    // The host-page element focused when the widget opened. closeChat
+    // returns focus here for custom-launcher installs (hideBubble), which
+    // have no built-in toggle button to land on.
+    let lastOpenerElement = null;
+    let resetGeneration = 0; // Incremented on each reset to invalidate stale onload handlers
+    const originalPush = Array.prototype.push;
+    const hideBubble = false;
+    const hideButton = true;
+    const initiallyOpen = false;
+    const chatbotId = 'd65d94d2-87dd-443d-a756-ae2870490002';
+    const loadStrategy = 'on-interaction';
+
+    // Allowed Domains (Settings > General): when the list is set, only
+    // boot on those domains (each covers its subdomains) or on the brand
+    // host's own family — subdomain-inclusive, because the dashboard
+    // preview can live on a subdomain of the script-serving host. The
+    // widget document independently enforces this with a frame-ancestors
+    // CSP; this gate exists so a disallowed site gets no dead bubble and
+    // the console says WHY.
+    const allowedDomains = [];
+    if (allowedDomains.length > 0) {
+      const pageHost = location.hostname.toLowerCase();
+      const brandHost = "sitegpt.ai";
+      const permitted = pageHost === brandHost ||
+        pageHost.endsWith('.' + brandHost) ||
+        allowedDomains.some(function(domain) {
+          return pageHost === domain || pageHost.endsWith('.' + domain);
+        });
+      if (!permitted) {
+        console.warn('SiteGPT: the chat widget is not enabled for "' + pageHost + '". Add this domain under Settings > General > Allowed Domains in the SiteGPT dashboard.');
+        return;
+      }
+    }
+
+    // Excluded Pages (Settings > General): the FLOATING launcher stays
+    // off matching pathnames and the chat never auto-opens there. A
+    // display preference, not a security boundary — inline embeds and
+    // custom launchers (hideBubble + SDK) are deliberately unaffected.
+    // The matching rule mirrors pathIsExcluded in
+    // convex/lib/excludedPaths.ts; a unit test runs both against the
+    // same table so the copies cannot drift.
+    const excludedPaths = [];
+    // LOCKSTEP-EXTRACTED: tests/unit/excluded-paths.test.ts lifts this
+    // function's source verbatim (marker to marker) and runs it against
+    // the same table as the TS pathIsExcluded — keep it standalone (no
+    // closures, and no regexes or backslashes: template-literal escaping
+    // would make this source file and the served script disagree).
+    // sitegptPathMatchesExcluded:START
+    function sitegptPathMatchesExcluded(pathname, patterns) {
+      if (patterns.length === 0) return false;
+      var parts = String(pathname).toLowerCase().split('/');
+      var kept = [];
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i] !== '') kept.push(parts[i]);
+      }
+      var path = '/' + kept.join('/');
+      for (var j = 0; j < patterns.length; j++) {
+        var pattern = patterns[j];
+        if (pattern.slice(-2) === '/*') {
+          var prefix = pattern.slice(0, -2);
+          if (path === prefix || path.indexOf(prefix + '/') === 0) return true;
+        } else if (path === pattern) {
+          return true;
+        }
+      }
+      return false;
+    }
+    // sitegptPathMatchesExcluded:END
+    function pathIsExcluded() {
+      return sitegptPathMatchesExcluded(location.pathname, excludedPaths);
+    }
+    // Excluded Pages manages ONLY the built-in floating flow. Custom
+    // launchers own their own placement — hideBubble (SDK-only) and
+    // hideButton (documented custom-trigger pattern) installs are
+    // exempt, as are pages with the legacy id-based inline container
+    // (innerInit never creates a floating widget there, and the reopen
+    // below must not conjure one).
+    // null until innerInit decides; the DOM read covers earlier calls.
+    var idContainerSuppressedFloating = null;
+    function exclusionManagesThisInstall() {
+      // The id-container verdict is CAPTURED when innerInit makes it
+      // (adversary R5: a legacy container mounted later must not exempt
+      // a floating launcher that was already created — innerInit decided
+      // against suppression, so the exclusion still manages it).
+      var idContainer =
+        idContainerSuppressedFloating === null
+          ? !!document.getElementById('sitegpt-chat-widget')
+          : idContainerSuppressedFloating;
+      return (
+        excludedPaths.length > 0 &&
+        !hideBubble &&
+        !hideButton &&
+        !idContainer
+      );
+    }
+    // Show/hide the floating launcher as SPA navigation crosses the
+    // excluded-pages boundary; entering an excluded page also closes an
+    // open floating chat — WITHOUT recording a visitor-explicit close
+    // (no localStorage write): transiting through /checkout must not
+    // convert a mid-conversation "open" into "explicitly closed", which
+    // would suppress restore and auto-open everywhere after. Custom
+    // launchers (hideBubble + SDK) are exempt: the site's own code
+    // decides where the chat runs. Runs on every URL change.
+    function applyPathExclusion() {
+      if (!exclusionManagesThisInstall()) return;
+      var excluded = pathIsExcluded();
+      var button = document.querySelector('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]');
+      var tooltip = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+      var shouldShowBubble = window.innerWidth >= 640 || !false;
+      if (excluded) {
+        if (button) button.style.display = 'none';
+        if (tooltip) tooltip.style.display = 'none';
+        var iframe = getFloatingIframe();
+        if (iframe && iframe.style.display !== 'none') {
+          closeChat({ preserveSavedState: true });
+        }
+      } else {
+        // Keep the boot restore's promise: the SAVED STATE is the one
+        // owner of open-intent (Codex R2/R3 + adversary — a transient
+        // flag reopened chats the visitor had since closed, and missed
+        // suppressions it never saw, like a boot directly on an excluded
+        // page). Desktop, saved-'open', chat not showing: the exclusion
+        // or a mobile-width layout state suppressed it — either way the
+        // desktop restore contract says open. Skipped while a reset is
+        // reloading a CREATED iframe (hidden-on-purpose to prevent
+        // flicker; its own onload re-shows it) — a never-created iframe
+        // (default on-interaction strategy booted on an excluded page,
+        // Codex R5) is not a reset: openChat creates it on demand.
+        if (
+          window.innerWidth >= 640 &&
+          (!floatingIframeCreated || iframeLoaded)
+        ) {
+          var savedState = null;
+          try {
+            savedState = localStorage.getItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state');
+          } catch (e) {
+            // Ignore localStorage errors (private browsing, etc.)
+          }
+          if (savedState === 'open') {
+            var current = getFloatingIframe();
+            if (!current || current.style.display === 'none') {
+              openChat();
+            }
+          }
+        }
+        if (button) {
+          button.style.display = shouldShowBubble ? 'flex' : 'none';
+        }
+        // An undismissed tooltip hidden by the sweep must come back, or
+        // the resize logic reads its display:none as dismissed for the
+        // rest of the session (Codex R4). Mirrors the resize handler's
+        // visibility rule; runs after the reopen so an open chat keeps
+        // the tooltip hidden.
+        if (tooltip && !tooltipDismissed) {
+          var iframeNow = getFloatingIframe();
+          var iframeHidden = !iframeNow || iframeNow.style.display === 'none';
+          tooltip.style.display =
+            shouldShowBubble && iframeHidden ? 'block' : 'none';
+        }
+      }
+    }
+
+    // Helper function to get floating iframe (no IDs needed!)
+    function getFloatingIframe() {
+      return document.querySelector('.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]');
+    }
+
+    // --- Host-page event system (GTM dataLayer / CustomEvent / $sitegpt callbacks) ---
+    // Lets the embedding site react to chatbot activity. Each event is fanned out to
+    // window.dataLayer (Google Tag Manager), a window CustomEvent (GA4 / custom JS),
+    // and any callbacks registered via window.$sitegpt.push(['on', event, cb]).
+    // The registry is shared across every widget loader on the page (window.$sitegpt.push
+    // is overwritten by the last loader to init), so ['on'] callbacks still receive
+    // events from all chatbots. Callbacks get chatbotId in the payload to disambiguate.
+    const sitegptEventListeners = window.__sitegptEventListeners = window.__sitegptEventListeners || {};
+    function onSiteGPTEvent(name, cb) {
+      if (typeof name !== 'string' || typeof cb !== 'function') return;
+      sitegptEventListeners[name] = sitegptEventListeners[name] || [];
+      // Guard against double-registration (e.g. queue replay on reset).
+      if (sitegptEventListeners[name].indexOf(cb) === -1) {
+        sitegptEventListeners[name].push(cb);
+      }
+    }
+    function offSiteGPTEvent(name, cb) {
+      const listeners = sitegptEventListeners[name];
+      if (!listeners) return;
+      sitegptEventListeners[name] = listeners.filter(function(fn) { return fn !== cb; });
+    }
+    function emitSiteGPTEvent(name, detail) {
+      if (typeof name !== 'string') return;
+      const payload = Object.assign({ chatbotId: chatbotId }, detail || {});
+      // 1. Google Tag Manager
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: 'sitegpt_' + name }, payload));
+      } catch (e) {}
+      // 2. Generic DOM event (GA4 via gtag listener, or any custom JS)
+      try {
+        window.dispatchEvent(new CustomEvent('sitegpt:' + name, { detail: payload }));
+      } catch (e) {}
+      // 3. window.$sitegpt.push(['on', name, cb]) callbacks
+      const listeners = sitegptEventListeners[name];
+      if (listeners && listeners.length) {
+        listeners.slice().forEach(function(cb) {
+          try { cb(payload); } catch (e) { console.error('SiteGPT: event listener error', e); }
+        });
+      }
+    }
+    // Tracks user-visible open state so chat_opened/chat_closed fire once per transition.
+    let sitegptWidgetOpen = false;
+    // Whether the current open happened on the brand's public site (#1030).
+    let sitegptOpenCountOpens = false;
+    // The public-site mark as it stood when the chat was last asked to
+    // show (Codex R3 on #1044): the open is reported at the frame's load
+    // event, which can come after a client-side move into or out of the
+    // dashboard. null when no show is pending.
+    let sitegptPendingCountOpens = null;
+    // One capture per show intent (Codex R4 on #1044): the first request
+    // to show a closed chat takes the mark, and a repeated request while
+    // that open is still pending (an SDK open, a send) keeps it. A close
+    // cancels the intent (closeChat clears it).
+    function captureOpenMark() {
+      if (!sitegptWidgetOpen && sitegptPendingCountOpens === null) {
+        sitegptPendingCountOpens = window.$sitegptCountOpens === true;
+      }
+    }
+    // True-widget-opens beacon (semantics fix #2, 2026-09-02): forward
+    // the SAME user-visible open transition that fires chat_opened INTO
+    // the widget iframe via postMessage — immune to the host page's CSP
+    // (Codex R2: a strict connect-src would block a parent-page fetch to
+    // our origin while the script and iframe still load fine). The
+    // iframe dedupes once per visit in ITS sessionStorage and records
+    // through the Convex connection it already holds. No host-side
+    // dedupe: re-posts are idempotent in the iframe, which lets the
+    // ready re-delivery below cover messages lost before hydration.
+    function beaconWidgetOpen() {
+      try {
+        const iframe = getFloatingIframe();
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ sitegptOpenBeacon: true, countOpens: sitegptOpenCountOpens }, 'https://widget.sitegpt.ai');
+        }
+      } catch (e) {}
+    }
+    function emitOpenState(isOpen) {
+      if (isOpen === sitegptWidgetOpen) return;
+      sitegptWidgetOpen = isOpen;
+      // The public-site mark belongs to the open itself: taken when the
+      // chat was asked to show (captureOpenMark), or now when no show
+      // request set it, and reused by the ready re-delivery, so a later
+      // client-side move cannot reclassify it (Codex R2/R3 on #1044).
+      if (isOpen) {
+        sitegptOpenCountOpens = sitegptPendingCountOpens === null
+          ? window.$sitegptCountOpens === true
+          : sitegptPendingCountOpens;
+      }
+      sitegptPendingCountOpens = null;
+      if (isOpen) beaconWidgetOpen();
+      emitSiteGPTEvent(isOpen ? 'chat_opened' : 'chat_closed', {});
+    }
+
+    // Helper function to get iframes for command processing
+    // Prioritizes floating widget over embedded widgets (floating is primary interaction point)
+    // Returns only one iframe per chatbot to prevent duplicate command processing
+    function getAllIframes(filterByChatbotId = true) {
+      if (filterByChatbotId) {
+        // Widget-specific: prioritize floating widget, fallback to first embedded
+
+        // First, try to get the floating widget for this chatbot
+        const floatingWidget = document.querySelector('.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]');
+        if (floatingWidget) {
+          return [floatingWidget];
+        }
+
+        // No floating widget, get first embedded widget for this chatbot
+        const embeddedWidget = document.querySelector('.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"]');
+        return embeddedWidget ? [embeddedWidget] : [];
+
+      } else {
+        // Global: for EACH unique chatbot, prioritize floating widget over embedded
+        const allIframes = document.querySelectorAll('iframe.sitegpt-chat-iframe, iframe.sitegpt-floating-iframe');
+        const chatbotMap = new Map(); // chatbotId -> iframe
+
+        allIframes.forEach((iframe) => {
+          const id = iframe.getAttribute('data-sitegpt-id');
+          if (!id) return;
+
+          const isFloating = iframe.classList.contains('sitegpt-floating-iframe');
+          const existing = chatbotMap.get(id);
+
+          if (!existing) {
+            // First iframe for this chatbot - add it
+            chatbotMap.set(id, iframe);
+          } else if (isFloating && !existing.classList.contains('sitegpt-floating-iframe')) {
+            // Current is floating, existing is embedded - replace with floating (higher priority)
+            chatbotMap.set(id, iframe);
+          }
+          // If existing is already floating, keep it (don't replace)
+          // If both are embedded, keep the first one (don't replace)
+        });
+
+        return Array.from(chatbotMap.values());
+      }
+    }
+
+    // Check localStorage for previous state, fallback to initiallyOpen
+    let shouldBeOpen = initiallyOpen;
+    let tooltipDismissed = false;
+    const isMobile = window.innerWidth < 640;
+
+    try {
+      // On mobile, respect explicit closure but don't restore 'open' state (prevents full-screen interruption)
+      // On desktop, restore previous state from localStorage
+      const savedState = localStorage.getItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state');
+
+      if (savedState === 'closed') {
+        // Respect explicit closure on ALL devices
+        shouldBeOpen = false;
+      } else if (!isMobile && savedState === 'open') {
+        // On desktop only, restore 'open' state
+        shouldBeOpen = true;
+      }
+
+      const tooltipState = localStorage.getItem('sitegpt-tooltip-d65d94d2-87dd-443d-a756-ae2870490002-dismissed');
+      if (tooltipState === 'true') {
+        tooltipDismissed = true;
+      }
+    } catch (e) {
+      // Ignore localStorage errors (private browsing, etc.)
+    }
+    if (exclusionManagesThisInstall() && pathIsExcluded()) {
+      // LAST word on the boot state (Codex R1: placed above the restore,
+      // the desktop savedState === 'open' branch re-opened the chat on an
+      // excluded page): a full-page load on an excluded page never
+      // restores or auto-opens the floating chat. The visitor's saved
+      // state is untouched — it applies again on the next included page.
+      shouldBeOpen = false;
+    }
+
+    // Use chatbot-specific initialization flag to allow multiple widgets
+    const widgetKey = 'chatWidget_d65d94d2-87dd-443d-a756-ae2870490002_initialized';
+    if (window[widgetKey]) {
+      return;
+    }
+    window[widgetKey] = true;
+
+    // Only now is this init committed as the ACTIVE one for this
+    // chatbot: the token is claimed after the duplicate-include guard
+    // above, so a second tag of the same script (which bails there)
+    // can never unseat the live init and blank its embeds (Codex R9).
+    // widget:reload clears the guard key and re-runs init(); the fresh
+    // claim retires every stale closure — the stale-reachable entry
+    // points (SPA nav hook, late innerInit timer, embed scans) all
+    // check this token before acting.
+    const initToken = {};
+    window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] = initToken;
+    
+    window.$sitegpt = window.$sitegpt || [];
+    window.$sitegpt_widget = window.$sitegpt_widget || {};
+    window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'] = window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'] || [];
+
+    // Store the original push for widget-specific queue
+    const widgetQueue = window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'];
+    const originalWidgetPush = Array.prototype.push.bind(widgetQueue);
+
+    // Helper to check if a command should execute immediately (before iframe loads)
+    // isGlobal=true for global queue, false for widget-specific queue
+    function shouldCommandExecuteImmediately(cmd, isGlobal) {
+      if (!Array.isArray(cmd)) return false;
+      const command = cmd[0];
+      // Execute open/close/toggle immediately (they create iframe on-demand)
+      // Also allow message:send and message:text to work
+      // widget:reload is only allowed for widget-specific queue (not global)
+      const baseCommands = command === 'open' || command === 'close' || command === 'toggle' ||
+             command === 'on' || command === 'off' ||
+             (command === 'do' && cmd[1] === 'message:send') ||
+             (command === 'set' && cmd[1] === 'message:text');
+      const widgetOnlyCommands = !isGlobal && (command === 'do' && cmd[1] === 'widget:reload');
+      return baseCommands || widgetOnlyCommands;
+    }
+
+    // Override push for widget-specific queue
+    window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'].push = function(...args) {
+      // Store ONLY not-yet-executable boot commands (Codex R3 family):
+      // a command that runs now must never ALSO be stored, or every
+      // later load-event drain (new embed, floating creation, in-widget
+      // refresh, reset) replays it — duplicate sends, uninvited opens.
+      // Config that reloaded documents need back is retained separately
+      // and re-delivered on each iframe's own sitegpt:ready.
+      // Both decisions are PER COMMAND, decided AT THE COMMAND'S TURN
+      // in one if/else (adversary R7+R8): an any-of-args execute gate
+      // ran a stored sibling too, and a split store-loop/execute-loop
+      // read iframeLoaded twice — conversation:reset flips it false
+      // synchronously, so a same-push sibling after a reset was neither
+      // stored nor executed. The single loop makes store and execute
+      // exact complements by construction; the post-reset sibling is
+      // stored and drained by the reset's own onload.
+      for (let i = 0; i < args.length; i++) {
+        if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+          // A sibling retired this init (widget:reload): the remainder
+          // belongs to the ACTIVE init, whose own push override
+          // re-decides store-or-execute per command (adversary R10).
+          const fresh = window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'];
+          args.slice(i).forEach((rest) => fresh.push(rest));
+          return;
+        }
+        const cmd = args[i];
+        try {
+          if (iframeLoaded || shouldCommandExecuteImmediately(cmd, false)) {
+            handleCommand(cmd, false); // isGlobal = false
+          } else {
+            originalWidgetPush.call(this, cmd);
+          }
+        } catch (e) {
+          // A malformed command (circular css payload, host-cleared
+          // iframe src) costs only itself, never its later siblings.
+          console.error('SiteGPT: command failed:', e);
+        }
+      }
+    };
+
+    // Override push for global queue
+    window.$sitegpt.push = function(...args) {
+      // Same one-loop decide-at-the-command's-turn rule as above.
+      for (let i = 0; i < args.length; i++) {
+        if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+          // Same mid-batch handoff as the widget queue above.
+          args.slice(i).forEach((rest) => window.$sitegpt.push(rest));
+          return;
+        }
+        const cmd = args[i];
+        try {
+          if (iframeLoaded || shouldCommandExecuteImmediately(cmd, true)) {
+            handleCommand(cmd, true); // isGlobal = true
+          } else {
+            originalPush.call(this, cmd);
+          }
+        } catch (e) {
+          // Same per-command isolation as the widget queue above.
+          console.error('SiteGPT: command failed:', e);
+        }
+      }
+    };
+
+    function processQueuedCommands() {
+      // Drained commands get the same isolation as the push overrides
+      // (adversary R10): a throwing command (circular css payload) must
+      // cost only itself — never its queued siblings, and never the
+      // calling onload, which still has to un-hide the iframe and
+      // restore handlers after a reset. And if a drained widget:reload
+      // retires this init mid-drain, the remainder belongs to the
+      // ACTIVE init: hand it to the live queue (the fresh push override
+      // re-decides store-or-execute), leaving the not-yet-touched
+      // global queue for the new init's own drain.
+      const widgetQueue = window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'].slice();
+      window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'].length = 0;
+      originalWidgetPush.apply(window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'], []);
+      for (let i = 0; i < widgetQueue.length; i++) {
+        if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+          const fresh = window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'];
+          widgetQueue.slice(i).forEach((rest) => fresh.push(rest));
+          return;
+        }
+        try {
+          handleCommand(widgetQueue[i], false); // isGlobal = false
+        } catch (e) {
+          console.error('SiteGPT: command failed:', e);
+        }
+      }
+
+      // Then process global commands
+      const globalQueue = window.$sitegpt.slice();
+      window.$sitegpt.length = 0;
+      originalPush.apply(window.$sitegpt, []);
+      for (let i = 0; i < globalQueue.length; i++) {
+        if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+          globalQueue.slice(i).forEach((rest) => window.$sitegpt.push(rest));
+          return;
+        }
+        try {
+          handleCommand(globalQueue[i], true); // isGlobal = true
+        } catch (e) {
+          console.error('SiteGPT: command failed:', e);
+        }
+      }
+    }
+
+    function handleCommand(command, isGlobal = false) {
+      if (!Array.isArray(command) || command.length === 0) {
+        console.error('SiteGPT: Invalid command format:', command);
+        return;
+      }
+      switch (command[0]) {
+        case 'set':
+          if (command.length >= 3) {
+            handleSetCommand(command[1], command[2], isGlobal);
+          } else {
+             console.error('SiteGPT: Invalid set command format:', command);
+          }
+          break;
+        case 'do':
+          if (command.length >= 2) {
+            handleDoCommand(command[1], command[2], isGlobal);
+          } else {
+            console.error('SiteGPT: Invalid do command format:', command);
+          }
+          break;
+        case 'open':
+          openChat(command[1]);
+          break;
+        case 'close':
+          closeChat();
+          break;
+        case 'toggle':
+          toggleChat();
+          break;
+        case 'on':
+          if (command.length >= 3) {
+            onSiteGPTEvent(command[1], command[2]);
+          } else {
+            console.error('SiteGPT: Invalid on command format:', command);
+          }
+          break;
+        case 'off':
+          if (command.length >= 3) {
+            offSiteGPTEvent(command[1], command[2]);
+          } else {
+            console.error('SiteGPT: Invalid off command format:', command);
+          }
+          break;
+        default:
+          console.warn('SiteGPT: Unknown command:', command[0]);
+      }
+    }
+    
+    function handleSetCommand(type, data, isGlobal = false) {
+      switch (type) {
+        case 'css':
+            applyCSS(data, isGlobal);
+            break;
+        case 'user:email':
+            if (Array.isArray(data) && data.length >= 2) {
+              setUserEmail(data[0], data[1], isGlobal);
+            } else {
+               console.error('SiteGPT: Invalid user:email data:', data);
+            }
+            break;
+        case 'context':
+            if (Array.isArray(data) && data.length >= 2) {
+              setContext(data[0], data[1], isGlobal);
+            } else {
+              console.error('SiteGPT: Invalid context data:', data);
+            }
+            break;
+        case 'message:text':
+            setMessageText(data, isGlobal);
+            break;
+        default:
+            console.warn('SiteGPT: Unknown set type:', type);
+      }
+    }
+
+    function handleDoCommand(action, data, isGlobal = false) {
+      switch (action) {
+        case 'message:send':
+            doMessageSend(data, isGlobal);
+            break;
+        case 'conversation:reset':
+            doConversationReset(isGlobal);
+            break;
+        case 'widget:reload':
+            doWidgetReload(isGlobal);
+            break;
+        default:
+            console.warn('SiteGPT: Unknown do action:', action);
+      }
+    }
+
+    function doMessageSend(message, isGlobal = false) {
+      // If iframe isn't ready yet (loaded but React not hydrated), queue the message
+      // This prevents message loss during the window between iframe.onload and React hydration
+      if (!iframeLoaded || !iframeReady) {
+        pendingMessages.push({ type: 'send:message', payload: { message } });
+        // Issue #3 Fix: Explicitly open chat if floating iframe already exists but is hidden
+        const existingIframe = getFloatingIframe();
+        if (existingIframe && existingIframe.style.display === 'none') {
+          openChat();
+        } else {
+          // Through the guarded front door (adversary R8): a direct
+          // ensureFloatingIframeExists(true) bypassed the excluded-pages
+          // check and flashed a visible chat on an excluded page.
+          openChat();
+        }
+        return;
+      }
+
+      const iframes = getAllIframes(!isGlobal);
+      let delivered = false;
+      iframes.forEach((iframe) => {
+        if (iframe && iframe.contentWindow) {
+          // For floating iframe, ensure chat is open first
+          if (iframe.classList.contains('sitegpt-floating-iframe') && iframe.style.display === 'none') {
+            openChat();
+          }
+          if (iframe._sitegptReady !== true) {
+            // A still-loading iframe (an embed the SPA just mounted, a
+            // reloading document) has no listener yet — hold the message
+            // ON THIS IFRAME for its own sitegpt:ready (Codex R3; a
+            // global hold could drain to the wrong surface).
+            iframe._sitegptPendingOnReady = (iframe._sitegptPendingOnReady || []).concat([
+              { type: 'send:message', payload: { message } },
+            ]);
+            delivered = true;
+            return;
+          }
+
+          // Send the message via postMessage to the iframe
+          try {
+            iframe.contentWindow.postMessage({
+              type: 'send:message',
+              payload: { message }
+            }, 'https://widget.sitegpt.ai');
+            delivered = true;
+          } catch (e) {
+            console.error('SiteGPT: Failed to send message:', e);
+          }
+        }
+      });
+      if (!delivered) {
+        // Zero targets (Codex R6): an inline-only SPA can be between
+        // embeds — the old iframe unmounted, the observer has not
+        // recreated the next one — while the global loaded flags stay
+        // true. Queue for the next ready instead of dropping.
+        pendingMessages.push({ type: 'send:message', payload: { message } });
+      }
+    }
+
+    // Remove only reset-related commands from queues to prevent replay loops,
+    // while preserving config commands (set css/context/user:email) and commands for other widgets
+    function filterResetCommandsFromQueues() {
+      function isResetCommand(cmd) {
+        if (!Array.isArray(cmd)) return false;
+        // ['do', 'conversation:reset']
+        if (cmd[0] === 'do' && cmd[1] === 'conversation:reset') return true;
+        // ['open', { reset: true }]
+        if (cmd[0] === 'open' && cmd[1] && cmd[1].reset === true) return true;
+        return false;
+      }
+
+      // Filter widget-specific queue
+      const widgetQueue = window.$sitegpt_widget['d65d94d2-87dd-443d-a756-ae2870490002'];
+      for (let i = widgetQueue.length - 1; i >= 0; i--) {
+        if (isResetCommand(widgetQueue[i])) widgetQueue.splice(i, 1);
+      }
+
+      // Filter global queue
+      const globalQueue = window.$sitegpt;
+      for (let i = globalQueue.length - 1; i >= 0; i--) {
+        if (isResetCommand(globalQueue[i])) globalQueue.splice(i, 1);
+      }
+    }
+
+    function doConversationReset(isGlobal = false) {
+      // Issue #2 Fix: Reset iframeReady and iframeLoaded when iframe reloads
+      iframeReady = false;
+      iframeLoaded = false;
+
+      // Remove only reset-related commands from queues to prevent replay loops,
+      // while preserving other queued commands (set css/context/user:email, etc.)
+      filterResetCommandsFromQueues();
+
+      // Increment generation so any stale onload handlers from prior resets are no-ops
+      resetGeneration++;
+      const myGeneration = resetGeneration;
+
+      const iframes = getAllIframes(!isGlobal);
+      iframes.forEach((iframe) => {
+        if (iframe) {
+          // The reloaded document is not ready until its own 'sitegpt:ready'.
+          iframe._sitegptReady = false;
+          const isFloating = iframe.classList.contains('sitegpt-floating-iframe');
+
+          // Hide floating iframe during reload to prevent flicker
+          if (isFloating) {
+            // The reload shows a closed chat again: that open is this
+            // request's (Codex R4 on #1044).
+            captureOpenMark();
+            iframe.style.display = 'none';
+          }
+
+          // Preserve existing query params (e.g. embed=inline), only update reset flag
+          const url = new URL(iframe.src);
+          url.searchParams.set('reset', '1');
+
+          // Show iframe after reload completes (event-driven, replaces setTimeout)
+          // Always restore to baseline handlers (set at iframe creation), not the current
+          // handler which may be a stale reset wrapper from a prior rapid reset
+          const baselineOnload = iframe._baselineOnload || iframe.onload;
+          const baselineOnerror = iframe._baselineOnerror || iframe.onerror;
+          iframe.onload = function() {
+            // Skip if a newer reset has superseded this one
+            if (myGeneration !== resetGeneration) return;
+
+            iframeLoaded = true;
+            processQueuedCommands();
+            sendPageContext();
+
+            if (isFloating) {
+              // Re-show after reload
+              iframe.style.display = 'block';
+              emitOpenState(true);
+              const toggleButton = document.querySelector('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]');
+              if (toggleButton) {
+                // react-doctor-disable-next-line react-doctor/dangerous-html-sink
+                toggleButton.innerHTML = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:block"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"/></svg>`;
+                toggleButton.setAttribute('aria-label', 'Close Chat');
+                toggleButton.setAttribute('aria-expanded', 'true');
+                toggleButton.style.width = `48px`;
+                toggleButton.style.height = `48px`;
+                toggleButton.style.zIndex = '9999999';
+              }
+              const tooltipElement = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+              if (tooltipElement) {
+                tooltipElement.style.display = 'none';
+              }
+              // Update localStorage to match the visible state
+              try {
+                localStorage.setItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state', 'open');
+              } catch (e) {}
+              // Reconcile AFTER the normal re-show and queue drain: an
+              // SPA that crossed into an excluded page mid-reload — or a
+              // queued ['open'] that replayed above — is swept here, with
+              // the saved 'open' state preserved for the next included
+              // page. One reconciler owns the decision (applyPathExclusion).
+              applyPathExclusion();
+            }
+
+            // Restore baseline handlers for future loads
+            iframe.onload = baselineOnload;
+            iframe.onerror = baselineOnerror;
+          };
+          iframe.onerror = function() {
+            if (myGeneration !== resetGeneration) return;
+            console.error('SiteGPT: Failed to load iframe during reset');
+            // Re-show floating iframe so it doesn't stay permanently hidden
+            if (isFloating) {
+              iframe.style.display = 'block';
+              applyPathExclusion();
+            }
+            iframe.onload = baselineOnload;
+            iframe.onerror = baselineOnerror;
+          };
+
+          // Reload the iframe with reset parameter
+          iframe.src = withSignedIdentity(url.toString(), iframe.getAttribute('data-sitegpt-id'));
+        }
+      });
+    }
+
+    function doWidgetReload(isGlobal = false) {
+
+      // Reset initialization flag
+      window['chatWidget_d65d94d2-87dd-443d-a756-ae2870490002_initialized'] = false;
+
+      // Remove only widget-created elements (iframes, buttons), NOT user containers
+      // User containers have class 'sitegpt-chat-widget' and should be preserved
+      const iframes = document.querySelectorAll('iframe[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"]');
+      // The launcher's real class is sitegpt-toggle-button; the old
+      // sitegpt-chat-button selector matched nothing, so every widget:reload
+      // stacked a duplicate launcher and tooltip in the accessibility tree.
+      const buttons = document.querySelectorAll('.sitegpt-chat-button[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"], .sitegpt-toggle-button[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"]');
+      const tooltips = document.querySelectorAll('.sitegpt-tooltip[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"]');
+      const containers = document.querySelectorAll('.sitegpt-floating-container[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"], .sitegpt-widget-container[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"]');
+
+      iframes.forEach(el => el.remove());
+      buttons.forEach(el => el.remove());
+      tooltips.forEach(el => el.remove());
+      containers.forEach(el => el.remove());
+
+      // Reinitialize      
+      init();
+    }
+
+    function setContext(prefix, suffix, isGlobal = false) {
+      // The chat uses only the first 2000 characters of each
+      // part: say so to the developer, never cut silently (#834).
+      if (
+        (typeof prefix === 'string' && prefix.length > 2000) ||
+        (typeof suffix === 'string' && suffix.length > 2000)
+      ) {
+        console.warn('SiteGPT: setContext uses only the first 2,000 characters of each part. The rest is ignored.');
+      }
+      retainAndBroadcast({
+        type: 'set:context',
+        payload: { prefix, suffix }
+      }, isGlobal);
+    }
+
+    // Sanitize text to prevent XSS and prompt injection, limit length for context window safety
+    function sanitizePageContextText(text, maxLength) {
+      if (!text || typeof text !== 'string') return '';
+      // Strip HTML tags, escape brackets to prevent prompt injection, and limit length
+      return text
+        .replace(/<[^>]*>/g, '')
+        .replace(/\[/g, '(')
+        .replace(/\]/g, ')')
+        .substring(0, maxLength || 500);
+    }
+
+    // Sanitize URL: validate protocol (http/https only) and limit length
+    function sanitizeUrl(url, maxLength) {
+      if (!url || typeof url !== 'string') return '';
+      try {
+        var parsed = new URL(url);
+        // Only allow http/https protocols to prevent data: and javascript: URIs
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          return '';
+        }
+        return parsed.href.substring(0, maxLength || 500);
+      } catch (e) {
+        return ''; // Invalid URL
+      }
+    }
+
+    // Capture page context as structured data for AI prompt and other uses (leads, escalations)
+    function getPageContextData() {
+      var url = sanitizeUrl(window.location.href, 500);
+      var title = sanitizePageContextText(document.title, 200);
+      var metaDescEl = document.querySelector('meta[name="description"]');
+      var description = metaDescEl ? sanitizePageContextText(metaDescEl.getAttribute('content'), 500) : '';
+
+      return { url: url, title: title, description: description };
+    }
+
+    function sendPageContext() {
+      var pageContextMessage = {
+        type: 'set:pageContext',
+        payload: getPageContextData()
+      };
+      // Retained in the PER-CHATBOT store (single-slot overwrite, like
+      // set:user:email — only the LATEST page matters), so a document
+      // that (re)loads — in-widget refresh, reset, an embed mounted
+      // mid-session — gets the current page context on its own
+      // sitegpt:ready instead of racing the iframe's 100ms
+      // request:pageContext fallback. Never the global store: page
+      // context is this page's state, not an SDK command replayed
+      // across loaders.
+      retainedConfig['set:pageContext'] = pageContextMessage;
+      // EVERY iframe of this chatbot gets the update — page context is
+      // host-page state shared by all surfaces. getAllIframes dedupes
+      // to one iframe per chatbot (it serves commands that must act
+      // once), which left a coexisting embed filtering per-page
+      // starters against the PREVIOUS page after an SPA navigation
+      // (Codex R5 on this branch).
+      var iframes = document.querySelectorAll(
+        'iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"], iframe.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]'
+      );
+      iframes.forEach(function(iframe) {
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(pageContextMessage, 'https://widget.sitegpt.ai');
+        }
+      });
+    }
+
+    // SPA navigation support: update page context when URL changes
+    var lastPageContextUrl = window.location.href;
+    function checkAndSendPageContext() {
+      // Stale wrappers survive widget:reload (the history hooks stack,
+      // and this init's popstate listener is never removed): only the
+      // active init may act here — the dead closure's applyPathExclusion
+      // could reopen or re-create iframes from stale state (adversary
+      // R9).
+      if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+        return;
+      }
+      if (window.location.href !== lastPageContextUrl) {
+        lastPageContextUrl = window.location.href;
+        sendPageContext();
+        applyPathExclusion();
+        // New inline containers mount with the ROUTE render, which can
+        // commit after this debounced hook — scan now; the mutation
+        // observer below catches commits that land later than this.
+        scanEmbeddedContainers();
+      }
+    }
+
+    // Listen for popstate (back/forward navigation)
+    window.addEventListener('popstate', function() {
+      setTimeout(checkAndSendPageContext, 50);
+    });
+
+    // Intercept pushState for SPA navigation
+    var originalPushState = history.pushState;
+    history.pushState = function() {
+      originalPushState.apply(this, arguments);
+      setTimeout(checkAndSendPageContext, 50);
+    };
+
+    // Intercept replaceState for SPA navigation
+    var originalReplaceState = history.replaceState;
+    history.replaceState = function() {
+      originalReplaceState.apply(this, arguments);
+      setTimeout(checkAndSendPageContext, 50);
+    };
+
+    // Inline containers can mount at ANY time — a lazy route chunk, a
+    // modal, a data-gated section — not just within a fixed delay after
+    // a URL change (Codex R4: a one-shot retry missed slow commits).
+    // Watch the DOM and scan on a debounce; scanEmbeddedContainers is
+    // querySelectorAll + skip-filled, so quiet pages pay ~nothing and
+    // the observer is safe to leave armed for the page's lifetime.
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      // Window-keyed like the message handlers: widget:reload re-runs
+      // init(), and a second armed observer would scan from a stale
+      // closure. Throttle, not trailing debounce — sustained DOM churn
+      // with sub-100ms gaps would postpone the scan indefinitely
+      // (adversary R5), and a container mounted mid-churn must not wait
+      // for the page to go quiet.
+      const prevEmbedObserver = window['sitegptEmbedObserver_d65d94d2-87dd-443d-a756-ae2870490002'];
+      if (prevEmbedObserver) {
+        prevEmbedObserver.disconnect();
+      }
+      var embedScanTimer = null;
+      var embedObserver = new MutationObserver(function(mutations) {
+        if (embedScanTimer) return;
+        for (var i = 0; i < mutations.length; i++) {
+          // A removal inside a search bar counts too: an SPA that empties
+          // a drawn bar gets its form back (Codex R7 on #1341).
+          var removedFromBar = mutations[i].removedNodes && mutations[i].removedNodes.length > 0 &&
+            mutations[i].target && mutations[i].target.getAttribute &&
+            mutations[i].target.getAttribute('data-sitegpt-search') === chatbotId;
+          if ((mutations[i].addedNodes && mutations[i].addedNodes.length > 0) || removedFromBar) {
+            embedScanTimer = setTimeout(function() {
+              embedScanTimer = null;
+              // Stale-closure safety lives in scanEmbeddedContainers
+              // (the active-init token): a timer armed just before a
+              // widget:reload swap scans as a no-op (adversary R7,
+              // consolidated in Codex R8).
+              scanEmbeddedContainers();
+            }, 100);
+            return;
+          }
+        }
+      });
+      embedObserver.observe(document.body, { childList: true, subtree: true });
+      window['sitegptEmbedObserver_d65d94d2-87dd-443d-a756-ae2870490002'] = embedObserver;
+    }
+
+    // Listen for messages from iframe (ready signal, page context requests,
+    // lifecycle events). widget:reload re-runs init(), so remove any handler
+    // bound by a previous init() first — otherwise listeners stack and forwarded
+    // analytics events (message_sent, lead_submitted, ...) fire once per reload.
+    const prevHostMessageHandler = window['sitegptHostMessageHandler_d65d94d2-87dd-443d-a756-ae2870490002'];
+    if (prevHostMessageHandler) {
+      window.removeEventListener('message', prevHostMessageHandler);
+    }
+    function handleHostMessage(event) {
+      if (event.origin !== 'https://widget.sitegpt.ai') return;
+
+      // Handle iframe ready signal - now safe to send pending messages
+      // Issue #1 Fix: Check event.source against ALL iframes with this chatbot ID (embedded or floating)
+      // The document announces BOTH readiness edges (adversary R11):
+      // pagehide fires as an iframe document starts dying (in-widget
+      // refresh, any in-iframe navigation), and the host held every
+      // load-event marker scheme strands on some interleaving — ready
+      // and load arrive in either order. The WindowProxy is stable
+      // across navigations, so event.source still matches the iframe.
+      if (event.data && event.data.type === 'sitegpt:navigating') {
+        const navIframes = document.querySelectorAll('iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"], iframe.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]');
+        navIframes.forEach(function(iframe) {
+          if (iframe.contentWindow === event.source) {
+            iframe._sitegptReady = false;
+          }
+        });
+        return;
+      }
+
+      // The visitor picked a language in the widget (#1265 item 3): only
+      // from this chatbot's own frame, and only one of its languages.
+      if (event.data && event.data.type === 'sitegpt:language') {
+        if (!sitegptLanguages || typeof event.data.code !== 'string') return;
+        if (sitegptLanguages.supported.indexOf(event.data.code) === -1) return;
+        const fromOurFrame = Array.prototype.some.call(
+          document.querySelectorAll('iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"], iframe.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]'),
+          function (iframe) { return iframe.contentWindow === event.source; }
+        );
+        if (!fromOurFrame) return;
+        sitegptChosenLanguageCode = event.data.code;
+        try {
+          localStorage.setItem('sitegpt-language-d65d94d2-87dd-443d-a756-ae2870490002', event.data.code);
+        } catch (e) {
+          // Storage blocked: this page keeps the choice until it closes.
+        }
+        sitegptApplyTooltipLanguage(document);
+        // Drawn search bars speak the new language too (Codex R11 on #1341).
+        bindSearchBars();
+        return;
+      }
+
+      if (event.data && event.data.type === 'sitegpt:ready') {
+        // Get all iframes for this chatbot (both floating and embedded)
+        const allChatbotIframes = document.querySelectorAll('iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"], iframe.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]');
+
+        // Check if the event.source matches any of this chatbot's iframes
+        let matchedIframe = null;
+        allChatbotIframes.forEach(function(iframe) {
+          if (iframe.contentWindow === event.source) {
+            matchedIframe = iframe;
+          }
+        });
+
+        if (matchedIframe) {
+          iframeReady = true; // React app is now hydrated and ready
+          // Per-iframe readiness: the shared flag above can be set by an
+          // INLINE embed hydrating first, which must not convince open paths
+          // that the FLOATING iframe already has a message listener.
+          matchedIframe._sitegptReady = true;
+          // Retained config first (css/user:email/context), so pending
+          // message sends land in a configured document. Idempotent —
+          // every (re)loaded document gets the current snapshot; set:css
+          // is an ordered list and replays in full. Shared global config
+          // first, this chatbot's own after (specific wins on conflict).
+          [globalRetainedConfig, retainedConfig].forEach((store) => {
+            Object.keys(store).forEach((key) => {
+              // The identity goes once, below, never from a store.
+              if (key === 'set:user:email') {
+                return;
+              }
+              [].concat(store[key]).forEach((message) => {
+                try {
+                  matchedIframe.contentWindow.postMessage(message, 'https://widget.sitegpt.ai');
+                } catch (e) {
+                  console.error('SiteGPT: Failed to send retained config:', e);
+                }
+              });
+            });
+          });
+          // ONE identity, the one this document's URL carries (a shared
+          // stored identity must not reach a widget whose chatbot has its
+          // own, even one still queued on first load).
+          const identity = signedIdentityFor(chatbotId);
+          if (identity) {
+            try {
+              matchedIframe.contentWindow.postMessage({ type: 'set:user:email', payload: identity }, 'https://widget.sitegpt.ai');
+            } catch (e) {
+              console.error('SiteGPT: Failed to send retained config:', e);
+            }
+          }
+          // Messages held for THIS iframe while it was loading (never
+          // for a sibling — a global hold drained by whichever iframe
+          // readied next could duplicate to one surface and starve the
+          // other, adversary R4).
+          if (matchedIframe._sitegptPendingOnReady && matchedIframe._sitegptPendingOnReady.length > 0) {
+            matchedIframe._sitegptPendingOnReady.forEach((message) => {
+              try {
+                matchedIframe.contentWindow.postMessage(message, 'https://widget.sitegpt.ai');
+              } catch (e) {
+                console.error('SiteGPT: Failed to send held message:', e);
+              }
+            });
+            matchedIframe._sitegptPendingOnReady = [];
+          }
+          if (pendingMessages.length > 0) {
+            pendingMessages.forEach(msg => {
+              if (msg && msg.type && msg.payload) {
+                try {
+                  matchedIframe.contentWindow.postMessage(msg, 'https://widget.sitegpt.ai');
+                } catch (e) {
+                  console.error('SiteGPT: Failed to send queued message:', e, msg);
+                }
+              }
+            });
+            pendingMessages = [];
+          }
+          // Deliver the deferred composer-focus request from a user-initiated
+          // open that predated hydration. Any floating ready CONSUMES the
+          // one-shot (adversary R1: a guard-only skip left the flag armed
+          // across resets, turning a later programmatic re-show into a focus
+          // steal); it is delivered only if the widget is still visible.
+          // Beacon re-delivery (semantics fix #2): an open that CREATED
+          // the iframe posted its beacon before React hydrated — the
+          // message was lost. Any floating ready while the widget is
+          // visibly open re-posts it; the iframe's dedupe makes
+          // re-posts idempotent.
+          if (
+            sitegptWidgetOpen &&
+            matchedIframe.classList.contains('sitegpt-floating-iframe') &&
+            matchedIframe.style.display !== 'none'
+          ) {
+            try {
+              matchedIframe.contentWindow.postMessage({ sitegptOpenBeacon: true, countOpens: sitegptOpenCountOpens }, 'https://widget.sitegpt.ai');
+            } catch (e) {}
+          }
+          if (
+            pendingFocusRequest &&
+            matchedIframe.classList.contains('sitegpt-floating-iframe')
+          ) {
+            pendingFocusRequest = false;
+            if (matchedIframe.style.display !== 'none') {
+              try {
+                matchedIframe.contentWindow.postMessage({ openChat: true, focus: true }, 'https://widget.sitegpt.ai');
+              } catch (e) {
+                console.error('SiteGPT: Failed to send focus request:', e);
+              }
+            }
+          }
+        }
+      }
+
+      if (event.data && event.data.type === 'request:pageContext') {
+        // Send context back to the requesting iframe
+        if (event.source) {
+          event.source.postMessage({
+            type: 'set:pageContext',
+            payload: getPageContextData()
+          }, event.origin);
+        }
+      }
+
+      // Lifecycle events emitted by the widget (conversation_started, message_sent,
+      // lead_submitted, human_handover, booking_link_clicked). Filter by chatbotId so
+      // multiple widgets on the same page don't cross-fire each other's events.
+      if (
+        event.data &&
+        event.data.type === 'sitegpt:event' &&
+        event.data.chatbotId === chatbotId &&
+        typeof event.data.event === 'string'
+      ) {
+        emitSiteGPTEvent(event.data.event, event.data.payload || {});
+      }
+    }
+    window['sitegptHostMessageHandler_d65d94d2-87dd-443d-a756-ae2870490002'] = handleHostMessage;
+    window.addEventListener('message', handleHostMessage);
+
+    function applyCSS(css, isGlobal = false) {
+      retainAndBroadcast({
+        type: 'set:css',
+        payload: { css }
+      }, isGlobal);
+    }
+
+    function setUserEmail(email, signature, isGlobal = false) {
+      (isGlobal ? globalRetainedConfig : retainedConfig)['set:user:email'] = {
+        type: 'set:user:email',
+        payload: { email, signature }
+      };
+      // A widget loaded with a different identity, or none, reloads with
+      // its identity in the URL fragment: the widget switches users before
+      // it picks the conversation, so the previous user's conversation
+      // does not stay on screen. A widget already on it just hears it.
+      const selector = isGlobal ? 'iframe[data-sitegpt-id]' : 'iframe[data-sitegpt-id="' + chatbotId + '"]';
+      document.querySelectorAll(selector).forEach((iframe) => {
+        const id = iframe.getAttribute('data-sitegpt-id');
+        const identity = signedIdentityFor(id);
+        if (!identity) {
+          return;
+        }
+        // The identity the document was loaded with: in the src fragment
+        // (sitegptWithSignedIdentity), which no server sees (#935).
+        const loaded = sitegptSignedIdentityIn(iframe.src);
+        if (!loaded || loaded.email !== identity.email || loaded.signature !== identity.signature) {
+          // Always the chatbot's HOME route (/c/:chatbotId), whatever screen
+          // the widget shows: home is the page that applies a signed
+          // identity (through Convex), before any screen reads the session. Not a reset: an
+          // anonymous visitor who signs in keeps the conversation (the
+          // server decides; a switch starts fresh).
+          const base = new URL(iframe.src);
+          base.pathname = '/c/' + id;
+          base.searchParams.delete('reset');
+          // Not ready until the reloaded document says so: a message the
+          // host sends right after the switch is held for the new user's
+          // document, never posted to the previous user's (as on reset).
+          iframe._sitegptReady = false;
+          iframe.src = withSignedIdentity(base.toString(), id);
+          return;
+        }
+        if (iframe.contentWindow && iframe._sitegptReady === true) {
+          try {
+            iframe.contentWindow.postMessage({ type: 'set:user:email', payload: identity }, 'https://widget.sitegpt.ai');
+          } catch (e) {
+            console.error('SiteGPT: Failed to send config:', e);
+          }
+        }
+      });
+    }
+
+    function setMessageText(text, isGlobal = false) {
+      // If iframe isn't ready yet (loaded but React not hydrated), queue the message
+      // This prevents message loss during the window between iframe.onload and React hydration
+      if (!iframeLoaded || !iframeReady) {
+        pendingMessages.push({ type: 'set:message:text', payload: { text } });
+        // Issue #4 Fix: Explicitly open chat if floating iframe already exists but is hidden
+        const existingIframe = getFloatingIframe();
+        if (existingIframe && existingIframe.style.display === 'none') {
+          openChat();
+        } else {
+          // Through the guarded front door (adversary R8): a direct
+          // ensureFloatingIframeExists(true) bypassed the excluded-pages
+          // check and flashed a visible chat on an excluded page.
+          openChat();
+        }
+        return;
+      }
+
+      const iframes = getAllIframes(!isGlobal);
+      let delivered = false;
+      iframes.forEach((iframe) => {
+        if (iframe && iframe.contentWindow) {
+           // For floating iframe, ensure chat is open first
+           if (iframe.classList.contains('sitegpt-floating-iframe') && iframe.style.display === 'none') {
+            openChat();
+          }
+          if (iframe._sitegptReady !== true) {
+            // See doMessageSend: held on this iframe for its own ready.
+            iframe._sitegptPendingOnReady = (iframe._sitegptPendingOnReady || []).concat([
+              { type: 'set:message:text', payload: { text } },
+            ]);
+            delivered = true;
+            return;
+          }
+
+          // Send the prefill text via postMessage to the iframe
+          try {
+            iframe.contentWindow.postMessage({
+              type: 'set:message:text',
+              payload: { text }
+            }, 'https://widget.sitegpt.ai');
+            delivered = true;
+          } catch (e) {
+            console.error('SiteGPT: Failed to set message text:', e);
+          }
+        }
+      });
+      if (!delivered) {
+        // See doMessageSend: zero targets between SPA embeds.
+        pendingMessages.push({ type: 'set:message:text', payload: { text } });
+      }
+    }
+
+    // Ensure floating iframe exists, create if needed
+    // This function is accessible to all command handlers (extracted from createFloatingWidget)
+    function ensureFloatingIframeExists(shouldOpen, shouldReset, shouldFocus) {
+      if (shouldOpen) captureOpenMark();
+      if (floatingIframeCreated) return getFloatingIframe();
+      floatingIframeCreated = true;
+
+      if (shouldOpen) {
+        lastOpenerElement = document.activeElement;
+      }
+      if (shouldOpen && shouldFocus) {
+        pendingFocusRequest = true;
+      }
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'sitegpt-floating-iframe';
+      iframe.title = "NELS chat window";
+      iframe.setAttribute('data-sitegpt-id', chatbotId);
+      // widget=floating marks OUR managed frame (semantics fix #2,
+      // Codex R5): a bare /c/ URL is otherwise indistinguishable from a
+      // customer's hand-written Advanced iframe install, and only the
+      // floating frame must NOT self-record on mount (it may mount
+      // closed; its opens arrive as transition beacons).
+      iframe.src = withSignedIdentity(shouldReset ? 'https://widget.sitegpt.ai/c/d65d94d2-87dd-443d-a756-ae2870490002?widget=floating&reset=1' : 'https://widget.sitegpt.ai/c/d65d94d2-87dd-443d-a756-ae2870490002?widget=floating');
+      // Always send the embedding page's ORIGIN on the iframe request, even
+      // when the host site strips referrers globally — the widget document's
+      // Allowed Domains referer check needs it (per-element attribute
+      // overrides the page's Referrer-Policy).
+      iframe.referrerPolicy = 'strict-origin';
+      iframe.style.border = 'none';
+      iframe.style.display = shouldOpen ? 'block' : 'none';
+      iframe.style.position = 'fixed';
+      iframe.style.zIndex = '99999999';
+      iframe.style.width = window.innerWidth < 640 ? '100%' : `448px`;
+      // On mobile the iframe is full-screen (bottom:0); subtract the iOS safe-area
+      // top inset so the chat header isn't hidden under the status bar inside a
+      // standalone/edge-to-edge host (e.g. an iOS home-screen webapp). env() is
+      // evaluated in the host page's context and falls back to 0px elsewhere.
+      iframe.style.height = window.innerWidth < 640 ? 'calc(100% - env(safe-area-inset-top, 0px))' : `80vh`;
+      iframe.style.bottom = window.innerWidth < 640 ? '0' : `16px`;
+      iframe.style.right = window.innerWidth < 640 ? '0' : `16px`;
+      iframe.style.borderRadius = window.innerWidth < 640 ? '0' : '0.75rem';
+
+      const isDarkMode = true;
+      iframe.style.boxShadow = isDarkMode
+        ? '0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3)'
+        : '0 0 0 1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)';
+
+      iframe.onload = function() {
+        // Drain the boot queues only on the page's FIRST load (same
+        // guard as the embed onload): with post-load storage gone the
+        // queues cannot replay actions, and a refreshed/late document
+        // gets its config from the retained snapshot on its own
+        // sitegpt:ready.
+        const wasLoaded = iframeLoaded;
+        iframeLoaded = true;
+        // No readiness reset here: load and 'sitegpt:ready' arrive in
+        // either order (hydration can beat subresources), and every
+        // host-side marker scheme strands on some interleaving (Codex
+        // R10, adversary R11). The document announces its own edges —
+        // 'sitegpt:navigating' on pagehide flips the flag off, ready
+        // flips it on — so a load event carries no readiness meaning.
+
+        // Note: Pending messages are NOT processed here anymore.
+        // We wait for the 'sitegpt:ready' signal from the iframe, which fires
+        // after React has hydrated and set up the message event listener.
+        // This prevents messages from being lost on first load.
+
+        if (!wasLoaded) {
+          processQueuedCommands();
+        }
+        sendPageContext();
+        // Reconcile AFTER the drain, like every other load site: a
+        // snippet-time ['open'] replayed above on an excluded page is
+        // swept here; the drain also registered any queued ['on']
+        // listeners before a reopen can emit. The reconcile retries the
+        // saved-open reopen an SPA nav skipped while this iframe was
+        // created-but-not-loaded. No-op when nothing changed; the
+        // display check below reads the post-reconcile state.
+        applyPathExclusion();
+
+        // If opened, update button state
+        if (iframe.style.display !== 'none') {
+          const toggleButton = document.querySelector('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]');
+          if (toggleButton) {
+            // react-doctor-disable-next-line react-doctor/dangerous-html-sink
+            toggleButton.innerHTML = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:block"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"/></svg>`;
+            toggleButton.setAttribute('aria-label', 'Close Chat');
+            toggleButton.setAttribute('aria-expanded', 'true');
+            toggleButton.style.width = `48px`;
+            toggleButton.style.height = `48px`;
+            toggleButton.style.zIndex = '9999999';
+          }
+          const tooltipElement = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+          if (tooltipElement) {
+            tooltipElement.style.display = 'none';
+          }
+          // Only user-initiated opens (button/tooltip click) move keyboard
+          // focus into the dialog; page-load restores must not steal focus.
+          if (shouldFocus) {
+            iframe.focus();
+          }
+          emitOpenState(true);
+        }
+      };
+
+      // Handle iframe load failures
+      iframe.onerror = function() {
+        console.error('SiteGPT: Failed to load iframe');
+        if (pendingMessages.length > 0) {
+          console.error('SiteGPT: Discarding', pendingMessages.length, 'queued messages due to iframe load failure');
+          pendingMessages = [];
+        }
+      };
+
+      // Store baseline handlers so reset flows always restore to these, not stale wrappers
+      iframe._baselineOnload = iframe.onload;
+      iframe._baselineOnerror = iframe.onerror;
+
+      // Update localStorage when opening
+      if (shouldOpen) {
+        try {
+          localStorage.setItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state', 'open');
+          localStorage.setItem('sitegpt-tooltip-d65d94d2-87dd-443d-a756-ae2870490002-dismissed', 'true');
+          tooltipDismissed = true;
+        } catch (e) {
+          // Ignore localStorage errors
+        }
+      }
+
+      try {
+        document.body.appendChild(iframe);
+      } catch (e) {
+        console.error("SiteGPT: Error appending iframe to document.body:", e);
+      }
+
+      return iframe;
+    }
+
+    function openChat(options) {
+      if (window['sitegptUnavailable_' + chatbotId]) {
+        return;
+      }
+      const shouldReset = options && options.reset === true;
+      const shouldFocus = options && options.focus === true;
+
+      // On a managed install the exclusion owns visibility (Codex R7):
+      // the sweep already closes the chat when navigation ENTERS an
+      // excluded page, so a post-load SDK ['open'] must not reopen it
+      // there. hideBubble/hideButton installs declare site-owned
+      // visibility and are exempt via exclusionManagesThisInstall.
+      // ['open', {reset:true}] on a CREATED iframe keeps its reset half
+      // (the reload runs hidden and its onload reconcile keeps it hidden
+      // here) — only the show is refused (adversary R8: dropping the
+      // whole call silently kept a conversation a logout-reset meant to
+      // clear).
+      if (exclusionManagesThisInstall() && pathIsExcluded()) {
+        if (!(shouldReset && floatingIframeCreated)) {
+          console.info('SiteGPT: not opening the chat - this page is listed under Settings > General > Excluded Pages.');
+          return;
+        }
+      }
+
+      captureOpenMark();
+      // Create iframe on-demand if it doesn't exist yet (fixes custom button issue)
+      if (!floatingIframeCreated) {
+        ensureFloatingIframeExists(true, shouldReset, shouldFocus); // Create with shouldOpen=true, pass reset flag
+        return; // ensureFloatingIframeExists handles opening on load
+      }
+
+      const iframe = getFloatingIframe();
+      const toggleButton = document.querySelector('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]');
+      const tooltipElement = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+
+      // Reset requested on an existing iframe: hide, reload with ?reset=1, show after load
+      if (shouldReset && iframe) {
+        iframeReady = false;
+        iframeLoaded = false;
+        // The reloaded document is not ready until its own 'sitegpt:ready'.
+        iframe._sitegptReady = false;
+
+        // The reloaded document announces itself with a fresh 'sitegpt:ready';
+        // arm the one-shot so a user-initiated reset-open still lands the
+        // keyboard on the composer.
+        if (shouldFocus) {
+          pendingFocusRequest = true;
+        }
+
+        // Remove only reset-related commands from queues to prevent replay loops
+        filterResetCommandsFromQueues();
+
+        // Increment generation so any stale onload handlers from prior resets are no-ops
+        resetGeneration++;
+        const myGeneration = resetGeneration;
+
+        // Keep iframe hidden during reload to prevent flicker
+        iframe.style.display = 'none';
+
+        // Preserve existing query params, only update reset flag
+        const url = new URL(iframe.src);
+        url.searchParams.set('reset', '1');
+
+        // Show iframe after reload completes (event-driven, no setTimeout)
+        // Always restore to baseline handlers (set at iframe creation), not the current
+        // handler which may be a stale reset wrapper from a prior rapid reset
+        const baselineOnload = iframe._baselineOnload || iframe.onload;
+        const baselineOnerror = iframe._baselineOnerror || iframe.onerror;
+        iframe.onload = function() {
+          // Skip if a newer reset has superseded this one
+          if (myGeneration !== resetGeneration) return;
+
+          iframeLoaded = true;
+          iframe.style.display = 'block';
+          if (shouldFocus) {
+            iframe.focus();
+          }
+          // Process queued commands first so any ['on', ...] listeners are
+          // registered before chat_opened fires (else queued callbacks miss it).
+          processQueuedCommands();
+          sendPageContext();
+          emitOpenState(true);
+
+          if (toggleButton) {
+            // react-doctor-disable-next-line react-doctor/dangerous-html-sink
+            toggleButton.innerHTML = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:block"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"/></svg>`;
+            toggleButton.setAttribute('aria-label', 'Close Chat');
+            toggleButton.setAttribute('aria-expanded', 'true');
+            toggleButton.style.width = `48px`;
+            toggleButton.style.height = `48px`;
+            toggleButton.style.zIndex = '9999999';
+          }
+          if (tooltipElement) {
+            tooltipElement.style.display = 'none';
+          }
+          // Reconcile AFTER the normal re-show and queue drain (see the
+          // conversation:reset onload): a mid-reload SPA crossing into an
+          // excluded page is swept here, saved state preserved.
+          applyPathExclusion();
+
+          // Restore baseline handlers for future loads
+          iframe.onload = baselineOnload;
+          iframe.onerror = baselineOnerror;
+        };
+        iframe.onerror = function() {
+          if (myGeneration !== resetGeneration) return;
+          console.error('SiteGPT: Failed to load iframe during reset');
+          // Re-show iframe so it doesn't stay permanently hidden
+          iframe.style.display = 'block';
+          applyPathExclusion();
+          iframe.onload = baselineOnload;
+          iframe.onerror = baselineOnerror;
+        };
+
+        iframe.src = withSignedIdentity(url.toString());
+
+        try {
+          localStorage.setItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state', 'open');
+          localStorage.setItem('sitegpt-tooltip-d65d94d2-87dd-443d-a756-ae2870490002-dismissed', 'true');
+          tooltipDismissed = true;
+        } catch (e) {
+          // Ignore localStorage errors
+        }
+        return;
+      }
+
+      // Already open: a focus request still moves the keyboard into the
+      // chat (Codex R5 on #1341). A visitor who asks from the site's
+      // search, or a site launcher with { focus: true }, expects Tab and
+      // Escape to reach the chat they see.
+      if (iframe && iframe.style.display !== 'none' && shouldFocus) {
+        // Focus already inside the chat keeps the saved opener: the
+        // iframe itself is never a place to return to (Codex R6).
+        if (document.activeElement !== iframe) {
+          lastOpenerElement = document.activeElement;
+        }
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ openChat: true, focus: true }, 'https://widget.sitegpt.ai');
+        }
+        if (!iframe._sitegptReady) {
+          pendingFocusRequest = true;
+        }
+        iframe.focus();
+        return;
+      }
+
+      // Normal open (no reset): existing behavior
+      if (iframe && iframe.style.display === 'none') {
+        lastOpenerElement = document.activeElement;
+        if (iframe.contentWindow) {
+             // focus rides along so the React app only moves keyboard focus
+             // into the composer on user-initiated opens (never auto-open).
+             iframe.contentWindow.postMessage({ openChat: true, focus: shouldFocus }, 'https://widget.sitegpt.ai');
+        }
+        // Before THIS iframe hydrates that message is lost (no listener
+        // yet); arm the one-shot so 'sitegpt:ready' re-delivers the focus
+        // request. Checked per-iframe: the shared iframeReady flag can be
+        // set by an inline embed while the floating iframe is still loading.
+        if (shouldFocus && !iframe._sitegptReady) {
+          pendingFocusRequest = true;
+        }
+        iframe.style.display = 'block';
+        if (shouldFocus) {
+          iframe.focus();
+        }
+        // If the iframe hasn't loaded yet, its onload emits chat_opened after
+        // processQueuedCommands registers any queued ['on', ...] listeners.
+        if (iframeLoaded) {
+          emitOpenState(true);
+        }
+        if (tooltipElement) {
+          tooltipElement.style.display = 'none';
+        }
+        if (toggleButton) {
+          // react-doctor-disable-next-line react-doctor/dangerous-html-sink
+          toggleButton.innerHTML = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:block"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"/></svg>`;
+          toggleButton.setAttribute('aria-label', 'Close Chat');
+          toggleButton.setAttribute('aria-expanded', 'true');
+          toggleButton.style.width = `48px`;
+          toggleButton.style.height = `48px`;
+          toggleButton.style.zIndex = '9999999';
+        }
+        try {
+          localStorage.setItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state', 'open');
+          // Dismiss tooltip permanently once user opens chat for the first time
+          localStorage.setItem('sitegpt-tooltip-d65d94d2-87dd-443d-a756-ae2870490002-dismissed', 'true');
+          tooltipDismissed = true;
+        } catch (e) {
+          // Ignore localStorage errors (private browsing, etc.)
+        }
+      }
+    }
+
+    function closeChat(options) {
+      // preserveSavedState: a close the VISITOR did not perform (the
+      // excluded-pages sweep) — hide the chat but leave the saved
+      // open/closed state alone so restore and auto-open behave as if
+      // the excluded page had simply not been visited.
+      var preserveSavedState = !!(options && options.preserveSavedState);
+      // A close cancels a show still waiting on the frame (Codex R4 on
+      // #1044): the next open takes the mark afresh.
+      sitegptPendingCountOpens = null;
+      // If iframe was never created, there's nothing to close
+      if (!floatingIframeCreated) {
+        return;
+      }
+
+      // Any close intent supersedes a focus request still waiting on
+      // hydration - even when the iframe is already hidden (a reset hides
+      // it without going through closeChat).
+      pendingFocusRequest = false;
+
+      const iframe = getFloatingIframe();
+      const toggleButton = document.querySelector('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]');
+
+      if (iframe && iframe.style.display !== 'none') {
+        // Capture before hiding: display:none silently drops focus to <body>,
+        // stranding keyboard users (e.g. after Escape inside the widget).
+        const focusWasInWidget = document.activeElement === iframe;
+        if (iframe.contentWindow) {
+            iframe.contentWindow.postMessage({ closeChat: true }, 'https://widget.sitegpt.ai');
+        }
+        iframe.style.display = 'none';
+        emitOpenState(false);
+        if (toggleButton) {
+          // react-doctor-disable-next-line react-doctor/dangerous-html-sink
+          toggleButton.innerHTML = `<img src="https://sitegpt.ai/cdn-cgi/imagedelivery/hQTLE0NTlcNyb_tOYFnnyA/6e43a145-1f8f-4c71-a2ca-a311c024a300/tiny" style="width: 48px; height: 48px;" alt="" />`;
+          toggleButton.setAttribute('aria-label', 'Open Chat');
+          toggleButton.setAttribute('aria-expanded', 'false');
+          toggleButton.style.width = `48px`;
+          toggleButton.style.height = `48px`;
+          toggleButton.style.zIndex = '99999999';
+        }
+        if (focusWasInWidget) {
+          // Prefer the visible built-in launcher (display check, not
+          // offsetParent - the launcher is position:fixed). Custom-launcher
+          // installs have none, so return focus to the element that opened
+          // the widget; getClientRects handles fixed host launchers.
+          if (toggleButton && toggleButton.style.display !== 'none') {
+            toggleButton.focus();
+          } else if (
+            lastOpenerElement &&
+            lastOpenerElement !== iframe &&
+            lastOpenerElement.isConnected &&
+            typeof lastOpenerElement.focus === 'function' &&
+            lastOpenerElement.getClientRects().length > 0
+          ) {
+            lastOpenerElement.focus();
+          }
+        }
+        if (!preserveSavedState) {
+          try {
+            localStorage.setItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state', 'closed');
+          } catch (e) {
+            // Ignore localStorage errors (private browsing, etc.)
+          }
+        }
+      }
+    }
+
+    function toggleChat() {
+      // Create iframe on-demand if it doesn't exist yet (fixes custom
+      // button issue) — through openChat, whose excluded-pages guard and
+      // creation branch both apply (adversary R8).
+      if (!floatingIframeCreated) {
+        openChat();
+        return;
+      }
+
+      const iframe = getFloatingIframe();
+      if (!iframe) {
+          console.error("SiteGPT: Cannot toggle chat, iframe not found.");
+          return;
+      }
+
+      if (iframe.style.display === 'none') {
+        openChat();
+      } else {
+        closeChat();
+      }
+    }
+
+    function innerInit() {
+      // A boot-delay timer armed before an early widget:reload fires
+      // into this dead closure — it must not build a second launcher
+      // or scan from stale state (adversary R9).
+      if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+        return;
+      }
+      // Backward compatibility: Convert old ID-based container to new format
+      const idBasedContainer = document.getElementById('sitegpt-chat-widget');
+      // Capture the suppression verdict for exclusionManagesThisInstall:
+      // this is the decision that gates createFloatingWidget below.
+      idContainerSuppressedFloating = !!idBasedContainer;
+      if (idBasedContainer) {
+        // Upgrade old format to new format by adding class and data attribute
+        idBasedContainer.classList.add('sitegpt-chat-widget');
+        idBasedContainer.setAttribute('data-sitegpt-id', chatbotId);
+      }
+
+      // Find all containers that want this specific chatbot (includes upgraded old containers)
+      bootScanReady = true;
+      scanEmbeddedContainers();
+
+      // Create floating bubble ONCE per chatbot
+      // - NOT if hideBubble=true
+      // - NOT if old-style id-based container exists (backward compatibility)
+      if (!hideBubble && !idBasedContainer) {
+        createFloatingWidget(hideButton);
+      }
+
+      // Register the widget-to-host message handler UNCONDITIONALLY. It used
+      // to live in createFloatingWidget, so hideBubble installs (custom
+      // launchers driving the SDK) had no receiver: the in-widget close
+      // button and Escape posted { isOpen: false } into the void.
+      // Remove any handler bound by a previous init() (widget:reload) so
+      // listeners don't stack and double-trigger open/close events.
+      const prevExpandHandler = window['sitegptExpandHandler_d65d94d2-87dd-443d-a756-ae2870490002'];
+      if (prevExpandHandler) {
+        window.removeEventListener('message', prevExpandHandler);
+      }
+      window['sitegptExpandHandler_d65d94d2-87dd-443d-a756-ae2870490002'] = handleExpandMessage;
+      window.addEventListener('message', handleExpandMessage);
+      searchReady = true;
+    }
+
+    // Expand/shrink and open/close requests posted by the widget's React app.
+    // Both branches act only on messages from THIS chatbot's floating iframe:
+    // origin alone cannot distinguish two widgets on one page (Escape inside
+    // widget A also closed widget B), and the expand branch previously ran
+    // before any check at all.
+    function handleExpandMessage(event) {
+      if (event.origin !== 'https://widget.sitegpt.ai') {
+        return;
+      }
+      if (!event.data || typeof event.data !== 'object') {
+        return;
+      }
+      // Inactive-owner teardown (Codex R14): the widget app posts
+      // { sitegptWidgetUnavailable: true } when the live config goes
+      // null (owner canceled) or the frame loads into the 403 page —
+      // remove every host element for this chatbot so no stale
+      // launcher survives on pages loaded before the cancellation.
+      // Accepted from ANY of this chatbot's frames (floating or
+      // embedded), source-verified like the branches below.
+      if (event.data && event.data.sitegptWidgetUnavailable) {
+        const ourFrames = document.querySelectorAll(
+          'iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"], iframe.sitegpt-floating-iframe[data-sitegpt-id="' + chatbotId + '"]'
+        );
+        let fromOurs = false;
+        ourFrames.forEach(function (f) {
+          if (f.contentWindow && f.contentWindow === event.source) {
+            fromOurs = true;
+          }
+        });
+        if (!fromOurs) {
+          return;
+        }
+        // STICKY (Codex R15): the SPA embed scanner and the floating
+        // creator re-mint frames on navigation/DOM changes — the flag
+        // keeps this chatbot dark for the rest of the page's life.
+        window['sitegptUnavailable_' + chatbotId] = true;
+        ourFrames.forEach(function (f) { f.remove(); });
+        document.querySelectorAll('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]').forEach(function (el) { el.remove(); });
+        document.querySelectorAll('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]').forEach(function (el) { el.remove(); });
+        return;
+      }
+      const iframe = getFloatingIframe();
+      if (!iframe || !iframe.contentWindow || event.source !== iframe.contentWindow) {
+        return;
+      }
+
+      // Handle expand/shrink widget (only on desktop parent windows)
+      if (event.data.hasOwnProperty('isExpanded')) {
+        // Check parent window width (not iframe width)
+        const isParentMobile = window.innerWidth < 640;
+        if (!isParentMobile) {
+          if (event.data.isExpanded) {
+            // Expanded: make it wider (90vw, max 576px)
+            iframe.style.width = '90vw';
+            iframe.style.maxWidth = '576px';
+          } else {
+            // Normal: restore to default width
+            iframe.style.width = `448px`;
+            iframe.style.maxWidth = '';
+          }
+        }
+        return;
+      }
+
+      // Only handle open/close if the isOpen property is explicitly set
+      if ('isOpen' in event.data) {
+        if (event.data.isOpen) {
+            openChat();
+        } else {
+            closeChat();
+        }
+      }
+    }
+
+    // Idempotent: creates embedded widgets for every matching container
+    // that does not already hold one. innerInit runs it once at boot; the
+    // SPA hook runs it again on every URL change, because a client-side
+    // router mounts containers AFTER the boot scan — a live-demo embed on
+    // a page navigated TO used to stay blank until a full reload.
+    function scanEmbeddedContainers() {
+      // Inert until innerInit's boot scan (Codex R5): the script's
+      // delay parameter paces widget creation, and the SPA hooks and
+      // mutation observer must not create embeds ahead of it. innerInit
+      // flips the flag and performs the first scan itself.
+      if (!bootScanReady) {
+        return [];
+      }
+      // Sticky inactive-owner teardown (Codex R15): once the widget
+      // reported unavailable, never re-mint embeds for this chatbot.
+      if (window['sitegptUnavailable_' + chatbotId]) {
+        return [];
+      }
+      // Stale-closure guard (Codex R8): after widget:reload an old
+      // observer timer can still fire into this closure — an iframe
+      // created here would run the dead closure's onload and strand
+      // SDK delivery for the new init. The other stale-reachable entry
+      // points (SPA nav hook, innerInit) carry the same check.
+      if (window['sitegptActiveInit_d65d94d2-87dd-443d-a756-ae2870490002'] !== initToken) {
+        return [];
+      }
+      const containers = Array.from(
+        document.querySelectorAll('.sitegpt-chat-widget[data-sitegpt-id="' + chatbotId + '"]')
+      );
+      containers.forEach((container) => {
+        // Scoped to this chatbot: an unfiltered match let ANY nested
+        // chatbot's iframe mark this container as filled, leaving it
+        // permanently blank (adversary R7).
+        if (!container.querySelector('iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"]')) {
+          createEmbeddedWidget(container);
+        }
+      });
+      // Same guards, same observer: a search bar can mount late too.
+      bindSearchBars();
+      return containers;
+    }
+
+    // Search bar (#1208): see app/utils/widget-search-bar-runtime.ts.
+    // One options object per initialization, registered as soon as this
+    // init is the active one (below, before the boot delay) and used
+    // again by every scan that draws a bar.
+    var searchTexts = {"color":"#0B0E12","textColor":"#FFFFFF","placeholders":{"":"Ask Nels a question..."}};
+    var searchOptions = {
+      // SiteGPT takes the question only when it has somewhere to show
+      // the answer (Codex R12 on #1341): the same rule that picks where
+      // it goes, so the two can never disagree.
+      canAsk: function() {
+        return searchDestination() !== null;
+      },
+      ask: askFromSearch,
+      // The visitor's language as the bubble picks it, else the
+      // owner's own text.
+      language: function() {
+        return sitegptVisitorLanguage();
+      },
+      placeholderFor: function(language) {
+        return (language && searchTexts.placeholders[language]) || searchTexts.placeholders[''];
+      },
+      color: searchTexts.color,
+      textColor: searchTexts.textColor,
+    };
+    function bindSearchBars() {
+      sitegptBindSearchBars(window, document, chatbotId, searchOptions);
+    }
+
+    // Whether the visitor can see this inline chat right now, the one rule
+    // for where a search question may go (Codex R6, R8, R10 on #1341): it
+    // has a real size (a collapsed embed has a box of zero height), it is
+    // not hidden or see-through, and no box around it clips it away (a
+    // closed accordion with overflow hidden keeps its children laid out).
+    function bodyOverflowIsThePage() {
+      var root = document.documentElement;
+      if (!root) return false;
+      var rootStyle = window.getComputedStyle(root);
+      return rootStyle.overflowX === 'visible' && rootStyle.overflowY === 'visible';
+    }
+
+    function inlineChatIsShown(el) {
+      var box = el.getBoundingClientRect();
+      if (!(box.width > 0 && box.height > 0)) return false;
+      var own = window.getComputedStyle(el);
+      if (own.visibility === 'hidden' || own.visibility === 'collapse') return false;
+      // What is left of the chat once every box around it has clipped it.
+      // A box that scrolls (hidden, auto, scroll) can still bring the chat
+      // into view with scrollIntoView, so only its size counts; a box that
+      // clips without scrolling (overflow: clip) must overlap the chat
+      // (Codex R11).
+      var left = box.left, top = box.top, right = box.right, bottom = box.bottom;
+      for (var node = el; node && node.nodeType === 1; node = node.parentElement) {
+        var style = node === el ? own : window.getComputedStyle(node);
+        if (style.display === 'none' || style.opacity === '0') return false;
+        if (node === el) continue;
+        var clipsX = style.overflowX && style.overflowX !== 'visible';
+        var clipsY = style.overflowY && style.overflowY !== 'visible';
+        if (!clipsX && !clipsY) continue;
+        // Overflow clips only on a block box: not on an inline or a
+        // display: contents element, and not on the body when the body's
+        // overflow is the page's (the root's is visible).
+        if (style.display === 'inline' || style.display === 'contents') continue;
+        if (node === document.body && bodyOverflowIsThePage()) continue;
+        // What a box shows is its inner area, inside the border (Codex
+        // R14): a collapsed box with a border has a size but shows nothing.
+        var outer = node.getBoundingClientRect();
+        var clip = {
+          left: outer.left + (node.clientLeft || 0),
+          top: outer.top + (node.clientTop || 0),
+          width: node.clientWidth,
+          height: node.clientHeight,
+        };
+        if (!(clip.width > 0 && clip.height > 0)) return false;
+        if (style.overflowX === 'clip') {
+          left = Math.max(left, clip.left);
+          right = Math.min(right, clip.left + clip.width);
+          if (right <= left) return false;
+        }
+        if (style.overflowY === 'clip') {
+          top = Math.max(top, clip.top);
+          bottom = Math.min(bottom, clip.top + clip.height);
+          if (bottom <= top) return false;
+        }
+      }
+      return true;
+    }
+
+    // The visitor asked in the site's own search box, so the answer must
+    // show in the chat they will look at (Codex R2 and R3 on #1341). The
+    // search picks that chat and delivers to it itself; doMessageSend's
+    // global queue suits SDK calls, not a question aimed at one chat.
+    //  - An inline chat on this page scrolls into view and gets the
+    //    question, held on that iframe until its own ready signal if it
+    //    is still loading. No floating chat opens beside it.
+    //  - Otherwise the floating chat opens (created first if needed, also
+    //    when the bubble is hidden), with keyboard focus: the visitor
+    //    acted, so Tab and Escape must reach the chat, not the page.
+    // Where a search question goes, decided in one place (Codex R12 on
+    // #1341): a visible inline chat first (by name: getAllIframes prefers
+    // the floating one, Codex R5; only one the visitor can see, R6-R11),
+    // else the floating chat, unless this page is excluded and the
+    // exclusion owns this install, else nowhere (null). An inline chat
+    // still answers on an excluded page: the exclusion hides the bubble,
+    // not an embed the owner placed there.
+    function searchDestination() {
+      if (!searchReady) return null;
+      if (window['sitegptUnavailable_' + chatbotId]) return null;
+      var inlines = document.querySelectorAll('iframe.sitegpt-chat-iframe[data-sitegpt-id="' + chatbotId + '"]');
+      for (var i = 0; i < inlines.length; i++) {
+        if (inlineChatIsShown(inlines[i])) return inlines[i];
+      }
+      if (exclusionManagesThisInstall() && pathIsExcluded()) return null;
+      return 'floating';
+    }
+
+    function askFromSearch(question) {
+      var target = searchDestination();
+      if (target === null) return;
+      if (target !== 'floating') {
+        if (target.scrollIntoView) target.scrollIntoView({ block: 'nearest' });
+        deliverToFrame(target, question);
+        // The visitor acted, so the keyboard follows the answer into the
+        // chat, as it does for the floating chat (Codex R12). The page
+        // moves focus onto the chat itself, which holds on any of its
+        // pages (Codex R13: the chat may still be on Home while the
+        // conversation mounts); the chat then puts it on its composer
+        // when it can (now if ready, else on its ready signal).
+        if (target.focus && document.activeElement !== target) {
+          target.focus({ preventScroll: true });
+        }
+        postToFrame(target, { openChat: true, focus: true });
+        return;
+      }
+      openChat({ focus: true });
+      // The floating chat exists now (created synchronously). The question
+      // is bound to it, never to the init-wide queue another chat could
+      // drain first (Codex R4 on #1341).
+      var floating = getFloatingIframe();
+      if (floating) {
+        deliverToFrame(floating, question);
+      } else {
+        doMessageSend(question, false);
+      }
+    }
+
+    // Posts a search question to this chat when it is ready, else holds
+    // it on this chat until its own ready signal.
+    function deliverToFrame(frame, question) {
+      postToFrame(frame, { type: 'send:message', payload: { message: question } });
+    }
+
+    // Posts a message to this chat when it is ready, else holds it on
+    // this chat until its own ready signal (in order).
+    function postToFrame(frame, message) {
+      if (frame._sitegptReady === true && frame.contentWindow) {
+        try {
+          frame.contentWindow.postMessage(message, 'https://widget.sitegpt.ai');
+          return;
+        } catch (e) {
+          console.error('SiteGPT: Failed to send message:', e);
+        }
+      }
+      frame._sitegptPendingOnReady = (frame._sitegptPendingOnReady || []).concat([message]);
+    }
+
+
+    function createEmbeddedWidget(container) {
+      const iframe = document.createElement('iframe');
+      iframe.className = 'sitegpt-chat-iframe';
+      iframe.title = "NELS chat window";
+      iframe.setAttribute('data-sitegpt-id', chatbotId);
+      iframe.src = withSignedIdentity('https://widget.sitegpt.ai/c/d65d94d2-87dd-443d-a756-ae2870490002?embed=inline');
+      // See ensureFloatingIframeExists: the origin must reach the widget
+      // document for the Allowed Domains referer check.
+      iframe.referrerPolicy = 'strict-origin';
+      iframe.style.border = 'none';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.position = 'relative';
+      iframe.style.display = 'block';
+
+      iframe.onload = function() {
+        // No readiness reset here — the document announces its own
+        // edges ('sitegpt:navigating' on pagehide, ready on hydration);
+        // see the floating onload for why load carries no readiness
+        // meaning (Codex R10, adversary R11).
+        // Drain the queues only on the page's FIRST load (adversary R2):
+        // the push overrides keep storing commands after load, so a
+        // mid-session embed mounted by an SPA navigation would otherwise
+        // REPLAY everything pushed since page load — uninvited opens,
+        // duplicate message:send. Anything pushed while loaded already
+        // executed; a fresh embed needs none of it.
+        const wasLoaded = iframeLoaded;
+        iframeLoaded = true;
+        if (!wasLoaded) {
+          // Process queued commands (arrays self-regulate - first call empties them)
+          processQueuedCommands();
+        }
+        sendPageContext();
+      };
+
+      try {
+        container.appendChild(iframe);
+      } catch (e) {
+        console.error("SiteGPT: Error appending iframe to container:", e);
+      }
+    }
+
+    function createFloatingWidget(hideButton) {
+      if (window['sitegptUnavailable_' + chatbotId]) {
+        return;
+      }
+      // Consumption-time re-derivation (Codex R3): the boot block
+      // computed shouldBeOpen against the boot URL, but an SPA can cross
+      // the excluded boundary before this delayed creation runs — the
+      // pathname NOW decides.
+      if (exclusionManagesThisInstall() && pathIsExcluded()) {
+        shouldBeOpen = false;
+      }
+      // And the ACTUAL iframe wins over any stale boot decision: a
+      // pre-init reopen (the SPA raced this delayed creation) already
+      // shows the chat — the launcher must render its open state.
+      var existingFloating = getFloatingIframe();
+      if (existingFloating && existingFloating.style.display !== 'none') {
+        shouldBeOpen = true;
+      }
+      // Create iframe on-demand function (for lazy loading)
+      function createIframeOnDemand(shouldOpen, shouldFocus) {
+        // Delegate to the shared outer-scope function
+        return ensureFloatingIframeExists(shouldOpen, undefined, shouldFocus);
+      }
+
+      // Create iframe based on loadStrategy
+      // IMPORTANT: If shouldBeOpen is true (from localStorage on page reload), create immediately
+      if (loadStrategy === 'immediate' || shouldBeOpen) {
+        createIframeOnDemand(shouldBeOpen);
+      } else if (loadStrategy === 'on-idle') {
+        // Use requestIdleCallback if available, otherwise setTimeout
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function() { createIframeOnDemand(false); }, { timeout: 5000 });
+        } else {
+          setTimeout(function() { createIframeOnDemand(false); }, 3000);
+        }
+      }
+      // For 'on-interaction', iframe is created on first click (handled in button onclick)
+
+      if (!hideButton) {
+        // Use chatbot-specific CSS variables to avoid conflicts between multiple widgets
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `:root { --chat-color-d65d94d2-87dd-443d-a756-ae2870490002: #0B0E12; --chat-text-color-d65d94d2-87dd-443d-a756-ae2870490002: #FFFFFF; --chat-icon-bg-color-d65d94d2-87dd-443d-a756-ae2870490002: #0B0E12; --chat-icon-text-color-d65d94d2-87dd-443d-a756-ae2870490002: #FFFFFF; }`;
+        document.head.appendChild(styleSheet);
+
+        toggleButton = document.createElement('button');
+        toggleButton.className = 'sitegpt-toggle-button';
+        toggleButton.setAttribute('data-sitegpt-id', chatbotId);
+        toggleButton.style.overflow = 'hidden';
+        toggleButton.setAttribute('aria-label', shouldBeOpen ? 'Close Chat' : 'Open Chat');
+        toggleButton.setAttribute('aria-expanded', shouldBeOpen ? 'true' : 'false');
+        toggleButton.setAttribute('aria-haspopup', 'dialog');
+        // react-doctor-disable-next-line react-doctor/dangerous-html-sink
+        toggleButton.innerHTML = shouldBeOpen ? `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:block"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"/></svg>` : `<img src="https://sitegpt.ai/cdn-cgi/imagedelivery/hQTLE0NTlcNyb_tOYFnnyA/6e43a145-1f8f-4c71-a2ca-a311c024a300/tiny" style="width: 48px; height: 48px;" alt="" />`;
+        toggleButton.style.padding = '0';
+        toggleButton.style.backgroundColor = 'var(--chat-icon-bg-color-d65d94d2-87dd-443d-a756-ae2870490002)';
+        toggleButton.style.color = 'var(--chat-icon-text-color-d65d94d2-87dd-443d-a756-ae2870490002)';
+        toggleButton.style.borderRadius = '9999px';
+        toggleButton.style.position = 'fixed';
+        toggleButton.style.display = pathIsExcluded() ? 'none' : 'flex';
+        toggleButton.style.justifyContent = 'center';
+        toggleButton.style.alignItems = 'center';
+        toggleButton.style.bottom = window.innerWidth < 640 ? `16px` : `16px`;
+        toggleButton.style.right = window.innerWidth < 640 ? `16px` : `16px`;
+        toggleButton.style.width = `${shouldBeOpen ? 48 : 48}px`;
+        toggleButton.style.height = `${shouldBeOpen ? 48 : 48}px`;
+        toggleButton.style.zIndex = `${shouldBeOpen ? '9999999' : '99999999'}`;
+        toggleButton.style.border = 'none';
+        toggleButton.style.cursor = 'pointer';
+        toggleButton.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)';
+
+        toggleButton.onclick = () => {
+          // For on-interaction strategy, create iframe on first click
+          if (!floatingIframeCreated) {
+            createIframeOnDemand(true, true); // Create, open, and focus
+            return;
+          }
+          const iframe = getFloatingIframe();
+          if (iframe && iframe.style.display === 'none') {
+            openChat({ focus: true });
+          } else {
+            closeChat();
+          }
+        };
+
+        let tooltip = null;
+        if (!false) {
+          tooltip = document.createElement('div');
+          tooltip.innerHTML = `
+    <div class="sitegpt-tooltip tooltip-wrapper dark" data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002">
+      <style>
+        /* Every rule here is scoped to this chatbot's tooltip: two chatbots
+           on one page each keep their own colors, Font Size and position
+           (Codex R1 on #1465). */
+        .sitegpt-tooltip[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] {
+          --chat-color: #0B0E12;
+          --chat-text-color: #FFFFFF;
+          --chat-icon-bg-color: #0B0E12;
+          --chat-link-color: #2F61C0;
+          --chat-accent-color: #0B0E12;
+          --chat-font-size: 14px;
+        }
+        .sitegpt-tooltip.dark[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] {
+          --chat-link-color: #b6c7e9;
+          --chat-accent-color: #c6c7c8;
+        }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border-width: 0;
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] {
+          position: fixed;
+          bottom: 76px;
+          right: 16px;
+          display: none;
+          z-index: 99999998;
+        }
+        @media (max-width: 640px) {
+          .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] {
+            bottom: 76px;
+            right: 16px;
+          }
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .group {
+          position: relative;
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .group:hover .tooltip-close-btn,
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .group:focus-within .tooltip-close-btn {
+          pointer-events: auto;
+          opacity: 1;
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .tooltip-text {
+          display: block;
+          border-radius: 0.5rem;
+          background-color: var(--chat-color);
+          padding: 0.5rem 0.75rem;
+          /* The chat's Font Size (#1453): the owner sizes the tooltip with
+             the one setting that sizes the chat text. A rem size followed
+             the host page's root size, and inline styles are dropped
+             (XSS-VULN-03), so no setting reached it. */
+          font-size: var(--chat-font-size);
+          line-height: 1.5;
+          font-weight: 500;
+          color: var(--chat-text-color);
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+          --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) rgb(228 228 231);
+          box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+          max-width: 384px;
+          white-space: pre-wrap;
+          cursor: pointer;
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"].dark .tooltip-text {
+          background-color: var(--chat-color);
+          color: var(--chat-text-color);
+          --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) rgb(55 65 81);
+          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .tooltip-close-btn {
+          pointer-events: none;
+          position: absolute;
+          right: -6px;
+          top: -6px;
+          display: inline-flex;
+          width: 20px;
+          height: 20px;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9999px;
+          background-color: rgb(239 68 68);
+          color: white;
+          opacity: 0;
+          transition: all 100ms;
+          cursor: pointer;
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .tooltip-close-btn:hover {
+          background-color: rgb(220 38 38);
+        }
+        .tooltip-wrapper[data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002"] .close-icon {
+          width: 12px;
+          height: 12px;
+        }
+      </style>
+      <div class="group">
+        <span class="tooltip-text" role="button" tabindex="0">NEED HELP? / ASK NELS</span>
+        <button type="button" class="tooltip-close-btn" data-sitegpt-id="d65d94d2-87dd-443d-a756-ae2870490002" aria-label="Close tooltip">
+          <svg aria-hidden="true" class="close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  `;
+          const ownTooltipTextEl = tooltip.querySelector('.tooltip-text');
+          sitegptOwnTooltipMarkup = ownTooltipTextEl ? ownTooltipTextEl.innerHTML : null;
+          sitegptApplyTooltipLanguage(tooltip);
+          if (shouldBeOpen || tooltipDismissed || pathIsExcluded()) {
+              const tooltipWrapper = tooltip.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+              if (tooltipWrapper) tooltipWrapper.style.display = 'none';
+          }
+          document.body.appendChild(tooltip);
+
+          const closeBtn = document.querySelector('.tooltip-close-btn[data-sitegpt-id="' + chatbotId + '"]');
+          if (closeBtn) {
+            closeBtn.onclick = (e) => {
+                e.stopPropagation();
+                const tooltipWrapper = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+                if (tooltipWrapper) tooltipWrapper.style.display = 'none';
+                try {
+                  localStorage.setItem('sitegpt-tooltip-d65d94d2-87dd-443d-a756-ae2870490002-dismissed', 'true');
+                  tooltipDismissed = true;
+                } catch (e) {
+                  // Ignore localStorage errors (private browsing, etc.)
+                }
+            }
+          }
+
+          // Add click handler to tooltip content to open chat
+          const tooltipWrapper = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+          if (tooltipWrapper) {
+            tooltipWrapper.onclick = (e) => {
+              // Don't trigger if clicking the close button
+              if (e.target.closest('.tooltip-close-btn[data-sitegpt-id="' + chatbotId + '"]')) {
+                return;
+              }
+              // For on-interaction strategy, create iframe on first click
+              if (!floatingIframeCreated) {
+                createIframeOnDemand(true, true); // Create, open, and focus
+                return;
+              }
+              openChat({ focus: true });
+            }
+            tooltipWrapper.style.cursor = 'pointer';
+            // Keyboard parity for the tooltip's role="button" text (it opens
+            // the chat like a click; the close X stays a real button).
+            const tooltipTextEl = tooltipWrapper.querySelector('.tooltip-text');
+            if (tooltipTextEl) {
+              tooltipTextEl.onkeydown = (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  tooltipWrapper.onclick(e);
+                }
+              };
+            }
+          }
+        }
+
+        setTimeout(function() {
+            const showPopupDesktop = false;
+            const showPopupMobile = false;
+            const currentIframe = getFloatingIframe();
+
+            // Check if user explicitly closed the widget
+            let userExplicitlyClosed = false;
+            try {
+                const savedState = localStorage.getItem('sitegpt-widget-d65d94d2-87dd-443d-a756-ae2870490002-state');
+                userExplicitlyClosed = savedState === 'closed';
+            } catch (e) {
+                // Ignore localStorage errors (private browsing, etc.)
+            }
+
+            // Only auto-open if iframe is closed AND user didn't explicitly close it
+            if (currentIframe && currentIframe.style.display === 'none' && !userExplicitlyClosed && !pathIsExcluded()) {
+                // hideInMobile gate (adversary review): with no launcher
+                // on mobile, an auto-opened chat is full-screen with no
+                // way in or out but the in-widget X.
+                if ((window.innerWidth < 640 && showPopupMobile && !false) || (window.innerWidth >= 640 && showPopupDesktop)) {
+                  openChat();
+                }
+            }
+          }, window.innerWidth < 640 ? 0 : 0
+        );
+
+        if (window.innerWidth >= 640 || !false) {
+          document.body.appendChild(toggleButton);
+        } else {
+            const currentIframe = getFloatingIframe();
+            if (window.innerWidth < 640 && currentIframe && currentIframe.style.display !== 'none') {
+                // Layout hide, not a visitor close: the saved state must
+                // survive (same contract as the excluded-pages sweep).
+                closeChat({ preserveSavedState: true });
+            }
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        const shouldShowBubble = window.innerWidth >= 640 || !false;
+        const currentIframe = getFloatingIframe();
+        const currentToggleButton = document.querySelector('.sitegpt-toggle-button[data-sitegpt-id="' + chatbotId + '"]');
+        const currentTooltip = document.querySelector('.sitegpt-tooltip[data-sitegpt-id="' + chatbotId + '"]');
+
+        if (currentIframe) {
+            const bottomOffset = hideButton || !shouldShowBubble ? 0 : 64;
+            currentIframe.style.bottom = window.innerWidth < 640 ? '0' : (16 + bottomOffset) + 'px';
+            currentIframe.style.right = window.innerWidth < 640 ? '0' : `16px`;
+            currentIframe.style.width = window.innerWidth < 640 ? '100%' : `448px`;
+            // Keep the iOS status-bar safe-area inset in sync on resize/rotate.
+            currentIframe.style.height = window.innerWidth < 640 ? 'calc(100% - env(safe-area-inset-top, 0px))' : `80vh`;
+            currentIframe.style.borderRadius = window.innerWidth < 640 ? '0' : '0.75rem';
+        }
+
+        if (!hideButton) {
+            if (currentToggleButton) {
+                currentToggleButton.style.display = shouldShowBubble && !pathIsExcluded() ? 'flex' : 'none';
+                currentToggleButton.style.bottom = window.innerWidth < 640 ? `16px` : `16px`;
+                currentToggleButton.style.right = window.innerWidth < 640 ? `16px` : `16px`;
+            }
+            if (currentTooltip) {
+                // Only show tooltip if it hasn't been dismissed and other conditions are met
+                // Check both the variable and the current display state to prevent re-showing dismissed tooltips
+                const currentlyHidden = currentTooltip.style.display === 'none';
+                const wasPreviouslyDismissed = tooltipDismissed || currentlyHidden;
+                const tooltipVisible = shouldShowBubble && !false && (!currentIframe || currentIframe.style.display === 'none') && !wasPreviouslyDismissed;
+                currentTooltip.style.display = tooltipVisible ? 'block' : 'none';
+            }
+            if (!shouldShowBubble && currentIframe && currentIframe.style.display !== 'none') {
+                // Layout hide (hideInMobile on a shrink), not a visitor
+                // close: the saved state must survive re-widening.
+                closeChat({ preserveSavedState: true });
+            }
+        }
+      });
+
+    }
+
+    // This init is the active one now: search bars ask through it from
+    // here on, also during the boot delay (Codex R2 on #1341).
+    sitegptRegisterSearchBars(window, chatbotId, searchOptions);
+
+    setTimeout(function() {
+      innerInit()
+    }, 2000);
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    init();
+  } else {
+    window.addEventListener('DOMContentLoaded', init);
+  }
+})();

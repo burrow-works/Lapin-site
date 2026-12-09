@@ -1,0 +1,112 @@
+(function(d){typeof define=="function"&&define.amd?define(d):d()})(function(){"use strict";const d=`<div id="aluvii-widget">
+    <div id="aluvii-widget-container">
+        <div class="aluvii-close-container">
+            <div id="aluvii-close-icon"></div>
+        </div>
+
+        <div id="aluvii-iframe-container">
+            <iframe id="aluvii-iframe"></iframe>
+            <div class="aluvii-loading-container">
+                <div class="aluvii-spinner"></div>
+                <div class="aluvii-loading-text">Loading...</div>
+            </div>
+        </div>
+    </div>
+</div>
+`,v=`<style>
+    #aluvii-widget-container,
+    #aluvii-widget-container * {
+        /* Reset all inherited styles */
+        all: unset !important;
+        box-sizing: border-box;
+    }
+
+    #aluvii-widget-container {
+        font-family: Arial, sans-serif;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: var(--aluvii-widget-width, 50%);
+        height: 100%;
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #aluvii-widget {
+        display: none;
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.25);
+        z-index: 99999;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+
+    .aluvii-loading-container {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .aluvii-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #ccc;
+        border-top: 4px solid #333;
+        border-radius: 50%;
+        animation: aluvii-spin 1s linear infinite;
+    }
+
+    .aluvii-loading-text {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        color: #333;
+    }
+
+    .aluvii-close-container {
+        background-color: white;
+        height: 40px;
+        display: flex;
+        padding: 0 10px;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    #aluvii-close-icon {
+        width: 20px;
+        height: 20px;
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAD5UlEQVR4Ae3BwXEkRxAEwUyVQn8ZQqXihy+awXCYmt1tHMe9eRyleRyleRyleRyleRyleRyleRyleRyleRyleRyleRyleRyleRyleRyluRkwavM/AYza3KS5ATD5gtr8ZYDJF9RmoVkCJt9Qm78EMPmG2lzULACTP6Q2vxww+UNqc0GzAEx+QG1+KWDyA2pzQbMATH5IbX4ZYPJDanNBcxEwuUhtfglgcpHa/FCzAEwuUpvDAZOL1OaCZgGYLKjNoYDJgtpc0CwAkyW1OQwwWVKbC5olYLKkNocAJktqc1FzA2CypDYfBkyW1GahuQkwWVKbDwEmS2qz1NwImCypzZsBkyW1uUFzM2CypDZvAkyW1OYmzQsAkyW1eTFgsqQ2N2peBJgsqc2LAJMltblZ80LAZEltbgZMltTmBZoXAyZLanMTYLKkNi/SvAEwWVKbJWCypDYv1LwJMFlSm4uAyZLavFjzRsBkSW1+CJgsqc0bNG8GTJbU5g8BkyW1eZPmA4DJktp8A5gsqc0bNR8CTJbU5gvAZElt3qz5IGCypDb/AUyW1OYDmg8DJktq8y9gsqQ2H9IcAJgsqQUmS2rzQc0hgMmHqc2HNQcBJh+iNgdoDgNM3kxtDtEcCJi8idocpDkUMHkxtTlMczBg8iJqc6DmcMDkZmpzqOYXACY3UZuDNb8EMFlSm8M1vwAwuYnaHKw5HDC5mdocqjkYMHkRtTlQcyhg8mJqc5jmQMDkTdTmIM1hgMmbqc0hmoMAkw9RmwM0hwAmH6Y2H9YcAJgsqQUmS2rzQc2HAZMltfkXMFlSmw9pPgiYLKnNfwCTJbX5gOZDgMmS2nwBmCypzZs1HwBMltTmG8BkSW3eqHkzYLKkNn8ImCypzZs0bwRMltTmh4DJktq8QfMmwGRJbS4CJktq82LNGwCTJbVZAiZLavNCzYsBkyW1uQkwWVKbF2leCJgsqc3NgMmS2rxA8yLAZEltXgSYLKnNzZoXACZLavNiwGRJbW7U3AyYLKnNmwCTJbW5SXMjYLKkNm8GTJbU5gbNTYDJktp8CDBZUpul5gbAZEltPgyYLKnNQrMETJbU5hDAZEltLmoWgMmS2hwGmCypzQXNAjBZUJtDAZMFtbmgWQAmF6nN4YDJRWpzQXMRMLlIbX4JYHKR2vxQswBMfkhtfhlg8kNqc0GzAEx+QG1+KWDyA2pzQbMATP6Q2vxywOQPqc0FzRIw+Yba/CWAyTfU5qLmBsDkC2rzlwEmX1CbheZmwKjN/wQwanOT5nGU5nGU5nGU5nGU5nGU5nGU5nGU5nGU5nGU5nGU5nGU5nGU5nGUfwDoRwSDfOPAwAAAAABJRU5ErkJggg==');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        cursor: pointer;
+    }
+
+
+    #aluvii-iframe-container {
+        display: flex;
+        flex-grow: 1;
+    }
+
+    #aluvii-iframe {
+        height: 100%;
+        width: 100%;
+        border: none;
+    }
+
+
+    @keyframes aluvii-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+`;function m(){return(window.innerWidth||document.documentElement.clientWidth||document.body.clientWidth)<=768}function f(e){p();const i=document.createElement("div");i.innerHTML=d;const t=i.firstChild;document.body.appendChild(t);const n={element:t,contentContainer:t.querySelector("#aluvii-widget-container"),loadingContainer:t.querySelector(".aluvii-loading-container"),closeIcon:t.querySelector("#aluvii-close-icon"),iframe:t.querySelector("#aluvii-iframe")};return u(n.contentContainer,window.innerWidth,e),t.addEventListener("click",function(r){const o=r.target;n.contentContainer.contains(o)||(t.style.display="none")}),n.iframe.onload=()=>{n.loadingContainer.style.display="none",n.iframe.style.display="block"},n.closeIcon.addEventListener("click",function(){t.style.display="none"}),window.addEventListener("resize",()=>u(n.contentContainer,window.innerWidth,e)),n}function p(){const e=document.createElement("style");e.textContent=v,document.head.appendChild(e)}function u(e,i,t){const{width:n,dynamicWidth:r=[]}=t,o=m()?"100%":"50%",a=n||o;for(const l of r)if(i>=l.minWidth&&i<l.maxWidth){e.style.width=l.widgetWidth;return}e.style.width=a}const y=[{classPrefix:"aluvii-guest-portal",handler:()=>"/guest"},{classPrefix:"aluvii-rental-portal",handler:()=>"/rental"},{classPrefix:"aluvii-store-portal",handler:()=>"/store"},{classPrefix:"aluvii-event-portal",handler:()=>"/event"},{classPrefix:"aluvii-waiver",handler:e=>{const i=e.replace("aluvii-waiver-","");return i?`/employee/Waiver/SignWaiver?waiverId=${i}`:(console.error("Invalid class name for waiver handler:",e),null)}},{classPrefix:"aluvii-store-id",handler:e=>{const i=e.replace("aluvii-store-id-","");return i?`/store?id=${i}`:(console.error("Invalid class name for store ID handler:",e),null)}},{classPrefix:"aluvii-store-category",handler:e=>{const[i,t]=e.replace("aluvii-store-category-","").split("_");return!i||!t?(console.error("Invalid class name for store category handler:",e),null):`/store/shop/categoryproducts?id=${i}&categoryId=${t}`}},{classPrefix:"aluvii-store-product",handler:e=>{const[i,t]=e.replace("aluvii-store-product-","").split("_");return!i||!t?(console.error("Invalid class name for store product handler:",e),null):`/store/shop/productdetails?id=${i}&productId=${t}`}},{classPrefix:"aluvii-event-package",handler:e=>{const i=e.replace("aluvii-event-package-","");return i?`/event?package-id=${i}`:(console.error("Invalid class name for event package handler:",e),null)}},{classPrefix:"aluvii-event-category",handler:e=>{const i=e.replace("aluvii-event-category-","");return i?`/event?category-id=${i}`:(console.error("Invalid class name for event categoryid handler:",e),null)}}];function w(e){const i=y.find(({classPrefix:t})=>e.startsWith(t));return i?i.handler(e):null}function h(e,i){var g;const t=[...i.classList].map(w).find(c=>c);if(!t)return null;const n=new URL(t,e.widgetUri),o=new URLSearchParams(window.location.search).get("atc"),l=(g=document.cookie.split(";").map(c=>c.trim()).find(c=>c.startsWith("aluvii_atc=")))==null?void 0:g.split("=")[1],s=o||l;return s&&n.searchParams.set("atc",s),n}function A(e,i){return function(n){const r=n.target;if(e.contentContainer.contains(r))return;const o=r.closest('[class*="aluvii-"]');if(!o)return;const a=h(i,o);if(!a){console.error("Unable to extract url from target element",n);return}if(![...o.classList].some(s=>s.startsWith("aluvii-waiver"))||i.redirectMode){window.open(a.toString(),"_blank");return}e.iframe.style.display="none",e.loadingContainer.style.display="flex",e.element.style.display="block",e.iframe.src=a.toString()}}function k(e){function i(){var r;const t=f(e),n=A(t,e);console.log("Aluvii Widget v1.0.7",e),(r=document.querySelector("body"))==null||r.addEventListener("click",n)}document.readyState==="loading"?(console.log("Waiting for dom to be ready."),document.addEventListener("DOMContentLoaded",i)):i()}window.AluviiWidget=window.AluviiWidget||{init:k}});
