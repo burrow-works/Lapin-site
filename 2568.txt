@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stato Piste e Impianti - Alto Sangro Skipass</title>
+    <meta name="description" content="Stato in tempo reale di piste e impianti del comprensorio sciistico Alto Sangro Skipass">
+    
+    <link rel="icon" type="image/png" href="https://skipass.onsitesupport.it/uploads/logo/favicon.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: #e8f4fc;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .header-logo {
+            height: 40px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #0ea5e9;
+        }
+        
+        .connection-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+        
+        .refresh-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .refresh-btn:hover {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .refresh-btn.spinning svg {
+            animation: spin 1s linear infinite;
+        }
+        
+        .last-update {
+            text-align: right;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .last-update-time {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px 30px;
+        }
+        
+        /* Message Box - stile 3x2 con scorrimento */
+        .message-box {
+            background: #ffd700;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+        
+        /* Warning Banner per dati stale */
+        .warning-banner {
+            display: none;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(245, 87, 108, 0.4);
+            animation: warningPulse 2s infinite;
+        }
+        
+        .warning-banner.show {
+            display: block;
+        }
+        
+        @keyframes warningPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(245, 87, 108, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 12px 40px rgba(245, 87, 108, 0.6); }
+        }
+        
+        .warning-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .warning-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .warning-message {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .warning-details {
+            margin-top: 12px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .message-box {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .message-scroll {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            animation: scrollMessage linear infinite;
+        }
+        
+        .message-text {
+            color: #000;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.2;
+            padding: 0 20px;
+            white-space: nowrap;
+        }
+        
+        .message-separator {
+            color: #000;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 0 10px;
+        }
+        
+        @keyframes scrollMessage {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        
+        .stats-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        
+        .stats-icon {
+            width: 20px;
+            height: 20px;
+            color: #9ca3af;
+        }
+        
+        .stats-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stats-value {
+            font-size: 36px;
+            font-weight: 300;
+            color: #374151;
+            line-height: 1;
+        }
+        
+        .stats-value .open-count {
+            font-weight: 400;
+        }
+        
+        .stats-value .total-count {
+            color: #d1d5db;
+        }
+        
+        .stats-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        
+        .stats-subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+        
+        .stats-percent {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0ea5e9;
+        }
+                /* Messaggio preparazione */
+        .preparazione-message {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #92400e;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .preparazione-message svg {
+            flex-shrink: 0;
+            color: #f59e0b;
+        }
+        
+        .preparazione-message.hidden {
+            display: none;
+        }
+                /* Search and Filters */
+        .filters-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #374151;
+            background: transparent;
+        }
+        
+        .search-box input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .zone-select, .stato-select {
+            background: white;
+            border-radius: 10px;
+            padding: 10px 14px;
+            border: none;
+            font-size: 14px;
+            color: #374151;
+            min-width: 130px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+        
+        .filters-selects {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 0;
+            margin-bottom: 14px;
+            max-width: 500px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #9ca3af;
+            text-align: center;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: #111827;
+            border-bottom-color: #111827;
+        }
+        
+        /* Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 8px;
+            width: 100%;
+        }
+        
+        @media (min-width: 1024px) {
+            .items-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Item Card */
+        .item-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        
+        /* Difficulty Badge - sempre rotondo */
+        .difficulty-badge {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .difficulty-verde { background: #22c55e; }
+        .difficulty-blu, .difficulty-azzurra { background: #3b82f6; }
+        .difficulty-rossa { background: #ef4444; }
+        .difficulty-nera { background: #1f2937; }
+        
+        .item-text {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            min-width: 0;
+        }
+        
+        .item-text-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        
+        .item-code {
+            font-size: 14px;
+            color: #111827;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .item-tipo {
+            font-size: 12px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            color: white;
+        }
+        
+        .status-open {
+            background: #22c55e;
+        }
+        
+        .status-closed {
+            background: #ef4444;
+        }
+        
+        .status-prep {
+            background: #f59e0b;
+        }
+        
+        .status-manutenzione {
+            background: #f97316;
+        }
+        
+        .status-limitato {
+            background: #eab308;
+        }
+        
+        .status-pericolo {
+            background: #dc2626;
+        }
+        
+        .status-default {
+            background: #6b7280;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+        
+        .footer-line {
+            margin-bottom: 6px;
+        }
+        
+        .footer-cache {
+            color: #d1d5db;
+        }
+        
+        .footer-dev {
+            margin-top: 4px;
+        }
+        
+        .footer-dev a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+        
+        /* Loading */
+        .loading-spinner {
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #0ea5e9;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+            margin: 40px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.15s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hidden { display: none !important; }
+        
+        /* Zone Header */
+        .zone-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            padding: 16px 0 12px;
+            margin-top: 8px;
+            border-bottom: 2px solid #e5e7eb;
+            grid-column: 1 / -1;
+        }
+        
+        /* Impianto icon */
+        .impianto-badge {
+            width: 14px;
+            height: 14px;
+            background: #c7d2fe;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header-logo {
+                height: 30px;
+            }
+            
+            .header-right {
+                gap: 10px;
+            }
+            
+            .connection-status span {
+                display: none;
+            }
+            
+            .main-container {
+                padding: 0 10px 24px;
+            }
+            
+            .stats-card {
+                padding: 14px 16px;
+            }
+            
+            .stats-value {
+                font-size: 32px;
+            }
+            
+            .tab-btn {
+                font-size: 15px;
+                padding: 10px 16px;
+            }
+            
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .filters-selects {
+                display: flex;
+                gap: 10px;
+                width: 100%;
+            }
+            
+            .zone-select, .stato-select {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <img src="https://skipass.onsitesupport.it/uploads/logo/logo.png" alt="Alto Sangro Skipass" class="header-logo">
+        <div class="header-right">
+            <div class="connection-status">
+                <span class="connection-dot"></span>
+                <span>Connesso</span>
+            </div>
+            <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()" title="Aggiorna">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6M1 20v-6h6"/>
+                    <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                </svg>
+            </button>
+            <div class="last-update">
+                <div>Ultimo aggiornamento</div>
+                <div class="last-update-time" id="lastUpdateTime">--:--:--</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <!-- Warning Banner per dati stale -->
+        <div id="warningBanner" class="warning-banner">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-title">Attenzione - Dati Non Aggiornati</div>
+            <div class="warning-message" id="warningMessage"></div>
+            <div class="warning-details" id="warningDetails"></div>
+        </div>
+        
+        <!-- Messaggi Box -->
+        <div id="messaggiContainer"></div>
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 gap-4 mb-5">
+            <!-- Piste Stats -->
+            <div class="stats-card">
+                <div class="stats-header">
+                    <svg class="stats-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span class="stats-title">PISTE</span>
+                </div>
+                <div class="stats-value"><span class="open-count" id="pisteOpen">0</span><span class="total-count" id="pisteTotal">/0</span></div>
+                <div class="stats-footer">
+                    <span class="stats-subtitle" id="pisteKm">0 km / 0 km</span>
+                    <span class="stats-percent" id="pistePercent">0%</span>
+                </div>
+            </div>
+            
+            <!-- Impianti Stats -->
+            <div class="stats-card">
+                <div class="stats-header">
+                    <svg class="stats-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="5" r="2"/>
+                        <path d="M12 7v10M7 12h10"/>
+                        <circle cx="7" cy="12" r="1.5"/>
+                        <circle cx="17" cy="12" r="1.5"/>
+                    </svg>
+                    <span class="stats-title">IMPIANTI</span>
+                </div>
+                <div class="stats-value"><span class="open-count" id="impiantiOpen">0</span><span class="total-count" id="impiantiTotal">/0</span></div>
+                <div class="stats-subtitle" style="margin-top: 8px;">In funzione</div>
+            </div>
+        </div>
+        
+        <!-- Search and Filters -->
+        <div class="filters-row">
+            <div class="search-box">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Cerca...">
+            </div>
+            <div class="filters-selects">
+                <select id="zonaSelect" class="zone-select" onchange="updateDisplay()">
+                    <option value="">Tutte le zone</option>
+                </select>
+                <select id="statoSelect" class="stato-select" onchange="updateDisplay()">
+                    <option value="">Tutti gli stati</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Messaggio piste in preparazione -->
+        <div id="preparazioneMessage" class="preparazione-message hidden">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Dopo l’orario di chiusura, tutte le piste aperte passano automaticamente "in preparazione" per consentire il lavoro dei battipista in vista della giornata successiva; durante tale fase l’accesso non è consentito a nessuna utenza.</span>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" id="tab-piste" onclick="setTipo('piste')">Piste</button>
+            <button class="tab-btn" id="tab-impianti" onclick="setTipo('impianti')">Impianti</button>
+        </div>
+        
+        <!-- Loading -->
+        <div id="loading" class="loading-spinner"></div>
+        
+        <!-- No Results -->
+        <div id="noResults" class="hidden text-center py-8 text-gray-400">
+            Nessun risultato trovato
+        </div>
+        
+        <!-- Results Grid -->
+        <div id="resultsList" class="items-grid"></div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-line">© 2025 Alto Sangro Skipass. Tutti i diritti riservati.</div>
+        <div class="footer-line">Dati aggiornati automaticamente ogni 6 minuti · <span class="footer-cache" id="cacheInfo">Dati da cache</span></div>
+        <div class="footer-dev">Developed by <a href="https://onsitesupport.it" target="_blank">Onsite Support</a></div>
+    </footer>
+    
+    <script>
+        const API_URL = 'https://skipass.onsitesupport.it/api/stato.php';
+        const REFRESH_INTERVAL = 60;
+        const CACHE_KEY = 'roccaraso_stato_cache';
+        const CACHE_MAX_AGE = 30 * 60 * 1000; // 30 min max per cache offline
+        const FETCH_MAX_RETRIES = 2;
+        const FETCH_RETRY_DELAY = 1500; // ms
+        
+        let currentTipo = 'piste';
+        let searchQuery = '';
+        let data = { piste: [], impianti: [], stati: [] };
+        let refreshTimer = null;
+        let lastUpdate = null;
+        let isOffline = false;
+        
+        function getDifficultyClass(tipoNome, colore) {
+            if (colore) {
+                var c = colore.toLowerCase();
+                if (c.includes('verde')) return 'difficulty-verde';
+                if (c.includes('blu') || c.includes('azzurr')) return 'difficulty-blu';
+                if (c.includes('ross')) return 'difficulty-rossa';
+                if (c.includes('ner')) return 'difficulty-nera';
+            }
+            if (tipoNome) {
+                var n = tipoNome.toLowerCase();
+                if (n.includes('verde')) return 'difficulty-verde';
+                if (n.includes('blu') || n.includes('azzurr')) return 'difficulty-blu';
+                if (n.includes('ross')) return 'difficulty-rossa';
+                if (n.includes('ner')) return 'difficulty-nera';
+            }
+            return 'difficulty-blu';
+        }
+        
+        function normalizeStato(stato) {
+            if (!stato) return 'chiuso';
+            return stato.toLowerCase().replace(/\s+/g, '_');
+        }
+        
+        function isStatoAperto(stato) {
+            if (!stato) return false;
+            var s = stato.toLowerCase();
+            return s.includes('aperto') || s.includes('allenamento') || s.includes('gara_in_corso');
+        }
+        
+        function isStatoChiuso(stato) {
+            if (!stato) return true;
+            var s = stato.toLowerCase();
+            return s.includes('chiuso') || s.includes('chiusa');
+        }
+        
+        function getStatusBadge(stato) {
+            // Mostra label senza underscore
+            var label = stato ? stato.replace(/_/g, ' ').toUpperCase() : 'N/D';
+            
+            // Determina la classe CSS in base allo stato
+            var cssClass = 'status-default';
+            var s = (stato || '').toLowerCase();
+            
+            if (s.includes('aperto') || s.includes('aperta')) {
+                cssClass = 'status-open';
+            } else if (s.includes('chiuso') || s.includes('chiusa')) {
+                cssClass = 'status-closed';
+            } else if (s.includes('preparazione')) {
+                cssClass = 'status-prep';
+            } else if (s.includes('manutenzione')) {
+                cssClass = 'status-manutenzione';
+            } else if (s.includes('limitato') || s.includes('parziale')) {
+                cssClass = 'status-limitato';
+            } else if (s.includes('pericolo')) {
+                cssClass = 'status-pericolo';
+            }
+            
+            return { class: cssClass, label: label };
+        }
+        
+        function populateZones() {
+            var zonaSelect = document.getElementById('zonaSelect');
+            var uniqueZones = {};
+            
+            data.piste.forEach(function(p) {
+                if (p.zona) uniqueZones[p.zona] = true;
+            });
+            data.impianti.forEach(function(i) {
+                if (i.zona) uniqueZones[i.zona] = true;
+            });
+            
+            var zones = Object.keys(uniqueZones).sort();
+            zonaSelect.innerHTML = '<option value="">Tutte le zone</option>';
+            zones.forEach(function(zona) {
+                zonaSelect.innerHTML += '<option value="' + escapeHtml(zona) + '">' + escapeHtml(zona) + '</option>';
+            });
+        }
+        
+        function populateStati() {
+            var statoSelect = document.getElementById('statoSelect');
+            var uniqueStati = {};
+            
+            // Raccogli stati unici da piste e impianti
+            data.piste.forEach(function(p) {
+                if (p.stato) uniqueStati[p.stato] = true;
+            });
+            data.impianti.forEach(function(i) {
+                if (i.stato) uniqueStati[i.stato] = true;
+            });
+            
+            // Ordina stati: prima aperto, poi altri, poi chiuso
+            var stati = Object.keys(uniqueStati).sort(function(a, b) {
+                var aPriority = isStatoAperto(a) ? 0 : (isStatoChiuso(a) ? 2 : 1);
+                var bPriority = isStatoAperto(b) ? 0 : (isStatoChiuso(b) ? 2 : 1);
+                if (aPriority !== bPriority) return aPriority - bPriority;
+                return a.localeCompare(b);
+            });
+            
+            statoSelect.innerHTML = '<option value="">Tutti gli stati</option>';
+            stati.forEach(function(stato) {
+                var label = stato.replace(/_/g, ' ');
+                statoSelect.innerHTML += '<option value="' + escapeHtml(stato) + '">' + escapeHtml(label) + '</option>';
+            });
+        }
+        
+        function renderMessaggi(messaggi) {
+            var container = document.getElementById('messaggiContainer');
+            
+            if (!messaggi || messaggi.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            // Unisci tutti i messaggi con separatore
+            var separator = ' — ';
+            var testoCompleto = messaggi.map(function(m) { return m.testo; }).join(separator);
+            
+            // Calcola ripetizioni in base alla lunghezza
+            var numMessaggi = messaggi.length;
+            var lunghezzaMedia = testoCompleto.length / numMessaggi;
+            var repetitions = lunghezzaMedia < 30 ? 8 : lunghezzaMedia < 60 ? 5 : 3;
+            
+            // Crea testo ripetuto per scorrimento infinito
+            var repeatedText = '';
+            for (var i = 0; i < repetitions; i++) {
+                repeatedText += testoCompleto + separator;
+            }
+            
+            // Calcola durata animazione (20 secondi per messaggio)
+            var animationDuration = numMessaggi * 20;
+            
+            var html = '<div class="message-box">' +
+                '<div class="message-scroll" style="animation-duration: ' + animationDuration + 's;">' +
+                    '<span class="message-text">' + escapeHtml(repeatedText) + '</span>' +
+                    '<span class="message-text">' + escapeHtml(repeatedText) + '</span>' +
+                '</div>' +
+            '</div>';
+            
+            container.innerHTML = html;
+        }
+        
+        function updateLastUpdateTime(lastUpdateISO) {
+            var updateTime;
+            if (lastUpdateISO) {
+                // Usa il timestamp dall'API
+                updateTime = new Date(lastUpdateISO);
+            } else {
+                // Fallback all'ora corrente
+                updateTime = new Date();
+            }
+            var time = updateTime.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('lastUpdateTime').textContent = time;
+            lastUpdate = updateTime;
+        }
+        
+        function updateCacheInfo(cacheAge) {
+            if (cacheAge) {
+                document.getElementById('cacheInfo').textContent = 'Dati da cache (' + cacheAge + 's fa)';
+            } else {
+                document.getElementById('cacheInfo').textContent = 'Dati aggiornati';
+            }
+        }
+        
+        /**
+         * Salva dati in localStorage per offline fallback
+         */
+        function saveToLocalCache(json) {
+            try {
+                var cacheEntry = {
+                    timestamp: Date.now(),
+                    data: json
+                };
+                localStorage.setItem(CACHE_KEY, JSON.stringify(cacheEntry));
+            } catch (e) {
+                // localStorage pieno o non disponibile, ignora
+            }
+        }
+        
+        /**
+         * Carica dati da localStorage (offline fallback)
+         * @returns {object|null} Dati cachati o null se troppo vecchi/assenti
+         */
+        function loadFromLocalCache() {
+            try {
+                var raw = localStorage.getItem(CACHE_KEY);
+                if (!raw) return null;
+                var cached = JSON.parse(raw);
+                var age = Date.now() - cached.timestamp;
+                if (age > CACHE_MAX_AGE) return null; // Troppo vecchi
+                cached.ageMinutes = Math.floor(age / 60000);
+                return cached;
+            } catch (e) {
+                return null;
+            }
+        }
+        
+        /**
+         * Mostra/nascondi banner offline
+         */
+        function showOfflineBanner(ageMinutes) {
+            isOffline = true;
+            var banner = document.getElementById('warningBanner');
+            var messageEl = document.getElementById('warningMessage');
+            var detailsEl = document.getElementById('warningDetails');
+            
+            messageEl.textContent = '⚠️ Connessione non disponibile — dati offline di ' + ageMinutes + ' minuti fa';
+            detailsEl.textContent = 'I dati mostrati potrebbero non essere aggiornati. Riproveremo automaticamente.';
+            banner.classList.add('show');
+        }
+        
+        function hideOfflineBanner() {
+            if (isOffline) {
+                isOffline = false;
+                hideWarning();
+            }
+        }
+        
+        /**
+         * Fetch con retry automatico
+         */
+        async function fetchWithRetry(url, retries) {
+            for (var attempt = 0; attempt <= retries; attempt++) {
+                try {
+                    var response = await fetch(url);
+                    if (!response.ok && response.status >= 500 && attempt < retries) {
+                        await new Promise(function(r) { setTimeout(r, FETCH_RETRY_DELAY * (attempt + 1)); });
+                        continue;
+                    }
+                    return response;
+                } catch (err) {
+                    if (attempt < retries) {
+                        await new Promise(function(r) { setTimeout(r, FETCH_RETRY_DELAY * (attempt + 1)); });
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+        }
+        
+        async function loadData(forceRefresh) {
+            showLoading(true);
+            
+            try {
+                var url = forceRefresh ? API_URL + '?refresh=1' : API_URL;
+                var response = await fetchWithRetry(url, FETCH_MAX_RETRIES);
+                var json = await response.json();
+                
+                if (!json.success) throw new Error(json.error || 'Errore API');
+                
+                // Successo: salva in localStorage per offline futuro
+                saveToLocalCache(json);
+                hideOfflineBanner();
+                
+                data.piste = json.data.piste || [];
+                data.impianti = json.data.impianti || [];
+                data.stati = json.data.stati || [];
+                
+                // Controlla e mostra warning se dati stale (dal server)
+                if (json.meta && json.meta.warning) {
+                    showWarning(json.meta.warning_message, json.meta);
+                } else if (!isOffline) {
+                    hideWarning();
+                }
+                
+                // Mostra messaggi
+                renderMessaggi(json.data.messaggi || []);
+                
+                populateZones();
+                populateStati();
+                updateStats();
+                updateDisplay();
+                updateLastUpdateTime(json.meta ? json.meta.last_update : null);
+                updateCacheInfo(json.meta ? json.meta.cache_age_seconds : null);
+                
+            } catch (err) {
+                console.error('Fetch failed:', err.message);
+                
+                // Fallback: carica dati da localStorage
+                var cached = loadFromLocalCache();
+                if (cached && cached.data && cached.data.data) {
+                    var cachedJson = cached.data;
+                    data.piste = cachedJson.data.piste || [];
+                    data.impianti = cachedJson.data.impianti || [];
+                    data.stati = cachedJson.data.stati || [];
+                    
+                    showOfflineBanner(cached.ageMinutes);
+                    renderMessaggi(cachedJson.data.messaggi || []);
+                    populateZones();
+                    populateStati();
+                    updateStats();
+                    updateDisplay();
+                    updateLastUpdateTime(cachedJson.meta ? cachedJson.meta.last_update : null);
+                }
+                // Se nemmeno la cache locale è disponibile, non mostra nulla (prima visita senza rete)
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function manualRefresh() {
+            var btn = document.getElementById('refreshBtn');
+            btn.classList.add('spinning');
+            loadData(true).then(function() {
+                setTimeout(function() {
+                    btn.classList.remove('spinning');
+                }, 500);
+            });
+        }
+        
+        function showWarning(message, meta) {
+            var banner = document.getElementById('warningBanner');
+            var messageEl = document.getElementById('warningMessage');
+            var detailsEl = document.getElementById('warningDetails');
+            
+            messageEl.textContent = message;
+            
+            var ageMinutes = Math.floor(meta.cache_age_seconds / 60);
+            detailsEl.textContent = 'I dati potrebbero non riflettere la situazione attuale. Sistema in fase di aggiornamento.';
+            
+            banner.classList.add('show');
+        }
+        
+        function hideWarning() {
+            var banner = document.getElementById('warningBanner');
+            banner.classList.remove('show');
+        }
+        
+        function updateStats() {
+            var pisteOpen = data.piste.filter(function(p) { return isStatoAperto(p.stato); }).length;
+            var pisteTotal = data.piste.length;
+            var kmOpen = data.piste.filter(function(p) { return isStatoAperto(p.stato); })
+                .reduce(function(sum, p) { return sum + (parseInt(p.lungh) || 0); }, 0) / 1000;
+            var kmTotal = data.piste.reduce(function(sum, p) { return sum + (parseInt(p.lungh) || 0); }, 0) / 1000;
+            var percent = pisteTotal > 0 ? Math.round((pisteOpen / pisteTotal) * 100) : 0;
+            
+            document.getElementById('pisteOpen').textContent = pisteOpen;
+            document.getElementById('pisteTotal').textContent = '/' + pisteTotal;
+            document.getElementById('pisteKm').textContent = kmOpen.toFixed(0) + ' km / ' + kmTotal.toFixed(0) + ' km';
+            document.getElementById('pistePercent').textContent = percent + '%';
+            
+            var impiantiOpen = data.impianti.filter(function(i) { return isStatoAperto(i.stato); }).length;
+            var impiantiTotal = data.impianti.length;
+            
+            document.getElementById('impiantiOpen').textContent = impiantiOpen;
+            document.getElementById('impiantiTotal').textContent = '/' + impiantiTotal;
+        }
+        
+        function setTipo(tipo) {
+            currentTipo = tipo;
+            document.getElementById('tab-piste').classList.toggle('active', tipo === 'piste');
+            document.getElementById('tab-impianti').classList.toggle('active', tipo === 'impianti');
+            updateDisplay();
+        }
+        
+        function getFilteredData() {
+            var items = data[currentTipo] || [];
+            var zonaFilter = document.getElementById('zonaSelect').value;
+            var statoFilter = document.getElementById('statoSelect').value;
+            
+            if (zonaFilter) {
+                items = items.filter(function(item) { return item.zona === zonaFilter; });
+            }
+            
+            if (statoFilter) {
+                items = items.filter(function(item) { return item.stato === statoFilter; });
+            }
+            
+            if (searchQuery) {
+                var q = searchQuery.toLowerCase();
+                items = items.filter(function(item) {
+                    var nome = (item.nome || '').toLowerCase();
+                    var num = (item.num || '').toString();
+                    return nome.includes(q) || num.includes(q);
+                });
+            }
+            
+            // Funzione per ordinamento naturale (A1, A2, A5, A11 invece di A1, A11, A2, A5)
+            function naturalSort(a, b) {
+                var ax = [], bx = [];
+                var aNum = (a.num || '').toString();
+                var bNum = (b.num || '').toString();
+                
+                aNum.replace(/(\d+)|(\D+)/g, function(_, $1, $2) { ax.push([$1 || Infinity, $2 || ""]); });
+                bNum.replace(/(\d+)|(\D+)/g, function(_, $1, $2) { bx.push([$1 || Infinity, $2 || ""]); });
+                
+                while (ax.length && bx.length) {
+                    var an = ax.shift();
+                    var bn = bx.shift();
+                    var nn = (an[0] - bn[0]) || an[1].localeCompare(bn[1]);
+                    if (nn) return nn;
+                }
+                return ax.length - bx.length;
+            }
+            
+            // Ordinamento: 0 = aperte, 1 = altri stati, 2 = chiuse
+            function getStatoPriority(stato) {
+                if (isStatoAperto(stato)) return 0;
+                if (isStatoChiuso(stato)) return 2;
+                return 1; // altri stati (preparazione, manutenzione, etc.)
+            }
+            
+            items.sort(function(a, b) {
+                var aPriority = getStatoPriority(a.stato);
+                var bPriority = getStatoPriority(b.stato);
+                if (aPriority !== bPriority) return aPriority - bPriority;
+                return naturalSort(a, b);
+            });
+            
+            return items;
+        }
+        
+        function checkPreparazioneMessage() {
+            var messageDiv = document.getElementById('preparazioneMessage');
+            
+            // Mostra il messaggio solo quando siamo nella tab piste
+            if (currentTipo !== 'piste') {
+                messageDiv.classList.add('hidden');
+                return;
+            }
+            
+            // Controlla se ci sono piste in preparazione
+            var pisteInPreparazione = data.piste.some(function(pista) {
+                var stato = (pista.stato || '').toLowerCase();
+                return stato.includes('preparazione');
+            });
+            
+            if (pisteInPreparazione) {
+                messageDiv.classList.remove('hidden');
+            } else {
+                messageDiv.classList.add('hidden');
+            }
+        }
+        
+        function updateDisplay() {
+            var items = getFilteredData();
+            var container = document.getElementById('resultsList');
+            
+            // Controlla se mostrare il messaggio delle piste in preparazione
+            checkPreparazioneMessage();
+            
+            if (items.length === 0) {
+                container.innerHTML = '';
+                document.getElementById('noResults').classList.remove('hidden');
+                return;
+            }
+            
+            document.getElementById('noResults').classList.add('hidden');
+            
+            // Raggruppa per zona
+            var itemsByZone = {};
+            var pizzaltoItems = [];
+            var altreZoneItems = [];
+            var altreZoneNomi = {};
+            
+            items.forEach(function(item) {
+                var zona = item.zona || 'Senza Zona';
+                var zonaNormalized = zona.toLowerCase();
+                
+                if (zonaNormalized.includes('pizzalto')) {
+                    pizzaltoItems.push(item);
+                } else {
+                    altreZoneItems.push(item);
+                    altreZoneNomi[zona] = true;
+                }
+            });
+            
+            var html = '';
+            
+            // Prima mostra le altre zone (tutte insieme)
+            if (altreZoneItems.length > 0) {
+                var zoneNomiArray = Object.keys(altreZoneNomi).sort();
+                var zoneHeader = zoneNomiArray.join(', ');
+                html += '<div class="zone-header">' + escapeHtml(zoneHeader) + '</div>';
+                for (var i = 0; i < altreZoneItems.length; i++) {
+                    html += renderCard(altreZoneItems[i], i);
+                }
+            }
+            
+            // Poi mostra Pizzalto separato
+            if (pizzaltoItems.length > 0) {
+                html += '<div class="zone-header">Pizzalto</div>';
+                for (var j = 0; j < pizzaltoItems.length; j++) {
+                    html += renderCard(pizzaltoItems[j], j);
+                }
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function renderCard(item, index) {
+            var status = getStatusBadge(item.stato);
+            
+            if (currentTipo === 'piste') {
+                var diffClass = getDifficultyClass(item.tipo_nome, item.difficolta_colore);
+                var code = item.num || '';
+                return '<div class="item-card fade-in">' +
+                    '<div class="item-left">' +
+                        '<div class="difficulty-badge ' + diffClass + '"></div>' +
+                        '<div class="item-text">' +
+                            '<span class="item-code">' + code + ' | </span>' +
+                            '<span class="item-name">' + escapeHtml(item.nome || 'Pista') + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<span class="status-badge ' + status.class + '">' + status.label + '</span>' +
+                '</div>';
+            } else {
+                return '<div class="item-card fade-in">' +
+                    '<div class="item-left">' +
+                        '<div class="item-text-vertical">' +
+                            '<span class="item-name">' + escapeHtml(item.nome || 'Impianto') + '</span>' +
+                            '<span class="item-tipo">' + escapeHtml(item.tipo_nome || '') + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<span class="status-badge ' + status.class + '">' + status.label + '</span>' +
+                '</div>';
+            }
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('hidden', !show);
+        }
+        
+        // Search
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            searchQuery = e.target.value;
+            updateDisplay();
+        });
+        
+        // Auto refresh
+        function startAutoRefresh() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(function() { loadData(false); }, REFRESH_INTERVAL * 1000);
+        }
+        
+        // Init
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData(false);
+            startAutoRefresh();
+        });
+        
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) loadData(false);
+        });
+    </script>
+</body>
+</html>
