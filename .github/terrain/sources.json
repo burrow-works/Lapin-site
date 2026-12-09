@@ -551,8 +551,13 @@
  "discovery-ski-area": {
   "kind": "counts",
   "url": "https://www.skidiscovery.com/snow-report/",
-  "note": "Snow report: Lifts Open 0/8 (its trails line has no total, so lifts only). Found by terrain-discover step 13, Dec 2026.",
-  "what": "lifts"
+  "note": "Snow report: Lifts Open 0/8. Runs: the same report's \"Trails Open | 8\" (the open count only; the label-first block, since the block above it puts numbers before labels), total 67, the resort's own published trail count (skidiscovery.com, via search, Dec 2026). Found by terrain-discover step 13, Dec 2026.",
+  "what": "lifts",
+  "runs": {
+   "kind": "pattern",
+   "trails": "Lifts Open \\| \\d+ \\| /\\d+ \\| Trails Open \\| (\\d+) \\|",
+   "trails_total": 67
+  }
  },
  "dodge-ridge": {
   "kind": "rows",
@@ -1011,7 +1016,12 @@
   "kind": "open_lifts",
   "url": "https://www.skilouise.com/snow-conditions/",
   "lifts_total": 13,
-  "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026."
+  "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026. Runs: the same page's \"11 | Runs Open\" (open count only), total 170, the resort's own \"170 named runs\" (skilouise.com, via search, Dec 2026).",
+  "runs": {
+   "kind": "pattern",
+   "trails": "\\|\\s*(\\d+)\\s*\\|\\s*Runs Open",
+   "trails_total": 170
+  }
  },
  "lauchernalp": {
   "kind": "json",
@@ -1260,8 +1270,16 @@
   "start": "id=\"lift-status\"",
   "end": "id=\"trail-status\"|</section>",
   "row": "<img(?=[^>]*alt=\"([^\"]+)\")[^>]*data-src=\"[^\"]*/([a-z-]+)\\.svg\" class=\"lift-status-icon",
-  "note": "Snow report: each lift's status is an icon (open.svg, closed.svg) with the lift's name as its alt text, in the page's HTML (rows, raw). robots.txt allows. Dec 2026.",
-  "open": "open|on-hold|hold"
+  "note": "Snow report: each lift's status is an icon (open.svg, closed.svg) with the lift's name as its alt text, in the page's HTML (rows, raw). robots.txt allows. Dec 2026. Runs: the same page's Grooming Report lists each run with its status icon (open.svg, or the same green check drawn inline; closed, pending, not-available, event), Dec 2026.",
+  "open": "open|on-hold|hold",
+  "runs": {
+   "raw": true,
+   "start": "Grooming Report",
+   "end": "Quick Links",
+   "order": "status,name",
+   "open": "open|34B14F",
+   "row": "fx-table-groom\">\\s*<div class=\"fx-table-cell\">\\s*(?:<img[^>]*?/|<svg[^>]*class=\"report-icon\"[^<]*<style[^>]*>[^<]*?fill:#)(open|closed|pending|not-available|event|34B14F)[\\s\\S]*?<div class=\"fx-table-cell\"\\s*>\\s*([^<]+?)\\s*</div>"
+  }
  },
  "mt-seymour": {
   "kind": "rows",
