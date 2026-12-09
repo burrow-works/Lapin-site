@@ -1109,6 +1109,15 @@
   "trails": "(\\d+)/(\\d+) \\| Ski trails are open today",
   "note": "Snow report: '0/9 | Lifts are open today', '0/19 | Ski trails are open today'. robots.txt allows; its terms have no automated-access clause. Dec 2026."
  },
+ "loch-lomond": {
+  "kind": "rows",
+  "what": "trails",
+  "url": "https://www.lochlomond.ca/conditions/",
+  "start": "\\| Conditions \\| South Chairlift",
+  "end": "WEATHER FORECAST",
+  "row": "\\| ([^|]+?) \\| (Open|Closed|On Hold)(?= \\|)",
+  "note": "The conditions page lists each trail by chairlift with its status; no lift statuses, so runs only (Lower Sunbowl is under two chairs and counts twice). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
  "lookout-pass": {
   "kind": "rows",
   "url": "https://skilookout.com/snow-report/",
@@ -1829,6 +1838,22 @@
   "kind": "counts",
   "url": "https://www.sipapu.ski/snow-report",
   "note": "The Mountain Capital Partners snow report template (\"N | of M | Trails Open | N | of M | Lifts Open\"). Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
+ },
+ "ski-apache": {
+  "kind": "rows",
+  "url": "https://www.skiapache.com/",
+  "start": "Current Lift Status \\| Lift name \\| Status \\|",
+  "end": "\\| Current Trail Status",
+  "row": "\\| ([^|]+?) \\| (Open|Closed|On Hold|Hold)(?= \\||\\s*$)",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "url": "https://www.skiapache.com/",
+   "start": "\\| Trail name \\| Status \\|",
+   "end": "\\| Why Ski Apache",
+   "row": "\\| (?:Green Circle|Blue Square|Black Diamond|Double Black Diamond|Terrain Park|[^|]{0,30}) \\| ([^|]+?) \\| (Open|Closed|On Hold)(?= \\||\\s*$)"
+  },
+  "note": "The home page's Current Lift Status and Current Trail Status tables. Found by the terrain-discover recheck of pages the 3 Dec runs took as refused by robots.txt (read again after the 7 Dec fix), Dec 2026."
  },
  "ski-arlberg": {
   "kind": "json",
