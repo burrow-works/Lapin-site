@@ -238,6 +238,26 @@ class OwnWords(unittest.TestCase):
         self.assertEqual("2026-12-06T14:22:00Z", out["reported"])
         self.assertNotIn("trails", out)
 
+    def test_loveland_and_elk_report_time(self):
+        # Dec 10 2026 (step 11's rendered pages): Loveland's counts read number first ("4 | of 10 LIFTS"); Elk
+        # Mountain's page still carried last March's report, whose time must be read so it isn't today's.
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        collect.get = lambda url: ("<h2>6:00 AM REPORT – December 10, 2026</h2><div>18\"</div><div>MID-MTN</div>"
+                                   "<div>4</div><div>of 10 LIFTS</div><div>5</div><div>of 94 TRAILS</div>")
+        out = collect.pattern(src["loveland"])
+        self.assertEqual(([4, 10], [5, 94], "2026-12-10T13:00:00Z"), (out["lifts"], out["trails"], out["reported"]))
+        collect.get = lambda url: ("<h3>Conditions Report</h3><p>Updated March 23, 2026 9:55 am</p>"
+                                   "<dt>Total trails open</dt><dd>0 of 27</dd><dt>Total lifts open</dt><dd>0 of 7</dd>")
+        out = collect.pattern(src["elk-mountain-ski-resort"])
+        self.assertEqual(([0, 7], [0, 27], "2026-03-23T14:55:00Z"), (out["lifts"], out["trails"], out["reported"]))
+
+    def test_sandia_lift_feed(self):
+        # Dec 10 2026: Sandia's snow report loads its lift count from a JSON feed that carries escaped HTML.
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        collect.get = lambda url: ('{"html":"<dl class=\\"sf-metrics\\"><div data-metric=\\"lifts\\"><dt>Lifts open'
+                                   '<\\/dt><dd>2 \\/ 4<\\/dd><\\/div><\\/dl>","expiresAt":1796913531}')
+        self.assertEqual([2, 4], collect.pattern(src["sandia-peak-ski-area"])["lifts"])
+
     def test_lake_louise_runs(self):
         # Dec 10 2026: the counter gives open runs only ("9 | Lifts Open | 12 | Runs Open"); the prose above it also
         # says "9 lifts and 12 runs open". Total: the resort's own 170 named runs.

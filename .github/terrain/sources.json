@@ -328,10 +328,9 @@
  "bromont": {
   "kind": "pattern",
   "url": "https://www.bromontmontagne.com/conditions-detaillees/",
-  "lifts": "Remontées \\|[^|]*\\| (\\d+)/(\\d+)",
-  "trails": "Pistes \\| (\\d+)/(\\d+)",
-  "note": "\"Remontées ... 0/11 | Pistes 0/95\". Found by terrain-discover step 11 (rendered pages), Dec 2026.",
-  "start": "Remont"
+  "lifts": "Remontées \\| IMPORTANT[^|]*\\| (\\d+) \\| /(\\d+)",
+  "trails": "\\| Pistes \\| (\\d+) \\| /(\\d+)",
+  "note": "\"Remontées | ... | 0 | /11\", \"Pistes | 0 | /95\" (the first figure is open, the second all). Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "brundage": {
   "kind": "pattern",
@@ -669,12 +668,11 @@
  "elk-mountain-ski-resort": {
   "kind": "pattern",
   "url": "https://www.elkskier.com/conditions/",
-  "lifts": "(\\d+) ?/ ?(\\d+) \\|? ?LIFTS OPEN",
-  "trails": "(\\d+) ?/ ?(\\d+) \\|? ?TRAILS OPEN",
-  "updated": "REPORT UPDATED \\|? ?(\\w+ \\d{1,2}, \\d{4}) (\\d{1,2}:\\d{2} [AP]M)",
+  "lifts": "Total lifts open \\| (\\d+) of (\\d+)",
+  "trails": "Total trails open \\| (\\d+) of (\\d+)",
+  "updated": "Conditions Report \\| Updated (\\w+ \\d{1,2}, \\d{4}) (\\d{1,2}:\\d{2} [ap]m)",
   "updated_format": "%B %d, %Y %I:%M %p",
-  "note": "\"CONDITIONS REPORT UPDATED MARCH 23, 2026 9:55 AM ... 0 / 27 TRAILS OPEN 0 / 7 LIFTS OPEN\"; the report's own time is used. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
-  "start": "LIFTS OPEN"
+  "note": "\"Total lifts open | 0 of 7\", \"Total trails open | 0 of 27\"; the report's own time (\"Updated March 23, 2026 9:55 am\") is used, so last season's report isn't read as today's. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "feldberg": {
   "kind": "json",
@@ -1216,11 +1214,12 @@
  "loveland": {
   "kind": "pattern",
   "url": "https://skiloveland.com/snow-report/",
-  "lifts": "(\\d+) of (\\d+) \\|? ?LIFTS",
-  "trails": "(\\d+) of (\\d+) \\|? ?TRAILS",
+  "lifts": "(\\d+) \\| of (\\d+) LIFTS",
+  "trails": "(\\d+) \\| of (\\d+) TRAILS",
   "utc_offset": -7,
-  "note": "\"4 of 10 LIFTS | 5 of 94 TRAILS\". Found by terrain-discover step 11 (rendered pages), Dec 2026.",
-  "start": "LIFTS"
+  "note": "\"4 | of 10 LIFTS | 5 | of 94 TRAILS\"; the report's own time (\"6:00 AM REPORT – December 10, 2026\", Mountain time). Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "updated": "(\\d{1,2}:\\d{2} [AP]M) REPORT – (\\w+ \\d{1,2}, \\d{4})",
+  "updated_format": "%I:%M %p %B %d, %Y"
  },
  "lutsen": {
   "kind": "counts",
