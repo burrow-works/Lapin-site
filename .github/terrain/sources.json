@@ -1014,7 +1014,13 @@
   "kind": "open_lifts",
   "url": "https://www.skilouise.com/snow-conditions/",
   "lifts_total": 13,
-  "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026."
+  "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "\\| (\\d+) \\| Runs Open \\|",
+   "trails_total": 170,
+   "note": "The conditions page's counter \"9 | Lifts Open | 12 | Runs Open\" prints no run total; 170 is the resort's own count of named runs (skilouise.com: 170 named runs on five faces, 13 lifts), Dec 2026."
+  }
  },
  "lauchernalp": {
   "kind": "json",

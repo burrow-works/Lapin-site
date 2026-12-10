@@ -238,6 +238,16 @@ class OwnWords(unittest.TestCase):
         self.assertEqual("2026-12-06T14:22:00Z", out["reported"])
         self.assertNotIn("trails", out)
 
+    def test_lake_louise_runs(self):
+        # Dec 10 2026: the counter gives open runs only ("9 | Lifts Open | 12 | Runs Open"); the prose above it also
+        # says "9 lifts and 12 runs open". Total: the resort's own 170 named runs.
+        collect.get = lambda url: ("<p>There are now <strong>9 lifts and 12 runs open across the resort</strong></p>"
+                                   "<span>9</span><span><b>Lifts Open</b></span><span>12</span><span><b>Runs Open</b>"
+                                   "</span><span>12</span><span>Groomed</span>")
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))["lake-louise"]
+        entry = collect.add_runs(collect.open_lifts(src), src)
+        self.assertEqual(([9, 13], [12, 170]), (entry["lifts"], entry["trails"]))
+
 
 class BoyneList(unittest.TestCase):
     def test_icon_names(self):
