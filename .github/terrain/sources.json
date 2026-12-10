@@ -103,6 +103,11 @@
   "end": "Grooming Report",
   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A)\\b"
  },
+ "arizona-snowbowl": {
+  "kind": "counts",
+  "url": "https://www.snowbowl.ski/snow-report/",
+  "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "aspen-mountain": {
   "kind": "json",
   "url": "https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=AspenMountain&areas=&isSummer=False",
@@ -200,6 +205,13 @@
    "note": "The runs in the same reportpal feed."
   }
  },
+ "big-white": {
+  "kind": "open_lifts",
+  "url": "https://www.bigwhite.com/mountain-conditions",
+  "pattern": "\\b(\\d+)\\s+LIFTS\\s+RUNNING",
+  "lifts_total": 16,
+  "note": "\"0 LIFTS RUNNING\"; the total is the roster lift count. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "bittersweet": {
   "kind": "rows",
   "url": "https://skibittersweet.com/snow-report/",
@@ -279,6 +291,11 @@
   "kind": "vail",
   "url": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "brian-head": {
+  "kind": "counts",
+  "url": "https://www.brianhead.com/snow-report/",
+  "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "bridger-bowl": {
   "kind": "counts",
   "url": "https://bridgerbowl.com"
@@ -296,9 +313,24 @@
    "note": "The runs in the same reportpal feed."
   }
  },
+ "bristol-mountain-ski-resort": {
+  "kind": "rows",
+  "url": "https://www.bristolmountain.com/conditions/",
+  "start": "LIFT \\| STATUS(?: \\| NOTES)?",
+  "end": "ALPINE TRAILS",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "bromley": {
   "kind": "counts",
   "url": "https://bromley.com/snow-report"
+ },
+ "bromont": {
+  "kind": "pattern",
+  "url": "https://www.bromontmontagne.com/conditions-detaillees/",
+  "lifts": "Remontées \\|[^|]*\\| (\\d+)/(\\d+)",
+  "trails": "Pistes \\| (\\d+)/(\\d+)",
+  "note": "\"Remontées ... 0/11 | Pistes 0/95\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "brundage": {
   "kind": "pattern",
@@ -351,6 +383,14 @@
   "lifts": "LIFTS OPEN\\s*[–-]\\s*(\\d+)/(\\d+)",
   "trails": "SLOPES OPEN\\s*[–-]\\s*(\\d+)/(\\d+)",
   "note": "Snow report: 'LIFTS OPEN – 0/5 | SLOPES OPEN – 0/27'. robots.txt allows; Dec 2026."
+ },
+ "camden-snow-bowl": {
+  "kind": "rows",
+  "url": "https://camdensnowbowl.com/current-conditions/",
+  "start": "Lifts:",
+  "end": "Trails:",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "campo-felice": {
   "kind": "pattern",
@@ -405,6 +445,11 @@
   "end": "Links \\| Slope Passes",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)"
  },
+ "catamount": {
+  "kind": "counts",
+  "url": "https://catamountski.com/lift-status",
+  "note": "\"Lifts 0/8 Lifts Open | Trails 0/43 Trails Open\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "cherry-peak": {
   "kind": "counts",
   "browser": true,
@@ -435,6 +480,27 @@
   "start": "\\| LIFTS \\| STATUS \\| VERTICAL",
   "end": "\\| TRAILS \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET"
+ },
+ "copper": {
+  "kind": "json",
+  "url": "https://api.coppercolorado.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.coppercolorado.com/the-mountain/trail-lift-info/winter-trail-report/",
+  "note": "The lift feed Copper's lift and trail status page loads (status open / closed / on hold), as SilverStar's. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.coppercolorado.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  }
  },
  "corvatsch": {
   "kind": "json",
@@ -577,6 +643,36 @@
   "end": "View the trail map",
   "row": "\\|\\s*(?![\\s|]|Tubing)([^|:]+?):\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
   "note": "Lift status page. Dec 8 2026: it no longer prints counts (issue 10, failing since Dec 3); it lists 'Chair 1: Closed' ... 'Ski Moving Carpet: Closed' (seven lifts; the tubing hill left out)."
+ },
+ "eldora": {
+  "kind": "json",
+  "url": "https://api.eldora.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/",
+  "note": "The lift feed Eldora's lift and trail status page loads (status open / closed / on hold), as SilverStar's. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.eldora.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  }
+ },
+ "elk-mountain-ski-resort": {
+  "kind": "pattern",
+  "url": "https://www.elkskier.com/conditions/",
+  "lifts": "(\\d+) ?/ ?(\\d+) \\|? ?LIFTS OPEN",
+  "trails": "(\\d+) ?/ ?(\\d+) \\|? ?TRAILS OPEN",
+  "updated": "REPORT UPDATED \\|? ?(\\w+ \\d{1,2}, \\d{4}) (\\d{1,2}:\\d{2} [AP]M)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "note": "\"CONDITIONS REPORT UPDATED MARCH 23, 2026 9:55 AM ... 0 / 27 TRAILS OPEN 0 / 7 LIFTS OPEN\"; the report's own time is used. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "feldberg": {
   "kind": "json",
@@ -826,6 +922,11 @@
   "note": "Snow report: LIFTS 0 / 13, TRAILS 0 / 60. Found by terrain-discover step 13, Dec 2026.",
   "browser": true
  },
+ "homewood-ski-area": {
+  "kind": "counts",
+  "url": "https://skihomewood.com/snowreport/",
+  "note": "\"Open Lifts 0/7 | Open Runs 0/65\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "hotham": {
   "kind": "pattern",
   "url": "https://www.mthotham.com.au/on-mountain/conditions/lifts-terrain",
@@ -919,6 +1020,11 @@
   "url": "https://kickinghorseresort.com/refresh/refresh.php",
   "page": "https://kickinghorseresort.com/conditions/lift-status/",
   "tz": -7
+ },
+ "killington-pico": {
+  "kind": "counts",
+  "url": "https://killington.com/mountain-report",
+  "note": "\"Open Lifts 4/19 | Open Trails 18/155\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "kimberley": {
   "kind": "rcr",
@@ -1032,6 +1138,10 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
   "access": "Wiler-Lauchernalp"
  },
+ "laurel-mountain": {
+  "kind": "vail",
+  "url": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
  "le-massif": {
   "kind": "counts",
   "url": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
@@ -1046,6 +1156,11 @@
   "row": "<td>([^<]+)</td>\\s*<td[^>]*>\\s*<span class=\"element-status (\\w+)",
   "open": "open|ouvert|hold",
   "note": "The lift table gives each lift's day status as a class name (close or open); the night column is not read."
+ },
+ "lee-canyon": {
+  "kind": "counts",
+  "url": "https://www.leecanyonlv.com/lifts-and-trails/",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "leukerbad": {
   "kind": "pattern",
@@ -1100,6 +1215,14 @@
   "trails": "Trails Open \\| (\\d+)/(\\d+)",
   "note": "Snow report: 'Number of Lifts Open | 0/5', 'Trails Open | 0/69'. robots.txt allows; Dec 2026."
  },
+ "loveland": {
+  "kind": "pattern",
+  "url": "https://skiloveland.com/snow-report/",
+  "lifts": "(\\d+) of (\\d+) \\|? ?LIFTS",
+  "trails": "(\\d+) of (\\d+) \\|? ?TRAILS",
+  "utc_offset": -7,
+  "note": "\"4 of 10 LIFTS | 5 of 94 TRAILS\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "lutsen": {
   "kind": "counts",
   "url": "https://www.lutsen.com/mountain-info/mountain-report"
@@ -1107,6 +1230,15 @@
  "mad-river": {
   "kind": "vail",
   "url": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "mad-river-glen": {
+  "kind": "pattern",
+  "url": "https://www.madriverglen.com/conditions/",
+  "lifts": "Lifts Open Today: \\|? ?(\\d+)",
+  "lifts_total": 5,
+  "updated": "UPDATED: \\|? ?\\w+ (\\w+ \\d{1,2}, \\d{4}) (\\d{1,2}:\\d{2} [AP]M)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "note": "\"Lifts Open Today: 0\"; the total, 5, is the page's own lift list (Single Chair, Sunnyside Double, Birdland Double, Practice Slope Chair, Callie's Corner Handle Tow). Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "madonna-di-campiglio": {
   "kind": "json",
@@ -1169,6 +1301,17 @@
   "what": "lifts",
   "url": "https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl",
   "note": "Alpine Media's lift and trail widget (the resort's own report embeds it), drawn by script. Trails are counted per difficulty, so lifts only. Found by terrain-discover step 13, Dec 2026."
+ },
+ "mission-ridge": {
+  "kind": "rows",
+  "url": "https://www.missionridge.com/mountain-report/",
+  "start": "Lift Status",
+  "end": "O = Open",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "note": "Each lift with its status; runs: the page's own count. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "kind": "counts"
+  }
  },
  "molltal-glacier": {
   "kind": "json",
@@ -1250,6 +1393,32 @@
  "mount-sunapee": {
   "kind": "vail",
   "url": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "mt-abram": {
+  "kind": "counts",
+  "url": "https://www.mtabram.com/",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
+ "mt-bachelor": {
+  "kind": "json",
+  "url": "https://api.mtbachelor.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.mtbachelor.com/the-mountain/lift-trail-report/",
+  "note": "The lift feed Mt. Bachelor's lift and trail status page loads (status open / closed / on hold), as SilverStar's. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.mtbachelor.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  }
  },
  "mt-brighton": {
   "kind": "vail",
@@ -1371,6 +1540,11 @@
   "lifts": "Remont\\S+es m\\S+caniques ouvertes \\| (\\d+)/(\\d+)",
   "trails": "Pistes ouvertes \\| (\\d+)/(\\d+) \\| Remont",
   "note": "The conditions page: Remontées mécaniques ouvertes 0/6, Pistes ouvertes 0/50. Found by terrain-discover step 13, Dec 2026."
+ },
+ "pajarito-mountain": {
+  "kind": "counts",
+  "url": "https://www.pajarito.ski/snow-report/",
+  "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "palisades": {
   "ids": [
@@ -1533,6 +1707,11 @@
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
   "note": "Conditions page's lift status, grouped by area ('West End | Wild West Express | Closed'); the area names have no status, so aren't counted. robots.txt allows; no terms found. Dec 2026."
  },
+ "purgatory": {
+  "kind": "counts",
+  "url": "https://www.purgatory.ski/snow-report/",
+  "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "rabbit-hill-snow-resort": {
   "kind": "rows",
   "url": "https://www.rabbithill.com/conditions/",
@@ -1630,6 +1809,11 @@
    "trails_open": "data.trailStatus.openTrails",
    "trails_total": "data.trailStatus.totalTrails"
   }
+ },
+ "sandia-peak-ski-area": {
+  "kind": "counts",
+  "url": "https://sandia.ski/snow-report/",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "sappada": {
   "kind": "json",
@@ -1742,6 +1926,26 @@
    "row": "\\|\\s*([^|]+?)\\s*\\|\\s*Difficulty\\s*\\|\\s*[^|]+?\\s*\\|\\s*Status\\s*\\|\\s*(open|closed|[^|]+?)(?=\\s*\\||\\s*$)"
   }
  },
+ "sipapu-ski-and-summer-resort": {
+  "kind": "counts",
+  "url": "https://www.sipapu.ski/snow-report/",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
+ "ski-apache": {
+  "kind": "rows",
+  "url": "https://www.skiapache.com/mountain-info/lift-trail-status/",
+  "start": "LIFT NAME \\| STATUS",
+  "end": "Current Trail Status|TRAIL NAME",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "what": "trails",
+   "start": "TRAIL NAME \\| STATUS",
+   "end": "THE SNOW MADE",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)"
+  }
+ },
  "ski-arlberg": {
   "kind": "json",
   "url": "https://winter.intermaps.com/skiarlberg/data?lang=en",
@@ -1807,6 +2011,13 @@
   "lifts": "\\| Lifts \\| (\\d+) of (\\d+)",
   "trails": "\\| Trails \\| (\\d+) of (\\d+)",
   "note": "Snow report's conditions table: 'Lifts | 0 of 11', 'Trails | 0 of 21'. robots.txt allows. Dec 2026."
+ },
+ "snow-valley": {
+  "kind": "mtnpowder",
+  "ids": [
+   173
+  ],
+  "note": "MtnPowder's shared feed, resort id 173 (10 lifts), found by terrain-discover step 13's id scan, Dec 2026."
  },
  "snowbasin": {
   "kind": "counts",
@@ -1947,6 +2158,13 @@
   "lifts": "(\\d+) \\| /(\\d+) \\| Lifts Open",
   "trails": "(\\d+) \\| /(\\d+) \\| Trails Open",
   "note": "Conditions page: '7 | /11 | Lifts Open', '92 | /105 | Trails Open' (in the page's HTML; script only refreshes it). robots.txt allows. Dec 2026."
+ },
+ "sugar-mountain-resort": {
+  "kind": "open_lifts",
+  "url": "https://skisugar.com/conditions-1/",
+  "pattern": "NUMBER OF LIFTS OPEN\\s+(\\d+)",
+  "lifts_total": 8,
+  "note": "\"NUMBER OF LIFTS OPEN 0\"; the total is the roster lift count. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "sugarbush": {
   "ids": [
@@ -2235,6 +2453,11 @@
   "kind": "vail",
   "url": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
+ "willamette-pass": {
+  "kind": "counts",
+  "url": "https://www.willamettepass.ski/snow-report/",
+  "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "wilmot": {
   "kind": "vail",
   "url": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -2265,6 +2488,13 @@
   "kind": "counts",
   "url": "https://winterplace.com/mountain/snow-report"
  },
+ "wolf-creek": {
+  "kind": "open_lifts",
+  "url": "https://wolfcreekski.com/wcs-snow-report/",
+  "pattern": "\\b(\\d+)\\s+LIFTS\\s+OPEN",
+  "lifts_total": 11,
+  "note": "\"10 LIFTS OPEN\"; the total is the roster lift count. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+ },
  "zillertal-arena": {
   "kind": "json",
   "url": "https://winter.intermaps.com/zillertalarena/data?lang=en",
@@ -2282,5 +2512,25 @@
   "trails": "slopes.*",
   "page": "https://www.turismofvg.it/en/mountain365/ski-area-ravascletto-zoncolan",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+ },
+ "zz-www-copper": {
+  "kind": "counts",
+  "url": "https://www.coppercolorado.com/the-mountain/trail-lift-info/winter-trail-report/",
+  "note": "TEMPORARY: robots check only"
+ },
+ "zz-www-mt-bachelor": {
+  "kind": "counts",
+  "url": "https://www.mtbachelor.com/the-mountain/lift-trail-report/",
+  "note": "TEMPORARY: robots check only"
+ },
+ "zz-www-eldora": {
+  "kind": "counts",
+  "url": "https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/",
+  "note": "TEMPORARY: robots check only"
+ },
+ "zz-www-snow-valley": {
+  "kind": "counts",
+  "url": "https://snow-valley.com/",
+  "note": "TEMPORARY: robots check only"
  }
 }
