@@ -1,0 +1,183 @@
+{
+  "data" : {
+    "settings" : {
+      "botName" : "Ski Marmot Basin - ACTIVE",
+      "welcomeTitle" : "Hey there!",
+      "welcomeSubtitle" : "Ready to start a journey with our chatbot?",
+      "widgetName" : "Marmot Basin",
+      "logo" : "https://bots.getskitickets.com/api/file/1743029656846-Marmot-Basin.png",
+      "color" : "#000000",
+      "isLoginNameInputEnabled" : false,
+      "isLoginEmailInputEnabled" : false,
+      "isBackgroundBlurred" : true,
+      "isComposerInputEnabled" : true,
+      "voiceChatAvailable" : false,
+      "dictationAvailable" : false,
+      "isDesign3Enabled" : true,
+      "weather" : {
+        "enabled" : false,
+        "source" : "OPEN_METEO",
+        "season" : "SUMMER",
+        "base" : {
+          "lat" : 52.8003,
+          "lng" : -118.0847,
+          "elevationFt" : 5570.0
+        },
+        "summit" : null,
+        "directFeed" : null
+      },
+      "gsbAppearance" : {
+        "embedSearch" : {
+          "borderRadius" : 999,
+          "borderThickness" : 1.5,
+          "width" : "fixed"
+        },
+        "searchButton" : {
+          "size" : 44,
+          "shape" : "square",
+          "background" : "transparent",
+          "iconWeight" : "thin",
+          "label" : ""
+        },
+        "backgroundImage" : null,
+        "bgTextMode" : null,
+        "launcher" : {
+          "bubbleStyle" : "traditional",
+          "ctaText" : "Need help?",
+          "slideInLabel" : "HELP",
+          "statusPillFeatures" : {
+            "liveAgent" : false,
+            "weather" : false,
+            "needHelpCta" : true
+          },
+          "autoHideOnScroll" : true,
+          "mobileSlideIn" : true,
+          "cornerRadius" : 18,
+          "launcherScale" : 1.0,
+          "customIconUrl" : null,
+          "customIconSize" : 56
+        },
+        "panel" : {
+          "panelStyle" : "side",
+          "sideDistance" : 24
+        },
+        "typography" : {
+          "bodyFont" : "Inter",
+          "displayFont" : "Space Grotesk",
+          "textScale" : 1.0,
+          "displayScale" : 1.0,
+          "bodyFontCategory" : "ss",
+          "displayFontCategory" : "ss",
+          "bodyFontWeights" : [ 400, 700 ],
+          "displayFontWeights" : [ 400, 700 ]
+        },
+        "animationStyle" : "scale",
+        "typingIndicator" : "dots",
+        "messageStyle" : "classic",
+        "effectMode" : "radiate",
+        "effectIntensity" : 70,
+        "snowfall" : {
+          "enabled" : false,
+          "style" : "realistic",
+          "intensity" : 90,
+          "showOnMobile" : true,
+          "pauseWhenIdle" : true
+        }
+      },
+      "chatHistoryLevel" : "LOCAL_STORAGE",
+      "startButton" : "Start",
+      "nameInputPlaceholder" : "Your name",
+      "nameInputError" : "Username can only contain letters, spaces, and hyphens",
+      "emailInputPlaceholder" : "Your email",
+      "emailInputError" : "Email is not valid",
+      "emailInputEmptyError" : "Email should not be blank",
+      "startLabel" : "Jump into the chat by entering your info",
+      "inputPlaceholder" : "Enter your question.",
+      "searchBarPlaceholder" : "How can I help you?",
+      "isRtl" : false,
+      "hasPersistentMenu" : true,
+      "endConversation" : {
+        "title" : "End conversation",
+        "subtitle" : "We won't be able to send you messages anymore."
+      },
+      "rating" : {
+        "title" : "How would  you rate the conversation?",
+        "commentInputPlaceholder" : "Type comment here"
+      },
+      "widgetActions" : {
+        "maximizeWidgetTitle" : "Maximize widget",
+        "minimizeWidgetTitle" : "Minimize widget",
+        "soundOnTitle" : "Sound on",
+        "soundOffTitle" : "Sound off",
+        "endConversationTitle" : "End conversation"
+      },
+      "unreadMessagesTitle" : "Unread messages",
+      "failMessageSendTitle" : "Message failed to send. Do you want to try again?",
+      "promptButtons" : {
+        "endTitle" : "End",
+        "cancelTitle" : "Cancel",
+        "sendTitle" : "Send",
+        "tryAgainTitle" : "Try again"
+      },
+      "widgetSettings" : {
+        "doEnableSoundNotifications" : false,
+        "doShowPopupMessagePreview" : false,
+        "doAskForRating" : false,
+        "doEnableAttachments" : true,
+        "doEnableVoiceChat" : false
+      },
+      "statusesLabels" : {
+        "agentJoined" : "Agent joined the conversation",
+        "agentLeft" : "Agent left the conversation",
+        "userEnded" : "You ended the conversation",
+        "sessionExpired" : "Session expired"
+      },
+      "hero" : {
+        "source" : "FEATURED",
+        "webcams" : [ {
+          "url" : "https://cfeed.skimarmot.com/middle.jpg",
+          "title" : "Marmot Mid Mountain",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "image",
+          "kindOverride" : null,
+          "poster" : null
+        }, {
+          "url" : "https://cfeed.skimarmot.com/lower.jpg",
+          "title" : "Marmot Lower Mountain",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "image",
+          "kindOverride" : null,
+          "poster" : null
+        } ],
+        "featuredImages" : [ {
+          "url" : "https://bots.getskitickets.com/api/file/1792592487224-featured.webp",
+          "caption" : null,
+          "link" : null
+        } ]
+      },
+      "chatHeaderColor" : "#a6192e",
+      "logoMaxHeight" : 80,
+      "avatar" : {
+        "kind" : "IMAGE",
+        "url" : "https://bots.getskitickets.com/api/file/7b3c82efc4794a29a7bec8fe71c66c1f-chat-icon.webp"
+      },
+      "avatarShape" : "circle",
+      "avatarSize" : "large",
+      "welcomeMessage" : "Welcome to Marmot Basin, the highest base elevation of any major ski area in Canada. Ask me anything about lift tickets, passes, lessons, rentals or planning your trip to Jasper.",
+      "liveAgentAvailable" : true
+    },
+    "conversationStarters" : {
+      "enabled" : false,
+      "conversationStarters" : [ ]
+    },
+    "greetingMessagePopupSettings" : {
+      "popupLogoUrl" : "https://bots.getskitickets.com/api/file/1742926836757-1738348978038-chatbot.svg",
+      "popupLogoSize" : 64,
+      "alignment" : "RIGHT",
+      "bottomSpacing" : 96,
+      "sideSpacing" : 32
+    }
+  }
+}
