@@ -38,6 +38,12 @@ Corduroy), served by GitHub Pages from `main`.
 - **Readings held back (Dec 2026):** a reading that doesn't add up goes to `doubted` in `status.json` (with why)
   instead of `resorts`, so the app shows no live status for it: lifts open with every run closed; runs open in the
   middle of the ski day with no lift run today; or, from 10 am local, a report not updated today.
+- **Open, closed or unknown (Dec 2026):** every entry in `resorts`, `doubted` and `unread` (resorts with a source
+  but no reading to show) carries `state`. `open` / `closed` only from a reading of the resort's current ski day (its
+  own report says so today; `open` means open today, as many reports keep the day's statuses after hours);
+  everything else is `unknown` with `why`: a reading from an earlier day, a reading held back, or no reading. A roster
+  resort in none of these has no source, so it is unknown too. The app should say "not open" only for `closed`, and
+  never infer it from opening dates or hours, which resorts often move.
 - **Lifts that don't mean skiing (Dec 2026):** a lift named in a source's `access` (a valley lift that carries
   walkers, a race-day-only lift) counts as open only while a run is open, whatever the reader; in Vail's feed a lift
   on hold counts only while a run is open (a wind hold before opening reads as closed).
