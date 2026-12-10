@@ -330,7 +330,8 @@
   "url": "https://www.bromontmontagne.com/conditions-detaillees/",
   "lifts": "Remontées \\|[^|]*\\| (\\d+)/(\\d+)",
   "trails": "Pistes \\| (\\d+)/(\\d+)",
-  "note": "\"Remontées ... 0/11 | Pistes 0/95\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "note": "\"Remontées ... 0/11 | Pistes 0/95\". Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "start": "Remont"
  },
  "brundage": {
   "kind": "pattern",
@@ -672,7 +673,8 @@
   "trails": "(\\d+) ?/ ?(\\d+) \\|? ?TRAILS OPEN",
   "updated": "REPORT UPDATED \\|? ?(\\w+ \\d{1,2}, \\d{4}) (\\d{1,2}:\\d{2} [AP]M)",
   "updated_format": "%B %d, %Y %I:%M %p",
-  "note": "\"CONDITIONS REPORT UPDATED MARCH 23, 2026 9:55 AM ... 0 / 27 TRAILS OPEN 0 / 7 LIFTS OPEN\"; the report's own time is used. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "note": "\"CONDITIONS REPORT UPDATED MARCH 23, 2026 9:55 AM ... 0 / 27 TRAILS OPEN 0 / 7 LIFTS OPEN\"; the report's own time is used. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "start": "LIFTS OPEN"
  },
  "feldberg": {
   "kind": "json",
@@ -1138,10 +1140,6 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 8 2026: its valley lift (`access`) runs for walkers before the slopes open, so it counts only while a run is open.",
   "access": "Wiler-Lauchernalp"
  },
- "laurel-mountain": {
-  "kind": "vail",
-  "url": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
- },
  "le-massif": {
   "kind": "counts",
   "url": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
@@ -1221,7 +1219,8 @@
   "lifts": "(\\d+) of (\\d+) \\|? ?LIFTS",
   "trails": "(\\d+) of (\\d+) \\|? ?TRAILS",
   "utc_offset": -7,
-  "note": "\"4 of 10 LIFTS | 5 of 94 TRAILS\". Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "note": "\"4 of 10 LIFTS | 5 of 94 TRAILS\". Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "start": "LIFTS"
  },
  "lutsen": {
   "kind": "counts",
@@ -1301,17 +1300,6 @@
   "what": "lifts",
   "url": "https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl",
   "note": "Alpine Media's lift and trail widget (the resort's own report embeds it), drawn by script. Trails are counted per difficulty, so lifts only. Found by terrain-discover step 13, Dec 2026."
- },
- "mission-ridge": {
-  "kind": "rows",
-  "url": "https://www.missionridge.com/mountain-report/",
-  "start": "Lift Status",
-  "end": "O = Open",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
-  "note": "Each lift with its status; runs: the page's own count. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
-  "runs": {
-   "kind": "counts"
-  }
  },
  "molltal-glacier": {
   "kind": "json",
@@ -1811,9 +1799,16 @@
   }
  },
  "sandia-peak-ski-area": {
-  "kind": "counts",
-  "url": "https://sandia.ski/snow-report/",
-  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "kind": "pattern",
+  "raw": true,
+  "url": "https://sandia.ski/wp-json/sandia/v1/feed-status?view=lifts&config=a165ba4c1022&metrics=lifts",
+  "lifts": "Lifts open<\\\\/dt><dd>(\\d+) \\\\/ (\\d+)<",
+  "page": "https://sandia.ski/snow-report/",
+  "note": "The lift count Sandia's snow report loads from its own feed (\"Lifts open 0 / 4\"); runs: the report page's own count. Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "kind": "counts",
+   "url": "https://sandia.ski/snow-report/"
+  }
  },
  "sappada": {
   "kind": "json",
@@ -2453,11 +2448,6 @@
   "kind": "vail",
   "url": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
  },
- "willamette-pass": {
-  "kind": "counts",
-  "url": "https://www.willamettepass.ski/snow-report/",
-  "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
- },
  "wilmot": {
   "kind": "vail",
   "url": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -2493,7 +2483,7 @@
   "url": "https://wolfcreekski.com/wcs-snow-report/",
   "pattern": "\\b(\\d+)\\s+LIFTS\\s+OPEN",
   "lifts_total": 11,
-  "note": "\"10 LIFTS OPEN\"; the total is the roster lift count. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "note": "\"10 | lifts open\"; the total, 11, is the resort's own (its Mountain page: eleven lifts) and the roster's. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "zillertal-arena": {
   "kind": "json",
@@ -2512,25 +2502,5 @@
   "trails": "slopes.*",
   "page": "https://www.turismofvg.it/en/mountain365/ski-area-ravascletto-zoncolan",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
- },
- "zz-www-copper": {
-  "kind": "counts",
-  "url": "https://www.coppercolorado.com/the-mountain/trail-lift-info/winter-trail-report/",
-  "note": "TEMPORARY: robots check only"
- },
- "zz-www-mt-bachelor": {
-  "kind": "counts",
-  "url": "https://www.mtbachelor.com/the-mountain/lift-trail-report/",
-  "note": "TEMPORARY: robots check only"
- },
- "zz-www-eldora": {
-  "kind": "counts",
-  "url": "https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/",
-  "note": "TEMPORARY: robots check only"
- },
- "zz-www-snow-valley": {
-  "kind": "counts",
-  "url": "https://snow-valley.com/",
-  "note": "TEMPORARY: robots check only"
  }
 }
