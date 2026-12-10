@@ -225,6 +225,19 @@ class OwnWords(unittest.TestCase):
         collect.get = lambda url: "<div>Pistes</div><div>3/60</div>"
         self.assertRaises(ValueError, collect.pattern, {"url": "u", "lifts": r"Remont\S+ \| (\d+)/(\d+)"})
 
+    def test_discovery_report_time(self):
+        # Dec 10 2026: Discovery's report still said 6 Dec; the counts reader gave it as today's 3 of 8 lifts. The
+        # header's "3 | /8 | LIFTS OPEN" (number first) must not match; the report's own line and time must.
+        collect.get = lambda url: (
+            "<span>3</span><span>/8</span><span>LIFTS OPEN</span><span>12</span><span>TERRAIN OPEN</span>"
+            "<p>Updated: December 6, 2026 at 7:22 am</p><div>Lifts Open</div><div>3</div><div>/8</div>"
+            "<div>Trails Open</div><div>8</div>")
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        out = collect.pattern(src["discovery-ski-area"])
+        self.assertEqual([3, 8], out["lifts"])
+        self.assertEqual("2026-12-06T14:22:00Z", out["reported"])
+        self.assertNotIn("trails", out)
+
 
 class BoyneList(unittest.TestCase):
     def test_icon_names(self):

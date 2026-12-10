@@ -549,10 +549,13 @@
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
  "discovery-ski-area": {
-  "kind": "counts",
+  "kind": "pattern",
   "url": "https://www.skidiscovery.com/snow-report/",
-  "note": "Snow report: Lifts Open 0/8 (its trails line has no total, so lifts only). Found by terrain-discover step 13, Dec 2026.",
-  "what": "lifts"
+  "lifts": "Lifts Open \\| (\\d+) \\| /(\\d+)",
+  "updated": "Updated: (\\w+ \\d{1,2}, \\d{4}) at (\\d{1,2}:\\d{2} [ap]m)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "utc_offset": -7,
+  "note": "Snow report: \"Updated: December 6, 2026 at 7:22 am | ... Lifts Open | 3 | /8 | Trails Open | 8\" (its trails line has no total, so lifts only). Dec 10 2026: the counts reader gave that 6 Dec report as today's numbers; this one reads the report's own time (Montana, UTC-7), so an old report is held back. Found by terrain-discover step 13, Dec 2026."
  },
  "dodge-ridge": {
   "kind": "rows",
@@ -1962,8 +1965,8 @@
   "kind": "json",
   "url": "https://summitatsnoqualmie.com/api/reportpal?resortName=ss&useReportPal=true",
   "list": "facilities.areas.area.*.lifts.lift.*",
-  "updated": "liftsUpdated",
-  "note": "Boyne's reportpal feed (Summit West, Central, East, Alpental). Found by terrain-discover step 13, Dec 2026.",
+  "updated": "updated",
+  "note": "Boyne's reportpal feed (Summit West, Central, East, Alpental). Found by terrain-discover step 13, Dec 2026. Dec 10 2026: dated by the report's own `updated` (9 Dec, resort Closed) rather than `liftsUpdated`, which hasn't moved since 30 Nov while the resort keeps updating its report.",
   "page": "https://www.summitatsnoqualmie.com/mountain-report"
  },
  "sun-peaks": {
