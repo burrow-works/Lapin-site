@@ -225,6 +225,49 @@ class OwnWords(unittest.TestCase):
         collect.get = lambda url: "<div>Pistes</div><div>3/60</div>"
         self.assertRaises(ValueError, collect.pattern, {"url": "u", "lifts": r"Remont\S+ \| (\d+)/(\d+)"})
 
+    def test_discovery_report_time(self):
+        # Dec 10 2026: Discovery's report still said 6 Dec; the counts reader gave it as today's 3 of 8 lifts. The
+        # header's "3 | /8 | LIFTS OPEN" (number first) must not match; the report's own line and time must.
+        collect.get = lambda url: (
+            "<span>3</span><span>/8</span><span>LIFTS OPEN</span><span>12</span><span>TERRAIN OPEN</span>"
+            "<p>Updated: December 6, 2026 at 7:22 am</p><div>Lifts Open</div><div>3</div><div>/8</div>"
+            "<div>Trails Open</div><div>8</div>")
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        out = collect.pattern(src["discovery-ski-area"])
+        self.assertEqual([3, 8], out["lifts"])
+        self.assertEqual("2026-12-06T14:22:00Z", out["reported"])
+        self.assertNotIn("trails", out)
+
+    def test_loveland_and_elk_report_time(self):
+        # Dec 10 2026 (step 11's rendered pages): Loveland's counts read number first ("4 | of 10 LIFTS"); Elk
+        # Mountain's page still carried last March's report, whose time must be read so it isn't today's.
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        collect.get = lambda url: ("<h2>6:00 AM REPORT – December 10, 2026</h2><div>18\"</div><div>MID-MTN</div>"
+                                   "<div>4</div><div>of 10 LIFTS</div><div>5</div><div>of 94 TRAILS</div>")
+        out = collect.pattern(src["loveland"])
+        self.assertEqual(([4, 10], [5, 94], "2026-12-10T13:00:00Z"), (out["lifts"], out["trails"], out["reported"]))
+        collect.get = lambda url: ("<h3>Conditions Report</h3><p>Updated March 23, 2026 9:55 am</p>"
+                                   "<dt>Total trails open</dt><dd>0 of 27</dd><dt>Total lifts open</dt><dd>0 of 7</dd>")
+        out = collect.pattern(src["elk-mountain-ski-resort"])
+        self.assertEqual(([0, 7], [0, 27], "2026-03-23T14:55:00Z"), (out["lifts"], out["trails"], out["reported"]))
+
+    def test_sandia_lift_feed(self):
+        # Dec 10 2026: Sandia's snow report loads its lift count from a JSON feed that carries escaped HTML.
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        collect.get = lambda url: ('{"html":"<dl class=\\"sf-metrics\\"><div data-metric=\\"lifts\\"><dt>Lifts open'
+                                   '<\\/dt><dd>2 \\/ 4<\\/dd><\\/div><\\/dl>","expiresAt":1796913531}')
+        self.assertEqual([2, 4], collect.pattern(src["sandia-peak-ski-area"])["lifts"])
+
+    def test_lake_louise_runs(self):
+        # Dec 10 2026: the counter gives open runs only ("9 | Lifts Open | 12 | Runs Open"); the prose above it also
+        # says "9 lifts and 12 runs open". Total: the resort's own 170 named runs.
+        collect.get = lambda url: ("<p>There are now <strong>9 lifts and 12 runs open across the resort</strong></p>"
+                                   "<span>9</span><span><b>Lifts Open</b></span><span>12</span><span><b>Runs Open</b>"
+                                   "</span><span>12</span><span>Groomed</span>")
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))["lake-louise"]
+        entry = collect.add_runs(collect.open_lifts(src), src)
+        self.assertEqual(([9, 13], [12, 170]), (entry["lifts"], entry["trails"]))
+
 
 class BoyneList(unittest.TestCase):
     def test_icon_names(self):
