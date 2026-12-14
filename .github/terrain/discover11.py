@@ -47,7 +47,12 @@ def candidates():
                 found.setdefault(rid, [])
                 if u not in found[rid]:
                     found[rid].append(u)
-    want = [r for r in roster if r["country"] in ("US", "CA") and r["id"] not in have and r["id"] not in PRIVATE
+    # Dec 14 2026: a second pass skips the resorts an earlier run already opened (prev/discovery-browser.json, that
+    # run's index), so it takes the next LIMIT down the list.
+    seen = set()
+    if os.path.exists(os.path.join("prev", "discovery-browser.json")):
+        seen = set(json.load(open(os.path.join("prev", "discovery-browser.json"))))
+    want = [r for r in roster if r["country"] in ("US", "CA") and r["id"] not in have | seen and r["id"] not in PRIVATE
             and not set(r.get("tags") or []) & {"xc", "sightseeing"}
             and (r.get("access") or (r.get("lifts") or 0) >= 5)]
     want.sort(key=lambda r: -(r.get("verticalFt") or 0))
