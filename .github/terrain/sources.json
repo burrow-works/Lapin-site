@@ -250,19 +250,7 @@
   "name": "name",
   "status": "status",
   "page": "https://www.rideboreal.com/explore/status-conditions/lift-trail-status/",
-  "note": "The lift feed Boreal's lift and trail status page loads (status open / closed / on hold), as Copper's. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026.",
-  "runs": {
-   "kind": "json",
-   "what": "trails",
-   "url": "https://api.rideboreal.com/api/v1/dor/drupal/trails",
-   "list": "*",
-   "name": "name",
-   "status": "status",
-   "where": {
-    "type": "alpine_trail",
-    "include": true
-   }
-  }
+  "note": "The lift feed Boreal's lift and trail status page loads (status open / closed / on hold), as Copper's. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026. Runs left out: on Dec 14 the trail feed had 33 of 66 open while all 8 lifts were closed."
  },
  "boston-mills": {
   "kind": "vail",
@@ -2050,9 +2038,9 @@
  "ski-morin-heights": {
   "kind": "pattern",
   "url": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/",
-  "lifts": "(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*Lift status",
-  "trails": "(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*Trail conditions",
-  "note": "Les Sommets' page for the mountain: \"2 / 38 Trail conditions 2 / 5 Lift status\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+  "lifts": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Lift status",
+  "trails": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Trail conditions",
+  "note": "Les Sommets' page for the mountain: \"2 / 38 Trail conditions 2 / 5 Lift status\" (day, then evening). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "ski-saint-bruno": {
   "kind": "rows",
@@ -2185,9 +2173,9 @@
  "sommet-edelweiss": {
   "kind": "pattern",
   "url": "https://www.sommets.com/en/discover-les-sommets/sommet-edelweiss/",
-  "lifts": "(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*Lift status",
-  "trails": "(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*Trail conditions",
-  "note": "Les Sommets' page for the mountain: \"0 / 23 Trail conditions 0 / 5 Lift status\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+  "lifts": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Lift status",
+  "trails": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Trail conditions",
+  "note": "Les Sommets' page for the mountain: \"0 / 23 Trail conditions 0 / 5 Lift status\" (day, then evening). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "sonnenkopf": {
   "kind": "json",
