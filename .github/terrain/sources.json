@@ -243,6 +243,15 @@
   "trails": "(\\d+) of (\\d+) trails are open",
   "note": "Trails and grooming page: 0 of 10 lifts are open today. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
  },
+ "boreal-mountain-resort": {
+  "kind": "json",
+  "url": "https://api.rideboreal.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.rideboreal.com/explore/status-conditions/lift-trail-status/",
+  "note": "The lift feed Boreal's lift and trail status page loads (status open / closed / on hold), as Copper's. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026. Runs left out: on Dec 14 the trail feed had 33 of 66 open while all 8 lifts were closed."
+ },
  "boston-mills": {
   "kind": "vail",
   "url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -940,6 +949,12 @@
   "start": "\\|",
   "row": "\\|\\s*([^|]*?(?:T-Bar|Chair Lift|Chair|Carpet Lift|Rope Tow))\\s*\\|\\s*(OPEN|CLOSED|ON HOLD)\\s*\\|"
  },
+ "huff-hills": {
+  "kind": "pattern",
+  "url": "https://www.huffhills.com/snowreport",
+  "lifts": "Lift Status\\s*\\|?\\s*-\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)",
+  "note": "\"Lift Status - 0/4\" above the list of its four lifts. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
  "hunter": {
   "kind": "vail",
   "url": "https://www.huntermtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -1300,6 +1315,13 @@
   "url": "https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl",
   "note": "Alpine Media's lift and trail widget (the resort's own report embeds it), drawn by script. Trails are counted per difficulty, so lifts only. Found by terrain-discover step 13, Dec 2026."
  },
+ "mohawk-mountain": {
+  "kind": "pattern",
+  "url": "https://www.mohawkmtn.com/",
+  "lifts": "(\\d+)\\s*\\|?\\s*LIFTS OPEN\\s*\\|?\\s*\\(OF (\\d+)\\)",
+  "trails": "(\\d+)\\s*\\|?\\s*TRAILS OPEN\\s*\\|?\\s*\\(OF (\\d+)\\)",
+  "note": "\"0 TRAILS OPEN (OF 27) 0 LIFTS OPEN (OF 8)\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
  "molltal-glacier": {
   "kind": "json",
   "url": "https://winter.intermaps.com/moelltaler_gletscher/data?lang=en",
@@ -1312,6 +1334,14 @@
  "monarch": {
   "kind": "counts",
   "url": "https://skimonarch.com/conditions/"
+ },
+ "mont-cascades-ski": {
+  "kind": "pattern",
+  "url": "https://montcascades.ca/ski/the-mountain/todays-report/",
+  "lifts": "OPEN CHAIRLIFTS\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)",
+  "trails": "OPEN TRAILS\\s*\\|?\\s*\\( DAY \\)\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)",
+  "utc_offset": -5,
+  "note": "\"OPEN TRAILS ( DAY ) 0/21 ... OPEN CHAIRLIFTS 0/6\" (its six lifts, carpets included, are listed above). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "mont-orford": {
   "kind": "pattern",
@@ -1369,6 +1399,11 @@
  "mount-snow": {
   "kind": "vail",
   "url": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "mount-southington": {
+  "kind": "counts",
+  "url": "https://mountsouthington.com/trails-and-conditions",
+  "note": "\"Trails Open: 0/14 Lifts Open: 0/8\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "mount-st-louis-moonstone": {
   "kind": "pattern",
@@ -1482,6 +1517,28 @@
  "northstar": {
   "kind": "vail",
   "url": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+ },
+ "nubs-nob": {
+  "kind": "open_lifts",
+  "url": "https://www.nubsnob.com/conditions-tables/",
+  "pattern": "Lifts Open:\\s*(\\d+)",
+  "lifts_total": 10,
+  "note": "\"Lifts Open: 0\"; the total is the roster lift count. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
+ "oak-mountain": {
+  "kind": "open_lifts",
+  "url": "https://oakmountainski.com/the-mountain/snowreport",
+  "pattern": "TOTAL LIFTS OPEN\\s*\\|?\\s*(\\d+)",
+  "lifts_total": 4,
+  "note": "\"TOTAL LIFTS OPEN N\"; the total is the roster lift count. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
+ "ober-mountain": {
+  "kind": "pattern",
+  "raw": true,
+  "url": "https://www.obergatlinburg.com/api/slope-report",
+  "page": "https://www.obergatlinburg.com/",
+  "lifts": "\"lifts_open\"\\s*:\\s*\"(\\d+)\\s*/\\s*(\\d+)\"",
+  "note": "The slope report the resort's site loads ({\"lifts_open\":\"2/3\"}). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "obergurgl": {
   "kind": "json",
@@ -1643,6 +1700,16 @@
   "updated": "liftsUpdated",
   "page": "https://www.pleasantmountain.com/mountain-report",
   "note": "Boyne's reportpal feed, the one pleasantmountain.com's mountain report loads (as The Highlands'); its lifts (Summit Express, Pine Quad, Sunnyside Triple ...) match the trail map. Dec 8 2026: it replaces the printable report globalconditionsfeed.azurewebsites.net/pm/printablereports, which listed The Highlands' lifts (Heather Express, Camelot 6 ...) and had stopped at Nov 25, while this feed was updated that day. robots.txt allows."
+ },
+ "poley-mountain-ski-area": {
+  "kind": "jsoncounts",
+  "url": "https://www.poleymountain.com/data/conditions.json",
+  "page": "https://www.poleymountain.com/mountain/conditions/",
+  "lifts_open": "lifts.open",
+  "lifts_total": "lifts.total",
+  "trails_open": "trails.open",
+  "trails_total": "trails.total",
+  "note": "The conditions feed Poley's own report page loads (lifts and trails, open of total). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "pontedilegno-tonale": {
   "kind": "jsoncounts",
@@ -1950,6 +2017,13 @@
   "page": "https://www.skiarlberg.at/en/live-info/cable-cars-lifts",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "ski-brule": {
+  "kind": "pattern",
+  "url": "https://skibrule.com/brule-mountain/snow-conditions/",
+  "lifts": "LIFT REPORT\\s*\\|?\\s*·\\s*\\|?\\s*(\\d+) OF (\\d+) OPEN",
+  "trails": "(\\d+) of (\\d+) Trails",
+  "note": "\"LIFT REPORT · 0 OF 11 OPEN\" over the lift list; runs: \"4 of 17 Trails\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
  "ski-martock": {
   "kind": "counts",
   "url": "https://www.martock.com/mountain/conditions/"
@@ -1960,6 +2034,13 @@
   "lifts": "Remontées mécaniques \\| (\\d+) \\| / (\\d+)",
   "trails": "\\| Pistes \\| (\\d+) \\| / (\\d+)",
   "note": "Conditions page: 'Remontées mécaniques | 0 | / 6', 'Pistes | 0 | / 29'. robots.txt allows; no terms found. Dec 2026."
+ },
+ "ski-morin-heights": {
+  "kind": "pattern",
+  "url": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/",
+  "lifts": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Lift status",
+  "trails": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Trail conditions",
+  "note": "Les Sommets' page for the mountain: \"2 / 38 Trail conditions 2 / 5 Lift status\" (day, then evening). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "ski-saint-bruno": {
   "kind": "rows",
@@ -1989,6 +2070,13 @@
   "end": "Important Information \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
   "note": "Ski report's lift table, name | status. robots.txt allows. Dec 2026."
+ },
+ "ski-vallee-bleue": {
+  "kind": "pattern",
+  "url": "https://www.valleebleue.com/ski-et-planche-a-neige-en-famille-station-familiale-vallee-bleue/conditions-ski-pistes-neige/",
+  "lifts": "REMONTÉES OUVERTES\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)",
+  "trails": "PISTES OUVERTES\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)",
+  "note": "\"PISTES OUVERTES 0 / 25 REMONTÉES OUVERTES 0 / 3\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "snow-creek": {
   "kind": "vail",
@@ -2046,6 +2134,27 @@
   "row": "\\|\\s*([^|:]+?):\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
   "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026."
  },
+ "soda-springs": {
+  "kind": "json",
+  "url": "https://api.skisodasprings.com/api/v1/dor/drupal/lifts",
+  "list": "*",
+  "name": "name",
+  "status": "status",
+  "page": "https://www.skisodasprings.com/the-mountain/trail-lift-info/full-trail-report/",
+  "note": "The lift feed Soda Springs's lift and trail status page loads (status open / closed / on hold), as Copper's. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026.",
+  "runs": {
+   "kind": "json",
+   "what": "trails",
+   "url": "https://api.skisodasprings.com/api/v1/dor/drupal/trails",
+   "list": "*",
+   "name": "name",
+   "status": "status",
+   "where": {
+    "type": "alpine_trail",
+    "include": true
+   }
+  }
+ },
  "solden": {
   "kind": "json",
   "url": "https://winter.intermaps.com/soelden/data?lang=en",
@@ -2060,6 +2169,13 @@
    65
   ],
   "kind": "mtnpowder"
+ },
+ "sommet-edelweiss": {
+  "kind": "pattern",
+  "url": "https://www.sommets.com/en/discover-les-sommets/sommet-edelweiss/",
+  "lifts": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Lift status",
+  "trails": "(\\d+) / (\\d+) \\| \\d+ / \\d+ \\| Trail conditions",
+  "note": "Les Sommets' page for the mountain: \"0 / 23 Trail conditions 0 / 5 Lift status\" (day, then evening). Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
  },
  "sonnenkopf": {
   "kind": "json",
@@ -2292,6 +2408,13 @@
    "note": "The runs in the same reportpal feed (55 on 8 Dec 2026), as Big Sky's and Brighton's."
   }
  },
+ "thunder-ridge": {
+  "kind": "open_lifts",
+  "url": "https://thunderridgeski.com/the-mountain/snow-report/",
+  "pattern": "Total Lifts Open\\s*\\|?\\s*(\\d+)",
+  "lifts_total": 6,
+  "note": "\"Total Lifts Open N\"; the total is the roster lift count. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
  "timber-ridge-ski-area": {
   "kind": "rows",
   "url": "https://www.timberridgeski.com/snow-report/",
@@ -2415,6 +2538,13 @@
   "kind": "vail",
   "url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "whitecap-mountains": {
+  "kind": "open_lifts",
+  "url": "https://whitecapresort.com/winter/snow-report",
+  "pattern": "Total Lifts Open\\s*\\|?\\s*(\\d+)",
+  "lifts_total": 7,
+  "note": "\"Total Lifts Open N\"; the total is the roster lift count. Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026."
+ },
  "whitetail": {
   "kind": "vail",
   "url": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
@@ -2476,6 +2606,17 @@
  "winterplace": {
   "kind": "counts",
   "url": "https://winterplace.com/mountain/snow-report"
+ },
+ "wisp": {
+  "kind": "rows",
+  "url": "https://www.wispresort.com/mountain-report-cams/",
+  "start": "Lift Name \\| Occupancy \\| Status \\| Hours of Operation",
+  "end": "SLOPES|Runs open",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*\\d+\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "note": "Each lift with its status; runs: \"Runs open 0 of 33\". Found by terrain-discover step 11's second pass (rendered pages), Dec 14 2026.",
+  "runs": {
+   "kind": "counts"
+  }
  },
  "wolf-creek": {
   "kind": "open_lifts",

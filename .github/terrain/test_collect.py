@@ -258,6 +258,20 @@ class OwnWords(unittest.TestCase):
                                    '<\\/dt><dd>2 \\/ 4<\\/dd><\\/div><\\/dl>","expiresAt":1796913531}')
         self.assertEqual([2, 4], collect.pattern(src["sandia-peak-ski-area"])["lifts"])
 
+    def test_sommets_day_column(self):
+        # Dec 14 2026: Les Sommets pages give day then evening counts ("2 / 38 | 0 / 15 | Trail conditions"); read day.
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        collect.get = lambda url: ("<div>Closed</div><div>2 / 38</div><div>0 / 15</div><p>Trail conditions</p>"
+                                   "<div>2 / 5</div><div>0 / 3</div><p>Lift status</p>")
+        got = collect.pattern(src["ski-morin-heights"])
+        self.assertEqual(([2, 5], [2, 38]), (got["lifts"], got["trails"]))
+
+    def test_ober_slope_report(self):
+        # Dec 14 2026: Ober's slope report is a small JSON object with the lift count as a "2/3" string.
+        src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))
+        collect.get = lambda url: '{"snow_made":"Yes","lifts_open":"2/3","slopes_open":true}'
+        self.assertEqual([2, 3], collect.pattern(src["ober-mountain"])["lifts"])
+
     def test_lake_louise_runs(self):
         # Dec 10 2026: the counter gives open runs only ("9 | Lifts Open | 12 | Runs Open"); the prose above it also
         # says "9 lifts and 12 runs open". Total: the resort's own 170 named runs.
