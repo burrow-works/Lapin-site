@@ -225,9 +225,9 @@
  "big-white": {
   "kind": "open_lifts",
   "url": "https://www.bigwhite.com/mountain-conditions",
-  "pattern": "\\b(\\d+)\\s+LIFTS\\s+RUNNING",
+  "pattern": "\\b(\\d+)\\s+\\d+\\s+LIFTS\\s+RUNNING",
   "lifts_total": 16,
-  "note": "\"0 LIFTS RUNNING\"; the total is the roster lift count. Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "note": "Mountain conditions page: each figure comes as a Winter | Summer pair ('58 | 0 | Runs Open', '8 | 0 | Lifts Running'), so the first number is the day's. Dec 15 2026: the pattern took the second (summer) one and read an open resort as closed. The total is the roster lift count. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "bittersweet": {
   "kind": "rows",
@@ -2346,8 +2346,8 @@
   "kind": "open_lifts",
   "url": "https://tamarackidaho.com/the-mountain/snow-report",
   "lifts_total": 7,
-  "pattern": "Lifts Open\\s+(\\d+)",
-  "note": "Snow report prints 'Lifts Open | 0' with no total; the total is the roster's 7 lifts. robots.txt allows; Dec 2026."
+  "pattern": "\\b(\\d+)\\s+Lifts Open\\b",
+  "note": "Snow report prints '21 | Runs Open | 3 | Lifts Open | 0 | Parks Open' (each number before its label) with no total; the total is the roster's 7 lifts. Dec 15 2026: the pattern took the number after 'Lifts Open', the parks count, and read an open resort as closed. robots.txt allows; Dec 2026."
  },
  "taos": {
   "kind": "jsoncounts",
