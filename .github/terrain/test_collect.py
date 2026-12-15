@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import unittest
+from unittest import mock
 
 import collect
 
@@ -297,12 +298,51 @@ class Alert(unittest.TestCase):
         status = {"failing": {
             "a": {"since": "2026-12-01T00:00:00Z", "error": "ValueError: no counts on the page"},
             "b": {"since": "2026-12-05T00:00:00Z", "error": "ValueError: no counts on the page"},
-            "c": {"since": "2026-11-20T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
-        self.assertEqual(["a", "c"], [r[0] for r in alert.broken(status, now)])
-        status["failing"]["c"]["since"] = "2026-11-30T00:00:00Z"
-        self.assertEqual(["a"], [r[0] for r in alert.broken(status, now)])
+            "c": {"since": "2026-11-01T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
+        self.assertEqual(["a", "c"], [r[0] for r in alert.broken(status, now, {})])
+        status["failing"]["c"]["since"] = "2026-11-20T00:00:00Z"
+        self.assertEqual(["a"], [r[0] for r in alert.broken(status, now, {})])
         prev = collect.failing_entry(None, "x", now)
         self.assertEqual("2026-12-05T12:00:00Z", collect.failing_entry(prev, "y", now + dt.timedelta(days=1))["since"])
+
+    def test_empty_vail_feed_waits_for_a_confirmed_opening(self):
+        import alert
+        now = dt.datetime(2026, 12, 15, 12, tzinfo=dt.timezone.utc)
+        status = {"failing": {"v": {"since": "2026-12-03T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
+        # No date: 12 days of an empty feed is a late season, not a broken reader.
+        self.assertEqual([], alert.broken(status, now, {}))
+        # A confirmed opening 4 days ago and still no lifts: worth a look.
+        self.assertEqual(["v"], [r[0] for r in alert.broken(status, now, {"v": {"opens": "2026-12-11"}})])
+        # Opened yesterday: give the feed its two days.
+        self.assertEqual([], alert.broken(status, now, {"v": {"opens": "2026-12-14"}}))
+        # A target date that has passed says nothing.
+        self.assertEqual([], alert.broken(status, now, {"v": {"opens": "2026-12-05", "target": True}}))
+
+
+class Reported(unittest.TestCase):
+    def test_a_date_without_year_or_time(self):
+        # Arctic Valley: "Snow Report | Updated | Sunday December 13th", Alaska time.
+        src = {"updated": r"Updated \| \w+ (\w+ \d{1,2})(?:st|nd|rd|th)?\b", "updated_format": "%B %d", "utc_offset": -9}
+        text = "Snow Report | Updated | Sunday December 13th | New snow"
+        same_day = dt.datetime(2026, 12, 13, 21, tzinfo=dt.timezone.utc)
+        self.assertEqual("2026-12-13T21:00:00Z", collect.reported(src, text, {}, same_day)["reported"])
+        later = dt.datetime(2026, 12, 15, 21, tzinfo=dt.timezone.utc)
+        self.assertEqual("2026-12-14T01:00:00Z", collect.reported(src, text, {}, later)["reported"])
+        # Read in early January, a December date is last year's.
+        jan = dt.datetime(2027, 1, 2, 21, tzinfo=dt.timezone.utc)
+        self.assertEqual("2026-12-14T01:00:00Z", collect.reported(src, text, {}, jan)["reported"])
+
+    def test_rows_with_hours_and_a_stale_report(self):
+        page = ("<p>Snow Report | Updated | Sunday December 13th</p><h3>Lift Status</h3><p>Handle Tow: | 10:30-3:30 |"
+                " T-bar: | Closed | Chair 1: | 10:30-3:30 | Chair 2: | N/A | Grooming Report</p>")
+        src = {"kind": "rows", "url": "u", "start": "Lift Status", "end": "Grooming Report",
+               "row": r"\|\s*([^|]+?):\s*\|\s*(Open|Closed|On Hold|N/A|\d{1,2}(?::\d{2})?\s*[-–]\s*\d{1,2}(?::\d{2})?)\s*(?=\|)",
+               "open": r"open|on hold|hold|\d.*", "updated": r"Updated \| \w+ (\w+ \d{1,2})(?:st|nd|rd|th)?\b",
+               "updated_format": "%B %d", "utc_offset": -9}
+        with mock.patch.object(collect, "get", return_value=page):
+            got = collect.rows(src)
+        self.assertEqual([2, 4], got["lifts"])
+        self.assertIn("reported", got)
 
 
 class Keep(unittest.TestCase):

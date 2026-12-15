@@ -101,7 +101,12 @@
   "url": "https://arcticvalley.org/conditions/",
   "start": "Lift Status",
   "end": "Grooming Report",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A)\\b"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold|N/A|\\d{1,2}(?::\\d{2})?\\s*[-–]\\s*\\d{1,2}(?::\\d{2})?)\\s*(?=\\|)",
+  "open": "open|on hold|hold|\\d.*",
+  "updated": "Snow Report \\| Updated \\| \\w+ (\\w+ \\d{1,2})(?:st|nd|rd|th)?\\b",
+  "updated_format": "%B %d",
+  "utc_offset": -9,
+  "note": "Conditions page. Dec 2026: on an operating day the Lift Status list gives each lift's hours ('Chair 1: | 10:30-3:30') in place of 'Open', so a lift with hours counts as running. That's only true of the day the report was written, so the report's own date ('Snow Report | Updated | Sunday December 13th') is its time, and a report from an earlier day is held back from 10 am (doubt())."
  },
  "arizona-snowbowl": {
   "kind": "counts",
@@ -297,8 +302,10 @@
   "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "bridger-bowl": {
-  "kind": "counts",
-  "url": "https://bridgerbowl.com"
+  "kind": "pattern",
+  "url": "https://bridgerbowl.com",
+  "lifts": "Lift Status \\| (\\d+) of (\\d+) \\|",
+  "note": "Home page: 'Lift Status | 7 of 10 | Hours: 9am – 4pm' (Dec 15 2026; the generic counts reader stopped matching on Dec 10). The total is the resort's own (the roster has 12, counting surface lifts)."
  },
  "brighton": {
   "kind": "json",
@@ -1517,9 +1524,9 @@
  "ovindoli": {
   "kind": "pattern",
   "url": "https://ovindolimagnola.it/live.html",
-  "lifts": "Impianti aperti \\| (\\d+) \\| / \\| (\\d+)",
-  "trails": "Piste aperte \\| (\\d+) \\| / \\| (\\d+)",
-  "note": "Live page: Impianti aperti 0 / 12, Piste aperte 0 / 24. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+  "lifts": "(\\d+) \\| /(\\d+) \\| Impianti aperti",
+  "trails": "(\\d+) \\| /(\\d+) \\| Piste aperte",
+  "note": "Live page: '0 | /11 | Impianti aperti | 0 | /24 | Piste aperte' (Dec 15 2026: the numbers moved before their labels, and the lift total from 12 to 11). Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
  },
  "owls-head": {
   "kind": "pattern",

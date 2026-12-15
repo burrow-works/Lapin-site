@@ -287,8 +287,8 @@ def rows(src):
     open_names = [n for n, st in found if n and is_open.fullmatch(st)]
     # "what": "trails" for a page that lists runs, not lifts (West Mountain).
     if src.get("what") == "trails":
-        return dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names)
-    return dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names)
+        return reported(src, text, dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names))
+    return reported(src, text, dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names))
 
 
 def walk(o, path):
@@ -436,13 +436,33 @@ def pattern(src):
     need = src.get("what", "lifts")
     if need not in out:
         raise ValueError(f"no {'run' if need == 'trails' else 'lift'} count on the page")
-    # "updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
-    # the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
-    # 08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()).
+    return reported(src, text, out)
+
+
+def reported(src, text, out, now=None):
+    """"updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
+    the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
+    08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()). Used by `pattern` and
+    `rows`. A format without a year takes the latest year that doesn't put the date in the future; one without a time
+    (Arctic Valley's "Updated | Sunday December 13th") is now when it is today, else 4 pm that day, as rcr_when does."""
     m = re.search(src["updated"], text, re.I) if src.get("updated") else None
-    if m:
-        local = dt.datetime.strptime(" ".join(m.groups()), src["updated_format"])
-        out["reported"] = (local - dt.timedelta(hours=src.get("utc_offset", -5))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if not m:
+        return out
+    now = now or dt.datetime.now(dt.timezone.utc)
+    tz = dt.timedelta(hours=src.get("utc_offset", -5))
+    today = (now + tz).replace(tzinfo=None)
+    fmt = src["updated_format"]
+    local = dt.datetime.strptime(" ".join(m.groups()), fmt)
+    if "%Y" not in fmt and "%y" not in fmt:
+        local = local.replace(year=today.year)
+        if local.date() > today.date():
+            local = local.replace(year=today.year - 1)
+    if not any(d in fmt for d in ("%H", "%I")):
+        if local.date() >= today.date():
+            out["reported"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            return out
+        local = local.replace(hour=16)
+    out["reported"] = (min(local, today) - tz).strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
 
 
