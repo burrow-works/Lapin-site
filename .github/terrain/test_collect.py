@@ -7,6 +7,8 @@ from unittest import mock
 
 import collect
 
+REAL_GET = collect.get     # some tests replace collect.get for good
+
 
 class Counts(unittest.TestCase):
     CASES = [
@@ -356,6 +358,33 @@ class EmptyStatuses(unittest.TestCase):
         feed = feed.replace('"Status": ""}]', '"Status": "Closed"}]', 1)
         with mock.patch.object(collect, "get", return_value=feed):
             self.assertEqual([0, 2], collect.json_list(src)["lifts"])
+
+
+class PostFeed(unittest.TestCase):
+    def test_graphql_lifts_with_runs_counted_once(self):
+        feed = json.dumps({"data": {"lifts": [
+            {"name": "Grey Chair", "status": "OPEN", "runs": [{"run": {"id": "a", "status": "OPEN"}},
+                                                             {"run": {"id": "b", "status": "OPEN"}}]},
+            {"name": "Paradise Chair", "status": "ON_HOLD", "runs": [{"run": {"id": "b", "status": "OPEN"}}]},
+            {"name": "T-Bar", "status": "CLOSED", "runs": [{"run": {"id": "c", "status": "CLOSED"}}]}]}})
+        src = {"kind": "json", "url": "u", "post": {"query": "q"}, "list": "data.lifts.*", "name": "name",
+               "status": "status", "trails": "data.lifts.*.runs.*.run", "trails_id": "id"}
+        with mock.patch.object(collect, "get", return_value=feed) as got:
+            out = collect.json_list(src)
+        got.assert_called_with("u", {"query": "q"})
+        self.assertEqual([2, 3], out["lifts"])
+        self.assertEqual([2, 3], out["trails"])
+
+    def test_get_posts_json(self):
+        class Answer:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n): return b"{}"
+        with mock.patch.object(collect.urllib.request, "urlopen", return_value=Answer()) as op:
+            REAL_GET("https://x/graphql", {"query": "q"})
+        req = op.call_args[0][0]
+        self.assertEqual("POST", req.get_method())
+        self.assertEqual(b'{"query": "q"}', req.data)
 
 
 class Keep(unittest.TestCase):

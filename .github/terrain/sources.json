@@ -1835,13 +1835,19 @@
  },
  "red-mountain": {
   "kind": "json",
-  "url": "https://api.redresort.com/report/full",
-  "list": "MountainReport.Lifts.*",
-  "name": "Name",
-  "status": "Status",
-  "updated": "MountainReport.DateTime",
+  "url": "https://api.redresort.com/graphql/query",
+  "post": {
+   "operationName": "GetLifts",
+   "variables": {},
+   "query": "query GetLifts { lifts { id name status runs { runId run { id name status } } } }"
+  },
+  "list": "data.lifts.*",
+  "name": "name",
+  "status": "status",
+  "trails": "data.lifts.*.runs.*.run",
+  "trails_id": "id",
   "page": "https://www.redresort.com/report/",
-  "note": "The resort's own report API (its report page loads it). Status is empty before the season. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026. Dec 15 2026: on its second day open every lift's Status was still empty (the feed's notes said \"Grey Chair is open!\"), which read as closed; an all-empty feed now counts as no reading, so RED shows no live status until its statuses come back or a reader for them is found."
+  "note": "Dec 15 2026: the report page now loads lift and run statuses from the resort's GraphQL API by POST (query GetLifts, the same fields it asks for), statuses OPEN / ON_HOLD / CLOSED; runs are listed under each lift that reaches them, so they're counted once by id. The old feed (report/full) kept every lift's Status empty after opening and read an open resort as closed. Found by terrain-discover step 13 (rendered page)."
  },
  "red-river-ski-area": {
   "kind": "pattern",
@@ -2147,7 +2153,15 @@
   "start": "LIFT REPORT",
   "end": "Fun Facts",
   "row": "\\|\\s*([^|:]+?):\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
-  "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026."
+  "note": "The home page's Lift Report (CHUTE: CLOSED ...). Found by terrain-discover step 13, Dec 2026.",
+  "runs": {
+   "kind": "rows",
+   "url": "https://snowyrangeski.com/lifts-and-trails-report/",
+   "start": "Trail Report \\| Trail Name",
+   "end": "Notes about Run Status",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(?:Easiest|More Difficult|Most Difficult|Expert|Terrain Park)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD)(?=\\s*\\|)",
+   "note": "Runs: the Lifts & Trails Report page's Trail Report (name | difficulty | status). Dec 15 2026: 21 of 33 with 3 of 5 lifts. Found by terrain-discover step 13."
+  }
  },
  "solden": {
   "kind": "json",

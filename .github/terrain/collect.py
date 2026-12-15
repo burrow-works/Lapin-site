@@ -40,15 +40,23 @@ _browser = {}
 _pages = threading.local()      # Dec 2026: one resort's pages, so its run counts (`runs`) don't fetch a page twice
 
 
-def get(url):
+def get(url, body=None):
+    """The page at url. `body` (Dec 2026, a JSON-able object) POSTs it as JSON instead, for a feed that answers only
+    a POST (RED Mountain's GraphQL lift report, the same query its report page sends)."""
     cache = getattr(_pages, "cache", None)
-    if cache is not None and url in cache:
-        return cache[url]
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/json"})
+    key = url if body is None else url + "\n" + json.dumps(body, sort_keys=True)
+    if cache is not None and key in cache:
+        return cache[key]
+    headers = {"User-Agent": UA, "Accept": "text/html,application/json"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as r:
         page = r.read(8_000_000).decode("utf-8", "replace")
     if cache is not None:
-        cache[url] = page
+        cache[key] = page
     return page
 
 
@@ -336,7 +344,8 @@ def json_list(src):
     in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (see below) names
     lifts that run for non-skiers too. `where`, {key: value}, keeps only the items whose keys (dotted) have those
     values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails)."""
-    data = json.loads(get(src["url"]))
+    # `post`: a JSON body, for a feed read by POST (see get)
+    data = json.loads(get(src["url"], src["post"]) if src.get("post") else get(src["url"]))
     found = []
     where = src.get("where") or {}
     for key, it in walk(data, src["list"]):
@@ -363,8 +372,16 @@ def json_list(src):
         return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
     trails = None
     if src.get("trails"):
-        runs = [str(pick(it, src.get("status", "status"))).strip() for _, it in walk(data, src["trails"])
-                if isinstance(it, dict) and pick(it, src.get("status", "status")) is not None]
+        runs, seen = [], set()
+        for _, it in walk(data, src["trails"]):
+            if not isinstance(it, dict) or pick(it, src.get("status", "status")) is None:
+                continue
+            # `trails_id`: a key naming each run, for a feed that lists a run under every lift reaching it (RED).
+            rid = pick(it, src["trails_id"]) if src.get("trails_id") else None
+            if rid is not None and rid in seen:
+                continue
+            seen.add(rid)
+            runs.append(str(pick(it, src.get("status", "status"))).strip())
         if runs:
             trails = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
     # Dec 2026: `access`, a pattern for lifts that also carry walkers and sightseers all year (a cog railway, a
