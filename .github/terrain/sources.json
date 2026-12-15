@@ -20,14 +20,26 @@
   "url": "https://www.alpinevalleyresort.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "alpine-valley-ski-area": {
   "kind": "rows",
   "url": "https://skialpinevalley.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "alta": {
   "kind": "alta",
@@ -222,7 +234,13 @@
   "url": "https://skibittersweet.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "black-mountain-nh": {
   "kind": "counts",
@@ -326,7 +344,13 @@
   "start": "LIFT \\| STATUS(?: \\| NOTES)?",
   "end": "ALPINE TRAILS",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
-  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026."
+  "note": "Found by terrain-discover step 11 (rendered pages), Dec 2026.",
+  "runs": {
+   "start": "ALPINE TRAILS",
+   "end": "On-Snow Experiences",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "bromley": {
   "kind": "counts",
@@ -348,7 +372,12 @@
  },
  "bryce": {
   "kind": "counts",
-  "url": "https://bryceresort.com/mountain-info/conditions"
+  "url": "https://bryceresort.com/mountain-info/conditions",
+  "runs": {
+   "kind": "pattern",
+   "trails": "(\\d+) \\| /(\\d+) \\| Ski Trails Open",
+   "note": "Runs: the page's '0 /12 Ski Trails Open'."
+  }
  },
  "buck-hill": {
   "kind": "rows",
@@ -369,7 +398,13 @@
   "url": "https://www.buffaloskicenter.com/trail-conditions/",
   "start": "\\| Lifts \\|",
   "end": "Area \\(",
-  "row": "\\|\\s*(?:Chair Lift|Conveyor|Handle Tow|T-Bar|Rope Tow|Surface Lift)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(open|closed|on hold)(?=\\s*\\|)"
+  "row": "\\|\\s*(?:Chair Lift|Conveyor|Handle Tow|T-Bar|Rope Tow|Surface Lift)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(open|closed|on hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Area \\(",
+   "end": "\\| Hours \\| Directions",
+   "row": "\\|\\s*(?:\\(\\d+\\)\\s*)?([^|()]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "burke": {
   "kind": "counts",
@@ -486,7 +521,13 @@
   "url": "https://coffeemillskiarea.com/pages/mountain-report-lift-status",
   "start": "\\| LIFTS \\| STATUS \\| VERTICAL",
   "end": "\\| TRAILS \\|",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET"
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*[\\d,]+ FEET",
+  "runs": {
+   "start": "\\| TRAILS \\| TRAILS \\| STATUS \\| DIFFICULTY",
+   "end": "STAY IN THE LOOP",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)\\s*\\|\\s*(?:EASY|INTERMEDIATE|MOST DIFFICULT|TERRAIN PARK|ADVANCED|EXPERT)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "copper": {
   "kind": "json",
@@ -547,7 +588,13 @@
   "list": "facilities.areas.area.*.lifts.lift.*",
   "updated": "liftsUpdated",
   "note": "The resort's own JSON feed, the one its lift status page loads (found in headless Chromium), Dec 2026.",
-  "page": "https://www.cypressmountain.com/mountain-report"
+  "page": "https://www.cypressmountain.com/mountain-report",
+  "runs": {
+   "kind": "jsoncounts",
+   "trails_open": "currentConditions.resortwide.numTrailsOpen",
+   "trails_total": "currentConditions.resortwide.numTrailsTotal",
+   "note": "Runs: the same reportpal feed's resort-wide numTrailsOpen / numTrailsTotal. Dec 2026."
+  }
  },
  "dachstein-west": {
   "kind": "json",
@@ -842,7 +889,13 @@
   "url": "https://www.grousemountain.com/current_conditions",
   "start": "Lift Operations",
   "end": "Open at night|Run Status",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Standby|Scheduled)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Standby|Scheduled)(?=\\s*\\|)",
+  "runs": {
+   "start": "Run Status",
+   "end": "Open at night \\| Terrain Parks",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Standby|Scheduled)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "gstaad": {
   "kind": "json",
@@ -1196,7 +1249,12 @@
   "kind": "rows",
   "url": "https://skilookout.com/snow-report/",
   "start": "Lift & Slope Status",
-  "row": "\\|\\s*(Chair \\d+:[^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*(Chair \\d+:[^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Lift & Slope Status",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)\\s*\\|\\s*(?:Yes|No|Glade)(?=\\s*\\|)",
+   "note": "Runs: the same Lift & Slope Status page lists each chair's trails (name | status | groomed). 37 of 59 on Dec 15 2026 with 4 of 5 chairs."
+  }
  },
  "loon": {
   "kind": "boyne",
@@ -1346,7 +1404,12 @@
   "start": "\\| LIFT \\| STATUS \\|",
   "end": "\\*Lift and Trail operating schedule",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
-  "note": "Trails page's lift table, name | status. robots.txt allows; no terms found. Dec 2026."
+  "note": "Trails page's lift table, name | status. robots.txt allows; no terms found. Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "TRAILS: \\| (\\d+) / \\| (\\d+)",
+   "note": "Runs: the page's 'TRAILS: 0 / 26'."
+  }
  },
  "montana-snowbowl": {
   "kind": "rows",
@@ -1355,7 +1418,12 @@
   "end": "Trails by Location",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*((?:Open|Closed|On Hold|Hold)[^|]*?)(?=\\s*\\|)",
   "open": "(?:open|on hold|hold).*",
-  "note": "The lift report the snow report page shows in a frame."
+  "note": "The lift report the snow report page shows in a frame.",
+  "runs": {
+   "start": "Trails by Location",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*(?!-->)[^|]*\\|\\s*-",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "mount-ashland": {
   "kind": "rows",
@@ -1423,7 +1491,13 @@
   "url": "https://skimtholly.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "mt-rose": {
   "kind": "rows",
@@ -1614,7 +1688,13 @@
   "url": "https://skipineknob.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "pitztal-glacier": {
   "kind": "json",
@@ -1699,7 +1779,12 @@
   "start": "\\| Lift Status \\|",
   "end": "Runs & grooming \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
-  "note": "Conditions page's lift status, grouped by area ('West End | Wild West Express | Closed'); the area names have no status, so aren't counted. robots.txt allows; no terms found. Dec 2026."
+  "note": "Conditions page's lift status, grouped by area ('West End | Wild West Express | Closed'); the area names have no status, so aren't counted. robots.txt allows; no terms found. Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "(\\d+) \\| of \\| (\\d+) \\| runs open",
+   "note": "Runs: the page's own '3 | of | 56 | runs open' (Updated Dec 15, 2026)."
+  }
  },
  "purgatory": {
   "kind": "counts",
@@ -1727,7 +1812,12 @@
   "start": "\\| Lift Name \\| Occupancy \\| Status \\| Hours of Operation",
   "end": "\\| Slopes \\|",
   "row": "\\|\\s*(?![^|]*Uphill)([^|]+?)\\s*\\|\\s*\\d+\\s*\\|\\s*(open|closed|on hold|hold)(?=\\s*\\|)",
-  "note": "The mountain report lists each lift as name | seats | status | hours; the uphill route in the same table isn't a lift. Dec 2026."
+  "note": "The mountain report lists each lift as name | seats | status | hours; the uphill route in the same table isn't a lift. Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "Runs Open \\| (\\d+) of (\\d+)",
+   "note": "Runs: the page's 'Runs Open | 0 of 57'."
+  }
  },
  "rauris": {
   "kind": "json",
@@ -1751,7 +1841,7 @@
   "status": "Status",
   "updated": "MountainReport.DateTime",
   "page": "https://www.redresort.com/report/",
-  "note": "The resort's own report API (its report page loads it). Status is empty before the season. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026."
+  "note": "The resort's own report API (its report page loads it). Status is empty before the season. Found by terrain-discover step 13 from Liftie's resort list (github.com/pirxpilot/liftie), Dec 2026. Dec 15 2026: on its second day open every lift's Status was still empty (the feed's notes said \"Grey Chair is open!\"), which read as closed; an all-empty feed now counts as no reading, so RED shows no live status until its statuses come back or a reader for them is found."
  },
  "red-river-ski-area": {
   "kind": "pattern",
@@ -1830,7 +1920,13 @@
   "url": "https://www.saskadenasix.com/winter/conditions",
   "start": "\\| Lifts \\|(?=\\s*[^|]+\\|\\s*(?:Open|Closed|On Hold)\\b)",
   "end": "(?<=\\| )Trails \\|",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "(?<=\\| )Trails \\|",
+   "end": "Exclusive Packages",
+   "row": "\\|\\s*(?:Easy|Intermediate|Advanced|Expert)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "schladming": {
   "kind": "json",
@@ -2192,7 +2288,13 @@
   "list": "facilities.areas.area.*.lifts.lift.*",
   "updated": "updated",
   "note": "Boyne's reportpal feed (Summit West, Central, East, Alpental). Found by terrain-discover step 13, Dec 2026. Dec 10 2026: dated by the report's own `updated` (9 Dec, resort Closed) rather than `liftsUpdated`, which hasn't moved since 30 Nov while the resort keeps updating its report.",
-  "page": "https://www.summitatsnoqualmie.com/mountain-report"
+  "page": "https://www.summitatsnoqualmie.com/mountain-report",
+  "runs": {
+   "kind": "jsoncounts",
+   "trails_open": "currentConditions.resortwide.numTrailsOpen",
+   "trails_total": "currentConditions.resortwide.numTrailsTotal",
+   "note": "Runs: the same reportpal feed's resort-wide numTrailsOpen / numTrailsTotal. Dec 2026."
+  }
  },
  "sun-peaks": {
   "kind": "counts",
@@ -2220,14 +2322,25 @@
   "start": "\\| Ski Lifts \\| Lift Name \\| Status",
   "end": "Green Circle Trails",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
-  "note": "Trail report's lift table, name | status; still last season's report until it opens. robots.txt allows. Dec 2026."
+  "note": "Trail report's lift table, name | status; still last season's report until it opens. robots.txt allows. Dec 2026.",
+  "runs": {
+   "start": "Green Circle Trails",
+   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)\\s*\\|\\s*(?:Day|Night)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "swiss-valley-ski-lodge": {
   "kind": "rows",
   "url": "https://skiswissvalley.com/snow-report/",
   "start": "(?:Slope|Lift) Access \\| \\d+%",
   "end": "Trail Access|Slope Comments|Terrain Park Access",
-  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "tamarack": {
   "kind": "open_lifts",
@@ -2305,7 +2418,13 @@
   "start": "Slope Access \\| \\d+%",
   "end": "Trail Access",
   "row": "\\|\\s*(?![^|]*Tubing)([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
-  "note": "Snow report in Alpine Valley's layout ('Double 1 Chair: | Closed'); the snow tubing line isn't a ski lift. robots.txt allows; no terms found. Dec 2026."
+  "note": "Snow report in Alpine Valley's layout ('Double 1 Chair: | Closed'); the snow tubing line isn't a ski lift. robots.txt allows; no terms found. Dec 2026.",
+  "runs": {
+   "start": "Trail Access \\| \\d+%",
+   "end": "Terrain Park Access|Slope Comments",
+   "row": "\\|\\s*([^|]+?):\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+  }
  },
  "timberline": {
   "kind": "rows",
@@ -2478,7 +2597,12 @@
   "start": "\\| Lift Name \\| Occupancy \\| Status \\| Hours of Operation",
   "end": "\\| Slopes \\|",
   "row": "\\|\\s*([^|]+?)\\s*\\|\\s*\\d+\\s*\\|\\s*(open|closed|on hold|hold)(?=\\s*\\|)",
-  "note": "Mountain report, the same layout as Ragged's: name | seats | status | hours. robots.txt allows; no terms found. Dec 2026."
+  "note": "Mountain report, the same layout as Ragged's: name | seats | status | hours. robots.txt allows; no terms found. Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "Runs open \\| (\\d+) of (\\d+)",
+   "note": "Runs: the page's 'Runs open | 0 of 28'."
+  }
  },
  "winterplace": {
   "kind": "counts",

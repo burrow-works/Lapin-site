@@ -352,6 +352,11 @@ def json_list(src):
     runs_only = src.get("what") == "trails"      # a feed read for its runs (`runs`)
     if len(found) < 2 or len(found) > src.get("max", 400 if runs_only else 60):
         raise ValueError(f"{len(found)} {'runs' if runs_only else 'lifts'} in the feed")
+    # Dec 15 2026 (RED Mountain, its second day open: "Grey Chair is open!" in the feed's own notes, every lift's
+    # Status ""): a feed whose statuses are all empty says nothing about the day. Read as "0 open" it published
+    # "closed" for a resort that was open, so it is no reading at all.
+    if all(st == "" for _, st in found):
+        raise ValueError(f"the feed gives no {'run' if runs_only else 'lift'} statuses")
     is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
     if runs_only:

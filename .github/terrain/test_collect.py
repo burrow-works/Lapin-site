@@ -345,6 +345,19 @@ class Reported(unittest.TestCase):
         self.assertIn("reported", got)
 
 
+class EmptyStatuses(unittest.TestCase):
+    def test_a_feed_with_no_statuses_is_no_reading(self):
+        feed = json.dumps({"MountainReport": {"Lifts": [{"Name": "Grey Quad", "Status": ""},
+                                                        {"Name": "Silverlode Quad", "Status": ""}]}})
+        src = {"kind": "json", "url": "u", "list": "MountainReport.Lifts.*", "name": "Name", "status": "Status"}
+        with mock.patch.object(collect, "get", return_value=feed):
+            with self.assertRaises(ValueError):
+                collect.json_list(src)
+        feed = feed.replace('"Status": ""}]', '"Status": "Closed"}]', 1)
+        with mock.patch.object(collect, "get", return_value=feed):
+            self.assertEqual([0, 2], collect.json_list(src)["lifts"])
+
+
 class Keep(unittest.TestCase):
     def test_only_real_recent_readings_are_kept(self):
         now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
