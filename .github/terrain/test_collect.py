@@ -3,8 +3,11 @@ import datetime as dt
 import json
 import os
 import unittest
+from unittest import mock
 
 import collect
+
+REAL_GET = collect.get     # some tests replace collect.get for good
 
 
 class Counts(unittest.TestCase):
@@ -297,12 +300,91 @@ class Alert(unittest.TestCase):
         status = {"failing": {
             "a": {"since": "2026-12-01T00:00:00Z", "error": "ValueError: no counts on the page"},
             "b": {"since": "2026-12-05T00:00:00Z", "error": "ValueError: no counts on the page"},
-            "c": {"since": "2026-11-20T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
-        self.assertEqual(["a", "c"], [r[0] for r in alert.broken(status, now)])
-        status["failing"]["c"]["since"] = "2026-11-30T00:00:00Z"
-        self.assertEqual(["a"], [r[0] for r in alert.broken(status, now)])
+            "c": {"since": "2026-11-01T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
+        self.assertEqual(["a", "c"], [r[0] for r in alert.broken(status, now, {})])
+        status["failing"]["c"]["since"] = "2026-11-20T00:00:00Z"
+        self.assertEqual(["a"], [r[0] for r in alert.broken(status, now, {})])
         prev = collect.failing_entry(None, "x", now)
         self.assertEqual("2026-12-05T12:00:00Z", collect.failing_entry(prev, "y", now + dt.timedelta(days=1))["since"])
+
+    def test_empty_vail_feed_waits_for_a_confirmed_opening(self):
+        import alert
+        now = dt.datetime(2026, 12, 15, 12, tzinfo=dt.timezone.utc)
+        status = {"failing": {"v": {"since": "2026-12-03T00:00:00Z", "error": "ValueError: feed lists no lifts yet"}}}
+        # No date: 12 days of an empty feed is a late season, not a broken reader.
+        self.assertEqual([], alert.broken(status, now, {}))
+        # A confirmed opening 4 days ago and still no lifts: worth a look.
+        self.assertEqual(["v"], [r[0] for r in alert.broken(status, now, {"v": {"opens": "2026-12-11"}})])
+        # Opened yesterday: give the feed its two days.
+        self.assertEqual([], alert.broken(status, now, {"v": {"opens": "2026-12-14"}}))
+        # A target date that has passed says nothing.
+        self.assertEqual([], alert.broken(status, now, {"v": {"opens": "2026-12-05", "target": True}}))
+
+
+class Reported(unittest.TestCase):
+    def test_a_date_without_year_or_time(self):
+        # Arctic Valley: "Snow Report | Updated | Sunday December 13th", Alaska time.
+        src = {"updated": r"Updated \| \w+ (\w+ \d{1,2})(?:st|nd|rd|th)?\b", "updated_format": "%B %d", "utc_offset": -9}
+        text = "Snow Report | Updated | Sunday December 13th | New snow"
+        same_day = dt.datetime(2026, 12, 13, 21, tzinfo=dt.timezone.utc)
+        self.assertEqual("2026-12-13T21:00:00Z", collect.reported(src, text, {}, same_day)["reported"])
+        later = dt.datetime(2026, 12, 15, 21, tzinfo=dt.timezone.utc)
+        self.assertEqual("2026-12-14T01:00:00Z", collect.reported(src, text, {}, later)["reported"])
+        # Read in early January, a December date is last year's.
+        jan = dt.datetime(2027, 1, 2, 21, tzinfo=dt.timezone.utc)
+        self.assertEqual("2026-12-14T01:00:00Z", collect.reported(src, text, {}, jan)["reported"])
+
+    def test_rows_with_hours_and_a_stale_report(self):
+        page = ("<p>Snow Report | Updated | Sunday December 13th</p><h3>Lift Status</h3><p>Handle Tow: | 10:30-3:30 |"
+                " T-bar: | Closed | Chair 1: | 10:30-3:30 | Chair 2: | N/A | Grooming Report</p>")
+        src = {"kind": "rows", "url": "u", "start": "Lift Status", "end": "Grooming Report",
+               "row": r"\|\s*([^|]+?):\s*\|\s*(Open|Closed|On Hold|N/A|\d{1,2}(?::\d{2})?\s*[-–]\s*\d{1,2}(?::\d{2})?)\s*(?=\|)",
+               "open": r"open|on hold|hold|\d.*", "updated": r"Updated \| \w+ (\w+ \d{1,2})(?:st|nd|rd|th)?\b",
+               "updated_format": "%B %d", "utc_offset": -9}
+        with mock.patch.object(collect, "get", return_value=page):
+            got = collect.rows(src)
+        self.assertEqual([2, 4], got["lifts"])
+        self.assertIn("reported", got)
+
+
+class EmptyStatuses(unittest.TestCase):
+    def test_a_feed_with_no_statuses_is_no_reading(self):
+        feed = json.dumps({"MountainReport": {"Lifts": [{"Name": "Grey Quad", "Status": ""},
+                                                        {"Name": "Silverlode Quad", "Status": ""}]}})
+        src = {"kind": "json", "url": "u", "list": "MountainReport.Lifts.*", "name": "Name", "status": "Status"}
+        with mock.patch.object(collect, "get", return_value=feed):
+            with self.assertRaises(ValueError):
+                collect.json_list(src)
+        feed = feed.replace('"Status": ""}]', '"Status": "Closed"}]', 1)
+        with mock.patch.object(collect, "get", return_value=feed):
+            self.assertEqual([0, 2], collect.json_list(src)["lifts"])
+
+
+class PostFeed(unittest.TestCase):
+    def test_graphql_lifts_with_runs_counted_once(self):
+        feed = json.dumps({"data": {"lifts": [
+            {"name": "Grey Chair", "status": "OPEN", "runs": [{"run": {"id": "a", "status": "OPEN"}},
+                                                             {"run": {"id": "b", "status": "OPEN"}}]},
+            {"name": "Paradise Chair", "status": "ON_HOLD", "runs": [{"run": {"id": "b", "status": "OPEN"}}]},
+            {"name": "T-Bar", "status": "CLOSED", "runs": [{"run": {"id": "c", "status": "CLOSED"}}]}]}})
+        src = {"kind": "json", "url": "u", "post": {"query": "q"}, "list": "data.lifts.*", "name": "name",
+               "status": "status", "trails": "data.lifts.*.runs.*.run", "trails_id": "id"}
+        with mock.patch.object(collect, "get", return_value=feed) as got:
+            out = collect.json_list(src)
+        got.assert_called_with("u", {"query": "q"})
+        self.assertEqual([2, 3], out["lifts"])
+        self.assertEqual([2, 3], out["trails"])
+
+    def test_get_posts_json(self):
+        class Answer:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n): return b"{}"
+        with mock.patch.object(collect.urllib.request, "urlopen", return_value=Answer()) as op:
+            REAL_GET("https://x/graphql", {"query": "q"})
+        req = op.call_args[0][0]
+        self.assertEqual("POST", req.get_method())
+        self.assertEqual(b'{"query": "q"}', req.data)
 
 
 class Keep(unittest.TestCase):

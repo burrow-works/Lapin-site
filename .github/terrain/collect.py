@@ -40,15 +40,23 @@ _browser = {}
 _pages = threading.local()      # Dec 2026: one resort's pages, so its run counts (`runs`) don't fetch a page twice
 
 
-def get(url):
+def get(url, body=None):
+    """The page at url. `body` (Dec 2026, a JSON-able object) POSTs it as JSON instead, for a feed that answers only
+    a POST (RED Mountain's GraphQL lift report, the same query its report page sends)."""
     cache = getattr(_pages, "cache", None)
-    if cache is not None and url in cache:
-        return cache[url]
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/json"})
+    key = url if body is None else url + "\n" + json.dumps(body, sort_keys=True)
+    if cache is not None and key in cache:
+        return cache[key]
+    headers = {"User-Agent": UA, "Accept": "text/html,application/json"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as r:
         page = r.read(8_000_000).decode("utf-8", "replace")
     if cache is not None:
-        cache[url] = page
+        cache[key] = page
     return page
 
 
@@ -287,8 +295,8 @@ def rows(src):
     open_names = [n for n, st in found if n and is_open.fullmatch(st)]
     # "what": "trails" for a page that lists runs, not lifts (West Mountain).
     if src.get("what") == "trails":
-        return dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names)
-    return dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names)
+        return reported(src, text, dict(url=src["url"], trails=[n_open, len(found)], openTrails=open_names))
+    return reported(src, text, dict(url=src["url"], lifts=[n_open, len(found)], openLifts=open_names))
 
 
 def walk(o, path):
@@ -336,7 +344,8 @@ def json_list(src):
     in the same feed with the same `status` key (Intermaps' "slopes.*"), adds the run counts; `access` (see below) names
     lifts that run for non-skiers too. `where`, {key: value}, keeps only the items whose keys (dotted) have those
     values, for a feed that mixes kinds (SilverStar's trails feed: "type": "alpine_trail" among bike and Nordic trails)."""
-    data = json.loads(get(src["url"]))
+    # `post`: a JSON body, for a feed read by POST (see get)
+    data = json.loads(get(src["url"], src["post"]) if src.get("post") else get(src["url"]))
     found = []
     where = src.get("where") or {}
     for key, it in walk(data, src["list"]):
@@ -352,14 +361,27 @@ def json_list(src):
     runs_only = src.get("what") == "trails"      # a feed read for its runs (`runs`)
     if len(found) < 2 or len(found) > src.get("max", 400 if runs_only else 60):
         raise ValueError(f"{len(found)} {'runs' if runs_only else 'lifts'} in the feed")
+    # Dec 15 2026 (RED Mountain, its second day open: "Grey Chair is open!" in the feed's own notes, every lift's
+    # Status ""): a feed whose statuses are all empty says nothing about the day. Read as "0 open" it published
+    # "closed" for a resort that was open, so it is no reading at all.
+    if all(st == "" for _, st in found):
+        raise ValueError(f"the feed gives no {'run' if runs_only else 'lift'} statuses")
     is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
     if runs_only:
         return dict(url=src["url"], trails=[len(open_names), len(found)], openTrails=open_names)
     trails = None
     if src.get("trails"):
-        runs = [str(pick(it, src.get("status", "status"))).strip() for _, it in walk(data, src["trails"])
-                if isinstance(it, dict) and pick(it, src.get("status", "status")) is not None]
+        runs, seen = [], set()
+        for _, it in walk(data, src["trails"]):
+            if not isinstance(it, dict) or pick(it, src.get("status", "status")) is None:
+                continue
+            # `trails_id`: a key naming each run, for a feed that lists a run under every lift reaching it (RED).
+            rid = pick(it, src["trails_id"]) if src.get("trails_id") else None
+            if rid is not None and rid in seen:
+                continue
+            seen.add(rid)
+            runs.append(str(pick(it, src.get("status", "status"))).strip())
         if runs:
             trails = [sum(1 for st in runs if is_open.fullmatch(st)), len(runs)]
     # Dec 2026: `access`, a pattern for lifts that also carry walkers and sightseers all year (a cog railway, a
@@ -436,13 +458,33 @@ def pattern(src):
     need = src.get("what", "lifts")
     if need not in out:
         raise ValueError(f"no {'run' if need == 'trails' else 'lift'} count on the page")
-    # "updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
-    # the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
-    # 08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()).
+    return reported(src, text, out)
+
+
+def reported(src, text, out, now=None):
+    """"updated" (with "updated_format", strptime of its groups joined by spaces) is the report's own time, local to
+    the resort ("utc_offset", default -5, US Eastern standard time): King Pine's report still said "Updated:
+    08:15am, April 22, 2026" in December, and an old report isn't today's numbers (see doubt()). Used by `pattern` and
+    `rows`. A format without a year takes the latest year that doesn't put the date in the future; one without a time
+    (Arctic Valley's "Updated | Sunday December 13th") is now when it is today, else 4 pm that day, as rcr_when does."""
     m = re.search(src["updated"], text, re.I) if src.get("updated") else None
-    if m:
-        local = dt.datetime.strptime(" ".join(m.groups()), src["updated_format"])
-        out["reported"] = (local - dt.timedelta(hours=src.get("utc_offset", -5))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if not m:
+        return out
+    now = now or dt.datetime.now(dt.timezone.utc)
+    tz = dt.timedelta(hours=src.get("utc_offset", -5))
+    today = (now + tz).replace(tzinfo=None)
+    fmt = src["updated_format"]
+    local = dt.datetime.strptime(" ".join(m.groups()), fmt)
+    if "%Y" not in fmt and "%y" not in fmt:
+        local = local.replace(year=today.year)
+        if local.date() > today.date():
+            local = local.replace(year=today.year - 1)
+    if not any(d in fmt for d in ("%H", "%I")):
+        if local.date() >= today.date():
+            out["reported"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            return out
+        local = local.replace(hour=16)
+    out["reported"] = (min(local, today) - tz).strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
 
 
