@@ -320,10 +320,13 @@
   "note": "Same site template as Sipapu's snow report. Found by terrain-discover step 11 (rendered pages), Dec 2026."
  },
  "bridger-bowl": {
-  "kind": "pattern",
-  "url": "https://bridgerbowl.com",
-  "lifts": "Lift Status \\| (\\d+) of (\\d+) \\|",
-  "note": "Home page: 'Lift Status | 7 of 10 | Hours: 9am – 4pm' (Dec 15 2026; the generic counts reader stopped matching on Dec 10). The total is the resort's own (the roster has 12, counting surface lifts)."
+  "kind": "rows",
+  "url": "https://bridgerbowl.com/weather",
+  "page": "https://bridgerbowl.com",
+  "start": "Lift Status(?= \\| [^|]+ \\| (?:Open|Closed|Hold|On Hold) \\|)",
+  "end": "\\| For a 7-day",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|Hold|On Hold)(?=\\s*\\||\\s*$)",
+  "note": "Dec 18 2026: the home page dropped its 'Lift Status | 7 of 10' line (failing since Dec 10); the weather page lists each lift with Open / Closed ('Lift Status | Sunnyside | Open | ... | Flurry | Closed'), 7 of 10. The roster's 12 counts surface lifts the page leaves out."
  },
  "brighton": {
   "kind": "json",
@@ -746,7 +749,14 @@
   "kind": "rcr",
   "url": "https://skifernie.com/refresh/refresh.php",
   "page": "https://skifernie.com/conditions/lift-status/",
-  "tz": -7
+  "tz": -7,
+  "runs": {
+   "kind": "pattern",
+   "raw": true,
+   "trails": "snowReportRunsOpen'\\)\\.innerHTML\\s*=\\s*[\\\"'](\\d+)",
+   "trails_total": 145
+  },
+  "note": "Runs: the same refresh script's snowReportRunsOpen (30 on Dec 18 2026); the total, 145, is the resort's own, printed beside it on the lift status page ('30 / 145 OPEN')."
  },
  "flumserberg": {
   "kind": "pattern",
