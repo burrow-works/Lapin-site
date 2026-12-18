@@ -366,6 +366,11 @@ def json_list(src):
     # "closed" for a resort that was open, so it is no reading at all.
     if all(st == "" for _, st in found):
         raise ValueError(f"the feed gives no {'run' if runs_only else 'lift'} statuses")
+    # Dec 18 2026 (Davos Klosters, open since November: Intermaps' feed gave 49 of its 50 lifts "unknown" and one
+    # "open", read as "1 of 50 lifts open"): when most statuses are unknown the feed isn't saying, so no reading.
+    unknown = sum(1 for _, st in found if st.lower() in ("", "unknown"))
+    if unknown * 2 > len(found):
+        raise ValueError(f"{unknown} of {len(found)} {'run' if runs_only else 'lift'} statuses unknown in the feed")
     is_open = re.compile(src.get("open", "open|on hold|on_hold|hold"), re.I)
     open_names = [n for n, st in found if is_open.fullmatch(st)]
     if runs_only:

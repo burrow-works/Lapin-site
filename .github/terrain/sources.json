@@ -366,9 +366,9 @@
  "brundage": {
   "kind": "pattern",
   "url": "https://brundage.com/on-the-mountain/snow-report/",
-  "lifts": "Lifts Open \\| (\\d+) \\| (\\d+)",
-  "trails": "Trails Open \\| (\\d+) \\| (\\d+)",
-  "note": "Snow report: 'Lifts Open | 0 | 6' (open, then total). robots.txt allows; Dec 2026."
+  "lifts": "Lifts Open \\| (\\d+) \\|(?: / \\|)? (\\d+)",
+  "trails": "Trails Open \\| (\\d+) \\|(?: / \\|)? (\\d+)",
+  "note": "Snow report: 'Lifts Open | 0 | 6' (open, then total). robots.txt allows; Dec 2026. Dec 18 2026: the page now prints 'Lifts Open | 6 | / | 6', 'Trails Open | 49 | / | 70'; both styles are read."
  },
  "bryce": {
   "kind": "counts",
@@ -485,7 +485,12 @@
   "url": "https://cataloochee.com/the-mountain/snow-report/",
   "start": "\\| LIFTS \\| Lift \\| Status",
   "end": "Links \\| Slope Passes",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|Scheduled)(?=\\s*\\|)",
+  "runs": {
+   "kind": "pattern",
+   "trails": "OPEN TRAILS \\| (\\d+) of (\\d+)"
+  },
+  "note": "Runs: the snow report's 'OPEN TRAILS | 7 of 18' (Dec 18 2026)."
  },
  "catamount": {
   "kind": "counts",
@@ -1348,7 +1353,8 @@
   "name": "popup.title",
   "trails": "slopes.*",
   "page": "https://www.mayrhofner-bergbahnen.com/",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026. Dec 18 2026: the feed lists 61 lifts (the roster counts 54), over the default limit of 60, so `max` is 70.",
+  "max": 70
  },
  "melchsee-frutt": {
   "kind": "pattern",
@@ -1444,13 +1450,6 @@
  "mount-snow": {
   "kind": "vail",
   "url": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
- },
- "mount-st-louis-moonstone": {
-  "kind": "pattern",
-  "url": "https://www.mountstlouis.com/status/",
-  "lifts": "(\\d+)/(\\d+) Open Lifts",
-  "trails": "(\\d+)/(\\d+) Open Slopes",
-  "note": "The status page: '0/12 Open Lifts' (both hills, day skiing), '0/37 Open Slopes'. robots.txt allows; terms of use have no automated-access clause. Dec 2026."
  },
  "mount-sunapee": {
   "kind": "vail",
@@ -2014,12 +2013,16 @@
   }
  },
  "silvretta-montafon": {
-  "kind": "jsoncounts",
-  "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/en/navbar-live-info",
+  "kind": "rows",
+  "url": "https://www.silvretta-montafon.at/en/info-service/lift-info",
   "page": "https://www.silvretta-montafon.at/en",
-  "lifts_open": "facility.value",
-  "lifts_total": "facility.maxValue",
-  "note": "The site's live info bar: cable cars and lifts open of all (it gives runs in km). Found by terrain-discover step 13, Dec 2026. Runs: the resort's own live status page lists each ski run with its status (open / closed), Hochjoch and Nova. Dec 2026.",
+  "start": "Cable cars & lifts \\| Schruns \\| Schruns",
+  "end": "\\| Webcams \\| View live",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*Status\\s*\\|\\s*(open|closed)(?=\\s*\\|)",
+  "updated": "Status \\| (\\d{2}\\.\\d{2}\\.\\d{4}) \\| (\\d{1,2}:\\d{2}) o'clock",
+  "updated_format": "%d.%m.%Y %H:%M",
+  "utc_offset": 1,
+  "note": "Dec 18 2026: the resort's live status page, which lists every lift by area (Schruns, St. Gallenkirch, Gaschurn) with open / closed and the status time ('Status | 18.12.2026 | 06:05 o'clock'): 16 of 35 lifts (the roster counts 37). It replaces the site's live info bar, whose total came and went and counted 69-71 facilities. Runs: the same page lists each ski run with its status (open / closed), Hochjoch and Nova. Dec 2026.",
   "runs": {
    "kind": "rows",
    "what": "trails",
