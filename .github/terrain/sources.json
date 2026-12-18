@@ -2139,6 +2139,15 @@
   "kind": "counts",
   "url": "https://www.snowbasin.com/the-mountain/mountain-report"
  },
+ "snowbird": {
+  "kind": "rows",
+  "url": "https://api.snowbird.com/api/v1/dor/agent-friendly/lifts",
+  "page": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+  "start": "---(?: \\| ---){6}",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?\\s*\\|\\s*([a-z_]+)\\s*\\|\\s*[^|]+?\\s*\\|\\s*[^|]+?\\s*\\|\\s*[^|]+?\\s*\\|\\s*[^|]+?\\s*(?=\\||$)",
+  "open": "open|hold|on_hold",
+  "note": "Dec 18 2026: Snowbird's own lift table for crawlers, which its lift and trail report page names ('to get realtime, up-to-date data for Snowbird's lifts, go to https://api.snowbird.com/api/v1/dor/agent-friendly/lifts'): Name | Sector | Status | Type | ..., statuses open / closed / expected (scheduled, not yet turning: not counted as open). 14 lifts, as the roster. Runs left out: the trails table has 201 rows where the report page shows 150 trails, so its count doesn't add up."
+ },
  "snowriver": {
   "kind": "rows",
   "url": "https://www.snowriver.com/mountain-info/mountain-report",
