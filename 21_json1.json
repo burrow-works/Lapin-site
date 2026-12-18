@@ -1,0 +1,203 @@
+{
+  "data" : {
+    "settings" : {
+      "botName" : "Revelstoke Mountain Resort - ACTIVE - 236.243.3971",
+      "welcomeTitle" : "Hey there!",
+      "welcomeSubtitle" : "Ready to start a journey with our chatbot?",
+      "widgetName" : "Revelstoke Mountain",
+      "logo" : "https://bots.getskitickets.com/api/file/1792549688880-logo.webp",
+      "color" : "#4298b5",
+      "isLoginNameInputEnabled" : false,
+      "isLoginEmailInputEnabled" : false,
+      "isBackgroundBlurred" : true,
+      "isComposerInputEnabled" : true,
+      "voiceChatAvailable" : false,
+      "dictationAvailable" : false,
+      "isDesign3Enabled" : true,
+      "weather" : {
+        "enabled" : false,
+        "source" : "OPEN_METEO",
+        "season" : "SUMMER",
+        "base" : {
+          "lat" : 50.9583,
+          "lng" : -118.1637,
+          "elevationFt" : 1680.0
+        },
+        "summit" : null,
+        "directFeed" : null
+      },
+      "gsbAppearance" : {
+        "embedSearch" : {
+          "borderRadius" : 999,
+          "borderThickness" : 1.5,
+          "width" : "fixed"
+        },
+        "searchButton" : {
+          "size" : 44,
+          "shape" : "square",
+          "background" : "transparent",
+          "iconWeight" : "thin",
+          "label" : ""
+        },
+        "backgroundImage" : null,
+        "bgTextMode" : null,
+        "launcher" : {
+          "bubbleStyle" : "custom",
+          "ctaText" : "Need help?",
+          "slideInLabel" : "HELP",
+          "statusPillFeatures" : {
+            "liveAgent" : false,
+            "weather" : false,
+            "needHelpCta" : true
+          },
+          "autoHideOnScroll" : true,
+          "mobileSlideIn" : true,
+          "cornerRadius" : 18,
+          "launcherScale" : 1.0,
+          "customIconUrl" : "https://bots.getskitickets.com/api/file/1791311087815-icon.webp",
+          "customIconSize" : 70
+        },
+        "panel" : {
+          "panelStyle" : "side",
+          "sideDistance" : 24
+        },
+        "typography" : {
+          "bodyFont" : "Inter",
+          "displayFont" : "Space Grotesk",
+          "textScale" : 1.0,
+          "displayScale" : 1.0,
+          "bodyFontCategory" : "ss",
+          "displayFontCategory" : "ss",
+          "bodyFontWeights" : [ 400, 700 ],
+          "displayFontWeights" : [ 400, 700 ]
+        },
+        "animationStyle" : "scale",
+        "typingIndicator" : "dots",
+        "messageStyle" : "classic",
+        "effectMode" : "radiate",
+        "effectIntensity" : 65,
+        "snowfall" : {
+          "enabled" : false,
+          "style" : "storm",
+          "intensity" : 90,
+          "showOnMobile" : true,
+          "pauseWhenIdle" : true
+        }
+      },
+      "chatHistoryLevel" : "LOCAL_STORAGE",
+      "startButton" : "Start",
+      "nameInputPlaceholder" : "Your name",
+      "nameInputError" : "Username can only contain letters, spaces, and hyphens",
+      "emailInputPlaceholder" : "Your email",
+      "emailInputError" : "Email is not valid",
+      "emailInputEmptyError" : "Email should not be blank",
+      "startLabel" : "Jump into the chat by entering your info",
+      "inputPlaceholder" : "How can I help you?",
+      "searchBarPlaceholder" : "How can I help you?",
+      "isRtl" : false,
+      "hasPersistentMenu" : true,
+      "endConversation" : {
+        "title" : "End conversation",
+        "subtitle" : "We won't be able to send you messages anymore."
+      },
+      "rating" : {
+        "title" : "How would  you rate the conversation?",
+        "commentInputPlaceholder" : "Type comment here"
+      },
+      "widgetActions" : {
+        "maximizeWidgetTitle" : "Maximize widget",
+        "minimizeWidgetTitle" : "Minimize widget",
+        "soundOnTitle" : "Sound on",
+        "soundOffTitle" : "Sound off",
+        "endConversationTitle" : "End conversation"
+      },
+      "unreadMessagesTitle" : "Unread messages",
+      "failMessageSendTitle" : "Message failed to send. Do you want to try again?",
+      "promptButtons" : {
+        "endTitle" : "End",
+        "cancelTitle" : "Cancel",
+        "sendTitle" : "Send",
+        "tryAgainTitle" : "Try again"
+      },
+      "widgetSettings" : {
+        "doEnableSoundNotifications" : true,
+        "doShowPopupMessagePreview" : false,
+        "doAskForRating" : false,
+        "doEnableAttachments" : true,
+        "doEnableVoiceChat" : false
+      },
+      "statusesLabels" : {
+        "agentJoined" : "Agent joined the conversation",
+        "agentLeft" : "Agent left the conversation",
+        "userEnded" : "You ended the conversation",
+        "sessionExpired" : "Session expired"
+      },
+      "hero" : {
+        "source" : "WEBCAM",
+        "webcams" : [ {
+          "url" : "https://relay.ozolio.com/pub.api?cmd=snap&oid=EMB_NJJN000010BA",
+          "title" : "Gnorm the Powder Gnome",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "unknown",
+          "kindOverride" : null,
+          "poster" : null
+        }, {
+          "url" : "https://relay.ozolio.com/pub.api?cmd=snap&oid=EMB_KPMC000010BF",
+          "title" : "Stoke Top (Summit)",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "unknown",
+          "kindOverride" : null,
+          "poster" : null
+        }, {
+          "url" : "https://relay.ozolio.com/pub.api?cmd=snap&oid=EMB_PVWK000010B0",
+          "title" : "Village Camera",
+          "subtitle" : null,
+          "label" : null,
+          "kind" : "unknown",
+          "kindOverride" : null,
+          "poster" : null
+        } ],
+        "featuredImages" : [ {
+          "url" : "https://bots.getskitickets.com/api/file/1794240684846-featured.webp",
+          "caption" : null,
+          "link" : null
+        } ]
+      },
+      "chatHeaderColor" : "#ffffff",
+      "logoMaxHeight" : 80,
+      "avatar" : {
+        "kind" : "IMAGE",
+        "url" : "https://bots.getskitickets.com/api/file/1792549688880-logo.webp"
+      },
+      "avatarShape" : "circle",
+      "avatarSize" : "medium",
+      "welcomeMessage" : "Welcome to Revelstoke! How can I help you today?",
+      "liveAgentAvailable" : false,
+      "recentUpdateSource" : "manual",
+      "recentUpdateLabel" : "NOW OPEN!",
+      "recentUpdateText" : ""
+    },
+    "conversationStarters" : {
+      "enabled" : false,
+      "conversationStarters" : [ {
+        "text" : "How can I save on my Revelstoke trip?",
+        "position" : 0
+      }, {
+        "text" : "What kids weekend programs do you offer?",
+        "position" : 1
+      }, {
+        "text" : "Help me plan my Revelstoke trip!",
+        "position" : 2
+      } ]
+    },
+    "greetingMessagePopupSettings" : {
+      "popupLogoUrl" : "https://bots.getskitickets.com/api/file/1786485902351-BIKERACE_1_.png",
+      "popupLogoSize" : 85,
+      "alignment" : "RIGHT",
+      "bottomSpacing" : 45,
+      "sideSpacing" : 32
+    }
+  }
+}
