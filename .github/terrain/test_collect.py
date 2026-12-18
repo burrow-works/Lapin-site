@@ -359,6 +359,18 @@ class EmptyStatuses(unittest.TestCase):
         with mock.patch.object(collect, "get", return_value=feed):
             self.assertEqual([0, 2], collect.json_list(src)["lifts"])
 
+    def test_mostly_unknown_statuses_are_no_reading(self):
+        lifts = [{"popup": {"title": f"Lift {i}"}, "status": "unknown"} for i in range(9)]
+        lifts.append({"popup": {"title": "Schatzalp"}, "status": "open"})
+        src = {"kind": "json", "url": "u", "list": "lifts.*", "name": "popup.title"}
+        with mock.patch.object(collect, "get", return_value=json.dumps({"lifts": lifts})):
+            with self.assertRaises(ValueError):
+                collect.json_list(src)
+        for it in lifts[:6]:
+            it["status"] = "closed"
+        with mock.patch.object(collect, "get", return_value=json.dumps({"lifts": lifts})):
+            self.assertEqual([1, 10], collect.json_list(src)["lifts"])
+
 
 class PostFeed(unittest.TestCase):
     def test_graphql_lifts_with_runs_counted_once(self):
