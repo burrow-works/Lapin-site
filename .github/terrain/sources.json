@@ -180,7 +180,13 @@
   "kind": "rows",
   "url": "https://www.skithebeav.com/mountain/conditions/",
   "start": "\\|",
-  "row": "\\|\\s*([^|]*?(?:Lift|conveyor))\\s*\\|\\s*(open|closed)(?=\\s*\\|)"
+  "row": "\\|\\s*([^|]*?(?:Lift|conveyor))\\s*\\|\\s*(open|closed)(?=\\s*\\|)",
+  "runs": {
+   "kind": "pattern",
+   "trails": "\\b(\\d+)\\s*\\|?\\s*Runs Open\\b",
+   "trails_total": 48,
+   "note": "Dec 2026: the conditions page prints 'N Runs Open'; total 48 is the roster's run count. Not yet tested against the live page."
+  }
  },
  "bergeralm": {
   "kind": "json",
@@ -1999,7 +2005,13 @@
  },
  "silver-mountain": {
   "kind": "counts",
-  "url": "https://silvermt.com/snow-report/"
+  "url": "https://silvermt.com/snow-report/",
+  "runs": {
+   "kind": "pattern",
+   "trails": "\\b(\\d+)\\s*\\|?\\s*Trails Open\\b",
+   "trails_total": 83,
+   "note": "Dec 2026: the snow report prints 'N Trails Open'; total 83 is the roster's run count. Not yet tested against the live page."
+  }
  },
  "silverstar": {
   "kind": "json",
@@ -2383,7 +2395,13 @@
   "url": "https://tamarackidaho.com/the-mountain/snow-report",
   "lifts_total": 7,
   "pattern": "\\b(\\d+)\\s+Lifts Open\\b",
-  "note": "Snow report prints '21 | Runs Open | 3 | Lifts Open | 0 | Parks Open' (each number before its label) with no total; the total is the roster's 7 lifts. Dec 15 2026: the pattern took the number after 'Lifts Open', the parks count, and read an open resort as closed. robots.txt allows; Dec 2026."
+  "note": "Snow report prints '21 | Runs Open | 3 | Lifts Open | 0 | Parks Open' (each number before its label) with no total; the total is the roster's 7 lifts. Dec 15 2026: the pattern took the number after 'Lifts Open', the parks count, and read an open resort as closed. robots.txt allows; Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "\\b(\\d+)\\s*\\|?\\s*Runs Open\\b",
+   "trails_total": 50,
+   "note": "Dec 2026: the same snow report prints 'N | Runs Open'; total 50 is the roster's run count. Not yet tested against the live page."
+  }
  },
  "taos": {
   "kind": "jsoncounts",
