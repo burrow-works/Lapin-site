@@ -539,13 +539,6 @@
    "note": "Runs: the page's 'Runs Open 6' beside its lift count; the total is the roster's 19 runs. Dec 23 2026."
   }
  },
- "china-peak": {
-  "kind": "rows",
-  "url": "https://www.skichinapeak.com/conditions",
-  "start": "S = SCHEDULED",
-  "end": "LEARN MORE",
-  "row": "\\|\\s*((?:Chair \\w+|\\w+ Carpet)):\\s*\\|\\s*(OPEN|CLOSED|SCHEDULED)\\b"
- },
  "coffee-mill": {
   "kind": "rows",
   "url": "https://coffeemillskiarea.com/pages/mountain-report-lift-status",
@@ -581,13 +574,15 @@
   }
  },
  "corvatsch": {
-  "kind": "json",
-  "url": "https://winter.intermaps.com/corvatsch/data?lang=en",
-  "list": "lifts.*",
-  "name": "popup.title",
-  "trails": "slopes.*",
-  "page": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten",
-  "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
+  "kind": "pattern",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten",
+  "lifts": "\\|\\s*Corvatsch\\s*\\|\\s*(?:Offen|Geschlossen|Teilweise offen|Teilweise geöffnet)\\s*\\|\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)",
+  "note": "Dec 23 2026: the resort's own 'Offene Anlagen' panel ('Corvatsch | Offen | 12 / 12'), drawn by script, so read in headless Chromium. It replaces Intermaps' map feed, whose 14 lift statuses had all said 'unknown' since Dec 22. Its runs are on a tab the page doesn't draw at first, so they're left out."
  },
  "cranmore": {
   "kind": "counts",
