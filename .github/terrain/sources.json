@@ -2635,12 +2635,12 @@
   "url": "https://timberlinelodge.com/conditions/",
   "start": "\\| Lifts \\| Status \\| Type \\| Operating Hours",
   "end": "Terrain Parks \\| Status|Parking Lots \\| Status|Webcams \\|",
-  "row": "\\|\\s*([^|]+?)\\s*(?:\\|\\s*at [^|]+?\\s*)?\\|\\s*(Open|Closed|On Hold|Hold|Scheduled to Operate|Storm Recovery|Wind Hold|Waiting for Snow)\\s*\\|\\s*[^|]*(?:Chair|Conveyor|Express|Tow|Carpet|Lift|Gondola|Snowcat)[^|]*(?=\\s*\\|)",
+  "row": "\\|\\s*([^|]+?)\\s*(?:\\|\\s*at [^|]+?\\s*)?\\|\\s*(Open|Closed|On Hold|Hold|Scheduled to Operate|Storm Recovery|Wind Hold|Waiting for Snow)\\s*\\|\\s*[^|]*(?:Chair|Conveyor|Express|Tow|Carpet|Lift|Gondola)[^|]*(?=\\s*\\|)",
   "open": "open|on hold|hold|wind hold|scheduled to operate",
   "updated": "Last Updated: \\| (\\w{3} \\d{1,2}), (\\d{1,2}:\\d{2}[ap]m)",
   "updated_format": "%b %d %I:%M%p",
   "utc_offset": -8,
-  "note": "Dec 23 2026: the lift table now reads name | status | type | hours, and a lift that runs today is 'Scheduled to Operate' (on Dec 21 at 11:31 am, a ski day, every running lift said so), so that counts as open; 'Storm Recovery' doesn't. The page's 'Last Updated' time dates the reading, so a report left from an earlier day is held back."
+  "note": "Dec 23 2026: the lift table now reads name | status | type | hours, and a lift that runs today is 'Scheduled to Operate' (on Dec 21 at 11:31 am, a ski day, every running lift said so), so that counts as open; 'Storm Recovery' doesn't. The Palmer Snowcat isn't a lift, so it's left out. The page's 'Last Updated' time dates the reading, so a report left from an earlier day is held back."
  },
  "tremblant": {
   "ids": [
