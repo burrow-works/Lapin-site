@@ -88,17 +88,18 @@ jobs:
           pip install -q playwright==1.49.1
           python3 -m playwright install --with-deps chromium > /dev/null
           mkdir -p prev
-          for b in discovery discovery-indy discovery-nopass; do
+          for b in discovery discovery-indy discovery-nopass discovery-browser; do
             git fetch -q origin "$b" && git show "FETCH_HEAD:index.json" > "prev/$b.json" || true
           done
           python3 .github/terrain/discover11.py discovery-out
           cd discovery-out
-          git init -q -b discovery-browser
+          # A second pass (the first run's resorts skipped) goes to discovery-browser-2, so the first stays.
+          git init -q -b discovery-browser-2
           git config user.name "lapin-discovery"
           git config user.email "lapin-discovery@users.noreply.github.com"
           git add -A
           git commit -qm "Rendered status pages saved $(date -u +%FT%RZ)"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-browser
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" discovery-browser-2
       - name: Step 12, read the given browser entries in headless Chromium and print them (nothing is pushed)
         if: ${{ inputs.step == '12' }}
         env:
