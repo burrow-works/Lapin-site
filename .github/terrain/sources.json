@@ -293,8 +293,13 @@
   "note": "Conditions page: 'Lifts | 0 of 4 open', 'Runs | 0 of 8 open'. robots.txt allows; Dec 2026."
  },
  "boyne-mountain": {
-  "kind": "boyne",
-  "url": "https://globalconditionsfeed.azurewebsites.net/bm/printablereports"
+  "kind": "json",
+  "url": "https://www.boynemountain.com/api/reportpal?resortName=bm&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "trails": "facilities.areas.area.*.trails.trail.*",
+  "updated": "liftsUpdated",
+  "page": "https://www.boynemountain.com/mountain-report",
+  "note": "Boyne's reportpal feed on the resort's own site, as Pleasant Mountain's. Dec 23 2026: it replaces the printable report on globalconditionsfeed.azurewebsites.net, whose robots.txt now disallows; robots.txt on boynemountain.com allows this feed (terrain-discover step 13)."
  },
  "brandnertal-brand-burserberg": {
   "kind": "json",
@@ -489,10 +494,6 @@
   "page": "http://www.cari.ch/",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
- "cascade-mountain": {
-  "kind": "counts",
-  "url": "https://www.cascademountain.com/snow-report/"
- },
  "castle-mountain": {
   "kind": "counts",
   "url": "https://www.skicastle.ca/snowreport/",
@@ -530,7 +531,13 @@
   "url": "https://www.chestnutmtn.com/",
   "lifts_total": 9,
   "note": "The page prints only how many lifts are open; the total is the roster lift count (OpenSkiMap), Dec 2026.",
-  "pattern": "Lifts Open\\s*(\\d+)"
+  "pattern": "Lifts Open\\s*(\\d+)",
+  "runs": {
+   "kind": "pattern",
+   "trails": "Runs Open\\s*\\|?\\s*(\\d+)",
+   "trails_total": 19,
+   "note": "Runs: the page's 'Runs Open 6' beside its lift count; the total is the roster's 19 runs. Dec 23 2026."
+  }
  },
  "china-peak": {
   "kind": "rows",
@@ -1293,8 +1300,13 @@
   }
  },
  "loon": {
-  "kind": "boyne",
-  "url": "https://globalconditionsfeed.azurewebsites.net/lm/printablereports"
+  "kind": "json",
+  "url": "https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "trails": "facilities.areas.area.*.trails.trail.*",
+  "updated": "liftsUpdated",
+  "page": "https://www.loonmtn.com/mountain-report",
+  "note": "Boyne's reportpal feed on the resort's own site, as Pleasant Mountain's. Dec 23 2026: it replaces the printable report on globalconditionsfeed.azurewebsites.net, whose robots.txt now disallows; robots.txt on loonmtn.com allows this feed (terrain-discover step 13)."
  },
  "loser": {
   "kind": "json",
@@ -1353,7 +1365,13 @@
   "url": "https://www.magicmtn.com/snow-report",
   "lifts_total": 5,
   "pattern": "SEASON\\s+(\\d+)\\s+LIFTS\\b",
-  "note": "The report prints '3\" SEASON 0 LIFTS 0 TRAILS' with no total (an older widget above it still shows last season's '1/5 LIFTS', which the pattern skips); the total is the five lifts the page lists, as in the roster. Dec 2026."
+  "note": "The report prints '3\" SEASON 0 LIFTS 0 TRAILS' with no total (an older widget above it still shows last season's '1/5 LIFTS', which the pattern skips); the total is the five lifts the page lists, as in the roster. Dec 2026.",
+  "runs": {
+   "kind": "pattern",
+   "trails": "SEASON\\s*\\|?\\s*\\d+\\s*\\|?\\s*LIFTS\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*TRAILS\\b",
+   "trails_total": 50,
+   "note": "Runs: the report's '9\" SEASON 1 LIFTS 1 TRAILS'; the total is the roster's 50 trails. Dec 23 2026."
+  }
  },
  "malbun": {
   "kind": "json",
@@ -1391,8 +1409,7 @@
   "kind": "pattern",
   "url": "https://www.infosnow.ch/~apgmontagne/?lang=en&pid=117&tab=web-wi",
   "lifts": "Lifts \\((\\d+) from (\\d+) installations",
-  "trails": "Slopes \\((\\d+) from (\\d+) Slopes",
-  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026.",
+  "note": "Infosnow (APG|SGA), where Swiss resorts report their lifts and slopes: 'Lifts (14 from 33 installations open)'; the first count on the page is the whole area's. Found by terrain-discover step 13 from Liftie's Verbier entry, Dec 2026. Dec 23 2026: slopes left out; Infosnow showed 0 of 17 slopes open while 15 of 16 lifts ran, so the resort doesn't keep its slope list there.",
   "site": "https://www.melchsee-frutt.ch/"
  },
  "middlebury-snowbowl": {
@@ -2012,8 +2029,8 @@
   "runs": {
    "start": "(?<=\\| )Trails \\|",
    "end": "Exclusive Packages",
-   "row": "\\|\\s*(?:Easy|Intermediate|Advanced|Expert)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)",
-   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
+   "row": "\\|\\s*(?:Easy|Intermediate|Advanced|Expert)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*(?:Groomed\\s*\\|\\s*)?(Open|Closed|On Hold)(?=\\s*\\|)",
+   "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13. Dec 23 2026: a groomed trail now has a 'Groomed' cell before its status."
   }
  },
  "schladming": {
@@ -2434,8 +2451,13 @@
   "kind": "mtnpowder"
  },
  "sugarloaf": {
-  "kind": "boyne",
-  "url": "https://globalconditionsfeed.azurewebsites.net/sl/printablereports"
+  "kind": "json",
+  "url": "https://www.sugarloaf.com/api/reportpal?resortName=sl&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "trails": "facilities.areas.area.*.trails.trail.*",
+  "updated": "liftsUpdated",
+  "page": "https://www.sugarloaf.com/mountain-report",
+  "note": "Boyne's reportpal feed on the resort's own site, as Pleasant Mountain's. Dec 23 2026: it replaces the printable report on globalconditionsfeed.azurewebsites.net, whose robots.txt now disallows; robots.txt on sugarloaf.com allows this feed (terrain-discover step 13)."
  },
  "sulden": {
   "kind": "json",
@@ -2473,8 +2495,13 @@
   "url": "https://www.sundanceresort.com/mountain-report"
  },
  "sunday-river": {
-  "kind": "boyne",
-  "url": "https://globalconditionsfeed.azurewebsites.net/sr/printablereports"
+  "kind": "json",
+  "url": "https://www.sundayriver.com/api/reportpal?resortName=sr&useReportPal=true",
+  "list": "facilities.areas.area.*.lifts.lift.*",
+  "trails": "facilities.areas.area.*.trails.trail.*",
+  "updated": "liftsUpdated",
+  "page": "https://www.sundayriver.com/mountain-report",
+  "note": "Boyne's reportpal feed on the resort's own site, as Pleasant Mountain's. Dec 23 2026: it replaces the printable report on globalconditionsfeed.azurewebsites.net, whose robots.txt now disallows; robots.txt on sundayriver.com allows this feed (terrain-discover step 13)."
  },
  "sunlight-mountain": {
   "kind": "counts",
@@ -2607,8 +2634,13 @@
   "kind": "rows",
   "url": "https://timberlinelodge.com/conditions/",
   "start": "\\| Lifts \\| Status \\| Type \\| Operating Hours",
-  "end": "Parking Lots \\| Status|Webcams \\|",
-  "row": "\\|\\s*([^|]+?)\\s*(?:\\|\\s*at [^|]+?\\s*)?\\|\\s*[^|]+?\\s*\\|\\s*[^|]*(?:Chair|Conveyor|Express|Tow|Carpet|Lift|Gondola)[^|]*\\|\\s*(Open|Closed|On Hold)(?=\\s*\\|)"
+  "end": "Terrain Parks \\| Status|Parking Lots \\| Status|Webcams \\|",
+  "row": "\\|\\s*([^|]+?)\\s*(?:\\|\\s*at [^|]+?\\s*)?\\|\\s*(Open|Closed|On Hold|Hold|Scheduled to Operate|Storm Recovery|Wind Hold|Waiting for Snow)\\s*\\|\\s*[^|]*(?:Chair|Conveyor|Express|Tow|Carpet|Lift|Gondola|Snowcat)[^|]*(?=\\s*\\|)",
+  "open": "open|on hold|hold|wind hold|scheduled to operate",
+  "updated": "Last Updated: \\| (\\w{3} \\d{1,2}), (\\d{1,2}:\\d{2}[ap]m)",
+  "updated_format": "%b %d %I:%M%p",
+  "utc_offset": -8,
+  "note": "Dec 23 2026: the lift table now reads name | status | type | hours, and a lift that runs today is 'Scheduled to Operate' (on Dec 21 at 11:31 am, a ski day, every running lift said so), so that counts as open; 'Storm Recovery' doesn't. The page's 'Last Updated' time dates the reading, so a report left from an earlier day is held back."
  },
  "tremblant": {
   "ids": [
