@@ -1475,16 +1475,19 @@
  "montana-snowbowl": {
   "kind": "rows",
   "url": "https://www.montanasnowbowl.com/trails-report/index.php",
-  "start": "\\| Lifts \\| Lift \\| Status",
+  "start": "\\| Lifts \\| Lift \\| Status(?: / Hours)?",
   "end": "Trails by Location",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*((?:Open|Closed|On Hold|Hold)[^|]*?)(?=\\s*\\|)",
-  "open": "(?:open|on hold|hold).*",
-  "note": "The lift report the snow report page shows in a frame.",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?\\s*to\\s*\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?)(?=\\s*\\|)",
+  "open": "open|on hold|hold|\\d.*",
+  "note": "The lift report the snow report page shows in a frame. Dec 25 2026: a running lift shows its hours ('GRIZZLY Double Chair | 9:30 to 4 pm') instead of 'Open', so hours count as open; it read 0 lifts while all 56 runs were open. The report's 'UPDATED:' time dates the reading.",
   "runs": {
    "start": "Trails by Location",
    "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*(?!-->)[^|]*\\|\\s*-",
    "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
-  }
+  },
+  "updated": "UPDATED: (\\w+ \\d{1,2}, \\d{4}) at (\\d{1,2}:\\d{2} [ap]m)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "utc_offset": -7
  },
  "mount-ashland": {
   "kind": "rows",
