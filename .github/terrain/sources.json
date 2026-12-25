@@ -474,15 +474,12 @@
   "kind": "open_lifts",
   "url": "https://www.cannonmt.com/mountain-report",
   "lifts_total": 10,
-  "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026. Runs: the page's own data lists each trail with its status (\"trailStatus\":[\"open\",\"groomed\"]), Dec 2026.",
+  "note": "The report prints only the open count; the total is the roster lift count (OpenSkiMap), Dec 2026.",
   "runs": {
-   "kind": "rows",
-   "what": "trails",
-   "raw": true,
-   "start": "TrailsFieldEntries",
-   "end": "</script>",
-   "row": "\"trailStatus\":\\[(?=[^\\]]*\\],\"title\":\"([^\"]+)\")([^\\]]*)\\]",
-   "open": ".*\"open\".*"
+   "kind": "pattern",
+   "trails": "(\\d+)\\s*\\|?\\s*OPEN TRAILS\\b",
+   "trails_total": 102,
+   "note": "Runs: the report's own headline count ('0 | OPEN TRAILS'); the total is the 102 trails its trail list carries. Dec 25 2026: it replaces reading that list, whose trails kept saying open (15 of 102) on a day the report said 'All Lifts Closed Today' (closed for Christmas after the rain)."
   }
  },
  "cari": {
@@ -1478,16 +1475,19 @@
  "montana-snowbowl": {
   "kind": "rows",
   "url": "https://www.montanasnowbowl.com/trails-report/index.php",
-  "start": "\\| Lifts \\| Lift \\| Status",
+  "start": "\\| Lifts \\| Lift \\| Status(?: / Hours)?",
   "end": "Trails by Location",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*((?:Open|Closed|On Hold|Hold)[^|]*?)(?=\\s*\\|)",
-  "open": "(?:open|on hold|hold).*",
-  "note": "The lift report the snow report page shows in a frame.",
+  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold|\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?\\s*to\\s*\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?)(?=\\s*\\|)",
+  "open": "open|on hold|hold|\\d.*",
+  "note": "The lift report the snow report page shows in a frame. Dec 25 2026: a running lift shows its hours ('GRIZZLY Double Chair | 9:30 to 4 pm') instead of 'Open', so hours count as open; it read 0 lifts while all 56 runs were open. The report's 'UPDATED:' time dates the reading.",
   "runs": {
    "start": "Trails by Location",
    "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)\\s*\\|\\s*(?!-->)[^|]*\\|\\s*-",
    "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
-  }
+  },
+  "updated": "UPDATED: (\\w+ \\d{1,2}, \\d{4}) at (\\d{1,2}:\\d{2} [ap]m)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "utc_offset": -7
  },
  "mount-ashland": {
   "kind": "rows",
@@ -1599,12 +1599,11 @@
   }
  },
  "nashoba-valley-ski-area": {
-  "kind": "rows",
+  "kind": "pattern",
   "url": "https://skinashoba.com/snow_report/",
-  "start": "Lift Status \\| Lift Name \\| Type \\| Status",
-  "end": "Facebook \\|",
-  "row": "\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+?\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
-  "note": "Snow report's lift table, name | type | status. robots.txt allows; its terms have no automated-access clause. Dec 2026."
+  "lifts": "(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*lifts open",
+  "trails": "(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*trails open",
+  "note": "Dec 25 2026: the snow report's lift table is gone; its summary gives '0 / 19 trails open | 0 / 12 lifts open' (the 12 include the two tubing lifts). robots.txt allows; its terms have no automated-access clause."
  },
  "nauders": {
   "kind": "json",
