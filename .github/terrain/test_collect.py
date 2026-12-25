@@ -873,5 +873,39 @@ class Check(unittest.TestCase):
         self.assertEqual("", check.report({}, "2026-12-08", now))
 
 
+class History(unittest.TestCase):
+    """history.py: one row per resort per ski day, open counts at the day's peak (Dec 2026)."""
+
+    def test_day_peak_totals_and_stale(self):
+        import tempfile
+        import history
+        run = history.parse("2026-12-25T20:00:00Z")
+        with tempfile.TemporaryDirectory() as d:
+            st = history.Store(d)
+            # Vermont (lon -72.8): 10:00 local 6/19 lifts, 13:00 local 7 (peak 8 kept by collect.py), 22:00 closed
+            st.add("k", "2026-12-25T15:00:00Z", -72.8, [6, 19], 6, [20, 155], run)
+            st.add("k", "2026-12-25T18:00:00Z", -72.8, [7, 19], 8, [22, 155], run)
+            st.add("k", "2026-12-26T03:00:00Z", -72.8, [0, 19], 0, [0, 155], history.parse("2026-12-26T03:00:00Z"))
+            st.add("k", "2026-12-26T09:30:00Z", -72.8, [0, 20], None, [0, 155], history.parse("2026-12-26T09:30:00Z"))
+            st.add("lifts-only", "2026-12-25T18:00:00Z", -120, [3, 8], None, None, run)
+            self.assertFalse(st.add("empty", "2026-12-25T18:00:00Z", -75, [0, 0], None, [0, 0], run))
+            self.assertFalse(st.add("old", "2026-04-12T18:00:00Z", -75, [2, 5], None, None, run))  # last season, kept
+            st.save()
+            days = json.load(open(os.path.join(d, "2026-12.json")))["days"]
+        self.assertEqual([8, 19, 22, 155], days["2026-12-25"]["k"])       # 03:00Z is 22:00 the 25th in Vermont
+        self.assertEqual([0, 20, 0, 155], days["2026-12-26"]["k"])        # 04:30 local starts the 26th; new total
+        self.assertEqual([3, 8, None, None], days["2026-12-25"]["lifts-only"])
+        self.assertNotIn("empty", days["2026-12-25"])
+        self.assertEqual(["2026-12-25", "2026-12-26"], sorted(days))
+
+    def test_backfill_log_line(self):
+        import history
+        m = history.LINE.match("2026-12-25T15:38:51.1Z   killington-pico: lifts [6, 19] (peak 7) trails [22, 155] "
+                               "at 2026-12-25T15:37:58Z")
+        self.assertEqual(("killington-pico", "[6, 19]", "7", "[22, 155]"), m.groups()[1:5])
+        m = history.LINE.match("2026-11-29T23:28:51.0Z   afton-alps: lifts [4, 20] trails None at 2026-11-29T23:28:41Z")
+        self.assertEqual(("afton-alps", None, "None"), (m.group(2), m.group(4), m.group(5)))
+
+
 if __name__ == "__main__":
     unittest.main()
