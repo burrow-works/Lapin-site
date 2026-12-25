@@ -132,14 +132,17 @@ class Rows(unittest.TestCase):
         out = collect.rows(src["perfect-north-slopes"])
         self.assertEqual([1, 2], out["lifts"])
         self.assertEqual(["Blue Chair"], out["openLifts"])
-        # Timberline: name | words | type | status; Heidi's carries a second cell "at Summit Pass"; the Snowcat isn't a lift.
+        # Timberline (Dec 23 2026 layout): name | status | type | hours; Heidi's carries a second cell "at Summit Pass";
+        # "Scheduled to Operate" is a lift running today; the Snowcat isn't a lift; the report time dates the reading.
         collect.get = lambda url: ("<tr><td>Lifts</td><td>Status</td><td>Type</td><td>Operating Hours</td></tr>"
-                                   "<tr><td>Bruno's</td><td>Open 9-4</td><td>Quad Chair</td><td>Open</td></tr>"
-                                   "<tr><td>Palmer Snowcat</td><td>Waiting for Snow</td><td>Snowcat</td><td>Closed</td></tr>"
-                                   "<tr><td>Heidi's</td><td>at Summit Pass</td><td>Waiting for Snow</td><td>Conveyor</td>"
-                                   "<td>Closed</td></tr><h3>Shuttle & Parking Lots</h3><td>Status</td><td>Main Lot</td><td>Open</td>")
+                                   "<tr><td>Bruno's</td><td>Scheduled to Operate</td><td>Double Chair</td><td>9:00am - 4:00pm</td></tr>"
+                                   "<tr><td>Magic Mile</td><td>Storm Recovery</td><td>Quad Express</td><td>9:00am - 3:30pm</td></tr>"
+                                   "<tr><td>Palmer Snowcat</td><td>Closed</td><td>Snowcat</td><td>Closed</td></tr>"
+                                   "<tr><td>Heidi's</td><td>at Summit Pass</td><td>Closed</td><td>Conveyor</td>"
+                                   "<td>9:00am - 4:00pm</td></tr><h3>Terrain Parks</h3><td>Status</td><td>Schoolyard</td><td>Open</td>"
+                                   "<p>Last Updated:</p><p>Dec 21, 11:31am</p>")
         out = collect.rows(src["timberline"])
-        self.assertEqual([1, 2], out["lifts"])
+        self.assertEqual([1, 3], out["lifts"])
         self.assertEqual(["Bruno's"], out["openLifts"])
         # Mount Ashland: the uphill route after the chairs is open but isn't a lift.
         collect.get = lambda url: ("<h2>Lifts</h2><td>Chair Lift</td><td>Status</td><td>Lithia Triple Chair</td><td>Closed</td><td>Comer Triple Chair</td><td>Open</td>"
