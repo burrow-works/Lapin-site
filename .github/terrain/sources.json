@@ -292,6 +292,14 @@
   "trails": "\\| Runs \\| (\\d+) of (\\d+) open",
   "note": "Conditions page: 'Lifts | 0 of 4 open', 'Runs | 0 of 8 open'. robots.txt allows; Dec 2026."
  },
+ "bousquet": {
+  "kind": "rows",
+  "url": "https://bousquetmountain.com/lift-trail-status/",
+  "start": "Mountain Hours",
+  "end": "Terrain Park:",
+  "row": "\\|\\s*([^|]*?(?:Chair|Carpet|Lift|Tow|T-Bar)[^|]*?)\\s*\\|\\s*(Open|Closed|On Hold|Hold)(?=\\s*\\|)",
+  "note": "The lift list on the lift and trail page ('Blue Chair | Closed | Yellow Chair | Closed | Ski Carpet | Closed'); no trail list yet before opening ('Target Opening date TBD'). Dec 26 2026, found by terrain-discover step 13 (the homepage's own link to it)."
+ },
  "boyne-mountain": {
   "kind": "json",
   "url": "https://www.boynemountain.com/api/reportpal?resortName=bm&useReportPal=true",
@@ -334,6 +342,16 @@
   "kind": "vail",
   "url": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
+ "bretton-woods": {
+  "kind": "pattern",
+  "url": "https://www.brettonwoods.com/snow-trail-report/",
+  "lifts": "Lifts Open\\s*\\|\\s*(\\d+)/(\\d+)",
+  "trails": "Trail Count\\s*\\|\\s*(\\d+)/(\\d+)",
+  "updated": "Updated:\\s*(\\d{1,2}/\\d{1,2}) at (\\d{1,2}\\s*[ap]m)",
+  "updated_format": "%m/%d %I%p",
+  "utc_offset": -5,
+  "note": "The alpine report's summary: 'Trail Count | 14/63 | Glades Count | 0/40 | Lifts Open | 5/8', dated 'Updated: 12/26 at 6am'. Runs are the alpine trails; the 40 glades are counted apart and left out. Dec 26 2026, found by terrain-discover step 13 (the homepage's own link to it)."
+ },
  "brian-head": {
   "kind": "counts",
   "url": "https://www.brianhead.com/snow-report/",
@@ -373,7 +391,10 @@
    "end": "On-Snow Experiences",
    "row": "\\|\\s*([^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
    "note": "Runs: the trail list on the same page (name and status), read with the lifts. Dec 2026, terrain-discover step 13."
-  }
+  },
+  "updated": "Last Updated:\\s*\\|?\\s*(\\w{3} \\d{1,2}, \\d{4})\\s*@\\s*(\\d{1,2}:\\d{2}\\s*[ap]m)",
+  "updated_format": "%b %d, %Y %I:%M %p",
+  "utc_offset": -5
  },
  "bromley": {
   "kind": "counts",
@@ -394,13 +415,11 @@
   "note": "Snow report: 'Lifts Open | 0 | 6' (open, then total). robots.txt allows; Dec 2026. Dec 18 2026: the page now prints 'Lifts Open | 6 | / | 6', 'Trails Open | 49 | / | 70'; both styles are read."
  },
  "bryce": {
-  "kind": "counts",
+  "kind": "pattern",
   "url": "https://bryceresort.com/mountain-info/conditions",
-  "runs": {
-   "kind": "pattern",
-   "trails": "(\\d+) \\| /(\\d+) \\| Ski Trails Open",
-   "note": "Runs: the page's '0 /12 Ski Trails Open'."
-  }
+  "lifts": "\\|\\s*(\\d+)\\s*\\|\\s*/(\\d+)\\s*\\|\\s*Lifts Open",
+  "trails": "\\|\\s*(\\d+)\\s*\\|(?:\\s*\\d+\\s*\\|)*\\s*/(\\d+)\\s*\\|\\s*Ski Trails Open",
+  "note": "Dec 26 2026: the trail count is five numbers in the page ('4 | 4 | 4 | 4 | 0 | /12 | Ski Trails Open') and its script shows one; a browser showed the first (4/12, the four trails the report names), so the first is read. The old reader took the last (0) and showed 0 runs with 3 of 5 lifts open. Bike trails on the same page aren't ski runs."
  },
  "buck-hill": {
   "kind": "rows",
@@ -1111,10 +1130,19 @@
   "url": "https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
  },
  "kicking-horse": {
-  "kind": "rcr",
-  "url": "https://kickinghorseresort.com/refresh/refresh.php",
-  "page": "https://kickinghorseresort.com/conditions/lift-status/",
-  "tz": -7
+  "kind": "pattern",
+  "browser": true,
+  "hours": [
+   8,
+   17
+  ],
+  "url": "https://kickinghorseresort.com/conditions/snow-report/",
+  "lifts": "LIFT STATUS\\s*»\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*OPEN",
+  "trails": "GROOMED\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*/\\s*\\|?\\s*(\\d+)\\s*\\|?\\s*OPEN\\s*\\|?\\s*LIFT STATUS",
+  "updated": "AT A GLANCE\\s*\\|?\\s*(\\w+ \\d{1,2}, \\d{4})\\s*\\|\\s*(\\d{1,2}:\\d{2}[ap]m)",
+  "updated_format": "%B %d, %Y %I:%M%p",
+  "utc_offset": -7,
+  "note": "Dec 26 2026: the conditions feed (refresh.php) answers 403, so the snow report page itself, rendered (its numbers are filled in by script): 'RUNS » 25 / 57 GROOMED 72 / 145 OPEN LIFT STATUS » 4 / 5 OPEN', dated by 'AT A GLANCE DECEMBER 26, 2026 | 11:22am'."
  },
  "killington-pico": {
   "kind": "counts",
@@ -1805,6 +1833,23 @@
   "page": "https://www.planneralm.at/de/page/31/betriebszeiten",
   "note": "Intermaps' feed for the resort's interactive map (its site loads it). lastUpdate is the last change, not the reading's time, so it isn't used. Found by terrain-discover step 13, Dec 2026."
  },
+ "plattekill-mountain-ski-area": {
+  "kind": "rows",
+  "url": "https://plattekill.com/on-the-trail/",
+  "start": "TERRAIN PARK \\| \\w+ \\| -+ \\| Lifts|\\| Lifts \\|(?= [^|]+ \\| (?:OPEN|CLOSED))",
+  "end": "\\| Snow \\|",
+  "row": "\\|\\s*((?!Tubing)[^|]+?)\\s*\\|\\s*(OPEN|CLOSED|ON HOLD|HOLD)(?=\\s*\\|)",
+  "updated": "Report for \\w+, (\\d{1,2}/\\d{1,2}/\\d{2})",
+  "updated_format": "%m/%d/%y",
+  "utc_offset": -5,
+  "note": "The trail report's lift list (the tubing carpet left out), dated 'Report for Saturday, 12/26/26'. Dec 26 2026, found by terrain-discover step 13 (the homepage's own link to it).",
+  "runs": {
+   "start": "Surface Condition \\| \\d{1,2}/\\d{1,2}/\\d{4}",
+   "end": "TERRAIN PARK \\||\\| Lifts \\|",
+   "row": "\\|\\s*((?!Easiest|More Difficult|Most Difficult|Expert)[^|]+?)\\s*\\|\\s*(OPEN|CLOSED)(?=\\s*\\|)",
+   "note": "Runs: the trail list above it (name, status, surface), difficulty headings left out."
+  }
+ },
  "pleasant-mountain": {
   "kind": "json",
   "url": "https://www.pleasantmountain.com/api/reportpal?resortName=pm&useReportPal=true",
@@ -2056,6 +2101,16 @@
  "seven-springs": {
   "kind": "vail",
   "url": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "shawnee-mountain": {
+  "kind": "pattern",
+  "url": "https://www.shawneemt.com/snow-report/",
+  "lifts": "(\\d+)\\s*\\|\\s*of\\s*\\|\\s*(\\d+)\\s*\\|\\s*lifts open",
+  "trails": "(\\d+)\\s*\\|\\s*of\\s*\\|\\s*(\\d+)\\s*\\|\\s*trails open",
+  "updated": "As of\\s*\\|\\s*\\w+, (\\w+ \\d{1,2}) at (\\d{1,2}:\\d{2}[ap]m)",
+  "updated_format": "%B %d %I:%M%p",
+  "utc_offset": -5,
+  "note": "The snow report's 'As of Thursday, December 24 at 2:06pm, from 0 of 23 trails open ... 0 of 9 lifts open', dated by that 'As of'. Dec 26 2026, found by terrain-discover step 13 (the homepage's own link to it)."
  },
  "showdown": {
   "kind": "counts",
@@ -2786,6 +2841,16 @@
  "wilmot": {
   "kind": "vail",
   "url": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+ },
+ "windham-mountain-club": {
+  "kind": "pattern",
+  "url": "https://www.windhammountainclub.com/mountain-report/",
+  "lifts": "Lifts Open\\s*\\|\\s*(\\d+)/(\\d+)",
+  "trails": "Trails Open\\s*\\|\\s*(\\d+)/(\\d+)",
+  "updated": "Updated (\\w+ \\d{1,2}, \\d{4}) - (\\d{1,2}:\\d{2} [AP]M)",
+  "updated_format": "%B %d, %Y %I:%M %p",
+  "utc_offset": -5,
+  "note": "The mountain report's summary ('Trails Open | 10/54 | Lifts Open | 2/9'), dated 'Updated December 26, 2026 - 1:07 PM EST'. Dec 26 2026, found by terrain-discover step 13 (the homepage's own link to it)."
  },
  "winsport-canada-olympic-park": {
   "kind": "rows",
