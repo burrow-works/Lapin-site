@@ -48,6 +48,30 @@ jobs:
           git add status.json
           git commit -qm "Lift and trail status $(date -u +%FT%RZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" terrain
+      - name: Add this run to the history (terrain-history branch, one commit, replaced each run)
+        # Dec 2026: how open each resort was, day by day (.github/terrain/history.py), for a trends chart. The branch
+        # is read first; if it can't be read, nothing is pushed, so a failed fetch never replaces the history. On the
+        # first run (no branch yet) it starts from the backfill in .github/terrain/history-seed.
+        continue-on-error: true
+        run: |
+          url="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          set +e; git ls-remote --exit-code --heads "$url" terrain-history >/dev/null; have=$?; set -e
+          if [ "$have" = 0 ]; then
+            git clone -q --depth 1 -b terrain-history "$url" hist
+            rm -rf hist/.git
+          elif [ "$have" = 2 ]; then
+            mkdir hist && cp .github/terrain/history-seed/*.json hist/
+          else
+            echo "couldn't read terrain-history; nothing added this run"; exit 0
+          fi
+          python3 .github/terrain/history.py add out/status.json hist
+          cd hist
+          git init -q -b terrain-history
+          git config user.name "lapin-terrain"
+          git config user.email "lapin-terrain@users.noreply.github.com"
+          git add *.json
+          git commit -qm "Terrain history $(date -u +%FT%RZ)"
+          git push -q -f "$url" terrain-history
       - name: Open or update an issue when readers keep failing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
