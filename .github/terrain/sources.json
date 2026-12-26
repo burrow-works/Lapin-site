@@ -416,15 +416,10 @@
  },
  "bryce": {
   "kind": "pattern",
-  "browser": true,
-  "hours": [
-   8,
-   17
-  ],
   "url": "https://bryceresort.com/mountain-info/conditions",
-  "lifts": "(\\d+)\\s*\\|?\\s*/\\s*(\\d+)\\s*\\|?\\s*Lifts Open",
-  "trails": "(\\d+)\\s*\\|?\\s*/\\s*(\\d+)\\s*\\|?\\s*Ski Trails Open",
-  "note": "Dec 26 2026: the page fills its counts in by script, and the plain page's '0 /12 Ski Trails Open' is a placeholder (the feed read 0 runs with 3 of 5 lifts open while the page showed 4/12), so it's read rendered. Bike trails on the same page aren't ski runs."
+  "lifts": "\\|\\s*(\\d+)\\s*\\|\\s*/(\\d+)\\s*\\|\\s*Lifts Open",
+  "trails": "\\|\\s*(\\d+)\\s*\\|(?:\\s*\\d+\\s*\\|)*\\s*/(\\d+)\\s*\\|\\s*Ski Trails Open",
+  "note": "Dec 26 2026: the trail count is five numbers in the page ('4 | 4 | 4 | 4 | 0 | /12 | Ski Trails Open') and its script shows one; a browser showed the first (4/12, the four trails the report names), so the first is read. The old reader took the last (0) and showed 0 runs with 3 of 5 lifts open. Bike trails on the same page aren't ski runs."
  },
  "buck-hill": {
   "kind": "rows",
