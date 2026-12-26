@@ -1,0 +1,44 @@
+jQuery(document).ready(function($) {
+    // Function to fetch and display lift status
+    function fetchLiftStatus() {
+        $.ajax({
+            url: skiResortStatus.ajaxurl,
+            type: 'POST',
+            data: {
+                'action': 'fetch_lift_data'
+            },
+            success: function(response) {
+                $('#lift-status-container').html(response);
+            },
+            error: function() {
+                $('#lift-status-container').html('<p>Unable to fetch lift status at this time.</p>');
+            }
+        });
+    }
+
+    // Function to fetch and display trail status
+    function fetchTrailStatus() {
+        $.ajax({
+            url: skiResortStatus.ajaxurl,
+            type: 'POST',
+            data: {
+                'action': 'fetch_trail_data'
+            },
+            success: function(response) {
+                $('#trail-status-container').html(response);
+            },
+            error: function() {
+                $('#trail-status-container').html('<p>Unable to fetch trail status at this time.</p>');
+            }
+        });
+    }
+
+    // Execute the functions when the shortcodes are present on the page
+    if ($('#lift-status-container').length) {
+        fetchLiftStatus();
+    }
+
+    if ($('#trail-status-container').length) {
+        fetchTrailStatus();
+    }
+});
